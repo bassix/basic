@@ -1,0 +1,4 @@
+# Build-out data: add project-only actions to the three fixed profiles.
+# profiles:
+#     editorial: ['project.records.read']
+profiles: {}

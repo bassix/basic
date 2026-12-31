@@ -1,0 +1,11 @@
+<svg
+  viewBox="0 -960 960 960"
+  focusable="false"
+  [attr.aria-hidden]="label() ? null : 'true'"
+  [attr.role]="label() ? 'img' : null"
+  [attr.aria-label]="label() || null"
+>
+  @if (path(); as d) {
+    <path [attr.d]="d" />
+  }
+</svg>

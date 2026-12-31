@@ -1,0 +1,167 @@
+@reference "#basic.css";
+
+:host {
+  @apply inline-flex;
+
+  .button {
+    @apply relative inline-flex min-h-button-md cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-md border border-transparent px-button-md-x text-label;
+
+    &:disabled {
+      @apply cursor-not-allowed opacity-50;
+    }
+
+    &[aria-busy='true'] {
+      @apply cursor-progress;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    &:hover:not(:disabled) .layer {
+      @apply opacity-8;
+    }
+
+    &:active:not(:disabled) .layer {
+      @apply opacity-12;
+    }
+  }
+
+  // the hover and active tint: the text color over the button at low opacity, so every variant keeps its role pairing
+  .layer {
+    @apply pointer-events-none absolute inset-0 bg-current opacity-0 transition-opacity duration-150 ease-standard motion-reduce:transition-none;
+  }
+
+  .text:empty {
+    @apply hidden;
+  }
+
+  .text {
+    @apply max-sm:min-w-0 max-sm:wrap-anywhere;
+  }
+
+  // without text (icon button) the button is a square
+  .button:has(.text:empty) {
+    @apply w-button-md px-0;
+  }
+
+  .visually-hidden {
+    @apply sr-only;
+  }
+
+  bx-icon {
+    @apply size-5;
+  }
+}
+
+:host([data-size='sm']) .button {
+  @apply min-h-button-sm gap-1 px-button-sm-x;
+
+  &:has(.text:empty) {
+    @apply w-button-sm px-0;
+  }
+}
+
+:host([data-size='lg']) .button {
+  @apply min-h-button-lg px-button-lg-x text-body-1;
+
+  &:has(.text:empty) {
+    @apply w-button-lg px-0;
+  }
+}
+
+:host([data-variant='primary']) .button {
+  @apply bg-primary text-on-primary;
+}
+
+:host([data-variant='secondary']) .button {
+  @apply border-outline text-primary;
+}
+
+:host([data-variant='tertiary']) .button {
+  @apply text-primary;
+}
+
+:host([data-variant='danger']) .button {
+  @apply bg-error text-on-error;
+}
+
+// On the coloured bar of a selection (bx-list-toolbar) actions stand on the card surface, a destructive one in the error
+// tone; the plain ones take the text colour of the bar.
+:host([data-on-bar]) .button {
+  @apply border-outline bg-admin-card text-on-surface;
+}
+
+:host([data-on-bar][data-variant='danger']) .button {
+  @apply text-error;
+}
+
+:host([data-on-bar][data-variant='tertiary']) .button {
+  @apply border-transparent bg-transparent text-inherit;
+}
+
+// pressed (toggle button): after and more specific than the variant rules, so no variant overrides its colors
+:host([data-variant]) .button[aria-pressed='true'] {
+  @apply border-transparent bg-secondary-container text-on-secondary-container;
+
+  // High contrast replaces every color, so the pressed button takes the colors the system uses for a choice.
+  @media (forced-colors: active) {
+    --bx-secondary-container: Highlight;
+    --bx-on-secondary-container: HighlightText;
+    --bx-focus-ring: CanvasText;
+
+    @apply forced-color-adjust-none;
+  }
+}
+
+// states for the style guide, the same look as the real ones
+:host([data-state='hover']) .layer {
+  @apply opacity-8;
+}
+
+:host([data-state='active']) .layer {
+  @apply opacity-12;
+}
+
+:host([data-state='focus']) .button {
+  @apply outline-2 outline-offset-2 outline-focus-ring;
+}
+
+// Opt-in spacing for spacious forms; existing component states remain unchanged.
+:host([data-stretch]) .button {
+  @apply flex-1;
+}
+
+// Match the side navigation's text inset and touch target without changing other tertiary buttons.
+:host([data-navigation-row]) {
+  @apply mt-1 flex w-full;
+
+  .button {
+    @apply min-h-11 w-full justify-start border-0 px-3;
+  }
+}
+
+:host([data-drop-active]) .button {
+  @apply border-on-primary-container text-on-primary-container;
+}
+
+:host([data-touch]) .button {
+  @apply max-lg:min-h-11;
+}
+
+:host([data-touch]) .button:has(.text:empty) {
+  @apply max-lg:size-11;
+}
+
+// Image controls keep the native focus outline and clipped state layer fully round.
+:host([data-on-image]) .button {
+  @apply rounded-full bg-surface/80 text-on-surface;
+
+  &:hover:not(:disabled) {
+    @apply bg-surface;
+  }
+}
+
+:host([data-on-image]) .layer {
+  @apply rounded-full;
+}

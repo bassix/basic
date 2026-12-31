@@ -1,0 +1,12 @@
+@if (consent.visible()) {
+  <bx-page-frame>
+    <bx-cookie-notice
+      [text]="consent.policy()?.texts?.[locale()] ?? ''"
+      [privacy]="privacy()"
+      [interactive]="interactive()"
+      [(choosing)]="consent.editing"
+      [(external)]="consent.selection"
+      (choice)="save($event)"
+    />
+  </bx-page-frame>
+}

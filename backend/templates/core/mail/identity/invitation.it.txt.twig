@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Ha ricevuto un invito per {{ branding.siteName }}{% endblock %}
+{% block content %}Ha ricevuto un invito ad accedere all’area di amministrazione di {{ branding.siteName }}. Usi il link qui sotto per scegliere la Sua password; il link può essere usato una sola volta e scade il {{ fields.expiresAt }}.
+
+Scegli la password: {{ fields.link }}
+
+Se non si aspettava questo invito, ignori il messaggio: senza usare il link non sarà possibile accedere all’account.
+
+Questo messaggio è stato inviato automaticamente.
+{% endblock %}

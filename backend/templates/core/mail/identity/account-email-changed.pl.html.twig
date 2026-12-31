@@ -1,0 +1,20 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    Adres logowania do Państwa konta w {{ branding.siteName }} został zmieniony {{ fields.date }}.
+    Ten adres nie umożliwia już logowania.
+  {%- endblock %}
+  {% endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    {%- if fields.customerOnly|default('') == '1' -%}
+      Jeśli nie zrobili tego Państwo, proszę niezwłocznie skontaktować się z
+      {{ branding.siteName }}.
+    {%- else -%}
+      Jeśli nie zrobili tego Państwo, proszę niezwłocznie skontaktować się z administratorem
+      {{ branding.siteName }}.
+    {%- endif -%}
+  {%- endblock %}
+  {% endembed %}
+{% endblock %}

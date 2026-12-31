@@ -1,0 +1,12 @@
+[
+  {
+    "name": "plain pipe table",
+    "markdown": "| Item | Count |\n| --- | --- |\n| Safe | 2 |",
+    "html": "<table>\n<thead>\n<tr>\n<th>Item</th>\n<th>Count</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Safe</td>\n<td>2</td>\n</tr>\n</tbody>\n</table>\n"
+  },
+  {
+    "name": "aligned pipe table",
+    "markdown": "| Item | Count | Share |\n| :--- | ---: | :---: |\n| **Safe** | 2 | 50% |",
+    "html": "<table>\n<thead>\n<tr>\n<th align=\"left\">Item</th>\n<th align=\"right\">Count</th>\n<th align=\"center\">Share</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"left\"><strong>Safe</strong></td>\n<td align=\"right\">2</td>\n<td align=\"center\">50%</td>\n</tr>\n</tbody>\n</table>\n"
+  }
+]

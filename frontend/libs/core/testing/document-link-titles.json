@@ -1,0 +1,394 @@
+[
+  {
+    "title": "!",
+    "label": "!"
+  },
+  {
+    "title": "!!",
+    "label": "!!"
+  },
+  {
+    "title": "!word!",
+    "label": "!word!"
+  },
+  {
+    "title": "\"",
+    "label": "\""
+  },
+  {
+    "title": "\"\"",
+    "label": "\"\""
+  },
+  {
+    "title": "\"word\"",
+    "label": "\"word\""
+  },
+  {
+    "title": "#",
+    "label": "#"
+  },
+  {
+    "title": "##",
+    "label": "##"
+  },
+  {
+    "title": "#word#",
+    "label": "#word#"
+  },
+  {
+    "title": "$",
+    "label": "$"
+  },
+  {
+    "title": "$$",
+    "label": "$$"
+  },
+  {
+    "title": "$word$",
+    "label": "$word$"
+  },
+  {
+    "title": "%",
+    "label": "%"
+  },
+  {
+    "title": "%%",
+    "label": "%%"
+  },
+  {
+    "title": "%word%",
+    "label": "%word%"
+  },
+  {
+    "title": "&",
+    "label": "\\&"
+  },
+  {
+    "title": "&&",
+    "label": "\\&\\&"
+  },
+  {
+    "title": "&word&",
+    "label": "\\&word\\&"
+  },
+  {
+    "title": "'",
+    "label": "'"
+  },
+  {
+    "title": "''",
+    "label": "''"
+  },
+  {
+    "title": "'word'",
+    "label": "'word'"
+  },
+  {
+    "title": "(",
+    "label": "("
+  },
+  {
+    "title": "((",
+    "label": "(("
+  },
+  {
+    "title": "(word(",
+    "label": "(word("
+  },
+  {
+    "title": ")",
+    "label": ")"
+  },
+  {
+    "title": "))",
+    "label": "))"
+  },
+  {
+    "title": ")word)",
+    "label": ")word)"
+  },
+  {
+    "title": "*",
+    "label": "\\*"
+  },
+  {
+    "title": "**",
+    "label": "\\*\\*"
+  },
+  {
+    "title": "*word*",
+    "label": "\\*word\\*"
+  },
+  {
+    "title": "+",
+    "label": "+"
+  },
+  {
+    "title": "++",
+    "label": "++"
+  },
+  {
+    "title": "+word+",
+    "label": "+word+"
+  },
+  {
+    "title": ",",
+    "label": ","
+  },
+  {
+    "title": ",,",
+    "label": ",,"
+  },
+  {
+    "title": ",word,",
+    "label": ",word,"
+  },
+  {
+    "title": "-",
+    "label": "-"
+  },
+  {
+    "title": "--",
+    "label": "--"
+  },
+  {
+    "title": "-word-",
+    "label": "-word-"
+  },
+  {
+    "title": ".",
+    "label": "."
+  },
+  {
+    "title": "..",
+    "label": ".."
+  },
+  {
+    "title": ".word.",
+    "label": ".word."
+  },
+  {
+    "title": "/",
+    "label": "/"
+  },
+  {
+    "title": "//",
+    "label": "//"
+  },
+  {
+    "title": "/word/",
+    "label": "/word/"
+  },
+  {
+    "title": ":",
+    "label": ":"
+  },
+  {
+    "title": "::",
+    "label": "::"
+  },
+  {
+    "title": ":word:",
+    "label": ":word:"
+  },
+  {
+    "title": ";",
+    "label": ";"
+  },
+  {
+    "title": ";;",
+    "label": ";;"
+  },
+  {
+    "title": ";word;",
+    "label": ";word;"
+  },
+  {
+    "title": "<",
+    "label": "\\<"
+  },
+  {
+    "title": "<<",
+    "label": "\\<\\<"
+  },
+  {
+    "title": "<word<",
+    "label": "\\<word\\<"
+  },
+  {
+    "title": "=",
+    "label": "="
+  },
+  {
+    "title": "==",
+    "label": "=="
+  },
+  {
+    "title": "=word=",
+    "label": "=word="
+  },
+  {
+    "title": ">",
+    "label": "\\>"
+  },
+  {
+    "title": ">>",
+    "label": "\\>\\>"
+  },
+  {
+    "title": ">word>",
+    "label": "\\>word\\>"
+  },
+  {
+    "title": "?",
+    "label": "?"
+  },
+  {
+    "title": "??",
+    "label": "??"
+  },
+  {
+    "title": "?word?",
+    "label": "?word?"
+  },
+  {
+    "title": "@",
+    "label": "@"
+  },
+  {
+    "title": "@@",
+    "label": "@@"
+  },
+  {
+    "title": "@word@",
+    "label": "@word@"
+  },
+  {
+    "title": "[",
+    "label": "\\["
+  },
+  {
+    "title": "[[",
+    "label": "\\[\\["
+  },
+  {
+    "title": "[word[",
+    "label": "\\[word\\["
+  },
+  {
+    "title": "\\",
+    "label": "\\\\"
+  },
+  {
+    "title": "\\\\",
+    "label": "\\\\\\\\"
+  },
+  {
+    "title": "\\word\\",
+    "label": "\\\\word\\\\"
+  },
+  {
+    "title": "]",
+    "label": "\\]"
+  },
+  {
+    "title": "]]",
+    "label": "\\]\\]"
+  },
+  {
+    "title": "]word]",
+    "label": "\\]word\\]"
+  },
+  {
+    "title": "^",
+    "label": "^"
+  },
+  {
+    "title": "^^",
+    "label": "^^"
+  },
+  {
+    "title": "^word^",
+    "label": "^word^"
+  },
+  {
+    "title": "_",
+    "label": "\\_"
+  },
+  {
+    "title": "__",
+    "label": "\\_\\_"
+  },
+  {
+    "title": "_word_",
+    "label": "\\_word\\_"
+  },
+  {
+    "title": "`",
+    "label": "\\`"
+  },
+  {
+    "title": "``",
+    "label": "\\`\\`"
+  },
+  {
+    "title": "`word`",
+    "label": "\\`word\\`"
+  },
+  {
+    "title": "{",
+    "label": "{"
+  },
+  {
+    "title": "{{",
+    "label": "{{"
+  },
+  {
+    "title": "{word{",
+    "label": "{word{"
+  },
+  {
+    "title": "|",
+    "label": "\\|"
+  },
+  {
+    "title": "||",
+    "label": "\\|\\|"
+  },
+  {
+    "title": "|word|",
+    "label": "\\|word\\|"
+  },
+  {
+    "title": "}",
+    "label": "}"
+  },
+  {
+    "title": "}}",
+    "label": "}}"
+  },
+  {
+    "title": "}word}",
+    "label": "}word}"
+  },
+  {
+    "title": "~",
+    "label": "\\~"
+  },
+  {
+    "title": "~~",
+    "label": "\\~\\~"
+  },
+  {
+    "title": "~word~",
+    "label": "\\~word\\~"
+  },
+  {
+    "title": "A &amp; B",
+    "label": "A \\&amp; B"
+  },
+  {
+    "title": "&#35; 1",
+    "label": "\\&#35; 1"
+  }
+]

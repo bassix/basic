@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Your account – {{ branding.siteName }}{% endblock %}
+{% block content %}Someone requested to use this address for an account at {{ branding.siteName }}. You already have an account.
+
+Sign in: {{ fields.link }}
+
+Forgot your password? Request a new one on the sign-in page. If this was not you, you need not do anything.
+{% endblock %}

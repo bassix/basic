@@ -1,0 +1,1195 @@
+# Stock customer module is off. These requests never change an existing account.
+
+### [negative] POST customer invitation stays hidden or absent
+POST {{base}}/api/admin/customers/invitations
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"email":"invalid"}
+
+> {%
+    client.test("[negative] POST customer invitation stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer invitation stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer invitation stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] PATCH customer edit stays hidden or absent
+PATCH {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1,"displayName":null,"locale":"en"}
+
+> {%
+    client.test("[negative] PATCH customer edit stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] PATCH customer edit stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] PATCH customer edit stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer deactivate stays hidden or absent
+POST {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/deactivate
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1}
+
+> {%
+    client.test("[negative] POST customer deactivate stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer deactivate stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer deactivate stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer reactivate stays hidden or absent
+POST {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/reactivate
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1}
+
+> {%
+    client.test("[negative] POST customer reactivate stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer reactivate stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer reactivate stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer invite stays hidden or absent
+POST {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/invite
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1}
+
+> {%
+    client.test("[negative] POST customer invite stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer invite stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer invite stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer trash stays hidden or absent
+POST {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/trash
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1}
+
+> {%
+    client.test("[negative] POST customer trash stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer trash stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer trash stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer restore stays hidden or absent
+POST {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/restore
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1}
+
+> {%
+    client.test("[negative] POST customer restore stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer restore stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer restore stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] DELETE customer delete stays hidden or absent
+DELETE {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1}
+
+> {%
+    client.test("[negative] DELETE customer delete stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] DELETE customer delete stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] DELETE customer delete stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer bulk deactivate stays hidden or absent
+POST {{base}}/api/admin/customers/bulk/deactivate
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"items":[{"id":"00000000-0000-7000-8000-000000000066","version":1}]}
+
+> {%
+    client.test("[negative] POST customer bulk deactivate stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer bulk deactivate stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer bulk deactivate stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer bulk reactivate stays hidden or absent
+POST {{base}}/api/admin/customers/bulk/reactivate
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"items":[{"id":"00000000-0000-7000-8000-000000000066","version":1}]}
+
+> {%
+    client.test("[negative] POST customer bulk reactivate stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer bulk reactivate stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer bulk reactivate stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer bulk trash stays hidden or absent
+POST {{base}}/api/admin/customers/bulk/trash
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"items":[{"id":"00000000-0000-7000-8000-000000000066","version":1}]}
+
+> {%
+    client.test("[negative] POST customer bulk trash stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer bulk trash stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer bulk trash stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer bulk restore stays hidden or absent
+POST {{base}}/api/admin/customers/bulk/restore
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"items":[{"id":"00000000-0000-7000-8000-000000000066","version":1}]}
+
+> {%
+    client.test("[negative] POST customer bulk restore stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer bulk restore stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer bulk restore stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer bulk delete stays hidden or absent
+POST {{base}}/api/admin/customers/bulk/delete
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"items":[{"id":"00000000-0000-7000-8000-000000000066","version":1}]}
+
+> {%
+    client.test("[negative] POST customer bulk delete stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer bulk delete stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer bulk delete stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer create stays hidden or absent
+# The person model answers this path only where the customer area is available; with Customers off it is hidden as well.
+POST {{base}}/api/admin/customers
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"kind":"person","mainPerson":{"email":"invalid"}}
+
+> {%
+    client.test("[negative] POST customer create stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer create stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer create stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer sessions end stays hidden or absent
+# Served by the customer area for the person model: it ends every session and remembered device of the account of this
+# person; other persons of the customer stay signed in. In the stock starter the path does not exist.
+POST {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/persons/00000000-0000-7000-8000-000000000067/end-sessions
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] POST customer sessions end stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer sessions end stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer sessions end stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer invitation resend stays hidden or absent
+# Served by the customer area for the person model: a new link for an account that is still `invited`, 202. Beside it lie
+# `invite`, `deactivate` and `reactivate` of the same person; of the paths above it serves the invitations and the two
+# bulk actions then. In the stock starter this path does not exist.
+POST {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/persons/00000000-0000-7000-8000-000000000067/invite/resend
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1}
+
+> {%
+    client.test("[negative] POST customer invitation resend stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer invitation resend stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer invitation resend stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation GET legacy-customers/{id}/addresses
+GET {{base}}/api/admin/legacy-customers/00000000-0000-7000-8000-000000000066/addresses
+Accept: application/json
+
+> {%
+    client.test("[negative] Absent customer or disabled operation GET legacy-customers/{id}/addresses", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation GET legacy-customers/{id}/addresses");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation GET legacy-customers/{id}/addresses");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation GET legacy-customers/{id}
+GET {{base}}/api/admin/legacy-customers/00000000-0000-7000-8000-000000000066
+Accept: application/json
+
+> {%
+    client.test("[negative] Absent customer or disabled operation GET legacy-customers/{id}", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation GET legacy-customers/{id}");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation GET legacy-customers/{id}");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation DELETE legacy-customers/{id}
+DELETE {{base}}/api/admin/legacy-customers/00000000-0000-7000-8000-000000000066
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation DELETE legacy-customers/{id}", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation DELETE legacy-customers/{id}");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation DELETE legacy-customers/{id}");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation PATCH legacy-customers/{id}
+PATCH {{base}}/api/admin/legacy-customers/00000000-0000-7000-8000-000000000066
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation PATCH legacy-customers/{id}", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation PATCH legacy-customers/{id}");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation PATCH legacy-customers/{id}");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST legacy-customers/{id}/deactivate
+POST {{base}}/api/admin/legacy-customers/00000000-0000-7000-8000-000000000066/deactivate
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST legacy-customers/{id}/deactivate", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST legacy-customers/{id}/deactivate");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST legacy-customers/{id}/deactivate");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation GET legacy-customers/{id}/export
+GET {{base}}/api/admin/legacy-customers/00000000-0000-7000-8000-000000000066/export
+Accept: application/json
+
+> {%
+    client.test("[negative] Absent customer or disabled operation GET legacy-customers/{id}/export", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation GET legacy-customers/{id}/export");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation GET legacy-customers/{id}/export");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST legacy-customers/{id}/invite
+POST {{base}}/api/admin/legacy-customers/00000000-0000-7000-8000-000000000066/invite
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST legacy-customers/{id}/invite", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST legacy-customers/{id}/invite");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST legacy-customers/{id}/invite");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST legacy-customers/{id}/reactivate
+POST {{base}}/api/admin/legacy-customers/00000000-0000-7000-8000-000000000066/reactivate
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST legacy-customers/{id}/reactivate", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST legacy-customers/{id}/reactivate");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST legacy-customers/{id}/reactivate");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST legacy-customers/{id}/restore
+POST {{base}}/api/admin/legacy-customers/00000000-0000-7000-8000-000000000066/restore
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST legacy-customers/{id}/restore", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST legacy-customers/{id}/restore");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST legacy-customers/{id}/restore");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST legacy-customers/{id}/trash
+POST {{base}}/api/admin/legacy-customers/00000000-0000-7000-8000-000000000066/trash
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST legacy-customers/{id}/trash", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST legacy-customers/{id}/trash");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST legacy-customers/{id}/trash");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST legacy-customers/bulk/deactivate
+POST {{base}}/api/admin/legacy-customers/bulk/deactivate
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"items":[{"id":"00000000-0000-7000-8000-000000000066","version":1}]}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST legacy-customers/bulk/deactivate", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST legacy-customers/bulk/deactivate");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST legacy-customers/bulk/deactivate");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Missing item reported by POST legacy-customers/bulk/delete
+POST {{base}}/api/admin/legacy-customers/bulk/delete
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"items":[{"id":"00000000-0000-7000-8000-000000000066","version":1}]}
+
+> {%
+    client.test("[smoke] Missing item reported by POST legacy-customers/bulk/delete", () => {
+        try {
+            client.assert(response.status === 200 && response.body.results.length === 1 && response.body.results[0].status === "failed" && response.body.results[0].code === "not_found");
+            client.log("HTTP-CHECK PASS [smoke] Missing item reported by POST legacy-customers/bulk/delete");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Missing item reported by POST legacy-customers/bulk/delete");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST legacy-customers/bulk/reactivate
+POST {{base}}/api/admin/legacy-customers/bulk/reactivate
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"items":[{"id":"00000000-0000-7000-8000-000000000066","version":1}]}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST legacy-customers/bulk/reactivate", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST legacy-customers/bulk/reactivate");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST legacy-customers/bulk/reactivate");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST legacy-customers/bulk/restore
+POST {{base}}/api/admin/legacy-customers/bulk/restore
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"items":[{"id":"00000000-0000-7000-8000-000000000066","version":1}]}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST legacy-customers/bulk/restore", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST legacy-customers/bulk/restore");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST legacy-customers/bulk/restore");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Missing item reported by POST legacy-customers/bulk/trash
+POST {{base}}/api/admin/legacy-customers/bulk/trash
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"items":[{"id":"00000000-0000-7000-8000-000000000066","version":1}]}
+
+> {%
+    client.test("[smoke] Missing item reported by POST legacy-customers/bulk/trash", () => {
+        try {
+            client.assert(response.status === 200 && response.body.results.length === 1 && response.body.results[0].status === "failed" && response.body.results[0].code === "not_found");
+            client.log("HTTP-CHECK PASS [smoke] Missing item reported by POST legacy-customers/bulk/trash");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Missing item reported by POST legacy-customers/bulk/trash");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation GET customer-records/{id}/export
+GET {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/export?version=1&scope=person
+Accept: application/json
+
+> {%
+    client.test("[negative] Absent customer or disabled operation GET customer-records/{id}/export", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation GET customer-records/{id}/export");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation GET customer-records/{id}/export");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Bounded directory GET customer-records
+GET {{base}}/api/admin/customer-records
+Accept: application/json
+
+> {%
+    client.test("[smoke] Bounded directory GET customer-records", () => {
+        try {
+            client.assert(response.status === 200 && response.body.customerArea === false && response.body.items.length <= response.body.size);
+            client.log("HTTP-CHECK PASS [smoke] Bounded directory GET customer-records");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Bounded directory GET customer-records");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST customer-records
+POST {{base}}/api/admin/customer-records
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST customer-records", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST customer-records");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST customer-records");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation GET customer-records/{id}
+GET {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066
+Accept: application/json
+
+> {%
+    client.test("[negative] Absent customer or disabled operation GET customer-records/{id}", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation GET customer-records/{id}");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation GET customer-records/{id}");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation DELETE customer-records/{id}
+DELETE {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation DELETE customer-records/{id}", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation DELETE customer-records/{id}");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation DELETE customer-records/{id}");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation PATCH customer-records/{id}
+PATCH {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation PATCH customer-records/{id}", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation PATCH customer-records/{id}");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation PATCH customer-records/{id}");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation DELETE customer-records/{id}/persons/{personId}
+DELETE {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/persons/00000000-0000-7000-8000-000000000067
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation DELETE customer-records/{id}/persons/{personId}", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation DELETE customer-records/{id}/persons/{personId}");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation DELETE customer-records/{id}/persons/{personId}");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST customer-records/{id}/restore
+POST {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/restore
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST customer-records/{id}/restore", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST customer-records/{id}/restore");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST customer-records/{id}/restore");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST customer-records/{id}/number
+POST {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/number
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1,"customerNumber":"INV-42"}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST customer-records/{id}/number", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST customer-records/{id}/number");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST customer-records/{id}/number");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST legacy-customers/{id}/number
+POST {{base}}/api/admin/legacy-customers/00000000-0000-7000-8000-000000000066/number
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1,"customerNumber":"INV-42"}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST legacy-customers/{id}/number", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST legacy-customers/{id}/number");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST legacy-customers/{id}/number");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST customer-records/{id}/trash
+POST {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/trash
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST customer-records/{id}/trash", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST customer-records/{id}/trash");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST customer-records/{id}/trash");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation GET customer-records/{id}/addresses
+GET {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/addresses
+Accept: application/json
+
+> {%
+    client.test("[negative] Absent customer or disabled operation GET customer-records/{id}/addresses", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation GET customer-records/{id}/addresses");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation GET customer-records/{id}/addresses");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST customer-records/{id}/addresses
+POST {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/addresses
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST customer-records/{id}/addresses", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST customer-records/{id}/addresses");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST customer-records/{id}/addresses");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation DELETE customer-records/{id}/addresses/{addressId}
+DELETE {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/addresses/00000000-0000-7000-8000-000000000067
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation DELETE customer-records/{id}/addresses/{addressId}", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation DELETE customer-records/{id}/addresses/{addressId}");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation DELETE customer-records/{id}/addresses/{addressId}");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation PATCH customer-records/{id}/addresses/{addressId}
+PATCH {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/addresses/00000000-0000-7000-8000-000000000067
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation PATCH customer-records/{id}/addresses/{addressId}", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation PATCH customer-records/{id}/addresses/{addressId}");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation PATCH customer-records/{id}/addresses/{addressId}");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST customer-records/{id}/addresses/{addressId}/default
+POST {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/addresses/00000000-0000-7000-8000-000000000067/default
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST customer-records/{id}/addresses/{addressId}/default", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST customer-records/{id}/addresses/{addressId}/default");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST customer-records/{id}/addresses/{addressId}/default");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Missing item reported by POST customer-records/bulk/delete
+POST {{base}}/api/admin/customer-records/bulk/delete
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"items":[{"id":"00000000-0000-7000-8000-000000000066","version":1}]}
+
+> {%
+    client.test("[smoke] Missing item reported by POST customer-records/bulk/delete", () => {
+        try {
+            client.assert(response.status === 200 && response.body.results.length === 1 && response.body.results[0].status === "failed" && response.body.results[0].code === "not_found");
+            client.log("HTTP-CHECK PASS [smoke] Missing item reported by POST customer-records/bulk/delete");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Missing item reported by POST customer-records/bulk/delete");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST customer-records/bulk/restore
+POST {{base}}/api/admin/customer-records/bulk/restore
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"items":[{"id":"00000000-0000-7000-8000-000000000066","version":1}]}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST customer-records/bulk/restore", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST customer-records/bulk/restore");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST customer-records/bulk/restore");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Missing item reported by POST customer-records/bulk/trash
+POST {{base}}/api/admin/customer-records/bulk/trash
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"items":[{"id":"00000000-0000-7000-8000-000000000066","version":1}]}
+
+> {%
+    client.test("[smoke] Missing item reported by POST customer-records/bulk/trash", () => {
+        try {
+            client.assert(response.status === 200 && response.body.results.length === 1 && response.body.results[0].status === "failed" && response.body.results[0].code === "not_found");
+            client.log("HTTP-CHECK PASS [smoke] Missing item reported by POST customer-records/bulk/trash");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Missing item reported by POST customer-records/bulk/trash");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation GET customer-records/{id}/contacts
+GET {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/contacts
+Accept: application/json
+
+> {%
+    client.test("[negative] Absent customer or disabled operation GET customer-records/{id}/contacts", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation GET customer-records/{id}/contacts");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation GET customer-records/{id}/contacts");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST customer-records/{id}/contacts
+POST {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/contacts
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST customer-records/{id}/contacts", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST customer-records/{id}/contacts");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST customer-records/{id}/contacts");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation DELETE customer-records/{id}/contacts/{contactId}
+DELETE {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/contacts/00000000-0000-7000-8000-000000000067
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation DELETE customer-records/{id}/contacts/{contactId}", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation DELETE customer-records/{id}/contacts/{contactId}");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation DELETE customer-records/{id}/contacts/{contactId}");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation PATCH customer-records/{id}/contacts/{contactId}
+PATCH {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/contacts/00000000-0000-7000-8000-000000000067
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation PATCH customer-records/{id}/contacts/{contactId}", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation PATCH customer-records/{id}/contacts/{contactId}");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation PATCH customer-records/{id}/contacts/{contactId}");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation GET customer-records/for-record/{kind}/{id}
+GET {{base}}/api/admin/customer-records/for-record/comment/00000000-0000-7000-8000-000000000066
+Accept: application/json
+
+> {%
+    client.test("[negative] Absent customer or disabled operation GET customer-records/for-record/{kind}/{id}", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation GET customer-records/for-record/{kind}/{id}");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation GET customer-records/for-record/{kind}/{id}");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation GET customer-records/{id}/related
+GET {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/related
+Accept: application/json
+
+> {%
+    client.test("[negative] Absent customer or disabled operation GET customer-records/{id}/related", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation GET customer-records/{id}/related");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation GET customer-records/{id}/related");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation GET customer-records/{id}/persons
+GET {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/persons
+Accept: application/json
+
+> {%
+    client.test("[negative] Absent customer or disabled operation GET customer-records/{id}/persons", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation GET customer-records/{id}/persons");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation GET customer-records/{id}/persons");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation GET customer-records/{id}/persons/{personId}/export
+GET {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/persons/00000000-0000-7000-8000-000000000067/export?version=1&scope=contact_person
+Accept: application/json
+
+> {%
+    client.test("[negative] Absent customer or disabled operation GET customer-records/{id}/persons/{personId}/export", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation GET customer-records/{id}/persons/{personId}/export");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation GET customer-records/{id}/persons/{personId}/export");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation GET customer-records/{id}/persons/{personId}/mentions
+GET {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/persons/00000000-0000-7000-8000-000000000067/mentions
+Accept: application/json
+
+> {%
+    client.test("[negative] Absent customer or disabled operation GET customer-records/{id}/persons/{personId}/mentions", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation GET customer-records/{id}/persons/{personId}/mentions");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation GET customer-records/{id}/persons/{personId}/mentions");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST customer-records/{id}/persons
+POST {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/persons
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1,"lastName":"Example"}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST customer-records/{id}/persons", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST customer-records/{id}/persons");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST customer-records/{id}/persons");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation PATCH customer-records/{id}/persons/{personId}
+PATCH {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/persons/00000000-0000-7000-8000-000000000067
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1,"lastName":"Example"}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation PATCH customer-records/{id}/persons/{personId}", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation PATCH customer-records/{id}/persons/{personId}");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation PATCH customer-records/{id}/persons/{personId}");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent customer or disabled operation POST customer-records/{id}/persons/{personId}/main
+POST {{base}}/api/admin/customer-records/00000000-0000-7000-8000-000000000066/persons/00000000-0000-7000-8000-000000000067/main
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"version":1}
+
+> {%
+    client.test("[negative] Absent customer or disabled operation POST customer-records/{id}/persons/{personId}/main", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Absent customer or disabled operation POST customer-records/{id}/persons/{personId}/main");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Absent customer or disabled operation POST customer-records/{id}/persons/{personId}/main");
+            throw error;
+        }
+    });
+%}

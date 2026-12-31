@@ -1,0 +1,66 @@
+# macOS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Environments and secrets: every .env variant including backups like .env.20261025-110721; only the template is versioned
+.env
+.archive/
+.env.*
+!.env.dist
+# Symfony's own environment files in backend/ are versioned (defaults only, no secrets); backend/.env.local* stays ignored
+!/backend/.env
+!/backend/.env.dev
+!/backend/.env.test
+
+# Private local QA accounts and backups; only the empty schema template is versioned.
+/.accounts*
+!/.accounts.dist.json
+
+# Docker development data (bind mounts), only .gitkeep stays
+docker-data/*
+!docker-data/**/.gitkeep
+
+# Logs
+*.log
+
+# Tool caches
+.cache/
+
+# Agent log and retrospectives: kept in the working copy for lookup (AI_LOG_DIR=ai-log; hooks write every prompt and answer), never versioned
+ai-log
+docs/retro/*
+!docs/retro/_template.md
+
+# Agent configuration stays local; shared defaults live under .agents/templates/
+.claude/
+.codex/
+
+# The global ~/.gitignore ignores agents.md and claude.md; macOS compares file names case-insensitively
+!AGENTS.md
+!CLAUDE.md
+
+# Native development process records and private logs
+/var/
+# Local credentials of the API collection (template: http-client.private.env.json.dist)
+docs/api/http/http-client.private.env.json
+
+# Private list of forbidden customer names, one regex per line (bin/check/customer-names.sh)
+/.customer-names.local
+# Private list of names that must not reach the public repository (bin/public-export.sh)
+/.public-names.local
+/.work-lock
+/.security-audit.local
+backend/config/project/content-v4.yaml
+
+# Temporary directories of tests and tools that landed in the root when the process's temporary directory was the working
+# copy (#1895); a second net next to bin/check/tree-shape.sh. Root-anchored, so a real directory of that name elsewhere stays visible.
+/brand-??????/
+/license-check-??????/
+/tokens-??????/
+/tokens-check-??????/
+/delivery-check-??????/
+/fonts-??????/
+/playwright-transform-cache-*/
+__pycache__/

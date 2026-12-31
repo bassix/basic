@@ -1,0 +1,22 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    Iemand met een account bij {{ branding.siteName }} wil dit e-mailadres voortaan voor dat account
+    gebruiken. Dit bericht bevestigt geen registratie.
+  {%- endblock %}
+  {% endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    Hebt u deze wijziging niet aangevraagd, dan kunt u dit bericht negeren: er verandert niets en
+    het account houdt zijn huidige adres.
+  {%- endblock %}
+  {% endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    Hebt u de wijziging wel aangevraagd, bevestig deze dan via de onderstaande link; de link werkt
+    één keer en verloopt op {{ fields.expiresAt }}.
+  {%- endblock %}
+  {% endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'E-mailwijziging bevestigen'} %}
+{% endblock %}

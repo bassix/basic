@@ -1,0 +1,13 @@
+@reference "#basic.css";
+
+:host {
+  @apply block pb-(--bx-layout-section-gap-mobile) md:pb-(--bx-layout-section-gap);
+
+  h1:focus:not(:focus-visible) {
+    @apply scroll-mt-header-offset outline-none;
+  }
+
+  h1:focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
+}

@@ -1,0 +1,27 @@
+@reference "#basic.css";
+
+:host,
+ul,
+form {
+  @apply flex min-w-0 flex-col gap-4;
+}
+
+.fields {
+  @apply grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2;
+}
+
+.full {
+  @apply col-span-full;
+}
+
+bx-form-field {
+  @apply min-w-0 scroll-mt-header-offset scroll-mb-32;
+}
+
+form {
+  @apply pb-4;
+}
+
+li {
+  @apply min-w-0 wrap-anywhere;
+}

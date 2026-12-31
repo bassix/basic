@@ -1,0 +1,5 @@
+# Historical public addresses
+
+Renaming a published Page, listing, addressed Group or post retains its old localized addresses. Structure moves retain every affected published descendant path. `GET /api/pages/{locale}/{path}` returns an allowlisted empty projection with `redirectTo` pointing directly to the current published path; the website answers 301, including without JavaScript. Historical post API slugs answer 301 to `/api/blog/posts/{locale}/{currentSlug}`. Current owners, including drafts, take precedence; taking an address releases another object's alias. Sitemaps contain current addresses only.
+
+Only formerly public addresses become history. Trashed or permanently deleted owners answer 410 with `Cache-Control: no-store`; draft-only, withdrawn and unknown addresses answer 404. Restoring content creates drafts and does not reactivate an address. History is written in the existing fenced route/content transaction, survives permanent deletion, and has no automatic expiry. The three engine migrations add `public_address`; historical addresses already lost before this deployment cannot be reconstructed. No redirect-management screen is added.

@@ -1,0 +1,41 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-3;
+
+  h2 {
+    @apply mt-2 text-title text-heading;
+  }
+
+  p {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .module {
+    @apply inline-flex items-center gap-2 text-label;
+  }
+
+  .destination {
+    @apply flex flex-wrap items-baseline gap-x-2 gap-y-1;
+  }
+
+  .tiles {
+    @apply grid gap-3 md:grid-cols-2 xl:grid-cols-3;
+
+    a {
+      @apply flex items-start gap-3 rounded-md border border-outline-variant bg-surface p-4 text-on-surface hover:bg-surface-container-low;
+    }
+
+    div {
+      @apply flex min-w-0 flex-1 flex-col items-start gap-1 wrap-anywhere;
+    }
+
+    h3 {
+      @apply text-label;
+    }
+
+    bx-icon:last-child {
+      @apply self-center;
+    }
+  }
+}

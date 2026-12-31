@@ -1,0 +1,45 @@
+{
+ "backend": "sd.cpp vulkan",
+ "format": "jpeg",
+ "height": 896,
+ "max_bytes": 2000000,
+ "model": "Z-Image-Turbo (z_image_turbo-Q8_0.gguf), text encoder Qwen3-4B-Instruct-2507-Q8_0",
+ "name": "version-3-11",
+ "prompt": "seen from slightly above, the hand of an adult holding one blank cream index card by its upper edge and filing it between the other cards of a long open wooden card index box filled with upright blank cream index cards and plain blank tab dividers, exactly one bright orange tab divider standing among them being the only coloured object, the box standing on a tidy light wooden desk in a small bright workshop office, only one hand and a wrist with a plain light grey sleeve are visible, natural fingers, behind it softly out of focus a workbench and a shelf by a window, all cards empty without any writing, no labels, no logos, no text, no face, photorealistic industrial still life photograph, crisp focus, clean uncluttered composition, soft daylight from the side, neutral light grey tones with a small orange accent, shot on a full-frame camera, 50mm lens, high detail",
+ "quality": 90,
+ "quantize": 8,
+ "seed": 26123012,
+ "steps": 9,
+ "tool": "stable-diffusion.cpp",
+ "tool_version": "not recorded: neither the manifest of the order nor the notes in the delivered file name the container image",
+ "width": 1600,
+ "metadata": {
+  "title": {
+   "de": "Hand an einem Karteikasten aus Holz",
+   "en": "Hand at a wooden card index box",
+   "pl": "Dłoń nad drewnianą skrzynką kartotekową",
+   "fr": "Main au-dessus d’une boîte à fiches en bois",
+   "es": "Mano sobre un fichero de madera",
+   "nl": "Hand boven een houten kaartenbak",
+   "it": "Mano sopra uno schedario di legno"
+  },
+  "alt": {
+   "de": "Eine Hand hält eine leere Karteikarte über einem langen Karteikasten aus Holz voller heller Karten. Zwischen den Karten steckt eine einzelne orangefarbene Trennkarte.",
+   "en": "A hand holds a blank index card above a long wooden card index box full of pale cards. A single orange divider stands among them.",
+   "pl": "Dłoń trzyma czystą kartę nad długą drewnianą skrzynką kartotekową pełną jasnych kart. Między nimi tkwi jedna pomarańczowa przekładka.",
+   "fr": "Une main tient une fiche vierge au-dessus d’une longue boîte à fiches en bois, remplie de fiches claires. Un seul intercalaire orange se trouve parmi elles.",
+   "es": "Una mano sostiene una ficha en blanco sobre un fichero largo de madera, lleno de fichas claras. Entre ellas hay un solo separador naranja.",
+   "nl": "Een hand houdt een onbeschreven kaartje boven een lange houten kaartenbak vol lichte kaartjes. Daartussen staat één oranje tabkaart.",
+   "it": "Una mano tiene una scheda bianca sopra un lungo schedario di legno, pieno di schede chiare. Tra queste c’è un solo divisorio arancione."
+  },
+  "caption": {
+   "de": "Seit Version 3.11 führt die Verwaltung Kunden auch ohne Konto auf der Website.",
+   "en": "Since version 3.11 the admin area keeps customer records, with or without an account on the website.",
+   "pl": "Od wersji 3.11 panel administracyjny prowadzi kartotekę klientów, także tych bez konta w witrynie.",
+   "fr": "Depuis la version 3.11, l’administration gère aussi les clients qui n’ont pas de compte sur le site.",
+   "es": "Desde la versión 3.11, la administración gestiona también a los clientes sin cuenta en el sitio web.",
+   "nl": "Sinds versie 3.11 houdt de beheeromgeving ook klanten bij zonder account op de website.",
+   "it": "Dalla versione 3.11 l’amministrazione gestisce anche i clienti senza un account sul sito."
+  }
+ }
+}

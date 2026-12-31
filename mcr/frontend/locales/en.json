@@ -1,0 +1,48 @@
+{
+  "title": "Control room",
+  "nav": { "start": "Start" },
+  "start": { "heading": "Control room" },
+  "dashboard": {
+    "tokens": {
+      "fresh": "fresh",
+      "processed": "processed (with cache)",
+      "explanation": "Fresh: uncached input + output + cache write. Processed (with cache): fresh + cached input read."
+    }
+  },
+  "services": {
+    "loading": "Checking the services …",
+    "error": "The service list could not be loaded. Is the control-room server running?",
+    "open": "Open",
+    "groups": {
+      "stack": "Stack",
+      "repository": "Repository",
+      "models": "Models",
+      "controlRoom": "Control room",
+      "project": "Project"
+    },
+    "health": { "up": "Up", "down": "Down", "unknown": "Not checked" },
+    "labels": {
+      "website": "Website",
+      "admin": "Admin",
+      "styleGuide": "Style guide",
+      "mail": "Mail catcher",
+      "adminer": "Adminer",
+      "phpmyadmin": "phpMyAdmin",
+      "dozzle": "Dozzle",
+      "giteaRepository": "Repository",
+      "giteaIssues": "Issues",
+      "giteaPulls": "Pull requests",
+      "giteaActions": "Actions",
+      "giteaMilestones": "Milestones",
+      "releaseIssue": "Current release",
+      "openWebui": "Open WebUI",
+      "ollama": "Ollama",
+      "mcrApi": "Control-room API",
+      "mcrLegacy": "Control room (classic views)",
+      "plan": "Plan",
+      "docs": "Documentation",
+      "snapshot": "Snapshot",
+      "releaseLadder": "Release ladder"
+    }
+  }
+}

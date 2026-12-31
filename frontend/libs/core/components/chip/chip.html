@@ -1,0 +1,32 @@
+@if (href(); as href) {
+  <a
+    class="chip"
+    [routerLink]="href"
+    [attr.aria-current]="current() ? 'page' : null"
+    [attr.aria-label]="
+      count() === null ? null : ('chip.count' | transloco: { name: label(), count: count() })
+    "
+  >
+    <ng-container [ngTemplateOutlet]="text" />
+  </a>
+} @else {
+  <span class="chip" [class.current]="current()">
+    <ng-container [ngTemplateOutlet]="text" />
+    @if (removable()) {
+      <button
+        class="remove"
+        type="button"
+        [attr.aria-label]="'chip.remove' | transloco: { label: label() }"
+        (click)="removed.emit()"
+      >
+        <bx-icon name="close" />
+      </button>
+    }
+  </span>
+}
+<ng-template #text>
+  <span class="label" [title]="label()">{{ label() }}</span>
+  @if (count() !== null) {
+    <span class="count" aria-hidden="true">{{ count() }}</span>
+  }
+</ng-template>

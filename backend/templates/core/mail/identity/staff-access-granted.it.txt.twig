@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Ora ha accesso all’amministrazione – {{ branding.siteName }}{% endblock %}
+{% block content %}Un amministratore ha dato al Suo account su {{ branding.siteName }} accesso all’amministrazione.
+
+Aprire l’amministrazione: {{ fields.link }}
+
+Acceda di nuovo sui Suoi dispositivi. Se non se lo aspettava, contatti subito {{ branding.siteName }}.
+{% endblock %}

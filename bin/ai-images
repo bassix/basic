@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Render the planned site imagery with mflux (default) or Ollama's image model (x/z-image-turbo). No agent decides anything (#946).
+
+    bin/ai-images --list                       plan and state of every entry
+    bin/ai-images                              render what is missing or unusable
+    bin/ai-images --force hero-studio          redo one (or several) images; --all redoes every one
+    bin/ai-images --dry-run                    print the final prompts only
+
+Inputs (inside the repository only): a plan {"images": [{"name", "subject", "width", "height"}]} and a brief with the
+fenced blocks under "## STYLE SUFFIX" and "## NEGATIVE PROMPT". Output: <out>/<name>.<ext> and <out>/<name>.<ext>.json,
+web-ready (at most 2 MB, binary rule). Runs under the Ollama lock; resident models are unloaded first (unified memory),
+the image model last.
+
+The default backend is mflux (.cache/mflux/.venv, Z-Image-Turbo, about 67 s and 26 GB per image). Use --backend ollama
+to keep the Ollama path. --format jpeg|webp, --quality and --max-bytes control the output format and size; default
+limit is 2 MB.
+"""
+import argparse
+import base64
+import hashlib
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+sys.dont_write_bytecode = True  # no __pycache__ in bin/
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
+import ollama_client as oc  # noqa: E402
+
+if __name__ == "__main__":
+    oc.check()
+
+MODEL = os.environ.get("AI_IMAGES_MODEL", "x/z-image-turbo")
+STEPS = int(os.environ.get("AI_IMAGES_STEPS", "9"))
+MAX_BYTES = 2_000_000
+IMAGES = "fixtures/demo/images"
+BACKEND = os.environ.get("AI_IMAGES_BACKEND", "mflux")
+
+
+def fenced_block_after(heading, text):
+    """First fenced block under '## <heading>': the model-facing strings live in fences, the prose around is free."""
+    m = re.search(rf"^##\s+{re.escape(heading)}\s*$.*?^```[^\n]*\n(.*?)^```", text, re.M | re.S)
+    return " ".join(m.group(1).split()) if m else ""
+
+
+def slug(value):
+    return re.sub(r"-{2,}", "-", re.sub(r"[^a-z0-9-]+", "-", str(value).lower())).strip("-") or "image"
+
+
+def load_plan(path):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as err:
+        oc.die(f"plan {path} unreadable: {err}")
+    images = data.get("images") if isinstance(data, dict) else data
+    if not isinstance(images, list) or not images or not all(isinstance(e, dict) and e.get("name") for e in images):
+        oc.die(f'{path}: expected {{"images": [{{"name", "subject", "width", "height"}}, ...]}}')
+    for entry in images:
+        entry["name"] = slug(entry["name"])
+    return images
+
+
+def load_brief(path):
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as err:
+        oc.die(f"brief {path} unreadable: {err}")
+    style, negative = fenced_block_after("STYLE SUFFIX", text), fenced_block_after("NEGATIVE PROMPT", text)
+    if not style:
+        oc.die(f"{path.name}: no fenced block under '## STYLE SUFFIX'")
+    return style, negative
+
+
+def snap(width, height, max_edge):
+    """Keep the aspect ratio, longest edge at most max_edge, both sides multiples of 16 (what the model accepts)."""
+    width, height = int(width or 1024), int(height or 1024)
+    scale = min(1.0, max_edge / max(width, height))
+    return max(256, round(width * scale / 16) * 16), max(256, round(height * scale / 16) * 16)
+
+
+def seed_for(entry):
+    return int(hashlib.sha256(entry["name"].encode()).hexdigest()[:8], 16)
+
+
+def prompt_for(entry, style, negative):
+    prompt = f"{entry.get('subject') or ''}".strip()
+    prompt = f"{prompt}, {style}" if style else prompt
+    return f"{prompt}. Avoid: {negative}" if negative else prompt  # the model has no negative-prompt input
+
+
+def mflux_version():
+    root = Path(mflux_bin()).resolve().parent.parent
+    for dist_info in sorted(root.glob("lib/python*/site-packages/mflux-*.dist-info")):
+        name = dist_info.name
+        start = name.find("mflux-")
+        end = name.find(".dist-info")
+        if start != -1 and end != -1 and end > start:
+            return name[start + 6:end]
+    return "unknown"
+
+
+def degenerate(data):
+    """None when the image looks usable; else the reason (blank, black or undecodable renders are not kept)."""
+    from PIL import Image, ImageStat
+    try:
+        with Image.open(io.BytesIO(data)) as img:
+            img.load()
+            stat = ImageStat.Stat(img.convert("RGB"))
+    except Exception as err:  # noqa: BLE001 - any decode failure means the render is unusable
+        return f"unreadable ({err.__class__.__name__})"
+    if max(stat.stddev) < 4.0:
+        return "near-uniform (blank render)"
+    return "almost black" if sum(stat.mean) / 3 < 6.0 else None
+
+
+def metadata(entry, style, negative, max_edge, backend, fmt="webp", quality=None, limit=MAX_BYTES):
+    width, height = snap(entry.get("width"), entry.get("height"), max_edge)
+    return {
+        "backend": backend,
+        "format": fmt,
+        "quality": quality,
+        "max_bytes": limit,
+        "height": height,
+        "model": "Tongyi-MAI/Z-Image-Turbo" if backend == "mflux" else MODEL,
+        "name": entry["name"],
+        "prompt": prompt_for(entry, style, negative),
+        "quantize": 8 if backend == "mflux" else None,
+        "seed": seed_for(entry),
+        "steps": STEPS,
+        "tool": "mflux" if backend == "mflux" else "ollama",
+        "tool_version": mflux_version() if backend == "mflux" else "ollama",
+        "width": width,
+    }
+
+
+def encode(data, fmt="webp", quality=None, limit=MAX_BYTES):
+    """Encode image data as WebP or JPEG under a size limit."""
+    from PIL import Image
+    fmt = fmt.lower()
+    if fmt not in ("webp", "jpeg"):
+        raise ValueError(f"unsupported format: {fmt}")
+    img = Image.open(io.BytesIO(data)).convert("RGB")
+    if quality is None:
+        ladder = [88, 80, 72, 60, 50]
+    else:
+        ladder = [quality] + [q for q in (80, 72, 60, 50) if q < quality]
+    for _ in range(4):
+        for q in ladder:
+            buf = io.BytesIO()
+            if fmt == "webp":
+                img.save(buf, "WEBP", quality=q)
+            else:
+                img.save(buf, "JPEG", quality=q, optimize=True)
+            if buf.tell() <= limit:
+                return buf.getvalue()
+        img = img.resize((int(img.width * 0.8), int(img.height * 0.8)))
+    oc.die(f"image does not fit into {limit} bytes even after shrinking")
+
+
+def to_webp(data, limit=MAX_BYTES):
+    return encode(data, "webp", None, limit)
+
+
+def extension(fmt):
+    return "webp" if fmt == "webp" else "jpg"
+
+
+def needs_render(path):
+    if not path.exists():
+        return True
+    try:
+        return degenerate(path.read_bytes()) is not None
+    except OSError:
+        return True
+
+
+def mflux_bin():
+    return os.environ.get("AI_MFLUX_BIN", str(oc.main_root() / ".cache/mflux/.venv/bin/mflux-generate-z-image-turbo"))
+
+
+def render_mflux(entry, style, negative, max_edge, fmt="webp", quality=None, limit=MAX_BYTES):
+    width, height = snap(entry.get("width"), entry.get("height"), max_edge)
+    seed = seed_for(entry)
+    prompt = prompt_for(entry, style, negative)
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp_png = Path(tmpdir) / "out.png"
+        cmd = [mflux_bin(), "-q", "8", "--steps", str(STEPS), "--seed", str(seed),
+               "--width", str(width), "--height", str(height), "--prompt", prompt, "--output", str(tmp_png)]
+        try:
+            oc.check()
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
+        except (OSError, subprocess.TimeoutExpired) as err:
+            oc.die(f"{entry['name']}: mflux not run ({err.__class__.__name__}: {mflux_bin()})")
+        if proc.returncode != 0:
+            oc.die(f"{entry['name']}: mflux failed ({proc.stderr.strip()[-200:]})")
+        if not tmp_png.exists():
+            oc.die(f"{entry['name']}: mflux wrote no image")
+        raw = tmp_png.read_bytes()
+        bad = degenerate(raw)
+        if bad:
+            oc.die(f"{entry['name']}: render refused, {bad}")
+        return encode(raw, fmt, quality, limit)
+
+
+def render(entry, style, negative, max_edge, backend="mflux", fmt="webp", quality=None, limit=MAX_BYTES):
+    if backend == "mflux":
+        return render_mflux(entry, style, negative, max_edge, fmt, quality, limit)
+    # Ollama backend
+    width, height = snap(entry.get("width"), entry.get("height"), max_edge)
+    seed = seed_for(entry)
+    body = {"model": MODEL, "prompt": prompt_for(entry, style, negative), "width": width, "height": height,
+            "steps": STEPS, "options": {"seed": seed}, "stream": False}
+    answer = oc.call("/api/generate", body, timeout=1800)
+    if not answer.get("image"):
+        oc.die(f"{entry['name']}: no image in the answer ({answer.get('error') or 'empty response'})")
+    raw = base64.b64decode(answer["image"])
+    bad = degenerate(raw)
+    if bad:
+        oc.die(f"{entry['name']}: render refused, {bad}")
+    return encode(raw, fmt, quality, limit)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--plan", default=f"{IMAGES}/plan.json")
+    ap.add_argument("--brief", default=f"{IMAGES}/brief.md")
+    ap.add_argument("--out", default=IMAGES)
+    ap.add_argument("--list", action="store_true", dest="listing")
+    ap.add_argument("--force", nargs="+", metavar="NAME")
+    ap.add_argument("--all", action="store_true", help="redo every planned image")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--keep-models", action="store_true", help="do not unload resident models first")
+    ap.add_argument("--max-edge", type=int, default=1024)
+    ap.add_argument("--backend", choices=["mflux", "ollama"], default=BACKEND, help="rendering backend")
+    ap.add_argument("--format", choices=["webp", "jpeg"], default="webp")
+    ap.add_argument("--quality", type=int, default=None)
+    ap.add_argument("--max-bytes", type=int, default=MAX_BYTES)
+    args = ap.parse_args(argv)
+
+    if args.quality is not None and not (1 <= args.quality <= 95):
+        oc.die(f"--quality must be between 1 and 95, got {args.quality}")
+    if args.max_bytes < 10000:
+        oc.die(f"--max-bytes must be at least 10000, got {args.max_bytes}")
+
+    plan, brief, out = (oc.inside_repo(p) for p in (args.plan, args.brief, args.out))
+    images = load_plan(plan)
+    by_name = {e["name"]: e for e in images}
+    ext = extension(args.format)
+    if args.listing:
+        for e in images:
+            state = "missing/unusable" if needs_render(out / f"{e['name']}.{ext}") else "rendered"
+            print(f"{e['name']:24} {state:17} {'x'.join(map(str, snap(e.get('width'), e.get('height'), args.max_edge)))}  "
+                  f"{str(e.get('subject', ''))[:56]}")
+        return 0
+    if args.force:
+        unknown = [slug(n) for n in args.force if slug(n) not in by_name]
+        if unknown:
+            oc.die(f"unknown image(s): {', '.join(unknown)}. Known: {', '.join(sorted(by_name))}")
+        targets = [by_name[slug(n)] for n in args.force]
+    else:
+        targets = images if args.all else [e for e in images if needs_render(out / f"{e['name']}.{ext}")]
+    if not targets:
+        print("Every planned image is rendered. Use --force NAME or --all to redo.")
+        return 0
+    style, negative = load_brief(brief)
+    if args.dry_run:
+        for e in targets:
+            print(f"{e['name']} {'x'.join(map(str, snap(e.get('width'), e.get('height'), args.max_edge)))}: "
+                  f"{prompt_for(e, style, negative)}")
+        return 0
+
+    out.mkdir(parents=True, exist_ok=True)
+    with oc.lock("ai-images"):
+        oc.check()
+        try:
+            if not args.keep_models:
+                try:
+                    resident = oc.resident_models()
+                except SystemExit as error:  # Ollama is not running: nothing to evict, and mflux does not need it
+                    if error.code == 7 or args.backend == "ollama":
+                        raise
+                    resident = []
+                for model in resident:
+                    oc.unload(model)
+            for e in targets:
+                started = time.time()
+                data = render(e, style, negative, args.max_edge, args.backend, args.format, args.quality, args.max_bytes)
+                image_path = out / f"{e['name']}.{ext}"
+                image_path.write_bytes(data)
+                sidecar = out / f"{e['name']}.{ext}.json"
+                sidecar.write_text(json.dumps(metadata(e, style, negative, args.max_edge, args.backend, args.format, args.quality, args.max_bytes), indent=2, sort_keys=True) + "\n", encoding="utf-8")
+                seconds = time.time() - started
+                print(f"[{e['name']}] {len(data) // 1024} KB in {seconds:.0f}s")
+                # An image model has no tokens: 0 and the duration, so the usage chart still shows the run.
+                model_name = "z-image-turbo-mflux" if args.backend == "mflux" else MODEL
+                oc.journal("ai-images", model_name, 0, 0, seconds * 1000, prompt_for(e, style, negative),
+                           f"{e['name']}.{ext}, {len(data) // 1024} KB")
+        finally:
+            if args.backend != "mflux":
+                oc.unload(MODEL)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

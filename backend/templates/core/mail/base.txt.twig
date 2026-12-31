@@ -1,0 +1,9 @@
+{#- Subject is read separately by the builder; the body uses its heading without a trailing site name. -#}
+{% set subject %}{% block subject %}{{ branding.siteName }}{% endblock %}{% endset %}
+{% set salutation %}{% block salutation %}{% include 'mail/_partials/salutation.txt.twig' %}{% endblock %}{% endset %}
+{% set content %}{% block content %}{% endblock %}{% endset %}
+{% set footerIntro %}{% block footerIntro %}{% endblock %}{% endset %}
+{% set footerBody %}{% include 'mail/_partials/footer.txt.twig' %}{% endset %}
+{{- [heading|default(''), salutation|trim, (occasion == 'contact-reply' ? content : content|trim), signature, replyNotice ?? '']|filter(part => part is not empty)|join("\n\n") -}}
+{{- "\n\n--\n" -}}
+{{- [footerIntro|trim, footerBody|trim]|filter(part => part is not empty)|join("\n\n") -}}

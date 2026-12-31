@@ -1,0 +1,177 @@
+# POST /api/admin/legal/{kind}/{locale}/drafts and PUT /api/admin/legal/revisions/{id}: create a draft of the privacy policy in English, revise it, read it back. The draft stays a draft: publishing is not reversible and is not part of the collection.
+# Needs a signed-in session of a profile with the named right (Editorial or Admin): run auth/login.http first, the HTTP client keeps the cookie.
+
+### [write] Create a draft
+POST {{base}}/api/admin/legal/privacy/en/drafts
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "title": "Privacy policy (http check)",
+  "body": "Draft written by the HTTP collection."
+}
+
+> {%
+    client.test("[write] the draft is created", () => {
+        try {
+            client.assert(response.status === 201 && response.body.state === "draft" && response.body.live === false, String(response.status));
+            client.log("HTTP-CHECK PASS [write] the draft is created");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the draft is created");
+            throw error;
+        }
+    });
+    client.global.set("legal_draft_id", response.body.id);
+    client.global.set("legal_draft_version", String(response.body.version));
+%}
+
+### [write] Read the draft back
+GET {{base}}/api/admin/legal/revisions/{{legal_draft_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the draft is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.body === "Draft written by the HTTP collection.", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the draft is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the draft is stored");
+            throw error;
+        }
+    });
+%}
+
+### [write] Revise the draft
+PUT {{base}}/api/admin/legal/revisions/{{legal_draft_id}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "title": "Privacy policy (http check)",
+  "body": "Draft revised by the HTTP collection.",
+  "expectedVersion": {{legal_draft_version}}
+}
+
+> {%
+    client.test("[write] the draft is revised", () => {
+        try {
+            client.assert(response.status === 200 && response.body.version === parseInt(client.global.get("legal_draft_version")) + 1, String(response.status));
+            client.log("HTTP-CHECK PASS [write] the draft is revised");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the draft is revised");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read the revision back
+GET {{base}}/api/admin/legal/revisions/{{legal_draft_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the revision is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.body === "Draft revised by the HTTP collection.", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the revision is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the revision is stored");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A stale expected version
+PUT {{base}}/api/admin/legal/revisions/{{legal_draft_id}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "title": "Overwrite",
+  "body": "Must not be stored.",
+  "expectedVersion": 1
+}
+
+> {%
+    client.test("[negative] a stale version is a conflict", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank" && response.body.code === "version_conflict" && response.body.currentVersion === 2, String(response.status));
+            client.log("HTTP-CHECK PASS [negative] a stale version is a conflict");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] a stale version is a conflict");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A base the editor did not see
+POST {{base}}/api/admin/legal/privacy/en/drafts
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "title": "T",
+  "body": "Based on a revision that is not live.",
+  "baseRevision": 999999
+}
+
+> {%
+    client.test("[negative] an unseen live revision is a conflict", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank" && response.body.code === "version_conflict" && response.body.currentVersion === null, String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unseen live revision is a conflict");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unseen live revision is a conflict");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A body with its own heading
+POST {{base}}/api/admin/legal/privacy/en/drafts
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "title": "T",
+  "body": "# Second heading"
+}
+
+> {%
+    client.test("[negative] a body with a heading is refused", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "validation", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] a body with a heading is refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] a body with a heading is refused");
+            throw error;
+        }
+    });
+%}
+
+### [negative] An unknown kind
+POST {{base}}/api/admin/legal/cookies/en/drafts
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "title": "T",
+  "body": "x"
+}
+
+> {%
+    client.test("[negative] an unknown kind is not found", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown kind is not found");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown kind is not found");
+            throw error;
+        }
+    });
+%}

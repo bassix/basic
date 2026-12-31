@@ -1,0 +1,28 @@
+# Development-only database web UI (adminer), added to the file list only with --with-tools.
+services:
+  adminer:
+    image: adminer:6.1.2@sha256:251295c1cd51d3889f1c42ffa4864b24eeab51f0caf395cfe5bf4726c5ec9a2a
+    container_name: ${APP_NAME:?required}_adminer
+    profiles:
+      - tools
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      ADMINER_DEFAULT_SERVER: mariadb
+    ports:
+      - 127.0.0.1:${ADMINER_PORT:-10291}:8080
+    networks:
+      - internal
+      - external
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8080/') === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

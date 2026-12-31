@@ -1,0 +1,18 @@
+{
+  "empty": "not provided",
+  "legalForm": {
+    "sole_proprietor": "Sole proprietorship",
+    "gbr": "Civil law partnership (GbR)",
+    "partg": "Partnership of professionals (PartG)",
+    "ohg": "General partnership (OHG)",
+    "kg": "Limited partnership (KG)",
+    "gmbh": "GmbH",
+    "ug": "UG (limited liability)",
+    "gmbh_co_kg": "GmbH & Co. KG",
+    "ag": "Stock corporation (AG)",
+    "se": "European company (SE)",
+    "eg": "Registered cooperative (eG)",
+    "ev": "Registered association (e. V.)",
+    "other": "Other"
+  }
+}

@@ -1,0 +1,17 @@
+@reference "#basic.css";
+
+:host {
+  @apply inline-flex;
+
+  .link {
+    @apply inline-flex min-h-button-sm flex-1 items-center justify-center rounded-md border border-outline px-button-sm-x text-dense-label text-primary no-underline;
+
+    &:hover {
+      @apply bg-admin-hover;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+}

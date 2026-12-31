@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Contact\Domain\ContactReply" table="contact_reply" read-only="true">
+        <indexes>
+            <index name="idx_contact_reply_parent" columns="contact_id,order_key"/>
+        </indexes>
+        <unique-constraints>
+            <unique-constraint name="uniq_contact_inbound_uid" columns="source_key,uid_validity,imap_uid"/>
+            <unique-constraint name="uniq_contact_inbound_message" columns="source_key,message_id_hash"/>
+        </unique-constraints>
+        <id name="id" type="string" length="36"/>
+        <field name="contactId" column="contact_id" type="string" length="36"/>
+        <field name="answer" type="text" nullable="true"/>
+        <field name="quoted" type="boolean"><options><option name="default">0</option></options></field>
+        <field name="subject" type="string" length="200"/>
+        <field name="message" type="text"/>
+        <field name="orderKey" column="order_key" type="integer"><options><option name="default">0</option></options></field>
+        <field name="createdAt" column="created_at" type="datetime_immutable"/>
+        <field name="authorId" column="author_id" type="string" length="36" nullable="true"/>
+        <field name="direction" type="string" length="8"><options><option name="default">outgoing</option></options></field>
+        <field name="reportedFrom" column="reported_from" type="string" length="254" nullable="true"/>
+        <field name="sourceKey" column="source_key" type="string" length="64" nullable="true"/>
+        <field name="uidValidity" column="uid_validity" type="bigint" nullable="true"/>
+        <field name="imapUid" column="imap_uid" type="bigint" nullable="true"/>
+        <field name="messageIdHash" column="message_id_hash" type="string" length="64" nullable="true"/>
+        <field name="attachmentPresent" column="attachment_present" type="boolean"><options><option name="default">0</option></options></field>
+        <field name="attachments" column="attachments" type="json" nullable="true"/>
+        <field name="attachmentCount" column="attachment_count" type="integer"><options><option name="default">0</option></options></field>
+        <field name="textState" column="text_state" type="string" length="32"><options><option name="default">complete</option></options></field>
+        <field name="automatic" column="automatic" type="boolean"><options><option name="default">0</option></options></field>
+    </entity>
+</doctrine-mapping>

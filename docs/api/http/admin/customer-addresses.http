@@ -1,0 +1,199 @@
+# Staff write the address book of a customer of the person model, share data and erase one person of a company (plan 31, 6.3
+# and 25.6). These routes exist only
+# where the customer area is available; the stock starter refuses them and nothing changes.
+
+### [negative] POST customer address stays absent
+POST {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/addresses
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1,"lastName":"Example","street":"Example Street 1","postalCode":"41542","city":"Dormagen","country":"DE"}
+
+> {%
+    client.test("[negative] POST customer address stays absent", () => {
+        try {
+            client.assert([404, 405].includes(response.status) && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer address stays absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer address stays absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] PATCH customer address stays absent
+PATCH {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/addresses/00000000-0000-7000-8000-000000000067
+Content-Type: application/merge-patch+json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1,"city":"Neuss"}
+
+> {%
+    client.test("[negative] PATCH customer address stays absent", () => {
+        try {
+            client.assert([404, 405].includes(response.status) && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] PATCH customer address stays absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] PATCH customer address stays absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] DELETE customer address stays absent
+DELETE {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/addresses/00000000-0000-7000-8000-000000000067
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1}
+
+> {%
+    client.test("[negative] DELETE customer address stays absent", () => {
+        try {
+            client.assert([404, 405].includes(response.status) && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] DELETE customer address stays absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] DELETE customer address stays absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer default address stays absent
+POST {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/addresses/00000000-0000-7000-8000-000000000067/default
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1,"for":["billing"]}
+
+> {%
+    client.test("[negative] POST customer default address stays absent", () => {
+        try {
+            client.assert([404, 405].includes(response.status) && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer default address stays absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer default address stays absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer share stays absent
+POST {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/share
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"revision":1,"personIds":["00000000-0000-7000-8000-000000000068"],"company":true,"addressIds":[],"contactIds":[]}
+
+> {%
+    client.test("[negative] POST customer share stays absent", () => {
+        try {
+            client.assert([404, 405].includes(response.status) && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer share stays absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer share stays absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] DELETE person of a customer stays absent
+DELETE {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/persons/00000000-0000-7000-8000-000000000068
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1}
+
+> {%
+    client.test("[negative] DELETE person of a customer stays absent", () => {
+        try {
+            client.assert([404, 405].includes(response.status) && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] DELETE person of a customer stays absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] DELETE person of a customer stays absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] GET customer contact details stays absent
+GET {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/contacts
+Accept: application/json
+
+> {%
+    client.test("[negative] GET customer contact details stays absent", () => {
+        try {
+            client.assert([404, 405].includes(response.status) && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] GET customer contact details stays absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] GET customer contact details stays absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer contact detail stays absent
+POST {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/contacts
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1,"personId":null,"kind":"phone","value":"+49 2133 1234"}
+
+> {%
+    client.test("[negative] POST customer contact detail stays absent", () => {
+        try {
+            client.assert([404, 405].includes(response.status) && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer contact detail stays absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer contact detail stays absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] PATCH customer contact detail stays absent
+PATCH {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/contacts/00000000-0000-7000-8000-000000000069
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1,"label":"Desk"}
+
+> {%
+    client.test("[negative] PATCH customer contact detail stays absent", () => {
+        try {
+            client.assert([404, 405].includes(response.status) && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] PATCH customer contact detail stays absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] PATCH customer contact detail stays absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] DELETE customer contact detail stays absent
+DELETE {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/contacts/00000000-0000-7000-8000-000000000069
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1}
+
+> {%
+    client.test("[negative] DELETE customer contact detail stays absent", () => {
+        try {
+            client.assert([404, 405].includes(response.status) && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] DELETE customer contact detail stays absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] DELETE customer contact detail stays absent");
+            throw error;
+        }
+    });
+%}

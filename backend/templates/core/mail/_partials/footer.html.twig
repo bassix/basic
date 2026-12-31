@@ -1,0 +1,10 @@
+{# A build-out can override this partial under templates/project/mail/_partials/. #}
+<tr
+  ><td
+    class="mail-footer"
+    bgcolor="{{ mail.colors.surface }}"
+    style="padding:{{ footerIntro|default('')|trim is empty ? '24px' : '0' }} 32px 24px;background:{{ mail.colors.surface }};border-radius:0 0 {{ mail.radius }}px {{ mail.radius }}px;font-family:{{ mail.fontFamily }};font-size:14px;line-height:22px;color:{{ mail.colors.on_surface_variant }}"
+  >
+    {% include 'mail/_partials/footer.' ~ (locale in ['de', 'en', 'es', 'fr', 'it', 'nl', 'pl'] ? locale : 'en') ~ '.twig' with {format: 'html'} %}
+  </td></tr
+>

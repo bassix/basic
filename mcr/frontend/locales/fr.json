@@ -1,0 +1,48 @@
+{
+  "title": "Salle de contrôle",
+  "nav": { "start": "Accueil" },
+  "start": { "heading": "Salle de contrôle" },
+  "dashboard": {
+    "tokens": {
+      "fresh": "frais",
+      "processed": "traités (avec cache)",
+      "explanation": "Frais : entrée hors cache + sortie + écriture en cache. Traités (avec cache) : frais + lecture du cache d’entrée."
+    }
+  },
+  "services": {
+    "loading": "Vérification des services…",
+    "error": "La liste des services n’a pas pu être chargée. Le serveur de la salle de contrôle est-il en cours d’exécution ?",
+    "open": "Ouvrir",
+    "groups": {
+      "stack": "Stack",
+      "repository": "Dépôt",
+      "models": "Modèles",
+      "controlRoom": "Salle de contrôle",
+      "project": "Projet"
+    },
+    "health": { "up": "En ligne", "down": "Hors ligne", "unknown": "Non vérifié" },
+    "labels": {
+      "website": "Site web",
+      "admin": "Admin",
+      "styleGuide": "Guide de style",
+      "mail": "Captureur de courrier",
+      "adminer": "Adminer",
+      "phpmyadmin": "phpMyAdmin",
+      "dozzle": "Dozzle",
+      "giteaRepository": "Dépôt",
+      "giteaIssues": "Problèmes",
+      "giteaPulls": "Pull requests",
+      "giteaActions": "Actions",
+      "giteaMilestones": "Jalons",
+      "releaseIssue": "Version en cours",
+      "openWebui": "Open WebUI",
+      "ollama": "Ollama",
+      "mcrApi": "API de la salle de contrôle",
+      "mcrLegacy": "Salle de contrôle (vues classiques)",
+      "plan": "Plan",
+      "docs": "Documentation",
+      "snapshot": "Instantané",
+      "releaseLadder": "Échelle des versions"
+    }
+  }
+}

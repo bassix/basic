@@ -1,0 +1,45 @@
+{
+ "backend": "mflux",
+ "format": "jpeg",
+ "height": 896,
+ "max_bytes": 2000000,
+ "model": "Tongyi-MAI/Z-Image-Turbo",
+ "name": "version-3-7",
+ "prompt": "a dark grey foam tray in an open steel drawer holding one straight row of plain chrome steel cylinders sorted by size from small to large, each cylinder standing in its own exactly fitting round cut-out, the largest one with a thin orange ring, view slightly from above, simple geometry, no tools, no people, photorealistic industrial still life photograph, crisp focus, clean uncluttered composition, soft daylight from the side, neutral light grey tones with a small orange accent, shot on a full-frame camera, 50mm lens, high detail. Avoid: people, hands, faces, logos, brand names, watermarks, readable text, letters, numbers, signage, clocks, cartoon, illustration, 3d render, oversaturated, clutter",
+ "quality": 88,
+ "quantize": 8,
+ "seed": 3077875729,
+ "steps": 9,
+ "tool": "mflux",
+ "tool_version": "unknown",
+ "width": 1600,
+ "metadata": {
+  "title": {
+   "de": "Sortierte Stahlzylinder",
+   "en": "Sorted steel cylinders",
+   "pl": "Stalowe walce",
+   "fr": "Cylindres en acier",
+   "es": "Cilindros de acero",
+   "nl": "Gesorteerde stalen cilinders",
+   "it": "Cilindri in acciaio"
+  },
+  "alt": {
+   "de": "Stahlzylinder in einer Reihe, nach Größe sortiert, jeder in seiner eigenen passenden Aussparung.",
+   "en": "Steel cylinders arranged by size in a row, each in a recess cut to fit.",
+   "pl": "Stalowe walce ustawione w rzędzie według wielkości, każdy w dopasowanym do niego zagłębieniu.",
+   "fr": "Une rangée de cylindres en acier classés par taille, chacun dans un logement à sa mesure.",
+   "es": "Cilindros de acero en fila por orden de tamaño, cada uno en un hueco a su medida.",
+   "nl": "Een rij stalen cilinders op volgorde van grootte, elk in een eigen uitsparing op maat.",
+   "it": "Cilindri in acciaio in fila per dimensione, ciascuno in un incavo su misura."
+  },
+  "caption": {
+   "de": "Jeder Zylinder passt in seine Aussparung.",
+   "en": "Each cylinder has its own slot.",
+   "pl": "Każdy walec ma swoje miejsce.",
+   "fr": "Chaque cylindre a sa place.",
+   "es": "Cada cilindro encaja en su hueco.",
+   "nl": "Elke cilinder past in zijn uitsparing.",
+   "it": "Ogni cilindro entra nel proprio incavo."
+  }
+ }
+}

@@ -1,0 +1,50 @@
+@reference "#basic.css";
+
+// The mobile variants of the type scale, in a file of their own to stay inside the component style budget.
+:host .types .sample {
+  &.mobile {
+    &[data-style='display-1'] {
+      @apply text-display-1-m;
+    }
+
+    &[data-style='headline-1'] {
+      @apply text-headline-1-m;
+    }
+
+    &[data-style='headline-2'] {
+      @apply text-headline-2-m;
+    }
+
+    &[data-style='headline-3'] {
+      @apply text-headline-3-m;
+    }
+
+    &[data-style='headline-4'] {
+      @apply text-headline-4-m;
+    }
+
+    &[data-style='headline-5'] {
+      @apply text-headline-5-m;
+    }
+
+    &[data-style='headline-6'] {
+      @apply text-headline-6-m;
+    }
+
+    &[data-style='title'] {
+      @apply text-title-m;
+    }
+
+    &[data-style='body-1'] {
+      @apply text-body-1-m;
+    }
+
+    &[data-style='body-2'] {
+      @apply text-body-2-m;
+    }
+
+    &[data-style='label'] {
+      @apply text-label-m;
+    }
+  }
+}

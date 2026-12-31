@@ -1,0 +1,70 @@
+/* The only color literals in the design system. Both themes implement the same contract. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #101314;
+  --color-navigation: #0b0e0f;
+  --color-surface: #171b1d;
+  --color-surface-raised: #1c2224;
+  --color-field: #111718;
+  --color-border: #2b3235;
+  --color-border-strong: #455156;
+  --color-text: #e8eeed;
+  --color-text-muted: #a2adaf;
+  --color-accent: #b0e4bd;
+  --color-on-accent: #18271d;
+  --color-secondary: #6cbab1;
+  --color-warning: #e8be7d;
+  --color-danger: #ed9290;
+  --color-info: #a2c8e4;
+  --color-success-surface: #1c2b23;
+  --color-success-border: #4e6b55;
+  --color-warning-surface: #312e23;
+  --color-warning-border: #68543a;
+  --color-danger-surface: #302422;
+  --color-danger-border: #674340;
+  --color-info-surface: #243039;
+  --color-info-border: #3d5668;
+  --color-backdrop: #070c0ed4;
+  --color-shadow: #0008;
+  /* Claude, Codex, Ollama, agy. Both themes test agy against the surface (3:1)
+     and the other series (CIEDE2000 ≥20, ≥10 with simulated protanopia/deuteranopia). */
+  --color-series-1: #3987e5;
+  --color-series-2: #d95926;
+  --color-series-3: #199e70;
+  --color-series-4: #ff93bd;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --color-canvas: #f3f5f2;
+  --color-navigation: #e9eee8;
+  --color-surface: #ffffff;
+  --color-surface-raised: #edf2ec;
+  --color-field: #ffffff;
+  --color-border: #cbd5cb;
+  --color-border-strong: #8b9b91;
+  --color-text: #202c27;
+  --color-text-muted: #536158;
+  --color-accent: #286441;
+  --color-on-accent: #ffffff;
+  --color-secondary: #387c76;
+  --color-warning: #80500d;
+  --color-danger: #a13131;
+  --color-info: #215e88;
+  --color-success-surface: #e4f2e6;
+  --color-success-border: #91b89b;
+  --color-warning-surface: #fff2d5;
+  --color-warning-border: #d5b675;
+  --color-danger-surface: #fde9e7;
+  --color-danger-border: #d5a29d;
+  --color-info-surface: #e6f1fb;
+  --color-info-border: #99b9d0;
+  --color-backdrop: #25352a80;
+  --color-shadow: #18302022;
+  /* Agent series (same hues stepped for the light surface; slot 3 below 3:1, so marks always carry a text label). */
+  --color-series-1: #2a78d6;
+  --color-series-2: #eb6834;
+  --color-series-3: #1baf7a;
+  --color-series-4: #a40052;
+}

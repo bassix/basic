@@ -1,0 +1,14 @@
+// Actions of a dialog (`bx-dialog`, attribute `dialog-actions`). A wrapper element projected into the footer holds its
+// buttons on one line, wrapping on a phone, with the same gap as the footer, so buttons never touch. The wrapper is
+// projected content of the page that uses the dialog, so only a global rule reaches it.
+[dialog-actions]:not(bx-button, button, a) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: calc(var(--bx-space-unit) * 3);
+}
+
+// A full-screen overlay (`bx-dialog` placement "fullscreen") scrolls on its own; the page below stays where it is.
+html:has(dialog[open][data-placement='fullscreen']) {
+  overflow: hidden;
+}

@@ -1,0 +1,56 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .detail,
+  .thread,
+  .reply {
+    @apply flex flex-col gap-6;
+  }
+
+  .detail {
+    @apply mt-6;
+  }
+
+  .actions {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .message {
+    @apply whitespace-pre-line wrap-anywhere;
+  }
+
+  .facts {
+    @apply grid grid-cols-1 gap-4 lg:grid-cols-2;
+  }
+
+  .facts dt {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .facts dd {
+    @apply wrap-anywhere;
+  }
+
+  .thread article {
+    @apply flex flex-col gap-2;
+  }
+
+  .thread h2,
+  .reply h2 {
+    @apply text-dense-h2;
+  }
+
+  .thread h3 {
+    @apply text-dense-h3;
+  }
+
+  .reply bx-button {
+    @apply w-full md:w-auto;
+  }
+
+  .customer-link {
+    @apply text-link underline underline-offset-4;
+  }
+}

@@ -1,0 +1,75 @@
+# Signed-in devices: run only with the synthetic test account of the HTTP collection.
+# The last call ends other test sessions, never this one. No token or session id is printed.
+
+### [smoke] /api/me/devices
+GET {{base}}/api/me/devices
+Accept: application/json
+
+> {%
+    client.test("[smoke] GET /api/me/devices", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.items) && response.body.items.every(row => !Object.hasOwn(row, "series") && !Object.hasOwn(row, "validatorHash")), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] GET /api/me/devices");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] GET /api/me/devices");
+            throw error;
+        }
+    });
+%}
+
+### [negative] /api/me/devices/00000000-0000-0000-0000-000000000000/end
+POST {{base}}/api/me/devices/00000000-0000-0000-0000-000000000000/end
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] POST /api/me/devices/00000000-0000-0000-0000-000000000000/end", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] POST /api/me/devices/00000000-0000-0000-0000-000000000000/end");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST /api/me/devices/00000000-0000-0000-0000-000000000000/end");
+            throw error;
+        }
+    });
+%}
+
+### [write] /api/me/devices/end-others
+POST {{base}}/api/me/devices/end-others
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] POST /api/me/devices/end-others", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [write] POST /api/me/devices/end-others");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] POST /api/me/devices/end-others");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] /api/me
+GET {{base}}/api/me
+Accept: application/json
+
+> {%
+    client.test("[smoke] GET /api/me", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] GET /api/me");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] GET /api/me");
+            throw error;
+        }
+    });
+%}
+

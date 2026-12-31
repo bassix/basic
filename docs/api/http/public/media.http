@@ -1,0 +1,153 @@
+# GET /api/media/by-key/{key}?locale=: the public variants and alt text of a declared, released image (#1028).
+# Only keys from backend/config/media-keys.yaml or backend/config/project/media-keys.yaml are served; every other key is 404.
+# Trashed images are offline. A declared key without an active released image answers 200 with an empty variants list (no console error in the browser, #1170).
+
+### [negative] Undeclared key
+GET {{base}}/api/media/by-key/not-a-declared-key?locale=en
+Accept: application/json
+
+> {%
+    client.test("[negative] an undeclared key is not found", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an undeclared key is not found");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an undeclared key is not found");
+            throw error;
+        }
+    });
+%}
+
+# GET /api/media/files/by-key/{key}?locale=: address, title, type and size of a declared, released document (#938).
+# Only keys declared in media-keys.yaml are served. A declared key without a released document answers 200 with an empty
+# state (url and title empty, bytes 0), including trash, like the image route (#1233); an undeclared key is 404.
+
+
+### Declared document key without a released document (`catalogue` is declared by the starter)
+GET {{base}}/api/media/files/by-key/catalogue?locale=en
+Accept: application/json
+
+> {%
+    client.test("[smoke] a declared document key without a released document answers empty", () => {
+        try {
+            client.assert(response.status === 200 && response.body.url === "" && response.body.bytes === 0, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] a declared document key without a released document answers empty");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] a declared document key without a released document answers empty");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Undeclared document key
+GET {{base}}/api/media/files/by-key/not-a-declared-key?locale=en
+Accept: application/json
+
+> {%
+    client.test("[negative] an undeclared document key is not found", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an undeclared document key is not found");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an undeclared document key is not found");
+            throw error;
+        }
+    });
+%}
+
+# GET /media/{id}/d1-{sha256}/{name}.{pdf|tgz|zip}: the download of a released document (attachment, nosniff), saved under its
+# public name (#2596). A document without a name answers under `document`, as before names existed. Every name but the
+# current one answers 301 to the current address while the document is released. A document that is unknown, trashed,
+# never released or revoked answers 404 with an empty private, no-store body under every name.
+
+### [negative] Unknown document
+GET {{base}}/media/00000000-0000-4000-8000-000000000000/d1-0000000000000000000000000000000000000000000000000000000000000000/document.pdf
+
+> {%
+    client.test("[negative] an unknown document is not found", () => {
+        try {
+            const cache = response.headers.valueOf("Cache-Control");
+            client.assert(response.status === 404 && String(response.body ?? "") === "" && cache.includes("private") && cache.includes("no-store"), String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown document is not found");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown document is not found");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Unknown document under a speaking name
+GET {{base}}/media/00000000-0000-4000-8000-000000000000/d1-0000000000000000000000000000000000000000000000000000000000000000/price-list.pdf
+
+> {%
+    client.test("[negative] an unknown document is not found under a name either", () => {
+        try {
+            const cache = response.headers.valueOf("Cache-Control");
+            client.assert(response.status === 404 && String(response.body ?? "") === "" && cache.includes("private") && cache.includes("no-store"), String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown document is not found under a name either");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown document is not found under a name either");
+            throw error;
+        }
+    });
+%}
+
+### Download a released TAR.GZ/TGZ archive (replace the synthetic ID, hash and name after upload and release)
+GET {{base}}/media/00000000-0000-4000-8000-000000000000/d1-0000000000000000000000000000000000000000000000000000000000000000/example.tgz
+
+### Download a released ZIP archive (replace the synthetic ID, hash and name after upload and release)
+GET {{base}}/media/00000000-0000-4000-8000-000000000000/d1-0000000000000000000000000000000000000000000000000000000000000000/example.zip
+
+# GET /media/{id}/v2-{sha256}/{name}-{width}.webp: a released preview under its public name (#2596). An image without a
+# name answers under /media/{id}/v2-{sha256}/{width}.webp, as before names existed. Every other form answers 301 to the
+# current address while the image is released. An image that is unknown, trashed, never released or revoked answers 404
+# with an empty private, no-store body under every name.
+
+### [negative] Unknown image under a speaking name
+GET {{base}}/media/00000000-0000-4000-8000-000000000000/v2-0000000000000000000000000000000000000000000000000000000000000000/team-2024-1600.webp
+
+> {%
+    client.test("[negative] an unknown image is not found under a name", () => {
+        try {
+            const cache = response.headers.valueOf("Cache-Control");
+            client.assert(response.status === 404 && String(response.body ?? "") === "" && cache.includes("private") && cache.includes("no-store"), String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown image is not found under a name");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown image is not found under a name");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Unknown image without a name
+GET {{base}}/media/00000000-0000-4000-8000-000000000000/v2-0000000000000000000000000000000000000000000000000000000000000000/1600.webp
+
+> {%
+    client.test("[negative] an unknown image is not found without a name", () => {
+        try {
+            const cache = response.headers.valueOf("Cache-Control");
+            client.assert(response.status === 404 && String(response.body ?? "") === "" && cache.includes("private") && cache.includes("no-store"), String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown image is not found without a name");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown image is not found without a name");
+            throw error;
+        }
+    });
+%}
+
+# Lifecycle public-path audit (#1816); synthetic canary: 1816-trash-image-canary.
+# /media/{id}/{profile}/{name}-{width}.webp and /media/{id}/{profile}/{width}.webp: MediaReleaseDeliveryTest covers GET/HEAD,
+# ETag, ranges, old profiles, and the redirect of a missing, old or wrong name.
+# /media/{id}/{profile}/{name}.{extension}: MediaDocumentTest covers PDF/tgz/zip, retained originals and the redirect.
+# /api/media/by-key/{key}: MediaByKeyTest; /api/media/files/by-key/{key}: MediaDocumentTest (empty responses).
+# DoctrineMediaReferences::{publicImages,publicImage,previewImages}: shared active-only scalar queries.
+# Markdown inline/gallery and ReadBlog teasers use these queries; MediaReleaseDeliveryTest exercises rendering.
+# PublicBlocks image/document fields, including Page blocks, use publicImage/publicDocumentByKey.
+# DoctrineMediaPublication: MediaPublicationTest checks readiness and direct/scheduled release.
+# DoctrineReleaseInventory: ReleaseInventoryTest checks report/apply and retained old-profile ownership.
+# BlogSitemapController and Resource/BlogFeed contain no image fields (source contract checked).
+# CampaignRenderer and CampaignImages both use publicImages; MediaReleaseDeliveryTest checks post-trash rendering.
+# /api/admin/media: MediaAdminTest covers normal/trash lists, counts, folderPath and storage totals.
+# Single/multiple pickers use the normal server list; MediaPreviews omits trash for editor previews.
+# Trashed images retain private admin previews for media.read; originals and all public routes stay closed.
+# MediaRegenerationTest covers worker/replacement completion racing trash; MediaRecordsTest covers purge cleanup.

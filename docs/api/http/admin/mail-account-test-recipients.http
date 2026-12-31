@@ -1,0 +1,17 @@
+# Read the existing Operator routing recipient choices. Do not log addresses.
+
+### [smoke] test recipient catalogue is available
+GET {{base}}/api/admin/mail-account/test-recipients
+Accept: application/json
+
+> {%
+    client.test("[smoke] test recipient catalogue is available", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.items) && response.body.items.every(item => typeof item === "string"), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] test recipient catalogue is available");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] test recipient catalogue is available");
+            throw error;
+        }
+    });
+%}

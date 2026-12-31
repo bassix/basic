@@ -1,0 +1,22 @@
+// The parts of the crowded header row (bx-navigation, issue 3036) that Tailwind has no step for. Component stylesheets hold
+// no plain properties and no bracket values (R-93-03), so they stand here as mixins; the reasons are at the places that use them.
+
+// Half of the row on both sides: the browser brings a focused entry to the middle.
+@mixin focus-to-the-middle {
+  scroll-padding-inline: 49%;
+}
+
+// So far outside that `position: sticky` never holds the entry.
+@mixin never-sticks {
+  inset-inline: -1000rem;
+}
+
+// The new edges count only after the browser has scrolled to the entry.
+@mixin sticks-after-scrolling {
+  transition: inset-inline 0s 50ms;
+}
+
+// Narrower than the padding above.
+@mixin at-most-half {
+  max-width: 49%;
+}

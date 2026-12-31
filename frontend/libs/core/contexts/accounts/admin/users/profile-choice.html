@@ -1,0 +1,34 @@
+<fieldset
+  class="profiles"
+  [attr.aria-describedby]="error() ? errorId : null"
+  [attr.aria-invalid]="error() ? 'true' : null"
+>
+  <legend class="legend">
+    {{ 'admin.users.profiles' | transloco }} <span class="marker" aria-hidden="true">*</span>
+  </legend>
+  @for (profile of profiles(); track profile) {
+    <bx-form-field
+      [hint]="
+        profile === 'ROLE_ADMIN'
+          ? ('admin.users.adminWarning' | transloco)
+          : profile === 'ROLE_CUSTOMER'
+            ? ('admin.customers.customerHint' | transloco)
+            : undefined
+      "
+    >
+      <bx-checkbox
+        [name]="profile"
+        [checked]="selected().includes(profile)"
+        [disabled]="staffLocked() && profile !== 'ROLE_CUSTOMER'"
+        (checkedChange)="toggle(profile, $event)"
+        (touch)="touch.emit()"
+        >{{ 'admin.users.profile.' + profile | transloco }}</bx-checkbox
+      >
+    </bx-form-field>
+  }
+  <div class="error-slot" aria-live="polite">
+    @if (error(); as text) {
+      <p class="error" [id]="errorId"><bx-icon name="error" />{{ text }}</p>
+    }
+  </div>
+</fieldset>

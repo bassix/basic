@@ -1,0 +1,16 @@
+### [smoke] V4 tags (app.content_model=v4)
+GET {{base}}/api/tags?locale=en
+Accept: application/json
+
+> {%
+client.test("[smoke] v4 tags returns its public contract", function () {
+    try {
+        client.assert(response.status === 200, "status");
+        client.assert(Array.isArray(response.body.items), "public shape");
+        client.log("HTTP-CHECK PASS [smoke] v4 tags returns its public contract");
+    } catch (error) {
+        client.log("HTTP-CHECK FAIL [smoke] v4 tags returns its public contract");
+        throw error;
+    }
+});
+%}

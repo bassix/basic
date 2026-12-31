@@ -1,0 +1,15 @@
+<bx-dialog
+  placement="fullscreen"
+  [heading]="heading() ?? ('shell.menuTitle' | transloco)"
+  [(open)]="open"
+>
+  <div class="menu">
+    <bx-navigation
+      orientation="side"
+      [label]="label() ?? ('shell.navLabel' | transloco)"
+      [submenuLabel]="submenuLabel() ?? ('shell.navSubmenu' | transloco)"
+      [items]="items()"
+    />
+    <ng-content />
+  </div>
+</bx-dialog>

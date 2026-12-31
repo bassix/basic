@@ -1,0 +1,70 @@
+{
+  "home": {
+    "title": "Welcome to basic",
+    "hero": {
+      "hello": "Hello,",
+      "subline": "Your starter for headless websites. Ready in minutes.",
+      "another": "Show another name"
+    },
+    "statements": {
+      "code": {
+        "title": "Pages are code",
+        "text": "Every page is a component in your repository. You change, review and ship it like any other code. No page builder stands in between."
+      },
+      "languages": {
+        "title": "Seven languages, one click",
+        "text": "English, German, Polish, French, Spanish, Dutch and Italian come with the starter. Visitors switch with one click, and their choice is remembered."
+      },
+      "colors": {
+        "title": "Your colors, everywhere",
+        "text": "Pick one brand color. Light and dark themes, contrast and every component follow from it."
+      }
+    },
+    "tiles": {
+      "label": "More on this site",
+      "news": {
+        "title": "Blog",
+        "text": "Stories, updates and guides. Browse the latest posts or explore a category.",
+        "link": "Read the blog"
+      },
+      "contact": {
+        "title": "Contact",
+        "text": "Write to us. The form sends your message by e-mail to the operator.",
+        "link": "Go to the contact form"
+      },
+      "admin": {
+        "title": "Admin",
+        "text": "A private area to manage your site. Sign in to open it.",
+        "link": "Go to sign-in"
+      }
+    }
+  },
+  "seo": {
+    "start": {
+      "description": "Start your headless website in minutes: server-rendered pages in seven languages, light and dark themes and one token file for the whole design."
+    },
+    "styleguide": {
+      "title": "Style guide",
+      "description": "Every foundation of the design in light and dark: colors, type, spacing and components, with the contrast values that prove AA.",
+      "pages": {
+        "principles": "Principles · Style guide",
+        "basics": "Basics · Style guide",
+        "components": "Components · Style guide",
+        "actions": "Actions · Style guide",
+        "forms": "Forms · Style guide",
+        "navigation": "Navigation · Style guide",
+        "feedback": "Feedback · Style guide",
+        "overlays": "Overlays · Style guide",
+        "data": "Data · Style guide",
+        "templates": "Templates · Style guide",
+        "features": "Features · Style guide",
+        "applications": "Applications · Style guide",
+        "email": "Email",
+        "cms": "CMS components",
+        "formatting": "Content formatting (Markdown)",
+        "media": "Media",
+        "buildOuts": "Build-outs"
+      }
+    }
+  }
+}

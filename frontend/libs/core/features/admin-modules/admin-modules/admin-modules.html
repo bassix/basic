@@ -1,0 +1,112 @@
+@if (!canSwitch()) {
+  <bx-alert tone="info">{{ 'admin.modules.readOnly' | transloco }}</bx-alert>
+}
+@if (modules.isLoading() && !modules.hasValue()) {
+  <div role="status"><bx-skeleton [lines]="8" /></div>
+} @else if (modules.error()) {
+  <bx-error-state [problem]="problem()" [level]="2">
+    <bx-button data-touch actions variant="secondary" icon="refresh" (click)="modules.reload()">
+      {{ 'admin.modules.retry' | transloco }}
+    </bx-button>
+  </bx-error-state>
+} @else {
+  <ng-template
+    bxAdminPageActions
+    [bxAdminPageMeta]="'admin.modules.total' | transloco: { on: on(), total: cards().length }"
+  />
+  @let search = 'admin.modules.search' | transloco;
+  <bx-tabs data-views [label]="'admin.users.views' | transloco" [(selected)]="view">
+    <bx-search-field tab-tools [label]="search" [placeholder]="search" [(value)]="query" />
+    @for (tab of views(); track tab.label) {
+      <bx-tab [label]="tab.label | transloco" [badge]="tab.count">
+        @if (view() === $index) {
+          @if (!optional()) {
+            <bx-empty-state
+              icon="grid_view"
+              [heading]="'admin.modules.empty.title' | transloco"
+              [level]="2"
+              >{{ 'admin.modules.empty.text' | transloco }}</bx-empty-state
+            >
+          }
+          @for (section of sections(); track section.id) {
+            <section [class]="section.id">
+              <header>
+                <h2>{{ 'admin.modules.sections.' + section.id | transloco }}</h2>
+                @if (section.id === 'optional') {
+                  <span>{{ 'admin.modules.hint' | transloco }}</span>
+                }
+              </header>
+              <ul
+                class="modules"
+                [attr.aria-label]="'admin.modules.sections.' + section.id | transloco"
+              >
+                @for (card of section.rows; track card.id) {
+                  @let name = card.name | transloco;
+                  <li [id]="'module-' + card.id">
+                    <bx-module-card
+                      tabindex="-1"
+                      [id]="'m-' + card.id"
+                      [level]="3"
+                      [card]="card"
+                      [row]="card"
+                      [settings]="settings(card)"
+                      [editable]="canSwitch()"
+                      [busy]="refreshing()"
+                      (request)="ask(card)"
+                      (jump)="jump($event)"
+                    >
+                      @if (home(card); as href) {
+                        <bx-button
+                          data-touch
+                          variant="secondary"
+                          [label]="'admin.modules.open' | transloco: { name }"
+                          (click)="visit(href)"
+                          >{{ 'admin.modules.openAction' | transloco }}</bx-button
+                        >
+                      }
+                      @if (privacyHome(card); as href) {
+                        <bx-button data-touch variant="tertiary" (click)="visit(href)">{{
+                          'admin.modules.personalData' | transloco
+                        }}</bx-button>
+                      }
+                      @for (other of offers(card); track other.id) {
+                        <bx-button
+                          data-touch
+                          variant="tertiary"
+                          [disabled]="refreshing()"
+                          (click)="ask(other)"
+                          >{{
+                            'admin.modules.also' | transloco: { name: other.name | transloco }
+                          }}</bx-button
+                        >
+                      }
+                      @if (canSwitch() && card.section === 'optional' && !card.noErase) {
+                        <bx-module-data-action [card]="card" />
+                      }
+                    </bx-module-card>
+                  </li>
+                }
+              </ul>
+            </section>
+          } @empty {
+            @if (optional()) {
+              <p role="status">{{ 'admin.modules.noMatches' | transloco }}</p>
+            }
+          }
+        }
+      </bx-tab>
+    }
+  </bx-tabs>
+  @if (leftOut(); as names) {
+    <p class="note">{{ 'admin.modules.notIncluded' | transloco: { names } }}</p>
+  }
+}
+@if (asking(); as card) {
+  <bx-admin-module-switch-dialog
+    [card]="card"
+    [modules]="modules.value() ?? []"
+    [(open)]="dialogOpen"
+    (switched)="switched($event)"
+    (stale)="modules.reload()"
+  />
+}

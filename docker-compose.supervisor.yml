@@ -1,0 +1,52 @@
+# Supervisor of the development cycle (#1885), optional and off by default: bin/docker-list.sh selects this file only in
+# mode `supervisor`, as a project of its own (bin/supervisor.sh). It watches the Git host and the environments, writes its
+# state to SUPERVISOR_DATA/state on the host and sends step 3 of the escalation to a messenger. Python standard library only.
+# No port is published. The Git token needs read access only. The session's transcripts are an optional read-only mount;
+# the waker and the wake from outside stay on the host (bin/supervisor-wait-event.sh, bin/supervisor-wake.sh).
+services:
+  supervisor:
+    build:
+      context: docker/supervisor
+    image: ${IMAGE_REPOSITORY:-basic}/supervisor:${IMAGE_TAG:-dev}
+    container_name: ${APP_NAME:?required}_supervisor
+    restart: unless-stopped
+    # the host user that owns SUPERVISOR_DATA, so that the state files are readable on the host (bin/supervisor.sh sets it)
+    user: ${SUPERVISOR_USER:-1000:1000}
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      GITEA_URL: ${GITEA_URL:?required}
+      GITEA_OWNER: ${GITEA_OWNER:?required}
+      GITEA_REPO: ${GITEA_REPO:?required}
+      SUPERVISOR_GITEA_TOKEN: ${SUPERVISOR_GITEA_TOKEN:?required}
+      SUPERVISOR_NOTIFY_DRY: ${SUPERVISOR_NOTIFY_DRY:-1}
+      SUPERVISOR_TALK_URL: ${SUPERVISOR_TALK_URL:-}
+      SUPERVISOR_TALK_ROOM: ${SUPERVISOR_TALK_ROOM:-}
+      SUPERVISOR_TALK_SECRET: ${SUPERVISOR_TALK_SECRET:-}
+      SUPERVISOR_TALK_MENTION: ${SUPERVISOR_TALK_MENTION:-}
+    volumes:
+      # config.json, holds.json and state/ (docker/supervisor/config.example.json is the template)
+      - ${SUPERVISOR_DATA:-./docker-data/supervisor}:/data
+      - ${SUPERVISOR_TRANSCRIPTS:-./docker-data/supervisor/session}:/session:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    networks:
+      - external
+    healthcheck:
+      test: ["CMD", "python3", "/app/supervisor.py", "--health"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 150s
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

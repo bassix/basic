@@ -1,0 +1,33 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .direction {
+    @apply flex flex-col gap-4;
+
+    h2 {
+      @apply text-headline-3 text-heading;
+    }
+
+    p {
+      @apply text-body-1 text-on-surface;
+    }
+  }
+
+  .flow {
+    @apply flex flex-wrap items-center gap-2;
+
+    li {
+      @apply flex items-center gap-2;
+    }
+  }
+
+  .layer {
+    @apply rounded-full border border-outline px-3 py-1 text-label text-on-surface;
+  }
+
+  .arrow {
+    @apply text-body-1 text-on-surface-variant;
+  }
+}

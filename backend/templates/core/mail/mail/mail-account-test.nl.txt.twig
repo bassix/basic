@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Test van e-mailaccount – {{ branding.siteName }}{% endblock %}
+{% block content %}Dit is een testbericht van het ingestelde e-mailaccount.
+
+{{ branding.siteName }}
+{% endblock %}

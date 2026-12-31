@@ -1,0 +1,57 @@
+title: Modules
+description: 'Which features run on this website, what they bring along and how to switch them on.'
+sections:
+  - heading: Modules on this website
+    moduleList: true
+    paragraphs:
+      - 'The list shows what is running on this website right now. If a name is marked “On”, the feature is running. Where visitors use it on a page, a link takes you there. If it is marked “Off”, an administrator can switch it on. “Not available” means that something it needs is missing. The entry says what that is.'
+      - 'Five entries always run. Website, admin area, pages, media and e-mail carry all the others.'
+  - heading: Six modules to choose from
+    paragraphs:
+      - 'Blog, contact, newsletter and statistics are on from the beginning in the starter. You switch on the customer list when you need it. Accounts that let customers sign in are still being built. Your development team has to make comments available once beforehand.'
+    items:
+      - 'Blog for posts with categories, tags and pictures'
+      - 'Comments below the posts, visible only after you approve them'
+      - 'Contact with a form, requests, replies and internal notes'
+      - 'Newsletter with confirmed sign-up, lists and campaigns'
+      - 'Customers in one list, private customers and companies'
+      - 'Statistics about visits, without cookies and without recognizing people'
+  - heading: What a module brings along
+    paragraphs:
+      - 'A module holds everything its feature needs. The newsletter brings a sign-up form for your readers, and lists and campaigns for your team. It sends in the background and adds a section to the privacy policy.'
+      - 'Permissions are part of it. Editors write a campaign, look at the preview and send themselves a test. Only an administrator can send it to all readers.'
+    picture:
+      alt: 'At the top is the newsletter module with one switch. Below it are three groups. Your readers get a sign-up form, a confirmation and a way to unsubscribe. Your team gets management pages, permissions and settings. In the background there are sending, privacy, and the export and erasure of personal data. When the module is off, the form and the sending rest. The data stays, and people can still unsubscribe.'
+      caption: 'The newsletter as an example. An administrator switches all of it on or off at once.'
+      labels:
+        newsletter: [Newsletter module, one switch for everything in it]
+        readers: For your readers
+        form: [Sign-up form, on the start or contact page]
+        mails: [Confirmation, only the click in the e-mail counts]
+        leave: [Unsubscribing, with a link in every issue]
+        team: For your team
+        manage: [Management, 'subscribers, lists, campaigns']
+        rights: [Permissions, writing and sending kept apart]
+        settings: [Settings, sending and form]
+        background: In the background
+        sending: [Sending, at the time you plan]
+        privacy: [Privacy, a section in the policy]
+        erase: [Export and erasure, for each single person]
+        off:
+          [
+            Switched off,
+            'The form and the sending rest. The data stays, and people can still unsubscribe.',
+          ]
+  - heading: Switching a module on
+    paragraphs:
+      - 'Administrators open the Modules page in the admin area. Every module your installation includes has a card there with its state and what it needs. The optional ones also have a switch. Before anything changes, you read what will be added to the website and to the admin area, and confirm it.'
+      - 'Some modules build on others. Comments need the blog. Contact and newsletter need e-mail so that messages can go out. If something is missing, the card names it.'
+  - heading: What happens when you switch one off
+    paragraphs:
+      - 'The feature disappears from the website, and a saved link no longer opens it. If you switch the module on again later, your settings and content are still there. The regular cleanup goes on in the meantime, so old daily statistics may be gone by then.'
+      - 'A few things stay possible on purpose. Readers can unsubscribe from the newsletter even while it is off. Administrators can still view and erase the personal data that is stored.'
+      - 'Read through your own texts afterwards. A page that invites people to subscribe is confusing when there is no form. That goes for every language your website uses.'
+  - heading: Building a module of your own
+    paragraphs:
+      - 'If a feature is missing, your team can write its own module. It then stands on the same page as the others and has the same switch. It registers its own menu, permissions and settings. The guide for developers builds a module for courses as its example, step by step.'
+      - 'Your module lives in the part of the project that belongs to you. A new version of the starter leaves it alone.'

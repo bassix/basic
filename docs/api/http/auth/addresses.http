@@ -1,0 +1,129 @@
+# Negative probes for the staff-only HTTP test account. No valid postal write is submitted.
+
+### [negative] GET /api/me/addresses
+GET {{base}}/api/me/addresses
+Accept: application/json
+
+> {%
+    client.test("[negative] GET /api/me/addresses", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] GET /api/me/addresses");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] GET /api/me/addresses");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST /api/me/addresses
+POST {{base}}/api/me/addresses
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":"invalid"}
+
+> {%
+    client.test("[negative] POST /api/me/addresses", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] POST /api/me/addresses");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST /api/me/addresses");
+            throw error;
+        }
+    });
+%}
+
+### [negative] PATCH /api/me/addresses/00000000-0000-0000-0000-000000000000
+PATCH {{base}}/api/me/addresses/00000000-0000-0000-0000-000000000000
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":"invalid"}
+
+> {%
+    client.test("[negative] PATCH /api/me/addresses/00000000-0000-0000-0000-000000000000", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] PATCH /api/me/addresses/00000000-0000-0000-0000-000000000000");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] PATCH /api/me/addresses/00000000-0000-0000-0000-000000000000");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST /api/me/addresses/00000000-0000-0000-0000-000000000000/default
+POST {{base}}/api/me/addresses/00000000-0000-0000-0000-000000000000/default
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":"invalid"}
+
+> {%
+    client.test("[negative] POST /api/me/addresses/00000000-0000-0000-0000-000000000000/default", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] POST /api/me/addresses/00000000-0000-0000-0000-000000000000/default");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST /api/me/addresses/00000000-0000-0000-0000-000000000000/default");
+            throw error;
+        }
+    });
+%}
+
+### [negative] DELETE /api/me/addresses/00000000-0000-0000-0000-000000000000
+DELETE {{base}}/api/me/addresses/00000000-0000-0000-0000-000000000000
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":"invalid"}
+
+> {%
+    client.test("[negative] DELETE /api/me/addresses/00000000-0000-0000-0000-000000000000", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] DELETE /api/me/addresses/00000000-0000-0000-0000-000000000000");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] DELETE /api/me/addresses/00000000-0000-0000-0000-000000000000");
+            throw error;
+        }
+    });
+%}
+
+### [negative] GET /api/admin/users/00000000-0000-0000-0000-000000000000
+GET {{base}}/api/admin/users/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+> {%
+    client.test("[negative] GET /api/admin/users/00000000-0000-0000-0000-000000000000", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] GET /api/admin/users/00000000-0000-0000-0000-000000000000");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] GET /api/admin/users/00000000-0000-0000-0000-000000000000");
+            throw error;
+        }
+    });
+%}
+
+### [negative] GET /api/admin/customers/00000000-0000-0000-0000-000000000000/addresses
+GET {{base}}/api/admin/customers/00000000-0000-0000-0000-000000000000/addresses
+Accept: application/json
+
+> {%
+    client.test("[negative] GET /api/admin/customers/00000000-0000-0000-0000-000000000000/addresses", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] GET /api/admin/customers/00000000-0000-0000-0000-000000000000/addresses");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] GET /api/admin/customers/00000000-0000-0000-0000-000000000000/addresses");
+            throw error;
+        }
+    });
+%}

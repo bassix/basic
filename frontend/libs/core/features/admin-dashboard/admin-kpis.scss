@@ -1,0 +1,67 @@
+@reference "#basic.css";
+
+:host {
+  @apply contents;
+
+  .kpi-section {
+    @apply col-span-full flex min-w-0 flex-col gap-2 3xl:col-span-3;
+  }
+
+  .section-heading {
+    @apply text-dense-eyebrow uppercase text-on-surface-variant;
+  }
+
+  .tiles {
+    @apply grid flex-1 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3;
+  }
+
+  // Keep the grid span on a template element even when Angular creates the child dynamically.
+  .module-tile {
+    @apply grid min-w-0;
+  }
+
+  .overview-loading {
+    @apply col-span-full 3xl:col-span-4;
+  }
+
+  .tiles > :last-child:nth-child(odd),
+  .tiles > .content + :last-child {
+    @apply md:col-span-2 xl:col-span-1;
+  }
+
+  .tiles > .content,
+  .tiles > .content:last-child {
+    @apply md:col-span-2;
+  }
+}
+
+:host-context(.admin-large-text) {
+  .kpi-section {
+    @apply @container;
+  }
+
+  // At enlarged text sizes the section can fit fewer columns than the viewport suggests.
+  @container (width < 40rem) {
+    .tiles {
+      @apply grid-cols-1;
+    }
+
+    .tiles > :last-child:nth-child(odd),
+    .tiles > .content + :last-child,
+    .tiles > .content,
+    .tiles > .content:last-child {
+      @apply col-span-1;
+    }
+  }
+
+  @container (40rem <= width < 60rem) {
+    .tiles {
+      @apply xl:grid-cols-2;
+    }
+
+    .tiles > :last-child:nth-child(odd),
+    .tiles > .content + :last-child {
+      @apply xl:col-span-2;
+    }
+  }
+}

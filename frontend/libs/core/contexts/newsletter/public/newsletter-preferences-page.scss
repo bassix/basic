@@ -1,0 +1,46 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0 frame-full;
+
+  .form {
+    @apply mt-8 flex flex-col gap-6 frame-page-column pb-4;
+  }
+
+  .address,
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .note {
+    @apply frame-page-column;
+  }
+
+  .field {
+    @apply flex flex-col gap-1 text-label text-on-surface-variant;
+
+    select {
+      @apply min-h-10 rounded-md border border-outline bg-surface px-3 text-body-2 text-on-surface;
+    }
+  }
+
+  .lists {
+    @apply m-0 flex min-w-0 flex-col gap-2 border-0 p-0;
+
+    legend {
+      @apply mb-2 text-label text-on-surface-variant;
+    }
+  }
+
+  .actions {
+    @apply mt-4 flex flex-wrap items-center gap-4 frame-page-column pb-8;
+  }
+
+  .link {
+    @apply text-label text-primary underline;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+}

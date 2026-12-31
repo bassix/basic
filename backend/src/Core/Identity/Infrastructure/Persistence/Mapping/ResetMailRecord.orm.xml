@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Identity\Domain\ResetMailRecord" table="reset_mail_record">
+        <indexes>
+            <index name="idx_reset_mail_user" columns="user_id"/>
+        </indexes>
+        <id name="id" type="string" column="id" length="36"/>
+        <field name="userId" type="string" column="user_id" length="36"/>
+        <field name="entry" type="string" column="entry" length="7"><options><option name="default">admin</option></options></field>
+    </entity>
+</doctrine-mapping>

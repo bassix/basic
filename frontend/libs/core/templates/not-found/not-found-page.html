@@ -1,0 +1,37 @@
+<bx-page-head
+  [breadcrumbDensity]="frame.head?.breadcrumbDensity ?? 'default'"
+  [breadcrumbTone]="frame.head?.breadcrumbTone ?? 'default'"
+  [tone]="frame.head?.tone ?? 'default'"
+  [align]="frame.head?.align ?? 'content'"
+  [leadStyle]="frame.head?.lead ?? 'default'"
+  [eyebrowTone]="frame.head?.eyebrowTone ?? 'default'"
+  [breadcrumbLabel]="'shell.breadcrumb' | transloco"
+  [breadcrumbs]="
+    frame.head?.breadcrumbHome
+      ? [
+          { label: 'shell.home' | transloco, href: '/' + locale() },
+          { label: 'error.notFound.title' | transloco },
+        ]
+      : []
+  "
+  [heading]="'error.notFound.title' | transloco"
+  [lead]="'error.notFound.text' | transloco"
+>
+  @if (eyebrowKey) {
+    <span eyebrow>{{ eyebrowKey | transloco }}</span>
+  }
+</bx-page-head>
+<div
+  class="column actions"
+  [class.content]="frame.head?.align !== 'column'"
+  [class.with-closing]="closingVisible()"
+>
+  <a class="action" [routerLink]="['/', locale()]">{{ 'error.notFound.home' | transloco }}</a>
+  @if (contactActive()) {
+    <a class="link" [routerLink]="contact()">{{ 'error.notFound.contact' | transloco }}</a>
+  }
+</div>
+
+@if (closingVisible()) {
+  <bx-contact-cta pageType="not-found" [fallback]="false" class="cta" />
+}

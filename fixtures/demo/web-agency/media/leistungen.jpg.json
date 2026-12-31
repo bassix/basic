@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "leistungen",
+  "prompt": "three German colleagues of Central European appearance at a web agency in a Rhineland town, standing at a glass wall covered with paper sketches and color swatches, discussing: a woman in her thirties with long styled chestnut hair and natural make-up facing the camera, a tall man in his twenties with short blond hair seen from the side, and a woman in her fifties with a stylish silver bob seen from behind; well-groomed, stylish modern business-casual office wear, friendly and confident, modern studio, soft flattering light, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 3100838430,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Gemeinsame Projektplanung",
+      "en": "Planning a project",
+      "fr": "Planification d’un projet",
+      "es": "Planificación de un proyecto",
+      "it": "Pianificazione di un progetto",
+      "nl": "Een project plannen",
+      "pl": "Planowanie projektu"
+    },
+    "alt": {
+      "de": "Drei Kollegen besprechen Skizzen und Farbmuster an einer Glaswand.",
+      "en": "Three colleagues discuss sketches and colour swatches on a glass wall.",
+      "fr": "Trois collègues discutent de croquis et d’échantillons de couleurs sur une paroi vitrée.",
+      "es": "Tres compañeros comentan bocetos y muestras de color en una pared de cristal.",
+      "it": "Tre colleghi discutono schizzi e campioni di colore su una parete di vetro.",
+      "nl": "Drie collega’s bespreken schetsen en kleurstalen op een glazen wand.",
+      "pl": "Trzy osoby z zespołu omawiają szkice i próbki kolorów na szklanej ścianie."
+    },
+    "caption": {
+      "de": "Das fiktive Agenturteam plant einen Webauftritt.",
+      "en": "The fictional agency team plans a website.",
+      "fr": "L’équipe de l’agence fictive prépare un site web.",
+      "es": "El equipo de la agencia ficticia planifica un sitio web.",
+      "it": "Il team dell’agenzia immaginaria pianifica un sito web.",
+      "nl": "Het team van het fictieve bureau plant een website.",
+      "pl": "Zespół fikcyjnej agencji planuje stronę internetową."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+# GET /api/admin/legal/revisions/{id}: one revision with its Markdown source, drafts included. Run legal-history.http first.
+# Needs a signed-in session of a profile with legal.read (Editorial or Admin): run auth/login.http first, the HTTP client keeps the cookie.
+
+### [smoke] One revision
+GET {{base}}/api/admin/legal/revisions/{{legal_revision_id}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] a known revision is read or none exists yet", () => {
+        try {
+            client.assert((response.status === 200 && response.body.body !== undefined) || (response.status === 404 && client.global.get("legal_revision_id") === "none"), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] a known revision is read or none exists yet");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] a known revision is read or none exists yet");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Unknown revision
+GET {{base}}/api/admin/legal/revisions/does-not-exist
+Accept: application/json
+
+> {%
+    client.test("[negative] an unknown revision is not found", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown revision is not found");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown revision is not found");
+            throw error;
+        }
+    });
+%}

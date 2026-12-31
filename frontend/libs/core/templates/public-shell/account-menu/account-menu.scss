@@ -1,0 +1,55 @@
+@reference "#basic.css";
+
+:host {
+  @apply contents;
+
+  .visually-hidden {
+    @apply sr-only;
+  }
+
+  .desktop {
+    @apply hidden lg:contents;
+  }
+
+  .trigger {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    &.mobile {
+      @apply lg:hidden;
+    }
+  }
+
+  .identity {
+    @apply flex items-center justify-center;
+
+    &.unnamed {
+      @apply size-8 rounded-full bg-surface-variant text-on-surface;
+    }
+  }
+
+  .group {
+    @apply flex w-full flex-col gap-1 text-start;
+  }
+
+  // a long name or address is cut visually; the group keeps it whole for screen readers
+  .name {
+    @apply min-w-0 max-w-56 wrap-anywhere px-3 py-1 text-label text-on-surface-variant;
+  }
+
+  .item {
+    @apply flex min-h-10 w-full cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-left whitespace-normal wrap-anywhere text-label text-on-surface;
+
+    &:hover,
+    &:focus {
+      @apply bg-surface-variant text-on-surface-variant;
+    }
+
+    &:focus-visible {
+      @apply outline-2 -outline-offset-2 outline-focus-ring;
+    }
+  }
+}

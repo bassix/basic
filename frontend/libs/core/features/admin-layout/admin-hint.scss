@@ -1,0 +1,45 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col items-start gap-2;
+
+  .toggle {
+    @apply inline-flex min-h-8 max-w-full cursor-pointer items-center gap-2 rounded-md px-2 text-label text-on-surface-variant max-lg:min-h-11 hover:bg-surface-variant hover:text-on-surface;
+
+    &.open {
+      @apply bg-secondary-container text-on-secondary-container;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  bx-icon {
+    @apply size-4 shrink-0;
+  }
+
+  .panel {
+    @apply flex w-full min-w-0 flex-col items-start gap-2 rounded-md border border-outline-variant p-3 text-body-2 text-on-surface-variant;
+
+    &[hidden] {
+      @apply hidden;
+    }
+  }
+
+  .text {
+    @apply flex w-full min-w-0 flex-col gap-2;
+  }
+}
+
+:host(.compact) {
+  @apply contents;
+
+  .toggle {
+    @apply size-8 justify-center p-0 max-lg:size-11;
+  }
+
+  .panel {
+    @apply basis-full;
+  }
+}

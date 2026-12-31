@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "blog-6",
+  "prompt": "a German craftsman of Central European appearance in his forties with short brown hair and a tidy beard, in a work apron over a plain shirt, standing in his tidy woodworking workshop with warm light and wood shavings, arms crossed, looking at the camera with a relaxed confident smile, no camera anywhere in the scene, nothing hanging on the wall, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 2870833781,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Handwerk im Netz",
+      "en": "Craftsmanship online",
+      "fr": "L’artisanat en ligne",
+      "es": "La artesanía en internet",
+      "it": "L’artigianato in rete",
+      "nl": "Vakmanschap online",
+      "pl": "Rzemiosło w sieci"
+    },
+    "alt": {
+      "de": "Ein Handwerker mit Schürze steht mit verschränkten Armen in seiner Holzwerkstatt.",
+      "en": "A craftsman wearing an apron stands with folded arms in his woodworking shop.",
+      "fr": "Un artisan en tablier se tient les bras croisés dans son atelier de menuiserie.",
+      "es": "Un artesano con delantal está de pie con los brazos cruzados en su taller de carpintería.",
+      "it": "Un artigiano con un grembiule è in piedi a braccia conserte nel suo laboratorio di falegnameria.",
+      "nl": "Een vakman met een schort staat met zijn armen over elkaar in zijn houtwerkplaats.",
+      "pl": "Rzemieślnik w fartuchu stoi ze skrzyżowanymi ramionami w swoim warsztacie stolarskim."
+    },
+    "caption": {
+      "de": "Fiktives Handwerksprojekt aus dem Agenturblog.",
+      "en": "A fictional craft business project from the agency blog.",
+      "fr": "Un projet fictif d’entreprise artisanale présenté sur le blog de l’agence.",
+      "es": "Un proyecto ficticio para un negocio artesanal en el blog de la agencia.",
+      "it": "Un progetto immaginario per un’attività artigianale dal blog dell’agenzia.",
+      "nl": "Een fictief project voor een ambachtelijk bedrijf op het blog van het bureau.",
+      "pl": "Fikcyjny projekt dla firmy rzemieślniczej z bloga agencji."
+    }
+  }
+}

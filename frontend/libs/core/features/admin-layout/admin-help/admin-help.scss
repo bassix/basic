@@ -1,0 +1,17 @@
+@reference "#basic.css";
+
+:host {
+  @apply block lg:flex lg:gap-10 print:block;
+
+  bx-search-field {
+    @apply block pt-4;
+  }
+
+  article {
+    @apply flex min-w-0 flex-1 flex-col gap-4 pt-4 wrap-anywhere print:pt-0;
+  }
+
+  h2 {
+    @apply text-headline-4 text-heading print:break-after-avoid;
+  }
+}

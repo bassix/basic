@@ -1,0 +1,111 @@
+@if (view(); as current) {
+  @let article = current.articles[current.id];
+  <bx-page-head
+    align="column"
+    [focusable]="!example()"
+    [level]="example() ? 3 : 1"
+    [heading]="article.title"
+    [lead]="article.description"
+    [breadcrumbLabel]="'shell.breadcrumb' | transloco"
+    [breadcrumbs]="[
+      { label: 'shell.home' | transloco, href: '/' + locale() },
+      { label: article.title },
+    ]"
+  />
+  <div class="layout">
+    <nav class="aside" [attr.aria-label]="'topics.explore' | transloco">
+      <p class="aside-title">{{ 'topics.explore' | transloco }}</p>
+      <ng-container [ngTemplateOutlet]="entries" />
+    </nav>
+    <article>
+      <nav class="disclosure" [attr.aria-label]="'topics.explore' | transloco">
+        <bx-accordion-item [heading]="'topics.explore' | transloco">
+          <ng-container [ngTemplateOutlet]="entries" />
+        </bx-accordion-item>
+      </nav>
+      @for (section of article.sections; track $index) {
+        <section>
+          <h2 [attr.aria-level]="example() ? 4 : null">
+            {{ section.heading }}
+            @if (section.planned) {
+              <bx-badge wrap tone="info">{{ 'starter.outlook.planned' | transloco }}</bx-badge>
+            }
+          </h2>
+          @for (line of section.paragraphs; track $index) {
+            <p>{{ line }}</p>
+          }
+          @if (section.items; as items) {
+            <ul>
+              @for (item of items; track $index) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+          @if (section.moduleList) {
+            <p role="status" [class.hidden-message]="rows().length || busy()">
+              @if (busy()) {
+                {{ 'topics.loading' | transloco }}
+              } @else if (!rows().length) {
+                {{ 'topics.error' | transloco }}
+              } @else if (retried()) {
+                {{ 'topics.ready' | transloco }}
+              }
+            </p>
+            @if (rows().length) {
+              <ul class="modules">
+                @for (row of rows(); track row.id) {
+                  <li [attr.data-module]="row.id">
+                    <strong>{{ name(row.id) }}</strong>
+                    <bx-badge wrap [tone]="row.state === 'on' ? 'success' : 'neutral'">{{
+                      'topics.' + row.state | transloco
+                    }}</bx-badge>
+                    @if (destination(row); as url) {
+                      <a [href]="url">{{ 'topics.visit.' + row.id | transloco }}</a>
+                    } @else if (explanation(row); as key) {
+                      <span>{{
+                        key
+                          | transloco
+                            : { module: name(row.id), prerequisite: name(row.prerequisite) }
+                      }}</span>
+                    }
+                  </li>
+                }
+              </ul>
+            } @else {
+              <bx-button variant="secondary" [disabled]="busy()" (click)="retry()">{{
+                'topics.retry' | transloco
+              }}</bx-button>
+            }
+          }
+          @if (section.picture; as picture) {
+            <bx-starter-diagram
+              class="picture"
+              [name]="diagrams[current.id]"
+              [labels]="picture.labels"
+              [alt]="picture.alt"
+              [caption]="picture.caption"
+            />
+          }
+        </section>
+      }
+      <a [routerLink]="['/', locale()]">{{ 'topics.back' | transloco }}</a>
+    </article>
+  </div>
+  <ng-template #entries>
+    <ol class="entries">
+      @for (id of topics; track id) {
+        <li>
+          <a
+            [routerLink]="topicUrl(id, locale())"
+            [attr.aria-current]="current.id === id ? 'page' : null"
+            >{{ current.articles[id].title }}</a
+          >
+        </li>
+      }
+    </ol>
+  </ng-template>
+} @else if (page()?.status === 503) {
+  <bx-error-state [problem]="{ title: ('blog.error' | transloco) }" [level]="2" />
+} @else {
+  <bx-not-found-page />
+}

@@ -1,0 +1,55 @@
+<figure>
+  <div class="diagram" aria-hidden="true" [attr.data-name]="name()">
+    @for (scene of scenes(); track scene.arrangement) {
+      <svg
+        [attr.class]="scene.arrangement"
+        [attr.viewBox]="'0 0 ' + scene.width + ' ' + scene.height"
+      >
+        @for (rect of scene.frames; track $index) {
+          <rect
+            [attr.class]="rect.look"
+            [attr.x]="rect.x"
+            [attr.y]="rect.y"
+            [attr.width]="rect.width"
+            [attr.height]="rect.height"
+            [attr.rx]="rect.radius"
+            [attr.stroke-dasharray]="rect.dash"
+          />
+        }
+        @for (line of scene.lines; track $index) {
+          <path [attr.class]="line.look" [attr.d]="line.d" [attr.stroke-dasharray]="line.dash" />
+        }
+        @for (rect of scene.boxes; track $index) {
+          <rect
+            [attr.class]="'box ' + rect.look"
+            [attr.x]="rect.x"
+            [attr.y]="rect.y"
+            [attr.width]="rect.width"
+            [attr.height]="rect.height"
+            [attr.rx]="rect.radius"
+            [attr.stroke-dasharray]="rect.dash"
+          />
+        }
+        @for (text of scene.texts; track $index) {
+          <text
+            [attr.class]="text.look"
+            [attr.transform]="text.place"
+            [attr.font-size]="text.size"
+            [attr.text-anchor]="text.anchor"
+          >
+            {{ text.text }}
+          </text>
+        }
+      </svg>
+    }
+  </div>
+  <figcaption>{{ caption() }}</figcaption>
+  <details>
+    <summary>{{ 'starter.asText' | transloco }}</summary>
+    <ul>
+      @for (line of lines(); track $index) {
+        <li>{{ line }}</li>
+      }
+    </ul>
+  </details>
+</figure>

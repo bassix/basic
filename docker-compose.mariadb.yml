@@ -1,0 +1,107 @@
+# Production-ready defaults of the mariadb service; development extras live in docker-compose.mariadb.dev.yml.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  mariadb:
+    image: mariadb:11.4.13@sha256:a8992b5e5404d11e03c54a31d0c1bdea3fd116d283aa6d1a627551f29045309b
+    container_name: ${APP_NAME:?required}_mariadb
+    restart: unless-stopped
+    command:
+      - mariadbd
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --character-set-collations=utf8mb4=utf8mb4_unicode_ci
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:?required}
+      MARIADB_USER: ${DB_USER:?required}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?required}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?required}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+      - /run/mysqld:size=1m,uid=999,gid=999,mode=1777
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - internal
+      - media-internal
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+    logging: *logging
+
+  mariadb-backup:
+    image: mariadb:11.4.13@sha256:a8992b5e5404d11e03c54a31d0c1bdea3fd116d283aa6d1a627551f29045309b
+    container_name: ${APP_NAME:?required}_mariadb_backup
+    profiles:
+      - backup
+    restart: unless-stopped
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    user: "999:999"
+    environment:
+      MYSQL_PWD: ${DB_ROOT_PASSWORD:?required}
+      BACKUP_INTERVAL: "86400"
+      BACKUP_KEEP: "7"
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -eu -o pipefail
+        trap 'exit 0' TERM INT
+        while :; do
+          name="basic-mariadb-$$(date -u +%Y%m%dT%H%M%SZ).sql.gz"
+          if mariadb-dump --host=mariadb --user=root --all-databases --single-transaction --routines --events --triggers \
+              | gzip > "/var/lib/mysql/.$$name.part"; then
+            mv "/var/lib/mysql/.$$name.part" "/var/lib/mysql/$$name"
+            echo "mariadb-backup: wrote $$name"
+          else
+            rm -f "/var/lib/mysql/.$$name.part"
+            echo "mariadb-backup: dump failed" >&2
+          fi
+          find /var/lib/mysql -maxdepth 1 -name 'basic-mariadb-*.sql.gz' | sort -r | tail -n +$$((BACKUP_KEEP + 1)) | xargs -r rm -f
+          sleep "$$BACKUP_INTERVAL" & wait $$!
+        done
+    volumes:
+      - backups:/var/lib/mysql
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "find /var/lib/mysql -maxdepth 1 -name 'basic-mariadb-*.sql.gz' -mmin -1500 | grep -q ."]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 5m
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+    logging: *logging

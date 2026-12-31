@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "sommerfest-6",
+  "prompt": "the low-rise rooftops and chimneys of a European city at dusk seen from a rooftop terrace with string lights glowing and empty wooden deck chairs in the foreground, no skyscrapers, no landmarks, no people, warm blue hour, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 296771816,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Ausklang über den Dächern",
+      "en": "Evening over the rooftops",
+      "fr": "Le soir au-dessus des toits",
+      "es": "El atardecer sobre los tejados",
+      "it": "La sera sopra i tetti",
+      "nl": "Avond boven de daken",
+      "pl": "Wieczór ponad dachami"
+    },
+    "alt": {
+      "de": "Leere Liegestühle und Lichterketten stehen vor den Dächern der Stadt in der Dämmerung.",
+      "en": "Empty deck chairs and string lights overlook city rooftops at dusk.",
+      "fr": "Des transats vides et des guirlandes lumineuses surplombent les toits de la ville au crépuscule.",
+      "es": "Tumbonas vacías y guirnaldas de luces dominan los tejados de la ciudad al anochecer.",
+      "it": "Sedie a sdraio vuote e fili di luci si affacciano sui tetti della città al crepuscolo.",
+      "nl": "Lege ligstoelen en lichtslingers kijken in de schemering uit over de daken van de stad.",
+      "pl": "Puste leżaki i girlandy świetlne znajdują się ponad dachami miasta o zmierzchu."
+    },
+    "caption": {
+      "de": "Ausklang des Sommerfests der fiktiven Agentur.",
+      "en": "The close of the fictional agency's summer party.",
+      "fr": "La fin de la fête d’été de l’agence fictive.",
+      "es": "El cierre de la fiesta de verano de la agencia ficticia.",
+      "it": "La conclusione della festa estiva dell’agenzia immaginaria.",
+      "nl": "De afsluiting van het zomerfeest van het fictieve bureau.",
+      "pl": "Zakończenie letniej imprezy fikcyjnej agencji."
+    }
+  }
+}

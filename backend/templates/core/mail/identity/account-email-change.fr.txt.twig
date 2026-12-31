@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Nouvelle adresse e-mail pour un compte existant – {{ branding.siteName }}{% endblock %}
+{% block content %}Une personne qui a un compte sur {{ branding.siteName }} souhaite utiliser désormais cette adresse e-mail pour ce compte. Ce message ne confirme pas une inscription.
+
+Si vous n’avez pas demandé ce changement, ignorez ce message : rien ne change et le compte garde son adresse actuelle.
+
+Si vous l’avez demandé, confirmez-le avec le lien ci-dessous ; ce lien fonctionne une seule fois et expire le {{ fields.expiresAt }}.
+
+Confirmer le changement d’adresse e-mail: {{ fields.link }}
+{% endblock %}

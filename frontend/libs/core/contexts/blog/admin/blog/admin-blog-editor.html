@@ -1,0 +1,623 @@
+<ng-template #returnLink
+  ><a class="link" [routerLink]="backPath" [queryParams]="backParams">{{
+    'admin.pages.editor.back' | transloco
+  }}</a>
+</ng-template>
+@if (loaded.isLoading() || loaded.error() || !loaded.hasValue() || choosingKind()) {
+  <ng-template bxAdminPageActions><ng-container [ngTemplateOutlet]="returnLink" /></ng-template>
+}
+@if (loaded.isLoading()) {
+  <bx-skeleton [lines]="10" />
+} @else if (loaded.error()) {
+  <bx-error-state [problem]="{ title: editorText(loadError()) | transloco }" [level]="2">
+    <bx-button actions (click)="loaded.reload()">{{ 'admin.legal.retry' | transloco }}</bx-button>
+  </bx-error-state>
+} @else if (loaded.hasValue() && !choosingKind()) {
+  @if (trashed()) {
+    <bx-alert tone="info">{{ 'admin.blog.trash.readOnly' | transloco }}</bx-alert>
+  }
+  <form class="form" novalidate (submit)="save($event)">
+    <div class="editor-toolbar">
+      <div class="website-status">
+        @if (live()) {
+          @if (pendingLanguages().length > 0) {
+            <bx-badge tone="warning">{{
+              'admin.languageStrip.unpublishedChanges' | transloco
+            }}</bx-badge>
+            <span class="pending-languages">{{ pendingNames() }}</span>
+          } @else if (!dirty()) {
+            <bx-badge tone="success">{{ 'admin.contentPublish.upToDate' | transloco }}</bx-badge>
+          }
+        }
+        @if (!live() || dirty() || releasedNotice()) {
+          <p class="note" role="status">{{ toolbarNote() }}</p>
+        }
+        @if (publicationUrl(); as url) {
+          <a class="link" [href]="url" target="_blank" rel="noopener">{{
+            'admin.pages.area.openPost' | transloco
+          }}</a>
+        }
+      </div>
+      <div class="actions">
+        @if (writable()) {
+          @if (live() && session.can('content.publish')) {
+            <bx-button
+              type="button"
+              [loading]="busy() && saveAction() === 'publish'"
+              [disabled]="busy() && saveAction() !== 'publish'"
+              (click)="save(undefined, true)"
+              >{{ 'admin.contentPublish.saveAndPublish' | transloco }}</bx-button
+            >
+          }
+          <bx-button
+            type="submit"
+            [variant]="live() && session.can('content.publish') ? 'secondary' : 'primary'"
+            [loading]="busy() && saveAction() === 'draft'"
+            [disabled]="busy() && saveAction() !== 'draft'"
+            >{{
+              (legacyLive()
+                ? 'admin.contentPublish.saveAndPublish'
+                : live()
+                  ? 'admin.contentPublish.saveAsDraft'
+                  : 'admin.blog.save'
+              ) | transloco
+            }}</bx-button
+          >
+        }
+        <ng-template bxAdminPageActions>
+          <ng-container [ngTemplateOutlet]="returnLink" />
+          @if (post(); as saved) {
+            @if (!trashed() && session.can('blog.publish') && !languageStates()) {
+              <bx-button
+                variant="secondary"
+                [disabled]="dirty() || (busy() && !publishDialog.loading())"
+                [loading]="publishDialog.loading()"
+                (click)="requestPublication()"
+              >
+                {{ publicationAction() | transloco }}
+              </bx-button>
+            }
+            @if (session.can('blog.delete')) {
+              @if (trashed()) {
+                <bx-button variant="secondary" [disabled]="busy()" (click)="restore()">{{
+                  'admin.blog.trash.restore' | transloco
+                }}</bx-button>
+                <bx-button
+                  variant="danger"
+                  [disabled]="busy()"
+                  (click)="prepareLifecycle('purge')"
+                  >{{ 'admin.blog.trash.purge' | transloco }}</bx-button
+                >
+              } @else {
+                <bx-button
+                  variant="danger"
+                  [disabled]="dirty() || busy()"
+                  (click)="prepareLifecycle('move')"
+                  >{{ 'admin.blog.trash.move' | transloco }}</bx-button
+                >
+              }
+            }
+          }
+        </ng-template>
+      </div>
+    </div>
+    @if (error() === 'admin.legal.conflict.text') {
+      <bx-error-state
+        class="save-error"
+        tabindex="-1"
+        [problem]="{
+          title: 'admin.legal.conflict.title' | transloco,
+          detail: editorText(error()) | transloco,
+        }"
+        [level]="2"
+      >
+        <bx-button actions type="button" [disabled]="busy()" (click)="reload()">{{
+          'admin.legal.conflict.reload' | transloco
+        }}</bx-button>
+      </bx-error-state>
+    } @else if (error() && error() !== 'admin.blog.invalidDate') {
+      <bx-alert
+        class="save-error"
+        tabindex="-1"
+        tone="error"
+        [heading]="(reloading() ? 'admin.pages.area.failed' : 'admin.users.failed') | transloco"
+        >{{ editorText(error()) | transloco }}</bx-alert
+      >
+    }
+    @if (publishError()) {
+      <bx-alert tone="error" [heading]="'admin.contentPublish.failedHeading' | transloco">{{
+        publishError()
+      }}</bx-alert>
+    }
+    <div class="workspace">
+      <section class="section content-panel" aria-labelledby="blog-content">
+        <h2 class="heading" id="blog-content">
+          {{ editorText('admin.blog.content') | transloco }}
+        </h2>
+        <ng-template #translationFields let-language>
+          <div class="translation" [attr.lang]="language.locale">
+            @if (currentFailure(); as reason) {
+              <bx-alert tone="warning">{{ reason }}</bx-alert>
+            }
+            @if (!isPage()) {
+              <p class="note">{{ 'admin.blog.translationHint' | transloco }}</p>
+            }
+            <bx-form-field [label]="'admin.blog.title' | transloco">
+              <bx-input
+                [formField]="editor.translations[translationLocale(language.locale)].title"
+                (valueChange)="suggestSlug(translationLocale(language.locale), $event)"
+              />
+            </bx-form-field>
+            <bx-form-field
+              [label]="'admin.blog.slug' | transloco"
+              [hint]="
+                (isPage() ? 'admin.pages.editor.slugHint' : 'admin.blog.postSlugHint') | transloco
+              "
+            >
+              <bx-input
+                [formField]="editor.translations[translationLocale(language.locale)].slug"
+                (input)="manualSlugs.add(translationLocale(language.locale))"
+              />
+            </bx-form-field>
+            <bx-form-field
+              [label]="editorText('admin.blog.excerpt') | transloco"
+              [hint]="editorText('admin.blog.excerptHint') | transloco"
+            >
+              <bx-textarea
+                [rows]="4"
+                [formField]="editor.translations[translationLocale(language.locale)].excerpt"
+              />
+            </bx-form-field>
+            <bx-accordion-item
+              class="search-engines"
+              [heading]="'admin.page.editor.seo.heading' | transloco"
+              [(open)]="seoOpen"
+            >
+              <div class="seo-fields">
+                <bx-form-field
+                  [label]="'admin.page.editor.seo.title' | transloco"
+                  [hint]="
+                    ('admin.page.editor.seo.titleHint' | transloco) +
+                    (isPage() ? '' : ' ' + ('admin.page.editor.seo.siteName' | transloco))
+                  "
+                >
+                  <bx-input
+                    [formField]="editor.translations[translationLocale(language.locale)].seoTitle"
+                    [characterLimit]="200"
+                  />
+                </bx-form-field>
+                <bx-form-field
+                  [label]="'admin.page.editor.seo.description' | transloco"
+                  [hint]="'admin.page.editor.seo.descriptionHint' | transloco"
+                >
+                  <bx-textarea
+                    [rows]="3"
+                    [formField]="
+                      editor.translations[translationLocale(language.locale)].metaDescription
+                    "
+                    [characterLimit]="160"
+                  />
+                </bx-form-field>
+                <bx-checkbox
+                  [formField]="editor.translations[translationLocale(language.locale)].noindex"
+                  >{{ 'admin.page.editor.seo.noindex' | transloco }}</bx-checkbox
+                >
+              </div>
+            </bx-accordion-item>
+            @if (blockMode()) {
+              <section class="blocks-section" aria-labelledby="blocks-heading">
+                <h3 class="heading" id="blocks-heading">
+                  {{ 'admin.blocks.heading' | transloco }}
+                </h3>
+                @if (stagedBody()) {
+                  <p class="note">{{ 'admin.blocks.staged' | transloco }}</p>
+                }
+                @if (blockTypes.error()) {
+                  <bx-alert tone="error">{{ 'admin.blocks.catalogFailed' | transloco }}</bx-alert>
+                } @else if (blockTypes.hasValue()) {
+                  <bx-block-editor
+                    [(blocks)]="blocks"
+                    (periodEdited)="markPeriodDirty()"
+                    [types]="blockSchemas()"
+                    [locale]="translationLocale(language.locale)"
+                    [disabled]="!writable() || busy()"
+                    [errors]="blockErrors()"
+                    [pages]="pageChoices()"
+                    [permissions]="session.me()?.permissions ?? []"
+                    [userId]="session.me()?.id ?? ''"
+                  />
+                } @else {
+                  <bx-skeleton [lines]="3" />
+                }
+              </section>
+            } @else {
+              <bx-form-field [label]="'admin.blog.body' | transloco">
+                <bx-blog-body-editor
+                  documentLinks
+                  [formField]="editor.translations[translationLocale(language.locale)].bodyMarkdown"
+                  [locale]="translationLocale(language.locale)"
+                  [permissions]="session.me()?.permissions ?? []"
+                  [userId]="session.me()?.id ?? ''"
+                />
+              </bx-form-field>
+            }
+          </div>
+        </ng-template>
+        <bx-tabs [label]="'admin.blog.languages' | transloco" [(selected)]="selected">
+          @for (language of languages; track language.locale; let index = $index) {
+            <bx-tab [label]="language.name">
+              @if (selected() === index) {
+                <ng-container
+                  [ngTemplateOutlet]="translationFields"
+                  [ngTemplateOutletContext]="{ $implicit: language }"
+                />
+              }
+            </bx-tab>
+          }
+        </bx-tabs>
+      </section>
+      <aside class="inspector" [attr.aria-label]="'admin.blog.publication' | transloco">
+        <bx-form-field
+          class="content-type"
+          [label]="'admin.pages.area.type' | transloco"
+          [hint]="post() ? ('admin.pages.editor.immutableHint' | transloco) : undefined"
+          [error]="kindError() ? (kindError() | transloco) : undefined"
+        >
+          <bx-input [value]="'admin.pages.area.' + kind() | transloco" [readonly]="true" />
+        </bx-form-field>
+        <section class="section" aria-labelledby="blog-publication">
+          <h2 class="heading" id="blog-publication">{{ 'admin.blog.publication' | transloco }}</h2>
+          <bx-badge [tone]="stateTones[trashed() ? 'trash' : publicationState()]">
+            {{
+              (trashed() ? 'admin.blog.trash.label' : 'admin.blog.' + publicationState())
+                | transloco
+            }}
+          </bx-badge>
+          @if (overdue() && !trashed()) {
+            <bx-badge tone="warning">{{ 'admin.languageStrip.overdue' | transloco }}</bx-badge>
+          }
+          @if (periodLine(); as line) {
+            <p class="note" role="status">
+              {{
+                'admin.blog.period.line.' + line.key
+                  | transloco: { time: periodLabel(line.time, language.locale()) }
+              }}
+            </p>
+          }
+          @if (live()) {
+            <p class="note">{{ 'admin.contentPublish.hint' | transloco }}</p>
+          }
+          @if (!trashed() && !languageStates()) {
+            @if (publicationState() === 'published') {
+              <p class="note">{{ editorText('admin.blog.liveWarning') | transloco }}</p>
+            }
+            <p class="note">{{ editorText('admin.blog.postPublicationHint') | transloco }}</p>
+          }
+          <bx-form-field class="translation-language" [label]="'admin.blog.languages' | transloco">
+            <bx-select
+              [value]="contentLocale()"
+              [options]="languageOptions"
+              [disabled]="busy()"
+              (valueChange)="changeLanguage($event)"
+            />
+          </bx-form-field>
+          @if (session.can('blog.publish') && session.can('blog.write') && !isPage()) {
+            <bx-form-field
+              class="publication-time"
+              [label]="'admin.blog.publicationTime' | transloco"
+              [hint]="
+                editorText(
+                  post()?.status === 'published'
+                    ? 'admin.blog.publicationLiveHint'
+                    : 'admin.blog.publicationHint'
+                ) | transloco: { zone: publicationZone() }
+              "
+              [error]="
+                error() === 'admin.blog.invalidDate' ? (editorText(error()) | transloco) : undefined
+              "
+            >
+              <bx-input type="datetime-local" [step]="1" [formField]="editor.publishedAtLocal" />
+            </bx-form-field>
+            @if (publicationLabel()) {
+              <p class="note">{{ publicationLabel() }}</p>
+            }
+          }
+          @if (session.can('blog.write') && session.can('blog.publish')) {
+            <bx-visibility-period
+              [from]="model().visibleFrom"
+              [until]="model().visibleUntil"
+              (fromChange)="setPeriod('visibleFrom', $event)"
+              (untilChange)="setPeriod('visibleUntil', $event)"
+              [disabled]="!writable() || busy()"
+              [fromError]="periodErrors()['visibleFrom']"
+              [untilError]="periodErrors()['visibleUntil']"
+              (edited)="markPeriodDirty()"
+            />
+          }
+        </section>
+        <section class="section teaser" aria-labelledby="blog-image">
+          <h2 class="heading" id="blog-image">{{ editorText('admin.blog.image') | transloco }}</h2>
+          @if (model().teaserMediaId) {
+            <div class="teaser-frame">
+              @if (teaserPreview(); as preview) {
+                <img
+                  class="teaser-preview"
+                  [src]="preview.url"
+                  [width]="preview.width"
+                  [height]="preview.height"
+                  [alt]="teaserAlt()"
+                />
+              } @else if (teaserTrashed()) {
+                <bx-alert tone="warning">{{ 'media.trash.reference' | transloco }}</bx-alert>
+              } @else if (selectedTeaser.isLoading()) {
+                <bx-skeleton [lines]="2" />
+              } @else {
+                <p class="note">{{ 'media.error.load' | transloco }}</p>
+              }
+            </div>
+            @if (
+              !teaserTrashed() && selectedTeaser.hasValue() && selectedTeaser.value();
+              as asset
+            ) {
+              <bx-badge
+                [tone]="asset.releaseState === 'public' ? 'success' : 'neutral'"
+                [icon]="asset.releaseState === 'public' ? undefined : 'lock'"
+                >{{
+                  (asset.releaseState === 'public'
+                    ? 'media.publicPreview'
+                    : 'media.protectedPreview'
+                  ) | transloco
+                }}</bx-badge
+              >
+            }
+            <p class="note">
+              {{
+                (teaserAlt() ? 'admin.blog.teaser.alt' : 'admin.blog.teaser.noAlt')
+                  | transloco: { alt: teaserAlt() }
+              }}
+            </p>
+          } @else {
+            <p class="note">{{ editorText('admin.blog.noImage') | transloco }}</p>
+          }
+          <p class="note">{{ editorText('admin.blog.teaser.where') | transloco }}</p>
+          @if (writable()) {
+            <div class="actions">
+              @if (session.can('media.read')) {
+                <bx-button variant="secondary" [disabled]="busy()" (click)="picker.set(true)">
+                  {{
+                    (model().teaserMediaId ? 'admin.blog.changeImage' : 'admin.blog.chooseImage')
+                      | transloco
+                  }}
+                </bx-button>
+              }
+              @if (model().teaserMediaId) {
+                <bx-button variant="secondary" [disabled]="busy()" (click)="clearImage()">{{
+                  'admin.blog.removeImage' | transloco
+                }}</bx-button>
+              }
+            </div>
+          }
+          @if (kind() === 'post') {
+            <bx-form-field
+              [label]="'admin.blog.bodyEditor.caption' | transloco"
+              [hint]="
+                'admin.blog.teaser.captionHint'
+                  | transloco: { language: languages[selected()]?.name }
+              "
+            >
+              <bx-input
+                [attr.lang]="contentLocale()"
+                [characterLimit]="2000"
+                [disabled]="!writable() || busy()"
+                [value]="model().translations[contentLocale()].teaserCaption ?? ''"
+                (valueChange)="setCaption($event)"
+              />
+            </bx-form-field>
+            @if (libraryCaption(); as caption) {
+              <bx-button variant="tertiary" [disabled]="busy()" (click)="setCaption(caption)">
+                {{ 'admin.blog.teaser.copyCaption' | transloco }}
+              </bx-button>
+            }
+          }
+        </section>
+        @if (post(); as saved) {
+          <section class="section" aria-labelledby="language-strip-heading">
+            <bx-language-strip
+              [contentId]="saved.id"
+              [stateKey]="saved.version"
+              [blogPost]="!isPage()"
+              (publicPath)="languagePath.set($event)"
+              [listingId]="placements()?.listingId()"
+              [initialStates]="saved.languageStates ?? []"
+              [readonly]="trashed()"
+              [disabled]="!writable() || dirty() || busy()"
+              [notice]="blockNotice()"
+              (changed)="reload()"
+              (states)="stripStates.set($event)"
+              (referenceSelected)="reviewReference($event)"
+            />
+          </section>
+        }
+        @if (!isPage()) {
+          <section class="section" aria-labelledby="blog-tags">
+            <h2 class="heading" id="blog-tags">{{ 'admin.blog.taxonomy.tags' | transloco }}</h2>
+            <bx-blog-tag-input
+              [terms]="tagTerms.hasValue() ? (tagTerms.value()?.items ?? []) : []"
+              [loading]="tagTerms.isLoading() || !tagTerms.hasValue()"
+              [failed]="tagTerms.hasValue() && tagTerms.value() === null"
+              (retry)="tagTerms.reload()"
+              [locale]="contentLocale()"
+              [disabled]="!writable() || busy()"
+              [selected]="model().tagIds"
+              [created]="model().newTags"
+              (selectedChange)="tags({ ids: $event })"
+              (createdChange)="tags({ names: $event })"
+            />
+            @if (session.can('blog.read')) {
+              <a class="link" routerLink="/content/tags">{{
+                'admin.blog.tags.manage' | transloco
+              }}</a>
+            }
+          </section>
+        }
+        @if (post(); as saved) {
+          <bx-content-placements
+            [placePost]="placePost"
+            [contentId]="saved.id"
+            [stateKey]="saved"
+          />
+        } @else if (isPage()) {
+          <section class="section">
+            <p class="note">{{ 'admin.pages.area.saveFirst' | transloco }}</p>
+            @if (session.can('navigation.write')) {
+              <a class="link" routerLink="/content/structure">{{
+                'admin.pages.area.openStructure' | transloco
+              }}</a>
+            }
+          </section>
+        }
+        @if (!isPage()) {
+          <bx-accordion-item
+            [heading]="
+              ('admin.blog.categories' | transloco) + ' (' + model().categoryIds.length + ')'
+            "
+            name="post-metadata"
+          >
+            <section class="metadata-fields" aria-labelledby="blog-categories">
+              <h2 class="visually-hidden" id="blog-categories">
+                {{ 'admin.blog.categories' | transloco }}
+              </h2>
+              <p class="note">{{ 'admin.blog.categoryHint' | transloco }}</p>
+              @if (writable()) {
+                <a class="link" routerLink="/content/categories">{{
+                  'admin.blog.categories' | transloco
+                }}</a>
+              }
+              <div class="category-options">
+                <bx-blog-category-choices
+                  [items]="loaded.value().items"
+                  [selected]="model().categoryIds"
+                  [locale]="contentLocale()"
+                  [disabled]="!writable() || busy()"
+                  (changed)="category($event.id, $event.checked)"
+                />
+              </div>
+            </section>
+          </bx-accordion-item>
+        }
+      </aside>
+    </div>
+    @if (!publishDialog.open()) {
+      <bx-admin-save-recovery [failure]="saveFailure" />
+    }
+  </form>
+  <bx-block-examples [locale]="contentLocale()" />
+}
+@if (writable() && session.can('media.read')) {
+  <bx-media-picker
+    [(open)]="picker"
+    [userId]="session.me()?.id ?? ''"
+    [permissions]="session.me()?.permissions ?? []"
+    (selected)="image($event)"
+  />
+}
+<bx-dialog
+  [heading]="
+    (confirming() === 'move'
+      ? 'admin.blog.trash.confirmMoveTitle'
+      : confirming() === 'purge'
+        ? 'admin.blog.trash.confirmPurgeTitle'
+        : 'admin.blog.confirmTitle'
+    ) | transloco: { title: publicationTitle() }
+  "
+  [closeGuard]="canCloseConfirmation"
+  [open]="confirming() !== null"
+  (openChange)="$event || confirming.set(null)"
+>
+  <p>
+    {{
+      editorText(publicationConfirmation())
+        | transloco: { date: publicationLabel(), title: publicationTitle() }
+    }}
+  </p>
+  @if ((confirming() === 'move' || confirming() === 'purge') && error()) {
+    <bx-alert tone="error">{{ editorText(error()) | transloco }}</bx-alert>
+  }
+  @if (laterBlocks(); as later) {
+    <p>{{ later.key | transloco: later.params }}</p>
+  }
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" [disabled]="busy()" (click)="confirming.set(null)">{{
+      'admin.legal.confirm.cancel' | transloco
+    }}</bx-button>
+    <bx-button
+      [variant]="confirming() === 'purge' ? 'danger' : 'primary'"
+      [disabled]="busy()"
+      (click)="act()"
+      >{{
+        (confirming() === 'purge'
+          ? 'admin.blog.trash.purge'
+          : confirming() === 'move'
+            ? 'admin.blog.trash.move'
+            : 'admin.blog.confirm'
+        ) | transloco
+      }}</bx-button
+    >
+  </ng-container>
+</bx-dialog>
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="leaving()"
+  (openChange)="$event || answer(false)"
+>
+  <p>{{ 'admin.legal.leave' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>
+
+@if (choosingKind() && writable()) {
+  <bx-dialog
+    class="type-choice"
+    [heading]="'admin.pages.area.chooseType' | transloco"
+    [open]="true"
+    (openChange)="$event || cancelCreation()"
+  >
+    <p>{{ 'admin.pages.editor.chooseKind' | transloco }}</p>
+    <ng-container dialog-actions>
+      <bx-button #firstChoice (click)="chooseKind('page')">{{
+        'admin.pages.area.createPage' | transloco
+      }}</bx-button>
+      @if (modules.active('blog')) {
+        <bx-button (click)="chooseKind('post')">{{
+          'admin.pages.area.createPost' | transloco
+        }}</bx-button>
+      }
+      <bx-button variant="secondary" (click)="cancelCreation()">{{
+        'admin.legal.confirm.cancel' | transloco
+      }}</bx-button>
+    </ng-container>
+  </bx-dialog>
+}
+
+<bx-publish-dialog
+  #publishDialog
+  [blogPost]="!isPage()"
+  [contentId]="post()?.id ?? ''"
+  [title]="publicationTitle()"
+  [mode]="savingImages() ? 'save' : scheduled() ? 'schedule' : 'publish'"
+  [date]="publicationLabel()"
+  [notice]="blockNotice()"
+  [permissions]="session.me()?.permissions ?? []"
+  [submit]="savingImages() ? saveWithImages : publishWithImages"
+  [saveFailure]="saveFailure"
+  (closed)="saveDialogClosed()"
+  (completed)="publicationCompleted($event)"
+  (conflicted)="publicationConflict($event)"
+  (showInContent)="reviewReference($event)"
+/>

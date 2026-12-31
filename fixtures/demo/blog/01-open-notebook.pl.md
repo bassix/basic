@@ -1,0 +1,4 @@
+---
+{"title":"Otwieramy nasz zeszyt pracowni","slug":"otwieramy-nasz-zeszyt-pracowni","excerpt":"Demo Studio otwiera publiczny zeszyt o tworzeniu przydatnej strony internetowej."}
+---
+Demo Studio otwiera publiczny zeszyt o tworzeniu przydatnej strony internetowej. Jesteśmy fikcyjnym zespołem redakcyjnym, a wszystkie historie służą demonstracji. Zaczynamy od kilku zrozumiałych stron: krótkiego przedstawienia studia, dostępnego formularza kontaktowego i wygodnego bloga. Ładna strona główna niewiele daje, jeśli trudno znaleźć następny krok. W zeszycie wyjaśnimy nasze wybory, opiszemy wydania i podzielimy się obserwacjami ze zwykłych urządzeń. Obok krótkich wiadomości pojawią się praktyczne poradniki. Kategorie pozwolą wybrać własną drogę. Właściciel strony może zastąpić wszystkie te przykłady własnymi tekstami albo je usunąć.

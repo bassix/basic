@@ -1,0 +1,173 @@
+@reference "#basic.css";
+
+:host {
+  @apply relative isolate block pt-8 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-136 before:bg-page-glow md:pt-12 print:pt-0 print:before:hidden;
+
+  // the outer box keeps the gutter, the inner box is the column: the text and the hero measure the full column width
+  .outer {
+    @apply px-gutter;
+  }
+
+  .column {
+    @apply mx-auto flex w-full max-w-page-column min-w-0 flex-col gap-4;
+  }
+
+  .title {
+    @apply text-headline-1-m text-heading text-balance wrap-anywhere hyphens-auto md:hyphens-manual md:text-headline-1;
+  }
+
+  .title:focus:not(:focus-visible) {
+    @apply outline-none;
+  }
+
+  .title:focus-visible {
+    @apply rounded-sm outline-2 outline-offset-2 outline-focus-ring;
+  }
+
+  .eyebrow:empty {
+    @apply hidden;
+  }
+
+  .eyebrow,
+  .lead {
+    @apply max-sm:wrap-anywhere;
+  }
+
+  .lead {
+    @apply text-body-1 text-on-surface-variant;
+  }
+
+  .actions {
+    @apply mt-2 flex flex-wrap items-center gap-3;
+  }
+
+  time {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .wide {
+    @apply mx-auto w-full max-w-page-wide;
+  }
+
+  .hero {
+    @apply mt-8 md:mt-12;
+
+    &:has(.wide:empty) {
+      @apply hidden;
+    }
+  }
+}
+
+// the lead of a blog or news article stays within the reading measure
+:host([data-measure]) .lead {
+  @apply max-w-measure;
+}
+
+// the regular-weight lead (project option head.lead)
+:host([data-lead='regular']) .lead {
+  @apply text-lead-m md:text-lead;
+}
+
+:host .frame {
+  @apply contents;
+}
+
+// aligned to the content edge: the text measures the wide column of the hero and the cards, not the reading column
+:host([data-align='content']) .column {
+  @apply max-w-page-wide;
+}
+
+:host([data-eyebrow-tone='primary']) .eyebrow {
+  @apply text-primary;
+}
+
+:host([data-eyebrow-tone='secondary']) .eyebrow {
+  @apply text-on-surface-variant;
+}
+
+// the picture beside the text: from 768 px the text and the hero share the wide measure in two equal columns
+:host([data-media='beside']) {
+  .frame {
+    @apply md:grid md:grid-cols-2 md:items-center md:gap-x-8 md:frame-page-wide;
+  }
+
+  .outer {
+    @apply md:px-0;
+  }
+
+  .column,
+  .hero .wide {
+    @apply md:max-w-none;
+  }
+
+  .hero {
+    @apply md:mt-0;
+  }
+
+  // without a picture the text keeps the default block; the frame keeps the gutter (frame-page-wide), so the outer box
+  // stays without one and the text does not start a second gutter in (issue 1328)
+  .frame:has(.wide:empty) {
+    @apply md:block;
+
+    .column {
+      @apply md:max-w-page-column;
+    }
+  }
+}
+
+// beside the text without a picture: with `align='content'` the text keeps the wide content edge (issue 1310); this rule
+// outranks the reading column of the fallback above
+:host([data-media='beside'][data-align='content']) .frame:has(.wide:empty) .column {
+  @apply md:max-w-page-wide;
+}
+
+// a narrower picture beside the text: the grid has 12 columns, the picture takes 4, 5 or 6 of them
+:host([data-media='beside'][data-media-span]) .frame {
+  @apply md:grid-cols-12;
+}
+
+:host([data-media='beside'][data-media-span='4']) {
+  .outer {
+    @apply md:col-span-8;
+  }
+
+  .hero {
+    @apply md:col-span-4;
+  }
+}
+
+:host([data-media='beside'][data-media-span='5']) {
+  .outer {
+    @apply md:col-span-7;
+  }
+
+  .hero {
+    @apply md:col-span-5;
+  }
+}
+
+// Delay the shared grid only between md and lg. With display: contents the frame's width, margins and child spans
+// have no effect; the children use their original gutters and measures, including the no-picture content alignment.
+:host([data-media='beside'][data-media-breakpoint='lg']) {
+  .frame,
+  .frame:has(.wide:empty) {
+    @apply md:max-lg:contents;
+  }
+
+  .outer {
+    @apply md:max-lg:px-gutter;
+  }
+
+  .column {
+    @apply md:max-lg:max-w-page-column;
+  }
+
+  .hero {
+    @apply md:max-lg:mt-12;
+  }
+
+  .hero .wide,
+  &[data-align='content'] .column {
+    @apply md:max-lg:max-w-page-wide;
+  }
+}

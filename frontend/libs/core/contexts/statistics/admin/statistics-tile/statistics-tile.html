@@ -1,0 +1,73 @@
+<bx-card
+  icon="bar_chart"
+  data-controls
+  [heading]="'admin.statistics.tile.title' | transloco"
+  [level]="2"
+>
+  @if (state() === 'figures' || state() === 'failed') {
+    <bx-usage-ranges meta name="usage-tile" />
+  }
+  @switch (state()) {
+    @case ('off') {
+      <p class="message">{{ 'admin.statistics.off.title' | transloco }}</p>
+      <p>{{ 'admin.statistics.off.text' | transloco }}</p>
+      @if (mayOpenModules) {
+        <div class="ways">
+          <bx-usage-link route="/modules" [text]="'admin.statistics.off.open' | transloco" />
+        </div>
+      }
+    }
+    @case ('never') {
+      <p class="message">{{ 'admin.statistics.never.title' | transloco }}</p>
+      <p>{{ 'admin.statistics.never.text' | transloco }}</p>
+      <div class="ways">
+        <bx-usage-link [href]="website()" [text]="'admin.user.website' | transloco" />
+        <bx-usage-link route="/statistics" [text]="'admin.statistics.tile.open' | transloco" />
+      </div>
+    }
+    @case ('failed') {
+      <bx-usage-problem [titled]="true">
+        <bx-usage-link route="/statistics" [text]="'admin.statistics.tile.open' | transloco" />
+      </bx-usage-problem>
+    }
+    @case ('figures') {
+      @if (feed.problem() !== null) {
+        <bx-usage-problem class="problem" [titled]="true" />
+      }
+      <div
+        class="usage"
+        [attr.data-stale]="feed.stale() ? '' : null"
+        [attr.aria-busy]="feed.stale()"
+      >
+        <div class="overview">
+          <bx-usage-key-figures class="numbers" layout="tile" [summary]="summary()" />
+          <bx-usage-trend class="trend" size="tile" [summary]="summary()" />
+        </div>
+        <div class="details">
+          <dl class="facts">
+            @for (fact of facts(); track fact.key) {
+              <div class="fact">
+                <dt>{{ 'admin.statistics.tile.' + fact.key | transloco }}</dt>
+                <dd>
+                  @if (fact.name) {
+                    <span class="name" [title]="fact.name">{{ fact.name }}</span>
+                    <span class="count">{{ fact.count }}</span>
+                  } @else if (summary()) {
+                    {{ 'admin.statistics.tile.none' | transloco }}
+                  } @else {
+                    <span class="shape bx-pulse" aria-hidden="true">&nbsp;</span>
+                  }
+                </dd>
+              </div>
+            }
+          </dl>
+          <bx-usage-link
+            class="open"
+            route="/statistics"
+            [text]="'admin.statistics.tile.open' | transloco"
+          />
+        </div>
+      </div>
+    }
+  }
+</bx-card>

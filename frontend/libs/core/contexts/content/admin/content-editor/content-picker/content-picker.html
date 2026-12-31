@@ -1,0 +1,110 @@
+<bx-dialog
+  [heading]="
+    (mode() === 'copy' ? 'admin.content.picker.titleCopy' : 'admin.content.picker.titleExisting')
+      | transloco
+  "
+  size="large"
+  initialFocus="bx-search-field input"
+  [(open)]="open"
+  (closed)="closed()"
+>
+  <div class="picker">
+    <div class="filters">
+      <bx-form-field
+        [label]="'admin.content.search' | transloco"
+        [hint]="'admin.content.searchHint' | transloco"
+      >
+        <bx-search-field
+          [label]="'admin.content.search' | transloco"
+          [value]="draft()"
+          (valueChange)="draft.set($event)"
+          (submitted)="search($event)"
+          [maxlength]="200"
+        />
+      </bx-form-field>
+      <bx-form-field [label]="'admin.content.usage.label' | transloco">
+        <bx-select
+          [value]="query().usage"
+          (valueChange)="usage($event)"
+          [options]="usageOptions()"
+        />
+      </bx-form-field>
+    </div>
+    <p class="note" role="status" aria-live="polite">{{ count() }}</p>
+    @if (results.isLoading()) {
+      <bx-skeleton [lines]="5" />
+    } @else if (results.error()) {
+      <bx-error-state [problem]="failure()">
+        <bx-button actions variant="secondary" (click)="results.reload()">{{
+          'admin.legal.retry' | transloco
+        }}</bx-button>
+      </bx-error-state>
+    } @else if (results.hasValue()) {
+      @if (results.value().items.length === 0) {
+        <bx-empty-state
+          [heading]="
+            (query().search || query().usage
+              ? 'admin.content.picker.noMatches'
+              : 'admin.content.picker.none'
+            ) | transloco
+          "
+        />
+      } @else {
+        <ul class="rows">
+          @for (row of results.value().items; track row.id) {
+            <li>
+              <div class="details">
+                <h3>{{ row.name }}</h3>
+                <div class="badges">
+                  <bx-badge [tone]="state(row).tone" wrap>{{
+                    'admin.languageStrip.state.' + state(row).state | transloco
+                  }}</bx-badge>
+                  @if (hasChanges(row)) {
+                    <bx-badge tone="warning" wrap>{{
+                      'admin.languageStrip.unpublishedChanges' | transloco
+                    }}</bx-badge>
+                  }
+                  <bx-chip [label]="use(row)" size="sm" />
+                </div>
+                <p class="note">{{ summary(row) }}</p>
+                @if (row.usedOn.length > 0) {
+                  <p class="note">{{ pageNames(row) }}</p>
+                }
+              </div>
+              @if (already(row)) {
+                <p class="note">{{ 'admin.content.picker.already' | transloco }}</p>
+              } @else {
+                @let action =
+                  (mode() === 'copy' ? 'admin.content.picker.addCopy' : 'admin.content.picker.add')
+                    | transloco;
+                <bx-button
+                  variant="secondary"
+                  [label]="
+                    'admin.content.picker.addLabel' | transloco: { action: action, name: row.name }
+                  "
+                  (click)="choose(row)"
+                  >{{ action }}</bx-button
+                >
+              }
+            </li>
+          }
+        </ul>
+      }
+      <bx-pagination
+        mode="local"
+        [label]="'admin.pages.contentPagination' | transloco"
+        [page]="query().page"
+        [size]="25"
+        [showSizeControl]="false"
+        [pages]="results.value().pages"
+        [total]="results.value().total"
+        (paginationChange)="page($event.page)"
+      />
+    }
+  </div>
+  <div dialog-actions>
+    <bx-button variant="tertiary" (click)="open.set(false)">{{
+      'admin.legal.confirm.cancel' | transloco
+    }}</bx-button>
+  </div>
+</bx-dialog>

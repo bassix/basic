@@ -1,0 +1,290 @@
+<bx-styleguide-section
+  anchor="display"
+  titleKey="styleguide.display.cards.title"
+  whenKey="styleguide.display.cards.when"
+  [code]="cardCode"
+>
+  <div class="part">
+    <h3>{{ 'styleguide.display.cards.variants' | transloco }}</h3>
+    <div class="tiles">
+      <bx-card icon="info" [heading]="'styleguide.display.cards.outlined' | transloco">
+        {{ 'styleguide.display.cards.text' | transloco }}
+        <bx-button actions variant="secondary" size="sm">{{
+          'styleguide.display.cards.action' | transloco
+        }}</bx-button>
+      </bx-card>
+      <bx-card variant="filled" [heading]="'styleguide.display.cards.filled' | transloco">
+        {{ 'styleguide.display.cards.text' | transloco }}
+        <bx-button actions variant="tertiary" size="sm">{{
+          'styleguide.display.cards.action' | transloco
+        }}</bx-button>
+      </bx-card>
+      <bx-card [heading]="'styleguide.display.cards.plain' | transloco">
+        {{ 'styleguide.display.cards.text' | transloco }}
+      </bx-card>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.display.lists.title' | transloco }}</h3>
+    <div class="tiles">
+      <bx-list
+        [label]="'styleguide.display.lists.rows' | transloco"
+        [items]="[
+          {
+            title: 'styleguide.display.lists.first' | transloco,
+            text: 'styleguide.display.lists.firstText' | transloco,
+            icon: 'info',
+            meta: '2026-10-25T14:04:00Z' | bxDate: 'date',
+          },
+          {
+            title: 'styleguide.display.lists.second' | transloco,
+            text: 'styleguide.display.lists.secondText' | transloco,
+            icon: 'check_circle',
+            meta: '2026-10-24T09:30:00Z' | bxDate: 'date',
+          },
+        ]"
+      />
+      <bx-list
+        [ordered]="true"
+        [label]="'styleguide.display.lists.steps' | transloco"
+        [items]="[
+          { title: 'styleguide.display.lists.step1' | transloco },
+          { title: 'styleguide.display.lists.step2' | transloco },
+          { title: 'styleguide.display.lists.step3' | transloco },
+        ]"
+      />
+      <bx-empty-state
+        [heading]="'styleguide.display.lists.emptyTitle' | transloco"
+        [level]="4"
+        icon="inbox"
+      >
+        {{ 'styleguide.display.lists.emptyText' | transloco }}
+      </bx-empty-state>
+    </div>
+  </div>
+  <bx-styleguide-notes [keys]="cardNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="display-post-cards"
+  titleKey="styleguide.display.postCards.title"
+  whenKey="styleguide.display.postCards.when"
+  [code]="postCardCode"
+>
+  <div class="tiles">
+    <bx-post-card
+      [heading]="'styleguide.display.postCards.outlined' | transloco"
+      [href]="'/' + locale() + '/styleguide/components/data'"
+      [excerpt]="'styleguide.display.postCards.excerpt' | transloco"
+      publishedAt="2026-12-02T12:00:00Z"
+    />
+    <bx-post-card
+      surface="filled"
+      padding="spacious"
+      excerptTone="secondary"
+      dateStyle="mono-accent"
+      [heading]="'styleguide.display.postCards.filled' | transloco"
+      [href]="'/' + locale() + '/styleguide/components/data'"
+      [excerpt]="'styleguide.display.postCards.excerpt' | transloco"
+      publishedAt="2026-12-02T12:00:00Z"
+    />
+  </div>
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="display-table"
+  titleKey="styleguide.display.table.title"
+  whenKey="styleguide.display.table.when"
+  [code]="tableCode"
+>
+  <div class="part">
+    <h3>{{ 'styleguide.display.table.simple' | transloco }}</h3>
+    <bx-table
+      [caption]="'styleguide.display.table.captionSimple' | transloco"
+      [columns]="plainColumns()"
+      [rows]="short"
+    />
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.display.table.zebra' | transloco }}</h3>
+    <bx-table
+      [caption]="'styleguide.display.table.captionZebra' | transloco"
+      [columns]="plainColumns()"
+      [rows]="short"
+      [striped]="true"
+      [footer]="{
+        city: 'styleguide.display.table.total' | transloco,
+        population: total.population,
+        area: total.area,
+      }"
+    />
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.display.table.interactive' | transloco }}</h3>
+    <bx-table
+      [caption]="'styleguide.display.table.captionInteractive' | transloco"
+      [columns]="cityColumns()"
+      [rows]="rows"
+      [striped]="true"
+      [filterable]="true"
+      [pageSize]="5"
+    />
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.display.table.empty' | transloco }}</h3>
+    <bx-table
+      [caption]="'styleguide.display.table.captionEmpty' | transloco"
+      [columns]="plainColumns()"
+      [rows]="none"
+    />
+  </div>
+  <div class="part">
+    <bx-table
+      [caption]="'styleguide.display.table.captionSimple' | transloco"
+      [columns]="workColumns()"
+      [rows]="workRows()"
+      [striped]="true"
+      [cards]="true"
+      [compact]="true"
+      emphasisKey="emphasis"
+    />
+  </div>
+  <bx-styleguide-notes [keys]="tableNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="display-status"
+  titleKey="styleguide.display.status.title"
+  whenKey="styleguide.display.status.when"
+  [code]="statusCode"
+>
+  <div class="part">
+    <h3>{{ 'styleguide.display.status.badges' | transloco }}</h3>
+    <div class="row">
+      @for (tone of tones; track tone) {
+        <bx-badge [tone]="tone" [icon]="tone === 'neutral' ? 'info' : undefined">{{
+          'styleguide.display.status.tones.' + tone | transloco
+        }}</bx-badge>
+      }
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.display.status.chips' | transloco }}</h3>
+    <ul
+      class="row"
+      [attr.aria-label]="'styleguide.display.status.chipList' | transloco"
+      data-testid="chips"
+    >
+      @for (chip of chips(); track chip) {
+        <li>
+          <bx-chip
+            [label]="'styleguide.display.status.chip.' + chip | transloco"
+            [removable]="true"
+            (removed)="remove(chip)"
+          />
+        </li>
+      }
+      <li>
+        <bx-chip [label]="'styleguide.display.status.fixed' | transloco" />
+        <bx-chip size="sm" [label]="'styleguide.display.status.fixed' | transloco" />
+      </li>
+    </ul>
+    <ul class="row">
+      <li>
+        <bx-chip
+          size="lg"
+          currentStyle="tinted"
+          [current]="true"
+          [label]="'blog.topics' | transloco"
+        />
+        <bx-chip variant="tag" [label]="'blog.topics' | transloco" />
+      </li>
+      <li><bx-chip [label]="'blog.topics' | transloco" href="./" /></li>
+      <li><bx-chip [label]="'blog.topics' | transloco" href="./" [count]="12" /></li>
+      <li>
+        <bx-chip [label]="'blog.topics' | transloco" href="./" [count]="12" [current]="true" />
+      </li>
+    </ul>
+    <bx-chip [label]="(('styleguide.display.status.fixed' | transloco) + ' ').repeat(8).trim()" />
+    <div class="row">
+      <bx-button variant="tertiary" size="sm" (click)="resetChips()">{{
+        'styleguide.display.status.reset' | transloco
+      }}</bx-button>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.display.status.avatars' | transloco }}</h3>
+    <div class="row">
+      @for (size of sizes; track size) {
+        <bx-avatar [name]="people[0]" [size]="size" />
+      }
+      <bx-avatar [name]="people[1]" [src]="picture" />
+      <bx-avatar [name]="people[1]" [src]="broken" />
+      <bx-avatar [name]="people[2]" />
+    </div>
+  </div>
+  <bx-styleguide-notes [keys]="statusNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="display-format"
+  titleKey="styleguide.display.format.title"
+  whenKey="styleguide.display.format.when"
+  [code]="formatCode"
+>
+  <p class="input">
+    {{ 'styleguide.display.format.input' | transloco }}
+    <code>{{ example.timestamp }}</code>
+  </p>
+  <div
+    class="scroll"
+    role="region"
+    tabindex="0"
+    [attr.aria-label]="'styleguide.display.format.caption' | transloco"
+  >
+    <table>
+      <caption>
+        {{
+          'styleguide.display.format.caption' | transloco
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'styleguide.display.format.language' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.display.format.date' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.display.format.time' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.display.format.number' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.display.format.percent' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.display.format.wait' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (format of formats; track format.locale) {
+          <tr [attr.lang]="format.locale">
+            <th scope="row">{{ format.name }}</th>
+            <td>{{ format.date }}</td>
+            <td>{{ format.time }}</td>
+            <td>{{ format.number }}</td>
+            <td>{{ format.percent }}</td>
+            <td>{{ format.wait }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="live">
+    {{ 'styleguide.display.format.live' | transloco }}
+    <time [attr.datetime]="example.timestamp" data-testid="live-date">{{
+      example.timestamp | bxDate
+    }}</time
+    >,
+    <span data-testid="live-number">{{ example.number | bxNumber }}</span>
+  </p>
+  <bx-styleguide-notes [keys]="formatNotes" />
+</bx-styleguide-section>

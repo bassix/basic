@@ -1,0 +1,45 @@
+{
+ "backend": "mflux",
+ "format": "jpeg",
+ "height": 896,
+ "max_bytes": 2000000,
+ "model": "Tongyi-MAI/Z-Image-Turbo",
+ "name": "version-3-2",
+ "prompt": "a photographer light table glowing evenly white, a neat grid of small framed colour photo slides showing landscapes, a black precision magnifying loupe standing on one of the slides, one slide frame in orange, dark clean surroundings, no people, photorealistic industrial still life photograph, crisp focus, clean uncluttered composition, soft daylight from the side, neutral light grey tones with a small orange accent, shot on a full-frame camera, 50mm lens, high detail. Avoid: people, hands, faces, logos, brand names, watermarks, readable text, letters, numbers, signage, clocks, cartoon, illustration, 3d render, oversaturated, clutter",
+ "quality": 88,
+ "quantize": 8,
+ "seed": 1051677316,
+ "steps": 9,
+ "tool": "mflux",
+ "tool_version": "unknown",
+ "width": 1600,
+ "metadata": {
+  "title": {
+   "de": "Dias auf Leuchttisch",
+   "en": "Mounted colour slides",
+   "pl": "Kolorowe slajdy",
+   "fr": "Diapositives en couleur",
+   "es": "Diapositivas en color",
+   "nl": "Ingeraamde kleurendia’s",
+   "it": "Diapositive a colori"
+  },
+  "alt": {
+   "de": "Leuchttisch mit gerahmten Farbdias in geraden Reihen, darauf eine schwarze Lupe.",
+   "en": "A black magnifier rests on neat rows of mounted colour slides on a light table.",
+   "pl": "Na podświetlanym stole leżą równe rzędy kolorowych slajdów w ramkach, a na nich czarna lupa.",
+   "fr": "Sur une table lumineuse, une loupe noire repose sur des rangées bien droites de diapositives en couleur sous cache.",
+   "es": "Una lupa negra sobre filas rectas de diapositivas en color con marco en una mesa de luz.",
+   "nl": "Op een lichtbak liggen ingeraamde kleurendia’s in rechte rijen met een zwarte loep erop.",
+   "it": "Una lente nera poggia su file ordinate di diapositive a colori con telaio, disposte su un tavolo luminoso."
+  },
+  "caption": {
+   "de": "Eine Lupe liegt auf den Dias.",
+   "en": "The light shines through the slides.",
+   "pl": "Światło przenika przez slajdy.",
+   "fr": "La lumière traverse les diapositives.",
+   "es": "La luz atraviesa las diapositivas.",
+   "nl": "Het licht schijnt door de dia’s.",
+   "it": "La luce attraversa le diapositive."
+  }
+ }
+}

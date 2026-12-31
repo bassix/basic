@@ -1,0 +1,173 @@
+<bx-card [heading]="heading()" [icon]="icon()" [level]="3">
+  @if (loading()) {
+    <div class="placeholder" [class.reserved]="groups().length || loadingLabels().length">
+      <div class="measure" inert aria-hidden="true">
+        @for (group of groups(); track group.id) {
+          <section class="group">
+            @if (group.label) {
+              <h4 class="group-label">{{ group.label | transloco }}</h4>
+            }
+            <div
+              class="stats"
+              [class.states]="group.stats[0]?.state"
+              [class.unlinked]="!group.stats[0]?.link"
+            >
+              @for (stat of group.stats; track stat.id) {
+                <div class="stat">
+                  <span class="label">{{ stat.label | transloco: stat.labelParams }}</span>
+                  <span class="value">
+                    <span
+                      [class.link]="stat.link"
+                      [class.alert-slot]="stat.alert !== undefined && !stat.state"
+                    >
+                      @if (stat.state; as state) {
+                        <span class="state-slot">
+                          <bx-badge wrap [tone]="state.tone">{{ state.text | transloco }}</bx-badge>
+                          @for (label of stat.stateLabels; track label) {
+                            @if (label !== state.text) {
+                              <bx-badge
+                                class="alternative"
+                                aria-hidden="true"
+                                inert
+                                wrap
+                                [tone]="state.tone"
+                                >{{ label | transloco }}</bx-badge
+                              >
+                            }
+                          }
+                        </span>
+                      } @else {
+                        <span class="number">0</span>
+                      }
+                    </span>
+                  </span>
+                </div>
+              }
+            </div>
+          </section>
+        } @empty {
+          <div class="stats">
+            @for (label of loadingLabels(); track label) {
+              <div class="stat">
+                <span class="label">{{ label | transloco }}</span>
+                <span class="value"
+                  ><span class="link"><span class="number">0</span></span></span
+                >
+              </div>
+            }
+          </div>
+        }
+      </div>
+      @if (note(); as key) {
+        <p class="measure-note" aria-hidden="true">{{ key | transloco: noteParams() }}</p>
+      }
+      <bx-skeleton [lines]="3" />
+    </div>
+  } @else if (problem(); as failed) {
+    <bx-error-state [problem]="failed">
+      <bx-button actions variant="secondary" size="sm" icon="refresh" (click)="retry.emit()">
+        {{ 'admin.dashboard.retry' | transloco }}
+      </bx-button>
+    </bx-error-state>
+  } @else {
+    <div class="groups">
+      @for (group of groups(); track group.id) {
+        <section class="group">
+          @if (group.label) {
+            <h4 class="group-label">{{ group.label | transloco }}</h4>
+          }
+          <dl
+            class="stats"
+            [class.states]="group.stats[0]?.state"
+            [class.unlinked]="!group.stats[0]?.link"
+          >
+            @for (stat of group.stats; track stat.id) {
+              <div class="stat">
+                <dt class="label" [id]="'bx-kpi-' + group.id + '-' + stat.id">
+                  {{ stat.label | transloco: stat.labelParams }}
+                </dt>
+                <dd
+                  class="value"
+                  [attr.aria-labelledby]="
+                    !stat.link && stat.state
+                      ? 'bx-kpi-' +
+                        group.id +
+                        '-' +
+                        stat.id +
+                        ' bx-kpi-' +
+                        group.id +
+                        '-' +
+                        stat.id +
+                        '-value'
+                      : null
+                  "
+                >
+                  @if (stat.link; as link) {
+                    <a
+                      class="link"
+                      [class.alert-slot]="stat.alert !== undefined && !stat.state"
+                      [id]="'bx-kpi-' + group.id + '-' + stat.id + '-value'"
+                      [attr.aria-labelledby]="
+                        'bx-kpi-' +
+                        group.id +
+                        '-' +
+                        stat.id +
+                        ' bx-kpi-' +
+                        group.id +
+                        '-' +
+                        stat.id +
+                        '-value'
+                      "
+                      [routerLink]="link.commands"
+                      [queryParams]="link.query"
+                      [fragment]="link.fragment"
+                      [preserveFragment]="link.preserveFragment ?? false"
+                    >
+                      @if (stat.state; as state) {
+                        <span class="state-slot">
+                          <bx-badge wrap [tone]="state.tone">{{ state.text | transloco }}</bx-badge>
+                          @for (label of stat.stateLabels; track label) {
+                            @if (label !== state.text) {
+                              <bx-badge
+                                class="alternative"
+                                aria-hidden="true"
+                                inert
+                                wrap
+                                [tone]="state.tone"
+                                >{{ label | transloco }}</bx-badge
+                              >
+                            }
+                          }
+                        </span>
+                      } @else if (stat.alert) {
+                        <bx-badge wrap tone="warning">{{
+                          stat.value ?? 0 | bxNumber: stat.format
+                        }}</bx-badge>
+                      } @else {
+                        <span class="number">{{ stat.value ?? 0 | bxNumber: stat.format }}</span>
+                      }
+                    </a>
+                  } @else {
+                    @if (stat.state; as state) {
+                      <bx-badge
+                        wrap
+                        [id]="'bx-kpi-' + group.id + '-' + stat.id + '-value'"
+                        [tone]="state.tone"
+                        >{{ state.text | transloco }}</bx-badge
+                      >
+                    } @else {
+                      <span class="number">{{ stat.value ?? 0 | bxNumber: stat.format }}</span>
+                    }
+                  }
+                </dd>
+              </div>
+            }
+          </dl>
+        </section>
+      }
+    </div>
+    @if (note(); as key) {
+      <p class="note">{{ key | transloco: noteParams() }}</p>
+    }
+  }
+</bx-card>

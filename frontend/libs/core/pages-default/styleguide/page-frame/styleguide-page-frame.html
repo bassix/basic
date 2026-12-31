@@ -1,0 +1,17 @@
+<bx-styleguide-section
+  anchor="templates-frame"
+  titleKey="styleguide.pageFrame.title"
+  whenKey="styleguide.pageFrame.when"
+  [code]="code"
+>
+  <bx-page-frame class="frame" data-testid="page-frame">
+    @for (column of columns; track column) {
+      <p class="column" [attr.data-column]="column">
+        <code>{{ column }}</code>
+        <span>{{ 'styleguide.pageFrame.columns.' + column | transloco }}</span>
+      </p>
+    }
+  </bx-page-frame>
+  <p class="theme">{{ 'styleguide.pageFrame.example' | transloco }}</p>
+  <bx-styleguide-notes [keys]="notes" />
+</bx-styleguide-section>

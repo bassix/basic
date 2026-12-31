@@ -1,0 +1,366 @@
+# Public Page addresses: historical published paths return redirectTo (website 301); trashed/deleted public paths 410, draft-only 404.
+# Run after admin/blog.http. Own both synthetic placements; never edit an operator listing.
+# Keep these fixtures for public/blog.http and remove them with admin/pages-cleanup.http.
+
+### [smoke] Read Pages before creating owned fixtures
+GET {{base}}/api/admin/pages
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read Pages before creating owned fixtures", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.pages) && typeof response.body.routesRevision === "string", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read Pages before creating owned fixtures");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read Pages before creating owned fixtures");
+            throw error;
+        }
+    });
+    client.global.set("pages_revision", response.body.revision);
+    client.global.set("pages_routes", response.body.routesRevision);
+    client.global.set("pages_original_items", JSON.stringify(response.body.items));
+    client.global.set("pages_listing_slug", "qa-http-pages-" + Date.now());
+%}
+
+### [write] Create an owned hidden News listing
+POST {{base}}/api/admin/pages
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "revision": {{pages_revision}}, "routesRevision": "{{pages_routes}}",
+  "kind": "listing", "parentId": null, "labels": {"en": "{{pages_listing_slug}}"},
+  "visible": false, "newTab": false,
+  "page": {"slugs": {"en": {"slug": "{{pages_listing_slug}}", "automatic": false}}, "members": [], "listing": "news", "published": true, "contentMode": "new"}
+}
+
+> {%
+    client.test("[write] Create an owned hidden News listing", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Create an owned hidden News listing");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Create an owned hidden News listing");
+            throw error;
+        }
+    });
+    client.global.set("pages_listing_owner", response.body.selectedId);
+%}
+
+### [write] Read back the owned listing
+GET {{base}}/api/admin/pages
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the owned listing", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.id === client.global.get("pages_listing_owner") && item.visible === false), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the owned listing");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the owned listing");
+            throw error;
+        }
+    });
+    client.global.set("pages_revision", response.body.revision);
+    client.global.set("pages_routes", response.body.routesRevision);
+    const listing = response.body.pages.find(item => item.ownerId === client.global.get("pages_listing_owner"));
+    client.global.set("pages_listing_id", listing.id);
+    client.global.set("pages_listing_version", listing.version);
+%}
+
+### [write] Place only the captured synthetic content
+POST {{base}}/api/admin/pages
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "revision": {{pages_revision}}, "routesRevision": "{{pages_routes}}",
+  "kind": "page", "parentId": "{{pages_listing_owner}}", "labels": {"en": "QA HTTP Page"},
+  "visible": false, "newTab": false,
+  "page": {"slugs": {"en": {"slug": "{{blog_post_slug}}", "automatic": false}}, "members": [], "listing": "blog", "published": false, "contentMode": "existing", "contentId": "{{blog_post_id}}"}
+}
+
+> {%
+    client.test("[write] Place only the captured synthetic content", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Place only the captured synthetic content");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Place only the captured synthetic content");
+            throw error;
+        }
+    });
+    client.global.set("pages_fixture_owner", response.body.selectedId);
+%}
+
+### [write] Read back the Page identity and address
+GET {{base}}/api/admin/pages
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the Page identity and address", () => {
+        try {
+            client.assert(response.status === 200 && response.body.pages.some(item => item.ownerId === client.global.get("pages_fixture_owner") && item.contentId === client.global.get("blog_post_id")), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the Page identity and address");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the Page identity and address");
+            throw error;
+        }
+    });
+    client.global.set("pages_revision", response.body.revision);
+    client.global.set("pages_routes", response.body.routesRevision);
+    const fixture = response.body.pages.find(item => item.ownerId === client.global.get("pages_fixture_owner"));
+    client.global.set("pages_fixture_id", fixture.id);
+    client.global.set("pages_fixture_version", fixture.version);
+    client.global.set("pages_fixture_path", fixture.paths.en);
+    const listing = response.body.pages.find(item => item.ownerId === client.global.get("pages_listing_owner"));
+    client.global.set("pages_listing_id", listing.id);
+    client.global.set("pages_listing_version", listing.version);
+%}
+
+### [write] Revise only the owned Page label
+PUT {{base}}/api/admin/pages/{{pages_fixture_owner}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "revision": {{pages_revision}}, "routesRevision": "{{pages_routes}}",
+  "kind": "page", "parentId": "{{pages_listing_owner}}", "labels": {"en": "QA HTTP Page revised"},
+  "visible": false, "newTab": false,
+  "page": {"id": "{{pages_fixture_id}}", "version": {{pages_fixture_version}}, "slugs": {"en": {"slug": "{{blog_post_slug}}", "automatic": false}}, "members": [], "listing": "blog", "published": false, "contentMode": "existing", "contentId": "{{blog_post_id}}"}
+}
+
+> {%
+    client.test("[write] Revise only the owned Page label", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Revise only the owned Page label");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Revise only the owned Page label");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the explicit custom address
+GET {{base}}/api/admin/pages
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the explicit custom address", () => {
+        try {
+            client.assert(response.status === 200 && response.body.pages.some(item => item.id === client.global.get("pages_fixture_id") && item.labels.en === "QA HTTP Page revised" && item.slugs.en.automatic === false), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the explicit custom address");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the explicit custom address");
+            throw error;
+        }
+    });
+    client.global.set("pages_revision", response.body.revision);
+    client.global.set("pages_routes", response.body.routesRevision);
+    const fixture = response.body.pages.find(item => item.ownerId === client.global.get("pages_fixture_owner"));
+    client.global.set("pages_fixture_id", fixture.id);
+    client.global.set("pages_fixture_version", fixture.version);
+    client.global.set("pages_fixture_path", fixture.paths.en);
+%}
+
+### [write] Move the synthetic Page to the root with explicit URL acknowledgement
+POST {{base}}/api/admin/pages/{{pages_fixture_owner}}/move
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"revision": {{pages_revision}}, "routesRevision": "{{pages_routes}}", "parentId": null, "beforeId": null, "confirmPaths": true}
+
+> {%
+    client.test("[write] Move the synthetic Page to the root with explicit URL acknowledgement", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Move the synthetic Page to the root with explicit URL acknowledgement");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Move the synthetic Page to the root with explicit URL acknowledgement");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the changed owned parent
+GET {{base}}/api/admin/pages
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the changed owned parent", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.id === client.global.get("pages_fixture_owner") && item.parentId === null), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the changed owned parent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the changed owned parent");
+            throw error;
+        }
+    });
+    client.global.set("pages_revision", response.body.revision);
+    client.global.set("pages_routes", response.body.routesRevision);
+    const fixture = response.body.pages.find(item => item.ownerId === client.global.get("pages_fixture_owner"));
+    client.global.set("pages_fixture_id", fixture.id);
+    client.global.set("pages_fixture_version", fixture.version);
+    client.global.set("pages_fixture_path", fixture.paths.en);
+%}
+
+### [write] Return the synthetic Page to its owned listing
+POST {{base}}/api/admin/pages/{{pages_fixture_owner}}/move
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"revision": {{pages_revision}}, "routesRevision": "{{pages_routes}}", "parentId": "{{pages_listing_owner}}", "beforeId": null, "confirmPaths": true}
+
+> {%
+    client.test("[write] Return the synthetic Page to its owned listing", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Return the synthetic Page to its owned listing");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Return the synthetic Page to its owned listing");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the restored owned hierarchy
+GET {{base}}/api/admin/pages
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the restored owned hierarchy", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.id === client.global.get("pages_fixture_owner") && item.parentId === client.global.get("pages_listing_owner")), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the restored owned hierarchy");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the restored owned hierarchy");
+            throw error;
+        }
+    });
+    client.global.set("pages_revision", response.body.revision);
+    client.global.set("pages_routes", response.body.routesRevision);
+    const fixture = response.body.pages.find(item => item.ownerId === client.global.get("pages_fixture_owner"));
+    client.global.set("pages_fixture_id", fixture.id);
+    client.global.set("pages_fixture_version", fixture.version);
+    client.global.set("pages_fixture_path", fixture.paths.en);
+    const listing = response.body.pages.find(item => item.ownerId === client.global.get("pages_listing_owner"));
+    client.global.set("pages_listing_id", listing.id);
+    client.global.set("pages_listing_version", listing.version);
+%}
+
+### [write] Select only the owned listing member
+PUT {{base}}/api/admin/pages/{{pages_listing_owner}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "revision": {{pages_revision}}, "routesRevision": "{{pages_routes}}", "kind": "listing",
+  "parentId": null, "labels": {"en": "{{pages_listing_slug}}"}, "visible": false, "newTab": false,
+  "page": {"id": "{{pages_listing_id}}", "version": {{pages_listing_version}}, "slugs": {"en": {"slug": "{{pages_listing_slug}}", "automatic": false}}, "members": ["{{pages_fixture_id}}"], "listing": "news", "published": true, "contentMode": "new"}
+}
+
+> {%
+    client.test("[write] Select only the owned listing member", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Select only the owned listing member");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Select only the owned listing member");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back explicit membership
+GET {{base}}/api/admin/pages
+Accept: application/json
+
+> {%
+    client.test("[write] Read back explicit membership", () => {
+        try {
+            client.assert(response.status === 200 && response.body.pages.find(item => item.id === client.global.get("pages_listing_id")).members.join() === client.global.get("pages_fixture_id"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back explicit membership");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back explicit membership");
+            throw error;
+        }
+    });
+    client.global.set("pages_revision", response.body.revision);
+    client.global.set("pages_routes", response.body.routesRevision);
+%}
+
+### [smoke] Preview an automatic address without saving
+POST {{base}}/api/admin/pages/preview
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"labels": {"en": "QA HTTP preview"}, "slugs": {"en": {"slug": "", "automatic": true}}, "parentId": "{{pages_listing_owner}}"}
+
+> {%
+    client.test("[smoke] Preview an automatic address without saving", () => {
+        try {
+            client.assert(response.status === 200 && response.body.slugs.en.automatic === true && response.body.paths.en === "/en/" + client.global.get("pages_listing_slug") + "/qa-http-preview", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Preview an automatic address without saving");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Preview an automatic address without saving");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Read the real public Page projection
+GET {{base}}/api/pages/en/{{pages_fixture_path}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read the real public Page projection", () => {
+        try {
+            client.assert(response.status === 200 && response.body.id === client.global.get("pages_fixture_id") && response.body.content.id === client.global.get("blog_post_id") && response.body.content.title === "QA HTTP post revised", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read the real public Page projection");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the real public Page projection");
+            throw error;
+        }
+    });
+%}
+
+
+### [smoke] Check the owned listing edit action
+GET {{base}}/api/admin/page-edit/section/{{pages_listing_id}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Check the owned listing edit action", () => {
+        try {
+            client.assert(response.status === 200 && response.body.allowed === true && response.body.entryId === client.global.get("pages_listing_owner"), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Check the owned listing edit action");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Check the owned listing edit action");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Check the legal edit action
+GET {{base}}/api/admin/page-edit/legal/privacy/en
+Accept: application/json
+
+> {%
+    client.test("[smoke] Check the legal edit action", () => {
+        try {
+            client.assert(response.status === 200 && response.body.allowed === true && response.body.root === null, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Check the legal edit action");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Check the legal edit action");
+            throw error;
+        }
+    });
+%}

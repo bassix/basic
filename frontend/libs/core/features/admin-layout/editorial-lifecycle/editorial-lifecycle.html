@@ -1,0 +1,92 @@
+@if (error() && !confirming()) {
+  <div data-lifecycle-error tabindex="-1">
+    <bx-alert tone="error"
+      >{{ error() }}
+      @if (!collision() && !refused()) {
+        <bx-button variant="secondary" [disabled]="busy()" (click)="run()">{{
+          'admin.legal.retry' | transloco
+        }}</bx-button>
+      }
+    </bx-alert>
+  </div>
+}
+<!-- behind an open dialog nobody reads it -->
+@if (!confirming() && retryAfter(); as seconds) {
+  <bx-rate-limit-notice [retryAfter]="seconds" />
+}
+<bx-dialog
+  [open]="confirming()"
+  [heading]="
+    'admin.blog.trash.' +
+      (pending()?.action === 'delete' ? 'confirmPurgeTitle' : 'confirmMoveTitle')
+      | transloco: { title: pending()?.item?.title ?? '' }
+  "
+  [closeGuard]="canClose"
+  (openChange)="$event || close()"
+  (closed)="finished()"
+>
+  @if (pending(); as change) {
+    @if (kind() === 'content') {
+      <p>
+        {{
+          'admin.content.list.' +
+            (change.action === 'delete'
+              ? 'confirmPurge'
+              : (usage()?.usedOnCount ?? 0) === 0
+                ? 'confirmTrashUnused'
+                : canReadPages()
+                  ? 'confirmTrashUsed.' + ((usage()?.usedOnCount ?? 0) === 1 ? 'one' : 'other')
+                  : 'confirmTrashCount.' + ((usage()?.usedOnCount ?? 0) === 1 ? 'one' : 'other'))
+            | transloco
+              : { name: change.item.title, count: usage()?.usedOnCount ?? 0, pages: pages() }
+        }}
+      </p>
+      @if (change.action === 'trash' && pages(true)) {
+        <bx-alert tone="warning">{{
+          'admin.content.list.confirmTrashPublic' | transloco: { pages: pages(true) }
+        }}</bx-alert>
+      }
+      @if (change.action === 'trash' && !canReadPages() && (usage()?.usedOnCount ?? 0) > 0) {
+        <bx-alert tone="warning">{{
+          'admin.content.list.confirmTrashHidden' | transloco
+        }}</bx-alert>
+      }
+    } @else {
+      <p>
+        {{
+          (posts() ? 'admin.page.list.postActions.' : 'admin.page.list.') +
+            (change.action === 'delete' ? 'confirmPurge' : 'confirmTrash')
+            | transloco: { title: change.item.title }
+        }}
+      </p>
+      @if (change.action === 'trash' && change.item.home) {
+        <p>{{ 'admin.page.list.trashHome' | transloco }}</p>
+      }
+      @if (change.action === 'trash' && change.item.hasDescendants) {
+        <p>{{ 'admin.page.list.trashDescendants' | transloco }}</p>
+      }
+    }
+    @if (error() && confirming()) {
+      <div data-lifecycle-error tabindex="-1">
+        <bx-alert tone="error">{{ error() }}</bx-alert>
+      </div>
+    }
+    @if (retryAfter(); as seconds) {
+      <bx-rate-limit-notice [retryAfter]="seconds" />
+    }
+  }
+  <ng-container dialog-actions>
+    @if (pending(); as change) {
+      <bx-button variant="secondary" [disabled]="busy()" (click)="close()">{{
+        'admin.legal.confirm.cancel' | transloco
+      }}</bx-button>
+      <bx-button
+        [variant]="change.action === 'delete' ? 'danger' : 'primary'"
+        [loading]="busy()"
+        (click)="run()"
+        >{{ key(change.action) | transloco }}</bx-button
+      >
+    }
+  </ng-container>
+</bx-dialog>
+<bx-page-path-confirmation />

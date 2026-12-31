@@ -1,0 +1,55 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .control {
+    @apply min-h-10 w-full rounded-sm border border-outline bg-transparent px-3 text-body-1 text-on-surface transition-colors duration-150 ease-standard motion-reduce:transition-none;
+
+    &::placeholder {
+      @apply text-on-surface-variant;
+    }
+
+    &:hover:not(:disabled) {
+      @apply border-on-surface;
+    }
+
+    &:focus-visible {
+      @apply border-primary outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    &[aria-invalid='true'] {
+      @apply border-error;
+    }
+
+    &:disabled {
+      @apply cursor-not-allowed opacity-50;
+    }
+
+    &:read-only:not(:disabled) {
+      @apply bg-surface-variant text-on-surface-variant;
+    }
+  }
+}
+
+// states for the style guide, the same look as the real ones
+:host([data-state='hover']) .control {
+  @apply border-on-surface;
+}
+
+:host([data-state='focus']) .control {
+  @apply border-primary outline-2 outline-offset-2 outline-focus-ring;
+}
+
+// Opt-in spacing for spacious forms; existing component states remain unchanged.
+:host([data-density='comfortable']) .control {
+  @apply min-h-12 bg-surface-container-low;
+}
+
+:host([data-surface='filled']) .control {
+  @apply bg-surface-container-low;
+}
+
+:host([data-surface='outlined']) .control {
+  @apply bg-transparent;
+}

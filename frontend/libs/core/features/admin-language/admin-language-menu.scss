@@ -1,0 +1,23 @@
+@reference "#basic.css";
+
+:host {
+  @apply inline-block;
+
+  // the items are projected into bx-menu-button; their look is part of this template's styles
+  [bxMenuRadio] {
+    @apply flex min-h-admin-control w-full cursor-pointer items-center gap-2 rounded-sm px-3 text-left text-label text-on-surface;
+
+    &:hover,
+    &:focus {
+      @apply bg-surface-variant text-on-surface-variant;
+    }
+
+    &:focus-visible {
+      @apply outline-2 -outline-offset-2 outline-focus-ring;
+    }
+
+    &[aria-checked='true'] {
+      @apply bg-primary-container text-on-primary-container;
+    }
+  }
+}

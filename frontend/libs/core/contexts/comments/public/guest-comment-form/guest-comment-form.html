@@ -1,0 +1,136 @@
+@if (draft.outcome() === 'done') {
+  <div class="success" tabindex="-1">
+    <bx-alert tone="success">{{ 'comments.sent' | transloco }}</bx-alert>
+    <bx-button variant="secondary" (click)="another()">{{
+      'comments.another' | transloco
+    }}</bx-button>
+  </div>
+} @else {
+  @if (hydrated()) {
+    <form novalidate (submit)="send($event)" [attr.aria-busy]="busy()">
+      <ng-container [ngTemplateOutlet]="fields" />
+    </form>
+  } @else {
+    <div class="placeholder" aria-hidden="true"><ng-container [ngTemplateOutlet]="fields" /></div>
+    <noscript>{{ 'comments.noScript' | transloco }}</noscript>
+  }
+  <ng-template #fields>
+    <h3>{{ 'comments.write' | transloco }}</h3>
+    @if (draft.retryAfter(); as seconds) {
+      <bx-rate-limit-notice [retryAfter]="seconds" />
+    }
+    @if (draft.outcome() === 'failed') {
+      <bx-alert tone="error" role="alert">{{ 'comments.failed' | transloco }}</bx-alert>
+    }
+    @if (draft.outcome() === 'session') {
+      <bx-alert tone="warning">{{ 'comments.session' | transloco }}</bx-alert>
+    }
+    @if (namedCustomer()) {
+      <p class="account-name">{{ 'comments.asCustomer' | transloco: { name: customerName() } }}</p>
+      <a [routerLink]="accountDetails()">{{ 'comments.changeName' | transloco }}</a>
+    }
+    <div class="identity">
+      @if (!namedCustomer()) {
+        <bx-form-field
+          [label]="'comments.name' | transloco"
+          [hint]="'comments.nickname' | transloco"
+          [error]="error('name')"
+          [required]="true"
+        >
+          @if (hydrated()) {
+            <bx-input
+              name="name"
+              autocomplete="nickname"
+              [value]="draft.values().name"
+              (valueChange)="draft.update('name', $event)"
+              [characterLimit]="limits.name.max"
+              [disabled]="busy()"
+            />
+          } @else {
+            <bx-skeleton shape="block" height="control" />
+          }
+        </bx-form-field>
+      }
+      @if (!hydrated() || !customer()) {
+        <bx-form-field
+          [label]="'comments.email' | transloco"
+          [hint]="'comments.privateEmail' | transloco"
+          [error]="error('email')"
+          [required]="true"
+        >
+          @if (hydrated()) {
+            <bx-input
+              name="email"
+              type="email"
+              autocomplete="email"
+              [value]="draft.values().email"
+              (valueChange)="draft.update('email', $event)"
+              [characterLimit]="limits.email.max"
+              [disabled]="busy()"
+            />
+          } @else {
+            <bx-skeleton shape="block" height="control" />
+          }
+        </bx-form-field>
+      }
+    </div>
+    <bx-form-field
+      [label]="'comments.message' | transloco"
+      [error]="error('message')"
+      [required]="true"
+    >
+      <div class="message-control">
+        @if (hydrated()) {
+          <bx-textarea
+            name="message"
+            [rows]="3"
+            [value]="draft.values().message"
+            (valueChange)="draft.update('message', $event)"
+            [characterLimit]="limits.message.max"
+            [disabled]="busy()"
+          />
+        } @else {
+          <bx-skeleton shape="block" />
+        }
+      </div>
+    </bx-form-field>
+    <p class="counter">
+      {{
+        'comments.counter'
+          | transloco: { count: draft.values().message.length, max: limits.message.max }
+      }}
+    </p>
+    @if (hydrated()) {
+      <div class="honeypot" aria-hidden="true">
+        <label
+          >{{ 'comments.honeypot' | transloco
+          }}<input
+            name="hp"
+            tabindex="-1"
+            autocomplete="off"
+            [value]="draft.values().hp"
+            (input)="honeypot($event)"
+        /></label>
+      </div>
+    }
+    <p>
+      {{ 'comments.privacy' | transloco }}
+      <a [routerLink]="privacy()">{{ 'comments.privacyLink' | transloco }}</a>
+    </p>
+    <div class="actions">
+      @if (hydrated()) {
+        <bx-button type="submit" [loading]="busy()" [disabled]="draft.outcome() === 'closed'">{{
+          'comments.send' | transloco
+        }}</bx-button>
+      } @else {
+        <bx-skeleton shape="block" height="action" />
+      }
+    </div>
+    @if (customers() && (!hydrated() || !customer())) {
+      <p>
+        {{ 'comments.account' | transloco }}
+        <a [href]="login()">{{ 'comments.signIn' | transloco }}</a>
+      </p>
+    }
+  </ng-template>
+}

@@ -1,0 +1,11 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}{% if fields.customerAccessOnly|default('0') == '1' %}Your customer access has ended{% elseif fields.closedAt is defined %}Your account was closed{% else %}About your request{% endif %} – {{ branding.siteName }}{% endblock %}
+{% block content %}{% if fields.customerAccessOnly|default('0') == '1' %}Your customer access has ended. Your access to the administration stays.{% elseif fields.closedAt is defined %}Your account at {{ branding.siteName }} was closed on {{ fields.closedAt }} and can no longer be used.{% else %}Someone, probably you, has just entered this e-mail address at {{ branding.siteName }}. We could not complete the request with this address.{% endif %}
+
+{% if footer.links.contactForm is defined %}Contact us: {{ footer.links.contactForm }}
+
+{% endif -%}
+
+{% if fields.customerAccessOnly|default('0') != '1' %}{% if fields.closedAt is defined %}To use it again, or to have your data erased, contact us.{% else %}To use this address with us, or to have your data erased, contact us. If this was not you, you do not need to do anything.{% endif %}
+{% endif %}
+{% endblock %}

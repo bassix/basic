@@ -1,0 +1,82 @@
+@switch (page.state()) {
+  @case ('loading') {
+    <div class="loading" [attr.aria-label]="'admin.settings.loading' | transloco" role="status">
+      <bx-skeleton />
+    </div>
+  }
+  @case ('failed') {
+    <bx-alert tone="error" [heading]="'admin.settings.loadFailed' | transloco">
+      <bx-button variant="secondary" icon="refresh" (click)="page.load()">{{
+        'admin.settings.retry' | transloco
+      }}</bx-button>
+    </bx-alert>
+  }
+  @default {
+    @if (modules.active(module)) {
+      <bx-module-settings-header [module]="module" />
+    }
+    <div class="settings-body">
+      <bx-section-nav [sections]="sections()" [label]="'admin.nav.settings' | transloco" />
+      <div class="cards">
+        @if (content) {
+          <form class="form" novalidate (submit)="page.submit(form, $event)">
+            @if (!page.canWrite) {
+              <bx-alert tone="info" [heading]="'admin.settings.readOnly' | transloco" />
+            }
+            <section
+              class="section"
+              data-section="comments-settings-title"
+              tabindex="-1"
+              id="comments-settings-title"
+            >
+              @if (modules.active('comments')) {
+                <bx-comments-settings
+                  [preferences]="page.model().comments"
+                  (preferencesChange)="commentsChanged($event)"
+                  [readonly]="!page.canWrite || page.saving()"
+                />
+                @if (page.canWrite) {
+                  <bx-section-footer
+                    [saving]="page.saving() && page.active() === 'comments-settings-title'"
+                    [error]="page.message('comments-settings-title')"
+                    [changes]="page.count('comments-settings-title')"
+                    [busy]="page.saving()"
+                    (discard)="page.discard('comments-settings-title')"
+                    (save)="page.submit(form, $event, 'comments-settings-title')"
+                  />
+                }
+              } @else {
+                <h2 tabindex="-1" class="heading">
+                  {{ 'admin.comments.title' | transloco }}
+                </h2>
+                <p>
+                  {{ 'admin.settings.off' | transloco }}
+                  @if (session.can('modules.read')) {
+                    <a routerLink="/modules">{{ 'admin.nav.modules' | transloco }}</a>
+                  }
+                </p>
+              }
+            </section>
+            <bx-admin-save-recovery [failure]="page.saveFailure" />
+          </form>
+        }
+      </div>
+    </div>
+  }
+}
+
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="page.leaving()"
+  (openChange)="$event || page.answer(false)"
+>
+  <p>{{ 'admin.settings.leave.text' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="page.answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="page.answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>

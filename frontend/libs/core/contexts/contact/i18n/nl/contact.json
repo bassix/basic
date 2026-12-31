@@ -1,0 +1,17 @@
+{
+  "page": {
+    "title": "Contact",
+    "description": "Schrijf ons: het formulier stuurt uw bericht per e-mail naar de beheerder, die antwoordt op het opgegeven adres.",
+    "intro": "Hebt u een vraag of wilt u iets bespreken? Schrijf ons – wij antwoorden per e-mail.",
+    "details": "Andere contactmogelijkheden",
+    "write": "Schrijf ons",
+    "mail": "Uw bericht wordt per e-mail naar de beheerder gestuurd. Het opgegeven adres wordt alleen voor het antwoord gebruikt."
+  },
+  "summary": {
+    "title": "Uw aanvraag",
+    "site": "Website",
+    "sentAt": "Verzonden op",
+    "print": "Afdrukken",
+    "subject": "Onderwerp"
+  }
+}

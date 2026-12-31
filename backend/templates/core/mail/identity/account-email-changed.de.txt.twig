@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Ihre E-Mail-Adresse wurde geändert – {{ branding.siteName }}{% endblock %}
+{% block content %}Die Anmeldeadresse Ihres Kontos bei {{ branding.siteName }} wurde am {{ fields.date }} geändert. Mit dieser Adresse können Sie sich nicht mehr anmelden.
+
+{% if fields.customerOnly|default('') == '1' %}Wenn Sie dies nicht waren, wenden Sie sich bitte umgehend an {{ branding.siteName }}.{% else %}Wenn Sie dies nicht waren, wenden Sie sich bitte umgehend an eine Administratorin oder einen Administrator von {{ branding.siteName }}.{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+<div class="part">
+  <p class="part-label">{{ 'styleguide.features.pageList.parts.languages' | transloco }}</p>
+  <p class="note">{{ 'styleguide.features.pageList.states' | transloco }}</p>
+  <bx-list-language-states [languages]="languageStates" />
+</div>
+
+@let ready = 'admin.pages.editor.create' | transloco;
+@if (ready && ready !== 'admin.pages.editor.create') {
+  @if (kind() === 'page') {
+    <div class="part">
+      <p class="part-label">{{ 'styleguide.features.pageList.parts.create' | transloco }}</p>
+      <bx-button (click)="create().show()">{{ 'admin.pages.editor.create' | transloco }}</bx-button>
+    </div>
+  }
+  <div class="part">
+    <p class="part-label">{{ 'styleguide.features.pageList.parts.selection' | transloco }}</p>
+    <bx-list-toolbar
+      embedded
+      [selected]="selected().length"
+      [actions]="actions()"
+      (acted)="trash()"
+      (cleared)="selected.set([])"
+    />
+    <bx-list-select-all
+      [selected]="selected().length"
+      [total]="1"
+      (toggled)="selected.set($event ? ['guide'] : [])"
+    />
+  </div>
+  <div class="part">
+    <p class="part-label">{{ 'styleguide.features.pageList.parts.result' | transloco }}</p>
+    <bx-list-toolbar
+      embedded
+      [selected]="0"
+      [actions]="[]"
+      [result]="result"
+      changedLabel="moved"
+    />
+  </div>
+  <bx-page-create-dialog />
+  <bx-page-lifecycle [kind]="kind()" />
+}

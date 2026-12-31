@@ -1,0 +1,7 @@
+# Suites that need an exclusive resource and therefore never run in parallel with another (bin/tests/run.sh, TEST_JOBS).
+# One suite name per line. Add a suite here when it binds a fixed port, signals process groups, takes a global lock or
+# changes the global git or docker setup; the reason goes in the comment above the name.
+# kills process groups and waits for lock timeouts of a second run; a loaded machine breaks its timing
+ai-codex-develop
+# starts and stops process groups of a native stack and checks that no descendant survives
+dev-native

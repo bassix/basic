@@ -1,0 +1,74 @@
+<bx-styleguide-section
+  anchor="basics-breakpoints"
+  titleKey="styleguide.sections.breakpoints.title"
+  whenKey="styleguide.sections.breakpoints.when"
+  [code]="code"
+>
+  <div class="tables">
+    <div
+      class="scroll"
+      role="region"
+      tabindex="0"
+      [attr.aria-label]="'styleguide.breakpoints.caption' | transloco"
+    >
+      <table data-testid="breakpoints">
+        <caption>
+          {{
+            'styleguide.breakpoints.caption' | transloco
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'styleguide.breakpoints.name' | transloco }}</th>
+            <th scope="col">{{ 'styleguide.breakpoints.from' | transloco }}</th>
+            <th scope="col">{{ 'styleguide.breakpoints.changes' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (point of points; track point.name) {
+            <tr>
+              <th scope="row">
+                <code>{{ point.name }}</code>
+              </th>
+              <td>{{ number(point.px) }} px</td>
+              <td>{{ 'styleguide.breakpoints.uses.' + point.name | transloco }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div
+      class="scroll"
+      role="region"
+      tabindex="0"
+      [attr.aria-label]="'styleguide.breakpoints.frameCaption' | transloco"
+    >
+      <table data-testid="frame-measures">
+        <caption>
+          {{
+            'styleguide.breakpoints.frameCaption' | transloco
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'styleguide.breakpoints.token' | transloco }}</th>
+            <th scope="col">{{ 'styleguide.breakpoints.value' | transloco }}</th>
+            <th scope="col">{{ 'styleguide.breakpoints.meaning' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (measure of measures(); track measure.token) {
+            <tr>
+              <th scope="row">
+                <code>layout.{{ measure.token }}</code>
+              </th>
+              <td>{{ measure.value }}</td>
+              <td>{{ 'styleguide.breakpoints.measures.' + measure.token | transloco }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</bx-styleguide-section>

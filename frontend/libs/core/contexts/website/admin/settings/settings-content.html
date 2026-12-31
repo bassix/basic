@@ -1,0 +1,139 @@
+@switch (page.state()) {
+  @case ('loading') {
+    <div class="loading" [attr.aria-label]="'admin.settings.loading' | transloco" role="status">
+      <bx-skeleton />
+    </div>
+  }
+  @case ('failed') {
+    <bx-alert tone="error" [heading]="'admin.settings.loadFailed' | transloco">
+      <bx-button variant="secondary" icon="refresh" (click)="page.load()">{{
+        'admin.settings.retry' | transloco
+      }}</bx-button>
+    </bx-alert>
+  }
+  @default {
+    <div class="settings-body">
+      <bx-section-nav [sections]="sections()" [label]="'admin.nav.settings' | transloco" />
+      <div class="cards">
+        @if (session.can('legal.read')) {
+          <section class="section" tabindex="-1" id="settings-documents">
+            <h2 tabindex="-1" class="heading">{{ 'admin.nav.legal' | transloco }}</h2>
+            <bx-admin-legal />
+          </section>
+        }
+        @if (content) {
+          <form class="form" novalidate (submit)="page.submit(form, $event)">
+            @if (!page.canWrite) {
+              <bx-alert tone="info" [heading]="'admin.settings.readOnly' | transloco" />
+            }
+            <section class="section" aria-labelledby="settings-legal" data-section="settings-legal">
+              <h2 tabindex="-1" class="heading" id="settings-legal">
+                {{ 'admin.settings.content.legal' | transloco }}
+              </h2>
+              <bx-checkbox [formField]="form.legal.terms">{{
+                'admin.settings.content.terms' | transloco
+              }}</bx-checkbox>
+              @if (termsMissing()) {
+                <p class="note">{{ 'admin.settings.content.termsMissing' | transloco }}</p>
+              }
+              <bx-checkbox [formField]="form.legal.showTemplateNotice">{{
+                'admin.settings.content.showTemplateNotice' | transloco
+              }}</bx-checkbox>
+              @if (page.canWrite) {
+                <bx-section-footer
+                  [saving]="page.saving() && page.active() === 'settings-legal'"
+                  [error]="page.message('settings-legal')"
+                  [changes]="page.count('settings-legal')"
+                  [busy]="page.saving()"
+                  (discard)="page.discard('settings-legal')"
+                  (save)="page.submit(form, $event, 'settings-legal')"
+                />
+              }
+            </section>
+
+            <section
+              class="section"
+              aria-labelledby="settings-cookie-notice"
+              data-section="settings-cookie-notice"
+            >
+              <h2 tabindex="-1" class="heading" id="settings-cookie-notice">
+                {{ 'consent.title' | transloco }}
+              </h2>
+              <bx-admin-hint hintId="settings.cookies" [label]="'consent.title' | transloco">{{
+                'admin.settings.content.cookieNotice.hint' | transloco
+              }}</bx-admin-hint>
+              <bx-switch [formField]="form.cookieNotice.enabled">{{
+                'admin.settings.content.cookieNotice.enabled' | transloco
+              }}</bx-switch>
+              @if (page.model().cookieNotice.enabled) {
+                <div class="fields">
+                  @for (locale of page.model().noticeLocales; track locale) {
+                    <bx-form-field
+                      [label]="
+                        'admin.settings.content.cookieNotice.text'
+                          | transloco: { language: names[locale] }
+                      "
+                      [error]="page.error(form.cookieNotice.texts[locale]())"
+                      [hint]="
+                        'admin.contact.counter'
+                          | transloco
+                            : {
+                                count: page.model().cookieNotice.texts[locale].length,
+                                limit: 400,
+                              }
+                      "
+                    >
+                      <bx-textarea
+                        [formField]="form.cookieNotice.texts[locale]"
+                        [placeholder]="'consent.text' | transloco: {} : locale"
+                        [characterLimit]="400"
+                        [attr.lang]="locale"
+                      />
+                    </bx-form-field>
+                  }
+                </div>
+                <p class="note">
+                  {{ 'admin.settings.content.cookieNotice.link' | transloco }}:
+                  {{ 'shell.privacy' | transloco }}
+                </p>
+                @if (page.model().customPrivacy) {
+                  <bx-alert
+                    tone="info"
+                    [heading]="'admin.settings.content.cookieNotice.customPrivacy' | transloco"
+                  />
+                }
+              }
+              @if (page.canWrite) {
+                <bx-section-footer
+                  [saving]="page.saving() && page.active() === 'settings-cookie-notice'"
+                  [error]="page.message('settings-cookie-notice')"
+                  [changes]="page.count('settings-cookie-notice')"
+                  [busy]="page.saving()"
+                  (discard)="page.discard('settings-cookie-notice')"
+                  (save)="page.submit(form, $event, 'settings-cookie-notice')"
+                />
+              }
+            </section>
+            <bx-admin-save-recovery [failure]="page.saveFailure" />
+          </form>
+        }
+      </div>
+    </div>
+  }
+}
+
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="page.leaving()"
+  (openChange)="$event || page.answer(false)"
+>
+  <p>{{ 'admin.settings.leave.text' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="page.answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="page.answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>

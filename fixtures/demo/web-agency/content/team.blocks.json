@@ -1,0 +1,65 @@
+[
+  {
+    "type": "textImage",
+    "shared": {
+      "media": "{{media:einblicke}}",
+      "variant": "left"
+    },
+    "translations": {
+      "de": {
+        "body": "## Die Köpfe hinter Lichtfeld\n\nWir sind ein spezialisiertes Team aus Dormagen, das sich darauf konzentriert, digitale Identitäten zu schaffen, die nicht nur ästhetisch ansprechend sind, sondern auch Ihre spezifischen Geschäftsziele erreichen. Wir verzichten bewusst auf komplizierte Fachbegriffe und setzen stattdessen auf klare Kommunikation, Verlässlichkeit und messbare Ergebnisse. Wenn Sie mit uns zusammenarbeiten, erhalten Sie keine anonymen Mitarbeiter aus einem großen Callcenter, sondern echte Experten, die sich für Ihre Marke und Ihre Vision begeistern. Wir glauben an echte Partnerschaften und nicht an bloße Geschäftsbeziehungen. Wir möchten Sie genau dort abholen, wo Sie stehen.",
+        "alt": "Kolleginnen und Kollegen sitzen auf einem Sofa und betrachten gemeinsam einen großen Bildschirm."
+      },
+      "en": {
+        "body": "## Meet the Dormagen Team\n\nWe are a small, focused team based in Dormagen. We believe that great web design isn't just about aesthetics; it's about creating tools that help your business grow. We don't believe in massive agencies where you become just another ticket number in a queue. Instead, we work closely with each client to ensure their web presence is both functional and beautiful. Our approach is rooted in clear communication and practical solutions that deliver measurable results for our partners. We are here to help you navigate the digital landscape with confidence and clarity.",
+        "alt": "Colleagues sit on a sofa and look at a large screen together."
+      },
+      "pl": {
+        "body": "## Zespół z Dormagen\n\nJesteśmy niewielkim zespołem, który tworzy strony wspierające cele firm. Pracujemy bezpośrednio z klientami, jasno omawiamy zadania i dbamy o niezawodność. Dobry projekt jest zarówno estetyczny, jak i użyteczny.",
+        "alt": "Osoby z zespołu siedzą na kanapie i wspólnie patrzą na duży ekran."
+      },
+      "fr": {
+        "body": "## Une équipe à Dormagen\n\nNous sommes une petite équipe qui conçoit des sites au service des objectifs de chaque entreprise. Nous travaillons directement avec nos clients, communiquons clairement et tenons nos engagements. Un bon site doit être aussi utile que beau.",
+        "alt": "Des collègues sont assis sur un canapé et regardent ensemble un grand écran."
+      },
+      "es": {
+        "body": "## Un equipo en Dormagen\n\nSomos un equipo pequeño que crea sitios al servicio de los objetivos de cada empresa. Trabajamos directamente con nuestros clientes, nos comunicamos con claridad y cumplimos nuestros compromisos. Un buen sitio debe ser tan útil como atractivo.",
+        "alt": "Varios compañeros están sentados en un sofá y miran juntos una pantalla grande."
+      },
+      "nl": {
+        "body": "## Een team in Dormagen\n\nWe zijn een klein team dat websites maakt die de doelen van bedrijven ondersteunen. We werken rechtstreeks met onze klanten, communiceren duidelijk en komen afspraken na. Een goede website is zowel mooi als bruikbaar.",
+        "alt": "Collega’s zitten op een bank en kijken samen naar een groot scherm."
+      },
+      "it": {
+        "body": "## Un team a Dormagen\n\nSiamo un piccolo gruppo che crea siti al servizio degli obiettivi delle imprese. Lavoriamo direttamente con i clienti, comunichiamo con chiarezza e rispettiamo gli impegni. Un buon sito deve essere utile oltre che bello.",
+        "alt": "Alcuni colleghi sono seduti su un divano e guardano insieme un grande schermo."
+      }
+    }
+  },
+  {
+    "type": "text",
+    "translations": {
+      "de": {
+        "body": "## Unsere Experten\n\nHier sind die Menschen, die Ihre Projekte täglich begleiten und vorantreiben:\n\n**Lukas**, UI/UX Designer\\\n„Ich liebe es, klare und intuitive Bedienoberflächen für komplexe Inhalte zu entwickeln, damit sich Ihre Nutzer sofort sicher und wohl fühlen. Mein Ziel ist es, die Hürden für Ihre Kunden so gering wie möglich zu halten.“\n\n**Sarah**, Full-Stack Entwicklerin\\\n„Sauberer und effizienter Code ist für mich das Fundament jeder stabilen Webseite und eine Voraussetzung für eine schnelle, reibungslose Nutzererfahrung. Ich sorge dafür, dass Ihre Vision technisch einwandfrei umgesetzt wird.“\n\n**Miriam**, Content Strategistin\\\n„Gute Texte verkaufen nicht nur Produkte, sondern bauen Vertrauen auf und erklären den echten Mehrwert Ihrer Dienstleistungen auf eine sympathische Weise. Ich schreibe Texte, die Ihre Zielgruppe wirklich erreichen.“\n\n**Tim**, Projektleitung\\\n„Ich sorge dafür, dass Ihre Projekte pünktlich und ohne unnötigen Stress fertig werden, damit Sie sich voll und ganz auf Ihr eigentliches Kerngeschäft konzentrieren können. Kommunikation ist für mich der Schlüssel zum Erfolg.“\n\n**Elena**, SEO-Expertin\\\n„Sichtbarkeit ist wichtig, aber eine exzellente Nutzererfahrung ist das Fundament, auf dem organischer Erfolg und nachhaltiges Wachstum entstehen. Ich helfe Ihnen, Ihre richtigen Kunden zu finden.“\n\n## Gemeinsam zum Erfolg\n\nUnser Team arbeitet eng zusammen, um eine harmonische Einheit zu bilden. Wir sind überzeugt, dass die besten Ergebnisse entstehen, wenn Design, Technik und Content von der ersten Sekunde an Hand in Hand gehen. Wir freuen uns darauf, Sie kennenzulernen und gemeinsam etwas Einzigartiges zu schaffen. Kontaktieren Sie uns gerne über unser [Kontaktformular](/de/kontakt), um ein unverbindliches Erstgespräch zu vereinbaren."
+      },
+      "en": {
+        "body": "## Our Specialists\n\n**Elena - Lead Developer**\\\nI believe clean code is the foundation of a smooth user experience.\n\n**Marcus - Creative Designer**\\\nI love turning complex requirements into simple, beautiful interfaces.\n\n**Sara - Content Strategist**\\\nI help brands find their unique voice without the fluff.\n\n**Julian - Project Manager**\\\nI keep things organized so the creative work can shine.\n\n**Maya - QA Specialist**\\\nI'm the one who makes sure everything works perfectly on every device.\n\nWe pride ourselves on being reachable and reliable partners. Our process involves thorough planning, creative exploration, and rigorous testing to ensure that every project meets the high standards we set for ourselves. We do not use complicated industry jargon; we speak plainly about what works and what doesn't. If you are looking for a team that values honesty, competence, and clear design, we would love to hear from you.\n\nOur studio is dedicated to craft. We believe that a website should be a welcoming space for your customers and a powerful tool for your business operations. Whether you need a complete overhaul or a small set of adjustments, we are ready to provide the expertise required to make your vision a reality.\n\nIf you would like to discuss your project or simply want to say hello, you can reach us through our [contact form](/en/contact)."
+      },
+      "pl": {
+        "body": "## Nasi specjaliści\n\nŁączymy projektowanie interfejsów, programowanie, strategię treści, prowadzenie projektów i zapewnianie jakości. Wspólnie planujemy pracę i testujemy rozwiązania na różnych urządzeniach. Projekt, technologia i treść tworzą spójną całość.\n\n## Współpraca od pierwszej rozmowy\n\nJesteśmy dostępni i mówimy prostym językiem. Planują Państwo nową stronę lub mniejsze zmiany? Prosimy opisać Państwa potrzeby przez nasz [formularz kontaktowy](/pl/kontakt)."
+      },
+      "fr": {
+        "body": "## Des compétences complémentaires\n\nNotre équipe réunit design d’interfaces, développement, stratégie de contenu, gestion de projet et assurance qualité. Nous planifions ensemble et testons les solutions sur différents appareils. Le design, la technique et le contenu avancent dans la même direction.\n\n## Collaborer dès le premier échange\n\nNous restons disponibles et parlons simplement. Refonte complète ou améliorations ciblées, présentez-nous vos besoins via notre [formulaire de contact](/fr/contact)."
+      },
+      "es": {
+        "body": "## Especialidades que se complementan\n\nReunimos diseño de interfaces, desarrollo, estrategia de contenidos, gestión de proyectos y control de calidad. Planificamos juntos y probamos soluciones en distintos dispositivos. Diseño, tecnología y contenido forman un conjunto coherente.\n\n## Colaborar desde la primera conversación\n\nEstamos disponibles y hablamos con sencillez. Tanto si necesita renovar todo su sitio como si busca pequeñas mejoras, cuéntenos sus necesidades a través de nuestro [formulario de contacto](/es/contacto)."
+      },
+      "nl": {
+        "body": "## Aanvullende specialismen\n\nOns team brengt interfaceontwerp, ontwikkeling, contentstrategie, projectleiding en kwaliteitscontrole samen. We plannen gezamenlijk en testen oplossingen op verschillende apparaten. Ontwerp, techniek en inhoud vormen één samenhangend geheel.\n\n## Samenwerken vanaf het eerste gesprek\n\nWe zijn bereikbaar en spreken heldere taal. Een volledige vernieuwing of een paar verbeteringen? Vertel ons via ons [contactformulier](/nl/contact) wat u wilt bereiken."
+      },
+      "it": {
+        "body": "## Competenze complementari\n\nUniamo progettazione delle interfacce, sviluppo, strategia dei contenuti, gestione dei progetti e controllo qualità. Pianifichiamo insieme e proviamo le soluzioni su diversi dispositivi. Design, tecnologia e contenuti diventano un insieme coerente.\n\n## Collaborare dal primo incontro\n\nSiamo disponibili e parliamo in modo semplice. Rinnovamento completo o piccoli miglioramenti, ci racconti le Sue esigenze tramite il nostro [modulo di contatto](/it/contatti)."
+      }
+    }
+  }
+]

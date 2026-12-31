@@ -1,0 +1,35 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  .strip {
+    @apply flex min-w-0 flex-col gap-3;
+  }
+
+  .heading {
+    @apply text-title text-heading;
+  }
+
+  .rows {
+    @apply flex min-w-0 flex-col gap-3;
+  }
+
+  .row {
+    @apply flex min-w-0 flex-col gap-2 border-b border-outline-variant pb-3;
+  }
+
+  .summary,
+  .actions {
+    @apply flex min-w-0 flex-wrap items-center gap-2;
+  }
+
+  .language {
+    @apply text-body-1 font-heading;
+  }
+
+  .detail,
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+}

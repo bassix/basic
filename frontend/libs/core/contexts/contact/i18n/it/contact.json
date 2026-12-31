@@ -1,0 +1,17 @@
+{
+  "page": {
+    "title": "Contatti",
+    "description": "Ci scriva: il modulo invia il suo messaggio via e-mail al gestore, che risponderà all'indirizzo indicato.",
+    "intro": "Ha una domanda o una richiesta? Ci scriva – risponderemo via e-mail.",
+    "details": "Altri modi per contattarci",
+    "write": "Ci scriva",
+    "mail": "Il messaggio viene inviato via e-mail al gestore. L'indirizzo fornito sarà usato solo per risponderle."
+  },
+  "summary": {
+    "title": "La sua richiesta",
+    "site": "Sito web",
+    "sentAt": "Inviata il",
+    "print": "Stampa",
+    "subject": "Oggetto"
+  }
+}

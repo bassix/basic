@@ -1,0 +1,115 @@
+@reference "#basic.css";
+
+// the columns follow the width the collection has (beside the folder navigator, in rem so enlarged text counts), not the viewport
+:host {
+  .collection {
+    @apply @container;
+  }
+
+  // its layers stay inside: the button over a picture lies below the header of the page and the bulk bar
+  .gallery {
+    @apply isolate m-0 grid list-none grid-cols-1 gap-4 p-0 focus-visible:outline-2 focus-visible:outline-focus-ring;
+  }
+
+  .asset {
+    @apply min-w-0 overflow-hidden rounded-lg border border-outline bg-surface;
+  }
+
+  .preview {
+    @apply relative flex h-40 items-center justify-center bg-surface-variant text-body-2 text-on-surface-variant;
+  }
+
+  // The state stands in the place of the picture, 96 px wide in the list on a phone: long words break with a hyphen.
+  .preview bx-badge {
+    @apply mx-1 hyphens-auto;
+  }
+
+  .view-image {
+    @apply absolute inset-0 z-header cursor-pointer rounded-t-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+
+  .image-title {
+    @apply cursor-pointer text-left hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring;
+  }
+
+  .selection-order {
+    @apply inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary text-on-primary;
+  }
+
+  img {
+    @apply h-full w-auto max-w-full object-contain;
+  }
+
+  .details {
+    @apply flex min-h-44 min-w-0 flex-col gap-2 p-3;
+  }
+
+  .facts {
+    @apply m-0 flex list-none flex-wrap items-center gap-2 p-0;
+  }
+
+  .facts li {
+    @apply min-w-0 max-w-full;
+  }
+
+  .sr-only {
+    @apply sr-only;
+  }
+
+  .asset-key {
+    @apply text-dense-mono text-on-surface-variant wrap-break-word;
+  }
+
+  // the content of the coming tile, out of sight: an upload that becomes ready moves nothing
+  .placeholder {
+    @apply pointer-events-none;
+  }
+
+  .placeholder .details {
+    @apply invisible;
+  }
+
+  .placeholder .preview {
+    @apply overflow-hidden;
+  }
+
+  .gallery.list {
+    @apply grid-cols-1;
+  }
+
+  .list .asset {
+    @apply flex flex-row items-start;
+  }
+
+  .list .preview {
+    @apply h-24 w-24 shrink-0 sm:h-32 sm:w-32;
+  }
+
+  .list .details {
+    @apply min-w-0 flex-1;
+  }
+
+  .list .filename,
+  .list .folder-path {
+    @apply truncate;
+  }
+}
+
+@container (width >= 30rem) {
+  :host .gallery:not(.list) {
+    @apply grid-cols-2;
+  }
+}
+
+// three columns from 40rem on the Media page; the picker dialog keeps two until the collection has 56rem
+@container (width >= 40rem) {
+  :host:not([data-choosing]) .gallery:not(.list) {
+    @apply grid-cols-3;
+  }
+}
+
+@container (width >= 56rem) {
+  :host([data-choosing]) .gallery:not(.list) {
+    @apply grid-cols-3;
+  }
+}

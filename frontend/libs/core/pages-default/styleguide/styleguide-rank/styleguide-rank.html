@@ -1,0 +1,36 @@
+<bx-styleguide-section
+  anchor="display-rank"
+  titleKey="styleguide.display.rank.title"
+  whenKey="styleguide.display.rank.when"
+  [code]="code"
+>
+  @let pages = items('styleguide.display.rank.home' | transloco);
+  <div class="part narrow">
+    <h3>{{ 'styleguide.display.rank.top' | transloco }}</h3>
+    <div class="surface">
+      <bx-rank-list
+        [label]="'styleguide.display.rank.top' | transloco"
+        [nameLabel]="'styleguide.display.rank.name' | transloco"
+        [countLabel]="'styleguide.display.rank.count' | transloco"
+        [items]="pages.slice(0, 5)"
+        [room]="5"
+      />
+    </div>
+  </div>
+  <div class="part">
+    <h3>{{ 'styleguide.display.rank.complete' | transloco }}</h3>
+    <div class="surface">
+      <bx-rank-list
+        [label]="'styleguide.display.rank.complete' | transloco"
+        [nameLabel]="'styleguide.display.rank.name' | transloco"
+        [countLabel]="'styleguide.display.rank.count' | transloco"
+        [shareLabel]="'styleguide.display.rank.share' | transloco"
+        [shareOf]="total"
+        [columns]="2"
+        [wrap]="true"
+        [items]="pages"
+      />
+    </div>
+  </div>
+  <bx-styleguide-notes [keys]="notes" />
+</bx-styleguide-section>

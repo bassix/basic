@@ -1,0 +1,38 @@
+{#
+  English texts of the no-JS contact pages (R-31-11): the same wording as frontend/libs/core/i18n/en/core.json. A key that is
+  missing here fails the render in tests (strict variables), so every page is covered in every language.
+#}
+{% macro t(key, args = {}) %}
+{%-
+  set texts = {
+      'title': 'Contact',
+      'check': 'Please check the marked fields and send your message again.',
+      'expired.title': 'The form has expired.',
+      'expired.text': 'Your input is kept; please send your message again.',
+      'limited.title': 'Too many requests',
+      'limited.text': 'Please wait about {{minutes}} minutes and then send your message again.',
+      'forbidden.title': 'The form could not be accepted',
+      'forbidden.text': 'The request did not come from this website\'s contact page. Please open the contact form and send your message again.',
+      'unsupported.title': 'The request could not be processed',
+      'unsupported.text': 'Please open the contact form and send your message again.',
+      'failed.title': 'The message could not be sent',
+      'failed.text': 'The delivery could not be confirmed. Please try again in a moment.',
+      'back': 'Back to the contact form',
+      'form.name': 'Name',
+      'form.email': 'E-mail address',
+      'form.subject': 'Subject (optional)',
+      'form.message': 'Message',
+      'form.consent': 'I acknowledge the privacy notice.',
+      'form.privacyNotice': 'Your details are used to answer your request. Details:',
+      'form.privacy': 'Privacy policy',
+      'form.submit': 'Send message',
+      'error.required': 'Please fill in this field.',
+      'error.too_short': 'Please enter at least {{min}} characters.',
+      'error.too_long': 'Please use at most {{max}} characters.',
+      'error.invalid': 'Please check this field.',
+      'error.email': 'Please enter a valid e-mail address.',
+      'error.consent': 'Please acknowledge the privacy notice before sending.',
+  }
+-%}
+{{- texts[key]|replace(args) -}}
+{% endmacro %}

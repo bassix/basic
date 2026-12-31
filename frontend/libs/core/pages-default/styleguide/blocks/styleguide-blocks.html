@@ -1,0 +1,45 @@
+<bx-button-group [label]="'styleguide.blocks.previewWidth' | transloco">
+  @for (size of previewWidths; track size) {
+    <bx-button
+      variant="secondary"
+      [pressed]="previewWidth() === size"
+      (click)="previewWidth.set(size)"
+      >{{ size }}</bx-button
+    >
+  }
+</bx-button-group>
+@for (sample of samples(); track sample.type) {
+  <bx-styleguide-section
+    class="available-width"
+    [anchor]="anchor(sample.type)"
+    [titleKey]="sample.titleKey"
+    [whenKey]="sample.descriptionKey"
+    [code]="code(sample)"
+  >
+    @for (scheme of schemes; track scheme) {
+      <div class="specimen" [bxThemeStage]="theme.theme()" [bxThemeScheme]="scheme">
+        <h3 class="scheme">{{ 'appearance.' + scheme | transloco }}</h3>
+        <bx-block-preview-frame [width]="previewWidth()">
+          <bx-blocks [blocks]="[sample.block]" />
+        </bx-block-preview-frame>
+      </div>
+    }
+  </bx-styleguide-section>
+}
+<bx-styleguide-section
+  class="available-width"
+  anchor="blocks-width"
+  titleKey="styleguide.blocks.width.title"
+  whenKey="styleguide.blocks.width.when"
+  [code]="widthCode"
+>
+  @for (scheme of schemes; track scheme) {
+    <div class="specimen" [bxThemeStage]="theme.theme()" [bxThemeScheme]="scheme">
+      <h3 class="scheme">{{ 'appearance.' + scheme | transloco }}</h3>
+      <!-- the room of the guide: a phone frame would show one column only -->
+      <bx-block-preview-frame width="available">
+        <bx-blocks [blocks]="widthExample()" [framed]="true" />
+      </bx-block-preview-frame>
+    </div>
+  }
+</bx-styleguide-section>

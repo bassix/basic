@@ -1,0 +1,87 @@
+@reference "#basic.css";
+
+// no box of its own: the bar and the sidebar are items of the page layout (`styleguide.scss`), so they stick within it;
+// not on paper
+:host {
+  @apply contents print:hidden;
+
+  // below lg: the slim bar under the header, on the content edges of the page frame (a negative margin of its own made
+  // the page scroll sideways once the gutter became fluid); gone from lg on, where the list is the sidebar. Its height
+  // is the token that the anchors add to the header (R-22-24)
+  .bar {
+    @apply sticky top-header z-raised flex h-contents-bar items-center border-b border-outline-variant bg-surface lg:hidden;
+  }
+
+  // The admin app bar is shorter than the public header.
+  &.admin {
+    .bar {
+      @apply top-admin-app-bar;
+    }
+
+    .panel {
+      @apply top-admin-app-bar mt-contents-bar lg:mt-0;
+    }
+  }
+
+  .toggle {
+    @apply inline-flex min-h-10 shrink-0 cursor-pointer items-center rounded-md border border-outline bg-surface px-4 text-label text-primary;
+
+    &:hover {
+      @apply bg-surface-variant text-on-surface-variant;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  // the list: below lg a panel over the page under the bar (closed it is not rendered), from lg on the sidebar of 16 rem
+  // that sticks under the header, scrolls on its own and has a 1 px line on its right
+  .panel {
+    @apply fixed inset-x-0 bottom-0 top-header-bar z-raised hidden overflow-y-auto border-t border-outline-variant bg-surface px-4 pb-4 lg:sticky lg:inset-x-auto lg:top-header lg:bottom-auto lg:block lg:max-h-below-header lg:w-64 lg:max-w-2/5 lg:shrink-0 lg:self-start lg:border-t-0 lg:border-r lg:bg-transparent lg:pr-4 lg:pb-6 lg:pl-0;
+
+    &.open {
+      @apply block;
+    }
+
+    // the pages first, the component groups indented below Components, the sections of the current page below it
+    // behind a 1 px line
+    > ul {
+      @apply flex flex-col gap-1 pt-6 lg:pt-8;
+    }
+
+    .groups {
+      @apply flex flex-col gap-1 pl-4;
+    }
+
+    .sections {
+      @apply my-1 ml-1 flex flex-col border-l border-outline-variant pl-3;
+    }
+
+    // while the client renders the page before the texts of the scope have loaded the links are empty for a moment
+    // (the server response has them); a minimum of one line keeps the list from collapsing and shifting
+    a {
+      @apply box-content block min-h-lh rounded-sm py-1 text-body-2 text-link underline underline-offset-4;
+
+      &[aria-current='location'] {
+        @apply bg-primary-container px-1 text-on-primary-container no-underline;
+      }
+
+      &:focus-visible {
+        @apply outline-2 outline-offset-2 outline-focus-ring;
+      }
+    }
+
+    a.page {
+      @apply text-body-1 text-on-surface no-underline;
+
+      &:hover {
+        @apply text-link underline;
+      }
+
+      &[aria-current='page'] {
+        @apply text-title text-heading;
+      }
+    }
+  }
+}

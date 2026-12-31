@@ -1,0 +1,336 @@
+@let topics =
+  [
+    { value: 'general', label: ('styleguide.forms.topics.general' | transloco) },
+    {
+      value: 'support',
+      label: ('styleguide.forms.topics.support' | transloco),
+    },
+    { value: 'press', label: ('styleguide.forms.topics.press' | transloco) },
+  ];
+@let replies =
+  [
+    { value: 'email', label: ('styleguide.forms.choices.replies.email' | transloco) },
+    { value: 'phone', label: ('styleguide.forms.choices.replies.phone' | transloco) },
+    { value: 'post', label: ('styleguide.forms.choices.replies.post' | transloco), disabled: true },
+  ];
+@if (!optionExamples()) {
+  <bx-styleguide-section
+    anchor="forms"
+    titleKey="styleguide.forms.fields.title"
+    whenKey="styleguide.forms.fields.when"
+    [code]="fieldCode"
+  >
+    <div class="part">
+      <h3>{{ 'styleguide.forms.controls.input' | transloco }}</h3>
+      <div class="fields" data-testid="states-input">
+        @for (item of states.input; track item.id) {
+          <div class="cell">
+            <p class="state">{{ 'styleguide.forms.states.' + item.id | transloco }}</p>
+            <bx-form-field
+              [label]="
+                (item.error ? 'styleguide.forms.labels.email' : 'styleguide.forms.labels.name')
+                  | transloco
+              "
+              [hint]="item.hint ? ('styleguide.forms.hintText' | transloco) : undefined"
+              [error]="item.error ? ('styleguide.forms.errorText' | transloco) : undefined"
+              [required]="item.required ?? false"
+            >
+              <bx-input
+                [attr.data-state]="item.state ?? null"
+                [value]="
+                  item.error ? 'ada.example.org' : ('styleguide.forms.sample.name' | transloco)
+                "
+                [disabled]="item.disabled ?? false"
+                [readonly]="item.readonly ?? false"
+                [characterLimit]="250"
+              />
+            </bx-form-field>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>{{ 'styleguide.forms.types.title' | transloco }}</h3>
+      <div class="fields" data-testid="types">
+        @for (item of types; track item.type) {
+          <bx-form-field [label]="'styleguide.forms.types.' + item.type | transloco">
+            <bx-input [type]="item.type" [step]="item.step" [value]="item.value" />
+          </bx-form-field>
+        }
+      </div>
+    </div>
+
+    <div class="part">
+      <bx-form-field [label]="'styleguide.forms.types.date' | transloco">
+        <bx-date-field [(value)]="date" />
+      </bx-form-field>
+    </div>
+
+    <div class="part">
+      <h3>{{ 'styleguide.forms.controls.textarea' | transloco }}</h3>
+      <div class="fields" data-testid="states-textarea">
+        @for (item of states.textarea; track item.id) {
+          <div class="cell">
+            <p class="state">{{ 'styleguide.forms.states.' + item.id | transloco }}</p>
+            <bx-form-field
+              [label]="'styleguide.forms.labels.message' | transloco"
+              [hint]="item.hint ? ('styleguide.forms.more.messageHint' | transloco) : undefined"
+              [error]="item.error ? ('styleguide.forms.errors.textarea' | transloco) : undefined"
+              [required]="item.required ?? false"
+            >
+              <bx-textarea
+                [attr.data-state]="item.state ?? null"
+                [value]="item.error ? '' : ('styleguide.forms.sample.message' | transloco)"
+                [disabled]="item.disabled ?? false"
+                [readonly]="item.readonly ?? false"
+              />
+            </bx-form-field>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>{{ 'styleguide.forms.controls.select' | transloco }}</h3>
+      <div class="fields" data-testid="states-select">
+        @for (item of states.select; track item.id) {
+          <div class="cell">
+            <p class="state">{{ 'styleguide.forms.states.' + item.id | transloco }}</p>
+            <bx-form-field
+              [label]="'styleguide.forms.labels.topic' | transloco"
+              [hint]="item.hint ? ('styleguide.forms.hints.select' | transloco) : undefined"
+              [error]="item.error ? ('styleguide.forms.errors.select' | transloco) : undefined"
+              [required]="item.required ?? false"
+            >
+              <bx-select
+                [attr.data-state]="item.state ?? null"
+                [placeholder]="'styleguide.forms.more.choose' | transloco"
+                [options]="topics"
+                [value]="item.error || item.required ? '' : 'support'"
+                [disabled]="item.disabled ?? false"
+              />
+            </bx-form-field>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>{{ 'styleguide.forms.material.title' | transloco }}</h3>
+      <p class="note">{{ 'styleguide.forms.material.text' | transloco }}</p>
+      <div class="fields">
+        <bx-form-field [label]="'styleguide.forms.labels.name' | transloco">
+          <bx-input [value]="'styleguide.forms.sample.name' | transloco" />
+        </bx-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'styleguide.forms.labels.name' | transloco }}</mat-label>
+          <input matInput [value]="'styleguide.forms.sample.name' | transloco" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <bx-styleguide-notes [keys]="fieldNotes" />
+  </bx-styleguide-section>
+
+  <bx-styleguide-section
+    anchor="forms-choices"
+    titleKey="styleguide.forms.choices.title"
+    whenKey="styleguide.forms.choices.when"
+    [code]="choiceCode"
+  >
+    <div class="fields live">
+      <div class="part">
+        <h3>{{ 'styleguide.forms.choices.checkbox' | transloco }}</h3>
+        <bx-checkbox [(checked)]="newsletter">{{
+          'styleguide.forms.choices.newsletter' | transloco
+        }}</bx-checkbox>
+        <bx-checkbox [checked]="false">{{
+          'styleguide.forms.choices.unchecked' | transloco
+        }}</bx-checkbox>
+        <bx-checkbox [checked]="true" [disabled]="true">{{
+          'styleguide.forms.choices.disabled' | transloco
+        }}</bx-checkbox>
+        <bx-form-field
+          [error]="'styleguide.forms.choices.termsError' | transloco"
+          [required]="true"
+        >
+          <bx-checkbox [(checked)]="terms">{{
+            'styleguide.forms.choices.terms' | transloco
+          }}</bx-checkbox>
+        </bx-form-field>
+      </div>
+
+      <div class="part">
+        <h3>{{ 'styleguide.forms.choices.radio' | transloco }}</h3>
+        <bx-form-field
+          [label]="'styleguide.forms.choices.reply' | transloco"
+          [hint]="'styleguide.forms.choices.replyHint' | transloco"
+        >
+          <bx-radio-group [options]="replies" [(value)]="reply" />
+        </bx-form-field>
+        <output class="value" data-testid="reply">{{
+          'styleguide.forms.choices.selected' | transloco: { value: reply() }
+        }}</output>
+      </div>
+
+      <div class="part">
+        <h3>{{ 'styleguide.forms.choices.switch' | transloco }}</h3>
+        <bx-switch [(checked)]="notifications">{{
+          'styleguide.forms.choices.notifications' | transloco
+        }}</bx-switch>
+        <bx-switch [checked]="false">{{ 'styleguide.forms.choices.off' | transloco }}</bx-switch>
+        <bx-switch [checked]="true" [disabled]="true">{{
+          'styleguide.forms.choices.disabled' | transloco
+        }}</bx-switch>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>{{ 'styleguide.forms.choices.checkbox' | transloco }}</h3>
+      <div class="fields" data-testid="states-checkbox">
+        @for (item of states.checkbox; track item.id) {
+          <div class="cell">
+            <p class="state">{{ 'styleguide.forms.states.' + item.id | transloco }}</p>
+            <bx-form-field
+              [hint]="item.hint ? ('styleguide.forms.hints.checkbox' | transloco) : undefined"
+              [error]="item.error ? ('styleguide.forms.choices.termsError' | transloco) : undefined"
+              [required]="item.required ?? false"
+            >
+              <bx-checkbox
+                [attr.data-state]="item.state ?? null"
+                [checked]="item.checked ?? false"
+                [disabled]="item.disabled ?? false"
+                >{{ 'styleguide.forms.choices.newsletter' | transloco }}</bx-checkbox
+              >
+            </bx-form-field>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>{{ 'styleguide.forms.choices.radio' | transloco }}</h3>
+      <div class="fields" data-testid="states-radio">
+        @for (item of states.radio; track item.id) {
+          <div class="cell">
+            <p class="state">{{ 'styleguide.forms.states.' + item.id | transloco }}</p>
+            <bx-form-field
+              [label]="'styleguide.forms.choices.reply' | transloco"
+              [hint]="item.hint ? ('styleguide.forms.choices.replyHint' | transloco) : undefined"
+              [error]="item.error ? ('styleguide.forms.errors.radio' | transloco) : undefined"
+              [required]="item.required ?? false"
+            >
+              <bx-radio-group
+                [attr.data-state]="item.state ?? null"
+                [options]="replies"
+                [value]="item.error || item.required ? '' : 'email'"
+                [disabled]="item.disabled ?? false"
+              />
+            </bx-form-field>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>{{ 'styleguide.forms.choices.switch' | transloco }}</h3>
+      <p class="note">{{ 'styleguide.forms.choices.switchNote' | transloco }}</p>
+      <div class="fields" data-testid="states-switch">
+        @for (item of states.switch; track item.id) {
+          <div class="cell">
+            <p class="state">{{ 'styleguide.forms.states.' + item.id | transloco }}</p>
+            <bx-form-field
+              [hint]="item.hint ? ('styleguide.forms.hints.switch' | transloco) : undefined"
+            >
+              <bx-switch
+                [attr.data-state]="item.state ?? null"
+                [checked]="item.checked ?? false"
+                [disabled]="item.disabled ?? false"
+                >{{ 'styleguide.forms.choices.notifications' | transloco }}</bx-switch
+              >
+            </bx-form-field>
+          </div>
+        }
+      </div>
+    </div>
+
+    <bx-styleguide-notes [keys]="choiceNotes" />
+  </bx-styleguide-section>
+
+  <bx-styleguide-section
+    anchor="forms-search"
+    titleKey="styleguide.forms.search.title"
+    whenKey="styleguide.forms.search.when"
+    [code]="searchCode"
+  >
+    <div class="part live">
+      <bx-search-field
+        [label]="'styleguide.forms.search.label' | transloco"
+        [placeholder]="'styleguide.forms.search.placeholder' | transloco"
+        [(value)]="query"
+        (submitted)="search($event)"
+      />
+      <output class="value" data-testid="searched">
+        @if (searched() !== null) {
+          {{ 'styleguide.forms.search.result' | transloco: { query: searched() } }}
+        }
+      </output>
+    </div>
+
+    <div class="part">
+      <h3>{{ 'styleguide.forms.controls.search' | transloco }}</h3>
+      <div class="fields" data-testid="states-search">
+        @for (item of states.search; track item.id) {
+          <div class="cell">
+            <p class="state">{{ 'styleguide.forms.states.' + item.id | transloco }}</p>
+            <bx-form-field
+              [label]="'styleguide.forms.search.label' | transloco"
+              [hint]="item.hint ? ('styleguide.forms.hints.search' | transloco) : undefined"
+              [error]="item.error ? ('styleguide.forms.errors.search' | transloco) : undefined"
+              [required]="item.required ?? false"
+            >
+              <bx-search-field
+                [attr.data-state]="item.state ?? null"
+                [label]="'styleguide.forms.search.label' | transloco"
+                [landmarkLabel]="
+                  ('styleguide.forms.search.label' | transloco) +
+                  ': ' +
+                  ('styleguide.forms.states.' + item.id | transloco)
+                "
+                [placeholder]="'styleguide.forms.search.placeholder' | transloco"
+                [value]="
+                  item.error || item.required ? '' : ('styleguide.forms.search.sample' | transloco)
+                "
+                [disabled]="item.disabled ?? false"
+              />
+            </bx-form-field>
+          </div>
+        }
+      </div>
+    </div>
+
+    <bx-styleguide-notes [keys]="searchNotes" />
+  </bx-styleguide-section>
+} @else {
+  <bx-styleguide-section
+    anchor="forms-radio-layout"
+    titleKey="styleguide.forms.radioLayout.title"
+    whenKey="styleguide.forms.radioLayout.when"
+    code="CONTACT_FORM_OPTIONS: { density: 'comfortable', radioLayout: 'row' }"
+  >
+    @for (example of radioExamples; track example.index) {
+      <div class="example" [attr.data-testid]="example.testId">
+        <p class="example-caption">{{ example.caption }}</p>
+        <ng-container
+          [ngComponentOutlet]="choicesComponent"
+          [ngComponentOutletInjector]="example.injector"
+          [ngComponentOutletInputs]="{
+            label: ('styleguide.forms.choices.reply' | transloco),
+            choices: replies,
+          }"
+        />
+      </div>
+    }
+  </bx-styleguide-section>
+}

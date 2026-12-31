@@ -1,0 +1,16 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Votre compte sur {{ branding.siteName }} est de nouveau actif. Vous pouvez vous connecter comme
+    avant, avec votre adresse e-mail et votre mot de passe.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Se connecter'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Si vous ne connaissez plus votre mot de passe, demandez-en un nouveau sur la page de connexion.
+    Si vous ne souhaitez pas utiliser le compte, vous n’avez rien à faire.
+  {%- endblock -%}
+  {%- endembed %}
+{% endblock %}

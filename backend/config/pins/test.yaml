@@ -1,0 +1,62 @@
+# Loaded by the Kernel after config/project/*.yaml, in the test environment only (nothing for dev or prod).
+#
+# The starter's own tests assume the starter languages: seven languages, English as the default. A build-out narrows
+# them in config/project/services.yaml (app.locales, app.default_locale), and that must not turn the starter tests red.
+# So the test environment pins both parameters here, whatever the project file says.
+#
+# The split: tests about the CONFIGURED languages never read these parameters. SiteLanguagesConfigTest parses
+# config/project/services.yaml itself, and a build-out's own tests (tests/Project) do the same or boot the kernel
+# with their own parameters. Tests that need another set switch APP_LOCALES at run time ($_SERVER['APP_LOCALES']).
+#
+# Contact attachments are pinned the same way: the starter's attachment tests expect them on with 2 files of 64 KiB, so a
+# build-out's own app.contact.attachments (for example 3 files, 10 MB) needs no when@test block.
+# Modules are pinned the same way, in the Kernel (Kernel::modules(), only for APP_ENV=test, #2111): a build-out may change a
+# starter module in config/project/modules.yaml (newsletter: { available: false }, statistics: { default: false }, or a switch-on
+# such as comments), and the starter tests still see the starter manifest's available and default, in both directions.
+# Its own modules (project_*) stay as it declares them, and APP_MODULES_OVERRIDE still applies last. A test that needs another
+# state sets it itself (ModuleStates::save() for an available module) or builds its gate from the configured manifest
+# (StarterModules::configured()); tests that build a gate from the pinned view use StarterModules::effective().
+# The site name (app.site_name, issue 1094) is pinned too: the starter tests expect the starter's name, a build-out sets its own.
+# The confirmation box of the contact form and the first menu entries follow the same rule (issue 3037): a project sets them
+# as docs/build-out-guide.md says, the starter tests expect the starter's. ProjectSettingsArePinnedTest finds the next one.
+parameters:
+    app.contact.require_acknowledgement: false
+    # A native v4 environment must not switch the legacy test kernel; ContentV4Kernel overrides this pin.
+    app.content_model: v3
+    # A synthetic build-out route; keeps the reservation tests independent of project configuration.
+    app.starter_presentation: true
+    app.pages.reserved_paths: ['project-reserved']
+    # The newsletter erasure ledger of the tests never touches the real journal of a native development checkout.
+    # ParaTest workers append a suffix (tests/bootstrap.php), so no two workers write the same ledger file. Media and mail
+    # folders and the filesystem cache pools carry it too: a test of one worker never removes a file that another one reads.
+    env(TEST_WORKER_SUFFIX): ''
+    env(TEST_FIXTURE_MEDIA_SUFFIX): ''
+    app.media_dir: '%kernel.project_dir%/var/media%env(TEST_WORKER_SUFFIX)%%env(TEST_FIXTURE_MEDIA_SUFFIX)%'
+    app.mail_dir: '%kernel.project_dir%/var/mail%env(TEST_WORKER_SUFFIX)%'
+    app.newsletter.ledger_dir: '%kernel.project_dir%/var/test-newsletter-ledger%env(TEST_WORKER_SUFFIX)%'
+    app.identity.ledger_dir: '%kernel.project_dir%/var/test-account-ledger%env(TEST_WORKER_SUFFIX)%'
+    app.site_name: 'Basic Demo'
+    app.default_locale: 'en'
+    env(APP_LOCALES): '["en","de","pl","fr","es","nl","it"]'
+    app.locales: '%env(json:APP_LOCALES)%'
+    # The attachment tests run with attachments on and small limits (the starter default is off, pinned by ContactAttachmentPolicyTest).
+    app.contact.attachments:
+        enabled: true
+        max_files: 2
+        max_bytes: 65536
+        types: ['pdf', 'xlsx', 'docx', 'dwg', 'dxf']
+
+framework:
+    cache:
+        directory: '%kernel.share_dir%/pools/app%env(TEST_WORKER_SUFFIX)%'
+
+services:
+    # Without the $defaults of a project.
+    App\Core\Site\Infrastructure\Persistence\NavigationSeeder:
+        autowire: true
+        tags: ['app.seeder']
+    # Core block tests and demo-set fixtures keep their schema when a build-out removes the project example.
+    # Replacing the example's service ID also avoids registering it twice in the starter's test container.
+    App\Project\Content\DemoBlock:
+        class: App\Tests\Support\DemoBlock
+        tags: ['app.block_type']

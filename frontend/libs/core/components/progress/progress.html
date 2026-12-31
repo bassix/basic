@@ -1,0 +1,11 @@
+<div class="head">
+  <span class="label" [id]="id">{{ label() }}</span>
+  <span class="value">{{ indeterminate() ? ('progress.working' | transloco) : text() }}</span>
+</div>
+<progress
+  class="track"
+  [attr.aria-labelledby]="id"
+  [attr.aria-valuetext]="indeterminate() ? ('progress.working' | transloco) : text()"
+  [attr.value]="indeterminate() ? null : value()"
+  [attr.max]="max()"
+></progress>

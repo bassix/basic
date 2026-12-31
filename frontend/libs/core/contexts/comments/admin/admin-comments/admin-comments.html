@@ -1,0 +1,240 @@
+@if (session.can('comments.read')) {
+  @if (id()) {
+    @if (actions.selection.result(); as result) {
+      <bx-list-result-alert [result]="result" />
+    }
+    <bx-admin-comment-detail
+      [loading]="detail.isLoading()"
+      [failed]="!!detail.error()"
+      [current]="current()"
+      [thread]="detail.value()?.thread ?? []"
+      [actions]="actions"
+      [reply]="reply"
+      (back)="openList()"
+      (post)="openPost($event)"
+      (retry)="retry()"
+    />
+  } @else {
+    <bx-list-toolbar
+      [selected]="actions.selection.selectedIds().length"
+      [actions]="bulkChoices()"
+      [busy]="actions.selection.busy()"
+      [result]="actions.selection.result()"
+      [changedLabel]="changedLabel()"
+      (acted)="actions.prepare($event)"
+      (cleared)="actions.selection.clear()"
+    >
+      <bx-action-bar>
+        <bx-list-filters [count]="activeFilters().length" (cleared)="clearFilters()">
+          <bx-search-field
+            filter-search
+            [label]="t('search')"
+            [value]="query()['search'] + ''"
+            [maxlength]="200"
+            (submitted)="filter('search', $event)"
+          />
+          <bx-form-field [label]="t('language')">
+            <bx-select
+              [options]="languages()"
+              [value]="query()['language'] + ''"
+              (valueChange)="filter('language', $event)"
+            />
+          </bx-form-field>
+          <bx-form-field [label]="t('author')">
+            <bx-select
+              [options]="authors()"
+              [value]="query()['author'] + ''"
+              (valueChange)="filter('author', $event)"
+            />
+          </bx-form-field>
+        </bx-list-filters>
+      </bx-action-bar>
+    </bx-list-toolbar>
+    <bx-active-filters
+      [filters]="activeFilters()"
+      (removed)="filter($event, '')"
+      (cleared)="clearFilters()"
+    />
+    <bx-tabs [label]="t('title')" [selected]="selectedTab()" (selectedChange)="choose($event)">
+      @for (tab of views; track tab) {
+        <bx-tab
+          [label]="
+            t('status.' + tab) + ' (' + (page.hasValue() ? page.value().counts[tab] : 0) + ')'
+          "
+        >
+          @if (tab === view()) {
+            <ng-container [ngTemplateOutlet]="listContent" />
+          }
+        </bx-tab>
+      }
+    </bx-tabs>
+    <ng-template #listContent>
+      @if (view() === 'trash') {
+        <p class="support">{{ 'admin.list.trashHint' | transloco }}</p>
+      }
+      <p class="count-line" tabindex="-1" role="status">
+        @if (page.hasValue()) {
+          {{ 'admin.comments.count' | transloco: { count: page.value().total } }}
+        }
+      </p>
+      <bx-list-rows [of]="page">
+        @if (page.error()) {
+          <bx-error-state [problem]="{ title: t('loadError') }" [level]="2">
+            <bx-button actions variant="secondary" (click)="retry()">{{ t('retry') }}</bx-button>
+          </bx-error-state>
+        } @else if (page.hasValue()) {
+          @if (page.value().items.length === 0) {
+            <bx-empty-state
+              [heading]="
+                activeFilters().length
+                  ? t('empty.noMatch')
+                  : view() === 'trash'
+                    ? ('admin.trash.empty' | transloco)
+                    : t('empty.' + view())
+              "
+            >
+              @if (activeFilters().length) {
+                <bx-button actions variant="secondary" (click)="clearFilters()">{{
+                  'admin.users.reset' | transloco
+                }}</bx-button>
+              }
+            </bx-empty-state>
+          } @else {
+            <bx-table
+              [caption]="t('title')"
+              [columns]="columns()"
+              [rows]="list()"
+              [cards]="true"
+              cardBreakpoint="lg"
+              [wrap]="true"
+              [selectable]="bulkActions().length > 0"
+              [selectedIds]="actions.selection.selectedIds()"
+              [selectionDisabled]="actions.selection.busy()"
+              (selectedIdsChange)="actions.selection.select($event)"
+              link="href"
+              [linkQueryParams]="query()"
+              [cellTemplates]="{
+                message: messageCell,
+                postTitle: postCell,
+                actions: actionCell,
+                name: authorCell,
+              }"
+            />
+            <ng-template #authorCell let-data>
+              @if (item(data); as row) {
+                <span class="author-name" tabindex="-1" [attr.data-comment-id]="row.id">
+                  @if (row.kind === 'customer') {
+                    <a [routerLink]="['/comments', row.id]" [queryParams]="query()">{{
+                      row.name
+                    }}</a>
+                  } @else {
+                    {{ row.name }}
+                  }
+                </span>
+                @if (row.kind === 'customer') {
+                  @if (customerLink(row); as link) {
+                    <a [routerLink]="link">{{ t('kind.customer') }}</a>
+                  } @else {
+                    <span>{{ t('kind.customer') }}</span>
+                  }
+                } @else if (row.kind === 'team') {
+                  <bx-badge tone="info">{{ t('kind.team') }}</bx-badge>
+                }
+              }
+            </ng-template>
+            <ng-template #messageCell let-data>
+              @if (item(data); as row) {
+                <p class="excerpt">{{ row.message }}</p>
+                @if (row.parentName) {
+                  <p class="support">
+                    {{ 'admin.comments.inReplyTo' | transloco: { name: row.parentName } }}
+                  </p>
+                }
+              }
+            </ng-template>
+            <ng-template #postCell let-data>
+              @if (item(data); as row) {
+                <span class="post">{{ row.postGone ? t('postGone') : row.postTitle }}</span>
+                <p class="support">{{ languageName(row.locale) }}</p>
+              }
+            </ng-template>
+            <ng-template #actionCell let-data>
+              @if (item(data); as row) {
+                <div class="actions">
+                  @if (row.status === 'approved' && canReply(row)) {
+                    <bx-button variant="tertiary" (click)="openComment(row.id)">{{
+                      t('reply')
+                    }}</bx-button>
+                  }
+                  @if (row.status === 'pending' && actions.allowed(row).includes('approve')) {
+                    <bx-button
+                      variant="secondary"
+                      [disabled]="actions.selection.busy()"
+                      (click)="actions.prepare('approve', row)"
+                      >{{ t('action.approve') }}</bx-button
+                    >
+                  }
+                  @if (actions.allowed(row).length > 0) {
+                    <bx-menu-button
+                      [label]="t('actions')"
+                      icon="more_vert"
+                      align="end"
+                      placement="auto"
+                    >
+                      @for (action of actions.allowed(row); track action) {
+                        @if (action !== 'approve') {
+                          <button
+                            type="button"
+                            role="menuitem"
+                            tabindex="-1"
+                            [disabled]="actions.selection.busy()"
+                            (click)="actions.prepare(action, row)"
+                          >
+                            {{ actionKey(action) | transloco }}
+                          </button>
+                        }
+                      }
+                    </bx-menu-button>
+                  }
+                </div>
+              }
+            </ng-template>
+          }
+          <bx-pagination
+            [label]="t('title')"
+            [page]="page.value().page"
+            [pages]="page.value().pages"
+            [size]="pageSize"
+            [showSizeControl]="false"
+            [total]="page.value().total"
+            [state]="page.state()"
+          />
+        }
+      </bx-list-rows>
+    </ng-template>
+  }
+  @if (actions.selection.pending() !== null) {
+    <bx-dialog
+      [heading]="
+        'admin.selection.confirmation.other'
+          | transloco
+            : {
+                count: actions.selection.pending()?.rows?.length ?? 0,
+                action: (actionKey(actions.action()) | transloco),
+              }
+      "
+      [open]="actions.selection.pending() !== null"
+      (openChange)="$event || actions.cancel()"
+    >
+      <p>{{ t(actions.action() === 'delete' ? 'deleteWarning' : 'confirm') }}</p>
+      <div dialog-actions>
+        <bx-button variant="secondary" (click)="actions.cancel()">{{ t('cancel') }}</bx-button>
+        <bx-button
+          [variant]="actions.action() === 'delete' ? 'danger' : 'primary'"
+          (click)="actions.execute()"
+          >{{ actionKey(actions.action()) | transloco }}</bx-button
+        >
+      </div>
+    </bx-dialog>
+  }
+}

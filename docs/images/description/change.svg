@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 768 410" width="768" height="410" role="img">
+<title>On the left is the contact form before the change, with no answer after sending. Five steps lead down from the task through draft, build and check to the release. If the check finds something, the work goes back to the build step. On the right is the form afterwards. It says whether the message arrived or was not sent.</title>
+<style>text{font-family:Arial, Helvetica, 'Liberation Sans', sans-serif}.page{fill:#faf8f5}.group{fill:none;stroke:#7a7a77}.band{fill:#cce5ff;fill-opacity:.6;stroke:#007dbd;stroke-width:2}.own{fill:#ffdbc9;fill-opacity:.6;stroke:#e06900;stroke-width:2}path{fill:none;stroke:#007dbd;stroke-width:2}path.accent{stroke:#e06900}path.head{fill:#007dbd;stroke:none}path.head.accent{fill:#e06900}.box{fill:#ffffff;stroke:#007dbd;stroke-width:2}.box.accent{stroke:#e06900}.box.own{fill:#ffdbc9;stroke:#e06900}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#7a7a77;stroke:none}.box.field{stroke:#7a7a77;stroke-width:1}.box.button{fill:#007dbd;stroke:none}text{fill:#0b2a3c;font-weight:700}text.text{fill:#4f4539;font-weight:400}text.digit{fill:#ffffff}
+@media (prefers-color-scheme:dark){.page{fill:#15171b}.group{fill:none;stroke:#a7a8ad}.band{fill:#004b73;fill-opacity:.6;stroke:#2b98dd;stroke-width:2}.own{fill:#753400;fill-opacity:.6;stroke:#fc7800;stroke-width:2}path{fill:none;stroke:#2b98dd;stroke-width:2}path.accent{stroke:#fc7800}path.head{fill:#2b98dd;stroke:none}path.head.accent{fill:#fc7800}.box{fill:#0f1115;stroke:#2b98dd;stroke-width:2}.box.accent{stroke:#fc7800}.box.own{fill:#753400;stroke:#fc7800}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#a7a8ad;stroke:none}.box.field{stroke:#a7a8ad;stroke-width:1}.box.button{fill:#2b98dd;stroke:none}text{fill:#f2f4f7;font-weight:700}text.text{fill:#d3c4b4;font-weight:400}text.digit{fill:#ffffff}}</style>
+<rect class="page" x="-16" y="-16" width="768" height="410" rx="12"/>
+<rect class="band" x="2" y="2" width="170" height="188.7" rx="14"/>
+<rect class="own" x="564" y="147.3" width="170" height="228.7" rx="14"/>
+<path class="starter" d="M368 56V72"/>
+<path class="head starter" d="M368 81l-6 -11h12z"/>
+<path class="starter" d="M368 136V152"/>
+<path class="head starter" d="M368 161l-6 -11h12z"/>
+<path class="starter" d="M368 216V232"/>
+<path class="head starter" d="M368 241l-6 -11h12z"/>
+<path class="starter" d="M368 296V312"/>
+<path class="head starter" d="M368 321l-6 -11h12z"/>
+<path class="starter" d="M172 29H198"/>
+<path class="head starter" d="M207 29l-11 -6v12z"/>
+<path class="accent" d="M208 269H201q-11 0 -11 -11V200q0 -11 11 -11H198"/>
+<path class="head accent" d="M207 189l-11 -6v12z"/>
+<path class="starter" d="M528 349H554"/>
+<path class="head starter" d="M563 349l-11 -6v12z"/>
+<rect class="box bar" x="14" y="34.7" width="73" height="5" rx="4"/>
+<rect class="box field" x="14" y="45.7" width="146" height="16" rx="4"/>
+<rect class="box bar" x="14" y="69.7" width="51.099999999999994" height="5" rx="4"/>
+<rect class="box field" x="14" y="80.7" width="146" height="30" rx="4"/>
+<rect class="box button" x="14" y="118.7" width="65.7" height="16" rx="4"/>
+<rect class="box planned" x="14" y="144.7" width="146" height="34" rx="10" stroke-dasharray="7 5"/>
+<rect class="box starter" x="208" y="2" width="320" height="54" rx="10"/>
+<rect class="box starter" x="208" y="82" width="320" height="54" rx="10"/>
+<rect class="box starter" x="208" y="162" width="320" height="54" rx="10"/>
+<rect class="box starter" x="208" y="242" width="320" height="54" rx="10"/>
+<rect class="box starter" x="208" y="322" width="320" height="54" rx="10"/>
+<rect class="box bar" x="576" y="180" width="73" height="5" rx="4"/>
+<rect class="box field" x="576" y="191" width="146" height="16" rx="4"/>
+<rect class="box bar" x="576" y="215" width="51.099999999999994" height="5" rx="4"/>
+<rect class="box field" x="576" y="226" width="146" height="30" rx="4"/>
+<rect class="box button" x="576" y="264" width="65.7" height="16" rx="4"/>
+<rect class="box starter" x="576" y="290" width="146" height="34" rx="10"/>
+<rect class="box accent" x="576" y="330" width="146" height="34" rx="10"/>
+<text class="title" transform="translate(87 25.8)" font-size="15.3" text-anchor="middle">Before</text>
+<text class="title" transform="translate(87 166.9)" font-size="13.46" text-anchor="middle">no answer</text>
+<text class="title" transform="translate(368 26)" font-size="15.3" text-anchor="middle">Task</text>
+<text class="text" transform="translate(368 43.1)" font-size="12.6" text-anchor="middle">visitors see whether their message arrived</text>
+<text class="title" transform="translate(368 106)" font-size="15.3" text-anchor="middle">Draft</text>
+<text class="text" transform="translate(368 123.1)" font-size="12.6" text-anchor="middle">shows the answer, on a phone too</text>
+<text class="title" transform="translate(368 186)" font-size="15.3" text-anchor="middle">Build</text>
+<text class="text" transform="translate(368 203.1)" font-size="12.6" text-anchor="middle">code and tests for both cases</text>
+<text class="title" transform="translate(368 266)" font-size="15.3" text-anchor="middle">Check</text>
+<text class="text" transform="translate(368 283.1)" font-size="12.6" text-anchor="middle">review, tests, a walk in the browser</text>
+<text class="title" transform="translate(368 346)" font-size="15.3" text-anchor="middle">Release</text>
+<text class="text" transform="translate(368 363.1)" font-size="12.6" text-anchor="middle">the answer is part of the new version</text>
+<text class="note" transform="translate(178 233.8)" font-size="13.01" text-anchor="end">fix</text>
+<text class="title" transform="translate(649 171.1)" font-size="15.3" text-anchor="middle">After</text>
+<text class="title" transform="translate(649 312.2)" font-size="13.46" text-anchor="middle">Arrived</text>
+<text class="title" transform="translate(649 352.2)" font-size="13.46" text-anchor="middle">Not sent</text>
+</svg>

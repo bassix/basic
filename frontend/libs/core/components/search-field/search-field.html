@@ -1,0 +1,57 @@
+@if (embedded()) {
+  <div class="box" role="search" [attr.aria-label]="landmarkLabel() ?? label()">
+    <ng-container [ngTemplateOutlet]="controls" />
+  </div>
+} @else {
+  <form
+    method="post"
+    action="#"
+    class="box"
+    role="search"
+    [attr.aria-label]="landmarkLabel() ?? label()"
+    (submit)="submit($event)"
+  >
+    <ng-container [ngTemplateOutlet]="controls" />
+  </form>
+}
+<ng-template #controls>
+  @if (!binding.wrapped) {
+    <label class="visually-hidden" [attr.for]="binding.id">{{ label() }}</label>
+  }
+  <input
+    #field
+    class="control"
+    type="search"
+    enterkeyhint="search"
+    autocomplete="off"
+    [id]="binding.id"
+    [value]="value()"
+    [attr.name]="name() || null"
+    [attr.placeholder]="placeholder() || null"
+    [attr.maxlength]="maxlength() ?? null"
+    [disabled]="disabled()"
+    [required]="binding.required()"
+    [attr.aria-invalid]="binding.invalid() ? 'true' : null"
+    [attr.aria-describedby]="binding.describedBy()"
+    (input)="update($event)"
+    (blur)="touch.emit()"
+  />
+  @if (value() !== '' && !disabled()) {
+    <button
+      class="action"
+      type="button"
+      [attr.aria-label]="'search.clear' | transloco"
+      (click)="clear(field)"
+    >
+      <bx-icon name="close" />
+    </button>
+  }
+  <button
+    class="action submit"
+    type="submit"
+    [disabled]="disabled()"
+    [attr.aria-label]="'search.submit' | transloco"
+  >
+    <bx-icon name="search" />
+  </button>
+</ng-template>

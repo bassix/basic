@@ -1,0 +1,179 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  .table {
+    @apply flex flex-col gap-3;
+  }
+
+  .scroll {
+    @apply overflow-x-auto rounded-md border border-outline;
+  }
+
+  :is(.scroll, .sort, .row-link, .step):focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
+
+  .muted {
+    @apply text-on-surface-variant;
+  }
+
+  table {
+    @apply w-full min-w-max border-collapse text-left text-on-surface;
+
+    &[data-wrap] {
+      @apply min-w-0;
+    }
+
+    :is(th, td) {
+      @apply px-3 py-2 align-baseline;
+    }
+
+    th {
+      @apply hyphens-label;
+    }
+
+    [data-type='number'] {
+      @apply text-right tabular-nums;
+    }
+
+    [data-type='date'] {
+      @apply whitespace-nowrap;
+    }
+
+    thead th {
+      @apply align-middle;
+    }
+
+    :is(thead th, tfoot th, tfoot td) {
+      @apply bg-surface-container-high text-on-surface;
+    }
+
+    &[data-striped] tbody tr:nth-child(even) {
+      @apply bg-surface-container hover:bg-surface-container-high;
+    }
+
+    &[data-striped] tbody tr {
+      @apply focus-within:bg-surface-container-high;
+    }
+  }
+
+  table,
+  .position {
+    @apply text-body-2;
+  }
+
+  table :is(thead th, tfoot th, tfoot td, tbody th),
+  .sort,
+  .step {
+    @apply text-label;
+  }
+
+  // checkbox, text, badge and buttons of a row stand on the first line of its name
+  tbody {
+    --bx-line: '\200b';
+
+    label {
+      @apply inline-flex items-center before:content-line;
+    }
+  }
+
+  tbody tr {
+    @apply hover:bg-surface-container-high;
+  }
+
+  .address-text {
+    @apply wrap-anywhere;
+  }
+
+  :is(.scroll .address-text, .cell-text, .cell-detail) {
+    @apply block truncate;
+  }
+
+  // relative: the spoken text inside (sr-only is absolutely positioned) stays within this clipped box. Without a
+  // positioned ancestor it was laid out after the long preview and widened the whole page (issue 1811).
+  .cell-detail {
+    @apply relative text-dense-small weight-regular text-on-surface-variant;
+  }
+
+  :is(th, .card-title) > a {
+    @apply flex min-h-11 items-center;
+  }
+
+  th > a:has(+ .cell-detail) {
+    @apply min-h-0 pt-2;
+  }
+
+  .emphasized {
+    @apply weight-semibold;
+  }
+
+  .scroll[data-cards] {
+    table {
+      @apply min-w-(--bx-table-min) table-fixed;
+    }
+
+    .selection-column {
+      @apply w-12;
+    }
+
+    // Explicit widths belong to the list; these defaults must leave its header cells alone.
+    th[data-type]:not([data-header], :where([data-width])) {
+      @apply w-40;
+    }
+
+    th[data-type='badge']:not([data-header], :where([data-width])) {
+      @apply w-52;
+    }
+
+    th[data-type='address']:not([data-header], :where([data-width])),
+    th[data-type='action']:not([data-header], :where([data-width])) {
+      @apply w-64;
+    }
+
+    th[data-wide]:not([data-header]) {
+      @apply w-auto;
+    }
+
+    th[scope='row']:not(.emphasized) {
+      @apply weight-regular;
+    }
+  }
+
+  .scroll[data-sizing='content'] {
+    table {
+      @apply table-auto;
+    }
+
+    :is(th, td)[data-type]:not([data-wide], [data-header]) {
+      @apply w-px whitespace-nowrap;
+
+      > * {
+        @apply w-max max-w-none;
+      }
+    }
+
+    :is(th, td)[data-type]:is([data-wide], [data-header]),
+    tbody th {
+      @apply w-1/2 max-w-0;
+    }
+  }
+}
+
+:host([data-fill]) {
+  @apply h-full;
+
+  .table,
+  .scroll {
+    @apply h-full;
+  }
+
+  .scroll {
+    @apply overflow-y-auto;
+  }
+
+  thead th {
+    @apply sticky top-0 z-raised;
+  }
+}

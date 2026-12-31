@@ -1,0 +1,106 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-2.5 text-dense-table text-on-surface;
+
+  .heads {
+    @apply grid gap-x-8;
+  }
+
+  .line {
+    @apply flex min-w-0 justify-between gap-3;
+  }
+
+  .head {
+    @apply text-dense-label weight-regular text-on-surface-variant;
+
+    // with enlarged text a long heading breaks before it leaves the list
+    > * {
+      @apply min-w-0 shrink wrap-anywhere;
+    }
+  }
+
+  ol {
+    @apply relative flex list-none flex-col gap-2.5;
+  }
+
+  // the sentence lies over the free lines, so an empty list keeps the height of a full one
+  .over {
+    @apply absolute inset-x-0 top-0;
+  }
+
+  li {
+    @apply flex min-w-0 flex-col gap-1;
+  }
+
+  .name {
+    @apply min-w-0 truncate;
+  }
+
+  .none,
+  .note,
+  .share {
+    @apply text-on-surface-variant;
+  }
+
+  // together with the space between the words 8 px
+  .note {
+    @apply ms-1;
+  }
+
+  .numbers {
+    @apply inline-flex shrink-0 justify-end;
+  }
+
+  .count {
+    @apply weight-semibold;
+  }
+
+  .share {
+    @apply min-w-15 text-right;
+  }
+
+  .shape {
+    @apply rounded-sm bg-surface-container-highest;
+  }
+
+  .bar {
+    @apply block h-1 w-full;
+  }
+
+  .track {
+    @apply fill-surface-container;
+  }
+
+  .fill {
+    @apply fill-chart-1;
+  }
+
+  @media (forced-colors: active) {
+    --bx-chart-1: CanvasText;
+  }
+}
+
+:host([data-columns='2']) {
+  .heads {
+    @apply md:grid-cols-2;
+  }
+
+  // the second heading belongs to the second column, which a phone does not have
+  .head + .head {
+    @apply max-md:hidden;
+  }
+
+  ol {
+    @apply gap-x-8 md:grid md:grid-flow-col md:grid-cols-2 md:grid-rows-(--bx-rank-rows);
+  }
+}
+
+:host([data-wrap]) .name {
+  @apply overflow-visible whitespace-normal wrap-anywhere;
+}
+
+// The card is nearly as dark as the container role: one step up keeps the free part of the bar visible.
+:host-context([data-scheme='dark']) .track {
+  @apply fill-surface-container-highest;
+}

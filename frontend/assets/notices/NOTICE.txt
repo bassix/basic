@@ -1,0 +1,9 @@
+Material Symbols Rounded, weight 300
+Copyright Google LLC
+
+SVG paths copied from @material-symbols/svg-300 version 0.48.1.
+Source: https://github.com/marella/material-symbols
+Upstream artwork: https://github.com/google/material-design-icons
+Licensed under the Apache License, Version 2.0 (Apache-2.0.txt).
+The paths are embedded in frontend/libs/core/components/icon/icons.ts.
+Project-specific composition and motion glyphs are described in their source files.

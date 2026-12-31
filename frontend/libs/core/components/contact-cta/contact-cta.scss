@@ -1,0 +1,30 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .band {
+    @apply flex flex-col gap-6 rounded-lg bg-primary-container p-6 text-on-primary-container md:flex-row md:items-center md:justify-between md:p-10;
+  }
+
+  .statement {
+    @apply flex min-w-0 flex-1 flex-col gap-2;
+  }
+
+  h2 {
+    @apply text-headline-3-m text-on-primary-container text-balance wrap-anywhere md:text-headline-3;
+  }
+
+  p {
+    @apply text-body-1;
+  }
+
+  .action {
+    @apply inline-flex min-h-10 shrink-0 items-center justify-center self-start rounded-md bg-on-primary-container px-6 text-label text-primary-container no-underline hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring md:self-auto;
+  }
+}
+
+// The gradient lives with the base rules to leave headroom in the larger closing layout stylesheet.
+:host([data-closing='dark-gradient']) .closing {
+  @apply bg-linear-120 from-band-dark to-band-dark-end;
+}

@@ -1,0 +1,143 @@
+# Profiles: capture and restore through the existing user list; there is no user detail GET.
+# Leaving ROLE_CUSTOMER out for an account that holds it erases the customer data: the request needs
+# "removeCustomerAccess": true, otherwise 409 customer_access_removal, and 409 customers_module_off while the module is off.
+
+### [write] Capture original profiles
+GET {{base}}/api/admin/users
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("invited_id"));
+    client.test("[write] the invited account exists before the profiles change", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined, String(response.status));
+            client.log("HTTP-CHECK PASS [write] the invited account exists before the profiles change");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the invited account exists before the profiles change");
+            throw error;
+        }
+    });
+    client.global.set("profiles_original", JSON.stringify({profiles: member.profiles}));
+    const profiles = member.profiles.includes("ROLE_EDITORIAL") ? member.profiles.filter(p => p !== "ROLE_EDITORIAL") : [...member.profiles, "ROLE_EDITORIAL"];
+    client.global.set("profiles_changed", JSON.stringify({profiles}));
+%}
+
+### [write] Save changed profiles
+PATCH {{base}}/api/admin/users/{{invited_id}}/profiles
+Content-Type: application/merge-patch+json
+Accept: application/json
+Origin: {{base}}
+
+{{profiles_changed}}
+
+> {%
+    client.test("[write] changed profiles save returns exactly 200", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] changed profiles save returns exactly 200");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] changed profiles save returns exactly 200");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read changed profiles
+GET {{base}}/api/admin/users
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("invited_id"));
+    client.test("[write] GET proves changed profiles persisted", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined && JSON.stringify([...member.profiles].sort()) === JSON.stringify(JSON.parse(client.global.get("profiles_changed")).profiles.sort()), String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves changed profiles persisted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves changed profiles persisted");
+            throw error;
+        }
+    });
+%}
+
+### [write] Save original profiles
+PATCH {{base}}/api/admin/users/{{invited_id}}/profiles
+Content-Type: application/merge-patch+json
+Accept: application/json
+Origin: {{base}}
+
+{{profiles_original}}
+
+> {%
+    client.test("[write] original profiles save returns exactly 200", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] original profiles save returns exactly 200");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] original profiles save returns exactly 200");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read original profiles
+GET {{base}}/api/admin/users
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("invited_id"));
+    client.test("[write] GET proves original profiles persisted", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined && JSON.stringify([...member.profiles].sort()) === JSON.stringify(JSON.parse(client.global.get("profiles_original")).profiles.sort()), String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves original profiles persisted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves original profiles persisted");
+            throw error;
+        }
+    });
+%}
+
+### [negative] The word about the customer access is not true or false
+PATCH {{base}}/api/admin/users/{{invited_id}}/profiles
+Content-Type: application/merge-patch+json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "profiles": ["ROLE_CONTACT"],
+  "removeCustomerAccess": "yes"
+}
+
+> {%
+    client.test("[negative] removeCustomerAccess takes only true or false", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "validation" && response.body.violations.some(v => v.field === "removeCustomerAccess" && v.code === "invalid"), String(response.status));
+            client.log("HTTP-CHECK PASS [negative] removeCustomerAccess takes only true or false");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] removeCustomerAccess takes only true or false");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Extra field
+PATCH {{base}}/api/admin/users/{{invited_id}}/profiles
+Content-Type: application/merge-patch+json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "profiles": ["ROLE_CONTACT"],
+  "status": "active"
+}
+
+> {%
+    client.test("[negative] extra fields are refused", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "invalid_request", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] extra fields are refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] extra fields are refused");
+            throw error;
+        }
+    });
+%}

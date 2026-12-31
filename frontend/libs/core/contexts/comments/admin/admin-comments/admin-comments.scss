@@ -1,0 +1,34 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  bx-list-toolbar {
+    @apply mb-4;
+  }
+
+  .actions {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .excerpt {
+    @apply line-clamp-2 wrap-anywhere;
+  }
+
+  .author-name {
+    @apply block whitespace-normal wrap-anywhere;
+  }
+
+  // a long word in the title of the post breaks instead of running into the next column
+  .post {
+    @apply wrap-anywhere;
+  }
+
+  .support {
+    @apply text-body-2 text-on-surface-variant wrap-anywhere;
+  }
+
+  .count-line {
+    @apply my-4 min-h-6 text-body-2 text-on-surface-variant;
+  }
+}

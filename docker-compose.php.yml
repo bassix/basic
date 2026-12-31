@@ -1,0 +1,102 @@
+# Production-ready defaults of the php service; development extras live in docker-compose.php.dev.yml.
+services:
+  php:
+    image: ${IMAGE_REPOSITORY:-basic}/php:${IMAGE_TAG:-dev}
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: prod
+      # Taken from the environment of the deploy script when set; unset leaves the Dockerfile default (dev).
+      args:
+        - APP_COMMIT
+    container_name: ${APP_NAME:?required}_php
+    restart: unless-stopped
+    environment:
+      APP_ENV: prod
+      APP_COOKIE_SUFFIX: ${APP_COOKIE_SUFFIX:-}
+      APP_CONTENT_MODEL: ${APP_CONTENT_MODEL-v3}
+      # Starter modules this environment makes available (comma-separated ids); all three services must agree on the manifest.
+      APP_MODULES_AVAILABLE: ${APP_MODULES_AVAILABLE:-}
+      APP_DEBUG: "0"
+      MEDIA_LOCK_DIR: ${MEDIA_LOCK_DIR:-}
+      # The project name: bin/backup.sh --runtime (deploy, demo-fresh, app:fixtures) names its archives <APP_NAME>-backup-*
+      # from it; without it the container fell back to the starter prefix `basic-` (#1094).
+      APP_NAME: ${APP_NAME:?required}
+      # Passed through from the deploy script (unset keeps the image default dev): a new version recreates the container without a rebuild.
+      APP_VERSION:
+      APP_SECRET: ${APP_SECRET:?required}
+      SETUP_TOKEN: ${SETUP_TOKEN:?required}
+      SECRETS_KEY: ${SECRETS_KEY:?required}
+      SQLITE_PATH: ${SQLITE_PATH:?required}
+      # Not :?required: staging replaces it with the sink (docker-compose.mailer.yml) even when .env leaves it empty; in prod
+      # the worker refuses to start on an empty or invalid DSN (app:mail:check in the entrypoint, R-95-54).
+      MAILER_DSN: ${MAILER_DSN:-}
+      MAIL_SINK_DSN: smtp://mailer:1025
+      MAIL_TEST_IMAP_HOST: ${MAIL_TEST_IMAP_HOST:-}
+      MAIL_TEST_IMAP_PORT: ${MAIL_TEST_IMAP_PORT:-}
+      MAIL_TEST_IMAP_ENCRYPTION: ${MAIL_TEST_IMAP_ENCRYPTION:-}
+      MAIL_TEST_IMAP_USER: ${MAIL_TEST_IMAP_USER:-}
+      DOCKER_MODE: ${DOCKER_MODE:-prod}
+      MAIL_LIVE_TEST: ${MAIL_LIVE_TEST:-0}
+      MAIL_LIVE_ALLOWLIST: ${MAIL_LIVE_ALLOWLIST:-}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:?required}
+      MAIL_INITIAL_CONTACT_RECIPIENT: ${MAIL_INITIAL_CONTACT_RECIPIENT:-}
+      MAIL_INITIAL_SYSTEM_RECIPIENT: ${MAIL_INITIAL_SYSTEM_RECIPIENT:-}
+      MAIL_BOUNCE_ADDRESS: ${MAIL_BOUNCE_ADDRESS:-}
+      MAIL_PUBLIC_REPLY_ADDRESS: ${MAIL_PUBLIC_REPLY_ADDRESS:-}
+      MAIL_DKIM_SELECTOR: ${MAIL_DKIM_SELECTOR:-default}
+      NEWSLETTER_SECRET: ${NEWSLETTER_SECRET:-}
+      MAIL_CLAIM_TIMEOUT: ${MAIL_CLAIM_TIMEOUT:-600}
+      APP_PUBLIC_BASE_URL: ${APP_PUBLIC_BASE_URL:?required}
+      ROBOTS_NOINDEX: ${ROBOTS_NOINDEX:-0}
+      # Extra origins (comma list) that may mutate the session API next to APP_PUBLIC_BASE_URL, for example the LAN origin;
+      # empty by default = the public origin only (docs/operations.md, "Behind an outer TLS proxy")
+      APP_TRUSTED_ORIGINS: ${APP_TRUSTED_ORIGINS:-}
+      MESSENGER_TRANSPORT_DSN: ${MESSENGER_TRANSPORT_DSN:?required}
+      LOCK_DSN: ${LOCK_DSN:-}
+      # php-fpm is reachable only from nginx, which resets X-Forwarded-*; an empty value in .env also yields this default
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-REMOTE_ADDR}
+      DB: ${DB:?required}
+      DB_HOST: ${DB_HOST:-mariadb}
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:?required}
+      DB_USER: ${DB_USER:?required}
+      DB_PASSWORD: ${DB_PASSWORD:?required}
+      PG_HOST: ${PG_HOST:-postgres}
+      PG_PORT: "5432"
+      PG_NAME: ${PG_NAME:?required}
+      PG_USER: ${PG_USER:?required}
+      PG_PASSWORD: ${PG_PASSWORD:?required}
+    volumes:
+      - data:/var/www/html/backend/var/data
+      - logs:/var/www/html/backend/var/log
+      - sessions:/var/www/html/backend/var/sessions
+      - share:/var/www/html/backend/var/share
+      - media:/var/www/html/backend/var/media
+      - mail:/var/www/html/backend/var/mail
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+      - /var/www/html/backend/var/cache:size=256m,uid=82,gid=82,mode=0700
+      - /var/tmp/php-uploads:size=24m,uid=82,gid=82,mode=0700
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "SCRIPT_NAME=/ping SCRIPT_FILENAME=/ping REQUEST_METHOD=GET cgi-fcgi -bind -connect 127.0.0.1:9000 | grep -q pong"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 1536m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

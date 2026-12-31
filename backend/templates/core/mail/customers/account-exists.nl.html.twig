@@ -1,0 +1,6 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Iemand heeft gevraagd dit adres voor een account bij ' ~ branding.siteName ~ ' te gebruiken. U hebt al een account.'} %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Inloggen'} %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Wachtwoord vergeten? Vraag een nieuw wachtwoord aan op de inlogpagina. Was u dit niet, dan hoeft u niets te doen.'} %}
+{% endblock %}

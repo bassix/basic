@@ -1,0 +1,154 @@
+# The starter keeps comments unavailable. A published v4 post and an enabled comments module are needed for writes.
+# This file runs before sign-in: the admin operations below prove that private comments need a session.
+
+### [negative] Customer comments require an active module and a customer session
+POST {{base}}/api/account/comments
+Origin: {{base}}
+Content-Type: application/json
+Accept: application/json
+
+{"post":"00000000-0000-7000-8000-000000000001","locale":"en","message":"Customer comment","hp":""}
+
+> {%
+client.test("[negative] customer comment admission needs a session", () => {
+    try {
+        client.assert([401, 404].includes(response.status), "module off or signed out");
+        client.assert(response.body.type === "about:blank", "problem type");
+        client.log("HTTP-CHECK PASS [negative] customer comment admission needs a session");
+    } catch (error) {
+        client.log("HTTP-CHECK FAIL [negative] customer comment admission needs a session");
+        throw error;
+    }
+});
+%}
+
+### [smoke] Issue a comment token
+GET {{base}}/api/forms/token?form=comment
+Accept: application/json
+
+> {%
+client.test("[smoke] comment token is issued without caching", () => {
+    try {
+        client.assert(response.status === 200, "status");
+        client.assert(String(response.headers.valueOf("Cache-Control")).includes("no-store"), "cache");
+        client.assert(typeof response.body.sig === "string", "signature");
+        client.log("HTTP-CHECK PASS [smoke] comment token is issued without caching");
+    } catch (error) {
+        client.log("HTTP-CHECK FAIL [smoke] comment token is issued without caching");
+        throw error;
+    }
+});
+%}
+
+### [negative] An unknown post has no public thread
+GET {{base}}/api/comments?post=00000000-0000-7000-8000-000000000001&locale=en&comments=1
+Accept: application/json
+
+> {%
+client.test("[negative] unknown comment thread is hidden", () => {
+    try {
+        client.assert(response.status === 404, "status");
+        client.assert(response.body.type === "about:blank", "problem type");
+        client.log("HTTP-CHECK PASS [negative] unknown comment thread is hidden");
+    } catch (error) {
+        client.log("HTTP-CHECK FAIL [negative] unknown comment thread is hidden");
+        throw error;
+    }
+});
+%}
+
+### [negative] An unknown post accepts no guest submissions
+POST {{base}}/api/comments/submissions
+Content-Type: application/json
+Accept: application/json
+
+{"post":"00000000-0000-7000-8000-000000000001","locale":"en","name":"Reader","email":"reader@example.invalid","message":"A comment.","hp":""}
+
+> {%
+client.test("[negative] unknown post refuses a guest comment", () => {
+    try {
+        client.assert(response.status === 404, "status");
+        client.assert(response.body.type === "about:blank", "problem type");
+        client.log("HTTP-CHECK PASS [negative] unknown post refuses a guest comment");
+    } catch (error) {
+        client.log("HTTP-CHECK FAIL [negative] unknown post refuses a guest comment");
+        throw error;
+    }
+});
+%}
+
+### [negative] List private comments without a session
+GET {{base}}/api/admin/comments
+Accept: application/json
+
+> {%
+client.test("[negative] List private comments needs a session", () => {
+    try {
+        client.assert([401, 403, 404].includes(response.status), "status");
+        client.assert(response.body.type === "about:blank", "problem type");
+        client.log("HTTP-CHECK PASS [negative] List private comments needs a session");
+    } catch (error) {
+        client.log("HTTP-CHECK FAIL [negative] List private comments needs a session");
+        throw error;
+    }
+});
+%}
+
+### [negative] Read private comment without a session
+GET {{base}}/api/admin/comments/00000000-0000-7000-8000-000000000001
+Accept: application/json
+
+> {%
+client.test("[negative] Read private comment needs a session", () => {
+    try {
+        client.assert([401, 403, 404].includes(response.status), "status");
+        client.assert(response.body.type === "about:blank", "problem type");
+        client.log("HTTP-CHECK PASS [negative] Read private comment needs a session");
+    } catch (error) {
+        client.log("HTTP-CHECK FAIL [negative] Read private comment needs a session");
+        throw error;
+    }
+});
+%}
+
+### [negative] Moderate private comment without a session
+POST {{base}}/api/admin/comments/bulk
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"action":"approve","items":[{"id":"00000000-0000-7000-8000-000000000001","status":"pending"}]}
+
+> {%
+client.test("[negative] Moderate private comment needs a session", () => {
+    try {
+        client.assert([401, 403, 404].includes(response.status), "status");
+        client.assert(response.body.type === "about:blank", "problem type");
+        client.log("HTTP-CHECK PASS [negative] Moderate private comment needs a session");
+    } catch (error) {
+        client.log("HTTP-CHECK FAIL [negative] Moderate private comment needs a session");
+        throw error;
+    }
+});
+%}
+
+### [negative] Reply to private comment without a session
+POST {{base}}/api/admin/comments/00000000-0000-7000-8000-000000000001/replies
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"message":"A reply.","as":"site","status":"approved"}
+
+> {%
+client.test("[negative] Reply to private comment needs a session", () => {
+    try {
+        client.assert([401, 403, 404].includes(response.status), "status");
+        client.assert(response.body.type === "about:blank", "problem type");
+        client.log("HTTP-CHECK PASS [negative] Reply to private comment needs a session");
+    } catch (error) {
+        client.log("HTTP-CHECK FAIL [negative] Reply to private comment needs a session");
+        throw error;
+    }
+});
+%}

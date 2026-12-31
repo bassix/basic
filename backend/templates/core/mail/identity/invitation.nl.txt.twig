@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Uitnodiging voor {{ branding.siteName }}{% endblock %}
+{% block content %}U bent uitgenodigd voor het beheer van {{ branding.siteName }}. Kies via de onderstaande link uw eigen wachtwoord; de link werkt één keer en verloopt op {{ fields.expiresAt }}.
+
+Wachtwoord kiezen: {{ fields.link }}
+
+Verwachtte u deze uitnodiging niet, negeer dan dit bericht; zonder de link wordt geen account bruikbaar.
+
+Dit bericht is automatisch verzonden.
+{% endblock %}

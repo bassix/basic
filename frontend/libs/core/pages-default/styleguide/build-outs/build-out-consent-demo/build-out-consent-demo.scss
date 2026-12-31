@@ -1,0 +1,9 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-4;
+
+  .preview {
+    @apply rounded-lg bg-surface-container p-8 text-on-surface;
+  }
+}

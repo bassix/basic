@@ -1,0 +1,46 @@
+title: Das Website-Fundament
+description: 'Was Besucher sehen, was Ihr Team pflegt und was dahinter arbeitet.'
+sections:
+  - heading: Was Besucher sehen
+    paragraphs:
+      - 'Besucher finden eine Website mit Startseite, Menü, Kontaktformular und rechtlichen Seiten vor. Der Server schickt den fertigen Text gleich mit der ersten Antwort. Man kann also schon lesen, während der Rest noch lädt. Suchmaschinen bekommen denselben Text. Auf dem Telefon klappt das Menü über die ganze Seite auf, und alles lässt sich auch mit der Tastatur bedienen.'
+      - 'Jede Sprache hat ihre eigene Adresse. Wechseln Sie oben auf dieser Seite einmal die Sprache, dann landen Sie in der Übersetzung desselben Themas. Daneben lassen sich ein Farbthema und die helle oder dunkle Ansicht wählen. Die Website merkt sich die Wahl.'
+  - heading: Was Ihr Team pflegt
+    paragraphs:
+      - 'In der Verwaltung schreibt Ihr Team Seiten, lädt Bilder hoch und beantwortet Anfragen. Eine Vorschau zeigt, wie ein Text auf dem Telefon, dem Tablet und dem Computer aussieht. Ein neuer Text bleibt ein Entwurf, bis ihn jemand veröffentlicht.'
+      - 'Jede Person hat einen eigenen Zugang. Die Redaktion schreibt und verwaltet Bilder, der Kontaktservice kümmert sich um die Kontaktanfragen. Zugänge, Module und Einstellungen bleiben bei den Administratoren.'
+      - 'Alle Bilder liegen in einer Mediathek. Öffentlich wird ein Bild erst, wenn es jemand freigibt. Für die tägliche Arbeit gibt es ein Handbuch. Es öffnet sich in der Verwaltung über „Hilfe“ und setzt kein technisches Wissen voraus.'
+  - heading: Was Sie dazuschalten können
+    paragraphs:
+      - 'Blog, Kommentare, Kontakt, Newsletter, Kunden und Statistik sind Module. Ein Administrator schaltet sie auf einer gemeinsamen Seite ein und aus. Dort steht auch, welches Modul ein anderes voraussetzt. Brauchen Sie zum Beispiel keinen Newsletter, lassen Sie ihn aus.'
+      - 'Die Statistik zählt Besuche ohne Cookies und ohne jemanden zu erkennen. Der Newsletter schreibt nur an Menschen, die dem zugestimmt haben. Ein Kommentar erscheint erst, wenn Ihr Team ihn freigibt. Konten für Ihre Kunden sind noch im Aufbau.'
+  - heading: Wie alles zusammenarbeitet
+    paragraphs:
+      - 'Website und Verwaltung greifen nie selbst auf die Datenbank zu. Dazwischen liegt eine Schnittstelle, die API. Sie prüft bei jeder Anfrage, wer fragt und was diese Person sehen darf. Einen Entwurf bekommen Besucher deshalb nie zu sehen.'
+      - 'Beide Oberflächen nutzen dasselbe Designsystem. Ändern Sie dort eine Farbe oder die Schrift, zieht alles mit, auch die E-Mails.'
+    picture:
+      alt: 'Oben stehen Ihre Besucher und Ihr Team. Besucher nutzen die öffentliche Website, Ihr Team die Verwaltung. Beide teilen sich ein Designsystem und fragen dieselbe API, die prüft, was eine Person sehen darf. Darunter liegen die Module. Seiten, Medien und E-Mail sind immer dabei. Blog, Kommentare, Kontakt, Newsletter, Kunden und Statistik gibt es nach Wahl. Ganz unten steht die Datenbank.'
+      caption: 'Besucher und Ihr Team nutzen dieselbe Grundlage. Jede Anfrage geht durch die API.'
+      labels:
+        visitors: Besucher
+        team: Ihr Team
+        system: Ein Designsystem
+        site: [Öffentliche Website, 'lesen, fragen, abonnieren']
+        admin: [Verwaltung, Inhalte pflegen und veröffentlichen]
+        api: [API, 'gibt heraus, was die jeweilige Person sehen darf']
+        always: Immer dabei
+        pages: Seiten
+        media: Medien
+        mail: E-Mail
+        chosen: Nach Wahl
+        blog: Blog
+        comments: Kommentare
+        contact: Kontakt
+        newsletter: Newsletter
+        accounts: Kunden
+        statistics: Statistik
+        data: [Datenbank, 'MariaDB, PostgreSQL oder SQLite']
+  - heading: Wo Ihre Website läuft
+    paragraphs:
+      - 'basic läuft auf Ihrem eigenen Server und braucht dafür keinen Dienst in der Cloud. Texte, Bilder und Anfragen bleiben bei Ihnen. Als Datenbank wählt Ihr Team MariaDB, PostgreSQL oder SQLite. Gestartet wird alles mit wenigen Befehlen, und auch für die Datensicherung liegt einer bereit.'
+      - 'Das Kontaktformular wehrt automatische Einsendungen ab. Für Impressum und Datenschutz liegen Vorlagen bereit, in die Ihre Angaben einfließen. Lassen Sie beide Texte prüfen, bevor Sie die Website veröffentlichen.'

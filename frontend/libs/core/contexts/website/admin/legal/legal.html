@@ -1,0 +1,32 @@
+<p class="note">{{ 'admin.legal.intro' | transloco }}</p>
+@if (documents.isLoading()) {
+  <bx-skeleton [lines]="8" />
+} @else if (documents.error()) {
+  <bx-error-state [problem]="problem()" [level]="2">
+    <bx-button actions variant="secondary" icon="refresh" (click)="documents.reload()">
+      {{ 'admin.legal.retry' | transloco }}
+    </bx-button>
+  </bx-error-state>
+} @else {
+  <div class="kinds">
+    @for (group of kinds(); track group.kind) {
+      <bx-card [heading]="'admin.legal.kind.' + group.kind | transloco" [level]="2">
+        <ul class="documents">
+          @for (document of group.documents; track document.locale) {
+            <li>
+              <a class="document" [routerLink]="[document.kind, document.locale]">
+                <span class="language">{{ document.language }}</span>
+                <bx-badge [tone]="tones[document.state]">{{
+                  'admin.legal.state.' + document.state | transloco
+                }}</bx-badge>
+                @if (document.changedAt; as changedAt) {
+                  <time class="changed" [attr.datetime]="changedAt">{{ changedAt | bxDate }}</time>
+                }
+              </a>
+            </li>
+          }
+        </ul>
+      </bx-card>
+    }
+  </div>
+}

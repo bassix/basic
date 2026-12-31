@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Su cuenta – {{ branding.siteName }}{% endblock %}
+{% block content %}Alguien ha solicitado usar esta dirección para una cuenta en {{ branding.siteName }}. Ya tiene una cuenta.
+
+Iniciar sesión: {{ fields.link }}
+
+¿Ha olvidado su contraseña? Solicite una nueva en la página de inicio de sesión. Si no ha sido usted, no tiene que hacer nada.
+{% endblock %}

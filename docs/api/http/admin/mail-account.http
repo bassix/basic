@@ -1,0 +1,46 @@
+# GET/PUT /api/admin/mail-account. Administrator session only; auth/login.http signs in.
+# Use the dashboard view for smoke tests. The detail GET includes stored passwords for mail.accounts.write.
+
+### [smoke] Read the account projection
+GET {{base}}/api/admin/mail-account?view=status
+Accept: application/json
+
+> {%
+    client.test("[smoke] account credentials stay private", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(typeof response.body.smtp.hasPassword === "boolean", "Password state is missing");
+            client.assert(!("password" in response.body.smtp || "password" in response.body.imap), "Password must not be returned");
+            client.log("HTTP-CHECK PASS [smoke] account credentials stay private");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] account credentials stay private");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Invalid versions never overwrite a configuration
+PUT {{base}}/api/admin/mail-account
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "version": -1,
+  "label": "Invalid version probe",
+  "fromName": "",
+  "smtp": {"host": "localhost", "port": 587, "encryption": "starttls", "username": ""},
+  "imap": {"host": "", "port": 993, "encryption": "tls", "username": ""}
+}
+
+> {%
+    client.test("[negative] invalid account version is refused", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] invalid account version is refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] invalid account version is refused");
+            throw error;
+        }
+    });
+%}

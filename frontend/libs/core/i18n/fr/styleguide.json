@@ -1,0 +1,2419 @@
+{
+  "motionScenes": {
+    "title": "Mouvement continu",
+    "when": "Illustrez une idée dans une section publique. La navigation, les formulaires et l’administration restent immobiles.",
+    "limits": "Cycles : {{minPeriod}}–{{maxPeriod}} s. Par scène : {{parts}} éléments, {{nodes}} nœuds. À l’écran : {{visibleParts}} éléments mobiles. Module différé : {{runtimeBytes}} octets maximum.",
+    "running": "En mouvement",
+    "still": "Image fixe composée",
+    "stress": "Scène de 64 éléments",
+    "lineOne": "Dessinez d’abord toute l’idée.",
+    "lineTwo": "Puis expliquez-la par le mouvement.",
+    "lineThree": "Chaque scène peut rester immobile.",
+    "kinds": {
+      "rotate": "Rotation",
+      "pulse": "Pulsation",
+      "ticker": "Texte défilant",
+      "sequence": "Séquence",
+      "hop": "Point bondissant",
+      "travel": "Parcours d’un tracé"
+    },
+    "options": {
+      "title": "Options de commande",
+      "page": {
+        "title": "Un signe par page",
+        "when": "Par défaut, les scènes partagent un seul signe. Il se trouve sur une scène dont le coin inférieur est visible."
+      },
+      "placed": {
+        "title": "Placé par la page",
+        "when": "Placez bx-motion-pause là où la page doit montrer son signe ; les scènes n’en affichent alors aucun."
+      },
+      "overlay": {
+        "title": "Commande superposée",
+        "when": "Utilisez une commande superposée lorsqu’une scène a besoin de sa propre commande et lui laisse un coin libre."
+      },
+      "backdrop": {
+        "title": "Arrière-plan décoratif",
+        "when": "Utilisez un arrière-plan sans événements de pointeur ; sa commande superposée reste cliquable."
+      },
+      "stagger": {
+        "title": "Série décalée",
+        "when": "Utilisez quatre éléments avec une seule entrée de partition pour les démarrer dans l’ordre du document, à une seconde d’intervalle."
+      }
+    },
+    "looks": {
+      "title": "Apparence du signe de pause",
+      "when": "Le signe discret est le réglage par défaut : petit, sans cadre et visible sur tous les fonds, car il porte son propre contour. Choisissez look=\"boxed\" lorsque la commande doit attirer l’œil.",
+      "quiet": "Discret (par défaut)",
+      "boxed": "Encadré",
+      "surface": "Sur la page",
+      "colour": "Sur une couleur",
+      "picture": "Sur une image"
+    }
+  },
+  "toc": {
+    "button": "Sommaire",
+    "label": "Sommaire du guide de style"
+  },
+  "presets": {
+    "basic": "Basic",
+    "indigo": "Indigo",
+    "terracotta": "Terracotta",
+    "sunset": "Sunset"
+  },
+  "themes": {
+    "use": "Utiliser ce thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "stage": "{{theme}}, mode {{scheme}}",
+    "panels": {
+      "basic": {
+        "heading": "Simple, rapide et fait pour durer.",
+        "text": "Le point de départ : un orange et un bleu nets sur une page calme et chaleureuse."
+      },
+      "indigo": {
+        "heading": "Une concentration sereine pour le travail en profondeur.",
+        "text": "L'indigo froid et le violet ménagent les yeux pendant les longues sessions."
+      },
+      "terracotta": {
+        "heading": "Chaleureux, ancré et fait main.",
+        "text": "Le rouge terreux et le brun argile donnent aux pages un air artisanal."
+      },
+      "sunset": {
+        "heading": "Une énergie audacieuse dès les premières lueurs.",
+        "text": "L'orange et l'ambre font briller chaque appel à l'action."
+      }
+    },
+    "sample": {
+      "primary": "Commencer",
+      "secondary": "En savoir plus",
+      "tertiary": "Passer",
+      "cardTitle": "Nouveautés",
+      "cardText": "Des couleurs fraîches, les mêmes composants.",
+      "chip": "Nouveau"
+    }
+  },
+  "frame": {
+    "when": "Quand l'utiliser :",
+    "code": "Code"
+  },
+  "sections": {
+    "colorRoles": {
+      "title": "Rôles des couleurs",
+      "when": "Choisissez un rôle selon sa fonction, jamais une couleur, et n'associez que des rôles dont le contraste figure ici."
+    },
+    "colorPalettes": {
+      "title": "Palettes tonales",
+      "when": "Lisez une palette pour voir d'où vient un rôle ; les composants utilisent des rôles, jamais des tons isolés."
+    },
+    "themes": {
+      "title": "Thèmes",
+      "when": "Choisissez l'aspect de tout le site : chaque thème est un design complet en clair et en sombre, montré ici tel qu'il apparaît sur une page."
+    },
+    "spacing": {
+      "title": "Espacements",
+      "when": "Utilisez ces valeurs pour chaque écart, marge intérieure et marge extérieure, sans valeur intermédiaire."
+    },
+    "typeScale": {
+      "title": "Échelle typographique",
+      "when": "Utilisez l'un de ces styles pour chaque taille de texte, et sa variante mobile sur les écrans étroits."
+    },
+    "radius": {
+      "title": "Rayons de bordure",
+      "when": "Arrondissez chaque coin avec l'un de ces rayons pour garder des formes cohérentes."
+    },
+    "elevation": {
+      "title": "Élévation",
+      "when": "Soulevez un élément avec l'une de ces ombres seulement s'il flotte au-dessus de la page."
+    },
+    "textureGlass": {
+      "title": "Texture et verre",
+      "when": "Utilisez l'utilitaire glass pour une carte ou une barre qui flotte au-dessus de la page texturée, et le repli plein là où rien ne doit transparaître."
+    },
+    "focusRing": {
+      "title": "Anneau de focus",
+      "when": "Affichez l'anneau de focus sur chaque élément accessible au clavier."
+    },
+    "motion": {
+      "title": "Mouvement",
+      "when": "Prenez la durée dans cette liste et désactivez le mouvement pour les visiteurs qui préfèrent un mouvement réduit."
+    },
+    "typography": {
+      "title": "Éléments typographiques",
+      "when": "Rédigez le contenu avec ces éléments pour que titres, citations et texte courant s'affichent partout de la même façon."
+    },
+    "lists": {
+      "title": "Listes",
+      "when": "Utilisez une liste lorsque plusieurs éléments vont ensemble : des puces pour un ordre quelconque, des numéros pour des étapes, des termes pour des définitions."
+    },
+    "layers": {
+      "title": "Ordre des couches et règle @apply",
+      "when": "Lisez ceci avant d'écrire une feuille de style, car cela décide quelle règle l'emporte."
+    },
+    "ownComponent": {
+      "title": "Ajouter votre propre composant",
+      "when": "Suivez ces étapes chaque fois qu'il manque au starter un composant dont votre site a besoin."
+    },
+    "breakpoints": {
+      "title": "Points de rupture et jetons du cadre",
+      "when": "Utilisez un point de rupture là où la mise en page change, et prenez chaque largeur et chaque marge de page dans les jetons du cadre, jamais dans un nombre à vous."
+    },
+    "quotes": {
+      "title": "Citations",
+      "when": "Utilisez blockquote pour le texte repris d’une autre source. Placez votre propre réponse dans des paragraphes avant et après."
+    }
+  },
+  "colors": {
+    "tableLabel": "Tableau des rôles de couleur",
+    "caption": "Rôles de couleur avec variable, valeur et contraste en mode clair et sombre",
+    "role": "Rôle et variable",
+    "variable": "Variable",
+    "light": "Clair",
+    "dark": "Sombre",
+    "contrast": "Contraste",
+    "with": "avec",
+    "pass": "validé, exige {{min}}:1",
+    "none": "aucun couple exigé",
+    "seed": "Couleur de base"
+  },
+  "type": {
+    "sample": "Lisible et concis",
+    "dense": "Échelle dense de l’espace d’administration",
+    "size": "taille",
+    "lineHeight": "hauteur de ligne",
+    "weight": "graisse",
+    "mobile": "Mobile"
+  },
+  "focus": {
+    "live": "Appuyez sur Tab pour atteindre ce bouton",
+    "shown": "Anneau affiché",
+    "text": "L'anneau mesure 2 px d'épaisseur, se place à 2 px de l'élément et utilise le rôle focus-ring."
+  },
+  "motion": {
+    "caption": "Durées de mouvement",
+    "name": "Nom",
+    "duration": "Durée",
+    "use": "Utilisation",
+    "uses": {
+      "fast": "Survol, focus et autres changements d'état rapides",
+      "base": "Ouverture et fermeture des menus et des boîtes de dialogue",
+      "reveal": "Apparition lettre par lettre du nom du hero"
+    },
+    "reduced": "Avec prefers-reduced-motion, tout mouvement est désactivé et l'état final s'affiche aussitôt."
+  },
+  "textureGlass": {
+    "caption": "Opacités de la texture et limites du système de design",
+    "variable": "Variable",
+    "value": "Valeur",
+    "limit": "Limite",
+    "glass": "Verre",
+    "glassText": "Remplissage translucide, arrière-plan flou, filet fin et ombre douce (utilitaire glass).",
+    "solid": "Repli plein",
+    "solidText": "La même carte sans transparence (utilitaire glass-solid).",
+    "reduced": "Là où backdrop-filter n'est pas pris en charge, et avec prefers-reduced-transparency, chaque surface en verre affiche le remplissage plein ; les paires de contraste sont vérifiées sur ce remplissage."
+  },
+  "typography": {
+    "smoothing": "Rendu de tout le document pour le site et l’administration ; auto conserve le réglage du navigateur.",
+    "heading": "Titre de niveau {{level}}",
+    "lead": "Un paragraphe d'introduction présente la page et s'affiche plus grand que le texte courant.",
+    "paragraph": "Le texte courant remplit son conteneur. Une largeur de lecture limitée s’applique uniquement au corps des articles de blog et d’actualités.",
+    "small": "Petits caractères pour les notes et légendes.",
+    "quote": "Moins, mais mieux.",
+    "cite": "Dieter Rams",
+    "linkDefault": "Lien par défaut",
+    "linkHover": "Survol",
+    "linkFocus": "Focus",
+    "linkActive": "Actif",
+    "linkVisited": "Visité",
+    "strong": "Forte importance",
+    "em": "Emphase",
+    "code": "code dans le texte",
+    "mark": "Texte mis en surbrillance",
+    "abbrTitle": "HyperText Markup Language",
+    "del": "Texte supprimé",
+    "ins": "Texte ajouté"
+  },
+  "lists": {
+    "item": "Élément {{n}}",
+    "nested": "Élément imbriqué {{n}}",
+    "step": "Étape {{n}}",
+    "term": "Terme {{n}}",
+    "description": "Description du terme {{n}}"
+  },
+  "layers": {
+    "order": "Chaque application fixe une fois l'ordre theme, base, components, utilities, avant tous les imports. Les couches suivantes l'emportent sur les précédentes.",
+    "apply": "@apply place ses déclarations directement dans votre règle et reste en dehors de toute couche ; une règle de composant l'emporte donc toujours sur les styles de base en couches. C'est voulu.",
+    "rule": "Une feuille de style de composant commence par @reference, puis ne contient que des sélecteurs avec des lignes @apply. Les couleurs, les longueurs et les valeurs arbitraires entre crochets sont interdites ; yarn lint:styles les rejette."
+  },
+  "ownComponent": {
+    "steps": {
+      "folder": "Créez un dossier par composant contenant quatre fichiers : name.ts, name.html, name.scss et name.spec.ts.",
+      "selector": "Donnez au composant le préfixe de sélecteur bx-, le mode standalone, la détection de changements OnPush et les signals.",
+      "stylesheet": "Démarrez la feuille de style avec @reference \"#basic.css\"; et stylez uniquement avec @apply, en utilisant des rôles et des tokens.",
+      "texts": "Placez chaque texte visible et chaque aria-label dans les fichiers de traduction des sept langues.",
+      "spec": "Écrivez un test qui couvre chaque état et le nom accessible.",
+      "entry": "Ajoutez l'entrée du guide de style dans la même pull request, avec titre, une ligne sur l'usage, exemple et code."
+    }
+  },
+  "notes": {
+    "title": "Clavier et lecteur d'écran"
+  },
+  "actions": {
+    "buttons": {
+      "title": "Boutons",
+      "when": "Utilisez un bouton pour une action sur cette page, et le style principal uniquement pour l'action principale."
+    },
+    "links": {
+      "title": "Liens",
+      "when": "Utilisez un lien pour accéder à une autre page ou à un autre emplacement, et un bouton lorsqu'une action s'opère sur cette page.",
+      "current": "Page actuelle",
+      "external": "Lien externe"
+    },
+    "icons": {
+      "title": "Icônes",
+      "when": "Utilisez une icône pour accompagner un libellé, jamais pour le remplacer ; une icône sans texte a besoin d'un nom accessible.",
+      "list": "Icônes disponibles",
+      "labelled": "Une icône isolée reçoit un nom pour les lecteurs d'écran.",
+      "labelName": "Erreur"
+    },
+    "states": {
+      "caption": "Boutons selon leur variante et leur état",
+      "variant": "Variante",
+      "normal": "Normal",
+      "hover": "Survol",
+      "focus": "Focus",
+      "active": "Enfoncé",
+      "disabled": "Désactivé",
+      "loading": "Chargement",
+      "visited": "Visité"
+    },
+    "variants": {
+      "primary": "Principal",
+      "secondary": "Secondaire",
+      "tertiary": "Tertiaire",
+      "danger": "Danger"
+    },
+    "labels": {
+      "send": "Envoyer",
+      "save": "Enregistrer",
+      "skip": "Passer",
+      "delete": "Supprimer"
+    },
+    "sizes": {
+      "title": "Tailles",
+      "small": "Petit",
+      "medium": "Moyen",
+      "large": "Grand"
+    },
+    "withIcon": {
+      "title": "Avec icône",
+      "send": "Envoyer le message",
+      "download": "Télécharger",
+      "next": "Suivant"
+    },
+    "iconOnly": {
+      "title": "Boutons icône",
+      "add": "Ajouter un élément",
+      "search": "Rechercher",
+      "close": "Fermer",
+      "delete": "Supprimer l'élément"
+    },
+    "group": {
+      "title": "Groupe de boutons",
+      "name": "Actions sur le message"
+    },
+    "try": {
+      "title": "Essayer",
+      "button": "Appuyer",
+      "count": "Appuis : {{count}}",
+      "busy": "Afficher l'état de chargement"
+    },
+    "notes": {
+      "button": {
+        "tab": "Tab place le focus sur un bouton, et Entrée ou Espace l'active.",
+        "disabled": "Un bouton désactivé est ignoré par Tab et annoncé comme indisponible.",
+        "loading": "Un bouton en cours de chargement reste focusable, est annoncé comme occupé et ignore les activations jusqu'à la fin de l'opération.",
+        "pressed": "Un bouton à bascule définit pressed : le bouton natif porte alors aria-pressed true ou false ; sans pressed, aucun état n'est annoncé.",
+        "iconOnly": "Un bouton icône est lu par son nom, par exemple « Supprimer l'élément » ; l'icône elle-même est masquée aux lecteurs d'écran.",
+        "group": "Un groupe de boutons est annoncé avec son nom avant le premier bouton, et chaque bouton conserve sa propre position Tab."
+      },
+      "link": {
+        "tab": "Tab place le focus sur le lien, et Entrée le suit.",
+        "external": "Un lien qui ouvre un nouvel onglet le signale aux lecteurs d'écran et affiche une icône.",
+        "current": "Le lien vers la page actuelle porte aria-current et ressort sur un fond coloré, et non uniquement par une autre couleur de texte.",
+        "underline": "Le soulignement identifie le lien sans dépendre de la couleur."
+      },
+      "icon": {
+        "decorative": "Une icône est par défaut décorative et masquée aux lecteurs d'écran ; le texte voisin précise l'action.",
+        "labelled": "Une icône isolée reçoit un libellé et est lue comme une image portant ce nom.",
+        "source": "Les icônes sont des Material Symbols Rounded, graisse 300, stockées en SVG intégré dans le code ; il n'y a ni fichier de police ni requête vers un autre serveur. WhatsApp est un symbole de marque et peut rester plein."
+      }
+    },
+    "bar": {
+      "title": "Barre d'actions",
+      "when": "Au-dessus d'une liste : recherche, filtres, ligne d'état et actions principales partagent un même bord inférieur et passent à la ligne sur petit écran.",
+      "search": "Recherche",
+      "status": "Statut",
+      "language": "Langue",
+      "all": "Tous",
+      "matches": "12 entrées",
+      "create": "Nouvelle entrée",
+      "navigationTitle": "Commandes de navigation",
+      "navigationHint": "Utilisez un lien natif aux dimensions d’un bouton à côté de la recherche et de la commande de création.",
+      "selectionTitle": "Actions sur la sélection",
+      "selectionHint": "La recherche, les filtres et les actions groupées partagent une seule ligne. Quand des éléments sont sélectionnés, la barre occupe la même place et la liste ne bouge pas. Ce qui ne tient pas se trouve sous « Plus ». Sur un téléphone, les filtres restent et la barre se place au bord inférieur.",
+      "summaryTitle": "Nombre et explication",
+      "summaryHint": "Ouvrez les explications facultatives sous le nombre sur toute la largeur du panneau de contenu."
+    },
+    "handles": {
+      "title": "Poignées de déplacement",
+      "when": "Utilisez la poignée commune à côté du nom sur plusieurs lignes et du menu de ligne. Le menu permet une utilisation au clavier.",
+      "dragging": "Déplacement en cours",
+      "rows": "Ligne avec poignée et actions",
+      "drag": "Faire glisser {{name}}",
+      "actionsFor": "Actions pour {{name}}",
+      "selected": "Dossier sélectionné",
+      "drop-target": "Cible de dépôt",
+      "spacer": "Colonne de poignée réservée",
+      "long": "Un dossier avec un nom long qui revient sur plusieurs lignes",
+      "deep": "Dossier profondément imbriqué"
+    }
+  },
+  "forms": {
+    "radioLayout": {
+      "title": "Disposition des boutons radio",
+      "when": "Disposez les choix en colonne ou sur une ligne avec retour automatique."
+    },
+    "fields": {
+      "title": "Champs de formulaire",
+      "when": "Placez chaque champ dans un champ de formulaire afin que son libellé, son texte d'aide et son message d'erreur lui soient associés."
+    },
+    "choices": {
+      "title": "Case à cocher, bouton radio et interrupteur",
+      "when": "Utilisez une case à cocher pour des options oui/non, des boutons radio pour choisir parmi un petit nombre d'options, et un interrupteur pour un paramètre appliqué immédiatement.",
+      "checkbox": "Case à cocher",
+      "radio": "Boutons radio",
+      "switch": "Interrupteur",
+      "newsletter": "S'abonner à la newsletter",
+      "unchecked": "M'envoyer une copie",
+      "disabled": "Non disponible",
+      "terms": "J'accepte les conditions",
+      "termsError": "Acceptez les conditions pour envoyer le formulaire.",
+      "reply": "Répondre par",
+      "replyHint": "Utilisez les flèches pour modifier le choix.",
+      "replies": {
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "post": "Courrier"
+      },
+      "selected": "Sélectionné : {{value}}",
+      "notifications": "Notifications par e-mail",
+      "off": "Résumé hebdomadaire",
+      "switchNote": "Un interrupteur agit immédiatement : il n'a donc ni état requis ni état d'erreur."
+    },
+    "search": {
+      "title": "Champ de recherche",
+      "when": "Utilisez un champ de recherche lorsque les visiteurs doivent trouver du contenu en saisissant des mots.",
+      "label": "Rechercher sur le site",
+      "placeholder": "Rechercher",
+      "result": "Vous avez recherché : {{query}}",
+      "sample": "horaires d'ouverture"
+    },
+    "states": {
+      "title": "États",
+      "normal": "Normal",
+      "hover": "Survol",
+      "focus": "Focus",
+      "disabled": "Désactivé",
+      "readonly": "Lecture seule",
+      "required": "Requis",
+      "hint": "Texte d'aide",
+      "error": "Erreur avec message",
+      "checked": "Cochée"
+    },
+    "labels": {
+      "name": "Nom",
+      "email": "Adresse e-mail",
+      "message": "Message",
+      "topic": "Sujet"
+    },
+    "hintText": "Nous l'utilisons pour vous accueillir sur la page d'accueil.",
+    "errorText": "L'adresse e-mail doit comporter un @.",
+    "sample": {
+      "name": "Ada Lovelace",
+      "message": "Bonjour, j'ai une question concernant votre offre."
+    },
+    "types": {
+      "title": "Types de champ",
+      "text": "Texte",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "tel": "Téléphone",
+      "url": "Adresse web",
+      "number": "Nombre",
+      "date": "Date",
+      "time": "Heure"
+    },
+    "more": {
+      "messageHint": "Expliquez brièvement ce dont vous avez besoin.",
+      "choose": "Choisir un sujet"
+    },
+    "topics": {
+      "general": "Question générale",
+      "support": "Assistance",
+      "press": "Presse"
+    },
+    "notes": {
+      "field": {
+        "label": "Le libellé est associé au champ : un clic dessus place le focus dans le champ, et un lecteur d'écran le lit avec le champ.",
+        "description": "Le texte d'aide et le message d'erreur sont lus après le libellé, et un champ invalide est annoncé comme tel.",
+        "live": "Un nouveau message d'erreur est annoncé sans interrompre la lecture et sans déplacer le focus.",
+        "required": "Un champ requis comporte l'attribut required ; l'astérisque n'est qu'une indication visuelle.",
+        "placeholder": "Un texte indicatif ne remplace jamais le libellé."
+      },
+      "choice": {
+        "toggle": "Tab place le focus sur une case à cocher ou un interrupteur, et Espace le bascule.",
+        "radio": "Tab entre dans un groupe de boutons radio sur le bouton sélectionné ; les flèches permettent de déplacer et de sélectionner, et Tab sort du groupe.",
+        "state": "Une case à cocher est annoncée comme cochée ou non cochée, et un interrupteur comme activé ou désactivé.",
+        "error": "Un message d'erreur est associé au champ et lu avec lui."
+      },
+      "search": {
+        "enter": "Entrée valide la recherche ; le bouton d'effacement apparaît dès qu'un texte est saisi et constitue la prochaine position Tab.",
+        "clear": "Le bouton d'effacement ramène le focus vers le champ.",
+        "region": "Le champ est annoncé comme une région de recherche portant son nom."
+      }
+    },
+    "material": {
+      "title": "Champ Material avec contour",
+      "text": "Le champ de formulaire Material en variante « outline » utilise les mêmes rôles de couleur que notre champ. Material garde sa propre hauteur et son libellé flottant."
+    },
+    "controls": {
+      "input": "Champ de saisie",
+      "textarea": "Zone de texte",
+      "select": "Liste déroulante",
+      "search": "Champ de recherche"
+    },
+    "errors": {
+      "textarea": "Écrivez au moins une phrase.",
+      "select": "Choisissez un sujet pour que nous puissions répondre.",
+      "radio": "Choisissez un mode de réponse.",
+      "search": "Saisissez un mot à rechercher."
+    },
+    "hints": {
+      "select": "Nous transmettons votre message à la bonne équipe.",
+      "checkbox": "Vous pouvez vous désinscrire à tout moment.",
+      "switch": "Nous envoyons au plus un e-mail par semaine.",
+      "search": "La recherche porte sur les titres et les textes."
+    },
+    "examples": {
+      "state": "État de l'exemple",
+      "states": {
+        "empty": "Vide",
+        "filled": "Rempli",
+        "invalid": "Erreurs de champ",
+        "submitting": "Envoi en cours",
+        "error": "Message d'erreur"
+      },
+      "contact": {
+        "title": "Formulaire de contact",
+        "when": "Prenez-le comme modèle de formulaire public : peu de champs, une notice de confidentialité et un bouton clair."
+      },
+      "signIn": {
+        "title": "Formulaire de connexion",
+        "when": "Prenez-le comme modèle d'un formulaire de connexion : deux champs que les gestionnaires de mots de passe remplissent et un seul message pour chaque refus.",
+        "email": "Adresse e-mail",
+        "password": "Mot de passe",
+        "submit": "Se connecter",
+        "error": {
+          "email": "Saisissez une adresse e-mail valide.",
+          "password": "Saisissez votre mot de passe."
+        },
+        "refused": {
+          "title": "Échec de la connexion",
+          "text": "L’adresse e-mail ou le mot de passe est incorrect, ou ce compte ne peut pas se connecter. Vérifiez vos saisies et réessayez."
+        },
+        "forgot": "Mot de passe oublié ?"
+      },
+      "operator": {
+        "title": "Formulaire de l'exploitant",
+        "when": "Utilisez-le comme modèle d'un long formulaire d'administration : des sections avec un titre, des groupes de champs avec une légende, des listes avec des options traduites et deux colonnes à partir d'une largeur moyenne.",
+        "note": "L'enregistrement inventé est une GmbH avec un site d'entreprise : les données du registre sont donc obligatoires, le responsable du contenu est masqué et la personne de contact est le propriétaire.",
+        "section": {
+          "company": "Entreprise",
+          "people": "Personnes et rôles",
+          "address": "Adresse",
+          "publicContacts": "Contacts publics",
+          "internal": "Destinataires internes",
+          "transport": "Envoi des e-mails",
+          "legal": "Mentions légales",
+          "developer": "Développement du site web et agence"
+        },
+        "field": {
+          "legalName": "Raison sociale",
+          "tradeName": "Nom commercial",
+          "legalForm": "Forme juridique",
+          "offering": "Offre",
+          "street": "Rue",
+          "houseNumber": "Numéro",
+          "addressSuffix": "Complément d'adresse",
+          "postalCode": "Code postal",
+          "city": "Ville",
+          "region": "Région",
+          "countryCode": "Code pays (ISO, p. ex. DE)",
+          "publicEmail": "Adresse e-mail publique",
+          "publicPhone": "Téléphone public",
+          "mobile": "Mobile",
+          "whatsapp": "WhatsApp",
+          "fax": "Fax",
+          "website": "Site web (https)",
+          "contactRecipients": "Destinataires des demandes de contact",
+          "systemRecipients": "Destinataires des avis système",
+          "moderationRecipients": "Destinataires des avis de modération",
+          "fromAddress": "Adresse d'expédition",
+          "bounceAddress": "Adresse de retour (bounce)",
+          "publicReplyAddress": "Adresse de réponse",
+          "registerCourt": "Tribunal d'immatriculation",
+          "registerNumber": "Numéro d'immatriculation",
+          "vatId": "Numéro de TVA",
+          "economicId": "Identifiant économique",
+          "supervisoryAuthority": "Autorité de surveillance",
+          "professionalInfo": "Informations professionnelles",
+          "dpoName": "Délégué à la protection des données",
+          "dpoEmail": "E-mail du délégué à la protection des données (interne)",
+          "responsibleAddress": "Adresse du responsable du contenu",
+          "hostingProvider": "Hébergeur",
+          "hostingCountry": "Pays d'hébergement",
+          "developerCompany": "Entreprise",
+          "developerStreet": "Rue et numéro",
+          "developerPostalCode": "Code postal",
+          "developerCity": "Ville",
+          "developerCountryCode": "Code pays (ISO, p. ex. DE)",
+          "developerPhone": "Téléphone",
+          "developerEmail": "Adresse e-mail",
+          "developerUrl": "Site web (https)"
+        },
+        "legalForm": {
+          "sole_proprietor": "Entreprise individuelle",
+          "gbr": "Société civile (GbR)",
+          "partg": "Société de professions libérales (PartG)",
+          "ohg": "Société en nom collectif (OHG)",
+          "kg": "Société en commandite (KG)",
+          "gmbh": "Société à responsabilité limitée (GmbH)",
+          "ug": "Société entrepreneuriale (UG)",
+          "gmbh_co_kg": "GmbH & Co. KG",
+          "ag": "Société anonyme (AG)",
+          "se": "Société européenne (SE)",
+          "eg": "Coopérative enregistrée (eG)",
+          "ev": "Association enregistrée (e. V.)",
+          "other": "Autre"
+        },
+        "offering": {
+          "company": "Site d'entreprise",
+          "freelance": "Services indépendants",
+          "editorial": "Contenu éditorial"
+        },
+        "person": {
+          "name": "Nom",
+          "address": "Adresse",
+          "email": "Adresse e-mail (interne)",
+          "phone": "Téléphone (interne)"
+        },
+        "role": {
+          "owner": "Propriétaire",
+          "representative": "Représentant {{number}}",
+          "contactPerson": "Personne de contact",
+          "responsiblePerson": "Responsable du contenu"
+        },
+        "choose": "Choisir",
+        "error": {
+          "required": "Ce champ est obligatoire.",
+          "email": "Saisissez une adresse e-mail valide.",
+          "pattern": "Cette valeur n'a pas le format attendu.",
+          "too_short": "Cette valeur est trop courte.",
+          "too_long": "Cette valeur est trop longue.",
+          "invalid": "Cette valeur n'est pas valide."
+        },
+        "internalNote": "Interne : jamais affiché sur le site web.",
+        "recipient": "Adresse {{number}}",
+        "sameAsOwner": "Identique au propriétaire",
+        "invalid": "Veuillez vérifier les champs signalés.",
+        "saveFailed": "Les informations n'ont pas pu être enregistrées. Veuillez réessayer dans un instant.",
+        "save": "Enregistrer",
+        "values": {
+          "legalName": "Example Studio GmbH",
+          "tradeName": "Example Studio",
+          "owner": {
+            "name": "Camille Exemple",
+            "address": "Meßweg 7, 41542 Dormagen",
+            "email": "alex@example.com",
+            "phone": "+49 221 4710100"
+          },
+          "street": "Meßweg",
+          "houseNumber": "7",
+          "postalCode": "41542",
+          "city": "Dormagen",
+          "countryCode": "DE",
+          "publicEmail": "hello@example.com",
+          "publicEmailWrong": "hello@example",
+          "publicPhone": "+49 221 4710142",
+          "website": "https://example.com",
+          "websiteWrong": "example.com",
+          "contactRecipients": "office@example.com",
+          "systemRecipients": "it@example.com",
+          "fromAddress": "noreply@example.com",
+          "bounceAddress": "bounce@example.com",
+          "publicReplyAddress": "hello@example.com",
+          "registerCourt": "Amtsgericht Neuss",
+          "registerNumber": "HRB 000000",
+          "vatId": "DE000000000",
+          "hostingProvider": "Example Hosting",
+          "hostingCountry": "DE"
+        },
+        "noteMore": "Ne sont pas repris : l'aperçu en direct, les boutons pour ajouter ou retirer un représentant ou un destinataire, et l'état de l'enregistrement.",
+        "developerNote": "Facultatif. Indiquez l’agence qui a développé ce site web. Dès que vous saisissez une entreprise, ses coordonnées apparaissent dans une section à la fin des mentions légales et dans la ligne « Développé par … » du pied de page. Sans entreprise, rien ne s’affiche.",
+        "hint": {
+          "developerPhone": "Avec l’indicatif du pays, par exemple +49 pour l’Allemagne.",
+          "developerUrl": "Adresse complète commençant par https://. La ligne du pied de page renvoie vers cette adresse."
+        }
+      },
+      "notes": {
+        "inert": "Les exemples n'envoient rien : ils n'ont pas d'action ; le bouton n'envoie rien, et chaque valeur est inventée.",
+        "real": "Les noms, les valeurs d'autocomplete, les libellés et les messages sont ceux du vrai formulaire ; le vrai formulaire se trouve dans sa fonctionnalité et s'intègre comme le montre le code.",
+        "states": "Le sélecteur d'état montre le formulaire vide, rempli, avec des erreurs de champ, pendant l'envoi et avec le message d'un refus."
+      },
+      "values": {
+        "name": "Camille Exemple",
+        "email": "alex@example.com",
+        "emailWrong": "alex@example",
+        "subject": "Horaires d'ouverture",
+        "message": "Bonjour, êtes-vous aussi ouverts le samedi ? Cordialement, Camille",
+        "password": "example-password-1"
+      }
+    },
+    "upload": {
+      "title": "Envoi de fichiers",
+      "when": "Utilisez cette zone pour choisir ou déposer des fichiers. Le formulaire parent vérifie les types, tailles et nombres autorisés."
+    }
+  },
+  "navigation": {
+    "site": {
+      "title": "Navigation",
+      "when": "Utilisez la navigation pour les rubriques principales du site : en haut pour quelques sections, sur le côté pour une longue liste.",
+      "top": "Navigation du haut",
+      "side": "Navigation latérale"
+    },
+    "menu": {
+      "title": "Bouton de menu",
+      "when": "Utilisez un bouton de menu pour une courte liste d'actions sur un seul objet ; utilisez la navigation pour les liens vers des pages.",
+      "reason": "La page d'accueil ne peut pas être supprimée."
+    },
+    "breadcrumbs": {
+      "title": "Fil d'Ariane",
+      "when": "Utilisez un fil d'Ariane sur les pages situées à deux niveaux ou plus sous la page d'accueil, afin de montrer où se trouve le visiteur."
+    },
+    "breadcrumbsMuted": {
+      "title": "Fil d'Ariane, discret",
+      "when": "Utilisez le fil d'Ariane discret lorsque les liens vers les pages parentes doivent s'effacer, par exemple dans un en-tête de page compact, aussi sur un bandeau sombre."
+    },
+    "pagination": {
+      "columnWidth": "Largeur de la colonne",
+      "title": "Pagination",
+      "when": "Utilisez la pagination pour répartir une longue liste en pages accessibles directement.",
+      "first": "Première page",
+      "middle": "Page intermédiaire",
+      "last": "Dernière page"
+    },
+    "tabs": {
+      "title": "Onglets",
+      "when": "Utilisez des onglets pour passer d'une vue à une autre du même contenu sur une même page."
+    },
+    "accordion": {
+      "title": "Accordéon",
+      "when": "Utilisez un accordéon pour les réponses et les détails que la plupart des visiteurs n'ont pas besoin de lire intégralement.",
+      "group": "Groupe exclusif : un seul élément ouvert à la fois"
+    },
+    "language": {
+      "title": "Commutateur de langue",
+      "when": "Utilisez le commutateur de langue en taille réelle là où il y a de la place, par exemple dans le pied de page, pour qu'un visiteur puisse lire la même page dans une autre langue.",
+      "live": "Le commutateur de langue en taille réelle se trouve dans le pied de page de cette page. Changez la langue à cet endroit : l'adresse conserve /styleguide et l'ancre.",
+      "tableLabel": "Liens de langue de cette page",
+      "caption": "Destination de chaque lien de langue du commutateur depuis cette page",
+      "language": "Langue",
+      "target": "Cible du lien"
+    },
+    "headerMenus": {
+      "title": "Menus de l'en-tête",
+      "when": "Utilisez les menus compacts de langue et d'apparence dans la barre d'en-tête, où les commutateurs en taille réelle prendraient trop de largeur ; ces derniers restent dans le pied de page et dans la superposition de menu des petits écrans.",
+      "live": "Ce sont les vrais menus de l'en-tête. Choisissez une langue pour ouvrir cette page dans cette langue, ou une apparence pour changer le mode de couleur et le thème."
+    },
+    "skip": {
+      "title": "Lien de saut",
+      "when": "Placez un lien de saut comme premier élément de chaque page afin que les utilisateurs au clavier puissent ignorer l'en-tête.",
+      "try": "Le vrai lien de saut est invisible tant qu'il n'a pas le focus. Rechargez cette page et appuyez une fois sur Tab pour le voir en haut à gauche. Ici, il est affiché dans le flux de la page."
+    },
+    "states": {
+      "title": "États",
+      "normal": "Normal",
+      "hover": "Survol",
+      "focus": "Focus",
+      "open": "Ouvert"
+    },
+    "demo": {
+      "main": "Site d'exemple",
+      "handbook": "Manuel",
+      "breadcrumb": "Fil d'Ariane",
+      "pagination": "Pagination",
+      "home": "Accueil",
+      "services": "Services",
+      "consulting": "Conseil",
+      "training": "Formation",
+      "support": "Support",
+      "projects": "Projets",
+      "contact": "Contact",
+      "overview": "Vue d'ensemble",
+      "guides": "Guides",
+      "start": "Premiers pas",
+      "reference": "Référence",
+      "actions": {
+        "label": "Actions",
+        "rename": "Renommer",
+        "duplicate": "Dupliquer",
+        "archive": "Archiver",
+        "delete": "Supprimer",
+        "none": "Aucune action sélectionnée pour le moment.",
+        "last": "Dernière action : {{action}}"
+      },
+      "tabs": {
+        "label": "Livraison",
+        "overview": "Vue d'ensemble",
+        "details": "Détails",
+        "reviews": "Avis",
+        "overviewText": "Nous livrons dans un délai de deux à trois jours ouvrables.",
+        "detailsText": "Les colis de jusqu'à 30 kg sont livrés à votre porte.",
+        "reviewsText": "Les clients évaluent la livraison à 4,8 sur 5."
+      },
+      "faq": {
+        "included": {
+          "question": "Qu'est inclus ?",
+          "answer": "Le prix couvre le produit, la livraison et un premier appel de configuration."
+        },
+        "duration": {
+          "question": "Combien de temps cela prend-il ?",
+          "answer": "La plupart des commandes arrivent dans les trois jours ouvrables."
+        },
+        "cancel": {
+          "question": "Puis-je annuler ?",
+          "answer": "Oui. Vous pouvez annuler gratuitement jusqu'à l'expédition de la commande."
+        }
+      }
+    },
+    "notes": {
+      "site": {
+        "landmark": "La navigation est un point de repère nommé : un utilisateur de lecteur d'écran peut y accéder directement depuis la liste des points de repère.",
+        "disclosure": "Un bouton de sous-menu indique s'il est développé ; Entrée ou Espace l'ouvre ou le ferme, et Tab passe aux liens suivants.",
+        "escape": "Échap ferme le sous-menu ouvert et rend le focus à son bouton.",
+        "current": "Le lien vers la page actuelle comporte aria-current ainsi qu'une mise en surbrillance, et non pas uniquement une autre couleur de texte."
+      },
+      "menu": {
+        "open": "Entrée, Espace ou la flèche vers le bas ouvre le menu et déplace le focus sur le premier élément ; la flèche vers le haut l'ouvre en positionnant le focus sur le dernier élément.",
+        "arrows": "Les flèches vers le haut et le bas déplacent le focus d'un élément à l'autre avec retour en boucle ; Début et Fin sautent respectivement au premier et au dernier élément.",
+        "escape": "Échap ferme le menu et rend le focus au bouton ; Tab ferme le menu et passe à l'élément suivant.",
+        "role": "Seul ce menu d'actions utilise le rôle menu ; une liste de liens reste une navigation.",
+        "disabled": "Un élément désactivé a l'aspect d'un bouton désactivé et les flèches le sautent ; indiquez la raison avec aria-describedby."
+      },
+      "breadcrumbs": {
+        "landmark": "Le fil d'Ariane est un point de repère nommé.",
+        "list": "Les étapes forment une liste ordonnée, de sorte qu'un lecteur d'écran indique le nombre d'étapes.",
+        "current": "La dernière étape est la page actuelle : c'est du texte, pas un lien, et elle porte aria-current=\"page\"."
+      },
+      "pagination": {
+        "landmark": "La pagination constitue un point de repère doté d'un nom ; chaque lien de page est nommé « Page 3 », et non uniquement « 3 ».",
+        "current": "La page actuelle comporte aria-current=\"page\" et une mise en surbrillance, et non pas uniquement une autre couleur de texte.",
+        "disabled": "Sur la première et la dernière page, Précédent et Suivant restent en place sous forme de liens non disponibles que Tab ignore."
+      },
+      "tabs": {
+        "tab": "Tab pénètre dans la liste d'onglets uniquement sur l'onglet sélectionné ; le Tab suivant va au contenu du panneau.",
+        "arrows": "Les flèches gauche et droite déplacent le focus vers l'onglet précédent ou suivant avec retour en boucle ; Début et Fin sautent respectivement au premier et au dernier onglet.",
+        "panel": "Chaque onglet contrôle un panneau, et ce panneau est nommé d'après son onglet.",
+        "activation": "Un onglet est sélectionné dès qu'il reçoit le focus, de sorte que le panneau correspond toujours à l'onglet qui a le focus."
+      },
+      "accordion": {
+        "native": "Un élément est un élément details natif : Entrée ou Espace sur le résumé l'ouvre ou le ferme, et un lecteur d'écran l'annonce comme développé ou réduit.",
+        "group": "Les éléments portant le même nom appartiennent à un même groupe : l'ouverture d'un élément ferme les autres.",
+        "motion": "Le chevron pivote avec une courte transition qui s'arrête lorsque le visiteur préfère un mouvement réduit."
+      },
+      "language": {
+        "path": "Chaque lien mène à la même page dans l'autre langue, avec la même chaîne de requête et la même ancre.",
+        "cookie": "Un clic mémorise le choix dans le cookie de langue, afin que la prochaine visite à l'adresse racine ouvre la langue choisie.",
+        "fallback": "Sur une page qui n'existe pas, les liens pointent vers la page d'accueil de chaque langue."
+      },
+      "headerMenus": {
+        "pattern": "Chaque bouton de menu annonce un menu (aria-haspopup et aria-expanded) ; ses éléments sont des boutons radio de menu, et aria-checked marque le choix actuel.",
+        "keys": "Entrée, Espace ou la flèche vers le bas ouvre le menu sur l'élément choisi ; les flèches, Début et Fin déplacent la sélection, Échap ferme le menu et rend le focus au bouton, et un clic à l'extérieur le ferme aussi.",
+        "language": "Les éléments de langue sont des liens avec hreflang et lang ; un choix conserve la page, la chaîne de requête et l'ancre.",
+        "appearance": "Système suit le réglage de l'appareil ; un mode de couleur ou un thème s'applique aussitôt et est mémorisé dans un cookie."
+      },
+      "skip": {
+        "first": "Le lien de saut est le premier élément atteint par Tab sur chaque page.",
+        "visible": "Il est visible uniquement lorsqu'il reçoit le focus, avec l'anneau de focus et une paire de couleurs qui satisfait le test de contraste.",
+        "target": "Entrée déplace le focus vers la zone principale, de sorte que le Tab suivant commence au contenu."
+      }
+    }
+  },
+  "overlays": {
+    "dialog": {
+      "title": "Boîte de dialogue",
+      "when": "Utilisez une boîte de dialogue pour une décision ou une courte tâche à terminer avant que le visiteur ne continue.",
+      "open": "Ouvrir la boîte de dialogue",
+      "heading": "Supprimer le message ?",
+      "text": "Le message est supprimé de votre boîte de réception et ne peut pas être restauré.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer le message",
+      "removed": "Le message a été supprimé.",
+      "openLong": "Ouvrir le dialogue long",
+      "longHeading": "Supprimer le dossier ProjectDocumentationForInternationalEditorialTeamsArchive2026 et tout son contenu ?",
+      "longText": "Tous les fichiers de ce dossier et de ses sous-dossiers seront placés dans la corbeille. La structure des dossiers sera retirée de la médiathèque.",
+      "longDetails": "Les fichiers utilisés sur les pages publiées restent dans la corbeille jusqu’à leur suppression sans risque. Vérifiez les fichiers et leur utilisation avant de continuer.",
+      "longAdvice": "Vous pouvez annuler cette opération et revenir à la médiathèque. Confirmez uniquement après avoir vérifié le dossier sélectionné et son contenu.",
+      "longConfirm": "Supprimer le dossier"
+    },
+    "drawer": {
+      "title": "Tiroir",
+      "when": "Utilisez un tiroir pour un contenu secondaire à côté de la page, par exemple des filtres, que le visiteur peut régler puis fermer.",
+      "open": "Ouvrir les filtres",
+      "heading": "Filtres",
+      "text": "Réduire la liste des résultats.",
+      "inStock": "En stock",
+      "onSale": "En solde",
+      "apply": "Afficher les résultats"
+    },
+    "lightbox": {
+      "title": "Lightbox",
+      "when": "Utilisez la lightbox pour voir les images d'une galerie en pleine fenêtre, une à la fois.",
+      "open": "Ouvrir la visionneuse",
+      "first": "Image en portrait",
+      "second": "Deuxième image"
+    },
+    "tooltip": {
+      "title": "Info-bulle",
+      "when": "Utilisez une info-bulle pour une courte indication sur une icône ou une étiquette brève, jamais pour une information nécessaire à la suite.",
+      "hidden": "Masquée jusqu'au survol ou au focus",
+      "shown": "Affiché",
+      "price": "Le prix inclut 19 % de TVA.",
+      "priceLabel": "À propos du prix",
+      "priceNote": "49,90 EUR"
+    },
+    "toast": {
+      "title": "Notification",
+      "when": "Utilisez une notification pour confirmer une action terminée, lorsque le visiteur n'a pas besoin de répondre.",
+      "try": "Essayez",
+      "kinds": "Types",
+      "show": {
+        "info": "Afficher une information",
+        "success": "Afficher un succès",
+        "warning": "Afficher un avertissement",
+        "error": "Afficher une erreur"
+      },
+      "messages": {
+        "info": "Votre brouillon est prêt pour révision.",
+        "success": "Votre message a été envoyé.",
+        "warning": "La connexion est lente.",
+        "error": "Le message n'a pas pu être envoyé. Veuillez réessayer."
+      },
+      "undo": "Annuler",
+      "withAction": "Afficher un message avec action"
+    },
+    "notes": {
+      "dialog": {
+        "trap": "Tab et Maj+Tab restent dans la boîte de dialogue en boucle ; la page située derrière n'est pas accessible.",
+        "escape": "Échap ferme la boîte de dialogue, de même que le bouton de fermeture.",
+        "focus": "Le focus entre dans la boîte de dialogue lors de son ouverture et revient au bouton qui l'a ouverte.",
+        "name": "Un lecteur d'écran annonce la boîte de dialogue avec son titre comme nom.",
+        "scroll": "Un trait au-dessus des actions indique du contenu masqué plus bas. Il disparaît lorsque vous atteignez la fin."
+      },
+      "drawer": {
+        "same": "Le tiroir est la boîte de dialogue placée au bord droit ; il se commande et s'annonce donc de la même manière.",
+        "trap": "Tab et Maj+Tab restent dans le tiroir en boucle ; la page située derrière n'est pas accessible.",
+        "escape": "Échap ferme le tiroir et renvoie le focus sur le bouton qui l'a ouvert."
+      },
+      "tooltip": {
+        "trigger": "L'info-bulle s'affiche lorsque le pointeur est sur le contrôle et lorsque celui-ci a le focus au clavier ; elle ne prend jamais le focus.",
+        "describedby": "Elle est liée au contrôle par aria-describedby, de sorte qu'un lecteur d'écran la lit après le nom.",
+        "escape": "Échap la masque sans déplacer le pointeur ni le focus ; le pointeur peut passer sur l'info-bulle.",
+        "only": "Une info-bulle ne porte jamais seule une information : les écrans tactiles n'ont pas de survol, le même fait doit donc figurer dans la page."
+      },
+      "toast": {
+        "live": "La zone des notifications est une région dynamique (polite) présente dans la page dès le départ, de sorte qu'un lecteur d'écran annonce chaque nouveau message.",
+        "focus": "Une notification ne déplace jamais le focus ; le bouton de fermeture s'atteint avec Tab comme n'importe quel autre contrôle.",
+        "time": "Un succès se ferme après cinq secondes ; une information ou un avertissement reste cinq secondes plus 0,4 seconde par mot ; une erreur reste jusqu'à sa fermeture.",
+        "pause": "Une notification ne prend aucun clic en dehors de son bouton et ne bloque donc jamais la commande située dessous. Le minuteur s'arrête tant que le pointeur est sur le bouton ou que le focus est dans la notification.",
+        "place": "Les toasts apparaissent en bas à droite, sur les petits écrans sur toute la largeur ; dans un formulaire, ils restent au-dessus de sa barre d’actions collante (bxToastClearance sur la barre) et ne couvrent ainsi jamais Enregistrer."
+      },
+      "lightbox": {
+        "keys": "Les touches fléchées, Échap et Tab fonctionnent comme dans une boîte de dialogue ; les boutons fléchés ont un nom, et le défilement reprend à l'autre bout.",
+        "phone": "En dessous de 768 px, l'image occupe toute la largeur et les flèches se placent sur ses bords, sur une surface translucide, chacune d'au moins 44 px ; à partir de 768 px, elles sont à côté de l'image.",
+        "original": "Sur un téléphone, Voir l'original ouvre la plus grande image dans le même onglet ; c'est un simple lien qui fonctionne sans script."
+      }
+    },
+    "dialogForm": {
+      "title": "Boîte de dialogue avec formulaire",
+      "when": "À utiliser pour une courte tâche avec quelques champs. Les champs remplissent la largeur du panneau, les actions tiennent sur une ligne avec un écart égal et passent à la ligne sur téléphone.",
+      "open": "Ouvrir la boîte de dialogue",
+      "heading": "Inviter un collègue",
+      "emailLabel": "Adresse e-mail du collègue qui doit recevoir l'invitation à l'équipe éditoriale",
+      "emailError": "Saisissez une adresse comme nom@example.org.",
+      "nameLabel": "Nom affiché (facultatif)",
+      "cancel": "Annuler",
+      "draft": "Enregistrer le brouillon",
+      "send": "Envoyer l'invitation"
+    },
+    "snackbar": {
+      "title": "Message de retour (snackbar)",
+      "when": "À utiliser pour confirmer qu'un enregistrement est terminé. Il apparaît centré en bas à toutes les largeurs et reste au-dessus d'une barre de formulaire fixe.",
+      "show": "Afficher la confirmation d'enregistrement",
+      "message": "Votre profil a été enregistré."
+    }
+  },
+  "display": {
+    "postCards": {
+      "title": "Cartes d’articles publiques",
+      "when": "Utilisez une carte d’article publique pour créer un lien vers un article avec une date, une image ou un espace réservé et un court aperçu.",
+      "outlined": "Carte d’article avec bordure",
+      "filled": "Carte d’article avec fond",
+      "excerpt": "Un court aperçu aide les visiteurs à choisir le prochain article à lire."
+    },
+    "cards": {
+      "title": "Carte et liste",
+      "when": "Utilisez une carte pour regrouper un sujet avec ses actions, et une liste pour des lignes de même nature.",
+      "variants": "Cartes",
+      "outlined": "Carte avec contour",
+      "filled": "Carte pleine",
+      "plain": "Carte sans actions",
+      "text": "Une carte contient un sujet unique : un titre, un court texte et les actions qui lui sont associées.",
+      "action": "En savoir plus"
+    },
+    "lists": {
+      "title": "Listes",
+      "rows": "Derniers messages",
+      "steps": "Étapes pour publier",
+      "first": "Bienvenue",
+      "firstText": "Premiers pas avec le starter",
+      "second": "Sauvegarde terminée",
+      "secondText": "Tous les fichiers sont enregistrés",
+      "step1": "Rédiger le texte",
+      "step2": "Vérifier l’aperçu",
+      "step3": "Publier la page",
+      "emptyTitle": "Aucun message pour le moment",
+      "emptyText": "Une liste sans lignes affiche un état vide à la place."
+    },
+    "table": {
+      "title": "Tableau",
+      "when": "Utilisez un tableau pour comparer des lignes et des colonnes ; ajoutez tri, filtrage et pagination si les lignes sont nombreuses.",
+      "simple": "Tableau simple",
+      "zebra": "Lignes alternées avec ligne de total",
+      "interactive": "Tri, filtrage et pagination",
+      "empty": "Tableau vide",
+      "total": "Total",
+      "captionSimple": "Grandes villes (simple)",
+      "captionZebra": "Grandes villes (lignes alternées et totaux)",
+      "captionInteractive": "Grandes villes (triables, filtrables, paginées)",
+      "captionEmpty": "Grandes villes (aucune ligne)",
+      "columns": {
+        "city": "Ville",
+        "population": "Habitants",
+        "area": "Superficie (km²)",
+        "updated": "Mise à jour",
+        "nearby": "Villes voisines"
+      }
+    },
+    "status": {
+      "title": "Badge, puce et avatar",
+      "when": "Utilisez un badge pour un statut, une puce pour une valeur courte et supprimable, et un avatar pour une personne.",
+      "badges": "Badges",
+      "chips": "Puces",
+      "chipList": "Couleurs sélectionnées",
+      "fixed": "Valeur fixe",
+      "reset": "Restaurer les puces",
+      "avatars": "Avatars",
+      "tones": {
+        "neutral": "Brouillon",
+        "success": "Actif",
+        "warning": "En attente",
+        "error": "Échoué",
+        "info": "Nouveau"
+      },
+      "chip": {
+        "red": "Rouge",
+        "green": "Vert",
+        "blue": "Bleu"
+      }
+    },
+    "format": {
+      "title": "Dates, heures et nombres",
+      "when": "Utilisez ces formats pour toutes les dates, heures et nombres lus par l’utilisateur, afin que les sept langues respectent la règle européenne.",
+      "input": "Horodatage de l’API, en UTC :",
+      "caption": "Les mêmes valeurs dans les sept langues",
+      "language": "Langue",
+      "date": "Date",
+      "time": "Heure (Berlin)",
+      "number": "Nombre",
+      "percent": "Pourcentage",
+      "wait": "Temps d’attente",
+      "live": "Dans la langue de la page :"
+    },
+    "trend": {
+      "title": "Graphique d’évolution",
+      "when": "Utilisez un graphique d’évolution pour une ou deux valeurs par jour, d’une semaine à un trimestre ; montrez un chiffre isolé comme nombre et une comparaison de noms comme liste.",
+      "month": "30 jours avec comparaison",
+      "view": "Affichage",
+      "chart": "Graphique",
+      "table": "Tableau",
+      "views": "Pages vues",
+      "visitors": "Visiteurs",
+      "before": "Pages vues avant, 84 par jour en moyenne",
+      "first": "Les premiers jours comptés"
+    },
+    "rank": {
+      "title": "Classement",
+      "when": "Utilisez un classement pour les quelques noms les plus fréquents, avec un seul nombre chacun ; pour des lignes à plusieurs valeurs, prenez le tableau.",
+      "top": "Les cinq premiers",
+      "complete": "Les dix avec leur part",
+      "name": "Page",
+      "count": "Vues",
+      "share": "Part",
+      "home": "Page d’accueil"
+    },
+    "notes": {
+      "card": {
+        "heading": "Une carte est un article nommé par son titre ; le niveau de titre est défini par la page, afin que la structure reste correcte.",
+        "actions": "Les boutons d’une carte apparaissent après son texte, dans l’ordre de lecture et l’ordre de tabulation.",
+        "order": "Une carte n’est pas un lien dans son ensemble ; chaque lien ou bouton qu’elle contient garde son propre arrêt de tabulation.",
+        "listSemantics": "Une liste est signalée avec son nombre d’éléments, par exemple « liste, 2 éléments ».",
+        "listEmpty": "Une liste sans lignes affiche un état vide, lu comme un titre suivi d’une brève explication."
+      },
+      "table": {
+        "caption": "Un tableau est signalé par son nom et ses dimensions ; la première colonne est lue comme en-tête de ligne avant chaque cellule.",
+        "sort": "Un en-tête de colonne triable est un bouton : la touche Tab l’atteint, Entrée ou Espace trie, et la colonne est annoncée comme triée par ordre croissant ou décroissant.",
+        "filter": "La saisie dans le champ de filtre modifie les lignes ; le nombre de lignes restantes est annoncé sans interruption.",
+        "paging": "Précédent et Suivant sont de vrais boutons en ordre de tabulation ; en fin de plage, ils restent focusables et sont signalés comme non disponibles.",
+        "scroll": "Sur un écran étroit, le tableau garde ses colonnes et défile latéralement dans une zone qui peut recevoir le focus, de sorte que les touches fléchées la font défiler ; la page elle-même ne défile pas latéralement."
+      },
+      "status": {
+        "text": "Un badge indique toujours son statut en mots ; la forme de l’icône et la couleur ne font que compléter le texte.",
+        "chip": "Une puce avec bouton de suppression est lue comme « Supprimer Rouge, bouton » ; après suppression, le focus passe au contrôle suivant.",
+        "avatar": "Un avatar est lu comme une image accompagnée du nom de la personne, qu’il affiche une photo ou des initiales."
+      },
+      "format": {
+        "zone": "Les heures sont stockées en UTC et affichées dans le fuseau horaire des paramètres, Europe/Berlin par défaut.",
+        "clock": "L’horloge utilise un format 24 heures dans toutes les langues ; l’anglais utilise l’ordre britannique jour/mois.",
+        "live": "La ligne sous le tableau utilise la langue de la page et change avec le changement de langue."
+      },
+      "trend": {
+        "slider": "Le graphique est un seul arrêt de tabulation, lu comme un curseur nommé « Jour dans le graphique » ; les flèches avancent d’un jour, Page précédente et Page suivante d’une semaine, Début et Fin vont au premier et au dernier jour, Échap ferme les valeurs.",
+        "pointer": "La souris montre le jour le plus proche sans viser ; après un appui, les valeurs restent affichées jusqu’à l’appui suivant ailleurs, et la page continue de défiler.",
+        "table": "Le tableau contient toutes les valeurs du graphique dans la même hauteur, le jour le plus récent en premier ; le changement d’affichage ne déplace rien sur la page.",
+        "colour": "La deuxième série est tracée en tirets avec des anneaux au lieu de points pleins ; les deux restent distinctes même quand les couleurs d’une marque se ressemblent. La légende montre les mêmes signes."
+      },
+      "rank": {
+        "text": "Un nom s’affiche toujours comme du texte, jamais comme un lien : n’importe qui peut inventer une adresse.",
+        "bar": "La barre compare chaque ligne à la première et n’aide que l’œil : les lecteurs d’écran lisent le nom et le nombre.",
+        "long": "Un nom long reste sur une ligne et se termine par des points de suspension ; dans une boîte de dialogue, il peut passer à la ligne et s’affiche en entier.",
+        "room": "Réservez la hauteur de toutes les lignes pour qu’une liste plus courte ne déplace rien sur la page."
+      }
+    }
+  },
+  "feedback": {
+    "alerts": {
+      "title": "Alerte et bannière",
+      "when": "Utilisez une alerte pour indiquer le résultat d’une action ; placez-la en haut de la page pour une bannière.",
+      "tones": "Types",
+      "withHeading": "Avec titre, et un avertissement non intrusif",
+      "messages": {
+        "info": "Les heures d’ouverture changent pendant les vacances.",
+        "success": "Vos modifications ont été enregistrées.",
+        "warning": "Votre session se termine dans cinq minutes.",
+        "error": "Le message n’a pas pu être envoyé."
+      },
+      "tone": {
+        "info": "Information",
+        "success": "Succès",
+        "warning": "Avertissement",
+        "error": "Erreur"
+      },
+      "savedTitle": "Profil enregistré",
+      "savedText": "La nouvelle adresse est utilisée à partir de maintenant.",
+      "failedTitle": "Échec du paiement",
+      "failedText": "Vérifiez le numéro de carte et réessayez.",
+      "politeTitle": "Maintenance ce soir",
+      "politeText": "Le site n’est pas disponible de 02:00 à 03:00.",
+      "roles": {
+        "title": "Rôle et région live",
+        "caption": "Rôle et région live de chaque type",
+        "tone": "Type",
+        "role": "Rôle",
+        "live": "Région live"
+      },
+      "try": {
+        "title": "À essayer",
+        "success": "Ajouter un message de succès",
+        "error": "Ajouter un message d’erreur",
+        "clear": "Supprimer les messages",
+        "added": {
+          "success": "Le message a été ajouté.",
+          "error": "Une erreur s’est produite."
+        }
+      }
+    },
+    "loading": {
+      "title": "Squelette de chargement, indicateur de chargement et progression",
+      "when": "Utilisez un squelette de chargement pour du contenu de forme connue, un spinner pour une attente courte et inconnue, et une barre de progression pour une attente connue.",
+      "skeletons": "Squelettes de chargement",
+      "spinners": "Indicateurs de chargement",
+      "progress": "Barre de progression",
+      "messages": "Chargement des messages",
+      "upload": "Téléversement",
+      "unknown": "Préparation du fichier",
+      "live": "Téléversement en cours",
+      "advance": "Avancer de 20 %",
+      "restart": "Recommencer"
+    },
+    "states": {
+      "title": "État vide, état d’erreur et limite de requêtes",
+      "when": "Utilisez un état vide pour un contenu absent, un état d’erreur pour un chargement échoué et une notice de limite de requêtes pour une attente.",
+      "empty": {
+        "title": "États vides",
+        "heading": "Aucun message pour le moment",
+        "text": "Les messages que vous recevez apparaissent ici.",
+        "action": "Rédiger un message",
+        "searchHeading": "Aucun résultat",
+        "searchText": "Essayez un autre mot ou supprimez le filtre."
+      },
+      "error": {
+        "title": "États d’erreur",
+        "retry": "Réessayer",
+        "json": "Le JSON du problème du premier exemple (RFC 9457)"
+      },
+      "origin": {
+        "title": "Mauvaise adresse pour les formulaires"
+      },
+      "rate": {
+        "title": "Trop de requêtes (429)",
+        "try": "Envoyer trop de requêtes",
+        "hide": "Masquer la notice"
+      },
+      "problem": {
+        "title": "Le service n’est pas disponible",
+        "detail": "Le service de commandes ne répond pas. Vos données sont en sécurité ; réessayez dans quelques minutes."
+      }
+    },
+    "notes": {
+      "alerts": {
+        "roles": "Information et succès sont non intrusifs (rôle status) et lus quand le lecteur d’écran est disponible ; avertissement et erreur sont prioritaires (rôle alert) et lus immédiatement.",
+        "tone": "Une alerte annonce son type en toutes lettres, par exemple « Avertissement », et affiche une icône ; la couleur n’est jamais le seul signe.",
+        "dynamic": "Un message est lu quand il apparaît ou change après le chargement de la page ; un message déjà présent est lu comme une partie de la page. Une alerte non intrusive ajoutée plus tard affiche d’abord une région de statut vide et reçoit son texte une image plus tard, afin que les lecteurs d’écran l’annoncent.",
+        "banner": "Une bannière est une alerte placée en haut de la page ; elle conserve son rôle et n’a pas de bouton de fermeture sauf si l’utilisateur peut agir dessus."
+      },
+      "loading": {
+        "busy": "Un squelette et un indicateur de chargement sont marqués comme occupés et disent une fois « Chargement en cours » ; les formes grises sont masquées pour les lecteurs d’écran.",
+        "motion": "En cas de mouvement réduit, le squelette et l’indicateur de chargement deviennent statiques, et le texte indique toujours qu’un chargement est en cours.",
+        "progress": "La barre de progression est lue avec son nom et sa valeur, par exemple « Téléversement, 65 % » ; une barre sans valeur est lue comme « En cours »."
+      },
+      "states": {
+        "empty": "Un état vide est un titre accompagné d’une brève explication et, le cas échéant, d’un bouton pour l’étape suivante.",
+        "error": "Un état d’erreur est une alerte et est lu immédiatement ; il dit ce qui a échoué et propose de réessayer.",
+        "problem": "Le statut, le type et l’instance du problème sont listés comme termes et valeurs ; le titre et le détail constituent le message.",
+        "rate": "La notice sur le trop grand nombre de requêtes n’interrompt pas, car la limite est attendue ; elle donne le temps d’attente une fois en toutes lettres et ne décompte pas."
+      }
+    }
+  },
+  "templates": {
+    "hero": {
+      "title": "Section d'accueil",
+      "when": "La section d'accueil ouvre une page avec son message principal; la page remplit les emplacements, le modèle n'ajoute aucun contenu.",
+      "short": "Nom court",
+      "long": "Nom de 12 caractères",
+      "text": "Une courte ligne sous le titre.",
+      "action": "Action principale"
+    },
+    "content": {
+      "title": "Section de contenu",
+      "when": "Une section de contenu porte un message avec titre, texte et média; le côté du texte alterne d'une section à l'autre.",
+      "left": "Texte à gauche",
+      "right": "Texte à droite",
+      "heading": "Les pages sont du code",
+      "text": "Chaque page est un composant : une modification est donc une modification de code, qui se relit et se teste.",
+      "media": "Emplacement du média"
+    },
+    "starterPictures": {
+      "title": "Schéma et illustration",
+      "when": "Un schéma montre comment des parties vont ensemble ou se suivent. Il est dessiné à partir de ses libellés : il parle donc toutes les langues et suit le thème de couleurs. Une illustration figure une fois par sujet et dit en une image de quoi il s’agit."
+    },
+    "tiles": {
+      "title": "Grille de tuiles",
+      "when": "La grille de tuiles présente quelques sujets de même rang, chacun avec une icône, un titre, un court texte et, une fois la page créée, un lien.",
+      "news": "Actualités",
+      "newsText": "Les derniers articles du site.",
+      "contact": "Contact",
+      "contactText": "Les moyens de nous joindre.",
+      "admin": "Administration",
+      "adminText": "Gérer le contenu et les réglages.",
+      "link": "En savoir plus"
+    },
+    "notes": {
+      "hero": {
+        "slots": "Les emplacements sont le titre, le texte, les actions et le média; ce que la page y place est lu dans cet ordre.",
+        "heading": "L'emplacement du titre est un titre du niveau fixé par la page; une page n'a qu'un seul h1.",
+        "empty": "Un emplacement sans contenu est masqué et ne laisse aucun vide."
+      },
+      "content": {
+        "order": "Sur toutes les tailles d'écran, le titre vient d'abord, puis le texte, puis le média; le côté ne change que la place de l'image.",
+        "heading": "Le titre a le niveau fixé par la page, un de moins que le titre de la page.",
+        "media": "Le média est décoratif ou apporte son propre texte alternatif."
+      },
+      "tiles": {
+        "list": "Les tuiles forment une liste; un lecteur d'écran annonce le nombre d'éléments.",
+        "link": "Une tuile avec lien a un seul lien au texte visible; la tuile entière n'est pas un lien.",
+        "hover": "La bordure passe à la couleur primaire au survol; le focus s'affiche sur le lien lui-même."
+      }
+    }
+  },
+  "shells": {
+    "example": "Exemple",
+    "themes": "Les deux thèmes sont conçus : le sélecteur de thème de cette page montre l'exemple en clair ou en sombre.",
+    "slots": {
+      "title": "Emplacements",
+      "auth": "Emplacements de la coque d'authentification",
+      "slot": "Emplacement",
+      "selector": "Repéré par",
+      "content": "Ce qu'on y place",
+      "default": "rien (l'emplacement par défaut)"
+    },
+    "auth": {
+      "title": "Coque d'authentification",
+      "when": "Pour les pages de connexion, d'invitation et de configuration : une carte centrée avec marque, titre, corps et liens. L'application ajoute la logique du formulaire et les routes.",
+      "brand": "basic",
+      "heading": "Se connecter",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "help": "Aide",
+      "privacy": "Confidentialité",
+      "slots": {
+        "brand": {
+          "name": "Marque",
+          "text": "Le nom ou le logo au-dessus de la carte."
+        },
+        "heading": {
+          "name": "Titre",
+          "text": "Le premier élément de la carte. L'application utilise ici un h1."
+        },
+        "body": {
+          "name": "Corps",
+          "text": "Le formulaire, le texte d'une invitation ou une étape de la configuration."
+        },
+        "links": {
+          "name": "Liens",
+          "text": "Aide, confidentialité ou sélecteur de langue sous la carte."
+        }
+      }
+    },
+    "notes": {
+      "auth": {
+        "landmarks": "La coque n'a pas de repères propres. L'application place son élément main autour d'elle et utilise un h1 comme titre ; ici le titre est d'un niveau inférieur, car cette page a son propre h1.",
+        "labels": "Chaque champ a une étiquette visible. Une erreur apparaît sous son champ et est annoncée, comme décrit pour le champ de formulaire.",
+        "order": "L'ordre de tabulation est la marque, les champs, le bouton et les liens sous la carte."
+      }
+    }
+  },
+  "shellsEmail": {
+    "title": "Mise en page des e-mails",
+    "when": "L’aperçu utilise le modèle Twig de production et les données publiques de l’exploitant.",
+    "frame": "Aperçu de l’e-mail du serveur",
+    "example": {
+      "title": "Exemple",
+      "show": "Afficher l’aperçu"
+    },
+    "tokens": {
+      "title": "Jeu de jetons",
+      "text": "Les valeurs viennent de design/tokens.email.json, que yarn tokens:build génère à partir de la source des jetons : couleurs fixes du schéma clair et tailles en pixels, sans variables CSS.",
+      "caption": "Couleurs du jeu de jetons des e-mails",
+      "role": "Rôle",
+      "value": "Couleur",
+      "font": "Pile de polices, polices système uniquement, car les clients de messagerie ne chargent pas la police web :"
+    },
+    "limits": {
+      "title": "Limites",
+      "light": "Schéma clair uniquement : il n’y a pas de variante sombre.",
+      "dark": "Le mode sombre d’un client de messagerie n’est pas maîtrisé ; certains clients inversent les couleurs d’eux-mêmes.",
+      "tables": "La mise en page est un tableau de 680 pixels de large, fluide en dessous, car les anciens clients ne gèrent pas les mises en page modernes.",
+      "resources": "L’image publique de la marque est la seule ressource externe ; aucune police externe ni suivi.",
+      "escape": "Twig échappe les champs de texte. Seuls le modèle et la langue choisis sont rendus."
+    },
+    "preview": {
+      "template": "Modèle",
+      "language": "Langue",
+      "loading": "Chargement de l’aperçu…",
+      "error": "Impossible de charger l’aperçu.",
+      "html": "Aperçu HTML"
+    }
+  },
+  "site": {
+    "header": {
+      "title": "En-tête de page",
+      "when": "À utiliser comme en-tête de chaque page publique. Le site fixe ses options une fois (navigation à côté du logo, au milieu ou aucune ; accès au compte ; logo) ; les exemples ci-dessous les changent en direct. Sous 1024 px, la barre garde le logo, l’accès au compte et un bouton de menu.",
+      "choose": "Options des exemples",
+      "desktop": "Barre de bureau (à partir de 1024 px)",
+      "scroll": "Sur un écran étroit, les exemples gardent leur largeur réelle : faites-les défiler sur le côté pour les voir en entier.",
+      "phone": "Barre de téléphone et menu ouvert (sous 1024 px)",
+      "options": {
+        "align": "Navigation",
+        "navigation": "Navigation principale",
+        "account": "Accès au compte",
+        "logo": "Logo",
+        "phoneHeight": "Hauteur sur téléphone"
+      },
+      "values": {
+        "start": "À côté du logo",
+        "center": "Au milieu",
+        "true": "Affiché",
+        "false": "Masqué",
+        "full": "Logo de la marque",
+        "wordmark": "Logotype",
+        "mark": "Symbole",
+        "default": "Par défaut",
+        "compact": "Compact"
+      },
+      "table": {
+        "title": "Options",
+        "caption": "Options de l’en-tête",
+        "name": "Option",
+        "values": "Valeurs",
+        "default": "Par défaut",
+        "effect": "Effet"
+      },
+      "effects": {
+        "align": "Où se place la navigation principale dans la barre de bureau : à côté du logo ou au milieu de la barre. Sans effet sans navigation.",
+        "navigation": "false donne l’en-tête épuré pour la connexion et les pages semblables : logo, langue, apparence, sans navigation principale ni bouton de menu.",
+        "account": "Affiche l’accès au compte (Se connecter, ou le menu d’une personne connectée) au bout droit de la barre, aussi sur téléphone ; masqué, il ne laisse pas de vide.",
+        "logo": "Le logo du jeu de la marque : le logo complet, le logotype ou le symbole ; sa hauteur est le jeton layout.logoHeight.",
+        "phoneHeight": "Le mode compact utilise layout.headerHeightPhoneCompact sous sm ; la hauteur normale reprend à partir de sm. Les aperçus gardent leurs propres décalages."
+      },
+      "taskPages": "Ciblé (pages de tâche)",
+      "signedInAccount": "Accès au compte connecté"
+    },
+    "footer": {
+      "title": "Pied de page",
+      "when": "À utiliser comme pied de page de chaque page publique : la carte de contact et les liens juridiques en colonnes, et une ligne compacte avec le copyright, les langues et le menu d’apparence. Les colonnes s’empilent sur les petits écrans."
+    },
+    "footerOptions": {
+      "title": "Options du pied de page",
+      "when": "Choisissez la surface, les colonnes, les libellés de contact et la position des langues.",
+      "claim": "Des sites sereins, conçus pour durer.",
+      "nav": {
+        "services": "Services",
+        "about": "À propos",
+        "journal": "Journal"
+      }
+    },
+    "contactCard": {
+      "title": "Carte de contact",
+      "when": "À utiliser pour les données de contact publiques de l’exploitant : nom, personne, adresse, site web et valeurs de contact, que le navigateur décode après l’hydratation. L’exemple montre un exploitant fictif."
+    },
+    "notes": {
+      "header": {
+        "landmark": "L’en-tête est un repère banner ; le lien du logo porte le nom du site. Dans ces exemples, le logo et la navigation sont inertes, car ils quitteraient la page.",
+        "menu": "Le bouton de menu ouvre une boîte de dialogue plein écran avec la navigation, les liens de langue et l’apparence ; le focus y reste et Échap la ferme.",
+        "focused": "L’en-tête épuré garde les menus de langue et d’apparence dans la barre à toutes les largeurs et n’a pas de bouton de menu.",
+        "sizes": "Le logo a la hauteur layout.logoHeight et garde l’en-tête à sa hauteur ; le bouton de menu est une zone tactile de 48 x 48 px avec un anneau de focus."
+      },
+      "footer": {
+        "landmark": "Le pied de page est un repère contentinfo ; chaque colonne a un titre.",
+        "language": "Les liens de langue sont de simples liens texte ; la langue actuelle est soulignée et marquée par aria-current."
+      },
+      "card": {
+        "links": "E-mail, téléphone et WhatsApp sont des liens avec une étiquette complète ; le navigateur les remplit sans clic.",
+        "noscript": "Sans JavaScript, une note explique pourquoi les valeurs de contact manquent."
+      }
+    },
+    "phoneHeader": {
+      "title": "En-tête sur téléphone",
+      "when": "Utilisez un en-tête moins haut sur les écrans étroits.",
+      "room": "Le contenu décide quand la barre large change : dès que le bouton et les autres outils laissent moins de place que n’en demande la forme la plus courte de la navigation, celle-ci passe derrière le bouton de menu et les outils restent."
+    },
+    "developer": {
+      "when": "Utilisez la mention de l’agence dans le pied de page et à la fin des mentions légales. Une entreprise active les deux ; les contacts apparaissent après l’hydratation."
+    }
+  },
+  "contact": {
+    "title": "Lien de contact",
+    "when": "Utilisez un lien de contact pour une adresse e-mail ou un numéro de téléphone, de mobile ou WhatsApp de l’exploitant : la valeur arrive encodée et le navigateur l’affiche comme lien après le chargement de la page, sans clic.",
+    "decoded": {
+      "title": "Décodé dans le navigateur",
+      "hint": "Le guide de style décode des valeurs fictives et n’envoie aucune requête."
+    },
+    "plain": {
+      "title": "Liens sobres dans un bandeau",
+      "hint": "Utilisez les liens sobres uniquement pour des moyens de contact autonomes dans un bandeau ou un pied de page, chacun avec une icône sur sa propre ligne. Ils sont soulignés au survol et à la prise de focus et conservent un contour de focus visible. Gardez le soulignement par défaut pour les liens dans le texte courant."
+    },
+    "noscript": {
+      "title": "Sans JavaScript"
+    },
+    "notes": {
+      "server": "Le HTML du serveur ne contient que l’élément vide avec son type : aucune valeur, aucun lien et aucune adresse en clair, un robot qui cherche des motifs ne trouve rien.",
+      "decoded": "Après l’hydratation, le navigateur décode la valeur et affiche un lien mailto:, tel: ou wa.me avec la valeur comme texte ; un lien WhatsApp porte l’icône WhatsApp.",
+      "name": "Le lien a un nom complet, par exemple « Appeler le +00 000 000 0000 » ; le numéro dans la cible du lien ne contient que des chiffres."
+    }
+  },
+  "richText": {
+    "title": "Texte enrichi",
+    "when": "Le texte enrichi sert au contenu que l’API fournit en HTML, par exemple une page juridique : titres, tableaux et code suivent la typographie du site, et les espaces réservés de contact deviennent des liens de contact.",
+    "notes": {
+      "contact": "Un espace réservé de contact devient un lien de contact dans le texte, décodé après le chargement de la page, comme dans la section lien de contact.",
+      "links": "Les liens sont soulignés et montrent un anneau de focus ; un tableau garde sa structure native, si bien qu’un lecteur d’écran annonce les cellules d’en-tête.",
+      "structure": "Le titre de la page est le seul titre de premier niveau ; les titres du texte commencent un niveau plus bas et gardent leur ordre."
+    }
+  },
+  "contentPage": {
+    "compactCards": {
+      "title": "Cartes de page compactes",
+      "when": "Accédez aux rubriques associées grâce à un titre, une courte description et une flèche, sans image."
+    },
+    "compactHead": {
+      "title": "En-tête de page compact",
+      "when": "Réduisez les espaces du fil d’Ariane et limitez la hauteur de l’image empilée."
+    },
+    "closingTitle": "Un titre de conclusion équilibré remplit son espace sur les écrans étroits et larges",
+    "title": "Page de contenu",
+    "when": "Utilisez le modèle de page de contenu pour chaque page gérée, chaque vue d'ensemble de groupe et chaque article : un en-tête avec fil d'Ariane, titre et chapeau, une colonne de lecture centrée, des cartes de sous-pages et un bandeau de contact en fin de page.",
+    "notes": {
+      "column": "Le texte se trouve dans une colonne de lecture d'environ 46 rem ; l'image d'en-tête et la grille de cartes s'élargissent à environ 68 rem.",
+      "cards": "Les sous-pages apparaissent sous forme de cartes avec image, titre et accroche : la même carte pour la vue d'ensemble d'un groupe et pour les enfants d'une page.",
+      "cta": "Le bandeau de contact en fin de page tire son texte des traductions (page.cta) et renvoie au formulaire de contact."
+    }
+  },
+  "brand": {
+    "title": "Marque",
+    "when": "Les éléments de marque montrent à qui appartient le site : le logo de l'en-tête, les deux couleurs de marque, les icônes de l'onglet du navigateur et de l'écran d'accueil et la bannière au-dessus d'une page.",
+    "logo": {
+      "title": "Logo",
+      "light": "Sur une surface claire",
+      "dark": "Sur une surface sombre"
+    },
+    "themes": {
+      "title": "Logo dans chaque thème",
+      "caption": "{{theme}}, {{scheme}}"
+    },
+    "colors": {
+      "title": "Couleurs de marque",
+      "orange": "Orange de marque",
+      "blue": "Bleu de marque"
+    },
+    "favicons": {
+      "title": "Jeu de favicons",
+      "size": "{{size}} x {{size}} px"
+    },
+    "banner": {
+      "title": "Bannière",
+      "alt": "Le logo basic en lettres éclairées sur un mur texturé"
+    }
+  },
+  "admin": {
+    "example": "Exemple",
+    "layout": {
+      "title": "Mise en page d’administration",
+      "when": "Pour chaque page de l’application d’administration : barre latérale avec les zones, en-tête avec fil d’Ariane et actions, et la page sous son titre.",
+      "brand": "basic",
+      "signOut": "Se déconnecter",
+      "text": "Le contenu de la page se trouve ici, sous son titre ; sa largeur suit le mode de mise en page de la page.",
+      "themes": "L’exemple suit le thème et le mode de cette page ; les variantes ci-dessous montrent le clair et le sombre côte à côte.",
+      "nav": {
+        "styleguide": "Guide de style",
+        "start": "Page d’accueil",
+        "contact": "Contact"
+      },
+      "notes": {
+        "landmarks": "Dans l’application d’administration, la mise en page a un lien d’évitement, un repère de navigation, un en-tête et une zone principale avec le h1 de la page. Intégrée ici, elle omet le lien d’évitement et la zone principale et utilise un h4, car cette page a les siens.",
+        "collapse": "À partir de 1024 px, le bouton de la barre latérale la réduit aux icônes ; les libellés restent les noms accessibles. Survoler ou mettre le focus sur une icône affiche son nom et son compteur, et l’activer ouvre un menu volant avec les entrées de la section. L’application mémorise l’état, cet exemple non.",
+        "drawer": "En dessous de 1024 px, un bouton de menu ouvre la même navigation dans un tiroir modal : le focus reste à l’intérieur, Échap le ferme et le focus revient au bouton."
+      },
+      "modes": {
+        "choose": "Mode de mise en page de l'exemple",
+        "title": "Modes de mise en page",
+        "caption": "Modes de mise en page du cadre d'administration",
+        "mode": "Mode",
+        "width": "Largeur",
+        "pages": "Pages",
+        "ruler": "La zone de contenu de la page : aussi large que le mode le permet.",
+        "names": {
+          "reading": "Lecture",
+          "form": "Formulaire",
+          "workspace": "Espace de travail"
+        },
+        "widths": {
+          "reading": "Toute la largeur de la colonne d’administration.",
+          "form": "Deux colonnes et 960 px au plus.",
+          "workspace": "Toute la colonne : la place disponible jusqu'à 2048 px, centrée, jamais à plus de 256 px de la navigation."
+        },
+        "uses": {
+          "reading": "Le détail d'une demande de contact ; l'avis à la place d'une page que le compte ne peut pas voir.",
+          "form": "Paramètres, exploitant et profil.",
+          "workspace": "Tableau de bord, demandes de contact et utilisateurs."
+        }
+      }
+    },
+    "tableHeader": {
+      "title": "En-tête de tableau",
+      "when": "Pour les listes d’enregistrements comme les demandes de contact : colonnes triables, et la première colonne mène à l’enregistrement.",
+      "caption": "Demandes de contact",
+      "name": "Nom",
+      "subject": "Objet",
+      "received": "Reçue",
+      "subjectA": "Question sur l’offre",
+      "subjectB": "Demande de devis",
+      "note": "Les cellules d’en-tête sont des th avec scope=\"col\" ; une colonne triable a un bouton dans sa cellule et aria-sort sur la cellule. Le nom dans la première colonne est le lien, ainsi chaque ligne est atteinte avec Tab.",
+      "cue": "Sur un écran étroit, le tableau défile latéralement."
+    },
+    "formRow": {
+      "title": "Ligne de formulaire",
+      "when": "Pour chaque champ des formulaires d’administration : libellé au-dessus du champ, aide et erreur en dessous.",
+      "name": "Nom du site",
+      "hint": "Affiché dans l’en-tête et dans le titre de chaque page.",
+      "days": "Conservation en jours",
+      "error": "Saisissez un nombre entier d’au moins 1.",
+      "note": "Libellé, aide et erreur sont liés au champ par for et aria-describedby ; une erreur pose aria-invalid et s’affiche en texte avec une icône, pas seulement comme une bordure rouge."
+    },
+    "palette": {
+      "title": "Palette de commandes",
+      "when": "Rechercher des pages, des paramètres et des fiches dans la barre supérieure.",
+      "note": "Le focus reste dans le champ de recherche pendant la navigation."
+    },
+    "sidebarEntry": {
+      "moduleOn": "Module actif",
+      "manageModule": "Gérer le module",
+      "requiresMail": "nécessite E-mail",
+      "title": "Entrée de la barre latérale",
+      "when": "Pour les zones de l’administration dans la barre latérale de la mise en page.",
+      "label": "Entrées de la barre latérale",
+      "current": "Tableau de bord",
+      "other": "Demandes de contact",
+      "compact": "Commentaires",
+      "contact": "Contact",
+      "content": "Contenu",
+      "pages": "Pages",
+      "posts": "Articles",
+      "countNew": "nouvelles : {{count}}",
+      "settings": "Paramètres",
+      "legal": "Mentions légales et confidentialité",
+      "security": "Sécurité",
+      "regionFull": "Exemple de la barre latérale complète",
+      "regionRail": "Exemple du rail",
+      "note": "L’exemple est le composant de navigation lui-même, en barre latérale complète et en barre réduite. Une section est un bouton qui ouvre ses entrées, ou un lien. La page actuelle porte aria-current=\"page\", un fond plein et une barre. Un compteur est un nombre avec son mot dans la description (une pastille sur la barre réduite).",
+      "all": "Tous les paramètres",
+      "website": "Site web",
+      "design": "Apparence",
+      "protection": "Protection des formulaires"
+    },
+    "states": {
+      "title": "États d’invitation",
+      "when": "Pour l’état d’un compte du personnel et de sa dernière invitation dans la liste des utilisateurs.",
+      "pending": "En attente",
+      "expired": "Invitation expirée",
+      "revoked": "Invitation révoquée",
+      "invalidated": "Invitation invalidée",
+      "deliveryFailed": "Échec de l’envoi",
+      "active": "Actif",
+      "deactivated": "Désactivé",
+      "note": "Chaque état est un mot dans un badge ; le ton et son icône ne font que le répéter, ainsi l’état ne dépend jamais de la couleur."
+    },
+    "profiles": {
+      "title": "Choix du profil",
+      "when": "Dans la boîte d’invitation et la boîte des profils : un ou plusieurs profils pour un compte du personnel.",
+      "legend": "Profils",
+      "admin": "Administration",
+      "editorial": "Rédaction",
+      "contact": "Service contact",
+      "warning": "Attention : les administrateurs gèrent tous les comptes, paramètres et données. Ne choisissez ce profil que délibérément.",
+      "note": "Une case à cocher par profil dans un groupe de champs avec légende ; l’application ne présélectionne rien, l’exemple montre un choix. Le profil Administration porte son avertissement comme aide."
+    },
+    "blocked": {
+      "title": "Action bloquée avec justification",
+      "when": "Quand une action n’est pas possible pour le moment, par exemple désactiver le dernier administrateur.",
+      "action": "Désactiver",
+      "reason": "Au moins un administrateur actif doit rester, ce compte ne peut donc pas être désactivé.",
+      "note": "L’action reste visible mais désactivée ; la raison est un simple texte à côté, pas une infobulle, elle se lit donc sans survol et sans focus sur un bouton désactivé."
+    },
+    "forbidden": {
+      "title": "Page d’avis 403",
+      "when": "À la place d’une page ou d’un enregistrement que le compte ne peut pas voir.",
+      "heading": "Accès refusé",
+      "text": "Votre compte ne peut pas ouvrir cette zone ni ce contenu. Si vous pensez que c’est une erreur, contactez un administrateur.",
+      "back": "Retour au tableau de bord",
+      "note": "L’avis ne montre que l’explication et un lien de retour : aucune donnée ni aucun espace réservé de la page refusée, dont la requête n’est jamais envoyée."
+    },
+    "hint": {
+      "title": "Aide ponctuelle",
+      "when": "Pour une explication facultative initialement repliée derrière un bouton d’information.",
+      "note": "Cliquez sur le bouton d’information pour ouvrir l’aide. Cliquez à nouveau ou masquez-la pour la fermer. Son état est conservé par compte ; les états actuels et erreurs restent visibles.",
+      "text": "Une aide facultative commence repliée. Ouvrez-la si vous avez besoin de l’explication."
+    },
+    "media-detail": {
+      "title": "Détail du média",
+      "when": "Pour un état d’aperçu compact et des explications facultatives sous la liste des utilisations.",
+      "note": "Exemple statique avec les styles du détail du média, son état et ses aides ; sans requête API.",
+      "demo": {
+        "details": "Détails de l’image",
+        "protectedPreview": "Non publié",
+        "usedIn": "Utilisée dans",
+        "unused": "Cette image n’est pas utilisée",
+        "previewAccess": "Accès à l’aperçu",
+        "previewAccessHelp": "L’original reste privé. Seul un aperçu explicitement publié est accessible au public.",
+        "about": "À propos de {{topic}}",
+        "regeneration": {
+          "heading": "Régénération des aperçus",
+          "help": "Utiliser l’original conservé. Les aperçus existants restent disponibles ; l’autorisation publique reste inchangée."
+        }
+      }
+    },
+    "visibility-period": {
+      "title": "Période de visibilité",
+      "when": "Définir une période de visibilité facultative pour un contenu ou un bloc. Exemples : replié, défini et invalide.",
+      "note": "Définir la période place le focus sur le premier champ. Supprimer la période vide les deux champs et rétablit le focus. Les erreurs sont liées à leur champ."
+    },
+    "sidePanel": {
+      "title": "Panneau latéral",
+      "when": "Gardez la navigation, un aperçu ou des détails à côté d’un long espace de travail. Pendant le défilement de la liste, le panneau reste visible grâce au décalage fixe sous l’en-tête de la page ou dans la zone de défilement propre à la boîte de dialogue. L’écran Structure présente les variantes à hauteur limitée.",
+      "page": "Espace de travail de la page",
+      "dialog": "Dans une boîte de dialogue",
+      "narrow": "Disposition étroite",
+      "structure": "Structure",
+      "details": "Détails de la page : Services",
+      "start": "Page d’accueil",
+      "services": "Services",
+      "contact": "Contact",
+      "narrowCaption": "Le panneau suit la liste dans le flux normal de la page ; aucun élément n’est épinglé.",
+      "published": "Publié",
+      "draft": "Brouillon",
+      "name": "Titre",
+      "address": "Adresse",
+      "status": "Statut",
+      "servicesPath": "/services",
+      "open": "Ouvrir",
+      "edit": "Modifier",
+      "close": "Fermer"
+    }
+  },
+  "pages": {
+    "overview": {
+      "title": "Guide de style",
+      "lead": "Le système de design du starter en six couches, des principes aux applications. Chaque couche a sa page ; le sélecteur de thème de l'en-tête change le thème de toutes."
+    },
+    "principles": {
+      "title": "Principes",
+      "lead": "L'attitude derrière chaque décision : les sept règles de design/principles.md et la liste de contrôle que passe chaque modification de l'interface."
+    },
+    "basics": {
+      "title": "Bases",
+      "lead": "Les fondations de design/tokens.json : couleur et thèmes, marque, texte, espacement, forme, mouvement, points de rupture et icônes. Un projet change les valeurs dans ce seul fichier."
+    },
+    "components": {
+      "title": "Composants",
+      "lead": "Des briques sans logique métier, en cinq groupes ; les contrôles de formulaire ont leur propre page. Chacune montre ses états en clair et en sombre, avec des notes sur le clavier et le lecteur d'écran."
+    },
+    "actions": {
+      "title": "Actions",
+      "lead": "Boutons, bouton icône, groupe de boutons et liens : tout ce qu'on presse ou qu'on suit."
+    },
+    "forms": {
+      "radioLayout": {
+        "title": "Disposition des boutons radio",
+        "when": "Disposez les choix en colonne ou sur une ligne avec retour automatique."
+      },
+      "title": "Formulaires",
+      "lead": "Les contrôles de formulaire sur leur propre page : champs, choix et champ de recherche, chacun avec son libellé, son aide, son erreur et ses états."
+    },
+    "navigation": {
+      "title": "Navigation",
+      "lead": "Les chemins à travers le site : navigation, fil d'Ariane, pagination, onglets, accordéon, les menus de langue et d'apparence et le lien d'évitement."
+    },
+    "feedback": {
+      "title": "Retours",
+      "lead": "Ce que le site répond : alertes, chargement, états vides et d'erreur, l'avis de limite de requêtes et la notification."
+    },
+    "overlays": {
+      "title": "Superpositions",
+      "lead": "Des couches au-dessus de la page : dialogue, tiroir, infobulle et le menu d'un bouton de menu."
+    },
+    "data": {
+      "title": "Données",
+      "lead": "Contenus et valeurs : cartes, listes, le tableau, badges et puces, formats, texte enrichi et le lien de contact masqué."
+    },
+    "templates": {
+      "title": "Modèles",
+      "lead": "Des structures de page sans logique métier : le cadre de page, la coque publique, le hero et les sections, le cadre d'administration et ses modes, la coque de connexion et la mise en page des e-mails."
+    },
+    "features": {
+      "title": "Fonctionnalités",
+      "lead": "Des unités métier avec état et accès à l'API, chacune dans son dossier sous libs/core : ce qu'elles font, où elles tournent, quels e-mails elles envoient."
+    },
+    "applications": {
+      "title": "Applications",
+      "lead": "Ce que le starter assemble à partir des couches : le site, l'administration et le canal e-mail, et l'espace client qui vient ensuite."
+    },
+    "email": {
+      "title": "E-mail",
+      "lead": "Consultez les vrais modèles du serveur dans chaque langue prise en charge, avec la version HTML et la version en texte brut de chaque e-mail. Sur grand écran, les deux versions sont côte à côte ; sur petit écran, l’une sous l’autre."
+    },
+    "cms": {
+      "title": "Composants CMS",
+      "lead": "Choisissez un type de bloc pour voir un exemple de son affichage sur le site."
+    },
+    "formatting": {
+      "title": "Markdown",
+      "lead": "Chaque exemple présente le rendu Markdown et son texte source."
+    },
+    "media": {
+      "title": "Médias",
+      "lead": "Les images et leur visionneuse."
+    },
+    "buildOuts": {
+      "title": "Build-outs",
+      "lead": "Un build-out est votre projet fondé sur ce starter. Essayez ses points d’extension et découvrez où placer vos modifications. Ce guide de style est réservé au personnel connecté. Un build-out peut rendre son propre guide public au moyen de routes dans libs/project/pages/routes.ts."
+    }
+  },
+  "overview": {
+    "layers": "Les couches et leurs pages",
+    "direction": {
+      "title": "Sens des dépendances",
+      "text": "Une couche n'importe que des couches qui la suivent, et les principes les guident toutes. ESLint impose deux des limites : les bibliothèques core n'importent jamais les bibliothèques du projet, et les deux applications ne s'importent jamais l'une l'autre."
+    }
+  },
+  "components": {
+    "groups": "Groupes de composants"
+  },
+  "principles": {
+    "rules": {
+      "title": "Les sept principes",
+      "when": "Lisez-les avant de concevoir une page ou un composant ; toutes les autres règles du guide en découlent.",
+      "items": {
+        "scale": {
+          "title": "La hiérarchie par la taille",
+          "text": "La taille montre l'importance. Chaque taille de texte vient de l'échelle typographique ; graisse et couleur soutiennent la taille, elles ne la remplacent jamais."
+        },
+        "space": {
+          "title": "L'espace avant les lignes",
+          "text": "L'espace sépare les sections, pas une ligne. Un contour de 1 px n'est permis qu'autour d'un en-tête, d'une carte, d'un tableau ou d'un champ."
+        },
+        "statement": {
+          "title": "Un message par section",
+          "text": "Une section exprime une idée ; son titre compte au plus 12 mots. Seul le corps des articles de blog et des actualités utilise layout.readingWidth (72 caractères). Dans l’administration et le guide de style, le texte remplit son bloc avant de revenir à la ligne."
+        },
+        "color": {
+          "title": "La couleur est un rôle, pas une décoration",
+          "text": "Primary marque l'action, tertiary l'accent, les couleurs d'état un état ; tout le reste est neutre. Un état s'écrit toujours aussi en texte ou en icône."
+        },
+        "motion": {
+          "title": "Le mouvement a un but",
+          "text": "Le message d'accueil apparaît une fois avec un dévoilement des lettres de 500 ms ; les changements d'état durent 200 ms au plus. Le mouvement continu illustre une idée dans une scène publique bx-motion, avec un bouton pause et un arrêt hors écran. L’administration et les e-mails restent immobiles. Le mouvement réduit montre l’image fixe complète."
+        },
+        "access": {
+          "title": "L'accessibilité fait partie de la définition",
+          "text": "Un composant est fini quand il respecte WCAG AA : contraste en clair et en sombre, anneau de focus visible, usage complet au clavier, repères et aria-current."
+        },
+        "schemes": {
+          "title": "Le clair et le sombre sont tous deux conçus",
+          "text": "Chaque mode a ses propres tons ; le sombre n'est pas le clair inversé. Les deux passent les mêmes paires de contraste et figurent dans chaque exemple."
+        }
+      }
+    },
+    "checklist": {
+      "title": "Liste de contrôle de l'interface",
+      "when": "Vérifiez chaque modification de l'interface avec cette liste à 390, 1024 et 1440 px, en clair et en sombre, avant la fusion.",
+      "items": {
+        "edge": "En-tête, contenu et pied partagent un même bord (le cadre de page) ; aucun composant ne fixe sa propre largeur ni sa propre marge de page.",
+        "sticky": "Les éléments collants gardent un écart visible sous l'en-tête collant et ne le touchent ni ne le couvrent jamais.",
+        "documentNav": "La navigation d'un document (pages légales, aide) est à gauche, juste à côté du texte.",
+        "close": "Ce qui va ensemble reste proche ; les colonnes ne sont jamais repoussées vers les bords d'un grand écran.",
+        "urls": "Les adresses sont dans la langue de la page (/de/impressum, pas /de/legal-notice).",
+        "phone": "À 390 px : pas de défilement horizontal, menus et sommaires repliés, le texte principal commence sur le premier écran.",
+        "labels": "Chaque entrée de navigation montre son libellé là où on en a besoin (libellés du tiroir, infobulle sur une barre d'icônes seules).",
+        "values": "Les valeurs montrées aux personnes sont des libellés traduits, jamais des valeurs d'énumération ni des codes ISO.",
+        "notes": "Les notes décrivent l'état réel (pas de « nécessite JavaScript » pendant que JavaScript tourne).",
+        "passwords": "Les formulaires de connexion et de mot de passe fonctionnent avec les gestionnaires de mots de passe (vrais noms de champ, saisie automatique, honeypot après les identifiants).",
+        "wide": "Les grands écrans gardent la largeur du contenu ; la 4K s'agrandit proportionnellement au lieu de laisser une bande vide.",
+        "examples": "Les exemples du guide s'affichent à la largeur qu'ils montrent ; rien ne se chevauche.",
+        "hints": "Dans l’administration et le guide de style, le texte remplit son bloc avant de revenir à la ligne ; les largeurs des pages et formulaires restent limitées. Une aide commence repliée derrière son bouton d’information et s’ouvre au clic ; son état est restauré par compte.",
+        "motion": "Le mouvement continu existe uniquement dans les scènes publiques bx-motion : contenu fixe complet, un seul signe de pause pour la page, pause au clavier pour la page. Mouvement réduit, couleurs forcées et impression montrent l’image fixe ; les scènes hors écran et les onglets masqués sont en pause. Vérifiez expectMotionContract(page)."
+      }
+    }
+  },
+  "breakpoints": {
+    "caption": "Points de rupture",
+    "name": "Nom",
+    "from": "À partir de",
+    "changes": "Ce qui change",
+    "uses": {
+      "sm": "Grands téléphones : les listes de petits éléments, comme les icônes, gagnent une deuxième colonne.",
+      "md": "Tablettes en portrait : tuiles et cartes se placent côte à côte.",
+      "lg": "Tablettes en paysage : la navigation du guide et la barre de l'administration apparaissent.",
+      "xl": "Ordinateur : la barre latérale complète de l'administration et le sommaire des pages légales.",
+      "2xl": "La colonne de contenu passe à sa grande largeur.",
+      "3xl": "La taille de base du texte commence à grandir, pour qu'un écran 4K à 100 % paraisse proportionné, pas vide."
+    },
+    "frameCaption": "Jetons du cadre",
+    "token": "Jeton",
+    "value": "Valeur",
+    "meaning": "Signification",
+    "measures": {
+      "headerHeight": "Hauteur de l'en-tête collant ; un saut vers une ancre garde cette distance.",
+      "logoHeight": "Hauteur du logo dans l'en-tête ; la largeur suit le dessin, l'en-tête garde sa hauteur.",
+      "gutter": "Espace à gauche et à droite du contenu ; il grandit avec la fenêtre du minimum au maximum.",
+      "contentMaxWidth": "Largeur de la colonne de contenu de l'en-tête, de la page et du pied.",
+      "contentMaxWidthLarge": "Largeur de la colonne de contenu à partir du point de rupture 2xl.",
+      "readingMeasure": "Ligne la plus longue du texte courant, en caractères, depuis le bord du contenu.",
+      "scale": "Largeurs de fenêtre sur lesquelles la taille de base grandit, et sa taille maximale."
+    }
+  },
+  "pageFrame": {
+    "title": "Cadre de page",
+    "when": "Chaque page du site est dans ce cadre : choisissez une colonne pour votre contenu, ne fixez jamais votre propre largeur ou marge de page.",
+    "columns": {
+      "full": "D'un bord à l'autre : bannières et bandes.",
+      "content": "En-tête, page et pied : les mêmes bords sur chaque page.",
+      "reading": "Texte courant depuis le bord du contenu, au plus la mesure de lecture."
+    },
+    "example": "L'exemple est le cadre lui-même à la largeur de cette colonne : l'espace à gauche et à droite des bandes est sa vraie marge.",
+    "notes": {
+      "edges": "Le cadre n'ajoute aucun repère ni rien qu'un lecteur d'écran annonce : en-tête, contenu principal et pied restent les repères de la page.",
+      "columns": "Une colonne ne change que la largeur, jamais l'ordre : le contenu est lu dans l'ordre de la page.",
+      "wide": "Agrandie à 400 %, la page est une seule colonne avec la plus petite marge et ne défile pas sur le côté."
+    }
+  },
+  "features": {
+    "list": {
+      "title": "Fonctionnalités du starter",
+      "when": "Regardez ici avant de construire une fonctionnalité : ce qui existe, quelle application l'utilise et quels e-mails elle envoie.",
+      "caption": "Fonctionnalités avec application et e-mails",
+      "feature": "Fonctionnalité",
+      "purpose": "Ce qu'elle fait",
+      "app": "Application",
+      "mails": "E-mails",
+      "folder": "Dossier sous libs/core/features"
+    },
+    "apps": {
+      "website": "Site",
+      "admin": "Administration"
+    },
+    "items": {
+      "contact": {
+        "name": "Contact",
+        "purpose": "Le formulaire de contact protégé contre le spam ; le message part par e-mail à l'exploitant.",
+        "mails": "Notification à l'exploitant, confirmation à l'expéditeur"
+      },
+      "greeting": {
+        "name": "Accueil",
+        "purpose": "Le message de bienvenue de la page d'accueil avec un nom que le visiteur choisit.",
+        "mails": "Aucun"
+      },
+      "signIn": {
+        "name": "Connexion",
+        "purpose": "Connexion, mot de passe oublié et nouveau, invitation et changement de mot de passe des comptes du personnel.",
+        "mails": "Invitation, réinitialisation du mot de passe"
+      },
+      "profile": {
+        "name": "Profil",
+        "purpose": "Nom, adresse e-mail et mot de passe de son propre compte du personnel.",
+        "mails": "Aucun"
+      },
+      "dashboard": {
+        "name": "Tableau de bord",
+        "purpose": "La page d'accueil de l'administration : état du site, nouvelles demandes de contact et raccourcis.",
+        "mails": "Aucun"
+      },
+      "contactRequests": {
+        "name": "Demandes de contact",
+        "purpose": "Demandes de contact du formulaire du site et leurs détails.",
+        "mails": "Aucun"
+      },
+      "operator": {
+        "name": "Exploitant",
+        "purpose": "Les données de l'exploitant pour les mentions légales et les coordonnées du site.",
+        "mails": "Aucun"
+      },
+      "settings": {
+        "name": "Paramètres",
+        "purpose": "Identité, sécurité et contenu du site, comme son nom et son thème.",
+        "mails": "Aucun"
+      },
+      "users": {
+        "name": "Utilisateurs",
+        "purpose": "Comptes du personnel : invitations, profils et désactivation.",
+        "mails": "Aucun ; l'invitation relève de la connexion"
+      },
+      "media": {
+        "name": "Médiathèque",
+        "purpose": "Utilisez cette boîte de dialogue dans les formulaires pour rechercher, importer et sélectionner une image prête.",
+        "mails": "Aucun"
+      },
+      "customers": {
+        "name": "Clients",
+        "purpose": "Listes, détails, invitations et corbeille des clients ; le module se règle dans Identité.",
+        "mails": "Invitations et notifications facultatives de réactivation."
+      },
+      "comments": {
+        "name": "Commentaires",
+        "purpose": "Discussions approuvées sous les articles et réponses des invités en attente de modération.",
+        "mails": "Nouveau commentaire"
+      },
+      "commentModeration": {
+        "purpose": "Modérer et répondre avec les outils de liste partagés ; gérer les commentaires dans les réglages de contenu et l’éditeur.",
+        "mails": "Nouveau commentaire",
+        "name": "Modération des commentaires"
+      }
+    },
+    "newsletter": {
+      "title": "Inscription à la newsletter",
+      "when": "Sur les pages d’accueil et de contact lorsque l’envoi est disponible. Les exemples clairs et sombres montrent les deux largeurs."
+    },
+    "publishDialog": {
+      "title": "Publier avec des images",
+      "when": "Utilisez la confirmation commune pour publier ou planifier du contenu avec des images non publiées.",
+      "ready": "Prêt",
+      "needsFix": "Correction nécessaire",
+      "forbidden": "Sans autorisation"
+    },
+    "mediaUploads": {
+      "title": "Téléversements",
+      "when": "Les téléversements continuent pendant la navigation. Examinez les doublons avant de choisir Ignorer ou Conserver les deux."
+    },
+    "campaignRecipients": {
+      "title": "Aperçu des destinataires",
+      "when": "Consultez les destinataires autorisés et les preuves distinctes d’envoi et de livraison. Les exemples utilisent des données fictives locales ; réessayer n’envoie rien.",
+      "name": "Actualités du quartier — novembre",
+      "longName": "Actualités pour les bénévoles et associations de quartier — nouvelles de novembre 2026",
+      "outbox": "Boîte d’envoi · noms et adresses complets",
+      "anonymous": "Campagne · anonyme, sans recherche",
+      "loading": "Chargement",
+      "empty": "Campagne vide",
+      "error": "Erreur de chargement · réessayer",
+      "long": "Noms, adresses et motifs longs",
+      "erased": "Destinataires effacés et internes",
+      "confirmation": "Confirmation · campagne entière"
+    },
+    "contentSection": {
+      "title": "Section de contenu",
+      "when": "Composez une page à partir de contenus nommés. L’éditeur de blocs apparaît uniquement dans une section ouverte ; l’avertissement des contenus partagés modifiés reste visible.",
+      "states": {
+        "closed": "Fermée",
+        "open": "Ouverte",
+        "shared": "Partagée",
+        "changed": "Modifiée"
+      },
+      "name": "Présentation des services",
+      "body": "Décrivez les services proposés à vos visiteurs.",
+      "thisPage": "Accueil",
+      "otherPage": "Services",
+      "reset": "Réinitialiser l’exemple"
+    },
+    "contentPicker": {
+      "title": "Sélecteur de contenu",
+      "when": "Choisissez un contenu existant ou une copie indépendante. Cet exemple utilise un catalogue contrôlé en lecture seule avec deux pages de résultats."
+    },
+    "pageList": {
+      "parts": {
+        "languages": "État par langue",
+        "create": "Nouvelle page",
+        "selection": "Sélection et action groupée",
+        "result": "Résultat de l’action groupée"
+      },
+      "title": "Éléments des listes éditoriales",
+      "when": "Réutilisez la barre de sélection et le résultat pour les listes éditoriales paginées. Pages et Structure partagent le dialogue de création et les confirmations des actions.",
+      "states": "Regroupez les codes de langue par état ; les brouillons utilisent warning. Chaque code indique sa langue."
+    },
+    "contentsWorkspace": {
+      "title": "Espace des contenus",
+      "when": "Actions partagées des listes, états par langue, sélection et résultats ; éditeur de contenu partagé et section fermée dans la corbeille."
+    },
+    "comment": {
+      "title": "Commentaire",
+      "when": "Pour un commentaire approuvé, avec le badge Équipe réservé au personnel."
+    },
+    "comments": {
+      "title": "Commentaires",
+      "when": "Sous un article : discussions approuvées, réponses des invités et états ouvert, vide, fermé, connexion et erreur."
+    },
+    "saveRecovery": {
+      "title": "Résultat de l’enregistrement inconnu",
+      "when": "Utilisez cet avis dans chaque éditeur d’administration si la réponse à l’enregistrement n’arrive pas à temps. Conservez le brouillon et la confirmation avant de quitter, libérez les commandes et proposez de réessayer ou de recharger. Recharger remplace le brouillon ; ne réessayez jamais automatiquement."
+    }
+  },
+  "applications": {
+    "label": "Applications du starter",
+    "website": {
+      "title": "Site",
+      "text": "Le site public : des pages rendues sur le serveur en sept langues, en clair et en sombre, le formulaire de contact et ce guide de style.",
+      "link": "Ouvrir la page d'accueil"
+    },
+    "admin": {
+      "title": "Administration",
+      "text": "L'espace du personnel, avec connexion et compte : tableau de bord, demandes de contact, exploitant, paramètres et utilisateurs. Rien n'en est visible avant la connexion.",
+      "link": "Ouvrir la connexion"
+    },
+    "email": {
+      "title": "Canal e-mail",
+      "text": "Les e-mails des fonctionnalités, rendus avec Twig dans le backend à partir des jetons e-mail et envoyés avec les rôles d'expéditeur de l'exploitant.",
+      "link": "Voir la mise en page des e-mails"
+    },
+    "customer": {
+      "title": "Espace client",
+      "badge": "Prévu",
+      "text": "Prochaine étape : un compte minimal pour les visiteurs du site, dans le cadre du site. Aucun code n'existe encore.",
+      "scope": {
+        "register": "S'inscrire avec confirmation par e-mail (double opt-in), se connecter et se déconnecter.",
+        "password": "Mot de passe oublié et changement de mot de passe.",
+        "profile": "Son propre profil : nom et adresse e-mail.",
+        "privacy": "Supprimer le compte et exporter ses données (RGPD)."
+      },
+      "limit": "Le starter reste un site sans boutique : pas de catalogue, pas de commandes, pas de paiements. Tout ce qui dépasse ce compte est hors du périmètre de v1.0.0."
+    }
+  },
+  "library": {
+    "title": "Bibliothèque de composants",
+    "when": "Pour trouver un composant, la page qui le montre et savoir si le site ou l’administration l’utilise déjà.",
+    "note": "Générée à partir des imports par yarn tokens:build (frontend/tools/component-library.mjs), afin que le tableau ne puisse pas devenir obsolète : un composant est utilisé quand le point d’entrée d’une application l’atteint ; le guide de style lui-même ne compte pas.",
+    "caption": "Chaque composant de libs/core/components avec son groupe et son utilisation",
+    "component": "Composant",
+    "group": "Groupe",
+    "usedIn": "Utilisé dans",
+    "noGroup": "Montré sur aucune page",
+    "apps": {
+      "both": "Site et administration",
+      "website": "Site",
+      "admin": "Administration",
+      "none": "Guide de style seulement"
+    },
+    "noteMore": "Le groupe est la page qui montre le composant ; un composant qu’aucune page ne montre en propre prend le groupe d’un composant construit sur lui."
+  },
+  "mails": {
+    "contact": {
+      "title": "Contact : ses e-mails",
+      "when": "Utilisez-les comme modèle des e-mails qu'un formulaire public déclenche : une notification complète pour l'exploitant et une confirmation courte et neutre pour la personne qui écrit."
+    },
+    "signIn": {
+      "title": "Connexion : ses e-mails",
+      "when": "Utilisez-les comme modèle d'un e-mail avec un lien à usage unique : un bouton, le lien en texte en dessous et quoi faire si l'e-mail n'était pas attendu."
+    },
+    "to": "À",
+    "subject": "Objet",
+    "show": "Afficher l'e-mail",
+    "frame": "Aperçu de la partie HTML de l'e-mail",
+    "text": "Partie texte",
+    "items": {
+      "contact-operator": {
+        "name": "Notification d'une demande de contact",
+        "to": "Les destinataires des demandes de contact des données de l'exploitant ; Reply-To est la personne qui écrit"
+      },
+      "contact-confirmation": {
+        "name": "Confirmation pour la personne qui écrit",
+        "to": "La personne qui écrit, seulement tant que les confirmations sont activées"
+      },
+      "invitation": {
+        "name": "Invitation",
+        "to": "La personne invitée de l'équipe"
+      },
+      "password-reset": {
+        "name": "Réinitialisation du mot de passe",
+        "to": "La personne titulaire du compte"
+      },
+      "password-reset-notice": {
+        "name": "Avis de réinitialisation du mot de passe",
+        "to": "La personne titulaire du compte"
+      },
+      "password-changed": {
+        "name": "Mot de passe modifié",
+        "to": "La personne qui a modifié son mot de passe"
+      },
+      "contact-reply": {
+        "name": "Réponse à une demande de contact (avec citation)",
+        "to": "La personne qui a envoyé la demande de contact"
+      },
+      "newsletter_confirm": {
+        "name": "Confirmation de la newsletter",
+        "to": "La personne qui s'est inscrite à la newsletter"
+      },
+      "contact-assignment": {
+        "name": "Demande de contact attribuée"
+      },
+      "password-reset-requests": {
+        "name": "Demandes répétées de réinitialisation du mot de passe"
+      },
+      "password-reset-requests-customer": {
+        "name": "Demandes répétées de réinitialisation du mot de passe (client)"
+      },
+      "mail-account-test": {
+        "name": "Test du compte de messagerie"
+      },
+      "newsletter": {
+        "name": "Campagne de newsletter"
+      },
+      "comment-notification": {
+        "name": "Nouveau commentaire",
+        "description": "Un nouveau commentaire attend une modération."
+      }
+    },
+    "notes": {
+      "rendered": "L’aperçu utilise le modèle Twig de production et les données publiques de l’exploitant.",
+      "isolated": "La partie HTML s'affiche dans un cadre au sandbox vide : aucun script ne s'exécute et aucun lien ne s'ouvre.",
+      "madeUp": "Les données du visiteur et les liens sur example.invalid sont fictifs."
+    }
+  },
+  "quotes": {
+    "emailLink": "Voir une réponse de contact citée complète dans l’aperçu réel HTML et texte.",
+    "exampleHtml": "<p>Merci pour votre message. Je vous répondrai demain.</p><blockquote><p>Pourriez-vous envoyer la proposition révisée d’ici vendredi ?</p></blockquote><p>Bien à vous,<br />Alex</p>"
+  },
+  "blocks": {
+    "title": "Blocs de page",
+    "when": "Les blocs servent à construire une page gérée : les rédacteurs choisissent le type et remplissent le contenu, jamais la mise en page. Chaque type est un composant du système de design du même nom.",
+    "previewWidth": "Largeur de l'aperçu en pixels",
+    "notes": {
+      "catalog": "Sept types : texte, image, galerie, texte avec image, citation, appel à l'action et vidéo. Un projet ajoute ses propres types avec le préfixe x-.",
+      "language": "L'ordre et la structure sont les mêmes dans toutes les langues ; les textes sont par langue, et un bloc peut être masqué dans certaines langues.",
+      "embed": "Une vidéo n'est acceptée que de YouTube (nocookie) ou Vimeo, comme adresse du lecteur ; le cadre est isolé et son origine doit figurer dans CSP_FRAME_SRC.",
+      "preview": "Le cadre d'aperçu de l'éditeur de blocs dispose les blocs pour sa propre largeur, 390, 1024 ou 1440 px, quelle que soit la fenêtre, et défile latéralement quand la fenêtre est plus étroite.",
+      "project": "Le dernier bloc, x-demo, est l'exemple d'un type de projet : backend/src/Project/Content/DemoBlock.php et frontend/libs/project/blocks/demo-block.ts. Copiez-le pour le premier type d'un projet et supprimez-le quand le projet a les siens."
+    },
+    "sample": {
+      "heading": "Un titre court",
+      "text": "Les blocs gardent une page cohérente : le texte, l'image et les actions viennent du même système de design.",
+      "caption": "Une légende pour l'image",
+      "quote": "Un bon design, c'est aussi peu de design que possible.",
+      "author": "Dieter Rams",
+      "label": "Nous contacter"
+    },
+    "width": {
+      "title": "Largeur d’un bloc",
+      "when": "Les images et les cartes peuvent occuper la colonne large de la page. Le texte qui porte leur titre prend la même largeur, le reste demeure dans la colonne de lecture."
+    }
+  },
+  "blockExamples": {
+    "title": "Exemples de blocs",
+    "when": "Choisissez un type de bloc pour voir un exemple de son affichage sur le site."
+  },
+  "formatting": {
+    "title": "Markdown",
+    "when": "Chaque exemple présente le rendu Markdown et son texte source.",
+    "exampleWhen": "Copiez le texte source dans l’éditeur Markdown.",
+    "examples": {
+      "headings": "Titres",
+      "paragraphs": "Paragraphe et saut de ligne",
+      "emphasis": "Mise en forme du texte",
+      "links": "Liens",
+      "image": "Image",
+      "unordered": "Liste à puces",
+      "ordered": "Liste numérotée",
+      "tasks": "Liste de tâches",
+      "quote": "Citation",
+      "code": "Code",
+      "table": "Tableau",
+      "rule": "Séparateur",
+      "escaping": "Échappement"
+    },
+    "samples": {
+      "headings": {
+        "source": "# Titre 1\n\n## Titre 2\n\n### Titre 3\n\n#### Titre 4\n\n##### Titre 5\n\n###### Titre 6",
+        "html": "<h1>Titre 1</h1>\n<h2>Titre 2</h2>\n<h3>Titre 3</h3>\n<h4>Titre 4</h4>\n<h5>Titre 5</h5>\n<h6>Titre 6</h6>\n"
+      },
+      "paragraphs": {
+        "source": "Un paragraphe est du texte courant. Une ligne vide commence un nouveau paragraphe.\n\nCette ligne se termine par une barre oblique inverse\\\net produit un saut de ligne dans le même paragraphe.",
+        "html": "<p>Un paragraphe est du texte courant. Une ligne vide commence un nouveau paragraphe.</p>\n<p>Cette ligne se termine par une barre oblique inverse<br />\net produit un saut de ligne dans le même paragraphe.</p>\n"
+      },
+      "emphasis": {
+        "source": "Le texte peut être **gras**, *italique*, ***gras et italique*** ou ~~barré~~.",
+        "html": "<p>Le texte peut être <strong>gras</strong>, <em>italique</em>, <em><strong>gras et italique</strong></em> ou <del>barré</del>.</p>\n"
+      },
+      "links": {
+        "source": "Un [lien avec un texte](https://example.com), un [lien avec un titre](https://example.com \"Titre du lien\") et un lien automatique : <https://example.com>",
+        "html": "<p>Un <a href=\"https://example.com\" rel=\"noopener noreferrer\">lien avec un texte</a>, un <a href=\"https://example.com\" title=\"Titre du lien\" rel=\"noopener noreferrer\">lien avec un titre</a> et un lien automatique : <a href=\"https://example.com\" rel=\"noopener noreferrer\">https://example.com</a></p>\n"
+      },
+      "image": {
+        "source": "![Texte alternatif de l’image](/assets/block-samples/entrance.svg \"Titre facultatif de l’image\")",
+        "html": "<p><img src=\"/assets/block-samples/entrance.svg\" alt=\"Texte alternatif de l’image\" title=\"Titre facultatif de l’image\" /></p>\n"
+      },
+      "unordered": {
+        "source": "- Premier élément\n- Deuxième élément\n  - Élément imbriqué\n  - Autre élément imbriqué\n- Troisième élément",
+        "html": "<ul>\n<li>Premier élément</li>\n<li>Deuxième élément\n<ul>\n<li>Élément imbriqué</li>\n<li>Autre élément imbriqué</li>\n</ul>\n</li>\n<li>Troisième élément</li>\n</ul>\n"
+      },
+      "ordered": {
+        "source": "1. Première étape\n2. Deuxième étape\n   1. Sous-étape\n   2. Sous-étape\n3. Troisième étape",
+        "html": "<ol>\n<li>Première étape</li>\n<li>Deuxième étape\n<ol>\n<li>Sous-étape</li>\n<li>Sous-étape</li>\n</ol>\n</li>\n<li>Troisième étape</li>\n</ol>\n"
+      },
+      "tasks": {
+        "source": "- [x] Tâche terminée\n- [ ] Tâche ouverte",
+        "html": "<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input checked=\"\" disabled=\"\" type=\"checkbox\"> Tâche terminée</li>\n<li class=\"task-list-item\"><input disabled=\"\" type=\"checkbox\"> Tâche ouverte</li>\n</ul>\n"
+      },
+      "quote": {
+        "source": "> Une citation sur une ou plusieurs lignes.\n>\n> > Une citation imbriquée.",
+        "html": "<blockquote>\n<p>Une citation sur une ou plusieurs lignes.</p>\n<blockquote>\n<p>Une citation imbriquée.</p>\n</blockquote>\n</blockquote>\n"
+      },
+      "code": {
+        "source": "Le code en ligne apparaît dans le texte courant : `const antwort = 42;`\n\n```js\n// Codeblock mit Sprachangabe\nfunction hallo(name) {\n  return `Hallo ${name}!`;\n}\n```",
+        "html": "<p>Le code en ligne apparaît dans le texte courant : <code>const antwort &#61; 42;</code></p>\n<pre><code class>// Codeblock mit Sprachangabe\nfunction hallo(name) {\n  return &#96;Hallo ${name}!&#96;;\n}\n</code></pre>\n"
+      },
+      "table": {
+        "source": "| Aligné à gauche | Centré | Aligné à droite |\n| :---------- | :-------: | -----------: |\n| Pomme | Fruit | 1,20 € |\n| Carotte | Légume | 0,80 € |",
+        "html": "<table>\n<thead>\n<tr>\n<th align=\"left\">Aligné à gauche</th>\n<th align=\"center\">Centré</th>\n<th align=\"right\">Aligné à droite</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"left\">Pomme</td>\n<td align=\"center\">Fruit</td>\n<td align=\"right\">1,20 €</td>\n</tr>\n<tr>\n<td align=\"left\">Carotte</td>\n<td align=\"center\">Légume</td>\n<td align=\"right\">0,80 €</td>\n</tr>\n</tbody>\n</table>\n"
+      },
+      "rule": {
+        "source": "Texte avant le séparateur.\n\n---\n\nTexte après le séparateur.",
+        "html": "<p>Texte avant le séparateur.</p>\n<hr />\n<p>Texte après le séparateur.</p>\n"
+      },
+      "escaping": {
+        "source": "Les caractères spéciaux sont échappés avec une barre oblique inverse : \\*sans italique\\*, \\# sans titre.",
+        "html": "<p>Les caractères spéciaux sont échappés avec une barre oblique inverse : *sans italique*, # sans titre.</p>\n"
+      }
+    }
+  },
+  "imageCarousel": {
+    "title": "Carrousel d’images",
+    "when": "Parcourir les images dans un cadre carré avec une bande horizontale de miniatures.",
+    "one": "Une image",
+    "five": "Cinq images aux proportions variées",
+    "forty": "Quarante images",
+    "failed": "Une image qui ne se charge pas",
+    "alt": "Image d’exemple {{position}}"
+  },
+  "buildOuts": {
+    "guide": "Lire le guide des build-outs",
+    "fixture": "Exemple uniquement. Les modifications restent dans cet aperçu.",
+    "reset": "Réinitialiser l’exemple",
+    "noScript": "Activez JavaScript pour essayer les commandes. Les exemples et le code restent lisibles.",
+    "motion": {
+      "title": "Mouvement",
+      "when": "Utilisez le mouvement pour expliquer une idée dans le contenu public. Navigation, formulaires et administration restent immobiles.",
+      "doc": "Lire le contrat du mouvement"
+    },
+    "palette": {
+      "title": "Palette catégorielle",
+      "when": "Distinguez les catégories par des couleurs nommées. Associez chaque fond à sa couleur de texte générée.",
+      "doc": "Lire les règles des couleurs catégorielles",
+      "names": {
+        "blue": "Bleu",
+        "violet": "Violet",
+        "pink": "Rose",
+        "orange": "Orange",
+        "yellow": "Jaune",
+        "mint": "Menthe"
+      },
+      "background": "Fond",
+      "text": "Couleur du texte",
+      "contrast": "Contraste",
+      "note": "Palette d’exemple uniquement. Le starter ne définit aucune couleur catégorielle."
+    },
+    "module": {
+      "title": "Un module de projet",
+      "when": "Ajoutez des fonctions d’administration propres au projet selon les permissions, commutateurs et limites de mise à jour du starter.",
+      "doc": "Lire les règles des modules de projet",
+      "settings": "Modules",
+      "name": "Services",
+      "adminPage": "Page d’administration",
+      "purpose": "Les services gérés par l’agence, lus dans un fichier du projet.",
+      "facts": {
+        "website": "Aucun effet.",
+        "websiteOn": "La page Prestations et son entrée de navigation.",
+        "admin": "La page Services pour chaque compte autorisé à la lire.",
+        "mail": "Aucun e-mail ni tâche planifiée.",
+        "data": "Aucune : la liste est un fichier du projet."
+      }
+    },
+    "consent": {
+      "title": "Avis sur les cookies et consentement vidéo",
+      "when": "Demandez l’accord avant de charger des vidéos externes. Gardez un espace réservé utile et un lien avant le consentement.",
+      "doc": "Lire les règles du consentement et des médias externes",
+      "video": "Aperçu vidéo",
+      "local": "Cet aperçu ne charge aucun média externe.",
+      "permitted": "Vidéo autorisée dans cet exemple."
+    },
+    "deferred": {
+      "title": "Interaction précoce avec le contenu différé",
+      "when": "Utilisez l’hydratation à l’interaction lorsque les commandes rendues sur le serveur doivent répondre au premier clic ou appui.",
+      "doc": "Lire la règle des blocs différés",
+      "overview": "Vue d’ensemble",
+      "details": "Détails",
+      "before": "Les commandes sont présentes avant l’hydratation.",
+      "after": "Votre première action a ouvert cet onglet.",
+      "rule": "Les commandes rendues sur le serveur utilisent l’hydratation à l’interaction. Les blocs clients et automatiques suivent d’autres règles."
+    },
+    "language": {
+      "title": "Une seule langue publique",
+      "when": "Proposez une langue publique avec vos textes juridiques. Gardez les liens de langues alternatives et les sept langues d’administration.",
+      "doc": "Lire les règles des langues du site",
+      "public": "Langue publique : anglais",
+      "legal": "Mentions légales du projet",
+      "body": "Cet exemple utilise les textes juridiques du projet.",
+      "switcher": "Aucun sélecteur de langue",
+      "alternates": "Les liens alternatifs anglais et langue par défaut sont conservés",
+      "admin": "Administration disponible en sept langues",
+      "note": "Cet aperçu ne change pas les langues du guide de style.",
+      "legalDoc": "Lire les règles des textes juridiques du projet"
+    },
+    "services": {
+      "filter": {
+        "area": "Domaine",
+        "status": "État",
+        "all": "Tous"
+      },
+      "column": {
+        "name": "Service",
+        "area": "Domaine",
+        "purpose": "But",
+        "status": "État",
+        "place": "Exécution",
+        "address": "Adresse",
+        "documentation": "Documentation",
+        "nextStep": "Prochaine étape"
+      },
+      "count": {
+        "one": "{{count}} service",
+        "few": "{{count}} services",
+        "many": "{{count}} services",
+        "other": "{{count}} services"
+      },
+      "empty": "Aucun service ne correspond aux filtres",
+      "retry": "Réessayer",
+      "unavailable": {
+        "title": "Impossible de charger les services",
+        "text": "Veuillez réessayer dans un instant."
+      },
+      "rows": {
+        "website": {
+          "name": "Site web",
+          "area": "Web",
+          "purpose": "Le site public avec son administration.",
+          "status": "Actif",
+          "place": "Espace d’exemple",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "Adopter la prochaine version du starter."
+        },
+        "newsletter": {
+          "name": "Newsletter",
+          "area": "Web",
+          "purpose": "La newsletter mensuelle de l’agence.",
+          "status": "Prévu",
+          "place": "Espace d’exemple",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "Rédiger le premier numéro."
+        },
+        "backups": {
+          "name": "Sauvegardes",
+          "area": "Exploitation",
+          "purpose": "Sauvegardes nocturnes de la base et des médias.",
+          "status": "Actif",
+          "place": "Archive d’exemple",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "Tester une restauration."
+        }
+      }
+    }
+  }
+}

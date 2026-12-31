@@ -1,0 +1,7 @@
+doctrine_migrations:
+    # One directory per engine; DB_MIGRATIONS_DIR (mariadb|postgresql|sqlite) is derived from DB by the Kernel.
+    # Core migrations run before project migrations.
+    migrations_paths:
+        'DoctrineMigrations\Core': '%kernel.project_dir%/migrations/%env(DB_MIGRATIONS_DIR)%/core'
+        'DoctrineMigrations\Project': '%kernel.project_dir%/migrations/%env(DB_MIGRATIONS_DIR)%/project'
+    enable_profiler: false

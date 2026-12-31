@@ -1,0 +1,30 @@
+<bx-account-layout
+  [heading]="heading()"
+  [breadcrumbs]="breadcrumbs()"
+  [navigation]="navigation()"
+  (signOut)="signOut()"
+>
+  @if (account.failed()) {
+    <bx-error-state [problem]="{ title: 'account.area.loadFailed' | transloco }">
+      <bx-button actions variant="secondary" (click)="account.loadAdminAccess()">{{
+        'account.area.retry' | transloco
+      }}</bx-button>
+    </bx-error-state>
+  } @else if (!account.ready() || !account.signedIn()) {
+    <div role="status" aria-busy="true" [attr.aria-label]="heading()">
+      <bx-skeleton [lines]="3" />
+    </div>
+  } @else if (!account.permissions().includes('account.access')) {
+    <bx-alert tone="info" [heading]="'account.area.noAccess.title' | transloco">
+      {{ 'account.area.noAccess.text' | transloco }}
+    </bx-alert>
+    <bx-button variant="secondary" (click)="signOut()">{{
+      'shell.account.signOut' | transloco
+    }}</bx-button>
+  } @else if (section() === 'addresses' && !account.customer()) {
+    <bx-alert tone="info">{{ 'addresses.denied' | transloco }}</bx-alert>
+  } @else {
+    <router-outlet />
+  }
+</bx-account-layout>
+<bx-password-confirmation-dialog />

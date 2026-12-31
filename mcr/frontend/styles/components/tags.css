@@ -1,0 +1,65 @@
+/* components/tags.css: state tags, text plus tone; the same state looks the same in every view (issue #46). */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.tone-success {
+  color: var(--color-accent);
+  border-color: var(--color-success-border);
+  background: var(--color-success-surface);
+}
+
+.tone-info {
+  color: var(--color-info);
+  border-color: var(--color-info-border);
+  background: var(--color-info-surface);
+}
+
+.tone-merged {
+  color: var(--color-secondary);
+  border-color: color-mix(in srgb, var(--color-secondary) 40%, transparent);
+  background: color-mix(in srgb, var(--color-secondary) 10%, var(--color-surface));
+}
+
+.tone-warning {
+  color: var(--color-warning);
+  border-color: var(--color-warning-border);
+  background: var(--color-warning-surface);
+}
+
+.tone-danger {
+  color: var(--color-danger);
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-surface);
+}
+
+.notice-list .tag {
+  white-space: normal;
+  border-radius: var(--radius-md);
+}
+
+.live-table .tag {
+  white-space: normal;
+  /* In the card layout below 900 px a cell is a grid; the tag keeps its own width instead of stretching. */
+  justify-self: start;
+}

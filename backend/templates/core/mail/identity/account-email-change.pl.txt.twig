@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Nowy adres e-mail dla istniejącego konta – {{ branding.siteName }}{% endblock %}
+{% block content %}Osoba, która ma konto w {{ branding.siteName }}, chce od teraz używać tego adresu e-mail dla swojego konta. Ta wiadomość nie potwierdza rejestracji.
+
+Jeśli nie prosili Państwo o tę zmianę, proszę zignorować tę wiadomość: nic się nie zmieni, a konto zachowa dotychczasowy adres.
+
+Jeśli prosili Państwo o tę zmianę, proszę ją potwierdzić za pomocą poniższego linku; działa on jeden raz i wygasa {{ fields.expiresAt }}.
+
+Potwierdź zmianę adresu e-mail: {{ fields.link }}
+{% endblock %}

@@ -1,0 +1,77 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  .samples {
+    @apply flex flex-wrap gap-8;
+
+    li {
+      @apply flex flex-col items-start gap-2;
+    }
+
+    .box {
+      @apply h-16 w-24 border border-outline bg-surface-container-lowest;
+    }
+
+    .radius[data-token='none'] {
+      @apply rounded-none bg-primary-container;
+    }
+
+    .radius[data-token='sm'] {
+      @apply rounded-sm bg-primary-container;
+    }
+
+    .radius[data-token='md'] {
+      @apply rounded-md bg-primary-container;
+    }
+
+    .radius[data-token='lg'] {
+      @apply rounded-lg bg-primary-container;
+    }
+
+    .radius[data-token='full'] {
+      @apply rounded-full bg-primary-container;
+    }
+
+    .elevation[data-token='none'] {
+      @apply rounded-md shadow-none;
+    }
+
+    .elevation[data-token='low'] {
+      @apply rounded-md shadow-low;
+    }
+
+    .elevation[data-token='medium'] {
+      @apply rounded-md shadow-medium;
+    }
+
+    .elevation[data-token='high'] {
+      @apply rounded-md shadow-high;
+    }
+  }
+
+  .surfaces {
+    @apply mt-6 grid gap-6 sm:grid-cols-2;
+
+    .surface {
+      @apply flex flex-col gap-2 rounded-lg p-6 text-on-surface;
+
+      h3 {
+        @apply text-title;
+      }
+
+      p {
+        @apply text-body-2 text-on-surface-variant;
+      }
+    }
+
+    .glass {
+      @apply glass;
+    }
+
+    .solid {
+      @apply glass-solid;
+    }
+  }
+}

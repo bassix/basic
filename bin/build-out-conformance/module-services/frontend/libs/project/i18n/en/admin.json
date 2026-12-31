@@ -1,0 +1,40 @@
+{
+  "services": {
+    "name": "Services",
+    "title": "Services",
+    "purpose": "The services the agency runs, read from one file of the project.",
+    "facts": {
+      "website": "Nothing.",
+      "admin": "The page Services, for every account that may read it.",
+      "mail": "No e-mails and no scheduled work.",
+      "data": "Email addresses for support requests."
+    },
+    "filter": {
+      "area": "Area",
+      "status": "Status",
+      "all": "All"
+    },
+    "column": {
+      "name": "Service",
+      "area": "Area",
+      "purpose": "Purpose",
+      "status": "Status",
+      "place": "Runs on",
+      "address": "Address",
+      "documentation": "Documentation",
+      "nextStep": "Next step"
+    },
+    "count": {
+      "one": "{{count}} service",
+      "few": "{{count}} services",
+      "many": "{{count}} services",
+      "other": "{{count}} services"
+    },
+    "empty": "No service matches the filters",
+    "retry": "Try again",
+    "unavailable": {
+      "title": "The services could not be loaded",
+      "text": "Please try again in a moment."
+    }
+  }
+}

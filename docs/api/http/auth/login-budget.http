@@ -1,0 +1,47 @@
+# Budget probe: run after the exact acceptance cases. A fresh form does not reset the IP budget.
+
+### [budget] Fresh login form
+GET {{base}}/api/forms/token?form=login
+Accept: application/json
+
+> {%
+    client.test("[budget] a login form token is issued", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [budget] a login form token is issued");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [budget] a login form token is issued");
+            throw error;
+        }
+    });
+    for (const key of ["ts0", "ts", "nonce", "sig"]) client.global.set(key, String(response.body[key]));
+%}
+
+### [budget] Wrong password
+POST {{base}}/api/login
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "email": "{{email}}",
+  "password": "not-the-password",
+  "hp": "",
+  "ts0": {{ts0}},
+  "ts": {{ts}},
+  "nonce": "{{nonce}}",
+  "sig": "{{sig}}"
+}
+
+> {%
+    client.test("[budget] a wrong password is 401, or 429 once the budget is spent", () => {
+        try {
+            client.assert(response.status === 401 || response.status === 429, String(response.status));
+            client.log("HTTP-CHECK PASS [budget] a wrong password is 401, or 429 once the budget is spent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [budget] a wrong password is 401, or 429 once the budget is spent");
+            throw error;
+        }
+    });
+%}
+

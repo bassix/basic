@@ -1,0 +1,150 @@
+<div class="field" [class.disabled]="disabled()">
+  @if (loading()) {
+    <bx-skeleton [lines]="1" />
+  } @else if (failed()) {
+    <bx-alert tone="error">
+      {{ 'admin.blog.tags.loadError' | transloco }}
+      <bx-button variant="secondary" (click)="retry.emit()">{{
+        'admin.blog.tags.retry' | transloco
+      }}</bx-button>
+    </bx-alert>
+  } @else {
+    <ul class="chips" [attr.aria-label]="'admin.blog.tags.chosen' | transloco">
+      @for (chip of chips(); track chip.key) {
+        <li [class.created]="chip.created">
+          <bx-chip
+            [label]="
+              chip.trashed
+                ? ('admin.blog.taxonomy.trashAssignment' | transloco: { name: chip.label })
+                : chip.created
+                  ? ('admin.blog.tags.newChip' | transloco: { name: chip.label })
+                  : chip.label
+            "
+            [removable]="!unavailable()"
+            (removed)="remove(chip)"
+            (keydown)="chipKey($event)"
+          />
+        </li>
+      }
+    </ul>
+  }
+  @if (hasTrashed()) {
+    <p class="hint">{{ 'admin.blog.taxonomy.trashAssignmentHint' | transloco }}</p>
+  }
+  <label [for]="uid">{{ 'admin.blog.tags.input' | transloco }}</label>
+  <div class="anchor">
+    <input
+      #field
+      class="control"
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      maxlength="1000"
+      aria-autocomplete="list"
+      [id]="uid"
+      [value]="draft()"
+      [disabled]="unavailable() || full()"
+      [attr.aria-label]="'admin.blog.tags.input' | transloco"
+      [attr.aria-expanded]="expanded()"
+      [attr.aria-controls]="uid + '-list'"
+      [attr.aria-activedescendant]="
+        active() >= 0 && expanded() ? uid + '-option-' + active() : null
+      "
+      [attr.aria-invalid]="error() ? 'true' : null"
+      [attr.aria-describedby]="uid + '-hint'"
+      [attr.placeholder]="'admin.blog.tags.placeholder' | transloco"
+      (input)="type($any($event.target).value)"
+      (paste)="paste($event)"
+      (focus)="open.set(true)"
+      (blur)="close()"
+      (keydown)="key($event)"
+    />
+    @if (expanded()) {
+      <ul
+        class="options"
+        role="listbox"
+        [id]="uid + '-list'"
+        [attr.aria-label]="'admin.blog.tags.' + group() | transloco"
+      >
+        @for (item of suggestions(); track item.id; let index = $index) {
+          <li
+            role="option"
+            [id]="uid + '-option-' + index"
+            [class.active]="active() === index"
+            [attr.aria-selected]="active() === index"
+            (mousedown)="$event.preventDefault()"
+            tabindex="-1"
+            (click)="choose(item.id); field.focus()"
+            (keydown.enter)="choose(item.id); field.focus()"
+          >
+            <span class="option-name" [title]="item.name"
+              >{{ item.name }}
+              @if (item.matched) {
+                <span class="muted">({{ item.matched }})</span>
+              }
+              @if (item.similar) {
+                <span class="muted"> · {{ 'admin.blog.tags.similar' | transloco }}</span>
+              }
+            </span>
+            <span class="usage">{{
+              'admin.blog.tags.posts' | transloco: { count: item.postCount }
+            }}</span>
+          </li>
+        }
+        @if (creatable(); as name) {
+          <li
+            role="option"
+            class="create"
+            [id]="uid + '-option-' + suggestions().length"
+            [class.active]="active() === suggestions().length"
+            [attr.aria-selected]="active() === suggestions().length"
+            (mousedown)="$event.preventDefault()"
+            tabindex="-1"
+            (click)="add(name); field.focus()"
+            (keydown.enter)="add(name); field.focus()"
+          >
+            {{ 'admin.blog.tags.create' | transloco: { name } }}
+          </li>
+        }
+        @if (more() > 0) {
+          <li class="more" role="none">
+            {{ countKey('more', more()) | transloco: { count: more() } }}
+          </li>
+        }
+      </ul>
+    }
+  </div>
+  @for (note of notes(); track note.name) {
+    <div class="hint">
+      <p>
+        {{
+          'admin.blog.tags.collision'
+            | transloco
+              : { name: note.name, existing: note.existing.name, count: note.existing.postCount }
+        }}
+      </p>
+      <bx-button class="use-tag" variant="tertiary" (click)="use(note.name, note.existing.id)">{{
+        'admin.blog.tags.use' | transloco: { existing: note.existing.name }
+      }}</bx-button>
+    </div>
+  }
+  <p
+    class="hint"
+    [id]="uid + '-hint'"
+    [class.error]="error()"
+    [attr.role]="error() ? 'alert' : null"
+  >
+    {{
+      (full()
+        ? 'admin.blog.tags.error.limit'
+        : error()
+          ? 'admin.blog.tags.error.' + error()
+          : 'admin.blog.tags.hint'
+      ) | transloco
+    }}
+    @if (!full() && error() === 'characters') {
+      <span class="character-list">{{ 'admin.blog.tags.allowedCharacters' | transloco }}</span>
+    }
+  </p>
+  <span class="spoken" role="status" aria-atomic="true">{{ status() }}</span>
+</div>

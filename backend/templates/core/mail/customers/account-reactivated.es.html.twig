@@ -1,0 +1,16 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Su cuenta en {{ branding.siteName }} vuelve a estar activa. Puede iniciar sesión como antes, con
+    su dirección de correo y su contraseña.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Iniciar sesión'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Si ya no recuerda su contraseña, solicite una nueva en la página de inicio de sesión. Si no
+    quiere usar la cuenta, no tiene que hacer nada.
+  {%- endblock -%}
+  {%- endembed %}
+{% endblock %}

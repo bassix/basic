@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Contact\Domain\ContactImportCursorRecord" table="contact_import_cursor" read-only="true">
+        <id name="sourceKey" column="source_key" type="string" length="64"/>
+        <field name="active" type="boolean"><options><option name="default">0</option></options></field>
+        <field name="uidValidity" column="uid_validity" type="bigint" nullable="true"/>
+        <field name="lastUid" column="last_uid" type="bigint"><options><option name="default">0</option></options></field>
+        <field name="importedCount" column="imported_count" type="integer"><options><option name="default">0</option></options></field>
+        <field name="unmatchedCount" column="unmatched_count" type="integer"><options><option name="default">0</option></options></field>
+        <field name="failureCount" column="failure_count" type="integer"><options><option name="default">0</option></options></field>
+        <field name="updatedAt" column="updated_at" type="datetime_immutable"/>
+        <field name="mailboxUnavailable" column="mailbox_unavailable" type="boolean"><options><option name="default">0</option></options></field>
+        <field name="historyUid" column="history_uid" type="bigint"><options><option name="default">0</option></options></field>
+        <field name="historyEnd" column="history_end" type="bigint"><options><option name="default">0</option></options></field>
+        <field name="hasMore" column="has_more" type="boolean"><options><option name="default">0</option></options></field>
+        <field name="pending" column="pending" type="string" length="32" nullable="true"/>
+        <field name="historyPending" column="history_pending" type="string" length="32" nullable="true"/>
+        <field name="historyFailed" column="history_failed" type="boolean"><options><option name="default">0</option></options></field>
+    </entity>
+</doctrine-mapping>

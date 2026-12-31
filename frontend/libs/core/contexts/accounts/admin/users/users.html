@@ -1,0 +1,492 @@
+@if (session.can(actions.invite)) {
+  <div *bxAdminPageActions class="toolbar">
+    <bx-button icon="add" [disabled]="busy()" (click)="inviting.set(true)">{{
+      'admin.users.invite.action' | transloco
+    }}</bx-button>
+  </div>
+}
+<bx-list-toolbar
+  [selected]="selection.selectedIds().length"
+  [actions]="bulkActions()"
+  [busy]="busy()"
+  [result]="bulkResult()"
+  [changedLabel]="changedLabel()"
+  (acted)="prepareBulk($event)"
+  (cleared)="clearSelection()"
+>
+  <bx-action-bar>
+    <bx-list-filters [count]="activeFilters().length" (cleared)="resetFilters()">
+      <bx-form-field class="search" filter-search [label]="'admin.users.search' | transloco">
+        <bx-search-field
+          [label]="'admin.users.search' | transloco"
+          [maxlength]="100"
+          [value]="searchDraft()"
+          (valueChange)="searchDraft.set($event)"
+        />
+      </bx-form-field>
+      <bx-form-field [label]="'admin.users.profiles' | transloco">
+        <bx-select
+          [options]="profileOptions()"
+          [value]="profile()"
+          (valueChange)="setProfile($event)"
+        />
+      </bx-form-field>
+      <bx-form-field [label]="'admin.users.sort.label' | transloco">
+        <bx-select [options]="sortOptions()" [value]="sort().key" (valueChange)="sortBy($event)" />
+      </bx-form-field>
+      <bx-form-field [label]="'admin.users.sort.direction' | transloco">
+        <bx-select
+          [options]="directionOptions()"
+          [value]="sort().direction"
+          (valueChange)="sortOrder($event)"
+        />
+      </bx-form-field>
+    </bx-list-filters>
+    @if (accounts.hasValue()) {
+      <p bar-status role="status">
+        {{ matchingKey() | transloco: { count: total() } }}
+      </p>
+    }
+  </bx-action-bar>
+</bx-list-toolbar>
+<bx-active-filters
+  [filters]="activeFilters()"
+  (removed)="clearFilter($event)"
+  (cleared)="resetFilters()"
+/>
+<bx-tabs
+  [label]="'admin.users.views' | transloco"
+  [selected]="selectedView()"
+  (selectedChange)="chooseView($event)"
+>
+  @for (tab of tabs(); track tab.view) {
+    <bx-tab [label]="tab.label">
+      @if (tab.view === view()) {
+        <ng-container [ngTemplateOutlet]="list" />
+      }
+    </bx-tab>
+  }
+</bx-tabs>
+<bx-pagination
+  [label]="'table.pagination' | transloco: { caption: ('admin.nav.users' | transloco) }"
+  [page]="page()"
+  [pages]="accounts.hasValue() ? accounts.value().pages : 1"
+  [size]="pageSize()"
+  [sizeChoices]="listProfile.options"
+  [total]="accounts.hasValue() ? accounts.value().total : null"
+  [state]="accounts.state()"
+  (paginationChange)="resize($event.size)"
+/>
+<ng-template #list>
+  <bx-list-rows [of]="accounts" [lines]="6">
+    @if (accounts.error()) {
+      <bx-error-state [problem]="problem()" [level]="2">
+        <bx-button actions variant="secondary" icon="refresh" (click)="accounts.reload()">
+          {{ 'admin.users.retry' | transloco }}
+        </bx-button>
+      </bx-error-state>
+    } @else if (accounts.hasValue() && rows().length === 0) {
+      <bx-empty-state
+        icon="group"
+        [heading]="
+          (activeFilters().length
+            ? 'admin.users.noMatch'
+            : view() === 'trash'
+              ? 'admin.trash.empty'
+              : view() === 'all'
+                ? 'admin.users.empty'
+                : 'admin.list.emptyView'
+          ) | transloco
+        "
+        [level]="2"
+      >
+        @if (activeFilters().length) {
+          <bx-button actions variant="secondary" (click)="resetFilters()">{{
+            'admin.users.reset' | transloco
+          }}</bx-button>
+        }
+      </bx-empty-state>
+    } @else if (accounts.hasValue()) {
+      @if (canSelect()) {
+        <bx-list-select-all
+          [selected]="selection.selectedIds().length"
+          [total]="rows().length"
+          [disabled]="busy()"
+          (toggled)="selectPage($event)"
+        />
+      }
+      <ul class="accounts" [attr.aria-label]="'admin.users.listLabel' | transloco">
+        @for (row of rows(); track row.account.id) {
+          @let account = row.account;
+          <li [attr.data-account-id]="account.id">
+            <bx-card [heading]="row.name" [level]="2">
+              @if (account.profiles.includes('ROLE_CUSTOMER')) {
+                <bx-chip [label]="'admin.customers.alsoCustomer' | transloco" />
+              }
+              @if (canSelect()) {
+                <bx-checkbox
+                  class="row-selection"
+                  [checked]="selection.selectedIds().includes(account.id)"
+                  [disabled]="busy()"
+                  (checkedChange)="selectAccount(account.id, $event)"
+                  >{{ 'admin.selection.selectRow' | transloco: { name: row.name } }}</bx-checkbox
+                >
+              }
+              <p meta>
+                <bx-badge wrap [tone]="tones[row.state]">{{
+                  (row.state === 'trash' ? 'admin.trash.label' : 'admin.users.state.' + row.state)
+                    | transloco
+                }}</bx-badge>
+              </p>
+              <dl class="facts">
+                <div class="fact">
+                  <dt>{{ 'admin.users.field.email' | transloco }}</dt>
+                  <dd>{{ account.email }}</dd>
+                </div>
+                <div class="fact">
+                  <dt>{{ 'admin.users.profiles' | transloco }}</dt>
+                  <dd>
+                    @for (profile of account.profiles; track profile; let last = $last) {
+                      <ng-container>{{
+                        ('admin.users.profile.' + profile | transloco) + (last ? '' : ', ')
+                      }}</ng-container>
+                    }
+                  </dd>
+                </div>
+                <div class="fact">
+                  <dt>{{ 'admin.users.field.lastLogin' | transloco }}</dt>
+                  <dd>
+                    @if (account.lastLoginAt; as at) {
+                      <time [attr.datetime]="at">{{ at | bxDate }}</time>
+                    } @else {
+                      {{ 'admin.users.never' | transloco }}
+                    }
+                  </dd>
+                </div>
+                @if (account.invitation; as invitation) {
+                  @if (invitation.state === 'open' || invitation.state === 'expired') {
+                    <div class="fact">
+                      <dt>
+                        {{
+                          (invitation.state === 'expired'
+                            ? 'admin.users.field.expired'
+                            : 'admin.users.field.expires'
+                          ) | transloco
+                        }}
+                      </dt>
+                      <dd>
+                        <time [attr.datetime]="invitation.expiresAt">{{
+                          invitation.expiresAt | bxDate
+                        }}</time>
+                      </dd>
+                    </div>
+                  }
+                  <div class="fact">
+                    <dt>{{ 'admin.users.field.delivery' | transloco }}</dt>
+                    <dd>
+                      {{ 'admin.users.delivery.' + (invitation.delivery ?? 'none') | transloco }}
+                    </dd>
+                  </div>
+                }
+              </dl>
+              @if (row.expiry; as expiry) {
+                <bx-alert
+                  tone="warning"
+                  live="polite"
+                  [heading]="'admin.users.expiry.' + expiry.alert + 'Title' | transloco"
+                  >{{ 'admin.users.expiry.' + expiry.alert + 'Text' | transloco }}</bx-alert
+                >
+                <p class="countdown">
+                  {{ 'admin.users.expiry.' + expiry.key | transloco: { count: expiry.count } }}
+                </p>
+              }
+              @if (row.stuck) {
+                <bx-alert
+                  tone="warning"
+                  live="polite"
+                  [heading]="'admin.users.stuck.title' | transloco"
+                  >{{ 'admin.users.stuck.text' | transloco }}</bx-alert
+                >
+              }
+              <div actions class="actions">
+                @if (account.status !== 'deactivated' && account.status !== 'trash') {
+                  @if (account.status === 'pending' && session.can(actions.invite)) {
+                    <bx-button
+                      variant="secondary"
+                      icon="send"
+                      [label]="'admin.users.action.reinviteFor' | transloco: { name: row.name }"
+                      [disabled]="busy()"
+                      (click)="reinvite(account)"
+                      >{{ 'admin.users.action.reinvite' | transloco }}</bx-button
+                    >
+                  }
+                  @if (offers('revoke', account) && session.can(actions.revoke)) {
+                    <bx-button
+                      variant="secondary"
+                      icon="close"
+                      [label]="'admin.users.action.revokeFor' | transloco: { name: row.name }"
+                      (click)="confirm('revoke', account)"
+                      >{{ 'admin.users.action.revoke' | transloco }}</bx-button
+                    >
+                  }
+                  @if (
+                    session.can(actions.profiles) &&
+                    (!self(account) ||
+                      (modules.active('customers') && !account.profiles.includes('ROLE_CUSTOMER')))
+                  ) {
+                    <bx-button
+                      variant="secondary"
+                      icon="account_circle"
+                      [label]="'admin.users.action.profilesFor' | transloco: { name: row.name }"
+                      (click)="editProfiles(account)"
+                      >{{ 'admin.users.action.profiles' | transloco }}</bx-button
+                    >
+                  }
+                  @if (
+                    offers('endSessions', account) && session.can(actions.revoke) && !self(account)
+                  ) {
+                    <bx-button
+                      variant="secondary"
+                      [label]="'admin.devices.endAllFor' | transloco: { name: row.name }"
+                      (click)="confirm('endSessions', account)"
+                      >{{ 'admin.devices.endAll' | transloco }}</bx-button
+                    >
+                  }
+                  @if (
+                    offers('deactivate', account) &&
+                    session.can(actions.deactivate) &&
+                    !self(account)
+                  ) {
+                    <bx-button
+                      variant="danger"
+                      [label]="'admin.users.action.deactivateFor' | transloco: { name: row.name }"
+                      (click)="confirm('deactivate', account)"
+                      >{{ 'admin.users.action.deactivate' | transloco }}</bx-button
+                    >
+                  }
+                }
+                @if (
+                  offers('reactivate', account) && session.can(actions.deactivate) && !self(account)
+                ) {
+                  <bx-button
+                    variant="secondary"
+                    [disabled]="busy()"
+                    [label]="'admin.users.action.reactivateFor' | transloco: { name: row.name }"
+                    (click)="confirm('reactivate', account)"
+                    >{{ 'admin.users.action.reactivate' | transloco }}</bx-button
+                  >
+                }
+                @if (session.can(actions.delete) && !self(account)) {
+                  @for (action of trashActions(); track action) {
+                    <bx-button
+                      [variant]="action === 'purge' ? 'danger' : 'secondary'"
+                      [label]="(actionLabel(action) | transloco) + ': ' + row.name"
+                      [disabled]="busy()"
+                      (click)="confirm(action, account)"
+                      >{{ actionLabel(action) | transloco }}</bx-button
+                    >
+                  }
+                }
+              </div>
+            </bx-card>
+          </li>
+        }
+      </ul>
+    }
+  </bx-list-rows>
+</ng-template>
+@if (session.can(actions.invite)) {
+  <bx-admin-invite-dialog
+    [(open)]="inviting"
+    [beforeAssign]="ask"
+    (invited)="invited($event)"
+    (assigning)="editProfiles($event)"
+  />
+}
+@if (editing(); as account) {
+  <bx-admin-profiles-dialog
+    [account]="account"
+    [invitation]="editedInvitation()"
+    [(open)]="editOpen"
+    (changed)="accountChanged($event, 'profiles')"
+    (reinvited)="accountChanged($event, 'reinvited')"
+    (stale)="stale()"
+    (unknown)="unknownOutcome($event)"
+  />
+}
+@if (confirmation(); as pending) {
+  @if (pending.kind === 'reactivate') {
+    <bx-account-confirm
+      action="reactivate"
+      [name]="pending.account.displayName || pending.account.email"
+      [email]="pending.account.email"
+      [(open)]="confirmOpen"
+      [busy]="busy()"
+      [error]="
+        refusal() === 'ownAccount'
+          ? 'admin.users.ownAccount.text'
+          : refusal() === 'lastAdmin'
+            ? 'admin.users.lastAdmin.deactivate'
+            : null
+      "
+      (confirmed)="confirmed($event)"
+      (closed)="restoreListFocus()"
+    />
+  } @else {
+    <bx-dialog
+      [heading]="confirmHeading(pending)"
+      [(open)]="confirmOpen"
+      [locked]="busy()"
+      (closed)="restoreListFocus()"
+    >
+      <p>
+        {{
+          confirmText(pending.kind)
+            | transloco
+              : {
+                  email: pending.account.email,
+                  title: pending.account.displayName || pending.account.email,
+                }
+        }}
+      </p>
+      @if (pending.kind === 'restore') {
+        <p>
+          {{
+            'admin.users.reactivate.state'
+              | transloco
+                : {
+                    state:
+                      ('admin.users.state.' +
+                        (pending.kind === 'restore'
+                          ? pending.account.restorationStatus
+                          : pending.account.reactivationStatus || 'active') | transloco),
+                  }
+          }}
+        </p>
+      }
+      @if (pending.kind === 'restore' && pending.account.restorationStatus === 'pending') {
+        <p>{{ 'admin.users.trash.pendingHint' | transloco }}</p>
+      }
+      @if (pending.kind === 'move') {
+        <p>{{ 'admin.users.trash.assignmentHint' | transloco }}</p>
+      }
+      @if (refusal() === 'lastAdmin') {
+        <bx-alert tone="error" [heading]="'admin.users.lastAdmin.title' | transloco">{{
+          'admin.users.lastAdmin.' +
+            (pending.kind === 'deactivate'
+              ? 'deactivate'
+              : pending.kind === 'move'
+                ? 'move'
+                : 'delete') | transloco
+        }}</bx-alert>
+      } @else if (refusal() === 'ownAccount') {
+        <bx-alert tone="error" [heading]="'admin.users.ownAccount.title' | transloco">{{
+          'admin.users.ownAccount.text' | transloco
+        }}</bx-alert>
+      }
+      <bx-button dialog-actions variant="secondary" (click)="confirmOpen.set(false)">
+        {{ 'admin.users.cancel' | transloco }}
+      </bx-button>
+      @if (refusal() === null) {
+        <bx-button
+          dialog-actions
+          [variant]="pending.kind === 'revoke' || pending.kind === 'restore' ? 'primary' : 'danger'"
+          [loading]="busy()"
+          (click)="confirmed()"
+        >
+          {{ actionLabel(pending.kind) | transloco }}
+        </bx-button>
+      }
+    </bx-dialog>
+  }
+}
+
+@if (canSelect()) {
+  @if (bulkAction() === 'reactivate') {
+    <bx-account-confirm
+      action="reactivate"
+      [bulk]="true"
+      [count]="selection.pending()?.rows.length ?? 0"
+      [open]="selection.pending() !== null"
+      (openChange)="$event || selection.cancel()"
+      [busy]="busy()"
+      (confirmed)="changeSelected($event)"
+    />
+  } @else {
+    <bx-dialog
+      class="bulk-confirm"
+      [open]="selection.pending() !== null"
+      [heading]="
+        countKey(selection.pending()?.rows.length ?? 0)
+          | transloco
+            : {
+                count: selection.pending()?.rows.length ?? 0,
+                action: (actionLabel(bulkAction()) | transloco),
+              }
+      "
+      (openChange)="$event || selection.cancel()"
+      [locked]="busy()"
+      (closed)="selection.selectedIds().length === 0 && focusSelection()"
+    >
+      <p>
+        {{
+          (bulkAction() === 'deactivate'
+            ? 'admin.users.deactivate.bulkText'
+            : bulkAction() === 'move'
+              ? 'admin.users.trash.moveBulkHint'
+              : bulkAction() === 'purge'
+                ? 'admin.trash.confirmPurge'
+                : confirmText(bulkAction())
+          ) | transloco: { count: selection.pending()?.rows.length ?? 0, title: '' }
+        }}
+      </p>
+      @if (bulkAction() === 'move') {
+        <p>{{ 'admin.users.trash.assignmentHint' | transloco }}</p>
+      }
+      @if (bulkAction() === 'reactivate') {
+        <ul>
+          @for (target of reactivationTargets(); track target.id) {
+            <li>
+              {{ target.label }}:
+              {{
+                'admin.users.reactivate.state'
+                  | transloco: { state: ('admin.users.state.' + target.state | transloco) }
+              }}
+            </li>
+          }
+        </ul>
+      }
+      <bx-button dialog-actions variant="secondary" (click)="selection.cancel()">{{
+        'admin.users.cancel' | transloco
+      }}</bx-button>
+      <bx-button
+        dialog-actions
+        [variant]="
+          bulkAction() === 'restore' || bulkAction() === 'reactivate' ? 'primary' : 'danger'
+        "
+        [disabled]="busy()"
+        (click)="changeSelected()"
+        >{{ actionLabel(bulkAction()) | transloco }}</bx-button
+      >
+    </bx-dialog>
+  }
+}
+@if (session.can(actions.invite) || editing()) {
+  <bx-dialog
+    [heading]="'account.area.details.leaveTitle' | transloco"
+    [open]="leaving()"
+    (openChange)="$event || answer(false)"
+  >
+    <p>{{ 'account.area.details.leave' | transloco }}</p>
+    <ng-container dialog-actions>
+      @if (leaving()) {
+        <bx-button variant="secondary" (click)="answer(false)">{{
+          'account.area.details.stay' | transloco
+        }}</bx-button>
+        <bx-button variant="danger" (click)="answer(true)">{{
+          'account.area.details.discard' | transloco
+        }}</bx-button>
+      }
+    </ng-container>
+  </bx-dialog>
+}

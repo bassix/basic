@@ -1,0 +1,113 @@
+# Own account: controlled display name change, GET and restore.
+
+### [write] Capture own display name
+GET {{base}}/api/me
+Accept: application/json
+
+> {%
+    client.test("[write] the own account is readable", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] the own account is readable");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the own account is readable");
+            throw error;
+        }
+    });
+    client.global.set("me_original", JSON.stringify({displayName: response.body.displayName, locale: response.body.locale}));
+    client.global.set("me_changed", JSON.stringify({displayName: response.body.displayName === "QA HTTP" ? "QA HTTP alternate" : "QA HTTP", locale: response.body.locale}));
+%}
+
+### [write] Save changed display name
+PATCH {{base}}/api/me
+Content-Type: application/merge-patch+json
+Accept: application/json
+Origin: {{base}}
+
+{{me_changed}}
+
+> {%
+    client.test("[write] changed own account save returns exactly 200", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] changed own account save returns exactly 200");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] changed own account save returns exactly 200");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read changed display name
+GET {{base}}/api/me
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves changed display name persisted", () => {
+        try {
+            client.assert(response.status === 200 && response.body.displayName === JSON.parse(client.global.get("me_changed")).displayName, String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves changed display name persisted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves changed display name persisted");
+            throw error;
+        }
+    });
+%}
+
+### [write] Save original display name
+PATCH {{base}}/api/me
+Content-Type: application/merge-patch+json
+Accept: application/json
+Origin: {{base}}
+
+{{me_original}}
+
+> {%
+    client.test("[write] original own account save returns exactly 200", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] original own account save returns exactly 200");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] original own account save returns exactly 200");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read original display name
+GET {{base}}/api/me
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves original display name persisted", () => {
+        try {
+            client.assert(response.status === 200 && response.body.displayName === JSON.parse(client.global.get("me_original")).displayName, String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves original display name persisted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves original display name persisted");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A field that may not change
+PATCH {{base}}/api/me
+Content-Type: application/merge-patch+json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "email": "other@example.org"
+}
+
+> {%
+    client.test("[negative] other fields are refused", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "invalid_request", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] other fields are refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] other fields are refused");
+            throw error;
+        }
+    });
+%}

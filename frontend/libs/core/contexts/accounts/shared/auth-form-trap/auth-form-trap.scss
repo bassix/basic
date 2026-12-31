@@ -1,0 +1,10 @@
+@reference "#basic.css";
+
+:host {
+  @apply contents;
+
+  // the honeypot is not part of the page for anyone: no box, no tab stop (tabindex), no reader (aria-hidden)
+  .hp {
+    @apply hidden;
+  }
+}

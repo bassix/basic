@@ -1,0 +1,57 @@
+title: Módulos
+description: 'Qué funciones están activas en este sitio, qué aportan y cómo se activan.'
+sections:
+  - heading: Módulos de este sitio
+    moduleList: true
+    paragraphs:
+      - 'La lista muestra qué funciona ahora mismo en este sitio. Si junto al nombre pone «Activado», la función está en marcha. Si los visitantes la usan en una página, un enlace le lleva allí. Si pone «Desactivado», un administrador puede activarla. «No disponible» significa que aún falta algún requisito. La lista indica cuál.'
+      - 'Cinco elementos funcionan siempre. El sitio web, la administración, las páginas, los medios y el correo sostienen a todos los demás.'
+  - heading: Seis módulos a elegir
+    paragraphs:
+      - 'En el starter, el blog, el contacto, el boletín y las estadísticas están activados desde el principio. La lista de clientes la activa usted cuando la necesite. Las cuentas con las que los clientes iniciarán sesión están aún en desarrollo. Los comentarios los tiene que preparar antes, una sola vez, su equipo de desarrollo.'
+    items:
+      - 'Blog para entradas con categorías, etiquetas e imágenes'
+      - 'Comentarios bajo las entradas, visibles cuando usted los aprueba'
+      - 'Contacto con formulario, solicitudes, respuestas y notas internas'
+      - 'Boletín con suscripción confirmada, listas y campañas'
+      - 'Clientes en una misma lista, particulares y empresas'
+      - 'Estadísticas de visitas, sin cookies y sin reconocer a las personas'
+  - heading: Qué aporta un módulo
+    paragraphs:
+      - 'Un módulo contiene todo lo que necesita su función. El boletín ofrece un formulario de suscripción a sus lectores y listas y campañas a su equipo. Envía los mensajes en segundo plano y añade un apartado a la política de privacidad.'
+      - 'Los permisos también forman parte. La redacción escribe una campaña, mira la vista previa y se envía una prueba. A todos los lectores solo puede enviarla un administrador.'
+    picture:
+      alt: 'Arriba está el módulo Boletín con un solo interruptor. Debajo hay tres grupos. Sus lectores tienen un formulario de suscripción, una confirmación y una forma de darse de baja. Su equipo tiene la gestión, los permisos y los ajustes. En segundo plano están el envío, la privacidad y la exportación y el borrado de datos. Con el módulo desactivado, el formulario y el envío se detienen. Los datos se conservan y darse de baja sigue siendo posible.'
+      caption: 'El boletín como ejemplo. Un administrador lo activa o desactiva entero.'
+      labels:
+        newsletter: [Módulo Boletín, un interruptor para todo]
+        readers: Para sus lectores
+        form: [Suscripción, en la página de inicio o contacto]
+        mails: [Confirmación, solo cuenta el clic en el correo]
+        leave: [Baja, con un enlace en cada envío]
+        team: Para su equipo
+        manage: [Gestión, 'suscriptores, listas, campañas']
+        rights: [Permisos, redacción y envío por separado]
+        settings: [Ajustes, envío y formulario]
+        background: En segundo plano
+        sending: [Envío, a la hora prevista]
+        privacy: [Privacidad, un apartado en la política]
+        erase: [Exportar y borrar, para cada persona]
+        off:
+          [
+            Desactivado,
+            'El formulario y el envío se detienen. Los datos se conservan y darse de baja sigue siendo posible.',
+          ]
+  - heading: Activar un módulo
+    paragraphs:
+      - 'Los administradores abren la página Módulos en la administración. Cada módulo incluido en su instalación tiene allí una tarjeta con su estado y sus requisitos. Los opcionales tienen también un interruptor. Antes de que cambie algo, usted lee qué se añade al sitio y a la administración, y lo confirma.'
+      - 'Algunos módulos se apoyan en otros. Los comentarios necesitan el blog. El contacto y el boletín necesitan el correo para poder enviar mensajes. Si falta un requisito, la tarjeta lo nombra.'
+  - heading: Qué ocurre al desactivarlo
+    paragraphs:
+      - 'La función desaparece del sitio y un enlace guardado ya no la abre. Si más tarde vuelve a activar el módulo, sus ajustes y contenidos siguen ahí. La limpieza periódica continúa mientras tanto, así que las estadísticas diarias más antiguas pueden haberse borrado.'
+      - 'Algunas cosas siguen siendo posibles a propósito. Los lectores pueden darse de baja aunque el boletín esté desactivado. Los administradores pueden seguir viendo y borrando los datos personales guardados.'
+      - 'Después, repase sus propios textos. Una página que invita a suscribirse confunde si ya no hay formulario. Esto vale para cada idioma de su sitio.'
+  - heading: Crear un módulo propio
+    paragraphs:
+      - 'Si le falta una función, su equipo puede escribir un módulo propio. Aparece en la misma página que los demás y tiene el mismo interruptor. Él mismo declara su menú, sus permisos y sus ajustes. La guía para desarrolladores construye paso a paso un módulo para cursos.'
+      - 'Su módulo está en la parte del proyecto que le pertenece. Una nueva versión del starter no lo toca.'

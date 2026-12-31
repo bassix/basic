@@ -1,0 +1,56 @@
+# Development overlay for the php service: extras on top of docker-compose.php.yml.
+services:
+  php:
+    image: ${IMAGE_REPOSITORY:-basic}/php:${IMAGE_TAG:-dev}-dev
+    build:
+      target: dev
+    environment:
+      APP_ENV: dev
+      APP_DEBUG: "1"
+      # Linux-volume locks shared by every writer and the backup bridge (#1693).
+      MEDIA_LOCK_DIR: /var/www/html/backend/var/media-locks
+      # docker-up.sh supplies the mounted checkout's HEAD without exposing .git to the container.
+      APP_COMMIT:
+      MAILER_DSN: smtp://mailer:1025
+      # nginx's own port next to Caddy (APP_PUBLIC_BASE_URL) and the admin dev server's own port may write to the session
+      # API too (R-95-38); the value of .env is appended to these two (empty entries are ignored)
+      APP_TRUSTED_ORIGINS: http://localhost:${NGINX_PORT:-10200},http://localhost:${ADMIN_DEV_PORT:-10243},${APP_TRUSTED_ORIGINS:-}
+      COMPOSER_CACHE_DIR: /var/cache/composer
+    volumes:
+      - type: bind
+        source: ./backend
+        target: /var/www/html/backend
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./content
+        target: /var/www/html/content
+        read_only: true
+        bind:
+          create_host_path: false
+      - media_locks:/var/www/html/backend/var/media-locks
+      - php_vendor:/var/www/html/backend/vendor
+      - type: bind
+        source: ./fixtures
+        target: /var/www/html/fixtures
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./design/tokens.email.json
+        target: /var/www/html/design/tokens.email.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./frontend/libs/core/contexts/customers/countries.json
+        target: /var/www/html/frontend/libs/core/contexts/customers/countries.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - composer_cache:/var/cache/composer
+
+volumes:
+  media_locks:
+  php_vendor:
+  composer_cache:

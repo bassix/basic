@@ -1,0 +1,179 @@
+# Controlled content mutation: capture, change one field, GET, restore, GET. Requires valid stored data.
+# Run the whole [write] chain; do not run an isolated mutation on a shared stack.
+
+### [write] Capture original content
+GET {{base}}/api/admin/settings/content
+Accept: application/json
+
+> {%
+    client.test("[write] content original is readable", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] content original is readable");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] content original is readable");
+            throw error;
+        }
+    });
+    const body = response.body;
+    // `legal.termsAvailable` is read only: a PUT carrying it is refused as invalid_request.
+    delete body.legal.termsAvailable;
+    delete body.cookieNotice.customPrivacy;
+    delete body.cookieNotice.locales;
+    client.global.set("content_original", JSON.stringify(body));
+    body.legal.showTemplateNotice = !body.legal.showTemplateNotice;
+    client.global.set("content_changed", JSON.stringify(body));
+%}
+
+### [write] Save controlled content change
+PUT {{base}}/api/admin/settings/content
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{{content_changed}}
+
+> {%
+    client.test("[write] content save returns exactly 200 with the changed field", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(response.body.legal.showTemplateNotice) === JSON.stringify(JSON.parse(client.global.get("content_changed")).legal.showTemplateNotice), "changed field");
+            client.log("HTTP-CHECK PASS [write] content save returns exactly 200 with the changed field");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] content save returns exactly 200 with the changed field");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted content change
+GET {{base}}/api/admin/settings/content
+Accept: application/json
+
+> {%
+    client.test("[write] content GET proves the controlled change persisted", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(response.body.legal.showTemplateNotice) === JSON.stringify(JSON.parse(client.global.get("content_changed")).legal.showTemplateNotice), "persisted field");
+            client.log("HTTP-CHECK PASS [write] content GET proves the controlled change persisted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] content GET proves the controlled change persisted");
+            throw error;
+        }
+    });
+%}
+
+### [write] Restore original content
+PUT {{base}}/api/admin/settings/content
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{{content_original}}
+
+> {%
+    client.test("[write] content restore returns exactly 200", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] content restore returns exactly 200");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] content restore returns exactly 200");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read restored content
+GET {{base}}/api/admin/settings/content
+Accept: application/json
+
+> {%
+    client.test("[write] content GET proves the original field is restored", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(response.body.legal.showTemplateNotice) === JSON.stringify(JSON.parse(client.global.get("content_original")).legal.showTemplateNotice), "restored field");
+            client.log("HTTP-CHECK PASS [write] content GET proves the original field is restored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] content GET proves the original field is restored");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Unknown field
+PUT {{base}}/api/admin/settings/content
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "nonsense": true
+}
+
+> {%
+    client.test("[negative] settings-content rejects the malformed body", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "invalid_request", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] settings-content rejects the malformed body");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] settings-content rejects the malformed body");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] legal settings are readable
+GET {{base}}/api/admin/settings/legal
+Accept: application/json
+
+> {%
+    client.test("[smoke] legal settings are readable", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] legal settings are readable");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] legal settings are readable");
+            throw error;
+        }
+    });
+%}
+
+### [negative] legal rejects unknown members
+PATCH {{base}}/api/admin/settings/legal
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/merge-patch+json
+
+{"unknown":true}
+
+> {%
+    client.test("[negative] legal rejects unknown members", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] legal rejects unknown members");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] legal rejects unknown members");
+            throw error;
+        }
+    });
+%}
+
+### [negative] content rejects unknown members
+PATCH {{base}}/api/admin/settings/content
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/merge-patch+json
+
+{"unknown":true}
+
+> {%
+    client.test("[negative] content rejects unknown members", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] content rejects unknown members");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] content rejects unknown members");
+            throw error;
+        }
+    });
+%}

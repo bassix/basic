@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Einladung zu {{ branding.siteName }}{% endblock %}
+{% block content %}Sie wurden in die Verwaltung von {{ branding.siteName }} eingeladen. Über den folgenden Link wählen Sie Ihr eigenes Passwort; er funktioniert einmal und läuft am {{ fields.expiresAt }} ab.
+
+Passwort wählen: {{ fields.link }}
+
+Wenn Sie diese Einladung nicht erwartet haben, ignorieren Sie diese Nachricht; ohne den Link wird kein Konto nutzbar.
+
+Diese Nachricht wurde automatisch versendet.
+{% endblock %}

@@ -1,0 +1,100 @@
+@let actions =
+  [
+    { id: 'rename', label: ('styleguide.navigation.demo.actions.rename' | transloco) },
+    { id: 'duplicate', label: ('styleguide.navigation.demo.actions.duplicate' | transloco) },
+    { id: 'archive', label: ('styleguide.navigation.demo.actions.archive' | transloco) },
+    { id: 'delete', label: ('styleguide.navigation.demo.actions.delete' | transloco) },
+  ];
+<bx-styleguide-section
+  anchor="navigation-menu"
+  titleKey="styleguide.navigation.menu.title"
+  whenKey="styleguide.navigation.menu.when"
+  [code]="menuCode"
+>
+  <div class="part">
+    <div class="row">
+      <bx-menu
+        [label]="'styleguide.navigation.demo.actions.label' | transloco"
+        [items]="actions"
+        (chosen)="run($event)"
+      />
+      <output data-testid="menu-result">{{
+        lastAction() === null
+          ? ('styleguide.navigation.demo.actions.none' | transloco)
+          : ('styleguide.navigation.demo.actions.last'
+            | transloco
+              : { action: ('styleguide.navigation.demo.actions.' + lastAction() | transloco) })
+      }}</output>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.navigation.states.title' | transloco }}</h3>
+    <div class="cells" data-testid="states-menu">
+      @for (state of states; track state) {
+        <div class="cell">
+          <p class="state">{{ 'styleguide.navigation.states.' + state | transloco }}</p>
+          <bx-menu
+            [attr.data-state]="state === 'normal' ? null : state"
+            [label]="'styleguide.navigation.demo.actions.label' | transloco"
+            [items]="actions"
+          />
+        </div>
+      }
+      <div class="cell open">
+        <p class="state">{{ 'styleguide.navigation.states.open' | transloco }}</p>
+        <bx-menu
+          [label]="'styleguide.navigation.demo.actions.label' | transloco"
+          [items]="actions"
+          [open]="true"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="folder-rows" data-testid="auto-row-menus">
+    @for (
+      name of [
+        'styleguide.navigation.demo.home',
+        'styleguide.navigation.demo.services',
+        'styleguide.navigation.demo.contact',
+      ];
+      track name;
+      let first = $first
+    ) {
+      <div class="folder-row">
+        <span>{{ name | transloco }}</span>
+        <bx-menu-button
+          icon="more_vert"
+          align="end"
+          placement="auto"
+          touch
+          [label]="
+            'styleguide.actions.handles.actionsFor' | transloco: { name: (name | transloco) }
+          "
+        >
+          @for (action of actions; track action.id) {
+            <button
+              class="folder-action"
+              type="button"
+              role="menuitem"
+              tabindex="-1"
+              [disabled]="first && action.id === 'delete'"
+              [attr.aria-describedby]="
+                first && action.id === 'delete' ? 'styleguide-menu-reason' : null
+              "
+              (click)="run(action.id)"
+            >
+              {{ action.label }}
+            </button>
+          }
+        </bx-menu-button>
+      </div>
+    }
+    <p class="state" id="styleguide-menu-reason">
+      {{ 'styleguide.navigation.menu.reason' | transloco }}
+    </p>
+  </div>
+
+  <bx-styleguide-notes [keys]="menuNotes" />
+</bx-styleguide-section>

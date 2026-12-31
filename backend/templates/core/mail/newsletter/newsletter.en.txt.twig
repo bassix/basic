@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}{{ newsletter.subject }}{% endblock %}
+{% block salutation %}{% endblock %}
+{% block content %}{{ newsletter.text }}
+{% endblock %}
+{% block footerIntro %}You receive this newsletter because you subscribed to it. Unsubscribe: {{ fields.unsubscribeUrl }}{% endblock %}

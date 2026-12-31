@@ -1,0 +1,210 @@
+# Account life cycle, first half: deactivate, refuse, reactivate (#1852). Works on the accounts of users-invitations.http (the invited account, active
+# since auth/invitations-accept.http) and users-revoke-invitation.http (a passwordless pending account); run after users-profiles.http.
+# Deactivating ends sessions, links and sign-in at once; reactivation is an explicit second step that restores the state the account had before (an account
+# without a password returns to pending, its revoked invitation stays revoked). Nobody changes the state of their own account (409 own_account).
+# Needs a signed-in session: run auth/login.http first, the HTTP client keeps the cookie.
+
+### [smoke] Read own account id
+GET {{base}}/api/me
+Accept: application/json
+
+> {%
+    client.test("[smoke] the own account id is known", () => {
+        try {
+            client.assert(response.status === 200 && typeof response.body.id === "string", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [smoke] the own account id is known");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the own account id is known");
+            throw error;
+        }
+    });
+    client.global.set("own_id", String(response.body.id));
+%}
+
+### [write] Deactivate another account
+POST {{base}}/api/admin/users/{{invited_id}}/deactivate
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] the account is deactivated and remembers its state", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "deactivated" && response.body.reactivationStatus === "active", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] the account is deactivated and remembers its state");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the account is deactivated and remembers its state");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted account state
+GET {{base}}/api/admin/users
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("invited_id"));
+    client.test("[write] GET proves the account is deactivated", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined && member.status === "deactivated" && member.reactivationStatus === "active", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] GET proves the account is deactivated");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the account is deactivated");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Deactivate your own account
+POST {{base}}/api/admin/users/{{own_id}}/deactivate
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] deactivating the own account is exactly 409 own_account", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank" && response.body.code === "own_account", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [negative] deactivating the own account is exactly 409 own_account");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] deactivating the own account is exactly 409 own_account");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Reactivate an account that is not deactivated
+POST {{base}}/api/admin/users/{{revoke_id}}/reactivate
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] reactivating a pending account is exactly 409 state_conflict", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank" && response.body.code === "state_conflict", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [negative] reactivating a pending account is exactly 409 state_conflict");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] reactivating a pending account is exactly 409 state_conflict");
+            throw error;
+        }
+    });
+%}
+
+### [write] Reactivate the deactivated account
+POST {{base}}/api/admin/users/{{invited_id}}/reactivate
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] the account returns to the state it had", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "active" && response.body.reactivationStatus === null, String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] the account returns to the state it had");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the account returns to the state it had");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted reactivated state
+GET {{base}}/api/admin/users
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("invited_id"));
+    client.test("[write] GET proves the account is active again", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined && member.status === "active", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] GET proves the account is active again");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the account is active again");
+            throw error;
+        }
+    });
+%}
+
+### [write] Deactivate the passwordless pending account
+POST {{base}}/api/admin/users/{{revoke_id}}/deactivate
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] the pending account is deactivated and remembers pending", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "deactivated" && response.body.reactivationStatus === "pending", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] the pending account is deactivated and remembers pending");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the pending account is deactivated and remembers pending");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted passwordless deactivated state
+GET {{base}}/api/admin/users
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("revoke_id"));
+    client.test("[write] GET proves the passwordless account is deactivated", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined && member.status === "deactivated" && member.reactivationStatus === "pending", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] GET proves the passwordless account is deactivated");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the passwordless account is deactivated");
+            throw error;
+        }
+    });
+%}
+
+### [write] Reactivate the passwordless account without a new invitation
+POST {{base}}/api/admin/users/{{revoke_id}}/reactivate
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] the passwordless account returns to pending", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "pending" && response.body.invitation.state === "revoked", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] the passwordless account returns to pending");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the passwordless account returns to pending");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted reactivated pending state
+GET {{base}}/api/admin/users
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("revoke_id"));
+    client.test("[write] GET proves the passwordless account is pending", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined && member.status === "pending" && member.invitation.state === "revoked", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] GET proves the passwordless account is pending");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the passwordless account is pending");
+            throw error;
+        }
+    });
+%}

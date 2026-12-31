@@ -1,0 +1,31 @@
+<bx-styleguide-section
+  anchor="basics-lists"
+  titleKey="styleguide.sections.lists.title"
+  whenKey="styleguide.sections.lists.when"
+  [code]="listCode"
+>
+  <div class="specimen">
+    <ul>
+      <li>{{ 'styleguide.lists.item' | transloco: { n: 1 } }}</li>
+      <li>
+        {{ 'styleguide.lists.item' | transloco: { n: 2 } }}
+        <ul>
+          <li>{{ 'styleguide.lists.nested' | transloco: { n: 1 } }}</li>
+          <li>{{ 'styleguide.lists.nested' | transloco: { n: 2 } }}</li>
+        </ul>
+      </li>
+      <li>{{ 'styleguide.lists.item' | transloco: { n: 3 } }}</li>
+    </ul>
+    <ol start="3">
+      @for (item of items; track item) {
+        <li>{{ 'styleguide.lists.step' | transloco: { n: item + 2 } }}</li>
+      }
+    </ol>
+    <dl>
+      @for (item of items.slice(0, 2); track item) {
+        <dt>{{ 'styleguide.lists.term' | transloco: { n: item } }}</dt>
+        <dd>{{ 'styleguide.lists.description' | transloco: { n: item } }}</dd>
+      }
+    </dl>
+  </div>
+</bx-styleguide-section>

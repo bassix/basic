@@ -1,0 +1,31 @@
+<bx-page-head
+  [heading]="'contact.page.title' | transloco"
+  [lead]="'contact.page.intro' | transloco"
+  [breadcrumbLabel]="'shell.breadcrumb' | transloco"
+  [breadcrumbs]="[
+    { label: 'shell.home' | transloco, href: '/' + locale() },
+    { label: 'contact.page.title' | transloco },
+  ]"
+/>
+<article class="contact">
+  <div class="columns" [class.with-sidebar]="sidebar !== null">
+    <section id="contact-form" class="write">
+      <h2>{{ 'contact.page.write' | transloco }}</h2>
+      <p class="note">{{ 'contact.page.mail' | transloco }}</p>
+      <bx-contact-form />
+    </section>
+    @if (sidebar; as aside) {
+      <aside class="sidebar" [attr.aria-label]="aside.labelKey | transloco">
+        <ng-container *ngComponentOutlet="aside.component" />
+      </aside>
+    }
+    <section class="details">
+      <h2>{{ 'contact.page.details' | transloco }}</h2>
+      <bx-public-contacts />
+      <bx-contact-noscript [link]="false" />
+    </section>
+    @if (newsletter) {
+      <bx-newsletter-section class="newsletter" />
+    }
+  </div>
+</article>

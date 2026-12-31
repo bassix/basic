@@ -1,0 +1,117 @@
+<ng-template bxAdminPageActions [bxAdminPageMeta]="period()">
+  @if (hasRanges()) {
+    <bx-usage-ranges />
+  }
+</ng-template>
+
+@if (feed.problem() !== null) {
+  <bx-card icon="error" [heading]="'admin.statistics.failed.title' | transloco" [level]="2">
+    <bx-usage-problem />
+  </bx-card>
+}
+@switch (state()) {
+  @case ('off') {
+    <bx-card [heading]="'admin.statistics.off.title' | transloco" [level]="2">
+      {{ 'admin.statistics.off.text' | transloco }}
+      @if (mayOpenModules) {
+        <bx-usage-link actions route="/modules" [text]="'admin.statistics.off.open' | transloco" />
+      }
+    </bx-card>
+  }
+  @case ('never') {
+    <bx-card [heading]="'admin.statistics.never.title' | transloco" [level]="2">
+      {{ 'admin.statistics.never.text' | transloco }}
+      <bx-usage-link actions [href]="website()" [text]="'admin.user.website' | transloco" />
+    </bx-card>
+  }
+  @case ('figures') {
+    @if (quiet(); as silence) {
+      <bx-card icon="warning" [heading]="silence.heading" [level]="2">
+        {{ silence.text }}
+        <bx-usage-link actions [href]="website()" [text]="'admin.user.website' | transloco" />
+      </bx-card>
+    }
+    <div
+      class="figures"
+      [attr.data-stale]="feed.stale() ? '' : null"
+      [attr.aria-busy]="feed.stale()"
+    >
+      <bx-card [heading]="'admin.statistics.visits' | transloco" [level]="2">
+        <bx-button-group meta [label]="'admin.statistics.view' | transloco">
+          <bx-button
+            variant="secondary"
+            size="sm"
+            [pressed]="view() === 'chart'"
+            (click)="view.set('chart')"
+          >
+            {{ 'admin.statistics.viewChart' | transloco }}
+          </bx-button>
+          <bx-button
+            variant="secondary"
+            size="sm"
+            [pressed]="view() === 'table'"
+            (click)="view.set('table')"
+          >
+            {{ 'admin.statistics.viewTable' | transloco }}
+          </bx-button>
+        </bx-button-group>
+        <div class="visits">
+          <bx-usage-key-figures [summary]="summary()" />
+          <bx-usage-trend [summary]="summary()" [view]="view()" />
+        </div>
+      </bx-card>
+      <div class="rankings">
+        @for (ranking of rankings(); track ranking.key) {
+          <bx-card
+            [heading]="'admin.statistics.' + ranking.key + '.title' | transloco"
+            [level]="2"
+            [attr.data-ranking]="ranking.key"
+          >
+            @if (ranking.items.length > top || list.cut()) {
+              <bx-button
+                meta
+                class="all"
+                variant="tertiary"
+                size="sm"
+                [label]="
+                  ('admin.statistics.' + ranking.key + '.title' | transloco) +
+                  ': ' +
+                  texts.of('all', { count: ranking.items.length })
+                "
+                (click)="showAll(ranking.key)"
+              >
+                <span class="long">{{ texts.of('all', { count: ranking.items.length }) }}</span>
+                <span class="short">{{
+                  texts.of('allShort', { count: ranking.items.length })
+                }}</span>
+              </bx-button>
+            }
+            <bx-rank-list
+              #list
+              [label]="'admin.statistics.' + ranking.key + '.title' | transloco"
+              [nameLabel]="'admin.statistics.' + ranking.key + '.name' | transloco"
+              [countLabel]="'admin.statistics.' + ranking.key + '.count' | transloco"
+              [empty]="'admin.statistics.' + ranking.key + '.empty' | transloco"
+              [items]="ranking.items.slice(0, top)"
+              [room]="top"
+              [loading]="summary() === null"
+            />
+          </bx-card>
+        }
+      </div>
+      <p class="note">{{ 'admin.statistics.note' | transloco }}</p>
+    </div>
+    <bx-dialog size="content" [heading]="completeTitle()" [(open)]="completeOpen">
+      <bx-rank-list
+        [wrap]="true"
+        [columns]="2"
+        [label]="completeTitle()"
+        [nameLabel]="texts.of(complete() + '.name')"
+        [countLabel]="texts.of(complete() + '.count')"
+        [shareLabel]="texts.of('pages.share')"
+        [shareOf]="completeTotal()"
+        [items]="completeItems()"
+      />
+    </bx-dialog>
+  }
+}

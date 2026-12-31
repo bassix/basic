@@ -1,0 +1,59 @@
+@use '../../../../features/admin-layout/facts';
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-4;
+
+  // its box stands in one line with the boxes below it
+  bx-list-select-all {
+    @apply px-4;
+  }
+
+  .toolbar {
+    @apply flex justify-end;
+  }
+
+  .search {
+    @apply w-full min-w-0 sm:w-64;
+  }
+
+  // one column may shrink below its longest word (an e-mail address as the heading wraps), else it widens the page
+  .accounts {
+    @apply grid grid-cols-1 gap-4 lg:grid-cols-2;
+
+    li {
+      @apply min-w-0;
+    }
+  }
+
+  .facts {
+    @apply flex flex-col gap-2;
+  }
+
+  .fact {
+    @include facts.fact;
+  }
+
+  // the time left is plain text outside the alert: a live region would read it out every minute
+  .countdown {
+    @apply mt-2 text-body-2 text-on-surface-variant;
+  }
+
+  bx-alert {
+    @apply mt-4 block;
+  }
+
+  .actions {
+    @apply flex flex-wrap items-center gap-3;
+  }
+}
+
+:host-context(.admin-large-text) {
+  @apply @container;
+
+  @container (width < 45rem) {
+    .accounts {
+      @apply grid-cols-1;
+    }
+  }
+}

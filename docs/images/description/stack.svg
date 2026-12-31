@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 768 525" width="768" height="525" role="img">
+<title>The browser reaches Caddy, the encrypted entrance, and then nginx. nginx delivers the admin area and passes the rest to Node, which renders the website, or to PHP, which is the API and hands out the pictures. Node asks PHP for its data. In the background one worker sends e-mails and runs planned tasks, another converts pictures. PHP and the workers use the database.</title>
+<style>text{font-family:Arial, Helvetica, 'Liberation Sans', sans-serif}.page{fill:#faf8f5}.group{fill:none;stroke:#7a7a77}.band{fill:#cce5ff;fill-opacity:.6;stroke:#007dbd;stroke-width:2}.own{fill:#ffdbc9;fill-opacity:.6;stroke:#e06900;stroke-width:2}path{fill:none;stroke:#007dbd;stroke-width:2}path.accent{stroke:#e06900}path.head{fill:#007dbd;stroke:none}path.head.accent{fill:#e06900}.box{fill:#ffffff;stroke:#007dbd;stroke-width:2}.box.accent{stroke:#e06900}.box.own{fill:#ffdbc9;stroke:#e06900}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#7a7a77;stroke:none}.box.field{stroke:#7a7a77;stroke-width:1}.box.button{fill:#007dbd;stroke:none}text{fill:#0b2a3c;font-weight:700}text.text{fill:#4f4539;font-weight:400}text.digit{fill:#ffffff}
+@media (prefers-color-scheme:dark){.page{fill:#15171b}.group{fill:none;stroke:#a7a8ad}.band{fill:#004b73;fill-opacity:.6;stroke:#2b98dd;stroke-width:2}.own{fill:#753400;fill-opacity:.6;stroke:#fc7800;stroke-width:2}path{fill:none;stroke:#2b98dd;stroke-width:2}path.accent{stroke:#fc7800}path.head{fill:#2b98dd;stroke:none}path.head.accent{fill:#fc7800}.box{fill:#0f1115;stroke:#2b98dd;stroke-width:2}.box.accent{stroke:#fc7800}.box.own{fill:#753400;stroke:#fc7800}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#a7a8ad;stroke:none}.box.field{stroke:#a7a8ad;stroke-width:1}.box.button{fill:#2b98dd;stroke:none}text{fill:#f2f4f7;font-weight:700}text.text{fill:#d3c4b4;font-weight:400}text.digit{fill:#ffffff}}</style>
+<rect class="page" x="-16" y="-16" width="768" height="525" rx="12"/>
+<rect class="group" x="474" y="248" width="260" height="160.7" rx="14" stroke-dasharray="7 5"/>
+<path class="accent" d="M368 56V74"/>
+<path class="head accent" d="M368 83l-6 -11h12z"/>
+<path class="starter" d="M368 138V156"/>
+<path class="head starter" d="M368 165l-6 -11h12z"/>
+<path class="starter" d="M170 220V238"/>
+<path class="head starter" d="M170 247l-6 -11h12z"/>
+<path class="starter" d="M335 220V238"/>
+<path class="head starter" d="M335 247l-6 -11h12z"/>
+<path class="starter" d="M192 328.35H230"/>
+<path class="head starter" d="M239 328.35l-11 -6v12z"/>
+<path class="starter" d="M335 408.7V426.7"/>
+<path class="head starter" d="M335 435.7l-6 -11h12z"/>
+<path class="starter" d="M604 408.7V426.7"/>
+<path class="head starter" d="M604 435.7l-6 -11h12z"/>
+<rect class="box own" x="148" y="2" width="440" height="54" rx="10"/>
+<rect class="box starter" x="148" y="84" width="440" height="54" rx="10"/>
+<rect class="box starter" x="148" y="166" width="440" height="54" rx="10"/>
+<rect class="box starter" x="486" y="280.7" width="236" height="54" rx="10"/>
+<rect class="box starter" x="486" y="342.7" width="236" height="54" rx="10"/>
+<rect class="box starter" x="2" y="248" width="190" height="160.7" rx="10"/>
+<rect class="box starter" x="240" y="248" width="190" height="160.7" rx="10"/>
+<rect class="box starter" x="240" y="436.7" width="494" height="54" rx="10"/>
+<text class="title" transform="translate(368 26)" font-size="15.3" text-anchor="middle">Browser</text>
+<text class="text" transform="translate(368 43.1)" font-size="12.6" text-anchor="middle">visitors and your team</text>
+<text class="title" transform="translate(368 108)" font-size="15.3" text-anchor="middle">Caddy</text>
+<text class="text" transform="translate(368 125.1)" font-size="12.6" text-anchor="middle">the encrypted entrance</text>
+<text class="title" transform="translate(368 190)" font-size="15.3" text-anchor="middle">nginx</text>
+<text class="text" transform="translate(368 207.1)" font-size="12.6" text-anchor="middle">delivers the admin area, passes on the rest</text>
+<text class="title" transform="translate(488 271.8)" font-size="15.3" text-anchor="start">In the background</text>
+<text class="title" transform="translate(604 304.7)" font-size="15.3" text-anchor="middle">Worker</text>
+<text class="text" transform="translate(604 321.8)" font-size="12.6" text-anchor="middle">sends e-mails, runs planned tasks</text>
+<text class="title" transform="translate(604 366.7)" font-size="15.3" text-anchor="middle">Media worker</text>
+<text class="text" transform="translate(604 383.8)" font-size="12.6" text-anchor="middle">converts pictures</text>
+<text class="title" transform="translate(97 325.3)" font-size="15.3" text-anchor="middle">Node</text>
+<text class="text" transform="translate(97 342.5)" font-size="12.6" text-anchor="middle">renders the website</text>
+<text class="title" transform="translate(335 325.3)" font-size="15.3" text-anchor="middle">PHP</text>
+<text class="text" transform="translate(335 342.5)" font-size="12.6" text-anchor="middle">the API and the pictures</text>
+<text class="title" transform="translate(487 460.7)" font-size="15.3" text-anchor="middle">Database</text>
+<text class="text" transform="translate(487 477.8)" font-size="12.6" text-anchor="middle">MariaDB, PostgreSQL or SQLite</text>
+</svg>

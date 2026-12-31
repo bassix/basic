@@ -1,0 +1,13 @@
+<div bxToastClearance>
+  <bx-icon name="edit_note" />
+  <span role="status">{{ 'sectionFooter.oneChange' | transloco }}</span>
+  @if (lastSaved(); as time) {
+    <small>{{ 'sectionFooter.lastSaved' | transloco: { time } }}</small>
+  }
+  <bx-button variant="tertiary" [disabled]="busy()" (click)="discard.emit()">{{
+    'sectionFooter.discard' | transloco
+  }}</bx-button>
+  <bx-button [loading]="busy()" [disabled]="blocked()" (click)="save.emit($event)"
+    >{{ label() }} <kbd>{{ 'account.area.shortcut' | transloco }}</kbd></bx-button
+  >
+</div>

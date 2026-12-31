@@ -1,0 +1,106 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-3 text-dense-label weight-regular text-on-surface-variant;
+
+  .legend {
+    @apply flex flex-wrap gap-x-5 gap-y-1;
+
+    li {
+      @apply inline-flex min-h-5 items-center gap-2;
+    }
+
+    // two lines on a phone, where the legend breaks after the two series
+    .shape {
+      @apply h-11 w-full max-w-96 rounded-sm bg-surface-container-highest md:h-5;
+    }
+  }
+
+  // the height is fixed here, before the first measurement, and is the same for the drawing and the table
+  .box {
+    @apply h-50 min-w-0 md:h-75;
+  }
+
+  .plot {
+    @apply relative h-full touch-pan-y rounded-sm;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .mark {
+    @apply h-3 w-5 shrink-0 overflow-visible;
+  }
+
+  // the drawing has the width of the last measurement; it never exceeds its card until the next one (issue 2696)
+  .drawing {
+    @apply absolute inset-0 max-w-full overflow-visible fill-on-surface-variant text-dense-meta;
+  }
+
+  [data-tone='1'] {
+    @apply text-chart-1;
+  }
+
+  [data-tone='2'] {
+    @apply text-chart-2;
+  }
+
+  .stroke {
+    @apply fill-none stroke-current stroke-2;
+  }
+
+  .guide {
+    @apply stroke-admin-line opacity-70;
+
+    &.base {
+      @apply opacity-100;
+    }
+  }
+
+  .reference {
+    @apply fill-none stroke-outline;
+  }
+
+  .cursor {
+    @apply stroke-on-surface-variant;
+  }
+
+  .dot {
+    @apply fill-current stroke-admin-card stroke-2;
+  }
+
+  // the line of the sample runs through its point, so it does not read as dashed
+  .mark .dot {
+    @apply stroke-0;
+  }
+
+  .ring {
+    @apply fill-admin-card stroke-current stroke-2;
+  }
+
+  .empty {
+    @apply fill-admin-card stroke-on-surface-variant;
+  }
+
+  .value {
+    @apply fill-on-surface stroke-admin-card stroke-4 weight-semibold;
+  }
+
+  @media (forced-colors: active) {
+    --bx-chart-1: CanvasText;
+    --bx-chart-2: CanvasText;
+  }
+}
+
+:host([data-size='tile']) {
+  @apply md:gap-0;
+
+  .box {
+    @apply h-43 md:h-55;
+  }
+
+  .shape {
+    @apply md:mb-1 md:h-4;
+  }
+}

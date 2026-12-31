@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+    <entity name="App\Core\Site\Domain\NavigationEntry" table="navigation_entry" read-only="true">
+        <indexes><index name="idx_nav_visible" columns="visible,id"/></indexes>
+        <id name="id" type="string" length="36"/>
+        <field name="labels" type="json"/>
+        <field name="targetType" column="target_type" type="string" length="16"/>
+        <field name="targetValue" column="target_value" type="string" length="2048"/>
+        <field name="visible" type="boolean"/>
+        <field name="newTab" column="new_tab" type="boolean"/>
+        <field name="address" type="json" nullable="true"/>
+        <field name="access" type="string" length="16"><options><option name="default">everyone</option></options></field>
+        <field name="accessGroups" column="access_groups" type="json"><options><option name="default">[]</option></options></field>
+    </entity>
+</doctrine-mapping>

@@ -1,0 +1,32 @@
+// Ruleset for bin/check/docs-lint.sh (plan/10-foundation/14-pipeline.md, job docs-lint; design alignment #2, item 8).
+// Default markdownlint rules; every deviation is listed here with its reason. Relaxations only via PR with a reason.
+{
+  "config": {
+    "default": true,
+    // Line length: the plan and documents write a paragraph as one line
+    "MD013": false,
+    // Table style: the separator row |---| is the plan's house style
+    "MD060": false,
+    // First line: the README starts with an HTML banner, archive files with an archive notice
+    "MD041": false,
+    // Duplicate headings are forbidden only under the same parent section (finding lists in review reports)
+    "MD024": { "siblings_only": true },
+    // HTML only for the README banner and collapsible evidence in PR descriptions
+    "MD033": { "allowed_elements": ["div", "details", "summary", "br"] }
+  },
+  "globs": [
+    "plan/**/*.md",
+    "docs/**/*.md",
+    "upgrading.d/**/*.md",
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "NOTICE.md",
+    "SECURITY.md",
+    ".agents/**/*.md",
+    ".gitea/**/*.md",
+    ".github/**/*.md"
+  ]
+}

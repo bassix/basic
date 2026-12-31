@@ -1,0 +1,30 @@
+# Development-only database web UI (phpMyAdmin), added to the file list only with --with-tools.
+services:
+  phpmyadmin:
+    image: phpmyadmin:5.2.3@sha256:7d0b1d9826aa1345a4cab1feded7b19b5f8b1d90579b3180fbc1353157e35c7b
+    container_name: ${APP_NAME:?required}_phpmyadmin
+    profiles:
+      - tools
+    restart: unless-stopped
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt: [no-new-privileges:true]
+    environment:
+      PMA_HOST: mariadb
+      PMA_PORT: "3306"
+    ports:
+      - 127.0.0.1:${PHPMYADMIN_PORT:-10292}:80
+    networks:
+      - internal
+      - external
+    healthcheck:
+      test: ["CMD", "php", "-d", "allow_url_fopen=1", "-r", "exit(@file_get_contents('http://127.0.0.1/') === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

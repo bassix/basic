@@ -1,0 +1,46 @@
+# GET /api/site: the public site settings; account.headerLink switches the silhouette icon in the header (R-91-05).
+
+### [smoke] Site
+GET {{base}}/api/site
+Accept: application/json
+
+> {%
+    client.test("[smoke] the settings answer", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(response.body.defaultShareImage === null || /^[a-z0-9][a-z0-9_-]{0,99}$/.test(response.body.defaultShareImage), "defaultShareImage is a public key or null");
+            client.log("HTTP-CHECK PASS [smoke] the settings answer");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the settings answer");
+            throw error;
+        }
+    });
+    client.test("[smoke] account.headerLink is a boolean", () => {
+        try {
+            client.assert(typeof response.body.account.headerLink === "boolean", String(JSON.stringify(response.body.account)));
+            client.log("HTTP-CHECK PASS [smoke] account.headerLink is a boolean");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] account.headerLink is a boolean");
+            throw error;
+        }
+    });
+    client.test("[smoke] active public modules only", () => {
+        try {
+            client.assert(Array.isArray(response.body.modules), "modules must be a list");
+            client.assert(response.body.modules.every(id => ["newsletter", "statistics", "contact"].includes(id)), "public module allowlist");
+            client.log("HTTP-CHECK PASS [smoke] active public modules only");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] active public modules only");
+            throw error;
+        }
+    });
+    client.test("[smoke] no internal field", () => {
+        try {
+            client.assert(response.body.antispam === undefined, String("antispam"));
+            client.log("HTTP-CHECK PASS [smoke] no internal field");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] no internal field");
+            throw error;
+        }
+    });
+%}

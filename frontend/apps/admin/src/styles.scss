@@ -1,0 +1,207 @@
+// Global styles of the admin app: the same Basics as the website (R-32-02) without its page texture and hero. Component
+// stylesheets use `@apply` only (plan/90-reference/93-design-system.md R-93-10 to R-93-14).
+@use 'sass:meta';
+@use '@angular/material' as mat;
+@layer theme, base, components, utilities;
+@import 'tailwindcss/preflight.css' layer(base);
+@import '../../../libs/project/basics-generated/base.css';
+
+// The admin is denser than the website (R-32-01, Material density -1). Only the density tokens are taken from here: it
+// comes before the shared theme, which emits no density tokens at 0 and overrides the structure defaults again.
+html {
+  @include mat.theme(
+    (
+      density: -1,
+    )
+  );
+}
+
+@include meta.load-css('../../../libs/project/basics-generated/material-theme');
+@include meta.load-css('../../../libs/core/basics/dialog');
+@include meta.load-css('../../../libs/core/basics/javascript');
+@include meta.load-css('../../../libs/core/basics/loading');
+@include meta.load-css('../../../libs/core/basics/page-head');
+@include meta.load-css('../../../libs/core/basics/save-snackbar');
+@include meta.load-css('../../../libs/core/basics/rich-text-code');
+@include meta.load-css('../../../libs/core/basics/rich-text-tables');
+@include meta.load-css('../../../libs/core/basics/surfaces');
+@include meta.load-css('../../../libs/core/features/admin-layout/editorial-list/table');
+
+// The taxonomy list keeps its status before its primary action at every width.
+bx-admin-blog-taxonomy .collection .list-bar .status {
+  @apply order-none;
+}
+
+html {
+  @apply bg-surface text-on-surface font-body text-body-1;
+
+  // a field reached with Tab, or scrolled into view above the software keyboard, stays clear of the sticky header
+  // and of the sticky save bar of a form (up to two rows on a phone)
+  @apply scroll-pt-18 scroll-pb-28;
+
+  // while the bar of a list stands below the header (bx-list-toolbar), it is clear of the bar too
+  &:has([data-covered]) {
+    --bx-list-clearance: calc(var(--bx-layout-header-height) + var(--bx-list-bar-height));
+
+    @apply md:scroll-pt-(--bx-list-clearance);
+  }
+}
+
+// Scope shared components to the workspace. Its panels use the admin card role, including
+// the settings sections that use the low container surface rather than a bx-card.
+#main {
+  --bx-surface-container-low: var(--bx-admin-card);
+  --bx-button-md-min-height: var(--bx-layout-admin-control);
+  --bx-button-sm-min-height: var(--bx-layout-admin-control-small);
+
+  @apply bg-admin-canvas text-dense;
+
+  // The page declares these templates, but the layout renders them outside the page host.
+  .page-header .page-actions {
+    > div {
+      @apply flex min-w-0 flex-wrap items-center gap-2;
+    }
+
+    a {
+      @apply inline-flex min-h-admin-control items-center rounded-sm px-2 text-dense-label text-link focus-visible:outline-2 focus-visible:outline-focus-ring;
+    }
+
+    [role='menuitem'] {
+      @apply flex min-h-admin-control items-center rounded-sm px-3 text-left text-dense-label text-on-surface hover:bg-admin-hover focus:bg-admin-hover;
+    }
+  }
+
+  // Statistics: on a phone the choice of the period fills a row of its own. The line that spells it out follows with
+  // the help link at its end; the title stands in the app bar.
+  .page-header:has(bx-usage-ranges) {
+    @apply max-md:mb-2.5 max-md:flex-col-reverse;
+
+    .page-title {
+      @apply max-md:flex-nowrap max-md:gap-x-1;
+    }
+
+    .page-actions {
+      @apply max-md:w-full;
+    }
+
+    .meta {
+      @apply max-md:flex-1 max-md:text-dense-meta;
+    }
+
+    .chapter-help {
+      // its touch target of 44 px takes no room from the line and none between the buttons and the figures
+      @apply max-md:order-1 max-md:-my-3.5 max-md:-ms-4 max-md:justify-end max-md:text-dense-meta;
+    }
+  }
+
+  bx-card > .card,
+  bx-table .cards > li,
+  bx-table .scroll {
+    @apply border-admin-line bg-admin-card;
+  }
+
+  bx-card > .card {
+    @apply shadow-none backdrop-filter-none;
+  }
+
+  h2,
+  bx-card .heading {
+    @apply text-dense-section;
+  }
+
+  // A section heading takes the focus by script only, after a jump to it; no ring around the text.
+  :is(h2, h3)[tabindex='-1']:focus-visible {
+    @apply outline-none;
+  }
+
+  bx-card .meta,
+  bx-table .cell-detail {
+    @apply text-dense-meta;
+  }
+
+  bx-admin-kpi-tile .number {
+    @apply text-dense-figure;
+  }
+
+  bx-table .cards,
+  bx-table table {
+    @apply text-dense-table;
+  }
+
+  bx-button .button,
+  bx-tabs [role='tab'],
+  bx-form-field .label {
+    @apply text-dense-label;
+  }
+
+  bx-admin-newsletter-subscribers .registration-dates bx-form-field > .field {
+    @apply md:row-span-3 md:grid md:grid-rows-subgrid;
+  }
+
+  // One height for every kind of field, so a row of filters has one line of labels and one of boxes.
+  bx-input .control,
+  bx-select .control,
+  bx-search-field .box,
+  bx-date-field .editor,
+  bx-tabs [role='tab'] {
+    @apply min-h-admin-control;
+  }
+
+  bx-date-field mat-datepicker-toggle {
+    --mat-icon-button-state-layer-size: var(--bx-layout-admin-control-small);
+
+    @apply size-admin-control-small;
+  }
+
+  bx-search-field .control,
+  bx-date-field .control,
+  bx-pagination :is(button, a) {
+    @apply min-h-admin-control-small;
+  }
+}
+
+// The hit area of a switch, radio or checkbox belongs to its label. Keep the native
+// indicator at its normal size and include the dialogs and overlays outside main.
+@media (width < theme(--breakpoint-md)), (pointer: coarse) {
+  bx-admin-layout .breadcrumbs a {
+    @apply inline-flex min-h-admin-control min-w-admin-control items-center;
+  }
+
+  :is(#main, bx-dialog, bx-media-upload-dock, bx-toast-region, .cdk-overlay-container) {
+    button,
+    a[href],
+    input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='file']),
+    select,
+    textarea,
+    summary,
+    label:has(> input[type='checkbox']),
+    label:has(> input[type='radio']) {
+      @apply min-h-admin-control-small min-w-admin-control-small;
+    }
+  }
+
+  #main bx-table :is(th, td):has(> label > input[type='checkbox']) {
+    @apply px-0 text-center;
+
+    label {
+      @apply justify-center;
+    }
+  }
+
+  // Inline elements need a box for the minimum dimensions. Existing layout classes win.
+  :where(#main, bx-dialog)
+    :where(a[href], label:has(> input:is([type='checkbox'], [type='radio']))) {
+    @apply inline-flex items-center;
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-heading;
+  }
+}

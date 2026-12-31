@@ -1,0 +1,13 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  .prose {
+    @apply flex flex-col gap-3 text-body-1 text-on-surface;
+  }
+
+  ol.prose {
+    @apply list-decimal pl-6;
+  }
+}

@@ -1,0 +1,116 @@
+@if (!embedded()) {
+  <button
+    #trigger
+    class="trigger"
+    type="button"
+    aria-haspopup="dialog"
+    [attr.aria-label]="'palette.search' | transloco"
+    (click)="open(trigger)"
+  >
+    <bx-icon name="search" /><span>{{ 'palette.search' | transloco }}</span
+    ><kbd>{{ mac ? '⌘K' : ('palette.shortcut' | transloco) }}</kbd>
+  </button>
+}
+<dialog
+  #panel
+  [attr.open]="embedded() ? '' : null"
+  [class.example]="embedded()"
+  [attr.aria-label]="'palette.search' | transloco"
+  (cancel)="$event.preventDefault(); query() ? query.set('') : close()"
+>
+  <div class="sheet">
+    <header>
+      <bx-icon name="search" />
+      <input
+        #field
+        type="text"
+        role="combobox"
+        autocomplete="off"
+        maxlength="100"
+        aria-autocomplete="list"
+        aria-expanded="true"
+        [attr.aria-controls]="prefix + '-results'"
+        [attr.aria-activedescendant]="activeId()"
+        [attr.aria-label]="'palette.search' | transloco"
+        [placeholder]="'palette.search' | transloco"
+        [value]="query()"
+        (input)="query.set(field.value)"
+        (keydown)="key($event)"
+      />
+      @if (!embedded()) {
+        <button type="button" class="dismiss" (click)="close()">
+          <span>{{ 'palette.cancel' | transloco }}</span
+          ><kbd>Esc</kbd>
+        </button>
+      }
+    </header>
+    @let result = results();
+    <div class="scroll">
+      <div
+        [id]="prefix + '-results'"
+        role="listbox"
+        [attr.aria-label]="'palette.search' | transloco"
+      >
+        @for (group of result.groups; track $index; let number = $index) {
+          <div role="group" [attr.aria-labelledby]="prefix + '-group-' + number">
+            <h3 [id]="prefix + '-group-' + number">{{ group.title }}</h3>
+            @for (item of group.items; track $index) {
+              @let position = group.start + $index;
+              <button
+                type="button"
+                class="choice"
+                role="option"
+                tabindex="-1"
+                [id]="prefix + '-option-' + position"
+                [attr.aria-selected]="position === index()"
+                (click)="choose(item, $event)"
+              >
+                @if (item.icon; as icon) {
+                  <bx-icon [name]="icon" />
+                }
+                <span class="copy">
+                  <span class="name">
+                    @for (part of parts(item.title, term()); track $index) {
+                      <span [class.match]="part.match">{{ part.text }}</span>
+                    }
+                  </span>
+                  @if (item.meta) {
+                    <span class="meta">
+                      @for (part of parts(item.meta, term()); track $index) {
+                        <span [class.match]="part.match">{{ part.text }}</span>
+                      }
+                    </span>
+                  }
+                </span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+      <div role="status" aria-live="polite">
+        @for (message of result.messages; track message) {
+          <p>{{ message }}</p>
+        }
+        <span class="announce">{{
+          result.none
+            ? ('palette.nothing' | transloco)
+            : result.count === 1
+              ? ('palette.one' | transloco)
+              : ('palette.count' | transloco: { count: result.count })
+        }}</span>
+      </div>
+      @if (result.none) {
+        <div class="empty">
+          <h3>{{ 'palette.none' | transloco: { q: term() } }}</h3>
+          <p>{{ 'palette.searched' | transloco: { scopes: result.searched } }}</p>
+          @if (result.button; as button) {
+            <bx-button variant="secondary" (click)="choose(button, $event)">{{
+              button.title
+            }}</bx-button>
+          }
+        </div>
+      }
+    </div>
+    <footer>{{ 'palette.keys' | transloco }}</footer>
+  </div>
+</dialog>

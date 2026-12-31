@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+    <entity name="App\Core\Blog\Domain\TermTranslation" table="blog_term_translation" read-only="true">
+        <unique-constraints>
+            <unique-constraint name="uniq_blog_term_locale" columns="term_id,locale"/>
+            <unique-constraint name="uniq_blog_term_slug" columns="kind,locale,parent_scope,slug"/>
+        </unique-constraints>
+        <id name="id" type="string" column="id" length="36"/>
+        <field name="termId" type="string" column="term_id" length="36"/>
+        <field name="locale" type="string" column="locale" length="5"/>
+        <field name="name" type="string" column="name" length="100"/>
+        <field name="slug" type="string" column="slug" length="160"/>
+        <field name="kind" type="string" length="8" enum-type="App\Core\Blog\Domain\TaxonomyType"><options><option name="default">category</option></options></field>
+        <field name="parentScope" type="string" column="parent_scope" length="36"><options><option name="default">root</option></options></field>
+    </entity>
+</doctrine-mapping>

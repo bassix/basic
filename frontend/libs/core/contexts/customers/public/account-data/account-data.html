@@ -1,0 +1,111 @@
+@if (account.permissions().includes('account.export')) {
+  <section
+    class="section"
+    aria-labelledby="account-download-title"
+    [attr.aria-busy]="downloading()"
+  >
+    <h2 id="account-download-title">{{ 'account.data.download.title' | transloco }}</h2>
+    <p class="note">{{ 'account.data.download.text' | transloco }}</p>
+    @if (account.me()?.profiles?.includes('ROLE_CUSTOMER')) {
+      <p class="note">{{ 'addresses.download' | transloco }}</p>
+    }
+    <bx-button [loading]="downloading()" (click)="download()">{{
+      'account.data.download.submit' | transloco
+    }}</bx-button>
+    <p role="status" aria-live="polite">
+      @if (downloading()) {
+        {{ 'account.data.download.preparing' | transloco }}
+      } @else if (downloadState() === 'done') {
+        {{ 'account.data.download.done' | transloco }}
+      }
+    </p>
+    @if (downloadState() === 'limited') {
+      <bx-rate-limit-notice [retryAfter]="downloadWait()" />
+    }
+    @if (downloadState() === 'failed') {
+      <div class="download-error">
+        <bx-alert tone="error" [heading]="'account.data.download.failed' | transloco" />
+        <bx-button variant="secondary" (click)="download()">{{
+          'account.area.retry' | transloco
+        }}</bx-button>
+      </div>
+    }
+  </section>
+}
+@if (
+  account.permissions().includes('account.close') &&
+  (!staff() || account.me()?.profiles?.includes('ROLE_CUSTOMER'))
+) {
+  <section class="section" aria-labelledby="account-close-title">
+    <h2 id="account-close-title">{{ copy() + 'title' | transloco }}</h2>
+    <p class="note">
+      {{ copy() + 'text' | transloco }}
+      @if (!staff()) {
+        <a [href]="policy.path('contact')">{{ 'account.data.close.contact' | transloco }}</a
+        >{{ 'account.data.close.afterContact' | transloco }}
+      }
+    </p>
+    @if (policy.customersActive()) {
+      <p class="note">{{ (staff() ? 'addresses.end' : 'addresses.close') | transloco }}</p>
+    }
+    <bx-button variant="danger" (click)="show()">{{ copy() + 'submit' | transloco }}</bx-button>
+  </section>
+  <bx-dialog
+    [open]="open()"
+    (openChange)="$event || dismiss()"
+    [locked]="busy()"
+    [heading]="copy() + 'dialogTitle' | transloco"
+    initialFocus=".keep button"
+  >
+    @if (open()) {
+      <form
+        class="form"
+        method="post"
+        action="#"
+        novalidate
+        [attr.aria-busy]="busy()"
+        (submit)="close($event)"
+      >
+        <p>{{ copy() + 'hint' | transloco }}</p>
+        <fieldset [bxBusyFields]="busy()">
+          <bx-form-field
+            [label]="'account.area.email.password' | transloco"
+            [error]="error()"
+            [required]="true"
+          >
+            <bx-input
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              [value]="fields.password().value()"
+              (valueChange)="fields.password().value.set($event)"
+              (touch)="fields.password().markAsTouched()"
+            />
+          </bx-form-field>
+        </fieldset>
+        <div class="close-error">
+          @if (failure() === 'limited') {
+            <bx-rate-limit-notice [retryAfter]="wait()" />
+          } @else if (failure() === 'failed') {
+            <bx-alert tone="error" [heading]="'auth.failed.title' | transloco">{{
+              'auth.failed.text' | transloco
+            }}</bx-alert>
+          }
+        </div>
+        <div class="actions">
+          <bx-button class="keep" variant="secondary" [disabled]="busy()" (click)="dismiss()">{{
+            copy() + 'keep' | transloco
+          }}</bx-button>
+          <bx-button type="submit" variant="danger" [loading]="busy()">{{
+            copy() + 'submit' | transloco
+          }}</bx-button>
+        </div>
+      </form>
+    }
+  </bx-dialog>
+} @else if (staff()) {
+  <section class="section">
+    <h2>{{ 'account.data.close.title' | transloco }}</h2>
+    <p>{{ 'account.area.contactAdmin' | transloco }}</p>
+  </section>
+}

@@ -1,0 +1,49 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  .pair {
+    @apply grid min-w-0 gap-4 rounded-lg bg-surface p-4 text-on-surface xl:grid-cols-2;
+  }
+
+  figure {
+    @apply m-0 min-w-0;
+  }
+
+  figcaption {
+    @apply mb-2 text-label;
+  }
+
+  .still {
+    @apply pb-12;
+  }
+
+  svg {
+    @apply block h-32 w-full;
+  }
+
+  .shape {
+    @apply fill-primary;
+  }
+
+  .marker {
+    @apply fill-tertiary;
+  }
+
+  .route {
+    @apply fill-none stroke-outline;
+  }
+
+  .ticker {
+    @apply flex flex-wrap gap-4;
+  }
+
+  .ticker[data-motion-ticker] {
+    @apply w-max flex-nowrap whitespace-nowrap;
+  }
+
+  .lines {
+    @apply flex flex-col gap-2;
+  }
+}

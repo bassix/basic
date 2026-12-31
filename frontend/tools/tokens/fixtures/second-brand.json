@@ -1,0 +1,26 @@
+{
+  "$comment": "A second brand for the guards (issue 1021): a navy primary and a blue secondary, Lexend headings and Inter text. color.brand holds logo colours that stay readable on both schemes; they are not the seeds: a navy #0b2239 logo colour would miss 3:1 on the dark background. It is merged over design/tokens.default.json by the tests; it proves that a build-out can rebrand design/tokens.json without touching a starter file.",
+  "color": {
+    "brand": { "orange": "#c2410c", "blue": "#2f6fd0" },
+    "seed": { "primary": "#0b2239", "secondary": "#1d6fb8" }
+  },
+  "themes": {
+    "basic": {
+      "name": "Second brand",
+      "seeds": { "primary": "#0b2239", "secondary": "#1d6fb8" },
+      "texture": { "tint": "#0b2239" }
+    }
+  },
+  "font": {
+    "sans": {
+      "family": "Inter Variable",
+      "fallbacks": ["Inter Fallback", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+      "source": "Inter (SIL OFL 1.1), self-hosted variable subset"
+    },
+    "heading": {
+      "family": "Lexend Variable",
+      "fallbacks": ["Lexend Fallback", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+      "source": "Lexend (SIL OFL 1.1), self-hosted variable subset"
+    }
+  }
+}

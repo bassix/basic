@@ -1,0 +1,136 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  button {
+    @apply min-h-11 cursor-pointer items-center rounded-md hover:bg-surface-variant;
+  }
+
+  .trigger,
+  .dismiss,
+  input {
+    @apply focus-visible:outline-2 focus-visible:outline-focus-ring;
+  }
+
+  .trigger,
+  .dismiss {
+    @apply inline-flex min-w-11 justify-center gap-2 text-on-surface-variant;
+  }
+
+  .trigger {
+    @apply md:min-h-admin-control md:border md:border-admin-line md:bg-surface md:px-3 md:text-dense;
+
+    span {
+      @apply truncate;
+    }
+  }
+
+  .trigger span,
+  kbd {
+    @apply hidden md:inline;
+  }
+
+  kbd {
+    @apply shrink-0 rounded-sm border border-admin-line px-1;
+  }
+
+  .dismiss span {
+    @apply md:hidden;
+  }
+
+  dialog {
+    @apply fixed inset-0 m-auto h-dvh max-h-none w-full max-w-none bg-transparent p-0 text-on-surface md:h-auto md:max-h-4/5 md:max-w-160 md:rounded-lg;
+
+    &::backdrop {
+      @apply bg-scrim/40;
+    }
+
+    &[open] {
+      @apply flex flex-col;
+    }
+
+    &.example {
+      @apply static h-auto max-h-none;
+    }
+  }
+
+  .sheet {
+    @apply flex min-h-0 flex-auto flex-col bg-surface text-dense shadow-high;
+  }
+
+  .sheet > :is(header, footer) {
+    @apply flex shrink-0 items-center gap-3 border-admin-line px-4 py-2;
+  }
+
+  header {
+    @apply border-b;
+  }
+
+  footer {
+    @apply border-t text-on-surface-variant;
+  }
+
+  input {
+    @apply min-h-11 min-w-0 flex-1 bg-transparent px-1 text-body-1 outline-offset-2;
+  }
+
+  .scroll {
+    @apply min-h-0 flex-auto overflow-auto overscroll-contain p-2;
+  }
+
+  h3 {
+    @apply px-3 py-2 text-dense-section;
+  }
+
+  .choice {
+    @apply flex w-full gap-3 px-3 py-2 text-start;
+  }
+
+  .choice[aria-selected='true'] {
+    @apply bg-primary-container text-on-primary-container;
+  }
+
+  .copy {
+    @apply min-w-0;
+  }
+
+  .name,
+  .meta {
+    @apply block truncate;
+  }
+
+  kbd,
+  footer,
+  .meta {
+    @apply text-dense-label;
+  }
+
+  .match {
+    @apply weight-bold underline;
+  }
+
+  .announce {
+    @apply sr-only;
+  }
+
+  .empty {
+    @apply flex flex-col items-start gap-2 px-3 py-4 wrap-anywhere;
+  }
+
+  .empty h3 {
+    @apply p-0;
+  }
+
+  p {
+    @apply px-3 py-1 text-on-surface-variant;
+  }
+
+  .empty p {
+    @apply px-0;
+  }
+}
+
+:host-context(.admin-large-text) {
+  @apply max-md:shrink-0;
+}

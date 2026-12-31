@@ -1,0 +1,40 @@
+{
+  "services": {
+    "name": "Dienste",
+    "title": "Dienste",
+    "purpose": "Die Dienste, die die Agentur betreibt, gelesen aus einer Datei des Projekts.",
+    "facts": {
+      "website": "Nichts.",
+      "admin": "Die Seite „Dienste“, für jedes Konto, das sie lesen darf.",
+      "mail": "Keine E-Mails und keine geplanten Aufgaben.",
+      "data": "E-Mail-Adressen für Supportanfragen."
+    },
+    "filter": {
+      "area": "Bereich",
+      "status": "Status",
+      "all": "Alle"
+    },
+    "column": {
+      "name": "Dienst",
+      "area": "Bereich",
+      "purpose": "Zweck",
+      "status": "Status",
+      "place": "Läuft auf",
+      "address": "Adresse",
+      "documentation": "Dokumentation",
+      "nextStep": "Nächster Schritt"
+    },
+    "count": {
+      "one": "{{count}} Dienst",
+      "few": "{{count}} Dienste",
+      "many": "{{count}} Dienste",
+      "other": "{{count}} Dienste"
+    },
+    "empty": "Kein Dienst passt zu den Filtern",
+    "retry": "Erneut versuchen",
+    "unavailable": {
+      "title": "Die Dienste konnten nicht geladen werden",
+      "text": "Bitte versuchen Sie es gleich noch einmal."
+    }
+  }
+}

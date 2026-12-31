@@ -1,0 +1,42 @@
+title: What comes next
+description: 'Which areas are planned and what you can already use today.'
+sections:
+  - heading: What is there today
+    paragraphs:
+      - 'You can use the website, the admin area and the modules today. Sign-in, permissions, media, e-mail and design exist only once and serve all parts. The next areas are meant to build on this platform too. Much of what a shop needs, for instance, is there already. The website already sends e-mails by itself.'
+      - 'A shop, a customer portal and business software are planned. There is no date for them yet. Every part stays optional. If you only want a website, you will still have only a website later.'
+      - 'The new parts are meant to come as modules. They will stand in the same list as the blog and have a switch of their own. Nothing changes on your website until you use it.'
+    picture:
+      alt: 'On the left is what exists today, the website, the admin area and the modules. On the right, in dashed outlines, are a shop, a customer portal and business software. They are planned, and each is optional. Both sides rest on one shared platform with sign-in, permissions, media, e-mail and design.'
+      caption: 'Solid lines show what exists. Dashed lines show what is planned.'
+      labels:
+        today: Today
+        site: [Website, 'public, in up to seven languages']
+        admin: [Admin area, 'pages, media, accounts']
+        modules: [Modules, 'such as blog, contact, newsletter']
+        planned: 'Planned, each part optional'
+        shop: [Shop, 'catalogue, cart, checkout']
+        portal: [Customer portal, 'orders, documents, messages']
+        business: [Business software, daily work in the team]
+        platform: One shared platform
+        signin: Sign-in
+        rights: Permissions
+        media: Media
+        mail: E-mail
+        design: Design
+  - heading: Shop
+    planned: true
+    paragraphs:
+      - 'In the shop, customers are meant to find your products in a catalogue and put them in a cart. They order at the checkout. It is meant for projects that want to sell through their website. Which kinds of payment it will offer has not been decided.'
+      - 'Until then you can present products on ordinary pages, with text and pictures. Anyone who wants to buy writes to you through the contact form. For small numbers that is often enough. You also learn which questions buyers ask before they order.'
+  - heading: Customer portal
+    planned: true
+    paragraphs:
+      - 'In the portal, customers are meant to find everything that belongs to them. That means orders, documents and messages. A question about a delivery is meant to be asked right at the order.'
+      - 'The first part is being built now. With customer accounts, visitors will sign in and keep their details up to date themselves. You will decide whether anyone may register or only the people you invite. A customer account never opens the admin area. The portal should keep the two apart in the same way. Until then, customers write to you through the contact form.'
+  - heading: Business software
+    planned: true
+    paragraphs:
+      - 'There is work behind every order. Someone packs the parcel and writes the invoice while a colleague answers questions. Work like this is meant to find its place on the same platform later, with the same accounts and permissions.'
+      - 'Which of it comes first is still open. For contact requests there is already a shared list. Your team assigns them to a person, answers by e-mail and marks them as done. Notes for colleagues stay internal.'
+      - 'If you want to prepare, follow one ordinary enquiry from its arrival to the end. Note who picks it up and where it gets stuck. With that list you can decide later whether one of the planned parts would save you work. Perhaps a clearer sentence on the website will do.'

@@ -1,0 +1,1165 @@
+# Synthetic fixtures only. Run auth/login.http first with an Admin or Editorial session; the client keeps the cookie.
+# Run this whole file, then public/blog.http, then admin/blog-cleanup.http (trash, restore-as-draft, trash, purge). Only captured fixture IDs are changed or deleted.
+
+### [write] The blog category is created
+< {%
+    const suffix = Date.now() + "-" + Math.floor(Math.random() * 1000000);
+    client.global.set("blog_category_slug", "qa-http-category-" + suffix);
+    client.global.set("blog_post_slug", "qa-http-post-" + suffix);
+%}
+POST {{base}}/api/admin/blog/categories
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "sortOrder": 4,
+  "translations": [
+    {
+      "locale": "en",
+      "name": "QA HTTP category",
+      "slug": "{{blog_category_slug}}"
+    }
+  ]
+}
+
+> {%
+    client.test("[write] The blog category is created", () => {
+        try {
+            client.assert(response.status === 201 && response.body.translations[0].name === "QA HTTP category", String(response.status));
+            client.log("HTTP-CHECK PASS [write] The blog category is created");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The blog category is created");
+            throw error;
+        }
+    });
+    client.global.set("blog_category_id", response.body.id);
+%}
+
+### [write] GET proves the blog category is stored
+GET {{base}}/api/admin/blog/categories/{{blog_category_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the blog category is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.id === client.global.get("blog_category_id") && response.body.translations[0].slug === client.global.get("blog_category_slug"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the blog category is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the blog category is stored");
+            throw error;
+        }
+    });
+%}
+
+### [write] The blog category is revised
+PUT {{base}}/api/admin/blog/categories/{{blog_category_id}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "sortOrder": 5,
+  "translations": [
+    {
+      "locale": "en",
+      "name": "QA HTTP category revised",
+      "slug": "{{blog_category_slug}}"
+    }
+  ]
+}
+
+> {%
+    client.test("[write] The blog category is revised", () => {
+        try {
+            client.assert(response.status === 200 && Number.isInteger(response.body.sortOrder), String(response.status));
+            client.log("HTTP-CHECK PASS [write] The blog category is revised");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The blog category is revised");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the blog category revision is stored
+GET {{base}}/api/admin/blog/categories/{{blog_category_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the blog category revision is stored", () => {
+        try {
+            client.assert(response.status === 200 && Number.isInteger(response.body.sortOrder) && response.body.translations[0].name === "QA HTTP category revised", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the blog category revision is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the blog category revision is stored");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The admin blog category list contains the fixture
+GET {{base}}/api/admin/blog/categories
+Accept: application/json
+
+> {%
+    client.test("[smoke] The admin blog category list contains the fixture", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.id === client.global.get("blog_category_id")), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The admin blog category list contains the fixture");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The admin blog category list contains the fixture");
+            throw error;
+        }
+    });
+%}
+
+### [write] The blog draft is created
+# Creation accepts kind: page|post (default: post); after saving, kind is immutable.
+POST {{base}}/api/admin/blog/posts
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "kind": "post",
+  "status": "draft",
+  "visibleFrom": null,
+  "visibleUntil": null,
+  "categoryIds": [
+    "{{blog_category_id}}"
+  ],
+  "translations": [
+    {
+      "locale": "en",
+      "title": "QA HTTP post",
+      "slug": "{{blog_post_slug}}",
+      "excerpt": "Synthetic HTTP collection excerpt.",
+      "bodyMarkdown": "Synthetic HTTP collection body."
+    }
+  ]
+}
+
+> {%
+    client.test("[write] The blog draft is created", () => {
+        try {
+            client.assert(response.status === 201 && response.body.status === "draft", String(response.status));
+            client.log("HTTP-CHECK PASS [write] The blog draft is created");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The blog draft is created");
+            throw error;
+        }
+    });
+    client.global.set("blog_post_id", response.body.id);
+    client.global.set("blog_post_version", response.body.version);
+%}
+
+### [write] GET proves the blog draft is stored
+GET {{base}}/api/admin/blog/posts/{{blog_post_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the blog draft is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "draft" && response.body.translations[0].bodyMarkdown === "Synthetic HTTP collection body." && response.body.categoryIds[0] === client.global.get("blog_category_id"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the blog draft is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the blog draft is stored");
+            throw error;
+        }
+    });
+%}
+
+### [negative] The blog draft is not public
+GET {{base}}/api/blog/posts/en/{{blog_post_slug}}
+Accept: application/json
+
+> {%
+    client.test("[negative] The blog draft is not public", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] The blog draft is not public");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] The blog draft is not public");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Changing the saved content type returns a kind field error
+PUT {{base}}/api/admin/blog/posts/{{blog_post_id}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "version": {{blog_post_version}},
+  "kind": "page",
+  "status": "draft",
+  "categoryIds": [],
+  "newTags": ["Rejected conversion tag"],
+  "visibleFrom": null,
+  "visibleUntil": null,
+  "blocks": [],
+  "translations": [{"locale": "en", "title": "Rejected conversion", "slug": "{{blog_post_slug}}", "excerpt": "", "bodyMarkdown": "Rejected body."}]
+}
+
+> {%
+    client.test("[negative] Changing the saved content type returns a kind field error", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.violations.some(item => item.field === "kind" && item.code === "immutable" && item.message === "You cannot change the type of saved content"), String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Changing the saved content type returns a kind field error");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Changing the saved content type returns a kind field error");
+            throw error;
+        }
+    });
+%}
+
+### [write] The blog draft is revised
+# Repeating the saved kind is accepted; omitting categoryIds or tagIds preserves memberships.
+PUT {{base}}/api/admin/blog/posts/{{blog_post_id}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "version": {{blog_post_version}},
+  "kind": "post",
+  "status": "draft",
+  "categoryIds": [
+    "{{blog_category_id}}"
+  ],
+  "translations": [
+    {
+      "locale": "en",
+      "title": "QA HTTP post revised",
+      "slug": "{{blog_post_slug}}",
+      "excerpt": "Synthetic HTTP collection excerpt.",
+      "bodyMarkdown": "Synthetic HTTP collection revised body."
+    }
+  ]
+}
+
+> {%
+    client.test("[write] The blog draft is revised", () => {
+        try {
+            client.assert(response.status === 200 && response.body.translations[0].title === "QA HTTP post revised", String(response.status));
+            client.log("HTTP-CHECK PASS [write] The blog draft is revised");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The blog draft is revised");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the blog draft revision is stored
+GET {{base}}/api/admin/blog/posts/{{blog_post_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the blog draft revision is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.translations[0].title === "QA HTTP post revised" && response.body.translations[0].bodyMarkdown === "Synthetic HTTP collection revised body.", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the blog draft revision is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the blog draft revision is stored");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The admin blog post list answers
+GET {{base}}/api/admin/blog/posts
+Accept: application/json
+
+> {%
+    client.test("[smoke] The admin blog post list answers", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.items) && response.body.total >= 1 && response.body.page === 1, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The admin blog post list answers");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The admin blog post list answers");
+            throw error;
+        }
+    });
+%}
+
+### [write] The blog fixture is published
+# In v3, listingId selects a Blog or News listing from GET /api/admin/content/{id}.
+# Omit it for the first available listing. Draft saves reject it. After first public appearance, move the post in Structure.
+# Send {"placementOnly":true} to give an older published post its address without republishing it.
+# The response contains public paths by language in paths.
+POST {{base}}/api/admin/blog/posts/{{blog_post_id}}/publish
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] The blog fixture is published", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "published", String(response.status));
+            client.log("HTTP-CHECK PASS [write] The blog fixture is published");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The blog fixture is published");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the blog publication is stored
+GET {{base}}/api/admin/blog/posts/{{blog_post_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the blog publication is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "published" && response.body.publishedAt !== null, String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the blog publication is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the blog publication is stored");
+            throw error;
+        }
+    });
+%}
+
+
+# Taxonomy fixtures below use only captured IDs. The reorder parent belongs to this run; operator siblings are untouched.
+
+### [write] A synthetic blog tag is created
+POST {{base}}/api/admin/blog/tags
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "translations": [
+    {
+      "locale": "en",
+      "name": "QA taxonomy source",
+      "slug": "{{blog_category_slug}}-tag-source"
+    }
+  ]
+}
+
+> {%
+    client.test("[write] A synthetic blog tag is created", () => {
+        try {
+            client.assert(response.status === 201 && response.body.kind === "tag", String(response.status));
+            client.log("HTTP-CHECK PASS [write] A synthetic blog tag is created");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] A synthetic blog tag is created");
+            throw error;
+        }
+    });
+    client.global.set("blog_taxonomy_source_id", response.body.id);
+%}
+
+### [write] GET proves the synthetic tag is stored
+GET {{base}}/api/admin/blog/tags/{{blog_taxonomy_source_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the synthetic tag is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.translations[0].name === "QA taxonomy source", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the synthetic tag is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the synthetic tag is stored");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The tag list contains the synthetic tag
+GET {{base}}/api/admin/blog/tags
+Accept: application/json
+
+> {%
+    client.test("[smoke] The tag list contains the synthetic tag", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.id === client.global.get("blog_taxonomy_source_id")), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The tag list contains the synthetic tag");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The tag list contains the synthetic tag");
+            throw error;
+        }
+    });
+%}
+
+### [write] The synthetic tag is renamed
+PUT {{base}}/api/admin/blog/tags/{{blog_taxonomy_source_id}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "translations": [
+    {
+      "locale": "en",
+      "name": "QA taxonomy renamed",
+      "slug": "{{blog_category_slug}}-tag-renamed"
+    }
+  ]
+}
+
+> {%
+    client.test("[write] The synthetic tag is renamed", () => {
+        try {
+            client.assert(response.status === 200 && response.body.translations[0].name === "QA taxonomy renamed", String(response.status));
+            client.log("HTTP-CHECK PASS [write] The synthetic tag is renamed");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The synthetic tag is renamed");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the tag rename and captures current usage
+GET {{base}}/api/admin/blog/tags/{{blog_taxonomy_source_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the tag rename and captures current usage", () => {
+        try {
+            client.assert(response.status === 200 && response.body.translations[0].slug === client.global.get("blog_category_slug") + "-tag-renamed", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the tag rename and captures current usage");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the tag rename and captures current usage");
+            throw error;
+        }
+    });
+    client.global.set("blog_taxonomy_source_revision", response.body.usageRevision);
+%}
+
+### [write] A synthetic tag merge destination is created
+POST {{base}}/api/admin/blog/tags
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "translations": [
+    {
+      "locale": "en",
+      "name": "QA taxonomy destination",
+      "slug": "{{blog_category_slug}}-tag-target"
+    }
+  ]
+}
+
+> {%
+    client.test("[write] A synthetic tag merge destination is created", () => {
+        try {
+            client.assert(response.status === 201 && response.body.kind === "tag", String(response.status));
+            client.log("HTTP-CHECK PASS [write] A synthetic tag merge destination is created");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] A synthetic tag merge destination is created");
+            throw error;
+        }
+    });
+    client.global.set("blog_taxonomy_target_id", response.body.id);
+%}
+
+### [write] GET proves the merge destination is stored
+GET {{base}}/api/admin/blog/tags/{{blog_taxonomy_target_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the merge destination is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.translations[0].name === "QA taxonomy destination", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the merge destination is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the merge destination is stored");
+            throw error;
+        }
+    });
+%}
+
+### [write] The confirmed synthetic tag merge succeeds
+POST {{base}}/api/admin/blog/tags/{{blog_taxonomy_source_id}}/merge
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "targetId": "{{blog_taxonomy_target_id}}",
+  "confirm": true,
+  "usageRevision": "{{blog_taxonomy_source_revision}}"
+}
+
+> {%
+    client.test("[write] The confirmed synthetic tag merge succeeds", () => {
+        try {
+            client.assert(response.status === 200 && response.body.id === client.global.get("blog_taxonomy_target_id"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] The confirmed synthetic tag merge succeeds");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The confirmed synthetic tag merge succeeds");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the merged destination survives unchanged
+GET {{base}}/api/admin/blog/tags/{{blog_taxonomy_target_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the merged destination survives unchanged", () => {
+        try {
+            client.assert(response.status === 200 && response.body.translations[0].name === "QA taxonomy destination", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the merged destination survives unchanged");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the merged destination survives unchanged");
+            throw error;
+        }
+    });
+    client.global.set("blog_taxonomy_target_revision", response.body.usageRevision);
+%}
+
+### [write] The synthetic tags trash transition 1 is stored
+POST {{base}}/api/admin/blog/tags/{{blog_taxonomy_target_id}}/trash
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"confirm": true, "usageRevision": "{{blog_taxonomy_target_revision}}"}
+
+> {%
+    client.test("[write] The synthetic tags trash transition 1 is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] The synthetic tags trash transition 1 is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The synthetic tags trash transition 1 is stored");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves The synthetic tags trash transition 1 is stored
+GET {{base}}/api/admin/blog/tags/{{blog_taxonomy_target_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves The synthetic tags trash transition 1 is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves The synthetic tags trash transition 1 is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves The synthetic tags trash transition 1 is stored");
+            throw error;
+        }
+    });
+    client.global.set("blog_taxonomy_target_revision", response.body.usageRevision);
+%}
+
+### [write] The synthetic tags restore transition 2 is stored
+POST {{base}}/api/admin/blog/tags/{{blog_taxonomy_target_id}}/restore
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"confirm": true, "usageRevision": "{{blog_taxonomy_target_revision}}"}
+
+> {%
+    client.test("[write] The synthetic tags restore transition 2 is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === false, String(response.status));
+            client.log("HTTP-CHECK PASS [write] The synthetic tags restore transition 2 is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The synthetic tags restore transition 2 is stored");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves The synthetic tags restore transition 2 is stored
+GET {{base}}/api/admin/blog/tags/{{blog_taxonomy_target_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves The synthetic tags restore transition 2 is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === false, String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves The synthetic tags restore transition 2 is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves The synthetic tags restore transition 2 is stored");
+            throw error;
+        }
+    });
+    client.global.set("blog_taxonomy_target_revision", response.body.usageRevision);
+%}
+
+### [negative] The merged source tag is gone
+GET {{base}}/api/admin/blog/tags/{{blog_taxonomy_source_id}}
+Accept: application/json
+
+> {%
+    client.test("[negative] The merged source tag is gone", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] The merged source tag is gone");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] The merged source tag is gone");
+            throw error;
+        }
+    });
+%}
+
+### [write] A category is created under the fixture parent
+POST {{base}}/api/admin/blog/categories
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "parentId": "{{blog_category_id}}",
+  "translations": [
+    {
+      "locale": "en",
+      "name": "QA taxonomy child",
+      "slug": "{{blog_category_slug}}-child"
+    }
+  ]
+}
+
+> {%
+    client.test("[write] A category is created under the fixture parent", () => {
+        try {
+            client.assert(response.status === 201 && response.body.parentId === client.global.get("blog_category_id"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] A category is created under the fixture parent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] A category is created under the fixture parent");
+            throw error;
+        }
+    });
+    client.global.set("blog_taxonomy_child_id", response.body.id);
+%}
+
+### [write] GET proves the fixture child is stored
+GET {{base}}/api/admin/blog/categories/{{blog_taxonomy_child_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the fixture child is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.parentId === client.global.get("blog_category_id"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the fixture child is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the fixture child is stored");
+            throw error;
+        }
+    });
+%}
+
+### [write] The fixture owned sibling set is reordered
+POST {{base}}/api/admin/blog/categories/reorder
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "parentId": "{{blog_category_id}}",
+  "ids": [
+    "{{blog_taxonomy_child_id}}"
+  ]
+}
+
+> {%
+    client.test("[write] The fixture owned sibling set is reordered", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.id === client.global.get("blog_taxonomy_child_id") && item.sortOrder === 0), String(response.status));
+            client.log("HTTP-CHECK PASS [write] The fixture owned sibling set is reordered");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The fixture owned sibling set is reordered");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the fixture child order is stored
+GET {{base}}/api/admin/blog/categories/{{blog_taxonomy_child_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the fixture child order is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.sortOrder === 0 && response.body.parentId === client.global.get("blog_category_id"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the fixture child order is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the fixture child order is stored");
+            throw error;
+        }
+    });
+    client.global.set("blog_taxonomy_child_revision", response.body.usageRevision);
+%}
+
+### [write] The synthetic categories trash transition 1 is stored
+POST {{base}}/api/admin/blog/categories/{{blog_taxonomy_child_id}}/trash
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"confirm": true, "usageRevision": "{{blog_taxonomy_child_revision}}"}
+
+> {%
+    client.test("[write] The synthetic categories trash transition 1 is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] The synthetic categories trash transition 1 is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The synthetic categories trash transition 1 is stored");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves The synthetic categories trash transition 1 is stored
+GET {{base}}/api/admin/blog/categories/{{blog_taxonomy_child_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves The synthetic categories trash transition 1 is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves The synthetic categories trash transition 1 is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves The synthetic categories trash transition 1 is stored");
+            throw error;
+        }
+    });
+    client.global.set("blog_taxonomy_child_revision", response.body.usageRevision);
+%}
+
+### [write] The synthetic categories restore transition 2 is stored
+POST {{base}}/api/admin/blog/categories/{{blog_taxonomy_child_id}}/restore
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"confirm": true, "usageRevision": "{{blog_taxonomy_child_revision}}"}
+
+> {%
+    client.test("[write] The synthetic categories restore transition 2 is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === false, String(response.status));
+            client.log("HTTP-CHECK PASS [write] The synthetic categories restore transition 2 is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The synthetic categories restore transition 2 is stored");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves The synthetic categories restore transition 2 is stored
+GET {{base}}/api/admin/blog/categories/{{blog_taxonomy_child_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves The synthetic categories restore transition 2 is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === false, String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves The synthetic categories restore transition 2 is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves The synthetic categories restore transition 2 is stored");
+            throw error;
+        }
+    });
+    client.global.set("blog_taxonomy_child_revision", response.body.usageRevision);
+%}
+
+### [write] The synthetic categories trash transition 3 is stored
+POST {{base}}/api/admin/blog/categories/{{blog_taxonomy_child_id}}/trash
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"confirm": true, "usageRevision": "{{blog_taxonomy_child_revision}}"}
+
+> {%
+    client.test("[write] The synthetic categories trash transition 3 is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] The synthetic categories trash transition 3 is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The synthetic categories trash transition 3 is stored");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves The synthetic categories trash transition 3 is stored
+GET {{base}}/api/admin/blog/categories/{{blog_taxonomy_child_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves The synthetic categories trash transition 3 is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves The synthetic categories trash transition 3 is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves The synthetic categories trash transition 3 is stored");
+            throw error;
+        }
+    });
+    client.global.set("blog_taxonomy_child_revision", response.body.usageRevision);
+%}
+
+### [write] The unused fixture child is deleted
+DELETE {{base}}/api/admin/blog/categories/{{blog_taxonomy_child_id}}?confirm=true&usageRevision={{blog_taxonomy_child_revision}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[write] The unused fixture child is deleted", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [write] The unused fixture child is deleted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The unused fixture child is deleted");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the fixture child is deleted
+GET {{base}}/api/admin/blog/categories/{{blog_taxonomy_child_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the fixture child is deleted", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the fixture child is deleted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the fixture child is deleted");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Unsaved blog Markdown has a safe preview
+POST {{base}}/api/admin/blog/preview
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "locale": "en",
+  "bodyMarkdown": "## Synthetic preview\n\nNo post is stored."
+}
+
+> {%
+    client.test("[smoke] Unsaved blog Markdown has a safe preview", () => {
+        try {
+            client.assert(response.status === 200 && response.body.bodyHtml.includes("<h2>Synthetic preview</h2>"), String(response.status));
+            client.assert(!Object.prototype.hasOwnProperty.call(response.body, "bodyMarkdown"), "Source is not echoed");
+            client.log("HTTP-CHECK PASS [smoke] Unsaved blog Markdown has a safe preview");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Unsaved blog Markdown has a safe preview");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Unsaved page blocks have a preview in the public shape
+POST {{base}}/api/admin/blog/blocks-preview
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "locale": "en",
+  "blocks": [
+    { "type": "cta", "visibleFrom": "2099-01-01T00:00:00Z", "visibleUntil": null, "shared": { "variant": "primary" }, "translations": { "en": { "heading": "Synthetic call", "label": "Go", "href": "/en/contact" } } }
+  ]
+}
+
+> {%
+    client.test("[smoke] Unsaved page blocks have a preview in the public shape", () => {
+        try {
+            client.assert(response.status === 200 && response.body.blocks.length === 1 && response.body.blocks[0].fields.href === "/en/contact", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Unsaved page blocks have a preview in the public shape");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Unsaved page blocks have a preview in the public shape");
+            throw error;
+        }
+    });
+%}
+
+# Typed root fixture chain; only this run's captured empty root is renamed and removed.
+
+### [write] Read current Blog root catalog
+GET {{base}}/api/admin/blog/category-roots
+Accept: application/json
+
+> {%
+    client.test("[write] Read current Blog root catalog", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.global.set("blog_roots_revision", response.body.revision);
+            client.global.set("blog_roots_keys", JSON.stringify(response.body.items.map(item => item.key)));
+            client.global.set("blog_roots_before", JSON.stringify(response.body.items.map(item => item.key)));
+            client.log("HTTP-CHECK PASS [write] Read current Blog root catalog");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read current Blog root catalog");
+            throw error;
+        }
+    });
+%}
+
+### [write] Create an owned empty root
+POST {{base}}/api/admin/blog/category-roots
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"revision": {{blog_roots_revision}}, "labels": {"en": "HTTP synthetic root"}}
+
+> {%
+    client.test("[write] Create an owned empty root", () => {
+        try {
+            client.assert(response.status === 201, String(response.status));
+            const before = JSON.parse(client.global.get("blog_roots_before"));
+            const added = response.body.items.filter(item => !before.includes(item.key));
+            client.assert(added.length === 1, "Exactly one new root");
+            client.global.set("blog_root_key", added[0].key);
+            client.log("HTTP-CHECK PASS [write] Create an owned empty root");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Create an owned empty root");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the newly created root
+GET {{base}}/api/admin/blog/category-roots
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the newly created root", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.key === client.global.get("blog_root_key") && item.labels.en === "HTTP synthetic root"), String(response.status));
+            client.global.set("blog_roots_revision", response.body.revision);
+            client.global.set("blog_roots_keys", JSON.stringify(response.body.items.map(item => item.key)));
+            client.log("HTTP-CHECK PASS [write] Read back the newly created root");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the newly created root");
+            throw error;
+        }
+    });
+%}
+
+### [write] Rename only the captured synthetic root
+PUT {{base}}/api/admin/blog/category-roots/{{blog_root_key}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"revision": {{blog_roots_revision}}, "labels": {"en": "HTTP renamed root"}}
+
+> {%
+    client.test("[write] Rename only the captured synthetic root", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Rename only the captured synthetic root");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Rename only the captured synthetic root");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the renamed root
+GET {{base}}/api/admin/blog/category-roots
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the renamed root", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.key === client.global.get("blog_root_key") && item.labels.en === "HTTP renamed root"), String(response.status));
+            client.global.set("blog_roots_revision", response.body.revision);
+            client.global.set("blog_roots_keys", JSON.stringify(response.body.items.map(item => item.key)));
+            client.log("HTTP-CHECK PASS [write] Read back the renamed root");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the renamed root");
+            throw error;
+        }
+    });
+%}
+
+### [write] Confirm the existing root order with CAS
+POST {{base}}/api/admin/blog/category-roots/reorder
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"revision": {{blog_roots_revision}}, "keys": {{blog_roots_keys}}}
+
+> {%
+    client.test("[write] Confirm the existing root order with CAS", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Confirm the existing root order with CAS");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Confirm the existing root order with CAS");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the unchanged root order
+GET {{base}}/api/admin/blog/category-roots
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the unchanged root order", () => {
+        try {
+            client.assert(response.status === 200 && JSON.stringify(response.body.items.map(item => item.key)) === client.global.get("blog_roots_keys"), String(response.status));
+            client.global.set("blog_roots_revision", response.body.revision);
+            client.global.set("blog_roots_keys", JSON.stringify(response.body.items.map(item => item.key)));
+            client.log("HTTP-CHECK PASS [write] Read back the unchanged root order");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the unchanged root order");
+            throw error;
+        }
+    });
+%}
+
+### [write] Preview only the captured empty root removal
+GET {{base}}/api/admin/blog/category-roots/{{blog_root_key}}/removal
+Accept: application/json
+
+> {%
+    client.test("[write] Preview only the captured empty root removal", () => {
+        try {
+            client.assert(response.status === 200 && response.body.removal.categoryCount === 0 && response.body.removal.postCount === 0, String(response.status));
+            const preview = response.body.removal;
+            client.global.set("blog_root_confirmation", JSON.stringify({revision: preview.revision, treeRevision: preview.treeRevision, usageRevision: preview.usageRevision, confirm: true, acknowledgeLinks: true}));
+            client.log("HTTP-CHECK PASS [write] Preview only the captured empty root removal");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Preview only the captured empty root removal");
+            throw error;
+        }
+    });
+%}
+
+### [write] Remove only the captured empty root
+POST {{base}}/api/admin/blog/category-roots/{{blog_root_key}}/remove
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{{blog_root_confirmation}}
+
+> {%
+    client.test("[write] Remove only the captured empty root", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Remove only the captured empty root");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Remove only the captured empty root");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back root removal and preserve original root order
+GET {{base}}/api/admin/blog/category-roots
+Accept: application/json
+
+> {%
+    client.test("[write] Read back root removal and preserve original root order", () => {
+        try {
+            client.assert(response.status === 200 && JSON.stringify(response.body.items.map(item => item.key)) === client.global.get("blog_roots_before"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back root removal and preserve original root order");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back root removal and preserve original root order");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Check the owned content edit action
+GET {{base}}/api/admin/page-edit/content/{{blog_post_id}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Check the owned content edit action", () => {
+        try {
+            client.assert(response.status === 200 && response.body.allowed === true && response.body.entryId === null, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Check the owned content edit action");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Check the owned content edit action");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Tags flat window is bounded
+GET {{base}}/api/admin/blog/tags?page=1&size=20
+Accept: application/json
+
+> {%
+    client.test("[smoke] Tags flat window is bounded", () => {
+        try {
+            client.assert(response.status === 200 && response.body.page === 1 && response.body.items.length <= 20 && Number.isInteger(response.body.total) && Number.isInteger(response.body.pages), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Tags flat window is bounded");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Tags flat window is bounded");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Tags rejects an unsupported flat size
+GET {{base}}/api/admin/blog/tags?size=101
+Accept: application/json
+
+> {%
+    client.test("[negative] Tags rejects an unsupported flat size", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "validation", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Tags rejects an unsupported flat size");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Tags rejects an unsupported flat size");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Categories flat window is bounded
+GET {{base}}/api/admin/blog/categories?page=1&size=20
+Accept: application/json
+
+> {%
+    client.test("[smoke] Categories flat window is bounded", () => {
+        try {
+            client.assert(response.status === 200 && response.body.page === 1 && response.body.items.length <= 20 && Number.isInteger(response.body.total) && Number.isInteger(response.body.pages), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Categories flat window is bounded");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Categories flat window is bounded");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Categories rejects an unsupported flat size
+GET {{base}}/api/admin/blog/categories?size=101
+Accept: application/json
+
+> {%
+    client.test("[negative] Categories rejects an unsupported flat size", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "validation", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Categories rejects an unsupported flat size");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Categories rejects an unsupported flat size");
+            throw error;
+        }
+    });
+%}

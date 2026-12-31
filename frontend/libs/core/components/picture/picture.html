@@ -1,0 +1,22 @@
+@if (picture(); as picture) {
+  <picture>
+    @for (source of picture.sources; track source.mime) {
+      <source [type]="source.mime" [attr.srcset]="source.srcset" [attr.sizes]="sizes()" />
+    }
+    <img
+      #imageElement
+      [src]="picture.largest.url"
+      [attr.srcset]="picture.sources.length === 1 ? picture.sources[0]?.srcset : null"
+      [attr.sizes]="sizes()"
+      [attr.width]="picture.largest.width"
+      [attr.height]="picture.largest.height"
+      [attr.loading]="priority() ? null : loading()"
+      [attr.fetchpriority]="priority() ? 'high' : null"
+      decoding="async"
+      [alt]="alt() ?? picture.alt"
+      draggable="false"
+      (load)="loaded.emit()"
+      (error)="failed.emit()"
+    />
+  </picture>
+}

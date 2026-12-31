@@ -1,0 +1,261 @@
+<bx-styleguide-section
+  anchor="features"
+  titleKey="styleguide.features.list.title"
+  whenKey="styleguide.features.list.when"
+  [code]="code"
+>
+  <div
+    class="scroll"
+    role="region"
+    tabindex="0"
+    [attr.aria-label]="'styleguide.features.list.caption' | transloco"
+  >
+    <table data-testid="features">
+      <caption>
+        {{
+          'styleguide.features.list.caption' | transloco
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'styleguide.features.list.feature' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.features.list.purpose' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.features.list.app' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.features.list.mails' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.features.list.folder' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (feature of features; track feature.id) {
+          <tr>
+            <th scope="row">
+              {{ 'styleguide.features.items.' + feature.id + '.name' | transloco }}
+            </th>
+            <td>{{ 'styleguide.features.items.' + feature.id + '.purpose' | transloco }}</td>
+            <td>{{ 'styleguide.features.apps.' + feature.app | transloco }}</td>
+            <td>{{ 'styleguide.features.items.' + feature.id + '.mails' | transloco }}</td>
+            <td>
+              <code [title]="'libs/core/' + feature.folder">{{ feature.name }}</code>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="comment"
+  titleKey="styleguide.features.comment.title"
+  whenKey="styleguide.features.comment.when"
+  code='<bx-comment [comment]="approvedComment" />'
+>
+  @for (scheme of schemes; track scheme) {
+    <div bxThemeStage="basic" [bxThemeScheme]="scheme">
+      <bx-comment [comment]="commentSample" />
+      <bx-comment [comment]="commentSample.replies[0] ?? commentSample" />
+    </div>
+  }
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="comments"
+  titleKey="styleguide.features.comments.title"
+  whenKey="styleguide.features.comments.when"
+  code='<bx-comments [post]="postId" />'
+>
+  @for (scheme of schemes; track scheme) {
+    <div bxThemeStage="basic" [bxThemeScheme]="scheme">
+      @for (stage of commentStages; track stage) {
+        <bx-comments-demo [variant]="stage" />
+      }
+    </div>
+  }
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="campaign-recipients"
+  titleKey="styleguide.features.campaignRecipients.title"
+  whenKey="styleguide.features.campaignRecipients.when"
+  code='&lt;bx-campaign-recipients [entry]="entry" [campaignId]="id" [campaignName]="name" [(open)]="open" /&gt;'
+>
+  @for (variant of recipientStages; track variant) {
+    <div class="recipient-pair" [attr.data-recipient-stage]="variant">
+      @for (scheme of schemes; track scheme) {
+        <div class="recipient-demo" bxThemeStage="basic" [bxThemeScheme]="scheme">
+          <bx-campaign-recipients-demo [variant]="variant" />
+        </div>
+      }
+    </div>
+  }
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="publish-dialog"
+  titleKey="styleguide.features.publishDialog.title"
+  whenKey="styleguide.features.publishDialog.when"
+  [code]="publishCode"
+>
+  @for (scheme of schemes; track scheme) {
+    <div class="publish-demo" bxThemeStage="basic" [bxThemeScheme]="scheme">
+      @for (variant of variants; track variant) {
+        <bx-publish-dialog-demo [variant]="variant" />
+      }
+    </div>
+  }
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="media-uploads"
+  titleKey="styleguide.features.mediaUploads.title"
+  whenKey="styleguide.features.mediaUploads.when"
+  code="<bx-media-upload-dock />"
+>
+  @for (scheme of schemes; track scheme) {
+    <div class="upload-demo" bxThemeStage="basic" [bxThemeScheme]="scheme">
+      <bx-media-upload-demo />
+    </div>
+  }
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="page-content-section"
+  titleKey="styleguide.features.contentSection.title"
+  whenKey="styleguide.features.contentSection.when"
+  [code]="contentSectionCode"
+>
+  <div class="content-examples">
+    @for (scheme of schemes; track scheme) {
+      <div class="content-stage" bxThemeStage="basic" [bxThemeScheme]="scheme">
+        @for (state of contentStages; track state) {
+          <div class="content-example">
+            <p class="content-state">
+              {{ 'styleguide.features.contentSection.states.' + state | transloco }}
+            </p>
+            <bx-content-editor-demo [variant]="state" />
+          </div>
+        }
+      </div>
+    }
+  </div>
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="content-picker"
+  titleKey="styleguide.features.contentPicker.title"
+  whenKey="styleguide.features.contentPicker.when"
+  [code]="contentPickerCode"
+>
+  <div class="content-examples">
+    @for (scheme of schemes; track scheme) {
+      <div class="content-stage" bxThemeStage="basic" [bxThemeScheme]="scheme">
+        <bx-content-editor-demo mode="picker" />
+      </div>
+    }
+  </div>
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="admin-save-recovery"
+  titleKey="styleguide.features.saveRecovery.title"
+  whenKey="styleguide.features.saveRecovery.when"
+  [code]="saveCode"
+>
+  @for (scheme of schemes; track scheme) {
+    <div class="content-stage" bxThemeStage="basic" [bxThemeScheme]="scheme">
+      <bx-admin-save-demo />
+    </div>
+  }
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="account-profile"
+  titleKey="account.area.nav.profile"
+  whenKey="account.area.profileWhen"
+  [code]="profileCode"
+>
+  @for (scheme of schemes; track scheme) {
+    <div class="content-stage" bxThemeStage="basic" [bxThemeScheme]="scheme">
+      <div class="content-examples">
+        <section class="content-stage">
+          <h3>{{ 'account.area.nav.profile' | transloco }}</h3>
+          <p>Ada Lovelace</p>
+          <p>ada&#64;example.invalid</p>
+          <bx-button variant="secondary" [label]="'account.area.changeEmail' | transloco">{{
+            'account.area.change' | transloco
+          }}</bx-button>
+        </section>
+        <section class="content-stage narrow">
+          <h3>{{ 'account.area.details.language' | transloco }}</h3>
+          <bx-form-field
+            [label]="'account.area.details.language' | transloco"
+            [hint]="'account.area.details.languageHint' | transloco"
+          >
+            <bx-select [options]="languages" value="en" />
+          </bx-form-field>
+          <div>
+            <bx-button>{{ 'account.area.saveLanguage' | transloco }}</bx-button>
+            <bx-button variant="tertiary">{{ 'account.area.cancel' | transloco }}</bx-button>
+          </div>
+        </section>
+        <section class="content-stage narrow">
+          <bx-badge tone="warning">{{ 'account.area.awaiting' | transloco }}</bx-badge>
+          <h4>{{ 'account.area.email.pendingTitle' | transloco }}</h4>
+          <p>{{ 'account.area.email.pending' | transloco }}</p>
+        </section>
+        <section class="content-stage staff-card">
+          <h3>{{ 'account.area.nav.profile' | transloco }}</h3>
+          <bx-form-field
+            [label]="'account.register.name' | transloco"
+            [hint]="'account.area.details.nameHint' | transloco"
+            ><bx-input value="Ada Lovelace"
+          /></bx-form-field>
+          <bx-alert tone="error" [heading]="'account.area.details.failed' | transloco" />
+          <bx-profile-save-bar
+            class="specimen"
+            lastSaved="09:41"
+            [label]="'account.area.saveName' | transloco"
+          />
+        </section>
+      </div>
+    </div>
+  }
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="customer-address"
+  titleKey="account.area.nav.addresses"
+  whenKey="addresses.hint"
+  [code]="addressCode"
+>
+  @for (scheme of schemes; track scheme) {
+    <div class="content-stage" bxThemeStage="basic" [bxThemeScheme]="scheme">
+      <div class="content-examples">
+        <bx-empty-state [heading]="'addresses.empty' | transloco"
+          >{{ 'addresses.hint' | transloco
+          }}<bx-button actions>{{ 'addresses.add' | transloco }}</bx-button></bx-empty-state
+        >
+        <bx-customer-address [address]="address"
+          ><bx-button variant="secondary">{{ 'addresses.edit' | transloco }}</bx-button
+          ><bx-button variant="danger">{{
+            'addresses.remove' | transloco
+          }}</bx-button></bx-customer-address
+        >
+        <section class="content-stage">
+          <h3>{{ 'addresses.editTitle' | transloco }}</h3>
+          <bx-form-field
+            [label]="'addresses.fields.name' | transloco"
+            [required]="true"
+            [error]="'addresses.required.name' | transloco"
+            ><bx-input autocomplete="name"
+          /></bx-form-field>
+          <bx-profile-save-bar class="specimen" [label]="'addresses.save' | transloco" />
+        </section>
+        <section class="content-stage">
+          <bx-badge>{{ 'addresses.readOnly' | transloco }}</bx-badge
+          ><bx-customer-address [address]="address" />
+        </section>
+      </div>
+    </div>
+  }
+</bx-styleguide-section>

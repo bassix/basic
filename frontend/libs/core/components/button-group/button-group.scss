@@ -1,0 +1,5 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-wrap items-center gap-2;
+}

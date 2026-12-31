@@ -1,0 +1,70 @@
+{
+  "home": {
+    "title": "Bienvenido a basic",
+    "hero": {
+      "hello": "Hola,",
+      "subline": "Su base para sitios headless. Lista en pocos minutos.",
+      "another": "Mostrar otro nombre"
+    },
+    "statements": {
+      "code": {
+        "title": "Las páginas son código",
+        "text": "Cada página es un componente de su repositorio. Usted la modifica, la revisa y la publica como cualquier otro código. Ningún creador de páginas se interpone."
+      },
+      "languages": {
+        "title": "Siete idiomas, un clic",
+        "text": "El paquete incluye inglés, alemán, polaco, francés, español, neerlandés e italiano. Los visitantes cambian de idioma con un clic y su elección se recuerda."
+      },
+      "colors": {
+        "title": "Sus colores, en todas partes",
+        "text": "Elija un color de marca. Los temas claro y oscuro, el contraste y cada componente se derivan de él."
+      }
+    },
+    "tiles": {
+      "label": "Más en este sitio",
+      "news": {
+        "title": "Blog",
+        "text": "Historias, novedades y guías. Consulte las últimas publicaciones o explore una categoría.",
+        "link": "Leer el blog"
+      },
+      "contact": {
+        "title": "Contacto",
+        "text": "Escríbanos. El formulario envía su mensaje por correo electrónico al operador.",
+        "link": "Ir al formulario de contacto"
+      },
+      "admin": {
+        "title": "Administración",
+        "text": "Un área privada para gestionar su sitio. Inicie sesión para acceder.",
+        "link": "Ir al inicio de sesión"
+      }
+    }
+  },
+  "seo": {
+    "start": {
+      "description": "Lance su sitio web headless en minutos: páginas renderizadas en el servidor, siete idiomas, temas claro y oscuro y un único archivo de tokens para el diseño."
+    },
+    "styleguide": {
+      "title": "Guía de estilo",
+      "description": "Todos los fundamentos del diseño en claro y oscuro: colores, tipografía, espaciados y componentes, con los valores de contraste que demuestran el nivel AA.",
+      "pages": {
+        "principles": "Principios · Guía de estilo",
+        "basics": "Fundamentos · Guía de estilo",
+        "components": "Componentes · Guía de estilo",
+        "actions": "Acciones · Guía de estilo",
+        "forms": "Formularios · Guía de estilo",
+        "navigation": "Navegación · Guía de estilo",
+        "feedback": "Respuesta · Guía de estilo",
+        "overlays": "Superposiciones · Guía de estilo",
+        "data": "Datos · Guía de estilo",
+        "templates": "Plantillas · Guía de estilo",
+        "features": "Funcionalidades · Guía de estilo",
+        "applications": "Aplicaciones · Guía de estilo",
+        "email": "Correo electrónico",
+        "cms": "Componentes del CMS",
+        "formatting": "Formato del contenido (Markdown)",
+        "media": "Medios",
+        "buildOuts": "Build-outs"
+      }
+    }
+  }
+}

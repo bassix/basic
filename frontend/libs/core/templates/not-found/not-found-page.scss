@@ -1,0 +1,34 @@
+@reference "#basic.css";
+
+// a full-width host like every content page: the glow of the head reaches both edges, the column centres itself
+:host {
+  @apply block min-w-0 frame-full;
+
+  .column {
+    @apply frame-page-column;
+  }
+
+  .actions {
+    @apply mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 pb-16 md:mt-10 md:pb-24;
+  }
+
+  .column.content {
+    @apply frame-page-wide;
+  }
+
+  .actions.with-closing {
+    @apply pb-0;
+  }
+
+  .cta {
+    @apply mt-12 md:mt-20;
+  }
+
+  .action {
+    @apply inline-flex min-h-10 items-center justify-center rounded-md bg-primary px-6 text-label text-on-primary no-underline hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+
+  .link {
+    @apply rounded-sm text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+}

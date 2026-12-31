@@ -1,0 +1,12 @@
+<ul>
+  @for (row of rows(); track row.id) {
+    <li>
+      @if (row.detail) {
+        {{ row.detail }}
+      } @else {
+        {{ row.label }}:
+        {{ 'admin.selection.reason.' + (row.reason ?? row.outcome) | transloco }}
+      }
+    </li>
+  }
+</ul>

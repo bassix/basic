@@ -1,0 +1,17 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-3;
+
+  .title {
+    @apply text-dense-section text-on-surface;
+  }
+
+  .status {
+    @apply text-dense-label weight-regular;
+  }
+
+  .actions {
+    @apply flex flex-wrap gap-2;
+  }
+}

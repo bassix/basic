@@ -1,0 +1,19 @@
+{% if fields.originalMessage is defined %}
+<p style="margin:0;white-space:pre-wrap">{{ fields.message }}</p>
+{% if fields.originalMessage is not empty %}
+{% if fields.attribution|default('') is not empty %}<p style="margin:16px 0 0;white-space:pre-wrap">{{ fields.attribution }}</p>{% endif %}
+<blockquote style="margin:16px 0;padding:12px 16px;border-left:3px solid {{ mail.colors.outline_variant }};background:{{ mail.colors.surface }};color:{{ mail.colors.on_surface_variant }};white-space:pre-wrap">{{ fields.originalMessage }}</blockquote>
+{% endif %}
+{% else %}
+{% if contactReply is null or contactReply.html|filter(part => part.quoted)|length == 0 %}
+<p style="margin:0;white-space:pre-wrap">{{ fields.message }}</p>
+{% else %}
+{% for part in contactReply.html %}
+{% if part.quoted %}
+<blockquote style="margin:16px 0;padding:12px 16px;border-left:3px solid {{ mail.colors.outline_variant }};background:{{ mail.colors.surface }};color:{{ mail.colors.on_surface_variant }};white-space:pre-wrap">{% if part.depth > 1 %}{% for level in 2..part.depth %}<blockquote style="margin:0;padding-left:12px;border-left:2px solid {{ mail.colors.outline_variant }}">{% endfor %}{% endif %}{{ part.displayLines|join("\n") }}{% if part.depth > 1 %}{% for level in 2..part.depth %}</blockquote>{% endfor %}{% endif %}</blockquote>
+{% else %}
+<p style="margin:0;white-space:pre-wrap">{{ part.lines|join("\n") }}</p>
+{% endif %}
+{% endfor %}
+{% endif %}
+{% endif %}

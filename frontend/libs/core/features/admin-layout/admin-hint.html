@@ -1,0 +1,21 @@
+<button
+  #toggle
+  type="button"
+  class="toggle"
+  [class.open]="open()"
+  [attr.aria-label]="label()"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="panelId"
+  (click)="toggleOpen()"
+>
+  <bx-icon name="info" />
+  @if (!compact()) {
+    <span>{{ label() }}</span>
+  }
+</button>
+<div class="panel" role="note" [id]="panelId" [hidden]="!open()">
+  <div class="text"><ng-content /></div>
+  <bx-button variant="secondary" size="sm" (click)="close()">
+    {{ 'adminHint.hide' | transloco }}
+  </bx-button>
+</div>

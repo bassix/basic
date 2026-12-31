@@ -1,0 +1,212 @@
+{
+  "moderation": [
+    "Potreste mostrare un caso in cui il sito viene seguito da due persone soltanto?",
+    "Un esempio dall’inizio alla fine mi aiuterebbe a fare una prima prova sul nostro sito.",
+    "Primo posto garantito in una notte! Offerta di promozione imbattibile, soltanto per oggi."
+  ],
+  "references": [
+    "La stessa sezione può comparire nella home e nei riferimenti?",
+    "Sì. Il contenuto è condiviso, ma ogni pagina mantiene la propria pubblicazione. Salvare prepara la modifica senza renderla subito visibile in entrambe.",
+    "Ora capisco perché la seconda pagina mostrava ancora la versione precedente."
+  ],
+  "01-open-notebook": [
+    "Mi piacerebbe vedere anche le idee scartate.",
+    "Le mostreremo quando aiutano a capire una scelta. Un inizio abbandonato spesso rivela la domanda a cui non riuscivamo ancora a rispondere.",
+    "Sarebbe un quaderno del lavoro, oltre che dei risultati."
+  ],
+  "02-first-pages": [
+    "Come scegliere un ingresso per clienti nuovi e abituali?",
+    "Partendo da ciò che ciascuno vuole fare. Se la prima domanda è comune, una sola pagina chiara può essere più utile di due presentazioni simili.",
+    "Abbiamo provato a elencare le attività e siamo riusciti a semplificare il menu."
+  ],
+  "03-small-release": [
+    "I collegamenti già condivisi continueranno a funzionare?",
+    "Sì, gli indirizzi restano invariati. Questa versione migliora soprattutto la lettura e i percorsi tra le pagine.",
+    "Il ritorno all’elenco si trova molto più facilmente."
+  ],
+  "04-editorial-checklist": [
+    "Quale controllo finale fa emergere più dubbi?",
+    "Far leggere titolo e apertura a una persona che non conosce il lavoro. Se non sa dire quale risposta troverà, il testo ha ancora bisogno di attenzione.",
+    "Da noi è emersa una sigla che tutti in ufficio davano per scontata."
+  ],
+  "05-reading-hour": [
+    "Posso portare un testo non ancora finito all’incontro di lettura?",
+    "Certamente. Basta un paragrafo che susciti domande: ci interessa capire dove il lettore si ferma, non valutare una versione perfetta.",
+    "Allora porterò l’introduzione che continuo a riscrivere."
+  ],
+  "06-photo-choice": [
+    "Una foto del gruppo è adatta anche a una guida pratica?",
+    "Quando le persone fanno parte della storia, sì. Per spiegare un’attività è spesso più utile mostrare il gesto o il dettaglio interessato.",
+    "Abbiamo sostituito una foto generica con un particolare del prodotto. Anche la didascalia è migliorata."
+  ],
+  "07-translation-notes": [
+    "Il titolo italiano suona rigido seguendo la frase inglese.",
+    "Conviene partire dalla promessa fatta al lettore. L’intenzione deve coincidere, mentre ordine delle parole e lunghezza possono cambiare.",
+    "Leggendolo ad alta voce abbiamo trovato una versione molto più naturale."
+  ],
+  "08-navigation-update": [
+    "Come raggiungo altre guide sullo stesso argomento da un articolo?",
+    "I temi accanto al testo aprono la raccolta corrispondente. Il percorso di navigazione permette anche di tornare alla panoramica.",
+    "Così ho ritrovato una guida precedente senza ripartire dalla home."
+  ],
+  "09-workshop-notes": [
+    "Faccio fatica a non spiegare la bozza mentre qualcuno la legge.",
+    "Noi raccogliamo prima aspettative e domande. L’autore interviene dopo, così i passaggi poco chiari non vengono nascosti dalle spiegazioni.",
+    "Proveremo a scrivere le osservazioni prima di discuterle."
+  ],
+  "10-accessible-links": [
+    "«Scarica la scheda» è abbastanza preciso come testo del collegamento?",
+    "L’azione è chiara. Se si apre un file, formato e dimensione aiutano a decidere prima del download.",
+    "Abbiamo sostituito anche diversi «qui» con i titoli delle destinazioni. Ora i collegamenti si capiscono da soli."
+  ],
+  "11-lighter-pages": [
+    "Accorciando l’introduzione avete tolto informazioni?",
+    "Il contesto ora accompagna gli esempi pertinenti. L’inizio spiega prima di tutto a cosa serve la pagina.",
+    "Sul telefono arrivo al punto senza attraversare una lunga premessa."
+  ],
+  "12-content-table": [
+    "Usereste una tabella anche per due sole alternative?",
+    "Sì, se rispondono alle stesse domande. Ogni riga deve offrire un criterio concreto che aiuti a confrontarle.",
+    "Abbiamo eliminato una riga dove entrambe erano definite «flessibili». Non aggiungeva nulla."
+  ],
+  "13-editing-pairs": [
+    "La seconda persona comincia subito a correggere le frasi?",
+    "Prima parliamo del lettore e dello scopo della bozza. Poi cerchiamo i passaggi che ostacolano quello scopo.",
+    "Questo avvio ha ridotto parecchio le discussioni sul gusto personale."
+  ],
+  "14-calendar-review": [
+    "Cosa succede a un articolo che salta la data prevista?",
+    "Verifichiamo se il tema è ancora utile prima di assegnare una nuova data. Riempire uno spazio vuoto non basta a giustificare la pubblicazione.",
+    "Un posto lasciato libero ci ha permesso di rispondere a una domanda appena ricevuta."
+  ],
+  "15-preview-release": [
+    "Salvare la bozza modifica già la pagina pubblica?",
+    "No. Il salvataggio conserva il lavoro da controllare. La pubblicazione è il passaggio distinto che rende visibile la versione verificata.",
+    "Ho potuto confrontare due aperture senza mostrare al pubblico i miei tentativi."
+  ],
+  "16-markdown-tip": [
+    "Un esempio deve contenere tutte le opzioni disponibili?",
+    "Meglio isolare l’idea spiegata. Le opzioni aggiuntive entrano quando c’è un caso concreto che le richiede.",
+    "Il nostro esempio occupa metà spazio e la modifica importante si vede subito."
+  ],
+  "17-listening-round": [
+    "Quale domanda dei lettori vi ha sorpreso di più?",
+    "Come tornare all’elenco. Conoscevamo la struttura così bene da non vedere che l’articolo finiva senza un percorso evidente.",
+    "Un collegamento in fondo evita di risalire tutto il testo. È una piccola comodità preziosa."
+  ],
+  "18-quiet-layout": [
+    "Lo spazio ampio ai lati dell’articolo è voluto?",
+    "Sì. Mantiene le righe comode da leggere. Sul telefono si riduce al margine necessario senza stringere il contenuto.",
+    "Ora distinguo meglio gli esempi dalla spiegazione che li accompagna."
+  ],
+  "19-phone-review": [
+    "Sul telefono controllate anche il resto del percorso?",
+    "Seguiamo un’attività completa: aprire l’articolo, leggere l’esempio, usare un collegamento e tornare. I problemi spesso si trovano oltre la prima schermata.",
+    "È così che abbiamo notato un titolo lungo che spostava il pulsante."
+  ],
+  "20-studio-tour": [
+    "Vedremo anche il passaggio dalla scrittura alla revisione?",
+    "Sì. Quel confronto fa emergere domande che l’autore, dopo tante versioni, non riesce più a vedere.",
+    "Mi piacerebbe confrontare la prima nota con l’articolo pubblicato."
+  ],
+  "21-category-cleanup": [
+    "Riordinando le categorie avete cambiato gli indirizzi degli articoli?",
+    "No. Abbiamo rivisto nomi e assegnazioni, mantenendo gli indirizzi dei singoli contenuti.",
+    "La distinzione tra guida e nota di versione è molto più chiara."
+  ],
+  "22-fresh-start": [
+    "Torno dopo qualche mese. Da dove conviene riprendere?",
+    "Dalle note recenti oppure dall’argomento che serve adesso. Non è necessario leggere l’archivio in ordine.",
+    "Sono partito dall’anteprima e ho ritrovato anche la lista di controllo editoriale."
+  ],
+  "23-review-habit": [
+    "Come mantenere una revisione regolare nelle settimane piene?",
+    "Con un primo giro piccolo: una bozza, una persona e una domanda. Un confronto breve ma utile è più facile da ripetere di una grande riunione.",
+    "Ora scriviamo la domanda del lettore sopra la bozza. I commenti restano molto più mirati."
+  ],
+  "24-next-chapter": [
+    "Potreste seguire un articolo dall’idea alla pubblicazione?",
+    "Permetterebbe di collegare scelta del pubblico, scrittura, lingue e controllo finale. Cerchiamo un esempio che mostri anche i dubbi e le decisioni.",
+    "Inserite una scelta cambiata dopo un’osservazione. È spesso il passaggio più istruttivo."
+  ],
+  "web-agency/blog-1": [
+    "Si può iniziare a controllare l’accessibilità usando soltanto la tastiera?",
+    "È un buon primo passo. Provare menu e modulo principale senza mouse fa emergere ostacoli concreti, da affiancare poi a un esame dei contenuti e degli altri utilizzi.",
+    "Nel nostro modulo di contatto il focus non era visibile. Abbiamo trovato subito da dove partire."
+  ],
+  "web-agency/blog-2": [
+    "Le fotografie in fondo alla pagina devono caricarsi immediatamente?",
+    "Prima viene l’immagine visibile all’apertura. Le successive possono attendere, ma le dimensioni devono riservare lo spazio per evitare spostamenti del testo.",
+    "Ridimensionare la foto iniziale ha aiutato molto sulla nostra connessione più lenta."
+  ],
+  "web-agency/blog-3": [
+    "Il gruppo ha tante richieste diverse per il nuovo sito.",
+    "Concordare l’attività principale del visitatore aiuta a scegliere. Ogni funzione dovrebbe spiegare in che modo facilita quell’attività.",
+    "Abbiamo scelto la richiesta di appuntamento e due sezioni aggiuntive sono risultate inutili."
+  ],
+  "web-agency/blog-4": [
+    "Come descrivere un’immagine puramente decorativa?",
+    "Una decorazione non dovrebbe interrompere la lettura. Le descrizioni servono quando l’immagine trasmette un’informazione che altrimenti andrebbe persa.",
+    "Questa distinzione ci ha aiutato con lo sfondo e con le foto dei servizi."
+  ],
+  "web-agency/blog-5": [
+    "Possiamo mandare tutti i vecchi indirizzi alla nuova home?",
+    "Meglio associare a ciascuno una destinazione pertinente. Altrimenti il visitatore deve ricominciare a cercare e le lacune nei contenuti rimangono nascoste.",
+    "L’inventario ha fatto riemergere una vecchia guida ancora molto visitata."
+  ],
+  "web-agency/blog-6": [
+    "La posizione del server nell’UE basta a valutare un hosting?",
+    "Vanno verificati anche i soggetti che trattano i dati, gli accessi dell’assistenza e le copie di sicurezza. Sono informazioni da conservare insieme agli accordi.",
+    "Non avevamo mai chiesto dove finissero i backup. Adesso è nella nostra lista."
+  ],
+  "web-agency/blog-7": [
+    "Ripetere spesso il nome della città aiuta una pagina locale?",
+    "Aiutano di più informazioni concrete sull’area servita, sulle modalità e sui contatti. La ripetizione non sostituisce un testo utile al cliente.",
+    "Abbiamo trasformato la lista di comuni in indicazioni sulle consegne. È molto più chiaro."
+  ],
+  "web-agency/blog-8": [
+    "Da cosa parte un sistema di design per tre persone?",
+    "Dagli elementi già ripetuti: campi, pulsanti, caratteri e spazi. Documentare un esempio utilizzato vale più di molte varianti senza applicazione.",
+    "Abbiamo iniziato dal modulo preventivi e il vantaggio si è visto immediatamente."
+  ],
+  "web-agency/news-1": [
+    "Gli orari di ritiro si trovano prima di iniziare un ordine?",
+    "Sì. Le informazioni pratiche precedono l’ordine, così ogni persona può capire se il ritiro si adatta alla propria giornata.",
+    "È la prima cosa che controllo mentre vado al lavoro."
+  ],
+  "web-agency/news-3": [
+    "Usate la terrazza anche per discutere i progetti?",
+    "Per uno scambio informale sì. Quando servono schermi o concentrazione rientriamo; fuori vogliamo soprattutto fare una vera pausa insieme.",
+    "Staccarsi dal monitor per qualche minuto sembra un’ottima abitudine."
+  ],
+  "web-agency/news-5": [
+    "Come mantenete il dettaglio delle fotografie di architettura sul telefono?",
+    "Forniamo dimensioni adatte allo spazio disponibile. L’apertura mostra una selezione leggera, mentre la pagina del progetto contiene la sequenza completa.",
+    "Gli edifici restano leggibili senza caricare subito una galleria enorme."
+  ],
+  "web-agency/news-6": [
+    "I clienti devono intervenire per il nuovo hosting?",
+    "La transizione dell’infrastruttura viene gestita lato hosting. Eventuali azioni relative a una singola installazione si concordano prima.",
+    "Apprezzo trovare insieme energia, ubicazione e assistenza."
+  ],
+  "web-agency/news-7": [
+    "Quale risultato del laboratorio si poteva usare subito?",
+    "Un gruppo ha applicato campi e pulsanti comuni a un modulo reale. Quel piccolo insieme utilizzato era più prezioso di un grande catalogo incompleto.",
+    "Lo abbiamo provato sulle prenotazioni ed è emerso subito uno stato di errore mancante."
+  ],
+  "web-agency/developer-1": [
+    "Il frontend deve conoscere le tabelle per usare il contratto?",
+    "No. Si basa sui campi della risposta e sul loro significato. I dettagli di memorizzazione restano dietro l’API e possono evolvere separatamente.",
+    "L’esempio tipizzato rende molto concreta questa separazione."
+  ],
+  "web-agency/developer-2": [
+    "Dove scrive i file temporanei un servizio con radice in sola lettura?",
+    "In una directory montata esplicitamente in scrittura. L’eccezione deve limitarsi al percorso realmente necessario al servizio.",
+    "Elencare quei percorsi ha reso più chiara la nostra verifica della distribuzione."
+  ],
+  "web-agency/developer-3": [
+    "Una lista di risultati vuota deve essere trattata come errore?",
+    "Non se la risposta è riuscita. Stato e paginazione permettono di distinguere una raccolta vuota da un problema di caricamento.",
+    "Il nostro blog appena creato mostra finalmente un messaggio adatto alla prima visita."
+  ]
+}

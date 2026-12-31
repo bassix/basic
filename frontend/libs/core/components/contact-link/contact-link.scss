@@ -1,0 +1,37 @@
+@reference "#basic.css";
+
+:host {
+  @apply inline-flex min-w-0 max-w-full;
+
+  .link {
+    @apply inline-flex min-w-0 max-w-full flex-wrap items-center gap-1 rounded-sm text-link underline decoration-1 underline-offset-4;
+
+    &:visited {
+      @apply text-secondary;
+    }
+
+    &:hover {
+      @apply decoration-2;
+    }
+
+    &:active {
+      @apply bg-primary-container text-on-primary-container;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    &.plain {
+      @apply no-underline hover:underline focus:underline;
+    }
+  }
+
+  .value {
+    @apply min-w-0 max-w-full wrap-anywhere;
+  }
+
+  .brand {
+    @apply size-5 shrink-0;
+  }
+}

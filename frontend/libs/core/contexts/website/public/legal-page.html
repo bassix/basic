@@ -1,0 +1,30 @@
+@let current = state();
+@if (current.kind === 'ready') {
+  <bx-legal-layout
+    [title]="current.page.title"
+    [updatedAt]="current.page.updatedAt"
+    [templateNotice]="current.templateNotice"
+    [headings]="headings()"
+  >
+    <bx-rich-text [html]="current.page.bodyHtml" />
+    @if (developer(); as credit) {
+      <bx-developer-imprint [developer]="credit" />
+    }
+  </bx-legal-layout>
+} @else if (current.kind === 'not-found') {
+  <bx-not-found-page />
+} @else if (current.kind === 'failed') {
+  <bx-error-state
+    [level]="2"
+    [problem]="{
+      title: ('legal.error.title' | transloco),
+      detail: ('legal.error.text' | transloco),
+    }"
+  >
+    <bx-button actions variant="secondary" (click)="retry$.next()">{{
+      'legal.retry' | transloco
+    }}</bx-button>
+  </bx-error-state>
+} @else {
+  <bx-skeleton [lines]="8" />
+}

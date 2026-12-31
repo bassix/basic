@@ -1,0 +1,16 @@
+<bx-styleguide-section
+  anchor="content-formatting"
+  titleKey="styleguide.formatting.title"
+  whenKey="styleguide.formatting.when"
+>
+  @for (example of examples(); track example.id) {
+    <bx-styleguide-section
+      [anchor]="'content-formatting-' + example.id"
+      [titleKey]="'styleguide.formatting.examples.' + example.id"
+      whenKey="styleguide.formatting.exampleWhen"
+      [code]="example.source"
+    >
+      <bx-rich-text [html]="example.html" />
+    </bx-styleguide-section>
+  }
+</bx-styleguide-section>

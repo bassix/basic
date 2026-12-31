@@ -1,0 +1,28 @@
+@let a = address();
+<bx-card [heading]="a.name" [level]="level()">
+  @if (a.isDefault) {
+    <bx-badge meta tone="success">{{ 'addresses.default' | transloco }}</bx-badge>
+  }
+  <div class="postal">
+    @for (
+      line of [
+        a.company,
+        a.street,
+        a.line2,
+        (a.postalCode + ' ' + a.city).trim(),
+        a.region,
+        country(),
+      ];
+      track $index
+    ) {
+      @if (line) {
+        <p>{{ line }}</p>
+      }
+    }
+    @if (a.phone) {
+      <p class="phone">{{ a.phone }}</p>
+    }
+  </div>
+  <ng-container ngProjectAs="[meta]"><ng-content select="[meta]" /></ng-container>
+  <ng-container actions><ng-content /></ng-container>
+</bx-card>

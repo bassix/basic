@@ -1,0 +1,21 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  .fields {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .hint {
+    @apply m-0 text-body-2 text-on-surface-variant;
+  }
+
+  .summary {
+    @apply flex min-w-0 flex-col gap-2 wrap-anywhere;
+  }
+
+  code {
+    @apply wrap-anywhere text-body-2;
+  }
+}

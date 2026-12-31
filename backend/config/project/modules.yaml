@@ -1,0 +1,7 @@
+# Build-out data, not container configuration. Of a starter module only available and default may be overridden;
+# an entry `project_<name>` declares a module of the build-out (docs/extension-points.md, "Project modules").
+# A project without a newsletter must set newsletter: { available: false } as shown below.
+# modules:
+#     newsletter: { available: false }
+#     statistics: { default: false }
+modules: {}

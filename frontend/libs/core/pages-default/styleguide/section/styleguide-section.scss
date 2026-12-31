@@ -1,0 +1,46 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  // a jump lands below the sticky header and, below lg, below the Contents bar of the page as well (R-22-24)
+  section {
+    @apply flex flex-col gap-4 pt-6 max-lg:scroll-mt-header-bar;
+  }
+
+  h2 {
+    @apply text-headline-3 text-heading;
+  }
+
+  .when {
+    @apply text-body-1 text-on-surface-variant;
+
+    strong {
+      @apply text-on-surface;
+    }
+  }
+
+  .example {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  summary {
+    @apply cursor-pointer text-label text-primary;
+
+    &:focus-visible {
+      @apply rounded-sm outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  pre {
+    @apply mt-2 overflow-x-auto rounded-md bg-surface-container p-4 text-body-2 text-on-surface;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+}

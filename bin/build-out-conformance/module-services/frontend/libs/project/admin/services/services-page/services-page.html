@@ -1,0 +1,32 @@
+<bx-action-bar>
+  <bx-form-field [label]="'project.services.filter.area' | transloco">
+    <bx-select [options]="areas()" [(value)]="area" />
+  </bx-form-field>
+  <bx-form-field [label]="'project.services.filter.status' | transloco">
+    <bx-select [options]="statuses()" [(value)]="status" />
+  </bx-form-field>
+  @if (services.hasValue()) {
+    <p bar-status role="status">
+      {{ count() }}
+    </p>
+  }
+</bx-action-bar>
+@if (services.isLoading() && !services.hasValue()) {
+  <div role="status"><bx-skeleton [lines]="6" /></div>
+} @else if (services.error()) {
+  <bx-error-state [problem]="problem()" [level]="2">
+    <bx-button actions variant="secondary" icon="refresh" (click)="services.reload()">
+      {{ 'project.services.retry' | transloco }}
+    </bx-button>
+  </bx-error-state>
+} @else if (rows().length === 0) {
+  <bx-empty-state icon="view_list" [heading]="'project.services.empty' | transloco" [level]="2" />
+} @else {
+  <bx-table
+    [caption]="'project.services.title' | transloco"
+    [columns]="columns()"
+    [rows]="rows()"
+    [cards]="true"
+    [wrap]="true"
+  />
+}

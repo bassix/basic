@@ -1,0 +1,19 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Sie wurden in die Verwaltung von {{ branding.siteName }} eingeladen. Über den folgenden Link
+    wählen Sie Ihr eigenes Passwort; er funktioniert einmal und läuft am {{ fields.expiresAt }} ab.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Passwort wählen'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Wenn Sie diese Einladung nicht erwartet haben, ignorieren Sie diese Nachricht; ohne den Link
+    wird kein Konto nutzbar.
+  {%- endblock -%}
+  {%- endembed %}
+  {% embed 'mail/_partials/note.html.twig' -%}
+  {%- block text %}Diese Nachricht wurde automatisch versendet.{% endblock -%}
+  {%- endembed %}
+{% endblock %}

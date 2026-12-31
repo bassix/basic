@@ -1,0 +1,32 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-1;
+
+  .head {
+    @apply flex items-baseline justify-between gap-4 text-body-2 text-on-surface;
+  }
+
+  // A fixed minimum width, right aligned: the figure grows from "9 %" to "100 %" without moving its box, so a progress
+  // bar that counts up causes no layout shift (the upload dock of the media library, issue 1317).
+  .value {
+    @apply min-w-16 text-end text-on-surface-variant;
+  }
+
+  // the native element, drawn with the pseudo-elements of the engines: track and bar are the same pair of roles
+  .track {
+    @apply h-2 w-full appearance-none overflow-hidden rounded-full border-0 bg-surface-container-highest text-primary;
+
+    &::-webkit-progress-bar {
+      @apply rounded-full bg-surface-container-highest;
+    }
+
+    &::-webkit-progress-value {
+      @apply rounded-full bg-primary transition-all duration-150 ease-standard motion-reduce:transition-none;
+    }
+
+    &::-moz-progress-bar {
+      @apply rounded-full bg-primary;
+    }
+  }
+}

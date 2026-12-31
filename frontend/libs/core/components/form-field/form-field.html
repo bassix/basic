@@ -1,0 +1,19 @@
+<div class="field">
+  @if (labelMode() === 'label') {
+    <label class="label" [attr.for]="controlId">
+      {{ label() }}
+      @if (required()) {
+        <span class="marker" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+  <ng-content />
+  @if (hint(); as text) {
+    <p class="hint" [id]="hintId">{{ text }}</p>
+  }
+  <div class="error-slot" aria-live="polite">
+    @if (error(); as text) {
+      <p class="error" [id]="errorId"><bx-icon name="error" />{{ text }}</p>
+    }
+  </div>
+</div>

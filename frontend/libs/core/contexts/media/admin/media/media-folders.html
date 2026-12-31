@@ -1,0 +1,304 @@
+@if (!tree()) {
+  <nav class="breadcrumbs" [attr.aria-label]="'media.folders' | transloco">
+    <bx-button variant="tertiary" size="sm" (click)="navigate(null)">{{
+      'media.root' | transloco
+    }}</bx-button>
+    @for (crumb of crumbs(); track crumb.id) {
+      <bx-button
+        variant="tertiary"
+        size="sm"
+        [pressed]="folderId() === crumb.id"
+        (click)="navigate(crumb.id)"
+        >{{ crumb.name }}</bx-button
+      >
+    }
+  </nav>
+}
+<bx-form-field [label]="'media.findFolder' | transloco">
+  <bx-search-field
+    [label]="'media.findFolder' | transloco"
+    [value]="query()"
+    (valueChange)="search($event)"
+  />
+</bx-form-field>
+@if (tree()) {
+  <div [hidden]="query() !== ''">
+    <bx-media-folder-tree
+      [userId]="userId()"
+      [paginationLayout]="paginationLayout()"
+      [current]="current.hasValue() ? current.value() : null"
+      [selectedId]="folderId()"
+      [active]="active()"
+      [revision]="treeRevision()"
+      [draggable]="can('media.update')"
+      [permissions]="actionPermissions()"
+      (actionRequested)="folderAction($event.action, $event.id)"
+      [busy]="busy() || query() !== ''"
+      (moveRequested)="dragMove($event)"
+      (requested)="navigate($event)"
+    />
+  </div>
+  @if (query() && can('media.update')) {
+    <p>{{ 'media.folderMove.filtered' | transloco }}</p>
+  }
+}
+@if (error() && !moving() && !editing() && !deleting()) {
+  <bx-alert tone="error"
+    >{{ error() | transloco
+    }}<bx-button variant="secondary" (click)="reload()">{{
+      'media.reload' | transloco
+    }}</bx-button></bx-alert
+  >
+}
+@if (current.error() || folders.error()) {
+  <bx-alert tone="error"
+    >{{ 'media.tree.error' | transloco
+    }}<bx-button (click)="reload()">{{ 'media.retry' | transloco }}</bx-button></bx-alert
+  >
+}
+@if (folders.isLoading()) {
+  <p role="status">{{ 'media.tree.loading' | transloco }}</p>
+}
+@if (visibleFolders(); as collection) {
+  @if (collection.items.length === 0) {
+    <p role="status">{{ (query() ? 'media.tree.noResults' : 'media.tree.empty') | transloco }}</p>
+    @if (query()) {
+      <bx-button variant="secondary" (click)="search('')">{{
+        'media.clearSearch' | transloco
+      }}</bx-button>
+    }
+  }
+  <ul class="folders">
+    @for (folder of collection.items; track folder.id) {
+      <li>
+        <div class="folder-result">
+          <bx-button class="folder-name" variant="tertiary" (click)="navigate(folder.id)">
+            <span class="folder-label">{{ folder.name }}</span>
+          </bx-button>
+          @if (query()) {
+            <p class="folder-path">
+              <ng-container>{{ 'media.root' | transloco }}</ng-container>
+              @for (crumb of folder.breadcrumbs.slice(0, -1); track crumb.id) {
+                <ng-container>{{ ' / ' + crumb.name }}</ng-container>
+              }
+            </p>
+          }
+        </div>
+        @if (actionPermissions().length > 0) {
+          <bx-menu-button
+            icon="more_vert"
+            align="end"
+            touch
+            placement="auto"
+            [label]="'media.folderActionsFor' | transloco: { name: folder.name }"
+          >
+            @for (entry of folderActions; track entry.action) {
+              @if (can(entry.permission)) {
+                <button
+                  type="button"
+                  role="menuitem"
+                  tabindex="-1"
+                  class="menu-action"
+                  [class.delete-folder]="entry.action === 'delete'"
+                  [disabled]="busy()"
+                  (click)="folderAction(entry.action, folder.id)"
+                >
+                  {{ entry.key | transloco }}
+                </button>
+              }
+            }
+          </bx-menu-button>
+        }
+      </li>
+    }
+  </ul>
+}
+@if (footerTotal() > 20 && (!tree() || query())) {
+  <bx-pagination
+    [label]="'media.pages' | transloco"
+    mode="local"
+    [layout]="paginationLayout()"
+    [page]="page()"
+    [pages]="visibleFolders()?.pages ?? 0"
+    [size]="size()"
+    [sizeChoices]="profile.options"
+    [total]="folderState() === 'success' ? (visibleFolders()?.total ?? null) : null"
+    [state]="folderState()"
+    (paginationChange)="paginate($event)"
+  />
+}
+@if (can('media.update')) {
+  <bx-button variant="secondary" icon="add" (click)="edit('new')">{{
+    'media.createFolder' | transloco
+  }}</bx-button>
+}
+<bx-dialog
+  (closed)="dialogClosed()"
+  [heading]="'media.folderMove.action' | transloco"
+  [open]="moving() !== null"
+  (openChange)="$event || (!busy() && moving.set(null))"
+>
+  @if (moving(); as source) {
+    <p>{{ 'media.folderMove.help' | transloco: { name: source.name } }}</p>
+    <bx-media-folder-tree
+      [userId]="userId()"
+      [current]="moveDestination.hasValue() ? moveDestination.value() : null"
+      [selectedId]="moveTarget()"
+      [revision]="treeRevision()"
+      (requested)="chooseMoveTarget($event)"
+    />
+    <p class="folder-path">
+      <ng-container>{{ 'media.root' | transloco }}</ng-container>
+      @if (moveDestination.hasValue()) {
+        @for (crumb of moveDestination.value().breadcrumbs; track crumb.id) {
+          <ng-container>{{ ' / ' + crumb.name }}</ng-container>
+        }
+      }
+    </p>
+    <bx-form-field [label]="'media.folderMove.position' | transloco">
+      <bx-select
+        [options]="movePositions()"
+        [value]="movePosition()"
+        (valueChange)="chooseMovePosition($event)"
+      />
+    </bx-form-field>
+    @if (invalidMove()) {
+      <p role="status">{{ 'media.folderMove.invalidTarget' | transloco }}</p>
+    }
+    @if (error()) {
+      <bx-alert tone="error"
+        >{{ error() | transloco
+        }}<bx-button variant="secondary" (click)="reload()">{{
+          'media.reload' | transloco
+        }}</bx-button></bx-alert
+      >
+    }
+  }
+  <div dialog-actions>
+    <bx-button variant="secondary" [disabled]="busy()" (click)="moving.set(null)">{{
+      'media.cancel' | transloco
+    }}</bx-button>
+    <bx-button [loading]="busy()" [disabled]="invalidMove()" (click)="move()">{{
+      'media.folderMove.confirm' | transloco
+    }}</bx-button>
+  </div>
+</bx-dialog>
+<bx-dialog
+  (closed)="dialogClosed()"
+  [heading]="(editing() === 'new' ? 'media.createFolder' : 'media.renameFolder') | transloco"
+  [open]="editing() !== null"
+  (openChange)="$event || editing.set(null)"
+>
+  <form (submit)="$event.preventDefault(); save()">
+    <bx-form-field [label]="'media.folderName' | transloco"
+      ><bx-input [formField]="name.name"
+    /></bx-form-field>
+    @if (error()) {
+      <bx-alert tone="error"
+        >{{ error() | transloco
+        }}<bx-button variant="secondary" (click)="reload()">{{
+          'media.reload' | transloco
+        }}</bx-button></bx-alert
+      >
+    }
+    <bx-button type="submit" [loading]="busy()">{{ 'media.save' | transloco }}</bx-button>
+    <bx-admin-save-recovery [failure]="saveFailure" />
+  </form>
+</bx-dialog>
+<bx-dialog
+  (closed)="dialogClosed()"
+  [initialFocus]="'.cancel-folder-delete button'"
+  [heading]="
+    (preview() &&
+    ((preview()?.folderCount ?? 0) > 1 ||
+      (preview()?.assetCount ?? 0) + (preview()?.trashedCount ?? 0) > 0)
+      ? 'media.folderRemoval.title'
+      : 'media.deleteFolder'
+    ) | transloco: { name: deleting()?.name }
+  "
+  [open]="deleting() !== null"
+  (openChange)="$event || deleting.set(null)"
+>
+  @if (preview(); as data) {
+    @if (data.folderCount > 1 || data.assetCount + data.trashedCount > 0) {
+      <p>
+        {{
+          'media.folderRemoval.folders' + (data.folderCount === 1 ? 'One' : 'Many')
+            | transloco: { count: data.folderCount }
+        }}
+        {{
+          'media.folderRemoval.files' + (data.assetCount === 1 ? 'One' : 'Many')
+            | transloco: { count: data.assetCount }
+        }}
+        @if (data.usedCount) {
+          {{
+            'media.folderRemoval.used' + (data.usedCount === 1 ? 'One' : 'Many')
+              | transloco: { count: data.usedCount }
+          }}
+        }
+        {{ 'media.folderRemoval.permanent' | transloco }}
+      </p>
+      @if (data.trashedCount) {
+        <p>
+          {{
+            'media.folderRemoval.trashed' + (data.trashedCount === 1 ? 'One' : 'Many')
+              | transloco: { count: data.trashedCount }
+          }}
+        </p>
+      }
+      @if (data.assets?.length) {
+        <p>{{ 'media.usedIn' | transloco }}</p>
+        <ul class="usages">
+          @for (asset of data.assets; track asset.id) {
+            @for (usage of asset.items; track usage.id) {
+              <li>
+                @if (usage.href) {
+                  <a [href]="usage.href"
+                    ><bx-icon name="article" /><span>{{ usage.label }}</span
+                    ><bx-icon name="chevron_right"
+                  /></a>
+                } @else {
+                  <span class="plain"
+                    ><bx-icon name="article" /><span>{{ usage.label }}</span></span
+                  >
+                }
+              </li>
+            }
+          }
+        </ul>
+      }
+    } @else {
+      <p>{{ 'media.folderDeleteHelp' | transloco }}</p>
+    }
+  } @else if (deleting() && !error()) {
+    <p role="status">{{ 'media.folderRemoval.loading' | transloco }}</p>
+  }
+  @if (error()) {
+    <bx-alert tone="error">
+      {{ error() | transloco }}
+      @if (error() !== 'media.folderRemoval.missing') {
+        <bx-button variant="secondary" (click)="reload()">{{
+          'media.reload' | transloco
+        }}</bx-button>
+      }
+    </bx-alert>
+  }
+  <div dialog-actions>
+    @if (error() === 'media.folderRemoval.missing') {
+      <bx-button variant="secondary" (click)="reloadMissingFolder()">{{
+        'media.folderRemoval.reloadTree' | transloco
+      }}</bx-button>
+    } @else {
+      <bx-button class="cancel-folder-delete" variant="secondary" (click)="deleting.set(null)">{{
+        'media.cancel' | transloco
+      }}</bx-button>
+    }
+    <bx-button
+      variant="danger"
+      [loading]="busy()"
+      [disabled]="!preview() || !!error()"
+      (click)="remove()"
+      >{{ 'media.deleteFolder' | transloco }}</bx-button
+    >
+  </div>
+</bx-dialog>

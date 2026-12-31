@@ -1,0 +1,72 @@
+<div class="row">
+  @let name = card().name | transloco;
+  @let active = card().state === 'on';
+  @let state = 'admin.modules.state.' + card().state | transloco;
+  <div class="symbol"><bx-icon [name]="row()?.icon ?? 'grid_view'" /></div>
+  <div class="about">
+    <div role="heading" [attr.aria-level]="level()">{{ name }}</div>
+    <p>{{ card().purpose | transloco }}</p>
+    <dl>
+      @for (text of details(); track $index) {
+        @if (text) {
+          <div>
+            <dt>{{ 'admin.modules.' + ['navigation', 'website', 'data'][$index] | transloco }}:</dt>
+            <dd>{{ text | transloco }}</dd>
+          </div>
+        }
+      }
+    </dl>
+    @if (row(); as item) {
+      <div class="relations">
+        @if (!item.requires.length) {
+          <span>{{ 'admin.modules.none' | transloco }}</span>
+        }
+        @for (group of [item.requires, item.usedBy]; track $index) {
+          @if (group.length) {
+            <span>{{
+              ($first ? 'admin.modules.requires' : 'admin.modules.usedBy') | transloco
+            }}</span>
+            @let required = $first;
+            @for (other of group; track other.id) {
+              <a [href]="'#m-' + other.id" (click)="$event.preventDefault(); jump.emit(other.id)">
+                @if (required) {
+                  @if (other.state === 'on') {
+                    ✓
+                  } @else {
+                    {{ 'admin.modules.state.off' | transloco }}
+                  }
+                }
+                {{ other.name | transloco }}</a
+              >
+            }
+          }
+        }
+      </div>
+    }
+  </div>
+  <div class="controls">
+    <div class="status">
+      @if (card().switchable && editable()) {
+        <bx-switch
+          [checked]="active"
+          [confirm]="true"
+          [disabled]="busy() || (!active && blocked())"
+          [label]="
+            (active ? 'admin.modules.switchOffFor' : 'admin.modules.switchOnFor')
+              | transloco: { name }
+          "
+          (requested)="request.emit()"
+          ><span class="state">{{ state }}</span></bx-switch
+        >
+      } @else {
+        <span class="state">{{ state }}</span>
+      }
+    </div>
+    <div class="actions">
+      <ng-content />
+      @if (settings()?.href; as href) {
+        <a class="settings-link" [routerLink]="href">{{ 'admin.nav.settings' | transloco }}</a>
+      }
+    </div>
+  </div>
+</div>

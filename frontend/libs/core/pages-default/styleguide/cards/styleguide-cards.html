@@ -1,0 +1,12 @@
+<ol class="cards" [attr.aria-label]="label()">
+  @for (page of pages(); track page.key) {
+    <li class="card">
+      <h2>
+        <a [routerLink]="['/', locale(), 'styleguide', ...page.path.split('/')]">{{
+          'styleguide.pages.' + page.key + '.title' | transloco
+        }}</a>
+      </h2>
+      <p>{{ 'styleguide.pages.' + page.key + '.lead' | transloco }}</p>
+    </li>
+  }
+</ol>

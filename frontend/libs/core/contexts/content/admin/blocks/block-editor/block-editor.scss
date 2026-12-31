@@ -1,0 +1,131 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  .document-link {
+    @apply wrap-anywhere;
+
+    bx-input {
+      @apply min-w-0 flex-1 max-sm:basis-full;
+    }
+
+    bx-alert,
+    [role='status'] {
+      @apply min-w-0 basis-full;
+    }
+  }
+
+  .blocks,
+  .fields,
+  .item {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .list {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .entry {
+    @apply rounded-md border border-outline-variant p-4;
+  }
+
+  .head,
+  .row {
+    @apply flex min-w-0 flex-wrap items-center gap-2;
+  }
+
+  .head {
+    @apply mb-4 justify-between;
+  }
+
+  .title {
+    @apply text-title text-heading;
+  }
+
+  .position,
+  .note,
+  .empty {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .items,
+  .omit {
+    @apply flex min-w-0 flex-col gap-3 border-0 p-0;
+  }
+
+  .item {
+    @apply border-l-2 border-outline-variant pl-3;
+  }
+
+  legend {
+    @apply text-body-1 font-heading;
+  }
+
+  .page-choice {
+    @apply flex min-w-0 flex-col gap-2;
+  }
+
+  .media {
+    @apply flex min-w-0 flex-col items-start gap-2;
+  }
+
+  .media-label {
+    @apply text-body-2 font-heading;
+  }
+
+  .error {
+    @apply text-body-2 text-error;
+  }
+
+  .visually-hidden {
+    @apply sr-only;
+  }
+
+  bx-visibility-period {
+    @apply mt-4;
+  }
+
+  .add {
+    @apply mt-4 items-end;
+  }
+
+  // Content sections already supply a card: keep its nested block fields usable with enlarged text.
+  .content-mode {
+    @apply max-sm:hyphens-auto;
+
+    .entry {
+      @apply max-sm:rounded-none max-sm:border-0 max-sm:p-0;
+    }
+
+    .title {
+      @apply max-sm:min-w-0 max-sm:max-w-full max-sm:wrap-break-word;
+    }
+
+    .head {
+      @apply max-sm:flex-col max-sm:items-stretch;
+    }
+
+    .row > bx-button,
+    .add > bx-form-field {
+      @apply max-sm:w-full max-sm:min-w-0 max-sm:max-w-full;
+    }
+
+    .omit > .row {
+      @apply max-sm:grid max-sm:grid-cols-1;
+    }
+
+    .omit bx-checkbox {
+      @apply max-sm:min-w-0 max-sm:max-w-full;
+    }
+
+    legend {
+      @apply max-sm:w-full max-sm:min-w-0 max-sm:max-w-full max-sm:hyphens-auto max-sm:wrap-break-word max-sm:whitespace-normal;
+    }
+  }
+
+  // the preview as the Markdown editor has it: the bar stays on top, the width buttons resize the frame below it
+  .preview-bar {
+    @apply sticky top-0 z-raised flex flex-wrap items-center justify-between gap-3 bg-surface pb-3;
+  }
+}

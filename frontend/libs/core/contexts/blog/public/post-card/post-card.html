@@ -1,0 +1,27 @@
+<bx-blog-teaser [media]="media()" />
+<div class="card-content">
+  <h2>
+    <a [routerLink]="href()">{{ heading() }}</a>
+  </h2>
+  @if (publishedAt()) {
+    <time [attr.datetime]="publishedAt()">{{ date() }}</time>
+  }
+  <p>{{ excerpt() }}</p>
+  @if (topics().length) {
+    <ul class="topic-chips teaser-topics" [attr.aria-label]="'blog.topics' | transloco">
+      @for (tag of topics().slice(0, 3); track tag.id) {
+        <li><bx-chip [label]="tag.name" [href]="tag.href" /></li>
+      }
+      @if (topics().length > 3) {
+        <li class="more-topics">
+          <span aria-hidden="true">{{
+            'blog.moreTopics' | transloco: { count: topics().length - 3 }
+          }}</span>
+          <span class="sr-only">{{
+            moreTopicsKey() | transloco: { count: topics().length - 3 }
+          }}</span>
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,336 @@
+{
+  "$comment": "Drift guard for the e-mail token rule: build.test.mjs (email-rules.mjs) and OperatorMailFooterTemplatesTest (MailMessageBuilder) run these cases. A case starts from base, then replaces the top-level keys of set and removes the colours of dropColours.",
+  "base": {
+    "colors": {
+      "background": "#f9fafb",
+      "surface": "#f1f3f5",
+      "surface-container-lowest": "#fefefe",
+      "on-surface": "#102030",
+      "on-surface-variant": "#405060",
+      "primary": "#4b607a",
+      "on-primary": "#fdfdfd",
+      "outline-variant": "#a1b2c3"
+    },
+    "logoHeight": 48,
+    "colorsDark": {
+      "background": "#101010",
+      "surface-container-low": "#202020",
+      "surface-container": "#303030",
+      "on-surface": "#eeeeee",
+      "on-surface-variant": "#dddddd",
+      "outline-variant": "#505050"
+    },
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "width": 680,
+    "radius": 8,
+    "type": {
+      "headline-4": {
+        "size": 25,
+        "lineHeight": 30,
+        "weight": 600
+      },
+      "headline-6": {
+        "size": 20,
+        "lineHeight": 24,
+        "weight": 600
+      },
+      "title": {
+        "size": 18,
+        "lineHeight": 22,
+        "weight": 600
+      }
+    },
+    "space": {
+      "1": 4,
+      "2": 8,
+      "3": 12,
+      "4": 16,
+      "6": 24,
+      "8": 32
+    }
+  },
+  "cases": [
+    {
+      "name": "the base set",
+      "valid": true
+    },
+    {
+      "name": "missing dark palette",
+      "valid": false,
+      "set": {
+        "colorsDark": null
+      }
+    },
+    {
+      "name": "missing dark role",
+      "valid": false,
+      "set": {
+        "colorsDark": {
+          "background": "#101010",
+          "surface-container-low": "#202020",
+          "on-surface": "#eeeeee",
+          "on-surface-variant": "#dddddd",
+          "outline-variant": "#505050"
+        }
+      }
+    },
+    {
+      "name": "dark CSS injection",
+      "valid": false,
+      "set": {
+        "colorsDark": {
+          "background": "#101010",
+          "surface-container-low": "#202020",
+          "surface-container": "#303030",
+          "on-surface": "#eeeeee;}</style>",
+          "on-surface-variant": "#dddddd",
+          "outline-variant": "#505050"
+        }
+      }
+    },
+    {
+      "name": "dark trailing newline",
+      "valid": false,
+      "set": {
+        "colorsDark": {
+          "background": "#101010",
+          "surface-container-low": "#202020",
+          "surface-container": "#303030",
+          "on-surface": "#eeeeee\n",
+          "on-surface-variant": "#dddddd",
+          "outline-variant": "#505050"
+        }
+      }
+    },
+    {
+      "name": "missing logo height",
+      "valid": false,
+      "set": {
+        "logoHeight": null
+      }
+    },
+    {
+      "name": "incorrect logo height",
+      "valid": false,
+      "set": {
+        "logoHeight": 40
+      }
+    },
+    {
+      "name": "logo height as string",
+      "valid": false,
+      "set": {
+        "logoHeight": "48"
+      }
+    },
+    {
+      "name": "an extra colour role",
+      "valid": true,
+      "set": {
+        "colors": {
+          "background": "#f9fafb",
+          "surface": "#f1f3f5",
+          "surface-container-lowest": "#fefefe",
+          "on-surface": "#102030",
+          "on-surface-variant": "#405060",
+          "primary": "#4b607a",
+          "on-primary": "#fdfdfd",
+          "outline-variant": "#a1b2c3",
+          "error": "red"
+        }
+      }
+    },
+    {
+      "name": "a missing colour",
+      "valid": false,
+      "dropColours": ["primary"]
+    },
+    {
+      "name": "a colour with a trailing newline",
+      "valid": false,
+      "set": {
+        "colors": {
+          "background": "#f9fafb",
+          "surface": "#f1f3f5",
+          "surface-container-lowest": "#fefefe",
+          "on-surface": "#102030",
+          "on-surface-variant": "#405060",
+          "primary": "#4b607a\n",
+          "on-primary": "#fdfdfd",
+          "outline-variant": "#a1b2c3"
+        }
+      }
+    },
+    {
+      "name": "an uppercase colour",
+      "valid": false,
+      "set": {
+        "colors": {
+          "background": "#F9FAFB",
+          "surface": "#f1f3f5",
+          "surface-container-lowest": "#fefefe",
+          "on-surface": "#102030",
+          "on-surface-variant": "#405060",
+          "primary": "#4b607a",
+          "on-primary": "#fdfdfd",
+          "outline-variant": "#a1b2c3"
+        }
+      }
+    },
+    {
+      "name": "a font with a trailing newline",
+      "valid": false,
+      "set": {
+        "fontFamily": "Arial, sans-serif\n"
+      }
+    },
+    {
+      "name": "a font with a semicolon",
+      "valid": false,
+      "set": {
+        "fontFamily": "Arial;}</style>"
+      }
+    },
+    {
+      "name": "a font of 200 characters",
+      "valid": true,
+      "set": {
+        "fontFamily": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    {
+      "name": "a font of 201 characters",
+      "valid": false,
+      "set": {
+        "fontFamily": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    {
+      "name": "width 319",
+      "valid": false,
+      "set": {
+        "width": 319
+      }
+    },
+    {
+      "name": "width 320",
+      "valid": true,
+      "set": {
+        "width": 320
+      }
+    },
+    {
+      "name": "width 1000",
+      "valid": true,
+      "set": {
+        "width": 1000
+      }
+    },
+    {
+      "name": "width 1001",
+      "valid": false,
+      "set": {
+        "width": 1001
+      }
+    },
+    {
+      "name": "a whole number spelled 680.0",
+      "valid": true,
+      "set": {
+        "width": 680.0
+      }
+    },
+    {
+      "name": "width 680.5",
+      "valid": false,
+      "set": {
+        "width": 680.5
+      }
+    },
+    {
+      "name": "a width as a string",
+      "valid": false,
+      "set": {
+        "width": "680"
+      }
+    },
+    {
+      "name": "radius -1",
+      "valid": false,
+      "set": {
+        "radius": -1
+      }
+    },
+    {
+      "name": "radius 0",
+      "valid": true,
+      "set": {
+        "radius": 0
+      }
+    },
+    {
+      "name": "radius 32",
+      "valid": true,
+      "set": {
+        "radius": 32
+      }
+    },
+    {
+      "name": "radius 33",
+      "valid": false,
+      "set": {
+        "radius": 33
+      }
+    },
+    {
+      "name": "an Outlook logo width of 240 is valid",
+      "set": {
+        "logoWidth": 240
+      },
+      "valid": true
+    },
+    {
+      "name": "an Outlook logo width above 576 is refused",
+      "set": {
+        "logoWidth": 600
+      },
+      "valid": false
+    },
+    {
+      "name": "a type size that is not a number is refused",
+      "set": {
+        "type": {
+          "headline-4": {
+            "size": 25,
+            "lineHeight": 30,
+            "weight": 600
+          },
+          "headline-6": {
+            "size": 20,
+            "lineHeight": 24,
+            "weight": 600
+          },
+          "title": {
+            "size": "18px;}</style>",
+            "lineHeight": 22,
+            "weight": 600
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "a missing space step is refused",
+      "set": {
+        "space": {
+          "1": 4,
+          "2": 8,
+          "3": 12,
+          "4": 16,
+          "6": 24
+        }
+      },
+      "valid": false
+    }
+  ]
+}

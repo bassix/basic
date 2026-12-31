@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+    <entity name="App\Core\Shared\Domain\TreeKey" table="tree_key" read-only="true">
+        <id name="id" type="string" column="tree_key" length="64"/>
+        <field name="revision" type="integer"/>
+    </entity>
+</doctrine-mapping>

@@ -1,0 +1,74 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  // Here the Contents bar of the page stands below the header, and the pause sign has to be clear of both.
+  @media (width < theme(--breakpoint-lg)) {
+    --bx-page-clear: theme(--spacing-header-bar);
+  }
+
+  .option {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .option-stage {
+    @apply min-w-0 rounded-lg bg-surface p-4 text-on-surface;
+  }
+
+  .backdrop {
+    @apply pointer-events-none;
+  }
+
+  details {
+    @apply min-w-0 text-body-2;
+  }
+
+  summary {
+    @apply cursor-pointer text-primary;
+  }
+
+  pre {
+    @apply overflow-x-auto rounded-md bg-surface-variant p-4 text-on-surface-variant;
+  }
+
+  .pair {
+    @apply grid min-w-0 gap-4 rounded-lg bg-surface p-4 text-on-surface md:grid-cols-2;
+  }
+
+  figure {
+    @apply m-0 min-w-0;
+  }
+
+  figcaption {
+    @apply mb-2 text-label;
+  }
+
+  svg {
+    @apply block h-32 w-full;
+  }
+
+  .shape {
+    @apply fill-primary;
+  }
+
+  .marker {
+    @apply fill-tertiary;
+  }
+
+  .route {
+    @apply fill-none stroke-outline;
+  }
+
+  .lines {
+    @apply flex flex-col gap-2;
+  }
+
+  .dots {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .dot {
+    @apply block size-4 rounded-full bg-primary;
+  }
+}

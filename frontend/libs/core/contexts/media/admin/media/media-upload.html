@@ -1,0 +1,38 @@
+<section class="upload-box" [attr.aria-label]="kindText('media.upload') | transloco">
+  @if (mode() === 'library') {
+    <ng-template bxAdminPageActions>
+      <bx-button
+        id="upload"
+        icon="attach_file"
+        [describedBy]="drop.hintId"
+        (click)="drop.choose()"
+        >{{ kindText('media.upload') | transloco }}</bx-button
+      >
+    </ng-template>
+  }
+  <bx-file-drop
+    #drop
+    [externalTrigger]="mode() === 'library'"
+    size="lg"
+    [chooseLabel]="kindText('media.upload') | transloco"
+    [dropLabel]="kindText('media.drop') | transloco"
+    [dropActiveLabel]="kindText('media.drop') | transloco"
+    [accept]="accept()"
+    [multiple]="true"
+    [disabled]="false"
+    (filesChosen)="files($event)"
+  >
+    <p class="upload-help">{{ kindText('media.uploadHelp') | transloco }}</p>
+  </bx-file-drop>
+</section>
+@if (dock() === 'inline') {
+  <bx-media-upload-dock
+    dock="inline"
+    [batchIds]="batches()"
+    [mode]="mode()"
+    [picked]="picked()"
+    [kind]="kind()"
+    (opened)="opened.emit($event)"
+    (selected)="selected.emit($event)"
+  />
+}

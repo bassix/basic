@@ -1,0 +1,68 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .row {
+    @apply flex min-h-10 cursor-pointer items-center gap-3 rounded-sm px-2 text-body-1 text-on-surface transition-colors duration-150 ease-standard motion-reduce:transition-none;
+
+    &:hover:has(.control:not(:disabled)) {
+      @apply bg-surface-variant text-on-surface-variant;
+    }
+
+    &:has(.control:disabled) {
+      @apply cursor-not-allowed opacity-50;
+    }
+  }
+
+  .multiline {
+    @apply items-start gap-3 px-0;
+
+    .control {
+      @apply mt-1;
+    }
+
+    .marker {
+      @apply ml-1;
+    }
+
+    .text {
+      @apply max-sm:min-w-0 max-sm:wrap-anywhere;
+    }
+  }
+
+  .control {
+    @apply size-5 shrink-0 cursor-pointer accent-primary;
+
+    &[aria-invalid='true'] {
+      @apply outline-2 outline-offset-2 outline-error;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    &:disabled {
+      @apply cursor-not-allowed;
+    }
+  }
+
+  .marker {
+    @apply text-error;
+  }
+}
+
+// states for the style guide, the same look as the real ones
+:host([data-state='hover']) .row {
+  @apply bg-surface-variant text-on-surface-variant;
+}
+
+:host([data-state='focus']) .control {
+  @apply outline-2 outline-offset-2 outline-focus-ring;
+}
+
+// In the admin area a long label without spaces (an e-mail address in the row selection of a card, a list name, issue 1801)
+// breaks at any width instead of widening the page; the public website's emergency wrapping stays with `multiline` below sm.
+:host-context(bx-admin-layout) .text {
+  @apply min-w-0 wrap-anywhere;
+}

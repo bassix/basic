@@ -1,0 +1,948 @@
+<div class="workspace-heading">
+  <ng-template bxAdminPageActions>
+    <a class="back" routerLink="/content">{{ 'admin.pages.editor.back' | transloco }}</a>
+    @if (session.can('blog.read') && !inTrash() && session.can('blog.write')) {
+      <bx-button
+        #newTerm
+        class="new-term"
+        [disabled]="busy() || !loaded.hasValue()"
+        (click)="edit(null)"
+      >
+        {{
+          (kind() === 'categories'
+            ? 'admin.blog.taxonomy.newCategory'
+            : 'admin.blog.taxonomy.newTag'
+          ) | transloco
+        }}
+      </bx-button>
+    }
+  </ng-template>
+  <p class="description">
+    {{
+      (kind() === 'categories'
+        ? 'admin.blog.taxonomy.categoriesHint'
+        : 'admin.blog.taxonomy.tagsHint'
+      ) | transloco
+    }}
+  </p>
+</div>
+@if (kind() === 'categories' && session.can('blog.read')) {
+  @if (roots.isLoading()) {
+    <bx-skeleton [lines]="2" />
+  } @else if (roots.error()) {
+    <bx-alert tone="error" [heading]="'admin.blog.roots.failed' | transloco"
+      ><bx-button variant="secondary" [disabled]="busy()" (click)="reloadRoots()">{{
+        'admin.blog.roots.reload' | transloco
+      }}</bx-button></bx-alert
+    >
+  } @else if (roots.hasValue()) {
+    <section class="roots-toolbar" [attr.aria-label]="'admin.blog.roots.heading' | transloco">
+      <bx-form-field class="root-selector" [label]="'admin.blog.roots.selected' | transloco">
+        <bx-select
+          [value]="rootSelection()"
+          [options]="rootOptions()"
+          [disabled]="busy()"
+          (valueChange)="changeRoot($event)"
+        />
+      </bx-form-field>
+      @if (!inTrash() && session.can('blog.write')) {
+        <bx-button variant="secondary" [disabled]="busy()" (click)="editRoot(null)">{{
+          'admin.blog.roots.create' | transloco
+        }}</bx-button>
+      }
+      @if (currentRoot(); as root) {
+        @if ((!inTrash() && session.can('blog.write')) || session.can('blog.delete')) {
+          <bx-menu-button
+            icon="menu"
+            align="end"
+            touch
+            [label]="'admin.blog.roots.actions' | transloco: { name: rootName(root) }"
+          >
+            @if (!inTrash() && session.can('blog.write')) {
+              <button
+                type="button"
+                role="menuitem"
+                tabindex="-1"
+                class="menu-action"
+                [disabled]="busy()"
+                (click)="editRoot(root)"
+              >
+                {{ 'admin.blog.roots.rename' | transloco }}
+              </button>
+              @if (rootMovable(-1)) {
+                <button
+                  type="button"
+                  role="menuitem"
+                  tabindex="-1"
+                  class="menu-action"
+                  [disabled]="busy()"
+                  (click)="moveRoot(-1)"
+                >
+                  {{ 'admin.blog.roots.up' | transloco }}
+                </button>
+              }
+              @if (rootMovable(1)) {
+                <button
+                  type="button"
+                  role="menuitem"
+                  tabindex="-1"
+                  class="menu-action"
+                  [disabled]="busy()"
+                  (click)="moveRoot(1)"
+                >
+                  {{ 'admin.blog.roots.down' | transloco }}
+                </button>
+              }
+            }
+            @if (session.can('blog.delete')) {
+              <button
+                type="button"
+                role="menuitem"
+                tabindex="-1"
+                class="menu-action"
+                [disabled]="busy()"
+                (click)="prepareRootRemoval()"
+              >
+                {{
+                  (root.reserved ? 'admin.blog.roots.clear' : 'admin.blog.roots.delete') | transloco
+                }}
+              </button>
+            }
+          </bx-menu-button>
+        }
+      }
+      <p class="root-context">
+        {{ 'admin.blog.roots.purpose' | transloco }}
+        @if (!currentRoot()) {
+          · {{ 'admin.blog.roots.notFound' | transloco }}
+        }
+      </p>
+    </section>
+    @if (canStructureRead()) {
+      <bx-accordion-item [heading]="'admin.navigation.roots.heading' | transloco">
+        @if (navigationRoots.isLoading()) {
+          <bx-skeleton [lines]="1" />
+        } @else if (navigationRoots.hasValue()) {
+          <div class="navigation-roots">
+            <bx-form-field [label]="'admin.navigation.roots.selected' | transloco"
+              ><bx-select
+                [(value)]="navigationRoot"
+                [options]="navigationRootOptions()"
+                [disabled]="busy()"
+            /></bx-form-field>
+            @if (canStructureWrite()) {
+              <bx-button variant="secondary" [disabled]="busy()" (click)="openNavigation()">{{
+                'admin.navigation.roots.open' | transloco
+              }}</bx-button>
+            }
+          </div>
+        } @else if (navigationRoots.error()) {
+          <bx-alert tone="error"
+            >{{ 'admin.blog.roots.failed' | transloco
+            }}<bx-button (click)="navigationRoots.reload()">{{
+              'admin.legal.retry' | transloco
+            }}</bx-button></bx-alert
+          >
+        }
+      </bx-accordion-item>
+    }
+  }
+}
+@if (error()) {
+  <bx-alert tone="error" [heading]="'admin.users.failed' | transloco">
+    {{ error() | transloco }}
+    @if (
+      error() === 'admin.blog.taxonomy.conflict' ||
+      error() === 'admin.blog.taxonomy.notFound' ||
+      error() === 'admin.legal.conflict.text'
+    ) {
+      <bx-button variant="secondary" [disabled]="busy()" (click)="reload()">{{
+        'admin.blog.taxonomy.reload' | transloco
+      }}</bx-button>
+    }
+  </bx-alert>
+}
+@if (notice()) {
+  <p class="notice" role="status">{{ notice() | transloco: noticeParams() }}</p>
+}
+@if (session.can('blog.read')) {
+  <div class="workspace" [class.with-inspector]="editing() !== undefined">
+    <section
+      class="collection"
+      tabindex="-1"
+      [attr.aria-label]="
+        (kind() === 'categories' ? 'admin.blog.categories' : 'admin.blog.taxonomy.tags') | transloco
+      "
+    >
+      <bx-list-toolbar
+        [selected]="selection.selectedIds().length"
+        [actions]="bulkActions()"
+        [busy]="busy()"
+        [result]="bulkResult()"
+        [changedLabel]="changedLabel()"
+        (acted)="prepareBulk($event)"
+        (cleared)="selection.clear()"
+      >
+        <bx-action-bar class="list-bar">
+          <bx-form-field
+            class="search-field"
+            [label]="
+              (kind() === 'tags' ? 'admin.blog.taxonomy.searchTags' : 'admin.blog.taxonomy.search')
+                | transloco
+            "
+          >
+            <bx-search-field
+              [label]="
+                (kind() === 'tags'
+                  ? 'admin.blog.taxonomy.searchTags'
+                  : 'admin.blog.taxonomy.search'
+                ) | transloco
+              "
+              [(value)]="query"
+              [disabled]="busy() || editing() !== undefined"
+            />
+          </bx-form-field>
+          @if (kind() === 'tags') {
+            <bx-form-field [label]="'admin.blog.taxonomy.sort' | transloco">
+              <bx-select
+                [(value)]="sort"
+                [options]="sortOptions()"
+                [disabled]="busy() || editing() !== undefined"
+              />
+            </bx-form-field>
+          }
+          @if (kind() === 'tags') {
+            <p bar-status aria-live="polite">
+              {{
+                (query().trim() || tagView()
+                  ? 'admin.blog.taxonomy.filteredCount'
+                  : 'admin.blog.taxonomy.count'
+                ) | transloco: { count: terms().length, shown: flat().length }
+              }}
+            </p>
+          }
+          @if (kind() === 'categories' && !inTrash()) {
+            <div class="views">
+              <bx-button
+                variant="tertiary"
+                [pressed]="view() === 'tree'"
+                [disabled]="busy() || editing() !== undefined"
+                (click)="chooseListView('tree')"
+                >{{ 'admin.blog.taxonomy.tree' | transloco }}</bx-button
+              >
+              <bx-button
+                variant="tertiary"
+                [pressed]="view() === 'list'"
+                [disabled]="busy() || editing() !== undefined"
+                (click)="chooseListView('list')"
+                >{{ 'admin.blog.taxonomy.list' | transloco }}</bx-button
+              >
+            </div>
+          }
+        </bx-action-bar>
+      </bx-list-toolbar>
+      @if (kind() === 'tags') {
+        <bx-tabs
+          [label]="'admin.blog.taxonomy.tags' | transloco"
+          [selected]="tagView()"
+          (selectedChange)="chooseTermView($event)"
+        >
+          <bx-tab [label]="'admin.blog.taxonomy.all' | transloco: { count: normalTerms().length }">
+            @if (tagView() === 0) {
+              <ng-container [ngTemplateOutlet]="collection" />
+            }
+          </bx-tab>
+          <bx-tab [label]="'admin.blog.taxonomy.unused' | transloco: { count: unused() }">
+            @if (tagView() === 1) {
+              <ng-container [ngTemplateOutlet]="collection" />
+            }
+          </bx-tab>
+          <bx-tab
+            [label]="'admin.trash.count' | transloco: { count: trashTerms().length, more: '' }"
+          >
+            @if (tagView() === 2) {
+              <ng-container [ngTemplateOutlet]="collection" />
+            }
+          </bx-tab>
+        </bx-tabs>
+      } @else {
+        <bx-tabs
+          [label]="'admin.blog.categories' | transloco"
+          [selected]="categoryTab()"
+          (selectedChange)="chooseTermView($event)"
+        >
+          <bx-tab [label]="'admin.blog.taxonomy.all' | transloco: { count: normalTerms().length }">
+            @if (categoryTab() === 0) {
+              <ng-container [ngTemplateOutlet]="collection" />
+            }
+          </bx-tab>
+          <bx-tab
+            [label]="'admin.trash.count' | transloco: { count: trashTerms().length, more: '' }"
+          >
+            @if (categoryTab() === 1) {
+              <ng-container [ngTemplateOutlet]="collection" />
+            }
+          </bx-tab>
+        </bx-tabs>
+      }
+      <ng-template #collection>
+        <bx-list-rows [of]="flatMode() ? [loaded, flatLoaded] : loaded" [lines]="6">
+          @if (loaded.error() || (flatMode() && flatLoaded.error())) {
+            <bx-error-state [problem]="{ title: loadError() | transloco }" [level]="2">
+              <bx-button actions (click)="reload()">{{
+                'admin.legal.retry' | transloco
+              }}</bx-button>
+            </bx-error-state>
+          } @else if (loaded.hasValue()) {
+            <div class="collection-body">
+              @if (kind() === 'categories' && !inTrash() && view() === 'tree') {
+                <ng-container
+                  [ngTemplateOutlet]="treeList"
+                  [ngTemplateOutletContext]="{ $implicit: tree(), nested: false }"
+                />
+              } @else {
+                @if (listSelection() && shown().length > 0) {
+                  <bx-list-select-all
+                    [selected]="selection.selectedIds().length"
+                    [total]="shown().length"
+                    [disabled]="busy()"
+                    (toggled)="selectPage($event)"
+                  />
+                }
+                <ul class="terms">
+                  @for (term of shown(); track term.id) {
+                    <li class="term">
+                      <ng-container
+                        [ngTemplateOutlet]="termRow"
+                        [ngTemplateOutletContext]="{ $implicit: term }"
+                      />
+                    </li>
+                  }
+                </ul>
+              }
+              @if (
+                flatMode()
+                  ? flatLoaded.hasValue() && flatLoaded.value().total === 0
+                  : flat().length === 0
+              ) {
+                <bx-empty-state
+                  [heading]="
+                    (inTrash() && !query().trim()
+                      ? 'admin.trash.empty'
+                      : kind() === 'tags'
+                        ? query().trim()
+                          ? 'admin.blog.taxonomy.noTagResults'
+                          : tagView()
+                            ? 'admin.blog.taxonomy.noUnused'
+                            : 'admin.blog.taxonomy.noTags'
+                        : query()
+                          ? 'admin.blog.taxonomy.noResults'
+                          : 'admin.blog.taxonomy.empty'
+                    ) | transloco: { query: query().trim() }
+                  "
+                  [level]="2"
+                >
+                  <p>
+                    {{
+                      (inTrash() && !query().trim()
+                        ? 'admin.blog.taxonomy.trashRestoreHint'
+                        : kind() === 'tags'
+                          ? query().trim()
+                            ? 'admin.blog.taxonomy.noTagResultsHelp'
+                            : tagView()
+                              ? 'admin.blog.taxonomy.noUnusedHelp'
+                              : 'admin.blog.taxonomy.startTags'
+                          : query()
+                            ? 'admin.blog.taxonomy.clearSearch'
+                            : 'admin.blog.taxonomy.start'
+                      ) | transloco
+                    }}
+                  </p>
+                  @if (query().trim()) {
+                    <bx-button actions variant="secondary" (click)="query.set('')">{{
+                      'admin.blog.taxonomy.clear' | transloco
+                    }}</bx-button>
+                  }
+                </bx-empty-state>
+              }
+            </div>
+            @if (flatMode()) {
+              <bx-pagination
+                [label]="
+                  (kind() === 'tags' ? 'admin.blog.taxonomy.tags' : 'admin.blog.categories')
+                    | transloco
+                "
+                [page]="page()"
+                [pages]="pages()"
+                [size]="pageSize()"
+                [sizeChoices]="listProfile.options"
+                [total]="flatLoaded.hasValue() ? flatLoaded.value().total : null"
+                [state]="flatLoaded.state()"
+                (paginationChange)="resize($event.size)"
+              />
+            }
+          }
+        </bx-list-rows>
+      </ng-template>
+    </section>
+    @if (editing() !== undefined) {
+      <aside
+        class="inspector"
+        tabindex="-1"
+        [attr.aria-label]="'admin.blog.taxonomy.details' | transloco"
+      >
+        <bx-card
+          [heading]="
+            (editing() === null
+              ? kind() === 'categories'
+                ? 'admin.blog.taxonomy.newCategory'
+                : 'admin.blog.taxonomy.newTag'
+              : session.can('blog.write')
+                ? 'admin.blog.taxonomy.edit'
+                : 'admin.blog.taxonomy.details'
+            ) | transloco
+          "
+          [level]="2"
+        >
+          <ng-container [ngTemplateOutlet]="termForm" />
+        </bx-card>
+      </aside>
+    }
+  </div>
+}
+
+<ng-template #treeList let-rows let-nested="nested">
+  <ul class="terms" [class.children]="nested">
+    @for (row of rows; track row.term.id) {
+      <li class="term" data-entry>
+        <ng-container
+          [ngTemplateOutlet]="termRow"
+          [ngTemplateOutletContext]="{ $implicit: row.term }"
+        />
+        @if (row.children.length > 0) {
+          <ng-container
+            [ngTemplateOutlet]="treeList"
+            [ngTemplateOutletContext]="{ $implicit: row.children, nested: true }"
+          />
+        }
+      </li>
+    }
+  </ul>
+</ng-template>
+
+<ng-template #termRow let-term>
+  <div class="term-row" [class.selected]="editing()?.id === term.id" [attr.data-term-id]="term.id">
+    @if (listSelection()) {
+      <bx-checkbox
+        class="row-selection"
+        [checked]="selection.selectedIds().includes(term.id)"
+        [disabled]="busy()"
+        (checkedChange)="selectTerm(term.id, $event)"
+      >
+        <span class="visually-hidden">{{
+          'admin.selection.selectRow' | transloco: { name: name(term) }
+        }}</span>
+      </bx-checkbox>
+    }
+    <button
+      type="button"
+      class="select-term"
+      [disabled]="busy() || inTrash()"
+      [attr.aria-pressed]="editing()?.id === term.id"
+      (click)="edit(term)"
+    >
+      <span class="term-name">{{ name(term) }}</span>
+      <span class="term-meta">
+        <span class="metadata term-slug">{{ slug(term) }}</span>
+        <span class="usage">
+          @if (kind() === 'categories' && (!contentV4 || inTrash() || !session.can('page.read'))) {
+            <span class="metadata">{{
+              'admin.blog.taxonomy.postCount'
+                | transloco: { count: term.postCount - (term.trashedPostCount ?? 0) }
+            }}</span>
+          }
+          @if (term.trashedPostCount) {
+            <span class="metadata">{{
+              'admin.blog.taxonomy.trashedPosts' | transloco: { count: term.trashedPostCount }
+            }}</span>
+          }
+          @if (kind() === 'categories' && term.childCount > 0) {
+            <span class="metadata">{{
+              'admin.blog.taxonomy.childCount' | transloco: { count: term.childCount }
+            }}</span>
+          }
+        </span>
+      </span>
+    </button>
+    @if (!inTrash() && (contentV4 ? session.can('page.read') : kind() === 'tags')) {
+      <a
+        class="back"
+        [routerLink]="contentV4 ? '/content/posts' : '/content'"
+        [queryParams]="kind() === 'tags' ? { tag: term.id } : { category: term.id }"
+        ><span>{{
+          'admin.blog.taxonomy.postCount'
+            | transloco: { count: term.postCount - (term.trashedPostCount ?? 0) }
+        }}</span
+        ><span class="visually-hidden">{{
+          (kind() === 'tags'
+            ? 'admin.blog.taxonomy.showPostsSuffix'
+            : 'admin.blog.taxonomy.showCategoryPostsSuffix'
+          ) | transloco: { name: name(term) }
+        }}</span></a
+      >
+    }
+    @if ((inTrash() || (contentV4 && !session.can('page.read'))) && kind() === 'tags') {
+      <span class="metadata">{{
+        'admin.blog.taxonomy.postCount'
+          | transloco: { count: term.postCount - (term.trashedPostCount ?? 0) }
+      }}</span>
+    }
+    @if ((!inTrash() && session.can('blog.write')) || session.can('blog.delete')) {
+      <bx-menu-button
+        icon="menu"
+        align="end"
+        touch
+        [label]="'admin.blog.taxonomy.actions' | transloco: { name: name(term) }"
+      >
+        @if (!inTrash() && session.can('blog.write')) {
+          <button
+            type="button"
+            role="menuitem"
+            tabindex="-1"
+            class="menu-action"
+            [disabled]="busy()"
+            (click)="edit(term)"
+          >
+            {{
+              (kind() === 'tags' ? 'admin.blog.taxonomy.renameTag' : 'admin.blog.taxonomy.rename')
+                | transloco
+            }}
+          </button>
+          @if (kind() === 'categories') {
+            @if (movable(term, -1)) {
+              <button
+                type="button"
+                role="menuitem"
+                tabindex="-1"
+                class="menu-action"
+                [disabled]="busy()"
+                (click)="move(term, -1)"
+              >
+                {{ 'admin.blog.taxonomy.up' | transloco }}
+              </button>
+            }
+            @if (movable(term, 1)) {
+              <button
+                type="button"
+                role="menuitem"
+                tabindex="-1"
+                class="menu-action"
+                [disabled]="busy()"
+                (click)="move(term, 1)"
+              >
+                {{ 'admin.blog.taxonomy.down' | transloco }}
+              </button>
+            }
+          }
+        }
+        @if (session.can('blog.delete')) {
+          @if (!inTrash() && kind() === 'tags' && terms().length > 1) {
+            <button
+              type="button"
+              role="menuitem"
+              tabindex="-1"
+              class="menu-action"
+              [disabled]="busy()"
+              (click)="prepare(term, 'merge')"
+            >
+              {{ 'admin.blog.taxonomy.mergeTag' | transloco }}
+            </button>
+          }
+          @for (action of termActions(); track action) {
+            <button
+              type="button"
+              role="menuitem"
+              tabindex="-1"
+              class="menu-action"
+              [disabled]="busy()"
+              (click)="prepare(term, action)"
+            >
+              {{ actionText(action) | transloco }}
+            </button>
+          }
+        }
+      </bx-menu-button>
+    }
+  </div>
+</ng-template>
+
+<ng-template #termForm>
+  <form class="term-form" novalidate (submit)="save($event)">
+    @if (kind() === 'categories') {
+      @if (currentRoot(); as root) {
+        <p class="root-context">{{ rootName(root) }}</p>
+      }
+    }
+    @if (kind() === 'tags') {
+      <p class="context">{{ 'admin.blog.taxonomy.inspectorNote' | transloco }}</p>
+    }
+    @if (kind() === 'categories' && editing(); as term) {
+      <p class="context">{{ path(term) }}</p>
+    }
+    @if (ancestorWarnings().length > 0) {
+      <bx-alert tone="warning" [heading]="'admin.blog.taxonomy.missingAncestors' | transloco">{{
+        ancestorWarnings().join(', ')
+      }}</bx-alert>
+    }
+    @if (kind() === 'categories') {
+      <bx-form-field [label]="'admin.blog.taxonomy.parent' | transloco">
+        <bx-select [formField]="fields.parentId" [options]="parentOptions()" />
+      </bx-form-field>
+    }
+    <bx-tabs [label]="'admin.blog.languages' | transloco" [(selected)]="selectedLanguage">
+      @for (language of languages; track language.locale; let index = $index) {
+        <bx-tab [label]="language.name">
+          @if (selectedLanguage() === index) {
+            <div class="translation" [attr.lang]="language.locale">
+              <bx-form-field
+                [label]="'admin.blog.taxonomy.name' | transloco"
+                [error]="
+                  nameTaken() === language.locale
+                    ? ('admin.blog.taxonomy.nameTaken'
+                      | transloco: { name: model().translations[language.locale].name })
+                    : undefined
+                "
+                ><bx-input [formField]="fields.translations[language.locale].name"
+              /></bx-form-field>
+              <bx-form-field
+                [label]="'admin.blog.slug' | transloco"
+                [hint]="
+                  (kind() === 'tags' ? 'admin.blog.taxonomy.slugHint' : 'admin.blog.slugHint')
+                    | transloco
+                "
+                ><bx-input [formField]="fields.translations[language.locale].slug"
+              /></bx-form-field>
+            </div>
+          }
+        </bx-tab>
+      }
+    </bx-tabs>
+    <div class="actions">
+      @if (!inTrash() && session.can('blog.write')) {
+        <bx-button type="submit" [loading]="busy()">{{ 'admin.blog.save' | transloco }}</bx-button>
+      }
+      <bx-button variant="secondary" [disabled]="busy()" (click)="cancel()">{{
+        'admin.blog.taxonomy.backToList' | transloco
+      }}</bx-button>
+    </div>
+    @if (!(rootEditing() !== undefined)) {
+      <bx-admin-save-recovery [failure]="saveFailure" />
+    }
+  </form>
+</ng-template>
+
+@if (session.can('blog.delete')) {
+  <bx-dialog
+    class="term-confirm"
+    initialFocus="bx-button[autofocus] button"
+    [heading]="
+      (destructive()?.action === 'merge'
+        ? 'admin.blog.taxonomy.confirmMerge'
+        : destructive()?.action === 'move'
+          ? 'admin.trash.confirmMoveTitle'
+          : destructive()?.action === 'restore'
+            ? 'admin.trash.confirmRestoreTitle'
+            : 'admin.trash.confirmPurgeTitle'
+      ) | transloco: { name: destructiveName(), title: destructiveName() }
+    "
+    [open]="destructive() !== null && proposal() === null"
+    (openChange)="$event || destructive.set(null)"
+  >
+    @if (destructive(); as action) {
+      <div class="confirmation-body">
+        @if (action.kind === 'tags') {
+          <p class="dialog-name">
+            <strong>{{ name(action.source) }}</strong>
+          </p>
+        }
+        @if (action.action === 'move' || action.action === 'restore') {
+          <p>
+            {{
+              (action.action === 'move'
+                ? 'admin.blog.taxonomy.trashMoveHint'
+                : 'admin.blog.taxonomy.trashRestoreHint'
+              ) | transloco
+            }}
+          </p>
+        } @else {
+          <p>
+            @if (action.kind === 'tags') {
+              <a
+                class="back"
+                [routerLink]="
+                  contentV4 ? (session.can('page.read') ? '/content/posts' : null) : '/content'
+                "
+                [queryParams]="{ tag: action.source.id }"
+                (click)="destructive.set(null)"
+                ><span>{{
+                  (action.action === 'merge'
+                    ? 'admin.blog.taxonomy.mergeText'
+                    : 'admin.blog.taxonomy.deleteText'
+                  ) | transloco: { count: action.source.postCount }
+                }}</span
+                ><span class="visually-hidden">{{
+                  'admin.blog.taxonomy.showPostsSuffix' | transloco: { name: name(action.source) }
+                }}</span></a
+              >
+            } @else {
+              {{
+                (action.action === 'merge'
+                  ? 'admin.blog.taxonomy.mergeText'
+                  : 'admin.blog.taxonomy.deleteCategoryText'
+                ) | transloco: { name: name(action.source), count: action.source.postCount }
+              }}
+            }
+          </p>
+          <p>{{ 'admin.blog.taxonomy.irreversible' | transloco }}</p>
+        }
+        @if (action.action === 'move' && action.source.isDefault) {
+          <bx-alert tone="warning">{{
+            'admin.blog.taxonomy.defaultTrashHint' | transloco
+          }}</bx-alert>
+        }
+        @if (action.kind === 'tags' && action.action === 'merge') {
+          <p>{{ 'admin.blog.taxonomy.mergeRedirect' | transloco }}</p>
+        }
+        @if (error()) {
+          <p role="alert">{{ error() | transloco }}</p>
+        }
+        @if (
+          action.action === 'merge' || (action.action === 'purge' && action.source.postCount > 0)
+        ) {
+          <bx-form-field
+            [label]="
+              (action.action === 'merge'
+                ? 'admin.blog.taxonomy.mergeTarget'
+                : 'admin.blog.taxonomy.postTarget'
+              ) | transloco
+            "
+            [hint]="
+              action.action === 'merge'
+                ? ('admin.blog.taxonomy.mergeTargetHint' | transloco)
+                : undefined
+            "
+          >
+            <bx-select
+              [(value)]="reassignTo"
+              [options]="action.action === 'merge' ? mergeTargets() : postTargets()"
+              [placeholder]="
+                action.action === 'merge' ? ('admin.blog.taxonomy.chooseTag' | transloco) : ''
+              "
+              [disabled]="busy()"
+            />
+          </bx-form-field>
+        }
+        @if (
+          action.kind === 'categories' &&
+          action.action !== 'restore' &&
+          action.source.childCount > 0
+        ) {
+          <p>
+            {{ 'admin.blog.taxonomy.childCount' | transloco: { count: action.source.childCount } }}
+          </p>
+          <bx-form-field [label]="'admin.blog.taxonomy.childAction' | transloco"
+            ><bx-select [(value)]="childPolicy" [options]="childPolicies()" [disabled]="busy()"
+          /></bx-form-field>
+          @if (childPolicy() === 'reassign') {
+            <bx-form-field [label]="'admin.blog.taxonomy.childTarget' | transloco"
+              ><bx-select [(value)]="childParentId" [options]="childTargets()" [disabled]="busy()"
+            /></bx-form-field>
+          }
+        }
+      </div>
+    }
+    <ng-container dialog-actions>
+      <bx-button
+        autofocus
+        variant="secondary"
+        [disabled]="busy()"
+        (click)="destructive.set(null)"
+        >{{ 'admin.legal.confirm.cancel' | transloco }}</bx-button
+      >
+      <bx-button
+        [variant]="
+          destructive()?.action === 'purge' || destructive()?.action === 'merge'
+            ? 'danger'
+            : 'primary'
+        "
+        [loading]="busy()"
+        [disabled]="destructive()?.action === 'merge' && reassignTo() === ''"
+        (click)="confirmDestructive()"
+        >{{ destructiveActionText() | transloco }}</bx-button
+      >
+    </ng-container>
+  </bx-dialog>
+}
+<bx-dialog
+  [heading]="'admin.blog.taxonomy.slugProposal' | transloco"
+  [open]="proposal() !== null"
+  (openChange)="$event || proposal.set(null)"
+>
+  <p>{{ 'admin.blog.taxonomy.slugProposalHint' | transloco }}</p>
+  <ul class="proposals">
+    @for (change of proposal()?.changes ?? []; track change.id + ':' + change.locale) {
+      <li>
+        <span>{{ languageNames[change.locale] }}</span
+        >: <code>{{ change.slug }}</code> →
+        <code>{{ change.newSlug }}</code>
+      </li>
+    }
+  </ul>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" [disabled]="busy()" (click)="proposal.set(null)">{{
+      'admin.legal.confirm.cancel' | transloco
+    }}</bx-button>
+    <bx-button [loading]="busy()" (click)="acceptProposal()">{{
+      'admin.blog.confirm' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="leaving()"
+  (openChange)="$event || answer(false)"
+>
+  <p>{{ 'admin.legal.leave' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>
+
+<bx-root-label-dialog
+  [heading]="rootEditing() === null ? 'admin.blog.roots.create' : 'admin.blog.roots.rename'"
+  [open]="rootEditing() !== undefined"
+  [(labels)]="rootModel"
+  [busy]="busy()"
+  [conflict]="rootConflict()"
+  [error]="error()"
+  (save)="saveRoot($event)"
+  (dismissed)="closeRoot()"
+  (reload)="reloadRoots()"
+>
+  @if (rootEditing() !== undefined) {
+    <bx-admin-save-recovery [failure]="saveFailure" />
+  }
+</bx-root-label-dialog>
+<bx-dialog
+  [heading]="
+    (rootRemoval()?.mode === 'clear' ? 'admin.blog.roots.clear' : 'admin.blog.roots.delete')
+      | transloco
+  "
+  [open]="rootRemoval() !== null"
+  (openChange)="$event || rootRemoval.set(null)"
+>
+  @if (rootRemoval(); as removal) {
+    <div class="root-removal">
+      <p>
+        {{
+          (removal.mode === 'clear' ? 'admin.blog.roots.clearUsage' : 'admin.blog.roots.usage')
+            | transloco
+              : {
+                  categories:
+                    removal.mode === 'clear' ? removal.removedIds.length : removal.categoryCount,
+                  posts: removal.postCount,
+                }
+        }}
+      </p>
+      @if (removal.mode === 'clear') {
+        <p>{{ 'admin.blog.roots.preserve' | transloco: { count: removal.preservedIds.length } }}</p>
+      }
+      <p>{{ 'admin.blog.roots.linksHint' | transloco }}</p>
+      @if (removal.navigationReferenceCount !== null) {
+        <p>
+          {{
+            'admin.blog.roots.navigationUsage'
+              | transloco: { count: removal.navigationReferenceCount }
+          }}
+        </p>
+      }
+      @if (removal.mode === 'delete' && removal.categoryCount > 0) {
+        <bx-alert tone="warning">{{
+          countKey(removal.categoryCount, 'occupied', 'admin.blog.roots.')
+            | transloco: { count: removal.categoryCount, trash: removal.trashCount ?? 0 }
+        }}</bx-alert>
+      }
+      @if (notice()) {
+        <p role="status">{{ notice() | transloco: noticeParams() }}</p>
+      }
+      @if (error()) {
+        <bx-alert tone="error">{{ error() | transloco }}</bx-alert>
+      }
+      <bx-checkbox [(checked)]="rootAcknowledged" [disabled]="busy()">{{
+        'admin.blog.roots.acknowledge' | transloco
+      }}</bx-checkbox>
+    </div>
+  }
+  <ng-container dialog-actions
+    ><bx-button variant="secondary" [disabled]="busy()" (click)="rootRemoval.set(null)">{{
+      'admin.legal.confirm.cancel' | transloco
+    }}</bx-button
+    ><bx-button
+      variant="danger"
+      [loading]="busy()"
+      [disabled]="
+        !rootAcknowledged() ||
+        (rootRemoval()?.mode === 'delete' && (rootRemoval()?.categoryCount ?? 0) > 0)
+      "
+      (click)="removeRoot()"
+      >{{ 'admin.blog.confirm' | transloco }}</bx-button
+    ></ng-container
+  >
+</bx-dialog>
+
+@if (listSelection()) {
+  <bx-dialog
+    class="bulk-confirm"
+    initialFocus="bx-button[autofocus] button"
+    [open]="selection.pending() !== null"
+    [heading]="
+      countKey(selection.pending()?.rows.length ?? 0)
+        | transloco
+          : {
+              count: selection.pending()?.rows.length ?? 0,
+              action: (actionText(bulkAction()) | transloco),
+            }
+    "
+    (openChange)="$event || selection.cancel()"
+    (closed)="selection.selectedIds().length === 0 && focusSelection()"
+  >
+    <p>
+      {{
+        (bulkAction() === 'purge'
+          ? 'admin.trash.confirmPurge'
+          : bulkAction() === 'move'
+            ? 'admin.blog.taxonomy.trashMoveHint'
+            : 'admin.blog.taxonomy.trashRestoreHint'
+        ) | transloco
+      }}
+    </p>
+    @if (bulkAction() === 'move' && bulkIncludesDefault()) {
+      <bx-alert tone="warning">{{ 'admin.blog.taxonomy.defaultTrashHint' | transloco }}</bx-alert>
+    }
+    <bx-button dialog-actions autofocus variant="secondary" (click)="selection.cancel()">{{
+      'admin.users.cancel' | transloco
+    }}</bx-button>
+    <bx-button
+      dialog-actions
+      [variant]="bulkAction() === 'purge' ? 'danger' : 'primary'"
+      [disabled]="busy()"
+      (click)="deleteSelected()"
+      >{{ actionText(bulkAction()) | transloco }}</bx-button
+    >
+  </bx-dialog>
+}

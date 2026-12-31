@@ -1,0 +1,216 @@
+# Run after admin/pages.http (uses its blog fixture content). Adds one extra placement of that content and removes it again.
+
+### [smoke] Unknown tag UUID gives an empty Content list
+GET {{base}}/api/admin/content?tag=019abaaa-0000-7000-8000-000000000099
+Accept: application/json
+
+> {%
+    client.test("[smoke] Unknown tag UUID gives an empty Content list", () => {
+        try {
+            client.assert(response.status === 200 && response.body.total === 0 && response.body.items.length === 0, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Unknown tag UUID gives an empty Content list");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Unknown tag UUID gives an empty Content list");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Read current structure state before placing content
+GET {{base}}/api/admin/pages
+Accept: application/json
+
+
+> {%
+    client.test("[smoke] Read current structure state before placing content", () => {
+        try {
+            client.assert(response.status === 200 && typeof response.body.routesRevision === "string", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read current structure state before placing content");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read current structure state before placing content");
+            throw error;
+        }
+    });
+    client.global.set("content_revision", response.body.revision);
+    client.global.set("content_routes", response.body.routesRevision);
+%}
+
+### [smoke] Read the Content list with search, sort and kind filter
+GET {{base}}/api/admin/content?search=QA&sort=changed&direction=desc&kind=post
+Accept: application/json
+
+
+> {%
+    client.test("[smoke] Read the Content list with search, sort and kind filter", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.items) && typeof response.body.total === "number" && typeof response.body.truncated === "boolean", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read the Content list with search, sort and kind filter");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the Content list with search, sort and kind filter");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Filter expired content
+GET {{base}}/api/admin/content?status=expired&sort=status&direction=asc
+Accept: application/json
+
+> {%
+    client.test("[smoke] Filter expired content", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.every(item => item.publicationState === "expired"), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Filter expired content");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Filter expired content");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Read one content item with its placements
+GET {{base}}/api/admin/content/{{blog_post_id}}
+Accept: application/json
+
+
+> {%
+    client.test("[smoke] Read one content item with its placements", () => {
+        try {
+            client.assert(response.status === 200 && response.body.id === client.global.get("blog_post_id") && Array.isArray(response.body.placements) && typeof response.body.routesRevision === "string", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read one content item with its placements");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read one content item with its placements");
+            throw error;
+        }
+    });
+%}
+
+### [write] Placing the blog fixture content again returns exactly 200
+POST {{base}}/api/admin/content/{{blog_post_id}}/placements
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"revision": {{content_revision}}, "routesRevision": "{{content_routes}}", "confirmPaths": false}
+
+> {%
+    client.test("[write] Placing the blog fixture content again returns exactly 200", () => {
+        try {
+            client.assert(response.status === 200 && typeof response.body.selectedId === "string", String(response.status));
+            client.log("HTTP-CHECK PASS [write] Placing the blog fixture content again returns exactly 200");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Placing the blog fixture content again returns exactly 200");
+            throw error;
+        }
+    });
+    client.global.set("content_entry_id", response.body.selectedId);
+%}
+
+### [smoke] Read the placements of the fixture content
+GET {{base}}/api/admin/content?search=QA
+Accept: application/json
+
+
+> {%
+    client.test("[smoke] Read the placements of the fixture content", () => {
+        try {
+            client.assert(response.status === 200 && JSON.stringify(response.body.items).includes(client.global.get("content_entry_id")), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read the placements of the fixture content");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the placements of the fixture content");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Read the structure state before removing the placement
+GET {{base}}/api/admin/pages
+Accept: application/json
+
+
+> {%
+    client.test("[smoke] Read the structure state before removing the placement", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read the structure state before removing the placement");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the structure state before removing the placement");
+            throw error;
+        }
+    });
+    client.global.set("content_revision", response.body.revision);
+    client.global.set("content_routes", response.body.routesRevision);
+%}
+
+### [write] Removing the extra placement returns exactly 204
+DELETE {{base}}/api/admin/content/{{blog_post_id}}/placements/{{content_entry_id}}?revision={{content_revision}}&routesRevision={{content_routes}}&confirm=true
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+
+> {%
+    client.test("[write] Removing the extra placement returns exactly 204", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Removing the extra placement returns exactly 204");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Removing the extra placement returns exactly 204");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Read the Content list after removing the placement
+GET {{base}}/api/admin/content?search=QA
+Accept: application/json
+
+
+> {%
+    client.test("[smoke] Read the Content list after removing the placement", () => {
+        try {
+            client.assert(response.status === 200 && !JSON.stringify(response.body.items).includes(client.global.get("content_entry_id")), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read the Content list after removing the placement");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the Content list after removing the placement");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Read the dashboard numbers of the content
+GET {{base}}/api/admin/content-summary
+Accept: application/json
+
+
+> {%
+    client.test("[smoke] Read the dashboard numbers of the content", () => {
+        try {
+            client.assert(response.status === 200 && typeof response.body.pages.published === "number" && Array.isArray(response.body.recent), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read the dashboard numbers of the content");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the dashboard numbers of the content");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Read the Trash selection with its filtered count
+GET {{base}}/api/admin/content?status=trash&kind=post&language=en&pageSize=25
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read the Trash selection with its filtered count", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.every(item => item.trashed === true) && response.body.total === response.body.trashTotal && typeof response.body.trashTruncated === "boolean", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read the Trash selection with its filtered count");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the Trash selection with its filtered count");
+            throw error;
+        }
+    });
+%}
+
+### Publication order is the Posts default; explicit changed still means modification time
+GET {{base}}/api/admin/content?kind=post&sort=publication&direction=desc
+Accept: application/json

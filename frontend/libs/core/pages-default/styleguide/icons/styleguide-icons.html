@@ -1,0 +1,20 @@
+<bx-styleguide-section
+  anchor="actions-icons"
+  titleKey="styleguide.actions.icons.title"
+  whenKey="styleguide.actions.icons.when"
+  [code]="iconCode"
+>
+  <ul class="icons" [attr.aria-label]="'styleguide.actions.icons.list' | transloco">
+    @for (name of icons; track name) {
+      <li>
+        <bx-icon [name]="name" />
+        <code>{{ name }}</code>
+      </li>
+    }
+  </ul>
+  <p class="labelled">
+    <bx-icon name="error" [label]="'styleguide.actions.icons.labelName' | transloco" />
+    {{ 'styleguide.actions.icons.labelled' | transloco }}
+  </p>
+  <bx-styleguide-notes [keys]="iconNotes" />
+</bx-styleguide-section>

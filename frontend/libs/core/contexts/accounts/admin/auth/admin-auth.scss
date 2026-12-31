@@ -1,0 +1,33 @@
+@reference "#basic.css";
+
+// the body of the anonymous admin pages (sign-in, forgot password, reset, invitation)
+:host {
+  @apply block;
+
+  .form,
+  .done {
+    @apply flex flex-col gap-6;
+  }
+
+  // focused by script only (tabindex -1) to announce the outcome; no ring around the text
+  .done:focus {
+    @apply outline-none;
+  }
+
+  .intro {
+    @apply text-on-surface-variant;
+  }
+
+  .link {
+    @apply inline-block text-primary underline underline-offset-4;
+
+    &:focus-visible {
+      @apply rounded-sm outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .form + .link,
+  .done + .link {
+    @apply mt-6;
+  }
+}

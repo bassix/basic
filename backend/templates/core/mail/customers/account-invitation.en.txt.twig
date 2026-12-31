@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}An account has been set up for you – {{ branding.siteName }}{% endblock %}
+{% block content %}{{ branding.siteName }} has set up an account for you with this e-mail address. With the account you sign in on our website and can see and change your own details there.
+
+To use it, choose a password through the link below. The link works once and is valid until {{ fields.expiresAt }}.
+
+Accept invitation: {{ fields.link }}
+
+If you did not expect this message, you do not need to do anything. Nobody can use the account until a password has been chosen through the link.
+{% endblock %}

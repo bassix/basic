@@ -1,0 +1,5 @@
+# Build-out data: project-only actions for the fixed profiles. The actions of a project module are the ones its
+# manifest entry lists, no more and no less.
+profiles:
+    admin: ['project.services.read']
+    editorial: ['project.services.read']

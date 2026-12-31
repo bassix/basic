@@ -1,0 +1,369 @@
+@let message = row();
+<ng-template
+  bxAdminPageActions
+  [bxAdminPageStatus]="
+    message ? { tone: tones[state()], label: ('mail.state.' + state() | transloco) } : null
+  "
+  [bxAdminPageMeta]="
+    message
+      ? (message.subject ? (kindLabel(message.kind) | transloco) + ' · ' : '') +
+        (session.can('mail.outbox.manage') && recipient(message)
+          ? ('mail.toRecipient' | transloco: { address: recipient(message) }) + ' · '
+          : '') +
+        (message.createdAt | bxDate)
+      : null
+  "
+>
+  <a class="back" routerLink="/email/outbox" [queryParams]="query()">{{
+    'mail.detail.back' | transloco
+  }}</a>
+  @if (row(); as row) {
+    @if (session.can('mail.outbox.manage')) {
+      <div class="actions">
+        @if (canResend(row)) {
+          <bx-button
+            variant="secondary"
+            icon="send"
+            [loading]="actionBusy()"
+            (click)="openAction('resend', row)"
+            >{{ 'mail.detail.resend' | transloco }}</bx-button
+          >
+        }
+        @if (canOpenContent(row)) {
+          <bx-button
+            variant="secondary"
+            icon="download"
+            [loading]="downloadBusy()"
+            (click)="download(row)"
+            >{{ 'mail.download' | transloco }}</bx-button
+          >
+        }
+        @if (state() === 'waiting' || state() === 'sending') {
+          <bx-icon-button
+            icon="refresh"
+            [label]="'mail.detail.refresh' | transloco"
+            (click)="detail.reload()"
+          />
+        }
+      </div>
+    }
+  }
+</ng-template>
+@if (standaloneHeading) {
+  <h1 #heading tabindex="-1">
+    {{
+      row()?.subject ||
+        (row() ? (kindLabel(row()?.kind ?? '') | transloco) : ('mail.outboxCaption' | transloco))
+    }}
+  </h1>
+  @if (row(); as row) {
+    <div class="meta">
+      <bx-badge [tone]="tones[state()]">{{ 'mail.state.' + state() | transloco }}</bx-badge>
+      @if (row.subject) {
+        <span>{{ kindLabel(row.kind) | transloco }}</span>
+      }
+      @if (session.can('mail.outbox.manage') && recipient(row)) {
+        <span class="address">
+          @for (
+            part of parts('mail.toRecipient' | transloco: { address: recipient(row) });
+            track $index
+          ) {
+            <ng-container>{{ part }}</ng-container
+            ><wbr />
+          }
+        </span>
+      }
+      <time [attr.datetime]="row.createdAt">{{ row.createdAt | bxDate }}</time>
+    </div>
+  }
+}
+@if (detail.isLoading()) {
+  @if (session.can('mail.outbox.manage')) {
+    <div class="columns" role="status">
+      <div class="content"><bx-skeleton [lines]="8" /></div>
+      <div class="delivery"><bx-skeleton [lines]="5" /></div>
+    </div>
+  }
+} @else if (detail.error()) {
+  <bx-error-state [problem]="{ title: ('mail.detailFailed' | transloco) }"
+    ><bx-button actions variant="secondary" (click)="detail.reload()">{{
+      'mail.retry' | transloco
+    }}</bx-button></bx-error-state
+  >
+} @else if (row(); as row) {
+  @if (!session.can('mail.outbox.manage')) {
+    <p class="note">{{ 'mail.staffNote' | transloco }}</p>
+  } @else {
+    @if (
+      ['failed', 'bounced', 'policy', 'unknown', 'delayed', 'sink', 'paused'].includes(state())
+    ) {
+      <bx-alert
+        [tone]="tones[state()] === 'error' ? 'error' : 'warning'"
+        [live]="tones[state()] === 'error' ? 'assertive' : 'polite'"
+        [heading]="'mail.alert.' + state() | transloco"
+      >
+        @if (state() === 'failed' || state() === 'paused') {
+          <ng-container
+            [ngTemplateOutlet]="reasonText"
+            [ngTemplateOutletContext]="{ $implicit: row.failureReason }"
+          />
+        } @else {
+          <p>
+            {{
+              'mail.alert.' + state() + 'Text'
+                | transloco: { time: (row.acceptedAt ?? row.createdAt | bxDate) }
+            }}
+          </p>
+        }
+      </bx-alert>
+    }
+    @if (row.filing === 'failed' || row.filing === 'unknown') {
+      <bx-alert tone="warning" live="polite" [heading]="'mail.alert.copy' | transloco">
+        <ng-container
+          [ngTemplateOutlet]="reasonText"
+          [ngTemplateOutletContext]="{ $implicit: copyReason(row) }"
+        />
+        @if (canArchive(row)) {
+          <bx-button variant="secondary" (click)="openAction('archive', row)">{{
+            'mail.detail.archiveRetry' | transloco
+          }}</bx-button>
+        }
+      </bx-alert>
+    }
+    @if (downloadError()) {
+      <bx-alert tone="error" [heading]="'mail.downloadFailed' | transloco" />
+    }
+    @if (newMail(); as id) {
+      <bx-alert tone="success" [heading]="'mail.resendDone' | transloco"
+        ><a [routerLink]="['/email/outbox', id]" [queryParams]="query()">{{
+          'mail.resendOpen' | transloco
+        }}</a></bx-alert
+      >
+    }
+    <div class="columns">
+      <section class="content panel" aria-labelledby="content-title">
+        <h2 id="content-title">{{ 'mail.detail.content' | transloco }}</h2>
+        @if (!canOpenContent(row)) {
+          <p class="note">{{ 'mail.detail.snapshotUnavailable' | transloco }}</p>
+        } @else {
+          <p class="note">{{ 'mail.savedNote' | transloco }}</p>
+          @if (preview.isLoading()) {
+            <bx-skeleton [lines]="8" />
+          } @else if (preview.error()) {
+            <bx-alert tone="error" [heading]="'mail.previewFailed' | transloco"
+              ><bx-button variant="secondary" (click)="preview.reload()">{{
+                'mail.retry' | transloco
+              }}</bx-button></bx-alert
+            >
+          } @else if (preview.hasValue()) {
+            <bx-mail-preview
+              size="page"
+              [html]="preview.value().html"
+              [text]="preview.value().text"
+              [htmlHeading]="'mail.html' | transloco"
+              [textHeading]="'mail.text' | transloco"
+            />
+            @if (mailHeaders()) {
+              <bx-accordion-item [heading]="'mail.detail.headers' | transloco">
+                <pre>{{ mailHeaders() }}</pre>
+              </bx-accordion-item>
+            }
+          }
+        }
+      </section>
+      <bx-card
+        class="delivery"
+        variant="filled"
+        [level]="2"
+        [heading]="'mail.detail.timeline' | transloco"
+      >
+        @if ((row.delivery ?? row.timeline ?? []).length) {
+          <ol class="timeline">
+            @for (event of row.delivery ?? row.timeline ?? []; track $index) {
+              <li>
+                <time [attr.datetime]="event.at">{{ event.at | bxDate }}</time
+                ><span class="step-kind">{{ 'mail.detail.' + event.dimension | transloco }}</span>
+                <p>{{ step(event) | transloco }}</p>
+                @if (event.reason) {
+                  <ng-container
+                    [ngTemplateOutlet]="reasonText"
+                    [ngTemplateOutletContext]="{ $implicit: event.reason }"
+                  />
+                }
+              </li>
+            }
+          </ol>
+        } @else {
+          <p>{{ 'mail.noEvents' | transloco }}</p>
+        }
+        <dl class="facts">
+          @if (recipient(row)) {
+            <div>
+              <dt>{{ 'mail.recipient' | transloco }}</dt>
+              <dd class="address">
+                @for (part of parts(recipient(row)); track $index) {
+                  <ng-container>{{ part }}</ng-container
+                  ><wbr />
+                }
+                @if (row.recipient && row.recipientRole !== 'internal') {
+                  <bx-button
+                    size="sm"
+                    variant="secondary"
+                    [label]="'mail.copyAddress' | transloco"
+                    (click)="clipboard.copy(row.recipient, 'recipient')"
+                    >{{ 'mail.copy' | transloco }}</bx-button
+                  >
+                }
+                @if (clipboard.failed() === 'recipient') {
+                  <p role="alert">{{ 'mail.copyFailed' | transloco }}</p>
+                }
+              </dd>
+            </div>
+          }
+          @if (row.subject) {
+            <div>
+              <dt>{{ 'mail.kind' | transloco }}</dt>
+              <dd>{{ kindLabel(row.kind) | transloco }}</dd>
+            </div>
+          }
+          @if (source(row); as link) {
+            <div>
+              <dt>{{ 'mail.detail.source' | transloco }}</dt>
+              <dd>
+                <a [routerLink]="link">{{ 'mail.sourceOpen' | transloco }}</a>
+              </dd>
+            </div>
+          }
+          <div>
+            <dt>{{ 'mail.detail.route' | transloco }}</dt>
+            <dd>{{ 'mail.route.' + row.route | transloco }}</dd>
+          </div>
+          @if (row.resendOf) {
+            <div>
+              <dt>{{ 'mail.detail.resendOf' | transloco }}</dt>
+              <dd>
+                <a [routerLink]="['/email/outbox', row.resendOf]" [queryParams]="query()">{{
+                  'mail.detail.openEarlier' | transloco
+                }}</a>
+              </dd>
+            </div>
+          }
+        </dl>
+        <bx-accordion-item [heading]="'mail.technical' | transloco">
+          <dl class="facts">
+            @for (fact of technical(row); track fact.key) {
+              <div>
+                <dt>{{ fact.key | transloco }}</dt>
+                <dd>
+                  @for (part of parts(fact.value); track $index) {
+                    <ng-container>{{ part }}</ng-container
+                    ><wbr />
+                  }
+                  @if (fact.key === 'mail.messageId') {
+                    <bx-button
+                      size="sm"
+                      variant="secondary"
+                      [label]="'mail.copyMessageId' | transloco"
+                      (click)="clipboard.copy(fact.value, fact.key)"
+                      >{{ 'mail.copy' | transloco }}</bx-button
+                    >
+                  }
+                  @if (clipboard.failed() === fact.key) {
+                    <p role="alert">{{ 'mail.copyFailed' | transloco }}</p>
+                  }
+                </dd>
+              </div>
+            }
+          </dl>
+        </bx-accordion-item>
+      </bx-card>
+    </div>
+    <bx-dialog
+      [open]="action() !== null"
+      [heading]="
+        (action() === 'resend' ? 'mail.detail.confirmResend' : 'mail.detail.confirmArchive')
+          | transloco
+      "
+      (openChange)="$event || action.set(null)"
+    >
+      @if (actionBusy()) {
+        <bx-skeleton [lines]="2" />
+      }
+      @if (action() === 'resend') {
+        @if (resendSource(); as current) {
+          <p>
+            {{
+              'mail.detail.resendExplanation'
+                | transloco: { subject: current.subject, address: recipient(current) }
+            }}
+          </p>
+          @if (recipient(current) !== recipient(row)) {
+            <p>
+              {{
+                'mail.resendOtherRecipient'
+                  | transloco: { address: recipient(current), earlier: recipient(row) }
+              }}
+            </p>
+          }
+        }
+      } @else {
+        <p>
+          {{
+            'mail.detail.archiveExplanation'
+              | transloco: { subject: row.subject || (kindLabel(row.kind) | transloco) }
+          }}
+        </p>
+      }
+      @if (retryAfter(); as seconds) {
+        <bx-rate-limit-notice [retryAfter]="seconds" />
+      }
+      @if (actionError(); as error) {
+        <bx-alert
+          [tone]="error === 'mail.resendUnknown' ? 'warning' : 'error'"
+          [heading]="error | transloco"
+        >
+          @if (error === 'mail.resendUnknown') {
+            <a routerLink="/email/outbox" [queryParams]="query()">{{
+              'mail.openOutbox' | transloco
+            }}</a>
+          }
+          @if (error === 'mail.detailFailed') {
+            <bx-button
+              variant="secondary"
+              [loading]="actionBusy()"
+              (click)="openAction('resend', row)"
+              >{{ 'mail.retry' | transloco }}</bx-button
+            >
+          }
+        </bx-alert>
+      }
+      <bx-button
+        dialog-actions
+        variant="secondary"
+        [disabled]="actionBusy()"
+        (click)="action.set(null)"
+        >{{ 'mail.cancel' | transloco }}</bx-button
+      >
+      @if (action() === 'archive' || (resendSource() && actionError() !== 'mail.resendUnknown')) {
+        <bx-button dialog-actions [loading]="actionBusy()" (click)="confirm(row)">{{
+          (action() === 'resend' ? 'mail.detail.resend' : 'mail.archiveConfirm') | transloco
+        }}</bx-button>
+      }
+    </bx-dialog>
+  }
+}
+<ng-template #reasonText let-code>
+  @let explanation = reason(code);
+  <p>{{ explanation.sentence | transloco: explanation.params }}</p>
+  @if (explanation.nextStep; as next) {
+    <p>
+      @if (explanation.target && session.can('mail.accounts.read')) {
+        <a [routerLink]="explanation.target" [fragment]="explanation.section">{{
+          next | transloco
+        }}</a>
+      } @else {
+        {{ next | transloco }}
+      }
+    </p>
+  }
+</ng-template>

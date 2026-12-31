@@ -1,0 +1,85 @@
+# Production-ready defaults of the worker service; development extras live in docker-compose.worker.dev.yml.
+services:
+  worker:
+    image: ${IMAGE_REPOSITORY:-basic}/php:${IMAGE_TAG:-dev}
+    container_name: ${APP_NAME:?required}_worker
+    restart: unless-stopped
+    depends_on:
+      php:
+        condition: service_healthy
+    command: ["php", "bin/console", "messenger:consume", "async", "scheduler_default", "--time-limit=3600", "--memory-limit=256M"]
+    environment:
+      APP_ENV: prod
+      APP_CONTENT_MODEL: ${APP_CONTENT_MODEL-v3}
+      # Starter modules this environment makes available (comma-separated ids); all three services must agree on the manifest.
+      APP_MODULES_AVAILABLE: ${APP_MODULES_AVAILABLE:-}
+      APP_DEBUG: "0"
+      MEDIA_LOCK_DIR: ${MEDIA_LOCK_DIR:-}
+      APP_VERSION:
+      APP_SECRET: ${APP_SECRET:?required}
+      NEWSLETTER_SECRET: ${NEWSLETTER_SECRET:-}
+      SETUP_TOKEN: ${SETUP_TOKEN:?required}
+      SECRETS_KEY: ${SECRETS_KEY:?required}
+      SQLITE_PATH: ${SQLITE_PATH:?required}
+      # Not :?required: staging replaces it with the sink (docker-compose.mailer.yml) even when .env leaves it empty; in prod
+      # the worker refuses to start on an empty or invalid DSN (app:mail:check in the entrypoint, R-95-54).
+      MAILER_DSN: ${MAILER_DSN:-}
+      MAIL_SINK_DSN: smtp://mailer:1025
+      MAIL_TEST_IMAP_HOST: ${MAIL_TEST_IMAP_HOST:-}
+      MAIL_TEST_IMAP_PORT: ${MAIL_TEST_IMAP_PORT:-}
+      MAIL_TEST_IMAP_ENCRYPTION: ${MAIL_TEST_IMAP_ENCRYPTION:-}
+      MAIL_TEST_IMAP_USER: ${MAIL_TEST_IMAP_USER:-}
+      DOCKER_MODE: ${DOCKER_MODE:-prod}
+      MAIL_LIVE_TEST: ${MAIL_LIVE_TEST:-0}
+      MAIL_LIVE_ALLOWLIST: ${MAIL_LIVE_ALLOWLIST:-}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:?required}
+      MAIL_BOUNCE_ADDRESS: ${MAIL_BOUNCE_ADDRESS:-}
+      MAIL_PUBLIC_REPLY_ADDRESS: ${MAIL_PUBLIC_REPLY_ADDRESS:-}
+      MAIL_CLAIM_TIMEOUT: ${MAIL_CLAIM_TIMEOUT:-600}
+      APP_PUBLIC_BASE_URL: ${APP_PUBLIC_BASE_URL:?required}
+      MESSENGER_TRANSPORT_DSN: ${MESSENGER_TRANSPORT_DSN:?required}
+      LOCK_DSN: ${LOCK_DSN:-}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+      DB: ${DB:?required}
+      DB_HOST: ${DB_HOST:-mariadb}
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:?required}
+      DB_USER: ${DB_USER:?required}
+      DB_PASSWORD: ${DB_PASSWORD:?required}
+      PG_HOST: ${PG_HOST:-postgres}
+      PG_PORT: "5432"
+      PG_NAME: ${PG_NAME:?required}
+      PG_USER: ${PG_USER:?required}
+      PG_PASSWORD: ${PG_PASSWORD:?required}
+    volumes:
+      - data:/var/www/html/backend/var/data
+      - logs:/var/www/html/backend/var/log
+      - sessions:/var/www/html/backend/var/sessions
+      - share:/var/www/html/backend/var/share
+      - media:/var/www/html/backend/var/media
+      - mail:/var/www/html/backend/var/mail
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+      - /var/www/html/backend/var/cache:size=256m,uid=82,gid=82,mode=0700
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f '[b]in/console messenger:consume' >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

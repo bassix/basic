@@ -1,0 +1,11 @@
+@reference "#basic.css";
+
+:host {
+  .settings-link {
+    @apply rounded-sm text-link underline underline-offset-4;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+}

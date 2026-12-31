@@ -1,0 +1,29 @@
+<section class="preview" aria-labelledby="operator-preview">
+  <h2 class="heading" id="operator-preview">{{ 'admin.operator.preview.title' | transloco }}</h2>
+  <p class="note">{{ 'admin.operator.preview.note' | transloco }}</p>
+  @let current = preview();
+  @if (current === null) {
+    <bx-alert tone="error" [heading]="'admin.operator.preview.failed' | transloco" />
+  } @else if (current === undefined) {
+    <bx-skeleton />
+  } @else {
+    <div class="part">
+      <h3 class="subheading">{{ 'admin.operator.preview.footer' | transloco }}</h3>
+      <bx-operator-block columns preview />
+      @if (current.operator.developer; as credit) {
+        @if (credit.company.trim()) {
+          <bx-developer-credit [developer]="credit" />
+        }
+      }
+    </div>
+    <div class="part" aria-live="polite">
+      <h3 class="subheading">{{ current.legalNotice.title }}</h3>
+      <bx-rich-text [html]="current.legalNotice.bodyHtml" />
+      @if (current.operator.developer; as credit) {
+        @if (credit.company.trim()) {
+          <bx-developer-imprint [developer]="credit" />
+        }
+      }
+    </div>
+  }
+</section>

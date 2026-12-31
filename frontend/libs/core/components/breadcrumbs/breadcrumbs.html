@@ -1,0 +1,21 @@
+<nav [attr.aria-label]="label()">
+  <ol>
+    @for (item of items(); track $index; let last = $last) {
+      <li>
+        @if ((last && !parentsOnly()) || item.href === undefined) {
+          <span [attr.aria-current]="last && !parentsOnly() ? 'page' : null">{{ item.label }}</span>
+        } @else {
+          <a
+            [routerLink]="item.href"
+            [queryParams]="item.query"
+            [queryParamsHandling]="preserveQuery() ? 'preserve' : null"
+            >{{ item.label }}</a
+          >
+        }
+        @if (!last) {
+          <bx-icon name="chevron_right" />
+        }
+      </li>
+    }
+  </ol>
+</nav>

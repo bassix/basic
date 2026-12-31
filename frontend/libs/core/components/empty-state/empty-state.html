@@ -1,0 +1,6 @@
+<div class="empty">
+  <bx-icon [name]="icon()" />
+  <div class="heading" role="heading" [attr.aria-level]="level()">{{ heading() }}</div>
+  <div class="text"><ng-content /></div>
+  <div class="actions"><ng-content select="[actions]" /></div>
+</div>

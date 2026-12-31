@@ -1,0 +1,30 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  // the frame of the example on a surface of its own, so the gutters show as the space left and right of the bands
+  .frame {
+    @apply gap-y-2 rounded-md border border-outline-variant bg-surface-container-low py-4;
+  }
+
+  .column {
+    @apply flex flex-col gap-1 rounded-sm bg-primary-container p-3 text-body-2 text-on-primary-container;
+
+    &[data-column='full'] {
+      @apply frame-full rounded-none bg-surface-variant text-on-surface-variant;
+    }
+
+    &[data-column='reading'] {
+      @apply frame-reading bg-tertiary-container text-on-tertiary-container;
+    }
+
+    code {
+      @apply font-mono text-label;
+    }
+  }
+
+  .theme {
+    @apply text-body-2 text-on-surface-variant;
+  }
+}

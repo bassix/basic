@@ -1,0 +1,38 @@
+@reference "#basic.css";
+
+// The sign-in pages use the frame gutter token and a card as wide as its room (at most 28rem): no fixed width.
+:host {
+  @apply block;
+
+  .shell {
+    @apply flex min-h-96 flex-col items-center justify-center gap-6 py-8 text-on-surface;
+  }
+
+  &[data-page] .shell {
+    @apply min-h-screen bg-background px-(--bx-layout-gutter);
+  }
+
+  .brand {
+    @apply text-headline-6;
+  }
+
+  .card {
+    @apply flex w-full max-w-112 flex-col gap-6 rounded-lg border border-outline-variant bg-surface p-8 shadow-low;
+  }
+
+  .heading {
+    @apply text-headline-5;
+  }
+
+  .body {
+    @apply flex flex-col gap-4 text-body-1;
+  }
+
+  .links {
+    @apply flex flex-wrap justify-center gap-4 text-body-2 text-on-surface-variant;
+
+    &:empty {
+      @apply hidden;
+    }
+  }
+}

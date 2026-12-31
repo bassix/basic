@@ -1,0 +1,7 @@
+@if (picture(); as address) {
+  <img class="picture" [src]="address" [alt]="name()" (error)="failed.set(address)" />
+} @else {
+  <span class="initials" role="img" [attr.aria-label]="name()"
+    ><span aria-hidden="true">{{ initials() }}</span></span
+  >
+}

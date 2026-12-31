@@ -1,0 +1,395 @@
+# Finish the fixture chain: auth/login.http -> admin/blog.http -> public/blog.http -> this file.
+# Withdraw, trash, restore as draft and purge only this run's captured post, then its category; never use existing content for cleanup.
+
+### [write] The blog fixture is withdrawn
+POST {{base}}/api/admin/blog/posts/{{blog_post_id}}/withdraw
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] The blog fixture is withdrawn", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "draft", String(response.status));
+            client.log("HTTP-CHECK PASS [write] The blog fixture is withdrawn");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The blog fixture is withdrawn");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the blog withdrawal is stored
+GET {{base}}/api/admin/blog/posts/{{blog_post_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the blog withdrawal is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "draft", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the blog withdrawal is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the blog withdrawal is stored");
+            throw error;
+        }
+    });
+%}
+
+### [negative] The withdrawn blog fixture is not public
+GET {{base}}/api/blog/posts/en/{{blog_post_slug}}
+Accept: application/json
+
+> {%
+    client.test("[negative] The withdrawn blog fixture is not public", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] The withdrawn blog fixture is not public");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] The withdrawn blog fixture is not public");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read the current fixture version before trash
+GET {{base}}/api/admin/blog/posts/{{blog_post_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read the current fixture version before trash", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === false, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read the current fixture version before trash");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read the current fixture version before trash");
+            throw error;
+        }
+    });
+    client.global.set("blog_post_version", response.body.version);
+%}
+
+### [write] The fixture moves to trash
+POST {{base}}/api/admin/blog/posts/{{blog_post_id}}/trash
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version": {{blog_post_version}}}
+
+> {%
+    client.test("[write] The fixture moves to trash", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] The fixture moves to trash");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The fixture moves to trash");
+            throw error;
+        }
+    });
+    client.global.set("blog_post_version", response.body.version);
+%}
+
+### [write] The trashed fixture is absent from the public blog
+GET {{base}}/api/blog/posts/en/{{blog_post_slug}}
+Accept: application/json
+
+> {%
+    client.test("[write] The trashed fixture is absent from the public blog", () => {
+        try {
+            client.assert(response.status === 410, String(response.status));
+            client.log("HTTP-CHECK PASS [write] The trashed fixture is absent from the public blog");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The trashed fixture is absent from the public blog");
+            throw error;
+        }
+    });
+%}
+
+### [write] The fixture restores as a draft
+POST {{base}}/api/admin/blog/posts/{{blog_post_id}}/restore
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version": {{blog_post_version}}}
+
+> {%
+    client.test("[write] The fixture restores as a draft", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === false && response.body.status === "draft" && response.body.languageStates.filter(item => item.hasTranslation).every(item => item.state === "draft"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] The fixture restores as a draft");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The fixture restores as a draft");
+            throw error;
+        }
+    });
+    client.global.set("blog_post_version", response.body.version);
+%}
+
+### [write] The restored draft stays absent publicly
+GET {{base}}/api/blog/posts/en/{{blog_post_slug}}
+Accept: application/json
+
+> {%
+    client.test("[write] The restored draft stays absent publicly", () => {
+        try {
+            client.assert(response.status === 404, String(response.status));
+            client.log("HTTP-CHECK PASS [write] The restored draft stays absent publicly");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The restored draft stays absent publicly");
+            throw error;
+        }
+    });
+%}
+
+### [write] The restored fixture returns to trash before purge
+POST {{base}}/api/admin/blog/posts/{{blog_post_id}}/trash
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version": {{blog_post_version}}}
+
+> {%
+    client.test("[write] The restored fixture returns to trash before purge", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] The restored fixture returns to trash before purge");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The restored fixture returns to trash before purge");
+            throw error;
+        }
+    });
+    client.global.set("blog_post_version", response.body.version);
+%}
+
+### [write] Read back the fixture in trash before permanent deletion
+GET {{base}}/api/admin/blog/posts/{{blog_post_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the fixture in trash before permanent deletion", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the fixture in trash before permanent deletion");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the fixture in trash before permanent deletion");
+            throw error;
+        }
+    });
+%}
+
+### [write] Deleting the blog fixture returns exactly 204
+DELETE {{base}}/api/admin/blog/posts/{{blog_post_id}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[write] Deleting the blog fixture returns exactly 204", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Deleting the blog fixture returns exactly 204");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Deleting the blog fixture returns exactly 204");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the deleted blog fixture is 404
+GET {{base}}/api/admin/blog/posts/{{blog_post_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the deleted blog fixture is 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the deleted blog fixture is 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the deleted blog fixture is 404");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read the current category revision before trash
+GET {{base}}/api/admin/blog/categories/{{blog_category_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read the current category revision before trash", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === false && typeof response.body.usageRevision === "string", String(response.status));
+            client.global.set("blog_category_cleanup_revision", response.body.usageRevision);
+            client.log("HTTP-CHECK PASS [write] Read the current category revision before trash");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read the current category revision before trash");
+            throw error;
+        }
+    });
+%}
+
+### [write] Move the category fixture to trash before purge
+POST {{base}}/api/admin/blog/categories/{{blog_category_id}}/trash
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"confirm":true,"usageRevision":"{{blog_category_cleanup_revision}}"}
+
+> {%
+    client.test("[write] Move the category fixture to trash before purge", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true, String(response.status));
+            client.global.set("blog_category_cleanup_revision", response.body.usageRevision);
+            client.log("HTTP-CHECK PASS [write] Move the category fixture to trash before purge");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Move the category fixture to trash before purge");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the category in trash before purge
+GET {{base}}/api/admin/blog/categories/{{blog_category_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the category in trash before purge", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true && typeof response.body.usageRevision === "string", String(response.status));
+            client.global.set("blog_category_cleanup_revision", response.body.usageRevision);
+            client.log("HTTP-CHECK PASS [write] Read back the category in trash before purge");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the category in trash before purge");
+            throw error;
+        }
+    });
+%}
+
+### [write] Deleting the blog category fixture returns exactly 204
+DELETE {{base}}/api/admin/blog/categories/{{blog_category_id}}?confirm=true&usageRevision={{blog_category_cleanup_revision}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[write] Deleting the blog category fixture returns exactly 204", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Deleting the blog category fixture returns exactly 204");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Deleting the blog category fixture returns exactly 204");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the deleted blog category fixture is 404
+GET {{base}}/api/admin/blog/categories/{{blog_category_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the deleted blog category fixture is 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the deleted blog category fixture is 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the deleted blog category fixture is 404");
+            throw error;
+        }
+    });
+%}
+
+
+### [write] Read the current destination tag revision before trash
+GET {{base}}/api/admin/blog/tags/{{blog_taxonomy_target_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read the current destination tag revision before trash", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === false && typeof response.body.usageRevision === "string", String(response.status));
+            client.global.set("blog_target_cleanup_revision", response.body.usageRevision);
+            client.log("HTTP-CHECK PASS [write] Read the current destination tag revision before trash");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read the current destination tag revision before trash");
+            throw error;
+        }
+    });
+%}
+
+### [write] Move the destination tag fixture to trash before purge
+POST {{base}}/api/admin/blog/tags/{{blog_taxonomy_target_id}}/trash
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"confirm":true,"usageRevision":"{{blog_target_cleanup_revision}}"}
+
+> {%
+    client.test("[write] Move the destination tag fixture to trash before purge", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true, String(response.status));
+            client.global.set("blog_target_cleanup_revision", response.body.usageRevision);
+            client.log("HTTP-CHECK PASS [write] Move the destination tag fixture to trash before purge");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Move the destination tag fixture to trash before purge");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the destination tag in trash before purge
+GET {{base}}/api/admin/blog/tags/{{blog_taxonomy_target_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the destination tag in trash before purge", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true && typeof response.body.usageRevision === "string", String(response.status));
+            client.global.set("blog_target_cleanup_revision", response.body.usageRevision);
+            client.log("HTTP-CHECK PASS [write] Read back the destination tag in trash before purge");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the destination tag in trash before purge");
+            throw error;
+        }
+    });
+%}
+
+### [write] The synthetic destination tag is deleted with confirmation
+DELETE {{base}}/api/admin/blog/tags/{{blog_taxonomy_target_id}}?confirm=true&usageRevision={{blog_target_cleanup_revision}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[write] The synthetic destination tag is deleted with confirmation", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [write] The synthetic destination tag is deleted with confirmation");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The synthetic destination tag is deleted with confirmation");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the synthetic destination was deleted
+GET {{base}}/api/admin/blog/tags/{{blog_taxonomy_target_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the synthetic destination was deleted", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the synthetic destination was deleted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the synthetic destination was deleted");
+            throw error;
+        }
+    });
+%}

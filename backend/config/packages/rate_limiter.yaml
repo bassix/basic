@@ -1,0 +1,147 @@
+# Limits of the contact form (R-95-12): 5 submissions per client and hour, 3 per e-mail address and hour; the keys are
+# HMAC hashes (ClientKey), never the address. State lives in the database (DbalLimiterStorage, table rate_limit_states,
+# shared by php and worker on every engine), so a failed read or write is an error, which RateLimitCheck answers fail open
+# for contact with a warning (fail closed stays for login, forgot, reset, upload and the mail budgets). The limiter lock is
+# a database lock (app.limiter_lock_factory) and does not depend on LOCK_DSN, which is empty in the default Docker configuration.
+#
+# Sign-in (R-95-12, R-32-10, LoginBudgets): attempts per client and per account and client, failures of one account from
+# any client (with the backoff 1, 2, 3, 5, 8, 13, 21, 34, 55, 60 min) and of all accounts together. Fixed windows in seconds on the application
+# clock, stored in rate_limit_states (BudgetWindow) and reserved under the limiter lock; they fail closed (503).
+parameters:
+    app.comments.budgets:
+        client: { limit: 10, interval: 3600 }
+        email: { limit: 10, interval: 3600 }
+        site: { limit: 120, interval: 3600 }
+    app.login.budgets:
+        client: { limit: 25, interval: 60 }
+        account_client: { limit: 5, interval: 60 }
+        account: { limit: 20, interval: 3600 }
+        global: { limit: 300, interval: 3600 }
+    app.account_login.budgets:
+        client: { limit: 25, interval: 60 }
+        account_client: { limit: 5, interval: 60 }
+        account: { limit: 20, interval: 3600 }
+        global: { limit: 300, interval: 3600 }
+    # Redemption attempts of one-time links per client and purpose (R-95-35, LinkRedemptionBudget): every attempt counts.
+    app.link.redemption_budgets:
+        email_change: { limit: 10, interval: 3600 }
+        invite: { limit: 10, interval: 3600 }
+        confirm: { limit: 10, interval: 3600 }
+        reset: { limit: 5, interval: 3600 }
+    # Read-only link checks per client and purpose (R-95-35a2): their own budget, so opening or reloading a link page never
+    # spends the redemption budget above; larger because a check consumes nothing and only answers valid or not.
+    app.link.check_budgets:
+        email_change: { limit: 60, interval: 3600 }
+        invite: { limit: 60, interval: 3600 }
+        confirm: { limit: 60, interval: 3600 }
+        reset: { limit: 30, interval: 3600 }
+    # "Forgot password" (R-95-12, R-95-19, ForgotBudgets): requests per client and per address; `notice` is the number of
+    # free requests of an address per day, the next one sends one notice to systemRecipients.
+    app.password.forgot_budgets:
+        client: { limit: 10, interval: 3600 }
+        email: { limit: 3, interval: 3600 }
+        notice: { limit: 2, interval: 86400 }
+    # Newsletter sign-up (R-30-12, NewsletterBudgets): sign-ups per client and per address, confirmation mails of the whole site
+    # per hour, and redemption attempts of the confirmation link per client. Nothing is hard-coded in the use cases.
+    app.newsletter.budgets:
+        client: { limit: 5, interval: 3600 }
+        email: { limit: 3, interval: 3600 }
+        mails: { limit: 100, interval: 3600 }
+        # Confirmation mails of imported rows the import had no room for (SendWaitingConfirmations), per hour; apart from `mails`.
+        waiting: { limit: 600, interval: 3600 }
+        # Test mails of one staff account per hour (R-30-32, TestCampaign).
+        test: { limit: 20, interval: 3600 }
+        # All test mails of the site together, below the reserve for contact, reset and invitation mail.
+        test_site: { limit: 5, interval: 3600 }
+        redeem: { limit: 20, interval: 3600 }
+
+framework:
+    rate_limiter:
+        account_write:
+            policy: fixed_window
+            limit: 60
+            interval: '10 minutes'
+            storage_service: App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage
+            lock_factory: app.limiter_lock_factory
+        media_upload:
+            policy: fixed_window
+            limit: 2147483648
+            interval: '1 hour'
+            storage_service: App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage
+            lock_factory: app.limiter_lock_factory
+        contact_ip:
+            policy: sliding_window
+            limit: 5
+            interval: '1 hour'
+            storage_service: App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage
+            lock_factory: app.limiter_lock_factory
+        # Uploads of contact attachments (#1027): their own budget, so that choosing files never spends the 5 submissions an
+        # hour. Fail closed (ReceiveContactAttachment): the files are storage, and the global pending quota backs this limit.
+        contact_attachment:
+            policy: sliding_window
+            limit: 20
+            interval: '1 hour'
+            storage_service: App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage
+            lock_factory: app.limiter_lock_factory
+        contact_email:
+            policy: sliding_window
+            limit: 3
+            interval: '1 hour'
+            storage_service: App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage
+            lock_factory: app.limiter_lock_factory
+
+        # The preview of unsaved page blocks (R-32-64): per staff account, a minute. Each call validates the blocks and looks up
+        # media, so it spends the budget first; fail closed (PreviewBlocks).
+        blocks_preview:
+            policy: sliding_window
+            limit: 30
+            interval: '1 minute'
+            storage_service: App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage
+            lock_factory: app.limiter_lock_factory
+
+        module_deletion:
+            lock_factory: app.limiter_lock_factory
+            policy: sliding_window
+            limit: 10
+            interval: '1 minute'
+
+        # A single debounced term fans out to up to seven providers.
+        admin_search:
+            policy: sliding_window
+            limit: 420
+            interval: '1 minute'
+
+        # A preflight is read-only: its account budget uses the cache, never application database rows.
+        publication_check:
+            policy: sliding_window
+            limit: 30
+            interval: '1 minute'
+
+        # Usage telemetry (plan 34, R-34-05): per client and for the whole site, a minute each. The client key is a pseudonym
+        # of the daily salt (CacheDailyVisitors), and the state lives in the cache pool, not in rate_limit_states: nothing that
+        # identifies a client reaches the database or a backup.
+        insights_client:
+            policy: sliding_window
+            limit: 120
+            interval: '1 minute'
+        insights_global:
+            policy: fixed_window
+            limit: 600
+            interval: '1 minute'
+
+when@test:
+    parameters:
+        # The global budget is lowered so a functional test can exhaust it; the test reads the number from here.
+        app.login.budgets:
+            client: { limit: 25, interval: 60 }
+            account_client: { limit: 5, interval: 60 }
+            account: { limit: 20, interval: 3600 }
+            global: { limit: 30, interval: 3600 }
+
+    framework:
+        rate_limiter:
+            # lowered so that a functional test can exhaust it with a handful of requests
+            blocks_preview:
+                limit: 10
+            insights_client:
+                limit: 10

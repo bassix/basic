@@ -1,0 +1,54 @@
+# POST /api/logout: ends the session on the server.
+# Needs a signed-in session: run auth/login.http first, the HTTP client keeps the cookie.
+
+### [smoke] Sign out
+POST {{base}}/api/logout
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[smoke] signed out", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] signed out");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] signed out");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The session is gone
+GET {{base}}/api/session
+Accept: application/json
+
+> {%
+    client.test("[smoke] the session reports a visitor", () => {
+        try {
+            client.assert(response.status === 200 && response.body.authenticated === false, String(JSON.stringify(response.body)));
+            client.log("HTTP-CHECK PASS [smoke] the session reports a visitor");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the session reports a visitor");
+            throw error;
+        }
+    });
+%}
+
+### [negative] The own account is closed now
+GET {{base}}/api/me
+Accept: application/json
+
+> {%
+    client.test("[negative] 401 without a session", () => {
+        try {
+            client.assert(response.status === 401 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] 401 without a session");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] 401 without a session");
+            throw error;
+        }
+    });
+%}

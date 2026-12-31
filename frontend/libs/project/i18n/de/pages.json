@@ -1,0 +1,70 @@
+{
+  "home": {
+    "title": "Willkommen bei basic",
+    "hero": {
+      "hello": "Hallo,",
+      "subline": "Ihr Start für Headless-Websites. In Minuten bereit.",
+      "another": "Anderen Namen zeigen"
+    },
+    "statements": {
+      "code": {
+        "title": "Seiten sind Code",
+        "text": "Jede Seite ist eine Komponente in Ihrem Repository. Sie ändern, prüfen und veröffentlichen sie wie jeden anderen Code. Kein Seitenbaukasten steht dazwischen."
+      },
+      "languages": {
+        "title": "Sieben Sprachen, ein Klick",
+        "text": "Englisch, Deutsch, Polnisch, Französisch, Spanisch, Niederländisch und Italienisch sind im Starter enthalten. Besucher wechseln mit einem Klick; ihre Auswahl wird gespeichert."
+      },
+      "colors": {
+        "title": "Ihre Farben, überall",
+        "text": "Wählen Sie eine Markenfarbe. Helles und dunkles Thema, Kontraste und jede Komponente folgen daraus."
+      }
+    },
+    "tiles": {
+      "label": "Mehr auf dieser Website",
+      "news": {
+        "title": "Blog",
+        "text": "Geschichten, Neuigkeiten und Anleitungen. Entdecken Sie die neuesten Beiträge oder eine Kategorie.",
+        "link": "Zum Blog"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "text": "Schreiben Sie uns. Das Formular sendet Ihre Nachricht per E-Mail an den Betreiber.",
+        "link": "Zum Kontaktformular"
+      },
+      "admin": {
+        "title": "Admin",
+        "text": "Ein privater Bereich zur Verwaltung Ihrer Website. Melden Sie sich an, um ihn zu öffnen.",
+        "link": "Zur Anmeldung"
+      }
+    }
+  },
+  "seo": {
+    "start": {
+      "description": "Starten Sie Ihre Headless-Website in Minuten: serverseitig gerenderte Seiten in sieben Sprachen, helles und dunkles Design und eine Token-Datei für das Design."
+    },
+    "styleguide": {
+      "title": "Style Guide",
+      "description": "Alle Grundlagen des Designs in Hell und Dunkel: Farben, Schrift, Abstände und Komponenten, mit den Kontrastwerten, die AA belegen.",
+      "pages": {
+        "principles": "Prinzipien · Style Guide",
+        "basics": "Grundlagen · Style Guide",
+        "components": "Komponenten · Style Guide",
+        "actions": "Aktionen · Style Guide",
+        "forms": "Formulare · Style Guide",
+        "navigation": "Navigation · Style Guide",
+        "feedback": "Rückmeldung · Style Guide",
+        "overlays": "Overlays · Style Guide",
+        "data": "Daten · Style Guide",
+        "templates": "Templates · Style Guide",
+        "features": "Features · Style Guide",
+        "applications": "Anwendungen · Style Guide",
+        "email": "E-Mail",
+        "cms": "CMS-Komponenten",
+        "formatting": "Textformatierung (Markdown)",
+        "media": "Medien",
+        "buildOuts": "Build-outs"
+      }
+    }
+  }
+}

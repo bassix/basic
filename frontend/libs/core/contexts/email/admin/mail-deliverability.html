@@ -1,0 +1,225 @@
+<div class="settings-body">
+  <bx-section-nav [label]="'admin.nav.mailDeliverability' | transloco" [sections]="sections()" />
+  <div class="delivery-sections">
+    <p class="note">{{ 'mail.deliverability.intro' | transloco }}</p>
+    <section class="card" aria-labelledby="diagnostics-title">
+      <h3 tabindex="-1" id="diagnostics-title">{{ 'mail.deliverability.title' | transloco }}</h3>
+      @if (diagnostics.isLoading()) {
+        <div role="status"><bx-skeleton [lines]="4" /></div>
+      } @else if (diagnostics.error()) {
+        <div role="alert" class="error">
+          <p>{{ 'mail.deliverability.loadFailed' | transloco }}</p>
+          <bx-button variant="secondary" (click)="diagnostics.reload()">{{
+            'mail.deliverability.retry' | transloco
+          }}</bx-button>
+        </div>
+      } @else if (diagnostics.value(); as result) {
+        @if (result.domain) {
+          <p>
+            <strong>{{ 'mail.deliverability.domain' | transloco }}:</strong> {{ result.domain }}
+          </p>
+          <ul class="checks">
+            @for (check of result.checks; track check.name) {
+              <li>
+                <strong>{{ 'mail.deliverability.names.' + check.name | transloco }}</strong>
+                <bx-badge [tone]="tone(check.state)">{{
+                  'mail.deliverability.state.' + check.state | transloco
+                }}</bx-badge>
+                <span>{{ 'mail.deliverability.explain.' + check.code | transloco }}</span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p>{{ 'mail.deliverability.noDomain' | transloco }}</p>
+        }
+        @for (warning of result.warnings; track warning) {
+          <bx-alert tone="warning">{{
+            'mail.deliverability.warnings.' + warning | transloco
+          }}</bx-alert>
+        }
+        <p class="note">{{ 'mail.deliverability.note.' + result.note | transloco }}</p>
+        <bx-button variant="secondary" (click)="diagnostics.reload()">{{
+          'mail.deliverability.check' | transloco
+        }}</bx-button>
+      }
+    </section>
+    <section class="card" aria-labelledby="blocked-title">
+      <div class="head">
+        <h3 tabindex="-1" id="blocked-title">
+          {{ 'mail.deliverability.suppressions.title' | transloco }}
+        </h3>
+        <bx-admin-hint
+          compact
+          hintId="mail.suppressions"
+          [label]="
+            'adminHint.about'
+              | transloco: { topic: ('mail.deliverability.suppressions.title' | transloco) }
+          "
+        >
+          <p>{{ 'mail.deliverability.suppressions.intro' | transloco }}</p>
+          @if (modules.active('newsletter')) {
+            <p>{{ 'mail.deliverability.suppressions.pauseNote' | transloco }}</p>
+          }
+        </bx-admin-hint>
+      </div>
+      @if (liftFailed()) {
+        <bx-alert tone="error">{{
+          'mail.deliverability.suppressions.liftFailed' | transloco
+        }}</bx-alert>
+      }
+      @if (modules.active('newsletter') && newsletterHeld()) {
+        <bx-alert
+          tone="warning"
+          [heading]="'mail.deliverability.suppressions.heldTitle' | transloco"
+        >
+          {{ 'mail.deliverability.suppressions.held' | transloco }}
+          @if (session.can('mail.accounts.write')) {
+            <bx-button variant="secondary" [disabled]="selection.busy()" (click)="resume()">{{
+              'mail.deliverability.suppressions.resume' | transloco
+            }}</bx-button>
+          }
+        </bx-alert>
+      }
+      <bx-list-toolbar
+        [selected]="selection.selectedIds().length"
+        [actions]="bulkActions()"
+        [busy]="selection.busy()"
+        [result]="bulkResult()"
+        changedLabel="unblocked"
+        (acted)="prepareBulk()"
+        (cleared)="selection.clear()"
+      >
+        <p class="note total" role="status">
+          @if (blocked.hasValue()) {
+            {{ totalKey() | transloco: { count: total() } }}
+          }
+        </p>
+      </bx-list-toolbar>
+      <bx-list-rows [of]="blocked" [lines]="3">
+        @if (blocked.error()) {
+          <div role="alert" class="error">
+            <p>{{ 'mail.deliverability.loadFailed' | transloco }}</p>
+            <bx-button variant="secondary" (click)="blocked.reload()">{{
+              'mail.deliverability.retry' | transloco
+            }}</bx-button>
+          </div>
+        } @else if (blocked.hasValue()) {
+          @if (blocked.value().items.length === 0) {
+            <p>{{ 'mail.deliverability.suppressions.empty' | transloco }}</p>
+          } @else {
+            <ng-template #addressCell let-row>
+              <span class="address">{{ row['address'] }}</span>
+            </ng-template>
+            <ng-template #reasonCell let-row>
+              <span class="reason">{{ row['reason'] }}</span>
+            </ng-template>
+            <ng-template #actionCell let-row>
+              @if (session.can('mail.accounts.write')) {
+                <bx-button
+                  variant="secondary"
+                  [disabled]="lifting().has(row['id']) || selection.busy()"
+                  (click)="requestLift(row['id'])"
+                  >{{ 'mail.deliverability.suppressions.lift' | transloco }}</bx-button
+                >
+              }
+            </ng-template>
+            <bx-table
+              [cards]="true"
+              [wrap]="true"
+              [striped]="true"
+              [caption]="'mail.deliverability.suppressions.title' | transloco"
+              [columns]="columns()"
+              [rows]="rows()"
+              [cellTemplates]="{ address: addressCell, reason: reasonCell, action: actionCell }"
+              [selectable]="session.can('mail.accounts.write')"
+              [selectionDisabled]="selection.busy()"
+              [selectedIds]="selection.selectedIds()"
+              (selectedIdsChange)="selection.select($event)"
+            />
+          }
+        }
+      </bx-list-rows>
+      <bx-pagination
+        [label]="'mail.deliverability.suppressions.title' | transloco"
+        [page]="list()?.page ?? query().page"
+        [pages]="list()?.pages ?? 0"
+        [size]="list()?.size ?? query().size"
+        [sizeChoices]="sizes"
+        [total]="list()?.total ?? null"
+        [state]="blocked.state()"
+        (paginationChange)="resize($event)"
+      />
+    </section>
+    @if (canReadKinds()) {
+      <section class="card" aria-labelledby="kinds-title">
+        <h3 tabindex="-1" id="kinds-title">{{ 'mail.deliverability.kinds' | transloco }}</h3>
+        @if (groups.isLoading()) {
+          <div role="status"><bx-skeleton [lines]="3" /></div>
+        } @else if (groups.error()) {
+          <div role="alert" class="error">
+            <p>{{ 'mail.loadFailed' | transloco }}</p>
+            <bx-button variant="secondary" (click)="groups.reload()">{{
+              'mail.deliverability.retry' | transloco
+            }}</bx-button>
+          </div>
+        } @else if (groups.value(); as entries) {
+          <ul class="checks kinds">
+            @for (entry of entries; track entry[0]) {
+              <li>
+                <strong>{{ moduleLabel(entry[0]) | transloco }}</strong>
+                @for (kind of entry[1]; track kind) {
+                  <span>{{ kindLabelKey(kind) | transloco }}</span>
+                }
+              </li>
+            } @empty {
+              <li>{{ 'mail.deliverability.noKinds' | transloco }}</li>
+            }
+          </ul>
+        }
+      </section>
+    }
+  </div>
+</div>
+<bx-dialog
+  [open]="liftTarget() !== null"
+  [heading]="'mail.deliverability.suppressions.lift' | transloco"
+  (openChange)="$event || liftTarget.set(null)"
+>
+  @if (liftTarget(); as target) {
+    <p>
+      {{
+        'mail.deliverability.suppressions.confirmLift'
+          | transloco
+            : {
+                address: target.address ?? ('mail.deliverability.suppressions.erased' | transloco),
+              }
+      }}
+    </p>
+  }
+  <bx-button dialog-actions variant="secondary" (click)="liftTarget.set(null)">
+    {{ 'mail.cancel' | transloco }}
+  </bx-button>
+  <bx-button dialog-actions (click)="lift()">
+    {{ 'mail.deliverability.suppressions.lift' | transloco }}
+  </bx-button>
+</bx-dialog>
+<bx-dialog
+  [open]="selection.pending() !== null"
+  [heading]="
+    countKey(selection.pending()?.rows.length ?? 0)
+      | transloco
+        : {
+            count: selection.pending()?.rows.length ?? 0,
+            action: ('mail.deliverability.suppressions.lift' | transloco),
+          }
+  "
+  (openChange)="$event || selection.cancel()"
+  (closed)="selection.selectedIds().length === 0 && focusSelection()"
+>
+  <bx-button dialog-actions variant="secondary" (click)="selection.cancel()">{{
+    'mail.cancel' | transloco
+  }}</bx-button>
+  <bx-button dialog-actions [disabled]="selection.busy()" (click)="liftSelected()">{{
+    'mail.deliverability.suppressions.lift' | transloco
+  }}</bx-button>
+</bx-dialog>

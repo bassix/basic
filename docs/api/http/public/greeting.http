@@ -1,0 +1,17 @@
+# GET /api/greeting: a first name for the start page, never cached.
+
+### [smoke] Greeting
+GET {{base}}/api/greeting
+Accept: application/json
+
+> {%
+    client.test("[smoke] a name is returned", () => {
+        try {
+            client.assert(response.status === 200 && typeof response.body.name === "string", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] a name is returned");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] a name is returned");
+            throw error;
+        }
+    });
+%}

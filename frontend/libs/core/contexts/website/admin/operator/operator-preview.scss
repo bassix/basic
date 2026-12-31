@@ -1,0 +1,32 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .preview {
+    @apply flex flex-col gap-4 rounded-md border border-outline-variant p-4 md:p-6;
+  }
+
+  .heading {
+    @apply text-title text-heading;
+  }
+
+  h2 + .note,
+  h3 + .note,
+  .heading + .note {
+    @apply -mt-2;
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .part {
+    // wrap-break-word is inherited: a long word of the legal notice breaks instead of widening the page
+    @apply flex flex-col gap-2 rounded-md bg-surface-container-low p-4 wrap-break-word @container;
+  }
+
+  .subheading {
+    @apply text-label text-on-surface;
+  }
+}

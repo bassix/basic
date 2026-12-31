@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "buildOutPaths": [
+    "backend/src/Project/**",
+    "backend/config/project/**",
+    "backend/templates/project/**",
+    "backend/migrations/*/project/**",
+    "backend/tests/Project/**",
+    "frontend/libs/project/**",
+    "content/project/**",
+    "fixtures/project/**",
+    "design/tokens.json",
+    "design/tokens.report.md",
+    "design/tokens.email.json",
+    "design/principles.md",
+    "docs/project/**",
+    "bin/project/**",
+    "README.md",
+    ".starter.lock",
+    ".gitattributes"
+  ],
+  "additivePaths": ["ai-log/**"],
+  "seededPaths": [
+    "backend/config/project/services.yaml",
+    "README.md",
+    ".gitattributes",
+    ".starter.lock",
+    "design/tokens.json",
+    "content/project/legal/.gitkeep",
+    "docs/project/api/openapi.json",
+    "frontend/libs/project/site.ts",
+    "frontend/libs/project/shell.ts",
+    "frontend/libs/project/pages/page-slugs.ts",
+    "frontend/libs/project/pages/routes.ts",
+    "frontend/libs/project/pages/routes.spec.ts",
+    "frontend/libs/project/blocks/index.ts",
+    "frontend/libs/project/blocks/demo-block/**",
+    "frontend/libs/project/blocks/block-samples.spec.ts",
+    "backend/src/Project/Content/DemoBlock.php",
+    "frontend/libs/project/pages/start/**",
+    "frontend/libs/project/pages/contact.ts"
+  ],
+  "presentationPaths": [
+    "frontend/libs/core/pages-default/starter-topics/content/**",
+    "frontend/apps/public/public/assets/starter/**",
+    "fixtures/demo/starter/**"
+  ]
+}

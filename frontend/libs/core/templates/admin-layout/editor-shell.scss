@@ -1,0 +1,33 @@
+@reference "#basic.css";
+
+:host {
+  .editor-toolbar {
+    @apply flex min-w-0 flex-wrap items-center justify-between gap-3;
+  }
+
+  .actions {
+    @apply flex min-w-0 flex-wrap items-center gap-2;
+  }
+
+  .workspace {
+    @apply grid min-w-0 grid-cols-1 items-start gap-6;
+  }
+
+  .section {
+    @apply flex min-w-0 flex-col gap-4 rounded-md border border-outline-variant bg-surface-container-low p-4;
+  }
+
+  .heading {
+    @apply text-title wrap-anywhere text-heading;
+  }
+
+  h2 + .note,
+  h3 + .note,
+  .heading + .note {
+    @apply -mt-2;
+  }
+
+  .note {
+    @apply break-words text-body-2 text-on-surface-variant;
+  }
+}

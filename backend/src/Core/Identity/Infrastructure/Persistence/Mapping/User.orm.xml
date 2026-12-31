@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Identity\Domain\User" table="app_user">
+        <indexes>
+            <index name="idx_user_state_name" columns="status,display_name,id"/>
+            <index name="idx_user_name" columns="display_name,id"/>
+            <index name="idx_user_locale_state" columns="locale,status,id"/>
+            <index name="idx_user_created" columns="created_at,id"/>
+            <index name="idx_user_last_login" columns="last_login_at,id"/>
+        </indexes>
+        <unique-constraints>
+            <unique-constraint name="uniq_app_user_email" columns="email"/>
+        </unique-constraints>
+        <id name="id" type="string" column="id" length="36"/>
+        <field name="version" type="integer" column="version" version="true"><options><option name="default">1</option></options></field>
+        <field name="registeredAt" type="datetime_immutable" column="registered_at" nullable="true"/>
+        <field name="registrationExpired" type="boolean" column="registration_expired"><options><option name="default">0</option></options></field>
+        <field name="email" type="string" column="email" length="254"/>
+        <field name="displayName" type="string" column="display_name" length="100" nullable="true"/>
+        <field name="passwordHash" type="string" column="password_hash" length="255" nullable="true"/>
+        <field name="profiles" type="json" column="profiles"/>
+        <field name="status" type="string" column="status" length="11" enum-type="App\Core\Identity\Domain\UserStatus"/>
+        <field name="priorStatus" type="string" column="prior_status" length="11" nullable="true" enum-type="App\Core\Identity\Domain\UserStatus"/>
+        <field name="deactivatedFrom" type="string" column="deactivated_from" length="11" nullable="true" enum-type="App\Core\Identity\Domain\UserStatus"/>
+        <field name="locale" type="string" column="locale" length="5"/>
+        <field name="securityVersion" type="integer" column="security_version"/>
+        <field name="createdAt" type="datetime_immutable" column="created_at"/>
+        <field name="lastLoginAt" type="datetime_immutable" column="last_login_at" nullable="true"/>
+        <field name="localeChosenAt" type="datetime_immutable" column="locale_chosen_at" nullable="true"/>
+    </entity>
+</doctrine-mapping>

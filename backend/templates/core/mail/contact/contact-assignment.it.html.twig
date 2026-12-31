@@ -1,0 +1,17 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Una richiesta di contatto da {{ fields.name }} Le è stata assegnata.
+  {%- endblock -%}
+  {%- endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Oggetto: {{ fields.subject is not empty ? fields.subject : '(nessun oggetto)' -}}
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Apri la richiesta'} %}
+  {% embed 'mail/_partials/note.html.twig' -%}
+  {%- block text %}Questo messaggio è stato inviato automaticamente.{% endblock -%}
+  {%- endembed %}
+{% endblock %}

@@ -1,0 +1,35 @@
+<fieldset
+  #group
+  class="group"
+  role="radiogroup"
+  [id]="binding.id"
+  [disabled]="disabled()"
+  [attr.aria-required]="binding.required() ? 'true' : null"
+  [attr.aria-invalid]="binding.invalid() ? 'true' : null"
+  [attr.aria-describedby]="binding.describedBy()"
+  (focusout)="leave($event)"
+>
+  <legend class="legend">
+    {{ legend() }}
+    @if (binding.required()) {
+      <span class="marker" aria-hidden="true">*</span>
+    }
+  </legend>
+  <div class="choices">
+    @for (option of options(); track option.value) {
+      <label class="row">
+        <input
+          class="control"
+          type="radio"
+          [name]="name() || groupName"
+          [value]="option.value"
+          [checked]="option.value === value()"
+          [disabled]="option.disabled"
+          [required]="binding.required()"
+          (change)="select(option.value)"
+        />
+        <span class="text">{{ option.label }}</span>
+      </label>
+    }
+  </div>
+</fieldset>

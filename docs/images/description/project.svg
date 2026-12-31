@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 768 336" width="768" height="336" role="img">
+<title>Two paths lie one above the other. At the top, versions 1, 2 and 3 of the starter follow each other. Below, your project goes from creating through building up to updating. Version 1 is your starting point. You can skip version 2, and you check and take over version 3. No new version overwrites what you changed in colours, pages and texts.</title>
+<style>text{font-family:Arial, Helvetica, 'Liberation Sans', sans-serif}.page{fill:#faf8f5}.group{fill:none;stroke:#7a7a77}.band{fill:#cce5ff;fill-opacity:.6;stroke:#007dbd;stroke-width:2}.own{fill:#ffdbc9;fill-opacity:.6;stroke:#e06900;stroke-width:2}path{fill:none;stroke:#007dbd;stroke-width:2}path.accent{stroke:#e06900}path.head{fill:#007dbd;stroke:none}path.head.accent{fill:#e06900}.box{fill:#ffffff;stroke:#007dbd;stroke-width:2}.box.accent{stroke:#e06900}.box.own{fill:#ffdbc9;stroke:#e06900}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#7a7a77;stroke:none}.box.field{stroke:#7a7a77;stroke-width:1}.box.button{fill:#007dbd;stroke:none}text{fill:#0b2a3c;font-weight:700}text.text{fill:#4f4539;font-weight:400}text.digit{fill:#ffffff}
+@media (prefers-color-scheme:dark){.page{fill:#15171b}.group{fill:none;stroke:#a7a8ad}.band{fill:#004b73;fill-opacity:.6;stroke:#2b98dd;stroke-width:2}.own{fill:#753400;fill-opacity:.6;stroke:#fc7800;stroke-width:2}path{fill:none;stroke:#2b98dd;stroke-width:2}path.accent{stroke:#fc7800}path.head{fill:#2b98dd;stroke:none}path.head.accent{fill:#fc7800}.box{fill:#0f1115;stroke:#2b98dd;stroke-width:2}.box.accent{stroke:#fc7800}.box.own{fill:#753400;stroke:#fc7800}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#a7a8ad;stroke:none}.box.field{stroke:#a7a8ad;stroke-width:1}.box.button{fill:#2b98dd;stroke:none}text{fill:#f2f4f7;font-weight:700}text.text{fill:#d3c4b4;font-weight:400}text.digit{fill:#ffffff}}</style>
+<rect class="page" x="-16" y="-16" width="768" height="336" rx="12"/>
+<rect class="band" x="2" y="2" width="732" height="98.7" rx="14"/>
+<rect class="own" x="2" y="134.7" width="732" height="166.7" rx="14"/>
+<path class="starter" d="M223.33333333333334 61.7H253.33333333333337"/>
+<path class="head starter" d="M262.33333333333337 61.7l-11 -6v12z"/>
+<path class="starter" d="M472.66666666666674 61.7H502.66666666666674"/>
+<path class="head starter" d="M511.66666666666674 61.7l-11 -6v12z"/>
+<path class="starter" d="M223.33333333333334 194.39999999999998H253.33333333333337"/>
+<path class="head starter" d="M262.33333333333337 194.39999999999998l-11 -6v12z"/>
+<path class="starter" d="M472.66666666666674 194.39999999999998H502.66666666666674"/>
+<path class="head starter" d="M511.66666666666674 194.39999999999998l-11 -6v12z"/>
+<path class="starter" d="M118.66666666666667 88.7V124.69999999999999"/>
+<path class="head starter" d="M118.66666666666667 133.7l-6 -11h12z"/>
+<path class="starter" d="M617.3333333333334 88.7V124.69999999999999" stroke-dasharray="7 5"/>
+<path class="head starter" d="M617.3333333333334 133.7l-6 -11h12z"/>
+<rect class="box starter" x="14" y="34.7" width="209.33333333333334" height="54" rx="10"/>
+<rect class="box starter" x="263.33333333333337" y="34.7" width="209.33333333333334" height="54" rx="10"/>
+<rect class="box starter" x="512.6666666666667" y="34.7" width="209.33333333333334" height="54" rx="10"/>
+<rect class="box accent" x="14" y="167.39999999999998" width="209.33333333333334" height="54" rx="10"/>
+<rect class="box accent" x="263.33333333333337" y="167.39999999999998" width="209.33333333333334" height="54" rx="10"/>
+<rect class="box accent" x="512.6666666666667" y="167.39999999999998" width="209.33333333333334" height="54" rx="10"/>
+<rect class="box accent" x="14" y="235.39999999999998" width="708" height="54" rx="10"/>
+<text class="title" transform="translate(368 25.8)" font-size="15.3" text-anchor="middle">The starter</text>
+<text class="title" transform="translate(118.7 58.7)" font-size="15.3" text-anchor="middle">Version 1</text>
+<text class="text" transform="translate(118.7 75.8)" font-size="12.6" text-anchor="middle">your starting point</text>
+<text class="title" transform="translate(368 58.7)" font-size="15.3" text-anchor="middle">Version 2</text>
+<text class="text" transform="translate(368 75.8)" font-size="12.6" text-anchor="middle">you can skip it</text>
+<text class="title" transform="translate(617.3 58.7)" font-size="15.3" text-anchor="middle">Version 3</text>
+<text class="text" transform="translate(617.3 75.8)" font-size="12.6" text-anchor="middle">new features, fixes</text>
+<text class="title" transform="translate(368 158.5)" font-size="15.3" text-anchor="middle">Your project</text>
+<text class="title" transform="translate(118.7 191.4)" font-size="15.3" text-anchor="middle">Create</text>
+<text class="text" transform="translate(118.7 208.5)" font-size="12.6" text-anchor="middle">name, languages, look</text>
+<text class="title" transform="translate(368 191.4)" font-size="15.3" text-anchor="middle">Build up</text>
+<text class="text" transform="translate(368 208.5)" font-size="12.6" text-anchor="middle">content, modules, own pages</text>
+<text class="title" transform="translate(617.3 191.4)" font-size="15.3" text-anchor="middle">Update</text>
+<text class="text" transform="translate(617.3 208.5)" font-size="12.6" text-anchor="middle">check, then take over</text>
+<text class="title" transform="translate(368 259.4)" font-size="15.3" text-anchor="middle">This stays yours</text>
+<text class="text" transform="translate(368 276.5)" font-size="12.6" text-anchor="middle">No new version overwrites what you changed in colours, pages and texts.</text>
+</svg>

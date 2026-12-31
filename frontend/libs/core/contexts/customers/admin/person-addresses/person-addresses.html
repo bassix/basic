@@ -1,0 +1,278 @@
+@let list = book();
+<section aria-labelledby="person-book-title">
+  <div class="head">
+    <h2 id="person-book-title">{{ 'account.area.nav.addresses' | transloco }}</h2>
+    @if (editable() && list) {
+      <div class="buttons">
+        <bx-button
+          class="add"
+          [disabled]="blocked() || !country() || list.total >= list.max"
+          (click)="open()"
+          >{{ 'addresses.add' | transloco }}</bx-button
+        >
+      </div>
+    }
+  </div>
+  @if (editing() === null && !removing() && !sharing()) {
+    <ng-container [ngTemplateOutlet]="refusal" />
+  }
+  @if (loadFailed()) {
+    <bx-alert tone="error">{{ 'admin.people.addresses.loadFailed' | transloco }}</bx-alert>
+    <bx-button variant="secondary" (click)="load()">{{
+      'admin.users.retry' | transloco
+    }}</bx-button>
+  } @else if (list) {
+    @if (list.total) {
+      <p>{{ count() }}</p>
+      @if (editable() && list.total >= list.max) {
+        <p>{{ 'addresses.limit' | transloco: { max: list.max } }}</p>
+      }
+      <ul>
+        @for (address of list.items; track address.id) {
+          <li [attr.data-id]="address.id">
+            <bx-customer-address [address]="postal(address)">
+              <span meta class="badges">
+                @if (address.isDefaultBilling) {
+                  <bx-badge tone="success">{{
+                    'admin.people.addresses.billing' | transloco
+                  }}</bx-badge>
+                }
+                @if (address.isDefaultShipping) {
+                  <bx-badge tone="success">{{
+                    'admin.people.addresses.shipping' | transloco
+                  }}</bx-badge>
+                }
+                @if (accounts() && isUnshared(address)) {
+                  <bx-badge tone="warning">{{
+                    'admin.people.addresses.unshared' | transloco
+                  }}</bx-badge>
+                }
+              </span>
+              @if (editable()) {
+                <bx-button
+                  variant="secondary"
+                  [disabled]="blocked()"
+                  [label]="'addresses.editFor' | transloco: facts(address)"
+                  (click)="open(address)"
+                  >{{ 'addresses.edit' | transloco }}</bx-button
+                >
+                @if (!address.isDefaultBilling) {
+                  <bx-button
+                    variant="tertiary"
+                    [disabled]="blocked()"
+                    [label]="'admin.people.addresses.makeBillingFor' | transloco: facts(address)"
+                    (click)="choose(address, 'billing')"
+                    >{{ 'admin.people.addresses.makeBilling' | transloco }}</bx-button
+                  >
+                }
+                @if (!address.isDefaultShipping) {
+                  <bx-button
+                    variant="tertiary"
+                    [disabled]="blocked()"
+                    [label]="'admin.people.addresses.makeShippingFor' | transloco: facts(address)"
+                    (click)="choose(address, 'shipping')"
+                    >{{ 'admin.people.addresses.makeShipping' | transloco }}</bx-button
+                  >
+                }
+                <bx-button
+                  variant="danger"
+                  [disabled]="blocked()"
+                  [label]="'addresses.removeFor' | transloco: facts(address)"
+                  (click)="confirmRemoval(address)"
+                  >{{ 'addresses.remove' | transloco }}</bx-button
+                >
+              }
+            </bx-customer-address>
+          </li>
+        }
+      </ul>
+    } @else {
+      <bx-empty-state [heading]="'addresses.adminEmpty' | transloco" />
+    }
+  } @else {
+    <div role="status" aria-busy="true" [attr.aria-label]="'addresses.loading' | transloco">
+      <bx-skeleton [lines]="4" />
+    </div>
+  }
+</section>
+<bx-dialog
+  initialFocus="form input, form select"
+  [heading]="(editing() ? 'addresses.editTitle' : 'addresses.add') | transloco"
+  [open]="editing() !== null"
+  [closeGuard]="guardClose"
+  [locked]="busy()"
+  (openChange)="$event || close()"
+>
+  @if (editing() !== null) {
+    <form class="form" novalidate (submit)="save($event)">
+      @if (accounts()) {
+        <p>{{ 'admin.people.addresses.editNote' | transloco }}</p>
+      }
+      <fieldset [bxBusyFields]="busy()">
+        @for (key of keys; track key) {
+          <bx-form-field
+            [label]="
+              (key === 'firstName' || key === 'lastName'
+                ? 'admin.people.' + (key === 'firstName' ? 'field.firstName' : 'fact.lastName')
+                : 'addresses.fields.' + key
+              ) | transloco
+            "
+            [required]="required().includes(key)"
+            [error]="fieldError(key)"
+          >
+            @if (key === 'country') {
+              <bx-select [options]="options()" [formField]="draft.country" />
+            } @else {
+              <bx-input
+                [type]="key === 'phone' ? 'tel' : 'text'"
+                autocomplete="off"
+                [formField]="draft[key]"
+              />
+            }
+          </bx-form-field>
+        }
+      </fieldset>
+      <ng-container [ngTemplateOutlet]="refusal" />
+      <div class="buttons">
+        <bx-button variant="secondary" [disabled]="busy()" (click)="cancel()">{{
+          'admin.users.cancel' | transloco
+        }}</bx-button
+        ><bx-button type="submit" [loading]="busy()" [disabled]="outdated() || locked()">{{
+          'addresses.save' | transloco
+        }}</bx-button>
+      </div>
+    </form>
+  }
+</bx-dialog>
+<bx-dialog
+  [heading]="'addresses.confirm' | transloco"
+  initialFocus=".safe button"
+  [open]="!!removing()"
+  [locked]="busy()"
+  (openChange)="$event || close()"
+>
+  @if (removing(); as address) {
+    <p>{{ 'admin.people.addresses.question' | transloco }}</p>
+    <bx-customer-address [address]="postal(address)" />
+    @if ((address.isDefaultBilling || address.isDefaultShipping) && (list?.total ?? 0) > 1) {
+      <p>{{ 'admin.people.addresses.replacement' | transloco }}</p>
+    }
+    <ng-container [ngTemplateOutlet]="refusal" />
+  }
+  <ng-container dialog-actions>
+    <bx-button class="safe" variant="secondary" [disabled]="busy()" (click)="close()">{{
+      'addresses.keep' | transloco
+    }}</bx-button>
+    <bx-button
+      variant="danger"
+      [loading]="busy()"
+      [disabled]="outdated() || locked()"
+      (click)="remove(removing()!)"
+      >{{ 'addresses.delete' | transloco }}</bx-button
+    >
+  </ng-container>
+</bx-dialog>
+@if (accounts()) {
+  <bx-dialog
+    [heading]="'admin.people.addresses.shareTitle' | transloco: { name: name() }"
+    [open]="sharing()"
+    [locked]="busy()"
+    (openChange)="$event || close()"
+  >
+    @if (sharing()) {
+      <p>
+        {{
+          (person().mainPerson?.account
+            ? 'admin.people.addresses.shareText'
+            : 'admin.people.addresses.shareWithoutAccount'
+          ) | transloco: { name: name() }
+        }}
+      </p>
+      <fieldset [bxBusyFields]="busy()">
+        <div class="choices">
+          @if (hiddenCompany()) {
+            <div class="group">
+              <h3>{{ 'admin.people.kind.company' | transloco }}</h3>
+              <bx-checkbox
+                [multiline]="true"
+                [checked]="shareCompany()"
+                (checkedChange)="shareCompany.set($event)"
+                >{{ companyLine() }}</bx-checkbox
+              >
+            </div>
+          }
+          @if (hiddenPerson()) {
+            <div class="group">
+              <h3>
+                {{
+                  (person().kind === 'company'
+                    ? 'admin.people.contactPerson.label'
+                    : 'admin.people.addresses.sharePerson'
+                  ) | transloco
+                }}
+              </h3>
+              <bx-checkbox
+                [multiline]="true"
+                [checked]="sharePerson()"
+                (checkedChange)="sharePerson.set($event)"
+                >{{ personLine() }}</bx-checkbox
+              >
+            </div>
+          }
+          @if (hiddenContacts().length) {
+            <div class="group">
+              <h3>{{ 'admin.people.contacts.title' | transloco }}</h3>
+              @for (contact of hiddenContacts(); track contact.id) {
+                <bx-checkbox
+                  [multiline]="true"
+                  [checked]="shareContacts().includes(contact.id)"
+                  (checkedChange)="pickContact(contact.id, $event)"
+                  >{{ contactLine(contact) }}</bx-checkbox
+                >
+              }
+            </div>
+          }
+          @if (hidden().length) {
+            <div class="group">
+              <h3>{{ 'account.area.nav.addresses' | transloco }}</h3>
+              @for (address of hidden(); track address.id) {
+                <bx-checkbox
+                  [multiline]="true"
+                  [checked]="shareIds().includes(address.id)"
+                  (checkedChange)="pick(address.id, $event)"
+                  >{{ label(address) }}</bx-checkbox
+                >
+              }
+            </div>
+          }
+        </div>
+      </fieldset>
+      <ng-container [ngTemplateOutlet]="refusal" />
+    }
+    <ng-container dialog-actions>
+      <bx-button variant="secondary" [disabled]="busy()" (click)="close()">{{
+        'admin.users.cancel' | transloco
+      }}</bx-button>
+      <bx-button
+        [loading]="busy()"
+        [disabled]="outdated() || locked() || nothingPicked()"
+        (click)="share()"
+        >{{ 'admin.people.addresses.share' | transloco }}</bx-button
+      >
+    </ng-container>
+  </bx-dialog>
+}
+<ng-template #refusal>
+  @if (error() || outdated()) {
+    <div class="refusal">
+      <bx-alert tone="error">{{
+        error() ?? 'admin.people.addresses.conflict' | transloco: { max: book()?.max }
+      }}</bx-alert>
+      @if (outdated()) {
+        <bx-button class="reload" variant="secondary" (click)="readAgain()">{{
+          'admin.people.addresses.reload' | transloco
+        }}</bx-button>
+      }
+    </div>
+  }
+</ng-template>

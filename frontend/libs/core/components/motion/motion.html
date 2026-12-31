@@ -1,0 +1,15 @@
+@if (control() === 'page') {
+  <span class="corner" data-motion-corner></span>
+}
+@if (showsControl()) {
+  <div class="controls">
+    <bx-motion-sign [look]="look()" />
+  </div>
+}
+<div
+  data-motion-content
+  [class.ticker-viewport]="hasTicker()"
+  [attr.aria-hidden]="decorative() ? 'true' : null"
+>
+  <ng-content />
+</div>

@@ -1,0 +1,31 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-12;
+
+  .section {
+    @apply max-w-page-column;
+  }
+
+  .section,
+  .form,
+  .download-error {
+    @apply flex min-w-0 flex-col gap-6;
+  }
+
+  h2 {
+    @apply text-headline-5 text-heading wrap-anywhere;
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .actions {
+    @apply flex flex-wrap gap-4;
+  }
+
+  .close-error:empty {
+    @apply hidden;
+  }
+}

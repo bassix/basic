@@ -1,0 +1,24 @@
+# POST /api/admin/legal/revisions/{id}/publish: only the refusal is in the collection, a publish cannot be undone. Run legal-drafts.http first.
+# Needs a signed-in session of a profile with the named right (Editorial or Admin): run auth/login.http first, the HTTP client keeps the cookie.
+
+### [negative] A stale expected version
+POST {{base}}/api/admin/legal/revisions/{{legal_draft_id}}/publish
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "expectedVersion": 1
+}
+
+> {%
+    client.test("[negative] a stale version is not published", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank" && response.body.code === "version_conflict", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] a stale version is not published");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] a stale version is not published");
+            throw error;
+        }
+    });
+%}

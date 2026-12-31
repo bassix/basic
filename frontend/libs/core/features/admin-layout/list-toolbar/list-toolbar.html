@@ -1,0 +1,89 @@
+<div class="tools" [class.covered]="covered() && !aside()"><ng-content /></div>
+@if (covered()) {
+  @if (!aside()) {
+    <span class="cover" [class.refused]="!selecting()"></span>
+  }
+  <div class="rail">
+    @if (selecting()) {
+      <div #bar class="bulk" role="group" [attr.aria-label]="count()">
+        <bx-button
+          class="clear"
+          icon="close"
+          variant="tertiary"
+          data-on-bar
+          data-touch
+          [label]="'admin.selection.clear' | transloco"
+          [disabled]="busy()"
+          (click)="clear()"
+        />
+        <span class="count" aria-hidden="true">{{ count() }}</span>
+        <div #row class="actions">
+          @for (action of ordered(); track action.id; let index = $index) {
+            <bx-button
+              #action
+              class="action"
+              data-on-bar
+              [icon]="action.icon"
+              [class.select]="action.kind === 'select'"
+              [class.overflow]="index >= fitting()"
+              [attr.data-action]="action.id"
+              [variant]="
+                action.kind === 'danger'
+                  ? 'danger'
+                  : action.kind === 'select'
+                    ? 'tertiary'
+                    : 'secondary'
+              "
+              [disabled]="busy() || action.disabled === true"
+              [describedBy]="action.describedBy"
+              (click)="act(action)"
+              >{{ action.label }}</bx-button
+            >
+          }
+          <bx-menu-button
+            #more
+            class="more"
+            [class.overflow]="overflow().length === 0"
+            icon="more_vert"
+            align="end"
+            placement="auto"
+            touch
+            compact
+            label=""
+            [text]="'admin.selection.more' | transloco"
+          >
+            <span menu-label></span>
+            @for (action of overflow(); track action.id) {
+              <button
+                type="button"
+                class="menu-action"
+                role="menuitem"
+                tabindex="-1"
+                [class.danger]="action.kind === 'danger'"
+                [attr.data-action]="action.id"
+                [disabled]="busy() || action.disabled === true"
+                [attr.aria-describedby]="action.describedBy"
+                (click)="act(action)"
+              >
+                {{ action.label }}
+              </button>
+            }
+          </bx-menu-button>
+        </div>
+      </div>
+    } @else if (report(); as shown) {
+      <bx-list-report
+        #bar
+        class="bulk refused"
+        [class.aside]="aside()"
+        [result]="shown"
+        [summary]="summary()"
+        [changedLabel]="changedLabel()"
+        (closed)="closeReport()"
+      />
+    }
+  </div>
+}
+@if (actions().length > 0 || report()) {
+  <p class="announcement" role="status" aria-live="polite">{{ announcement() }}</p>
+}

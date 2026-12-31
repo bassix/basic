@@ -1,0 +1,45 @@
+{
+ "backend": "sd.cpp vulkan",
+ "format": "jpeg",
+ "height": 896,
+ "max_bytes": 2000000,
+ "model": "Z-Image-Turbo (z_image_turbo-Q8_0.gguf), text encoder Qwen3-4B-Instruct-2507-Q8_0",
+ "name": "trial-server",
+ "prompt": "a single plain light grey server unit standing alone on a clean white workbench in a bright workshop, exactly one bright orange network cable plugged into it being the only coloured object, far behind it out of focus a row of light grey server racks, simple geometry, no labels, no people, photorealistic industrial still life photograph, crisp focus, clean uncluttered composition, soft daylight from the side, neutral light grey tones with a small orange accent, shot on a full-frame camera, 50mm lens, high detail",
+ "quality": 90,
+ "quantize": 8,
+ "seed": 26122601,
+ "steps": 9,
+ "tool": "stable-diffusion.cpp",
+ "tool_version": "ghcr.io/leejet/stable-diffusion.cpp@sha256:ec23e06bd793db98fcc14917a5f79bdd7bb91e3189ff9fb21ea35c2037d11aad",
+ "width": 1600,
+ "metadata": {
+  "title": {
+   "de": "Kleiner Rechner vor großen Serverschränken",
+   "en": "Small computer in front of large server racks",
+   "pl": "Mały komputer na tle dużych szaf serwerowych",
+   "fr": "Petit ordinateur devant de grandes baies de serveurs",
+   "es": "Ordenador pequeño ante grandes armarios de servidores",
+   "nl": "Kleine computer voor grote serverkasten",
+   "it": "Piccolo computer davanti a grandi armadi per server"
+  },
+  "alt": {
+   "de": "Ein kleiner, schlichter grauer Rechner steht allein auf einem weißen Tisch. In ihm steckt ein einziges orangefarbenes Netzwerkkabel, im Hintergrund stehen unscharf große Serverschränke.",
+   "en": "A small, plain grey computer stands alone on a white table with a single orange network cable plugged in. Large server racks stand out of focus behind it.",
+   "pl": "Mały, prosty szary komputer stoi samotnie na białym stole. Wpięty jest do niego jeden pomarańczowy kabel sieciowy, a w tle widać duże, nieostre szafy serwerowe.",
+   "fr": "Un petit ordinateur gris tout simple, seul sur une table blanche. Un unique câble réseau orange y est branché et de grandes baies de serveurs apparaissent floues à l’arrière-plan.",
+   "es": "Un ordenador pequeño, gris y sencillo, solo sobre una mesa blanca. Tiene conectado un único cable de red naranja y detrás se ven, desenfocados, grandes armarios de servidores.",
+   "nl": "Een kleine, eenvoudige grijze computer staat alleen op een witte tafel. Er zit één oranje netwerkkabel in en op de achtergrond staan grote serverkasten, onscherp.",
+   "it": "Un piccolo computer grigio dall’aspetto semplice, da solo su un tavolo bianco. Vi è collegato un unico cavo di rete arancione e sullo sfondo, fuori fuoco, ci sono grandi armadi per server."
+  },
+  "caption": {
+   "de": "Wie eine Website online geht, lässt sich auf einem Probeserver üben, auf dem ein Fehler nichts kostet.",
+   "en": "A trial server lets you practise going live where a fault costs nothing.",
+   "pl": "Publikację witryny można przećwiczyć na serwerze próbnym, gdzie błąd nic nie kosztuje.",
+   "fr": "La mise en ligne d’un site peut se répéter sur un serveur d’essai, là où une panne ne coûte rien.",
+   "es": "La puesta en línea de un sitio se puede ensayar en un servidor de prueba, donde un fallo no cuesta nada.",
+   "nl": "Live gaan met een website kunt u oefenen op een proefserver, waar een fout niets kost.",
+   "it": "Su un server di prova ci si esercita a mettere online il sito, là dove un guasto non costa nulla."
+  }
+ }
+}

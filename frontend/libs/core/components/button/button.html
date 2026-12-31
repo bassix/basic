@@ -1,0 +1,33 @@
+<button
+  class="button"
+  [type]="type()"
+  [disabled]="disabled()"
+  [attr.tabindex]="tabIndex()"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  [attr.aria-pressed]="pressed()"
+  [attr.aria-controls]="controls() || null"
+  [attr.aria-expanded]="expanded()"
+  [attr.aria-label]="label() || null"
+  [attr.aria-describedby]="describedBy() || null"
+  (click)="guard($event)"
+>
+  <span class="layer" aria-hidden="true"></span>
+  @if (loading()) {
+    <bx-icon class="spinner bx-spin" name="progress_activity" />
+  } @else if (!iconEnd()) {
+    @if (icon(); as name) {
+      <bx-icon [name]="name" />
+    }
+  }
+  <span class="text"><ng-content /></span>
+  @if (!loading() && iconEnd()) {
+    @if (icon(); as name) {
+      <bx-icon [name]="name" />
+    }
+  }
+  <span class="visually-hidden" aria-live="polite">
+    @if (loading()) {
+      {{ 'button.loading' | transloco }}
+    }
+  </span>
+</button>

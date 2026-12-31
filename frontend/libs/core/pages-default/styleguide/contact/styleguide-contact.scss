@@ -1,0 +1,33 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  .part {
+    @apply flex min-w-0 flex-col gap-2;
+
+    h3 {
+      @apply text-title text-on-surface;
+    }
+  }
+
+  .row {
+    @apply flex flex-wrap items-start gap-6;
+  }
+
+  .channel {
+    @apply block text-label text-on-surface-variant;
+  }
+
+  .plain-list {
+    @apply flex flex-col gap-4 rounded-lg p-6;
+
+    li {
+      @apply flex min-w-0 items-center gap-2;
+    }
+  }
+
+  .cell {
+    @apply flex w-64 max-w-full flex-col gap-2 text-body-2 text-on-surface-variant;
+  }
+}

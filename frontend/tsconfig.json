@@ -1,0 +1,177 @@
+/* Strict base configuration of the workspace (project names, path aliases). */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "resolveJsonModule": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@basic/basics": ["./libs/core/basics/index.ts"],
+      "@basic/components": ["./libs/core/components/index.ts"],
+      "@basic/templates/not-found": ["./libs/core/templates/not-found/not-found-page.ts"],
+      "@basic/templates": ["./libs/core/templates/index.ts"],
+      "@basic/pages-default": ["./libs/core/pages-default/index.ts"],
+      "@basic/pages-default/blog": ["./libs/core/pages-default/blog/index.ts"],
+      "@basic/pages-default/blog/routes": ["./libs/core/pages-default/blog/managed-routes.ts"],
+      "@basic/contexts/blog": ["./libs/core/contexts/blog/module.ts"],
+      "@basic/pages-default/start": ["./libs/core/pages-default/start/index.ts"],
+      "@basic/pages-default/starter-start": ["./libs/core/pages-default/starter-start/index.ts"],
+      "@basic/pages-default/starter-topics": [
+        "./libs/core/pages-default/starter-topics/starter-topic-page/starter-topic-page.ts"
+      ],
+      "@basic/pages-default/starter-topics/reading": [
+        "./libs/core/pages-default/starter-topics/topic.ts"
+      ],
+      "@basic/pages-default/legal": ["./libs/core/pages-default/legal/index.ts"],
+      "@basic/pages-default/styleguide": ["./libs/core/pages-default/styleguide/index.ts"],
+      "@basic/i18n": ["./libs/core/i18n/src/index.ts"],
+      "@basic/i18n/*": ["./libs/core/i18n/*"],
+      "@basic/api": ["./libs/core/api/index.ts"],
+      "@basic/api/fake": ["./libs/core/api/fake/index.ts"],
+      "@project/admin": ["./libs/project/admin/index.ts"],
+      "@project/i18n/*": ["./libs/project/i18n/*"],
+      "@basic/shells": ["./libs/core/templates/shells/index.ts"],
+      "@project/page-slugs": ["./libs/project/pages/page-slugs.ts"],
+      "@project/pages": ["./libs/project/pages/index.ts"],
+      "@project/blocks": ["./libs/project/blocks/index.ts"],
+      "@project/shell": ["./libs/project/shell.ts"],
+      "@project/site": ["./libs/project/site.ts"],
+      "@basic/features/greeting": ["./libs/core/features/greeting/index.ts"],
+      "@basic/contexts/content/page-editor": [
+        "./libs/core/contexts/content/admin/page-editor.routes.ts"
+      ],
+      "@basic/contexts/content/editorial-editor": [
+        "./libs/core/contexts/content/admin/editorial-editor.routes.ts"
+      ],
+      "@basic/contexts/content/api": ["./libs/core/contexts/content/api/index.ts"],
+      "@basic/contexts/content": ["./libs/core/contexts/content/index.ts"],
+      "@basic/contexts/media": ["./libs/core/contexts/media/index.ts"],
+      "@basic/contexts/accounts": ["./libs/core/contexts/accounts/index.ts"],
+      "@basic/contexts/website": ["./libs/core/contexts/website/index.ts"],
+      "@basic/contexts/website/admin/settings": [
+        "./libs/core/contexts/website/admin/settings/index.ts"
+      ],
+      "@basic/contexts/blog/cards": ["./libs/core/contexts/blog/cards.ts"],
+      "@basic/contexts/blog/public": ["./libs/core/contexts/blog/public/index.ts"],
+      "@basic/contexts/accounts/api": ["./libs/core/contexts/accounts/api/index.ts"],
+      "@basic/contexts/customers/api": ["./libs/core/contexts/customers/api/index.ts"],
+      "@basic/contexts/customers/record-customer": [
+        "./libs/core/contexts/customers/admin/record-customer.ts"
+      ],
+      "@basic/contexts/customers/api/fake": ["./libs/core/contexts/customers/api/fake/index.ts"],
+      "@basic/contexts/newsletter/api": ["./libs/core/contexts/newsletter/api/index.ts"],
+      "@basic/contexts/newsletter/api/fake": ["./libs/core/contexts/newsletter/api/fake/index.ts"],
+      "@basic/contexts/newsletter/public": ["./libs/core/contexts/newsletter/module.ts"],
+      "@basic/contexts/website/legal": ["./libs/core/contexts/website/legal.ts"],
+      "@basic/contexts/media/uploads": ["./libs/core/contexts/media/uploads.ts"],
+      "@basic/contexts/content/body-blocks": [
+        "./libs/core/contexts/content/admin/blocks/body-editor/body-blocks.ts"
+      ],
+      "@basic/contexts/content/publication": ["./libs/core/contexts/content/publication.ts"],
+      "@basic/contexts/content/blocks": ["./libs/core/contexts/content/blocks.ts"],
+      "@basic/contexts/content/list": ["./libs/core/contexts/content/list.ts"],
+      "@basic/contexts/content/editor": ["./libs/core/contexts/content/editor.ts"],
+      "@basic/contexts/accounts/forms": ["./libs/core/contexts/accounts/forms.ts"],
+      "@basic/contexts/accounts/session": ["./libs/core/contexts/accounts/session.ts"],
+      "@basic/contexts/website/palette": ["./libs/core/contexts/website/palette.ts"],
+      "@basic/contexts/blog/metadata": ["./libs/core/contexts/blog/metadata.ts"],
+      "@basic/contexts/blog/api": ["./libs/core/contexts/blog/api/index.ts"],
+      "@basic/contexts/content/list-data": ["./libs/core/contexts/content/list-data.ts"],
+      "@basic/contexts/accounts/confirmation": ["./libs/core/contexts/accounts/confirmation.ts"],
+      "@basic/contexts/comments": ["./libs/core/contexts/comments/index.ts"],
+      "@basic/contexts/comments/api": ["./libs/core/contexts/comments/api/index.ts"],
+      "@basic/contexts/comments/api/fake": ["./libs/core/contexts/comments/api/fake/index.ts"],
+      "@basic/contexts/comments/kpi": ["./libs/core/contexts/comments/admin/comment-kpis.ts"],
+      "@basic/contexts/contact": ["./libs/core/contexts/contact/index.ts"],
+      "@basic/contexts/contact/api": ["./libs/core/contexts/contact/api/index.ts"],
+      "@basic/contexts/contact/api/fake": ["./libs/core/contexts/contact/api/fake/index.ts"],
+      "@basic/contexts/contact/texts": ["./libs/core/contexts/contact/contact-texts.ts"],
+      "@basic/contexts/customers": ["./libs/core/contexts/customers/index.ts"],
+      "@basic/contexts/email": ["./libs/core/contexts/email/index.ts"],
+      "@basic/contexts/newsletter": ["./libs/core/contexts/newsletter/index.ts"],
+      "@basic/contexts/newsletter/inspector": [
+        "./libs/core/contexts/newsletter/campaign-inspector.ts"
+      ],
+      "@basic/contexts/statistics": ["./libs/core/contexts/statistics/index.ts"],
+      "@basic/contexts/statistics/api": ["./libs/core/contexts/statistics/api/index.ts"],
+      "@basic/contexts/accounts/admin/auth/login": [
+        "./libs/core/contexts/accounts/admin/auth/admin-login.ts"
+      ],
+      "@basic/contexts/accounts/admin/auth/set-password": [
+        "./libs/core/contexts/accounts/admin/auth/admin-set-password.ts"
+      ],
+      "@basic/contexts/accounts/admin/auth/forgot-password": [
+        "./libs/core/contexts/accounts/admin/auth/admin-forgot-password.ts"
+      ],
+      "@basic/contexts/accounts/admin/auth/email-confirm": [
+        "./libs/core/contexts/accounts/admin/auth/admin-email-confirm/admin-email-confirm.ts"
+      ],
+      "@basic/contexts/accounts/shared": ["./libs/core/contexts/accounts/shared/index.ts"],
+      "@basic/contexts/accounts/admin/auth": ["./libs/core/contexts/accounts/admin/auth/index.ts"],
+      "@basic/features/admin-dashboard": ["./libs/core/features/admin-dashboard/index.ts"],
+      "@basic/contexts/website/admin/operator": [
+        "./libs/core/contexts/website/admin/operator/index.ts"
+      ],
+      "@basic/contexts/content/admin/navigation": [
+        "./libs/core/contexts/content/admin/navigation/index.ts"
+      ],
+      "@basic/contexts/content/admin/structure": [
+        "./libs/core/contexts/content/admin/structure/index.ts"
+      ],
+      "@basic/contexts/blog/admin/blog": ["./libs/core/contexts/blog/admin/blog/index.ts"],
+      "@basic/contexts/content/admin/page-list": [
+        "./libs/core/contexts/content/admin/page-list/index.ts"
+      ],
+      "@basic/contexts/content/admin/content": [
+        "./libs/core/contexts/content/admin/content/index.ts"
+      ],
+      "@basic/contexts/content/admin/content-editor": [
+        "./libs/core/contexts/content/admin/content-editor/index.ts"
+      ],
+      "@basic/contexts/website/admin/legal": ["./libs/core/contexts/website/admin/legal/index.ts"],
+      "@basic/features/admin-modules": ["./libs/core/features/admin-modules/index.ts"],
+      "@basic/contexts/accounts/admin/profile": [
+        "./libs/core/contexts/accounts/admin/profile/index.ts"
+      ],
+      "@basic/contexts/accounts/admin/users": [
+        "./libs/core/contexts/accounts/admin/users/index.ts"
+      ],
+      "@basic/features/admin-language": ["./libs/core/features/admin-language/index.ts"],
+      "@basic/features/admin-layout": ["./libs/core/features/admin-layout/index.ts"],
+      "@basic/features/admin-layout/*": ["./libs/core/features/admin-layout/*.ts"],
+      "@basic/features/forms/*": ["./libs/core/features/forms/*.ts"],
+      "@basic/features/load-failure": ["./libs/core/features/load-failure/index.ts"],
+      "@basic/features/stale-build": ["./libs/core/features/stale-build/index.ts"],
+      "@basic/contexts/website/admin/site": ["./libs/core/contexts/website/admin/site/index.ts"]
+    }
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/public/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/admin/tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{%- if footer is not null -%}
+{% set groups = [footer.lines|join("\n")] %}
+{% set rows = [] %}
+{% if footer.contacts is not empty or footer.links.contactForm is defined %}{% set rows = rows|merge([labels.contact]) %}{% endif %}
+{% for kind, contact in footer.contacts %}{% set rows = rows|merge([labels[kind] ~ ': ' ~ contact.value]) %}{% endfor %}
+{% if footer.links.contactForm is defined %}{% set rows = rows|merge([labels.contactForm ~ ': ' ~ footer.links.contactForm]) %}{% endif %}
+{% set groups = groups|merge([rows|join("\n")]) %}
+{% set rows = [] %}
+{% if footer.links.legalNotice is defined or footer.links.privacy is defined or footer.links.terms is defined %}{% set rows = rows|merge([labels.legal]) %}{% endif %}
+{% for kind, url in footer.links %}{% if kind != 'contactForm' %}{% set rows = rows|merge([labels[kind] ~ ': ' ~ url]) %}{% endif %}{% endfor %}
+{% set details = [] %}
+{% for kind, value in footer.details %}{% set details = details|merge([labels[kind] ~ ': ' ~ value]) %}{% endfor %}
+{{- groups|merge([rows|join("\n"), details|join(' · ')])|filter(group => group is not empty)|join("\n\n") -}}
+{%- else -%}
+{{ branding.siteName }}
+{% endif -%}

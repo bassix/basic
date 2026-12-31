@@ -1,0 +1,220 @@
+@let list = book();
+@if (busy() === 'loading') {
+  <div role="status" aria-busy="true" [attr.aria-label]="'addresses.loading' | transloco">
+    <bx-skeleton [lines]="6" />
+  </div>
+} @else if (list) {
+  @if (list.total) {
+    @let atLimit = list.total >= list.max;
+    <bx-action-bar
+      ><span bar-status>{{ count() }}</span>
+      <bx-button
+        bar-actions
+        class="add"
+        [disabled]="atLimit || editing() !== null || blocked()"
+        (click)="open()"
+        >{{ 'addresses.add' | transloco }}</bx-button
+      ></bx-action-bar
+    >
+    @if (atLimit) {
+      <p>{{ 'addresses.limit' | transloco: { max: list.max } }}</p>
+    }
+  } @else if (editing() === null) {
+    <bx-empty-state [heading]="'addresses.empty' | transloco" [level]="2"
+      >{{ 'addresses.hint' | transloco }}
+      <bx-button actions class="add" [disabled]="blocked()" (click)="open()">{{
+        'addresses.add' | transloco
+      }}</bx-button></bx-empty-state
+    >
+  }
+  @if (editing() === '') {
+    <ng-container [ngTemplateOutlet]="editor" />
+  }
+  @if (editing() === null && !removing()) {
+    <ng-container [ngTemplateOutlet]="feedback" />
+  }
+  <ul>
+    @for (a of list.items; track a.id) {
+      <li [attr.data-id]="a.id">
+        @if (editing() === a.id) {
+          <ng-container [ngTemplateOutlet]="editor" />
+        } @else {
+          <bx-customer-address [address]="a" [level]="2">
+            @let facts = { name: a.name, street: a.street };
+            @let disabled = editing() !== null || blocked();
+            <bx-button
+              class="edit"
+              variant="secondary"
+              [disabled]="disabled"
+              [label]="'addresses.editFor' | transloco: facts"
+              (click)="open(a)"
+              >{{ 'addresses.edit' | transloco }}</bx-button
+            >
+            @if (!a.isDefault) {
+              <bx-button
+                variant="tertiary"
+                [disabled]="disabled"
+                [label]="'addresses.makeFor' | transloco: facts"
+                (click)="change('changing', a.id)"
+                >{{ 'addresses.make' | transloco }}</bx-button
+              >
+            }
+            <bx-button
+              variant="danger"
+              [disabled]="disabled"
+              [label]="'addresses.removeFor' | transloco: facts"
+              (click)="failed.set(''); removing.set(a)"
+              >{{ 'addresses.remove' | transloco }}</bx-button
+            >
+          </bx-customer-address>
+        }
+      </li>
+    }
+  </ul>
+  @if (list.pages > 1) {
+    <div [attr.inert]="editing() !== null || blocked() ? '' : null">
+      <bx-pagination
+        [page]="list.page"
+        [pages]="list.pages"
+        mode="local"
+        [label]="'account.area.nav.addresses' | transloco"
+        (pageChange)="load($event)"
+      />
+    </div>
+  }
+} @else {
+  @if (failed() === 'limited') {
+    <bx-rate-limit-notice [retryAfter]="wait()" />
+  }
+  <bx-error-state [problem]="{ title: 'addresses.loadFailed' | transloco }"
+    ><bx-button actions variant="secondary" (click)="reload()">{{
+      'account.area.retry' | transloco
+    }}</bx-button></bx-error-state
+  >
+}
+<ng-template #editor>
+  <bx-card
+    [level]="2"
+    [heading]="(editing() ? 'addresses.editTitle' : 'addresses.add') | transloco"
+  >
+    <form novalidate (submit)="save($event)" [attr.aria-busy]="!!busy()">
+      @if (!list?.total) {
+        <p>{{ 'addresses.hint' | transloco }}</p>
+      }
+      <div class="fields">
+        @for (key of keys; track key) {
+          @let field = fields[key]();
+          <bx-form-field
+            [class.full]="$index < 4 || key === 'phone'"
+            [label]="'addresses.fields.' + key | transloco"
+            [required]="required.includes(key)"
+            [error]="error(key)"
+          >
+            @if (key === 'country') {
+              <bx-select
+                name="country"
+                autocomplete="country"
+                [options]="options()"
+                [value]="field.value()"
+                (valueChange)="field.value.set($event)"
+                (touch)="field.markAsTouched()"
+                [disabled]="!!busy()"
+              />
+            } @else {
+              <bx-input
+                [name]="key"
+                [type]="key === 'phone' ? 'tel' : 'text'"
+                [autocomplete]="purposes[key]"
+                [value]="field.value()"
+                (valueChange)="field.value.set($event)"
+                (touch)="field.markAsTouched()"
+                [readonly]="!!busy()"
+              />
+            }
+          </bx-form-field>
+        }
+      </div>
+      <ng-container [ngTemplateOutlet]="feedback" />
+      @if (dirty()) {
+        <bx-profile-save-bar
+          [label]="'addresses.save' | transloco"
+          [busy]="!!busy()"
+          [blocked]="blocked()"
+          (discard)="cancel()"
+          (save)="save($event)"
+        />
+      } @else {
+        <bx-button variant="secondary" (click)="cancel()">{{
+          'account.area.cancel' | transloco
+        }}</bx-button>
+      }
+    </form>
+  </bx-card>
+</ng-template>
+<ng-template #feedback>
+  @if (busy()) {
+    <p role="status" aria-busy="true">{{ 'addresses.' + busy() | transloco }}</p>
+  }
+  @if (failed() === 'limited') {
+    <bx-rate-limit-notice [retryAfter]="wait()" />
+  } @else if (failed()) {
+    <bx-alert tone="error" [heading]="'addresses.' + failed() | transloco: { max: list?.max }" />
+    @if (failed() === 'conflict') {
+      <bx-button variant="secondary" (click)="reload()">{{
+        'addresses.reload' | transloco
+      }}</bx-button>
+    }
+  }
+</ng-template>
+<bx-dialog
+  [heading]="'addresses.confirm' | transloco"
+  initialFocus=".safe button"
+  [open]="!!removing()"
+  (openChange)="$event || busy() || removing.set(null)"
+>
+  @if (removing(); as selected) {
+    <p>{{ 'addresses.question' | transloco }}</p>
+    <bx-customer-address [address]="selected" />
+    @if (selected.isDefault && list?.successor; as successor) {
+      <h3>{{ 'addresses.newDefault' | transloco }}</h3>
+      <bx-customer-address [address]="successor" />
+    }
+    <ng-container [ngTemplateOutlet]="feedback" />
+    @if (list?.total === 1) {
+      <p>{{ 'addresses.last' | transloco }}</p>
+    } @else if (selected.isDefault) {
+      <p>{{ 'addresses.replacement' | transloco }}</p>
+    }
+  }
+  <ng-container dialog-actions>
+    <bx-button
+      class="safe"
+      variant="secondary"
+      [disabled]="!!busy()"
+      (click)="removing.set(null)"
+      >{{ 'addresses.keep' | transloco }}</bx-button
+    >
+    <bx-button
+      variant="danger"
+      [disabled]="blocked()"
+      [loading]="!!busy()"
+      (click)="change('removing', removing()?.id ?? '')"
+      >{{ 'addresses.delete' | transloco }}</bx-button
+    >
+  </ng-container>
+</bx-dialog>
+<bx-dialog
+  [heading]="'account.area.details.leaveTitle' | transloco"
+  [open]="leaving()"
+  (openChange)="$event || answer(false)"
+>
+  <p>{{ 'account.area.details.leave' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="answer(false)">{{
+      'account.area.details.stay' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="answer(true)">{{
+      'account.area.details.discard' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>

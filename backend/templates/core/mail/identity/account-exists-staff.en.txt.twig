@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Your account – {{ branding.siteName }}{% endblock %}
+{% block content %}Someone tried to create an account at {{ branding.siteName }} with this address. Your account has no access to My account.
+
+An administrator of {{ branding.siteName }} can add it. If this was not you, you need not do anything.
+{% endblock %}

@@ -1,0 +1,82 @@
+@let demoName = 'styleguide.features.contentSection.name' | transloco;
+@let editorName = 'admin.content.section.name' | transloco;
+@if (
+  demoName &&
+  editorName &&
+  demoName !== 'styleguide.features.contentSection.name' &&
+  editorName !== 'admin.content.section.name'
+) {
+  @if (mode() === 'section') {
+    @if (removed()) {
+      <bx-button variant="secondary" (click)="removed.set(false)">{{
+        'styleguide.features.contentSection.reset' | transloco
+      }}</bx-button>
+    } @else {
+      <bx-page-content-section
+        [row]="row()"
+        [locale]="locale()"
+        [types]="types"
+        [permissions]="permissions"
+        pageId="guide-here"
+        [position]="position()"
+        [count]="2"
+        [open]="expanded()"
+        (toggleRequested)="expanded.set(!expanded())"
+        (changed)="row.set($event)"
+        (moved)="position.set(position() + $event)"
+        (copyRequested)="makeCopy()"
+        (remove)="removed.set(true)"
+      />
+    }
+  } @else if (mode() === 'body') {
+    <p class="part-label">{{ 'admin.content.detail.title' | transloco }}</p>
+    <div class="badges">
+      <bx-badge tone="warning" wrap>{{ 'admin.languageStrip.state.draft' | transloco }}</bx-badge>
+      <bx-chip size="sm" [label]="'admin.content.usedOnPages.other' | transloco: { count: 0 }" />
+    </div>
+    <bx-content-preview
+      [locale]="locale()"
+      [contents]="[{ blocks: row().blocks ?? [] }]"
+      [permitted]="true"
+    />
+    <bx-content-body
+      [name]="row().name"
+      (nameChange)="rename($event)"
+      [blocks]="row().blocks ?? []"
+      (blocksChange)="editBlocks($event)"
+      [locale]="locale()"
+      [types]="types"
+      [permissions]="permissions"
+    />
+  } @else if (mode() === 'trash') {
+    <p class="part-label">{{ 'admin.blog.trash.label' | transloco }}</p>
+    <bx-page-content-section
+      [row]="row()"
+      [locale]="locale()"
+      [types]="types"
+      [permissions]="permissions.concat(['content.delete', 'content.read'])"
+      (restoreRequested)="restore()"
+    />
+  } @else {
+    <div class="actions">
+      <bx-button variant="secondary" (click)="pickerOpen.set(true)">{{
+        'admin.page.editor.add.existing' | transloco
+      }}</bx-button>
+      <bx-button variant="secondary" (click)="showPathChanges()">{{
+        'admin.pages.confirmUrl' | transloco
+      }}</bx-button>
+    </div>
+    <bx-page-path-confirmation />
+    @if (chosen(); as chosen) {
+      <p class="note" role="status">{{ chosen.name }}</p>
+    }
+    <bx-content-picker
+      [(open)]="pickerOpen"
+      [locale]="locale()"
+      [selectedIds]="['guide-content-1']"
+      (chosen)="chosen.set($event)"
+    />
+  }
+} @else {
+  <bx-skeleton [lines]="3" />
+}

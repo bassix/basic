@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Prueba de la cuenta de correo – {{ branding.siteName }}{% endblock %}
+{% block content %}Este es un mensaje de prueba de la cuenta de correo configurada.
+
+{{ branding.siteName }}
+{% endblock %}

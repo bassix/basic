@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}{{ newsletter.subject }}{% endblock %}
+{% block salutation %}{% endblock %}
+{% block content %}{{ newsletter.text }}
+{% endblock %}
+{% block footerIntro %}U ontvangt deze nieuwsbrief omdat u zich hebt aangemeld. Uitschrijven: {{ fields.unsubscribeUrl }}{% endblock %}

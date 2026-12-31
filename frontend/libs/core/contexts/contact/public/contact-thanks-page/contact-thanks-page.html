@@ -1,0 +1,57 @@
+<bx-page-head
+  focusable
+  [class.recorded]="sent !== null"
+  leadRole="status"
+  [heading]="'contact.thanks.title' | transloco"
+  [lead]="'contact.thanks.text' | transloco"
+  [breadcrumbLabel]="'shell.breadcrumb' | transloco"
+  [breadcrumbs]="[
+    { label: 'shell.home' | transloco, href: '/' + locale() },
+    { label: 'contact.page.title' | transloco, href: contact() },
+    { label: 'contact.thanks.title' | transloco },
+  ]"
+>
+  <span mark class="confirmation"><bx-icon name="check_circle" /></span>
+</bx-page-head>
+<article class="thanks" [class.sent]="sent !== null">
+  <div class="content">
+    <div class="actions">
+      <a class="link" [routerLink]="['/', locale()]">{{ 'contact.thanks.home' | transloco }}</a>
+      @if (sent !== null) {
+        <bx-button variant="secondary" (click)="print()">{{
+          'contact.summary.print' | transloco
+        }}</bx-button>
+      }
+    </div>
+    @if (sent; as entries) {
+      <section class="summary" aria-labelledby="contact-summary-title">
+        <h2 id="contact-summary-title">{{ 'contact.summary.title' | transloco }}</h2>
+        <dl class="metadata">
+          @if (siteName !== '') {
+            <div>
+              <dt>{{ 'contact.summary.site' | transloco }}</dt>
+              <dd>{{ siteName }}</dd>
+            </div>
+          }
+          <div>
+            <dt>{{ 'contact.summary.sentAt' | transloco }}</dt>
+            <dd>{{ sentAt() }}</dd>
+          </div>
+        </dl>
+        <dl class="fields">
+          @for (field of entries.fields; track $index) {
+            <div
+              class="row"
+              [class.identity]="
+                field.label === 'contact.form.name' || field.label === 'contact.form.email'
+              "
+            >
+              <dt>{{ field.label | transloco }}</dt>
+              <dd>{{ field.value }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+    }
+  </div>
+</article>

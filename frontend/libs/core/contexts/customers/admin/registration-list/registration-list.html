@@ -1,0 +1,140 @@
+<ng-template bxAdminPageActions>
+  <a class="back" routerLink="/customers">{{ 'admin.customers.back' | transloco }}</a>
+</ng-template>
+<p class="intro">{{ 'admin.registrations.intro' | transloco }}</p>
+<bx-customer-module-notice
+  id="customer-area-off"
+  module="customer_account"
+  text="admin.registrations.areaOff"
+/>
+<bx-action-bar>
+  <bx-list-filters [count]="activeFilters().length" (cleared)="search.set('')">
+    <bx-form-field filter-search [label]="'admin.customers.search' | transloco">
+      <bx-search-field
+        [label]="'admin.customers.search' | transloco"
+        [value]="search()"
+        [maxlength]="200"
+        (valueChange)="search.set($event)"
+      />
+    </bx-form-field>
+    <bx-form-field [label]="'admin.users.sort.label' | transloco"
+      ><bx-select
+        [options]="sorts()"
+        [value]="state().query.sort"
+        (valueChange)="filter({ sort: $event })"
+    /></bx-form-field>
+    <bx-form-field [label]="'admin.users.sort.direction' | transloco"
+      ><bx-select
+        [options]="directions()"
+        [value]="state().query.direction"
+        (valueChange)="filter({ direction: $event })"
+    /></bx-form-field>
+  </bx-list-filters>
+  @if (page.hasValue()) {
+    <p bar-status aria-live="polite">
+      {{ matching() | transloco: { count: page.value().total } }}
+    </p>
+  }
+</bx-action-bar>
+<bx-active-filters
+  [filters]="activeFilters()"
+  (removed)="search.set('')"
+  (cleared)="search.set('')"
+/>
+<bx-tabs
+  [label]="'admin.registrations.views' | transloco"
+  [selected]="viewIndex()"
+  (selectedChange)="filter({ view: tabs()[$event]?.view ?? 'all' })"
+>
+  @for (tab of tabs(); track tab.view) {
+    <bx-tab [label]="tab.label">
+      @if (tab.view === state().view) {
+        <ng-container [ngTemplateOutlet]="list" />
+      }
+    </bx-tab>
+  }
+</bx-tabs>
+<ng-template #list>
+  <bx-list-rows [of]="page" [lines]="6">
+    @if (page.error()) {
+      <bx-error-state [problem]="problem()" [level]="2"
+        ><bx-button actions variant="secondary" (click)="page.reload()">{{
+          'admin.users.retry' | transloco
+        }}</bx-button></bx-error-state
+      >
+    } @else if (page.hasValue() && registrations().length === 0) {
+      <bx-empty-state icon="mail" [level]="2" [heading]="empty().heading | transloco">
+        @if (empty().text; as text) {
+          <p>{{ text | transloco }}</p>
+        }
+        @if (search().trim() !== '') {
+          <bx-button actions variant="secondary" (click)="search.set('')">{{
+            'admin.users.reset' | transloco
+          }}</bx-button>
+        }
+      </bx-empty-state>
+    } @else if (page.hasValue()) {
+      <bx-table
+        [caption]="'admin.registrations.title' | transloco"
+        [columns]="columns()"
+        [rows]="rows()"
+        [cards]="true"
+        cardBreakpoint="lg"
+        [cardSort]="false"
+        [serverSort]="sort()"
+        (sortChange)="changeSort($event)"
+        [cellTemplates]="{ email: address, link: link, actions: menu }"
+      />
+    }
+  </bx-list-rows>
+  <bx-pagination
+    [label]="'admin.registrations.title' | transloco"
+    [page]="state().query.page"
+    [pages]="page.hasValue() ? page.value().pages : 1"
+    [size]="state().query.size"
+    [sizeChoices]="sizes"
+    [total]="page.hasValue() ? page.value().total : null"
+    [state]="page.state()"
+    (paginationChange)="navigate({ page: $event.page, size: $event.size })"
+  />
+</ng-template>
+<ng-template #address let-row
+  ><span class="whole">{{ row['email'] }}</span></ng-template
+>
+<ng-template #link let-row
+  ><span class="whole">{{ row['link'] }}</span></ng-template
+>
+<ng-template #menu let-row>
+  @let entry = registration(row);
+  @if (actions(entry).length) {
+    <bx-menu-button
+      [attr.data-entry]="entry.id"
+      icon="more_vert"
+      [label]="'admin.customers.actions' | transloco"
+      placement="auto"
+      align="end"
+    >
+      @for (action of actions(entry); track action) {
+        <button
+          type="button"
+          role="menuitem"
+          tabindex="-1"
+          [disabled]="!ready() || disabled(action)"
+          [attr.aria-describedby]="disabled(action) ? 'customer-area-off' : null"
+          (click)="confirm(action, entry)"
+        >
+          {{ actionLabel(action) | transloco }}
+        </button>
+      }
+    </bx-menu-button>
+  }
+</ng-template>
+@if (operation(); as operation) {
+  <bx-registration-operations
+    [(open)]="confirming"
+    [action]="operation.action"
+    [registration]="operation.registration"
+    (changed)="changed()"
+    (refused)="refused()"
+  />
+}

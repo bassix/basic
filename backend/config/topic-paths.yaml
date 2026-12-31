@@ -1,0 +1,10 @@
+# Generated from topic-slugs.ts with node tools/starter-topics.mjs --paths in frontend.
+parameters:
+    app.starter_topic_paths:
+        en: [about/ai-software-factory, about/website-foundation, about/modules, about/your-own-project, about/outlook]
+        de: [ueber/ki-softwarefabrik, ueber/website-grundlage, ueber/module, ueber/eigenes-projekt, ueber/ausblick]
+        pl: [o-projekcie/fabryka-oprogramowania-ai, o-projekcie/podstawa-strony, o-projekcie/moduly, o-projekcie/wlasny-projekt, o-projekcie/perspektywy]
+        fr: [a-propos/fabrique-logicielle-ia, a-propos/fondations-du-site, a-propos/modules, a-propos/votre-projet, a-propos/perspectives]
+        es: [acerca-de/fabrica-de-software-ia, acerca-de/base-del-sitio, acerca-de/modulos, acerca-de/tu-proyecto, acerca-de/perspectivas]
+        nl: [over/ai-softwarefabriek, over/websitebasis, over/modules, over/eigen-project, over/vooruitblik]
+        it: [informazioni/fabbrica-software-ia, informazioni/base-del-sito, informazioni/moduli, informazioni/il-tuo-progetto, informazioni/prospettive]

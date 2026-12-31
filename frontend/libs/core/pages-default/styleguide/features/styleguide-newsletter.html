@@ -1,0 +1,15 @@
+<bx-styleguide-section
+  anchor="features-newsletter"
+  titleKey="styleguide.features.newsletter.title"
+  whenKey="styleguide.features.newsletter.when"
+  code="<bx-newsletter-section />"
+>
+  @for (scheme of schemes; track scheme) {
+    <div class="newsletter-demo" bxThemeStage="basic" [bxThemeScheme]="scheme">
+      <bx-newsletter-section class="narrow" [sectionId]="'newsletter-' + scheme + '-narrow'" />
+      <div class="wide-example">
+        <bx-newsletter-section class="wide" [sectionId]="'newsletter-' + scheme + '-wide'" />
+      </div>
+    </div>
+  }
+</bx-styleguide-section>

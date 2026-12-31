@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Uw account is weer actief – {{ branding.siteName }}{% endblock %}
+{% block content %}Uw account bij {{ branding.siteName }} is weer actief. U kunt net als voorheen inloggen met uw e-mailadres en uw wachtwoord.
+
+Inloggen: {{ fields.link }}
+
+Weet u uw wachtwoord niet meer, vraag dan op de inlogpagina een nieuw wachtwoord aan. Wilt u het account niet gebruiken, dan hoeft u niets te doen.
+{% endblock %}

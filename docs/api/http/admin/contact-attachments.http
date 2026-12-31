@@ -1,0 +1,18 @@
+# GET /api/admin/contact-requests/{id}/attachments/{attachmentId}: downloads an attachment as a file (contact.read). A request and an attachment that do not match are unknown.
+# Needs a signed-in session: run auth/login.http first, the HTTP client keeps the cookie.
+
+### [negative] Unknown attachment
+GET {{base}}/api/admin/contact-requests/01890000-0000-7000-8000-000000000404/attachments/01890000-0000-7000-8000-000000000405
+Accept: application/json
+
+> {%
+    client.test("[negative] an unknown attachment is 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown attachment is 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown attachment is 404");
+            throw error;
+        }
+    });
+%}

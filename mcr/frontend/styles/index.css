@@ -1,0 +1,24 @@
+/* Single design-system entry. Component files own their media queries. */
+@import url("foundation/tokens.css");
+@import url("foundation/themes.css");
+@import url("foundation/base.css");
+@import url("layout/navigation.css");
+@import url("layout/shell.css");
+@import url("layout/views.css");
+@import url("components/controls.css");
+@import url("components/status.css");
+@import url("components/tags.css");
+@import url("components/agent-tags.css");
+@import url("components/panels.css");
+@import url("components/data-display.css");
+@import url("components/dialogs.css");
+@import url("patterns/monitoring.css");
+@import url("patterns/phases.css");
+@import url("patterns/event-stream.css");
+@import url("patterns/agent-workspace.css");
+@import url("patterns/learning-workflows.css");
+@import url("patterns/project-context.css");
+@import url("patterns/live-data.css");
+@import url("patterns/log-reader.css");
+@import url("patterns/dashboard.css");
+@import url("patterns/entry.css");

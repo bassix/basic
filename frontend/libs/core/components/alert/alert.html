@@ -1,0 +1,16 @@
+<div class="alert" [attr.role]="role()">
+  @if (filled() || role() === 'alert') {
+    <bx-icon [name]="icon()" />
+    <div class="content">
+      @if (heading(); as title) {
+        <p class="title">
+          <span class="visually-hidden">{{ 'alert.tone.' + tone() | transloco }}: </span>{{ title }}
+        </p>
+      } @else {
+        <p class="title">{{ 'alert.tone.' + tone() | transloco }}</p>
+      }
+      <div class="text"><ng-content /></div>
+      <div class="alert-buttons"><ng-content select="bx-button" /></div>
+    </div>
+  }
+</div>

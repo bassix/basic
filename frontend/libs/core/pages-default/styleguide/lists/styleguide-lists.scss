@@ -1,0 +1,25 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .specimen {
+    @apply flex flex-col gap-4 text-body-1 text-on-surface;
+
+    ul {
+      @apply list-disc pl-6;
+    }
+
+    ol {
+      @apply list-decimal pl-6;
+    }
+
+    dt {
+      @apply text-title;
+    }
+
+    dd {
+      @apply mb-2 ml-6;
+    }
+  }
+}

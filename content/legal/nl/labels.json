@@ -1,0 +1,18 @@
+{
+  "empty": "niet ingevuld",
+  "legalForm": {
+    "sole_proprietor": "Eenmanszaak",
+    "gbr": "Maatschap naar Duits recht (GbR)",
+    "partg": "Partnerschaftsgesellschaft (PartG)",
+    "ohg": "Vennootschap onder firma (OHG)",
+    "kg": "Commanditaire vennootschap (KG)",
+    "gmbh": "GmbH",
+    "ug": "UG (beperkte aansprakelijkheid)",
+    "gmbh_co_kg": "GmbH & Co. KG",
+    "ag": "Naamloze vennootschap (AG)",
+    "se": "Europese vennootschap (SE)",
+    "eg": "Ingeschreven coöperatie (eG)",
+    "ev": "Ingeschreven vereniging (e. V.)",
+    "other": "Overig"
+  }
+}

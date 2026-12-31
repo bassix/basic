@@ -1,0 +1,32 @@
+<bx-styleguide-toc
+  [admin]="true"
+  [pages]="pages()"
+  [current]="id()"
+  [contentsLabel]="'admin.help.contents' | transloco"
+  [destination]="destination"
+  [pageTitle]="title"
+>
+  <bx-search-field
+    [label]="'admin.help.search' | transloco"
+    [placeholder]="'admin.help.search' | transloco"
+    [(value)]="search"
+  />
+  @if (!pages().length) {
+    <p role="status">{{ 'admin.help.empty' | transloco }}</p>
+  }
+</bx-styleguide-toc>
+@if (chapter(); as item) {
+  <article [attr.lang]="item.fallback ? 'en' : locale()">
+    <h2>{{ item.title }}</h2>
+    @if (item.fallback) {
+      <p [attr.lang]="locale()">
+        {{
+          (item.fallback === 'missing' ? 'admin.help.missing' : 'admin.help.outdated') | transloco
+        }}
+      </p>
+    }
+    <bx-rich-text [html]="html()" />
+  </article>
+} @else {
+  <p role="alert">{{ 'admin.help.notFound' | transloco }}</p>
+}

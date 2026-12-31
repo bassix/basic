@@ -1,0 +1,34 @@
+{
+  "semi": true,
+  "singleQuote": true,
+  "trailingComma": "es5",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "bracketSpacing": true,
+  "overrides": [
+    {
+      "files": "*.ts",
+      "options": {
+        "insertPragma": false,
+        "requirePragma": false,
+        "proseWrap": "preserve"
+      }
+    },
+    {
+      "files": ["libs/**/*.html", "apps/**/app/**/*.html"],
+      "options": {
+        "parser": "angular"
+      }
+    },
+    {
+      "files": "*.html.twig",
+      "options": {
+        "htmlWhitespaceSensitivity": "strict",
+        "embeddedLanguageFormatting": "off",
+        "singleQuote": false,
+        "twigSingleQuote": true
+      }
+    }
+  ],
+  "plugins": ["@destination/prettier-plugin-twig"]
+}

@@ -1,0 +1,11 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}{% if fields.customerAccessOnly|default('0') == '1' %}Uw klanttoegang is beëindigd{% elseif fields.closedAt is defined %}Uw account is gesloten{% else %}Over uw aanvraag{% endif %} – {{ branding.siteName }}{% endblock %}
+{% block content %}{% if fields.customerAccessOnly|default('0') == '1' %}Uw klanttoegang is beëindigd. Uw toegang tot het beheer blijft behouden.{% elseif fields.closedAt is defined %}Uw account bij {{ branding.siteName }} is op {{ fields.closedAt }} gesloten en kan niet meer worden gebruikt.{% else %}Iemand, waarschijnlijk uzelf, heeft dit e-mailadres zojuist ingevuld bij {{ branding.siteName }}. Met dit adres konden we de aanvraag niet afronden.{% endif %}
+
+{% if footer.links.contactForm is defined %}Contact opnemen: {{ footer.links.contactForm }}
+
+{% endif -%}
+
+{% if fields.customerAccessOnly|default('0') != '1' %}{% if fields.closedAt is defined %}Neem contact met ons op om het weer te gebruiken of uw gegevens te laten wissen.{% else %}Neem contact met ons op om dit adres bij ons te gebruiken of uw gegevens te laten wissen. Was u dit niet, dan hoeft u niets te doen.{% endif %}
+{% endif %}
+{% endblock %}

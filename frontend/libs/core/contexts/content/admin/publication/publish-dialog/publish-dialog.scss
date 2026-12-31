@@ -1,0 +1,58 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .body {
+    @apply flex flex-col gap-4 text-body-1;
+  }
+
+  .loading-blocks {
+    @apply flex items-center gap-2 text-body-2 text-on-surface-variant;
+  }
+
+  h3 {
+    @apply text-title text-heading;
+  }
+
+  ul {
+    @apply flex list-none flex-col gap-4 p-0;
+  }
+
+  li {
+    @apply flex items-start gap-4;
+  }
+
+  .thumbnail {
+    @apply flex size-16 shrink-0 items-center justify-center rounded-lg border border-outline bg-surface-variant object-cover;
+  }
+
+  .details {
+    @apply flex min-w-0 flex-1 flex-col items-start gap-1;
+  }
+
+  .name {
+    @apply line-clamp-2 break-all font-heading text-body-1;
+  }
+
+  .use {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  // a name has hyphens but may be 80 characters long: it breaks anywhere instead of widening the row at 390 px
+  .file-name {
+    @apply text-body-2 break-all text-on-surface-variant;
+  }
+
+  .shared-pages {
+    @apply gap-2;
+  }
+
+  .shared-page {
+    @apply block min-w-0 hyphens-auto wrap-break-word;
+  }
+
+  .reason {
+    @apply text-body-2 text-error;
+  }
+}

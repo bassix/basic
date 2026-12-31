@@ -1,0 +1,22 @@
+# Administrator revocation uses users.revoke; an unknown id changes no account or device.
+
+### [negative] /api/admin/users/00000000-0000-0000-0000-000000000000/end-sessions
+POST {{base}}/api/admin/users/00000000-0000-0000-0000-000000000000/end-sessions
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] POST /api/admin/users/00000000-0000-0000-0000-000000000000/end-sessions", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] POST /api/admin/users/00000000-0000-0000-0000-000000000000/end-sessions");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST /api/admin/users/00000000-0000-0000-0000-000000000000/end-sessions");
+            throw error;
+        }
+    });
+%}
+

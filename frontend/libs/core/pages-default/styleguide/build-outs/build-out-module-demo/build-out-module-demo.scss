@@ -1,0 +1,13 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-4;
+
+  .form {
+    @apply w-full max-w-admin-form;
+  }
+
+  .actions {
+    @apply flex flex-wrap gap-3;
+  }
+}

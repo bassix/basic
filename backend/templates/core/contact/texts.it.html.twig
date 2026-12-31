@@ -1,0 +1,35 @@
+{# Italian texts for the existing server contact pages; field labels match the Italian frontend catalogue. #}
+{% macro t(key, args = {}) %}
+{%-
+  set texts = {
+      'title': 'Contatti',
+      'check': 'Controlli i campi evidenziati e invii di nuovo il messaggio.',
+      'expired.title': 'Il modulo è scaduto',
+      'expired.text': 'I dati inseriti sono stati conservati; invii di nuovo il messaggio.',
+      'limited.title': 'Troppe richieste',
+      'limited.text': 'Attenda circa {{minutes}} minuti, poi invii di nuovo il messaggio.',
+      'forbidden.title': 'Impossibile accettare il modulo',
+      'forbidden.text': 'La richiesta non proviene dalla pagina dei contatti di questo sito. Apra il modulo di contatto e invii di nuovo il messaggio.',
+      'unsupported.title': 'Impossibile elaborare la richiesta',
+      'unsupported.text': 'Apra il modulo di contatto e invii di nuovo il messaggio.',
+      'failed.title': 'Impossibile inviare il messaggio',
+      'failed.text': 'Non è stato possibile confermare l\'invio. Riprovi tra poco.',
+      'back': 'Torna al modulo di contatto',
+      'form.name': 'Nome',
+      'form.email': 'Indirizzo e-mail',
+      'form.subject': 'Oggetto (facoltativo)',
+      'form.message': 'Messaggio',
+      'form.consent': 'Confermo di aver letto l’informativa sulla privacy.',
+      'form.privacyNotice': 'I Suoi dati vengono utilizzati per rispondere alla Sua richiesta. Dettagli:',
+      'form.privacy': 'Informativa sulla privacy',
+      'form.submit': 'Invia il messaggio',
+      'error.required': 'Compili questo campo.',
+      'error.too_short': 'Inserisca almeno {{min}} caratteri.',
+      'error.too_long': 'Inserisca al massimo {{max}} caratteri.',
+      'error.invalid': 'Controlli questo campo.',
+      'error.email': 'Inserisca un indirizzo e-mail valido.',
+      'error.consent': 'Confermi di aver letto l’informativa sulla privacy prima di inviare.',
+  }
+-%}
+{{- texts[key]|replace(args) -}}
+{% endmacro %}

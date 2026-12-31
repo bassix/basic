@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Uw account – {{ branding.siteName }}{% endblock %}
+{% block content %}Iemand heeft met dit adres geprobeerd een account bij {{ branding.siteName }} aan te maken. Uw account heeft geen toegang tot ‘Mijn account’.
+
+Een beheerder van {{ branding.siteName }} kan deze toegang toevoegen. Was u dit niet, dan hoeft u niets te doen.
+{% endblock %}

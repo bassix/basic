@@ -1,0 +1,50 @@
+<bx-styleguide-section
+  anchor="components-library"
+  titleKey="styleguide.library.title"
+  whenKey="styleguide.library.when"
+  [code]="code"
+>
+  <div
+    class="scroll"
+    role="region"
+    tabindex="0"
+    [attr.aria-label]="'styleguide.library.caption' | transloco"
+  >
+    <table data-testid="component-library">
+      <caption>
+        {{
+          'styleguide.library.caption' | transloco
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'styleguide.library.component' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.library.group' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.library.usedIn' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (entry of entries; track entry.name) {
+          <tr>
+            <th scope="row">
+              <code>{{ entry.name }}</code>
+            </th>
+            <td>
+              @if (entry.path; as path) {
+                <a [routerLink]="['/', locale(), 'styleguide', ...path]">{{
+                  'styleguide.pages.' + entry.group + '.title' | transloco
+                }}</a>
+              } @else {
+                <span class="none">{{ 'styleguide.library.noGroup' | transloco }}</span>
+              }
+            </td>
+            <td [class.none]="entry.usedIn === 'none'">
+              {{ 'styleguide.library.apps.' + entry.usedIn | transloco }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <bx-styleguide-notes [keys]="['styleguide.library.note', 'styleguide.library.noteMore']" />
+</bx-styleguide-section>

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Host-admission snapshots stay deterministic and never inspect real developer workers.
+if [ "$*" = '-axo pgid=,comm=,args=' ]; then
+	if [ "${TEST_HOST_PS_OUTPUT+x}" = x ]; then
+		printf '%s\n' "$TEST_HOST_PS_OUTPUT"
+		exit "${TEST_HOST_PS_STATUS:-0}"
+	fi
+	printf '1 init init\n'
+	for ((n = 0; n < ${TEST_RESOURCE_CODEX:-0}; n++)); do
+		printf '%s /other/codex /other/codex exec task\n' "$((900000 + n))"
+	done
+else
+	exec /bin/ps "$@"
+fi

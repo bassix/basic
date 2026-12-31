@@ -1,0 +1,54 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  .part {
+    @apply flex min-w-0 flex-col gap-2;
+
+    h3 {
+      @apply text-title text-on-surface;
+    }
+  }
+
+  .tiles {
+    @apply grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4;
+  }
+
+  .pair {
+    @apply grid grid-cols-1 items-start gap-4 md:grid-cols-2;
+  }
+
+  .stack {
+    @apply flex flex-col gap-3;
+  }
+
+  .row {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  .live {
+    @apply w-64 max-w-full;
+  }
+
+  .json {
+    @apply flex flex-col gap-2;
+
+    figcaption {
+      @apply text-body-2 text-on-surface-variant;
+    }
+
+    pre {
+      @apply overflow-x-auto whitespace-pre-wrap break-words rounded-md bg-surface-container p-4 text-body-2 text-on-surface;
+
+      &:focus-visible {
+        @apply outline-2 outline-offset-2 outline-focus-ring;
+      }
+    }
+  }
+
+  td,
+  th {
+    @apply whitespace-nowrap;
+  }
+}

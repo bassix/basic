@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Newsletter\Domain\NewsletterList" table="newsletter_list">
+        <unique-constraints>
+            <unique-constraint name="uniq_newsletter_list_key" columns="list_key"/>
+        </unique-constraints>
+        <id name="id" type="string" column="id" length="36"/>
+        <field name="key" type="string" column="list_key" length="40"/>
+        <field name="names" type="json" column="names"/>
+        <field name="public" type="boolean" column="is_public"/>
+        <field name="createdAt" type="datetime_immutable" column="created_at"/>
+    </entity>
+</doctrine-mapping>

@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Veuillez confirmer votre inscription à la newsletter – {{ branding.siteName }}{% endblock %}
+{% block content %}Quelqu'un, probablement vous, a demandé la newsletter de {{ branding.siteName }} pour cette adresse. Confirmez avec le bouton ci-dessous dans les 7 jours ; la newsletter ne commence qu'ensuite, et le lien ne fonctionne qu'une fois.
+
+Confirmer l'inscription: {{ fields.link }}
+
+Si vous ne vous êtes pas inscrit, ignorez ce message : il ne se passe rien et cette adresse n'est pas inscrite.
+
+Ce message a été envoyé automatiquement.
+{% endblock %}

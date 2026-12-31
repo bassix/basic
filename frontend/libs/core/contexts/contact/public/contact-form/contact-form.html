@@ -1,0 +1,257 @@
+@if (active()) {
+  <form
+    class="form"
+    [class.compact]="density === 'compact'"
+    [attr.data-field-gap]="options.fieldGap ?? null"
+    [attr.data-name-email-row]="options.nameEmailRow ?? null"
+    method="post"
+    action="/contact"
+    [attr.aria-describedby]="privacyNoticeId"
+    [attr.novalidate]="requireAcknowledgement() && !hydrated() ? null : ''"
+    [attr.aria-busy]="busy() ? 'true' : null"
+    (submit)="onSubmit($event)"
+  >
+    <input type="hidden" [name]="csrf.name" [value]="csrf.value" />
+    <input type="hidden" name="locale" [value]="locale()" />
+    @if (token(); as current) {
+      <input type="hidden" name="ts0" [value]="current.ts0" />
+      <input type="hidden" name="ts" [value]="current.ts" />
+      <input type="hidden" name="nonce" [value]="current.nonce" />
+      <input type="hidden" name="sig" [value]="current.sig" />
+    }
+    <!-- the honeypot (R-95-10): not shown, not read, not reached with Tab, not filled by the browser -->
+    <input
+      class="hp"
+      type="text"
+      name="hp"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+      [value]="hp()"
+      (input)="updateHp($event)"
+    />
+
+    <p class="required-note">{{ 'contact.form.requiredNote' | transloco }}</p>
+    @for (slot of slots; track slot) {
+      @if (slot === 'name' || slot === 'email' || slot === 'subject') {
+        <bx-form-field
+          [class.identity]="slot !== 'subject'"
+          [attr.data-density]="density"
+          [label]="
+            (slot === 'name'
+              ? 'contact.form.name'
+              : slot === 'email'
+                ? 'contact.form.email'
+                : 'contact.form.subject'
+            ) | transloco
+          "
+          [required]="slot !== 'subject'"
+          [error]="error(slot)"
+        >
+          <bx-input
+            [attr.data-surface]="surface"
+            [attr.data-density]="density"
+            [name]="slot"
+            [type]="slot === 'email' ? 'email' : 'text'"
+            [autocomplete]="slot === 'subject' ? undefined : slot"
+            [value]="form[slot]().value()"
+            (valueChange)="form[slot]().value.set($event)"
+            (touch)="form[slot]().markAsTouched()"
+          />
+        </bx-form-field>
+      } @else {
+        @switch (slot) {
+          @case ('message') {
+            <bx-form-field
+              [attr.data-density]="density"
+              [label]="'contact.form.message' | transloco"
+              [required]="true"
+              [error]="error('message')"
+            >
+              <bx-textarea
+                [attr.data-surface]="surface"
+                [attr.data-density]="density"
+                name="message"
+                [rows]="density === 'compact' ? 5 : 6"
+                [value]="form.message().value()"
+                (valueChange)="form.message().value.set($event)"
+                (touch)="form.message().markAsTouched()"
+              />
+            </bx-form-field>
+          }
+          @default {
+            @if (extraField(slot); as field) {
+              <bx-form-field
+                [attr.data-density]="density"
+                [class.half]="field.span === 1"
+                [label]="field.labelKey | transloco"
+                [required]="field.required ?? false"
+                [error]="extraError(field.name)"
+              >
+                @switch (field.type ?? 'text') {
+                  @case ('textarea') {
+                    <bx-textarea
+                      [attr.data-surface]="surface"
+                      [attr.data-density]="density"
+                      [name]="'extra[' + field.name + ']'"
+                      [rows]="density === 'compact' ? 3 : 4"
+                      [value]="extra()[field.name] ?? ''"
+                      (valueChange)="setExtra(field.name, $event)"
+                    />
+                  }
+                  @case ('select') {
+                    <bx-select
+                      [class.contact-presentation]="styledControls"
+                      [attr.data-surface]="surface"
+                      [attr.data-density]="styledControls ? density : null"
+                      [name]="'extra[' + field.name + ']'"
+                      [options]="choices(field)"
+                      [value]="extra()[field.name] ?? ''"
+                      (valueChange)="setExtra(field.name, $event)"
+                    />
+                  }
+                  @case ('radio') {
+                    <bx-radio-group
+                      [layout]="options.radioLayout ?? 'auto'"
+                      [attr.data-density]="options.density"
+                      [name]="'extra[' + field.name + ']'"
+                      [options]="choices(field)"
+                      [value]="extra()[field.name] ?? ''"
+                      (valueChange)="setExtra(field.name, $event)"
+                    />
+                  }
+                  @default {
+                    <bx-input
+                      [attr.data-surface]="surface"
+                      [attr.data-density]="density"
+                      [type]="field.type === 'tel' || field.type === 'email' ? field.type : 'text'"
+                      [name]="'extra[' + field.name + ']'"
+                      [autocomplete]="field.autocomplete"
+                      [value]="extra()[field.name] ?? ''"
+                      (valueChange)="setExtra(field.name, $event)"
+                    />
+                  }
+                }
+              </bx-form-field>
+            }
+          }
+          @case ('attachments') {
+            @if (attachments) {
+              <fieldset class="attachments" [attr.aria-busy]="uploading() ? 'true' : null">
+                <legend class="attachments-label" id="contact-attachments-label">
+                  {{ 'contact.attachments.label' | transloco }}
+                </legend>
+                <bx-file-drop
+                  [accept]="accept(attachments.types)"
+                  [disabled]="!hydrated() || busy()"
+                  [chooseLabel]="'contact.attachments.choose' | transloco"
+                  [dropLabel]="'contact.attachments.drop' | transloco"
+                  [dropActiveLabel]="'contact.attachments.dropActive' | transloco"
+                  (filesChosen)="chooseFiles($event)"
+                >
+                  <p class="attachments-hint">{{ attachmentHint() }}</p>
+                </bx-file-drop>
+                @if (files().length > 0) {
+                  <ul class="attachments-list">
+                    @for (file of files(); track file.key) {
+                      <li class="attachment" [attr.data-state]="file.state">
+                        <span class="attachment-name">{{ file.name }}</span>
+                        <span class="attachment-size">{{ formatSize(file.size) }}</span>
+                        @switch (file.state) {
+                          @case ('uploading') {
+                            <progress
+                              class="attachment-progress"
+                              max="1"
+                              [value]="file.share"
+                              [attr.aria-label]="
+                                'contact.attachments.progress' | transloco: { name: file.name }
+                              "
+                            ></progress>
+                          }
+                          @case ('done') {
+                            <span class="attachment-status" role="status">{{
+                              'contact.attachments.done' | transloco
+                            }}</span>
+                          }
+                          @default {
+                            <span class="attachment-status attachment-error" role="alert">
+                              @if (file.originRefused) {
+                                {{ 'contact.attachments.notAttached' | transloco }}
+                              } @else {
+                                {{ 'contact.attachments.notAttached' | transloco }}:
+                                {{ attachmentError(file) }}
+                              }
+                            </span>
+                          }
+                        }
+                        <button
+                          class="attachment-remove"
+                          type="button"
+                          [attr.aria-label]="
+                            'contact.attachments.remove' | transloco: { name: file.name }
+                          "
+                          [disabled]="busy()"
+                          (click)="removeFile(file.key)"
+                        >
+                          &times;
+                        </button>
+                      </li>
+                    }
+                  </ul>
+                }
+              </fieldset>
+            }
+          }
+        }
+      }
+    }
+
+    @if (requireAcknowledgement()) {
+      <bx-form-field data-density="comfortable" [error]="error('consent')">
+        <bx-checkbox
+          name="consent"
+          [multiline]="true"
+          [required]="true"
+          [checked]="form.consent().value()"
+          (checkedChange)="form.consent().value.set($event)"
+          (touch)="form.consent().markAsTouched()"
+        >
+          {{ 'contact.form.consent' | transloco }}
+        </bx-checkbox>
+      </bx-form-field>
+    }
+
+    <p class="privacy-notice" [id]="privacyNoticeId">
+      {{ 'contact.form.privacyNotice' | transloco }}
+      <a class="link" [routerLink]="privacy()">{{ 'contact.form.privacy' | transloco }}</a>
+    </p>
+
+    @let state = outcome();
+    @if (state.kind === 'rate-limited') {
+      <bx-rate-limit-notice [retryAfter]="state.retryAfter" />
+    } @else if (state.kind === 'failed') {
+      <bx-alert tone="error" [heading]="'contact.error.failed.title' | transloco">{{
+        'contact.error.failed.text' | transloco
+      }}</bx-alert>
+    } @else if (state.kind === 'attachments') {
+      <bx-alert tone="error" [heading]="'contact.attachments.lost.title' | transloco">{{
+        'contact.attachments.lost.text' | transloco
+      }}</bx-alert>
+    } @else if (state.kind === 'expired') {
+      <bx-alert tone="error" [heading]="'contact.error.expired.title' | transloco">{{
+        'contact.error.expired.text' | transloco
+      }}</bx-alert>
+    }
+
+    <div class="actions">
+      <bx-button
+        data-stretch
+        type="submit"
+        icon="send"
+        [loading]="busy()"
+        [disabled]="busy() || blocked()"
+        >{{ 'contact.form.submit' | transloco }}</bx-button
+      >
+    </div>
+  </form>
+}

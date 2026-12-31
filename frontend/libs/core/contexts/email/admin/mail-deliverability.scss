@@ -1,0 +1,70 @@
+@reference "#basic.css";
+
+:host {
+  .settings-body {
+    @apply flex min-w-0 flex-col gap-4 lg:flex-row;
+  }
+
+  .delivery-sections {
+    @apply flex min-w-0 flex-1 flex-col gap-4;
+  }
+
+  h2,
+  h3 {
+    @apply scroll-mt-20;
+  }
+
+  @apply flex flex-col gap-4;
+
+  h2 + .note,
+  h3 + .note,
+  .heading + .note {
+    @apply -mt-2;
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  // the line keeps its height while the number is not known
+  .total {
+    @apply min-h-6;
+  }
+
+  .card {
+    @apply flex flex-col gap-4 rounded-md bg-surface-container-low p-4 md:p-6;
+  }
+
+  h3 {
+    @apply text-title text-heading;
+  }
+
+  .head {
+    @apply flex flex-wrap items-center gap-x-2 gap-y-2;
+  }
+
+  .checks {
+    @apply flex flex-col gap-3;
+  }
+
+  .checks li {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1;
+  }
+
+  .checks span {
+    @apply basis-full text-body-2 text-on-surface-variant;
+  }
+
+  .kinds {
+    @apply wrap-anywhere;
+  }
+
+  .address,
+  .reason {
+    @apply block whitespace-normal wrap-anywhere;
+  }
+
+  .error {
+    @apply flex flex-col items-start gap-3 text-error;
+  }
+}

@@ -1,0 +1,9 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0 wrap-anywhere;
+
+  ul {
+    @apply flex flex-col gap-1;
+  }
+}

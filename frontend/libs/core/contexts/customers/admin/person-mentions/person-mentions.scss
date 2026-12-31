@@ -1,0 +1,14 @@
+@reference "#basic.css";
+
+:host {
+  @apply mt-3 flex min-w-0 flex-col gap-3 wrap-anywhere;
+
+  ul {
+    @apply list-disc pl-6;
+  }
+
+  // A telephone number that does not fit goes to the next line as a whole.
+  span {
+    @apply inline-block;
+  }
+}

@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Konto jest ponownie aktywne – {{ branding.siteName }}{% endblock %}
+{% block content %}Państwa konto w {{ branding.siteName }} jest ponownie aktywne. Mogą Państwo logować się jak dotąd, swoim adresem e-mail i hasłem.
+
+Zaloguj się: {{ fields.link }}
+
+Jeśli nie pamiętają Państwo hasła, proszę poprosić o nowe na stronie logowania. Jeśli nie chcą Państwo korzystać z konta, nie trzeba nic robić.
+{% endblock %}

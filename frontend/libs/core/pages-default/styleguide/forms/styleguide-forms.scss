@@ -1,0 +1,45 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  .part {
+    @apply flex flex-col gap-2;
+
+    h3 {
+      @apply text-title text-on-surface;
+    }
+  }
+
+  bx-search-field {
+    @apply max-w-(--bx-layout-reading-width);
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .fields {
+    @apply grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-2 xl:grid-cols-4;
+  }
+
+  .cell {
+    @apply flex flex-col gap-1;
+  }
+
+  .state {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .value {
+    @apply text-body-1 text-on-surface;
+  }
+}
+
+.example {
+  @apply flex flex-col gap-2;
+}
+
+.example-caption {
+  @apply font-mono text-label text-on-surface-variant;
+}

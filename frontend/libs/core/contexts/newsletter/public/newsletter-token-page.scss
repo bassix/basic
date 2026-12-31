@@ -1,0 +1,17 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0 frame-full;
+
+  .actions {
+    @apply mt-8 flex flex-wrap items-center gap-4 frame-page-column pb-8;
+  }
+
+  .link {
+    @apply text-label text-primary underline;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+}

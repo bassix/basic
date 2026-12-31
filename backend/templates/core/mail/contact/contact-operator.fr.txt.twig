@@ -1,0 +1,3 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Nouvelle demande de contact – {{ branding.siteName }}{% endblock %}
+{% block content %}{% include 'mail/_partials/contact-operator.txt.twig' with {labels: {intro: "Une nouvelle demande est arrivée via le formulaire de contact.", name: "Nom", email: "E-mail", subject: "Objet", message: "Message", noSubject: "(sans objet)", attachments: "Pièces jointes", reply: "Répondez à cet e-mail pour écrire directement à l'expéditeur."}} %}{% endblock %}

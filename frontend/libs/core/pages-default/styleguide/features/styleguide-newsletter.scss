@@ -1,0 +1,20 @@
+@reference "#basic.css";
+
+:host {
+  .newsletter-demo {
+    @apply flex min-w-0 flex-col gap-6 bg-surface p-4 text-on-surface;
+  }
+
+  .narrow {
+    @apply w-full max-w-page-column;
+  }
+
+  // the two-column layout needs a box of 56rem: shown at 60 % so it fits the guide column
+  .wide-example {
+    @apply hidden h-64 min-w-0 md:block;
+  }
+
+  .wide {
+    @apply w-240 origin-top-left scale-60;
+  }
+}

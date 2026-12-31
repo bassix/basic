@@ -1,0 +1,29 @@
+@reference "#basic.css";
+
+// Shared by the Basics components that show data tables: a focusable scroll region around a plain table.
+:host {
+  .scroll {
+    @apply overflow-auto rounded-md border border-outline-variant;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  table {
+    @apply w-full border-collapse text-left text-body-2;
+
+    caption {
+      @apply sr-only;
+    }
+
+    th,
+    td {
+      @apply border-b border-outline-variant px-3 py-2 align-top;
+    }
+
+    thead th {
+      @apply sticky top-0 bg-surface-container-high text-label text-on-surface;
+    }
+  }
+}

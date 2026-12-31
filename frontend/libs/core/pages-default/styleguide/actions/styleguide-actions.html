@@ -1,0 +1,335 @@
+<bx-styleguide-section
+  anchor="actions-drag-handle"
+  titleKey="styleguide.actions.handles.title"
+  whenKey="styleguide.actions.handles.when"
+  [code]="handleCode"
+>
+  @for (scheme of schemes; track scheme) {
+    <div class="handle-stage" [bxThemeStage]="theme()" [bxThemeScheme]="scheme">
+      <p class="scheme">{{ 'styleguide.themes.' + scheme | transloco }}</p>
+      <div class="handle-states">
+        @for (state of handleStates; track state) {
+          <div class="part">
+            <p>
+              {{
+                (state === 'dragging'
+                  ? 'styleguide.actions.handles.dragging'
+                  : 'styleguide.actions.states.' + state
+                ) | transloco
+              }}
+            </p>
+            <bx-drag-handle
+              [attr.data-state]="state"
+              [label]="
+                'styleguide.actions.handles.drag'
+                  | transloco: { name: ('styleguide.navigation.demo.services' | transloco) }
+              "
+              [disabled]="state === 'disabled'"
+            />
+          </div>
+        }
+      </div>
+      <h3>{{ 'styleguide.actions.handles.rows' | transloco }}</h3>
+      @for (narrow of [true, false]; track narrow) {
+        <div
+          class="folder-rows"
+          [class.navigator-width]="narrow"
+          [attr.data-width]="narrow ? '240' : 'full'"
+        >
+          @for (state of rowStates; track state) {
+            @let name =
+              (state === 'long'
+                ? 'styleguide.actions.handles.long'
+                : state === 'normal'
+                  ? 'styleguide.navigation.demo.services'
+                  : state === 'disabled'
+                    ? 'styleguide.actions.states.disabled'
+                    : 'styleguide.actions.handles.' + state
+              ) | transloco;
+            <div class="folder-row" [attr.data-row-state]="state" [class.deep]="state === 'deep'">
+              @if (state === 'spacer') {
+                <span class="handle-spacer" aria-hidden="true"></span>
+              } @else {
+                <bx-drag-handle
+                  [label]="'styleguide.actions.handles.drag' | transloco: { name: name }"
+                  [disabled]="state === 'disabled'"
+                />
+              }
+              <bx-icon class="row-arrow" name="chevron_right" />
+              <span class="folder-name">{{ name }}</span>
+              <bx-menu-button
+                icon="more_vert"
+                align="end"
+                placement="auto"
+                touch
+                [label]="'styleguide.actions.handles.actionsFor' | transloco: { name: name }"
+              >
+                <button class="folder-action" type="button" role="menuitem" tabindex="-1">
+                  {{ 'styleguide.navigation.demo.actions.rename' | transloco }}
+                </button>
+              </bx-menu-button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="actions"
+  titleKey="styleguide.actions.buttons.title"
+  whenKey="styleguide.actions.buttons.when"
+  [code]="buttonCode"
+>
+  <div
+    class="scroll"
+    role="region"
+    tabindex="0"
+    [attr.aria-label]="'styleguide.actions.states.caption' | transloco"
+  >
+    <table>
+      <caption>
+        {{
+          'styleguide.actions.states.caption' | transloco
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'styleguide.actions.states.variant' | transloco }}</th>
+          @for (state of states; track state) {
+            <th scope="col">{{ 'styleguide.actions.states.' + state | transloco }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of variants; track item.id) {
+          <tr>
+            <th scope="row">{{ 'styleguide.actions.variants.' + item.id | transloco }}</th>
+            @for (state of states; track state) {
+              <td>
+                <bx-button
+                  [variant]="item.id"
+                  [disabled]="state === 'disabled'"
+                  [loading]="state === 'loading'"
+                  [attr.data-state]="
+                    state === 'hover' || state === 'focus' || state === 'active' ? state : null
+                  "
+                  >{{ 'styleguide.actions.labels.' + item.label | transloco }}</bx-button
+                >
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.actions.sizes.title' | transloco }}</h3>
+    <div class="row">
+      <bx-button size="sm">{{ 'styleguide.actions.sizes.small' | transloco }}</bx-button>
+      <bx-button size="md">{{ 'styleguide.actions.sizes.medium' | transloco }}</bx-button>
+      <bx-button size="lg">{{ 'styleguide.actions.sizes.large' | transloco }}</bx-button>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.actions.withIcon.title' | transloco }}</h3>
+    <div class="row">
+      <bx-button icon="send">{{ 'styleguide.actions.withIcon.send' | transloco }}</bx-button>
+      <bx-button variant="secondary" icon="download">{{
+        'styleguide.actions.withIcon.download' | transloco
+      }}</bx-button>
+      <bx-button variant="tertiary" icon="arrow_forward" [iconEnd]="true">{{
+        'styleguide.actions.withIcon.next' | transloco
+      }}</bx-button>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.actions.iconOnly.title' | transloco }}</h3>
+    <div class="row">
+      <bx-icon-button
+        variant="primary"
+        icon="add"
+        [label]="'styleguide.actions.iconOnly.add' | transloco"
+      />
+      <bx-icon-button
+        variant="secondary"
+        icon="search"
+        [label]="'styleguide.actions.iconOnly.search' | transloco"
+      />
+      <bx-icon-button icon="close" [label]="'styleguide.actions.iconOnly.close' | transloco" />
+      <bx-icon-button
+        onImage
+        size="lg"
+        icon="open_in_full"
+        [label]="'imageCarousel.open' | transloco"
+      />
+      <bx-icon-button
+        variant="danger"
+        icon="delete"
+        [label]="'styleguide.actions.iconOnly.delete' | transloco"
+      />
+      <bx-icon-button
+        icon="delete"
+        [disabled]="true"
+        [label]="'styleguide.actions.iconOnly.delete' | transloco"
+      />
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.actions.group.title' | transloco }}</h3>
+    <bx-button-group [label]="'styleguide.actions.group.name' | transloco">
+      <bx-button>{{ 'styleguide.actions.labels.send' | transloco }}</bx-button>
+      <bx-button variant="secondary">{{ 'styleguide.actions.labels.save' | transloco }}</bx-button>
+      <bx-button variant="tertiary">{{ 'styleguide.actions.labels.skip' | transloco }}</bx-button>
+    </bx-button-group>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.actions.try.title' | transloco }}</h3>
+    <div class="row">
+      <bx-button
+        variant="secondary"
+        [needsJavaScript]="true"
+        [loading]="busy()"
+        (click)="press()"
+        >{{ 'styleguide.actions.try.button' | transloco }}</bx-button
+      >
+      <output class="counter" data-testid="presses">{{
+        'styleguide.actions.try.count' | transloco: { count: presses() }
+      }}</output>
+      <bx-switch [(checked)]="busy">{{ 'styleguide.actions.try.busy' | transloco }}</bx-switch>
+    </div>
+  </div>
+
+  <bx-styleguide-notes [keys]="buttonNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="actions-links"
+  titleKey="styleguide.actions.links.title"
+  whenKey="styleguide.actions.links.when"
+  [code]="linkCode"
+>
+  @let links = anchors.href('actions-links');
+  <ul class="row list">
+    @for (state of linkStates; track state) {
+      <li>
+        <bx-link [href]="links" [attr.data-state]="state === 'normal' ? null : state">{{
+          'styleguide.actions.states.' + state | transloco
+        }}</bx-link>
+      </li>
+    }
+    <li>
+      <bx-link [href]="links" [current]="true">{{
+        'styleguide.actions.links.current' | transloco
+      }}</bx-link>
+    </li>
+    <li>
+      <bx-link href="https://example.org/" [external]="true">{{
+        'styleguide.actions.links.external' | transloco
+      }}</bx-link>
+    </li>
+  </ul>
+  <bx-styleguide-notes [keys]="linkNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="actions-bar"
+  titleKey="styleguide.actions.bar.title"
+  whenKey="styleguide.actions.bar.when"
+  [code]="barCode"
+>
+  @let all = 'styleguide.actions.bar.all' | transloco;
+  <bx-action-bar data-testid="action-bar">
+    <bx-form-field class="search" [label]="'styleguide.actions.bar.search' | transloco">
+      <bx-search-field [label]="'styleguide.actions.bar.search' | transloco" />
+    </bx-form-field>
+    <bx-form-field [label]="'styleguide.actions.bar.status' | transloco">
+      <bx-select [options]="[{ value: '', label: all }]" value="" />
+    </bx-form-field>
+    <bx-form-field [label]="'styleguide.actions.bar.language' | transloco">
+      <bx-select [options]="[{ value: '', label: all }]" value="" />
+    </bx-form-field>
+    <p bar-status>{{ 'styleguide.actions.bar.matches' | transloco }}</p>
+    <div bar-actions>
+      <bx-button icon="add">{{ 'styleguide.actions.bar.create' | transloco }}</bx-button>
+    </div>
+  </bx-action-bar>
+
+  @for (scheme of schemes; track scheme) {
+    <div class="bar-stage" [bxThemeStage]="theme()" [bxThemeScheme]="scheme">
+      <p class="scheme">{{ 'styleguide.themes.' + scheme | transloco }}</p>
+      <div class="part">
+        <h3>{{ 'styleguide.actions.bar.navigationTitle' | transloco }}</h3>
+        <p>{{ 'styleguide.actions.bar.navigationHint' | transloco }}</p>
+        <bx-action-bar layout="grouped">
+          <bx-form-field [label]="'styleguide.actions.bar.search' | transloco">
+            <bx-search-field
+              [label]="'styleguide.actions.bar.search' | transloco"
+              [landmarkLabel]="
+                ('styleguide.actions.bar.navigationTitle' | transloco) +
+                ': ' +
+                ('styleguide.themes.' + scheme | transloco)
+              "
+            />
+          </bx-form-field>
+          <a bx-action-bar-link variant="secondary" href="/admin/content">{{
+            'admin.pages.library' | transloco
+          }}</a>
+          <bx-button icon="add">{{ 'admin.navigation.add' | transloco }}</bx-button>
+        </bx-action-bar>
+      </div>
+      <div class="part">
+        <h3>{{ 'styleguide.actions.bar.selectionTitle' | transloco }}</h3>
+        <p>{{ 'styleguide.actions.bar.selectionHint' | transloco }}</p>
+        @for (example of selections; track example) {
+          @let count = example.count;
+          <bx-list-toolbar
+            embedded
+            [name]="'styleguide.actions.bar.selectionTitle' | transloco"
+            [selected]="count()"
+            [actions]="example.actions()"
+            (acted)="$event === 'matching' && count.set(300)"
+            (cleared)="count.set(0)"
+          >
+            <bx-action-bar>
+              <bx-form-field [label]="'styleguide.actions.bar.search' | transloco">
+                <bx-search-field
+                  [label]="'styleguide.actions.bar.search' | transloco"
+                  [landmarkLabel]="
+                    ('styleguide.actions.bar.selectionTitle' | transloco) +
+                    ' ' +
+                    ($index + 1) +
+                    ': ' +
+                    ('styleguide.themes.' + scheme | transloco)
+                  "
+                />
+              </bx-form-field>
+              <p bar-status>{{ 'styleguide.actions.bar.matches' | transloco }}</p>
+            </bx-action-bar>
+          </bx-list-toolbar>
+          <bx-list-select-all
+            [selected]="count()"
+            [total]="12"
+            (toggled)="count.set($event ? 12 : 0)"
+          />
+        }
+      </div>
+      <div class="part">
+        <h3>{{ 'styleguide.actions.bar.summaryTitle' | transloco }}</h3>
+        <p>{{ 'styleguide.actions.bar.summaryHint' | transloco }}</p>
+        @for (opened of [false, true]; track opened) {
+          <bx-action-bar layout="stacked">
+            <bx-button icon="add">{{ 'styleguide.actions.bar.create' | transloco }}</bx-button>
+            <bx-admin-hint-demo bar-summary compact [opened]="opened" />
+          </bx-action-bar>
+        }
+      </div>
+    </div>
+  }
+</bx-styleguide-section>

@@ -1,0 +1,35 @@
+@if (headerOptions.component; as component) {
+  <ng-container [ngComponentOutlet]="component" />
+} @else {
+  <bx-public-header
+    [siteName]="siteName()"
+    [locale]="locale()"
+    [items]="navItems()"
+    [navigationItems]="navigationItems()"
+    [navigation]="!focused() && headerOptions.navigation"
+    [account]="!focused() && headerOptions.account"
+    [cart]="focused() ? null : (headerOptions.cart ?? null)"
+  />
+}
+
+@if (refusal.refused()) {
+  <bx-page-frame><bx-origin-refusal-notice /></bx-page-frame>
+}
+
+<main id="main" tabindex="-1">
+  <bx-page-frame><ng-content /></bx-page-frame>
+</main>
+
+@if (footerOptions.component; as component) {
+  <ng-container [ngComponentOutlet]="component" />
+} @else {
+  <bx-public-footer
+    [navigationItems]="footerItems()"
+    [pages]="pages()"
+    [siteName]="siteName()"
+    [locale]="locale()"
+    [legalLinks]="legalLinks()"
+  />
+}
+
+<bx-cookie-notice-host [locale]="locale()" />

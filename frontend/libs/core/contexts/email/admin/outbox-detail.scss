@@ -1,0 +1,89 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-6;
+
+  a {
+    @apply text-primary underline;
+  }
+
+  a:focus-visible,
+  h1:focus {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
+
+  h1 {
+    @apply mb-4 break-words text-title text-heading;
+  }
+
+  h2 {
+    @apply text-title text-heading;
+  }
+
+  header,
+  .content,
+  .delivery {
+    @apply min-w-0;
+  }
+
+  .meta {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-2;
+  }
+
+  .actions {
+    @apply flex w-full flex-wrap items-center gap-2 md:ml-auto md:w-auto;
+  }
+
+  .note,
+  time,
+  dt {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .columns {
+    @apply grid gap-6 lg:grid-cols-12;
+  }
+
+  .content {
+    @apply lg:col-span-8;
+  }
+
+  .delivery {
+    @apply lg:col-span-4;
+  }
+
+  .panel {
+    @apply flex flex-col gap-4 rounded-md bg-surface-container-low p-4 md:p-6;
+  }
+
+  .timeline,
+  .facts {
+    @apply my-4 flex list-none flex-col gap-4 p-0 text-body-2;
+  }
+
+  .step-kind {
+    @apply text-label text-on-surface-variant;
+  }
+
+  .timeline li {
+    @apply flex flex-col gap-1;
+  }
+
+  dd,
+  .address,
+  pre {
+    @apply min-w-0 break-words;
+  }
+
+  dd {
+    @apply whitespace-pre-wrap;
+  }
+
+  dd bx-button {
+    @apply ml-2;
+  }
+
+  pre {
+    @apply whitespace-pre-wrap rounded-md bg-surface p-3 text-body-2;
+  }
+}

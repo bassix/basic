@@ -1,0 +1,46 @@
+title: Het websitefundament
+description: 'Wat bezoekers zien, wat uw team bijhoudt en wat er achter de schermen werkt.'
+sections:
+  - heading: Wat bezoekers zien
+    paragraphs:
+      - 'Bezoekers vinden een website met een startpagina, een menu, een contactformulier en juridische pagina’s. De server stuurt de volledige tekst al met het eerste antwoord mee. U kunt dus lezen terwijl de rest nog laadt, en zoekmachines krijgen dezelfde tekst. Op een telefoon vult het menu de hele pagina. Alles is ook met het toetsenbord te bedienen.'
+      - 'Elke taal heeft een eigen adres. Wissel boven aan deze pagina van taal en u komt bij de vertaling van hetzelfde onderwerp. Daarnaast kiezen bezoekers een kleurthema en de lichte of donkere weergave. De website onthoudt die keuze.'
+  - heading: Wat uw team bijhoudt
+    paragraphs:
+      - 'In de beheeromgeving schrijft uw team pagina’s, plaatst het afbeeldingen en beantwoordt het vragen. Een voorbeeld laat zien hoe een tekst eruitziet op een telefoon, een tablet en een computer. Een nieuwe tekst blijft een concept totdat iemand die publiceert.'
+      - 'Iedereen heeft een eigen account. De redactie schrijft en beheert de afbeeldingen, de contactservice zorgt voor de contactaanvragen. Accounts, modules en instellingen blijven bij de beheerders.'
+      - 'Alle afbeeldingen staan in één bibliotheek. Een afbeelding wordt pas openbaar als iemand die vrijgeeft. Voor het dagelijkse werk is er een handboek. U opent het in de beheeromgeving via ‘Hulp’ en technische kennis is niet nodig.'
+  - heading: Wat u kunt inschakelen
+    paragraphs:
+      - 'Blog, reacties, contact, nieuwsbrief, klanten en statistieken zijn modules. Een beheerder zet ze op één pagina aan en uit. Daar staat ook welke module een andere nodig heeft. Hebt u bijvoorbeeld geen nieuwsbrief nodig, dan laat u die uit.'
+      - 'De statistieken tellen bezoeken zonder cookies en zonder iemand te herkennen. De nieuwsbrief schrijft alleen naar mensen die daarmee hebben ingestemd. Een reactie verschijnt pas na goedkeuring door uw team. Aan accounts voor uw klanten wordt nog gebouwd.'
+  - heading: Hoe alles samenwerkt
+    paragraphs:
+      - 'De website en de beheeromgeving openen de database nooit zelf. Ertussen zit een koppeling, de API. Die controleert bij elk verzoek wie er vraagt en wat die persoon mag zien. Een concept verlaat de server dus nooit richting een bezoeker.'
+      - 'Beide kanten gebruiken hetzelfde designsysteem. Verander daar een kleur of het lettertype en alles gaat mee, ook de e-mails.'
+    picture:
+      alt: 'Bovenaan staan uw bezoekers en uw team. Bezoekers gebruiken de openbare website, uw team de beheeromgeving. Beide delen één designsysteem en vragen dezelfde API, die controleert wat iemand mag zien. Daaronder liggen de modules. Pagina’s, media en e-mail zijn er altijd. Blog, reacties, contact, nieuwsbrief, klanten en statistieken zijn naar keuze. Helemaal onderaan staat de database.'
+      caption: 'Bezoekers en uw team gebruiken hetzelfde fundament. Elk verzoek gaat via de API.'
+      labels:
+        visitors: Bezoekers
+        team: Uw team
+        system: Eén designsysteem
+        site: [Openbare website, 'lezen, vragen, abonneren']
+        admin: [Beheeromgeving, inhoud schrijven en publiceren]
+        api: [API, geeft alleen wat deze persoon mag zien]
+        always: Altijd aanwezig
+        pages: Pagina’s
+        media: Media
+        mail: E-mail
+        chosen: Naar keuze
+        blog: Blog
+        comments: Reacties
+        contact: Contact
+        newsletter: Nieuwsbrief
+        accounts: Klanten
+        statistics: Statistieken
+        data: [Database, 'MariaDB, PostgreSQL of SQLite']
+  - heading: Waar uw website draait
+    paragraphs:
+      - 'basic draait op uw eigen server en heeft geen dienst in de cloud nodig. Teksten, afbeeldingen en vragen blijven bij u. Als database kiest uw team MariaDB, PostgreSQL of SQLite. Met een paar opdrachten start alles, en ook voor de back-up is er een.'
+      - 'Het contactformulier weert automatische inzendingen. Voor de juridische kennisgeving en de privacyverklaring liggen sjablonen klaar waarin uw gegevens komen. Laat beide teksten controleren voordat u de website publiceert.'

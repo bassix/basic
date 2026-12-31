@@ -1,0 +1,71 @@
+<bx-styleguide-section
+  anchor="themes"
+  titleKey="styleguide.sections.themes.title"
+  whenKey="styleguide.sections.themes.when"
+  [code]="code"
+>
+  <div class="panels">
+    @for (panel of panels; track panel.id) {
+      @let name = 'styleguide.presets.' + panel.id | transloco;
+      <article class="panel" [attr.aria-labelledby]="'theme-' + panel.id">
+        <header>
+          <h3 [id]="'theme-' + panel.id">{{ name }}</h3>
+          <bx-button
+            variant="secondary"
+            [icon]="presets.current().id === panel.id ? 'check_circle' : undefined"
+            [pressed]="presets.current().id === panel.id"
+            (click)="presets.select(panel.id)"
+          >
+            {{ 'styleguide.themes.use' | transloco }}
+          </bx-button>
+        </header>
+        @for (stage of panel.stages; track stage.scheme) {
+          @let scheme = 'styleguide.themes.' + stage.scheme | transloco;
+          <div
+            class="stage"
+            role="group"
+            [attr.aria-label]="'styleguide.themes.stage' | transloco: { theme: name, scheme }"
+            [bxThemeStage]="panel.id"
+            [bxThemeScheme]="stage.scheme"
+          >
+            <span class="accent" aria-hidden="true"></span>
+            <div class="top">
+              <bx-logo />
+              <p class="eyebrow">{{ scheme }}</p>
+            </div>
+            <h4 class="display">
+              {{ 'styleguide.themes.panels.' + panel.id + '.heading' | transloco }}
+            </h4>
+            <p class="text">{{ 'styleguide.themes.panels.' + panel.id + '.text' | transloco }}</p>
+            <div class="buttons">
+              <bx-button>{{ 'styleguide.themes.sample.primary' | transloco }}</bx-button>
+              <bx-button variant="secondary">
+                {{ 'styleguide.themes.sample.secondary' | transloco }}
+              </bx-button>
+              <bx-button variant="tertiary">
+                {{ 'styleguide.themes.sample.tertiary' | transloco }}
+              </bx-button>
+            </div>
+            <bx-card
+              variant="filled"
+              [heading]="'styleguide.themes.sample.cardTitle' | transloco"
+              [level]="5"
+            >
+              {{ 'styleguide.themes.sample.cardText' | transloco }}
+              <bx-chip actions [label]="'styleguide.themes.sample.chip' | transloco" />
+            </bx-card>
+            <ul class="swatches">
+              @for (swatch of stage.swatches; track swatch.role) {
+                <li>
+                  <span class="swatch" [bxSwatch]="swatch.hex"></span>
+                  <span class="role">{{ swatch.role }}</span>
+                  <code>{{ swatch.hex }}</code>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </article>
+    }
+  </div>
+</bx-styleguide-section>

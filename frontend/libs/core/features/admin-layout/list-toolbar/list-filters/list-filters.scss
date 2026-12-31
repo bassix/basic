@@ -1,0 +1,60 @@
+@use '../../../../components/table/cards-switch' as switch;
+@reference "#basic.css";
+
+// From `md` up no box of this component takes part in the layout: search and filters are items of the action bar.
+:host {
+  @apply contents;
+
+  // the search takes the line; tools that do not fit beside it go below it
+  .bar {
+    @apply flex min-w-0 flex-wrap items-end gap-3 md:contents;
+  }
+
+  .search {
+    @apply grid min-w-0 flex-1 basis-40 grid-cols-1 empty:hidden md:contents;
+  }
+
+  .tools {
+    @apply flex items-end gap-3 md:contents;
+  }
+
+  .fields {
+    @apply hidden md:contents;
+  }
+
+  .choices {
+    @apply grid min-w-0 grid-cols-1 gap-3;
+  }
+}
+
+:host(:not([data-folds])) .opener {
+  @apply md:hidden;
+}
+
+:host([data-hinted]) .bar {
+  @apply items-start;
+}
+
+// A list that folds: the button and what stands beside it are one item of the bar until the list has room for its fields
+// (_cards-switch.scss, the container, so enlarged text counts).
+:host([data-folds]) {
+  .tools {
+    @apply flex-wrap md:flex;
+  }
+
+  .fields:not(.unfolded) {
+    @apply hidden;
+  }
+}
+
+@container (width >= #{switch.$controls}) {
+  :host([data-folds]) {
+    .tools {
+      @apply hidden;
+    }
+
+    .fields:not(.unfolded) {
+      @apply contents;
+    }
+  }
+}

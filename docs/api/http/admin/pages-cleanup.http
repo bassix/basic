@@ -1,0 +1,90 @@
+# Run after public/blog.http and before admin/blog-cleanup.http. Remove only captured Page/route fixtures.
+
+### [smoke] Read current state before owned Page cleanup
+GET {{base}}/api/admin/pages
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read current state before owned Page cleanup", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read current state before owned Page cleanup");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read current state before owned Page cleanup");
+            throw error;
+        }
+    });
+    client.global.set("pages_revision", response.body.revision);
+    client.global.set("pages_routes", response.body.routesRevision);
+%}
+
+### [write] Remove only the captured Page appearance
+DELETE {{base}}/api/admin/pages/{{pages_fixture_owner}}?revision={{pages_revision}}&routesRevision={{pages_routes}}&confirm=true&confirmPaths=true&confirmMembershipRemoval=true
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[write] Remove only the captured Page appearance", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Remove only the captured Page appearance");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Remove only the captured Page appearance");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back Page removal and retained content identity
+GET {{base}}/api/admin/pages
+Accept: application/json
+
+> {%
+    client.test("[write] Read back Page removal and retained content identity", () => {
+        try {
+            client.assert(response.status === 200 && !response.body.pages.some(item => item.id === client.global.get("pages_fixture_id")) && response.body.pages.find(item => item.id === client.global.get("pages_listing_id")).members.length === 0, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back Page removal and retained content identity");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back Page removal and retained content identity");
+            throw error;
+        }
+    });
+    client.global.set("pages_revision", response.body.revision);
+    client.global.set("pages_routes", response.body.routesRevision);
+%}
+
+### [write] Remove only the owned listing
+DELETE {{base}}/api/admin/pages/{{pages_listing_owner}}?revision={{pages_revision}}&routesRevision={{pages_routes}}&confirm=true&confirmPaths=true&confirmMembershipRemoval=true
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[write] Remove only the owned listing", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Remove only the owned listing");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Remove only the owned listing");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the unchanged original placement collection
+GET {{base}}/api/admin/pages
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the unchanged original placement collection", () => {
+        try {
+            client.assert(response.status === 200 && JSON.stringify(response.body.items) === client.global.get("pages_original_items"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the unchanged original placement collection");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the unchanged original placement collection");
+            throw error;
+        }
+    });
+%}
+

@@ -1,0 +1,94 @@
+{#
+  Base layout of every HTML mail (R-95-52, R-95-53): tables and inline styles with fixed values from design/tokens.email.json,
+  the primary colour from the branding snapshot, no external resource except the logo, no tracking (R-95-56). Leaf
+  templates `<occasion>.<locale>.html.twig` extend it and fill `content`; `preheader` is optional.
+#}
+<!doctype html>
+<html lang="{{ locale }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="supported-color-schemes" content="light dark">
+    <title>{{ branding.siteName }}</title>
+    <style>
+      {% include 'mail/_partials/styles.twig' %}
+    </style>
+  </head>
+  <body
+    class="mail-background"
+    bgcolor="{{ mail.colors.background }}"
+    style="margin:0;padding:0;background:{{ mail.colors.background }};color:{{ mail.colors.on_surface }};-webkit-text-size-adjust:100%"
+  >
+    {% block preheader %}{% endblock %}
+    <table
+      role="presentation"
+      width="100%"
+      border="0"
+      cellpadding="0"
+      cellspacing="0"
+      class="mail-background"
+      style="background:{{ mail.colors.background }}"
+      ><tr
+        ><td align="center" style="padding:24px 12px">
+          <table
+            role="presentation"
+            width="{{ mail.width }}"
+            border="0"
+            cellpadding="0"
+            cellspacing="0"
+            class="mail-frame"
+            bgcolor="{{ mail.colors.surface_container_lowest }}"
+            style="width:100%;max-width:{{ mail.width }}px;table-layout:fixed;background:{{ mail.colors.surface_container_lowest }};border:1px solid {{ mail.colors.outline_variant }};border-radius:{{ mail.radius }}px"
+          >
+            {% include 'mail/_partials/header.html.twig' %}
+            <tr
+              ><td
+                class="mail-content"
+                bgcolor="{{ mail.colors.surface_container_lowest }}"
+                style="padding:16px 32px 32px;background:{{ mail.colors.surface_container_lowest }};font-family:{{ mail.fontFamily }};font-size:16px;line-height:26px;color:{{ mail.colors.on_surface }};overflow-wrap:anywhere;word-break:break-word"
+              >
+                {% set body -%}
+                {%- block content %}{% endblock -%}
+                {%- endset %}
+                {% block heading -%}
+                  {%- if not (body matches '/<h1\\b/i') and heading is not empty -%}
+                    {%- include 'mail/_partials/heading.html.twig' with {text: heading} -%}
+                  {%- endif -%}
+                {%- endblock %}
+                {% block salutation -%}
+                  {%- include 'mail/_partials/salutation.html.twig' -%}
+                {%- endblock %}
+                {{ body }}
+                {% if signature is not empty -%}
+                  <p style="white-space:pre-line;margin:24px 0 0">{{ signature }}</p>
+                {%- endif %}
+                {% if replyNotice is not null -%}
+                  <div style="margin:24px 0 0">
+                    {%- include 'mail/_partials/note.html.twig' with {text: replyNotice} -%}
+                  </div>
+                {%- endif %}
+              </td></tr
+            >
+            {% set footerIntro -%}
+            {%- block footerIntro %}{% endblock -%}
+            {%- endset %}
+            {# The unsubscribe line (R-30-03) is rendered here, not in the footer partial a build-out may override. #}
+            {% if footerIntro|trim is not empty -%}
+              <tr
+                ><td
+                  class="mail-footer"
+                  bgcolor="{{ mail.colors.surface }}"
+                  style="padding:24px 32px 16px;background:{{ mail.colors.surface }};font-family:{{ mail.fontFamily }};font-size:14px;line-height:22px;color:{{ mail.colors.on_surface_variant }}"
+                >
+                  {{- footerIntro -}}
+                </td></tr
+              >
+            {%- endif %}
+            {% include 'mail/_partials/footer.html.twig' %}
+          </table>
+        </td></tr
+      ></table
+    >
+  </body>
+</html>

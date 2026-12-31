@@ -1,0 +1,175 @@
+[
+  {
+    "id": "draft",
+    "name": "Demo: Studio ideas",
+    "status": "draft",
+    "content": {
+      "de": {
+        "subject": "Ideen aus dem Studio",
+        "preheader": "Ein fiktiver Einblick in unsere Ideensammlung",
+        "body": "## Ideen für das Web\n\nWir sammeln Ideen für zugängliche Websites und teilen erste Entwürfe.\n\n[Newsletter abbestellen]({{unsubscribeUrl}})"
+      },
+      "en": {
+        "subject": "Ideas from the studio",
+        "preheader": "A fictional look at our collection of ideas",
+        "body": "## Ideas for the web\n\nWe collect ideas for accessible websites and share our first sketches.\n\n[Unsubscribe]({{unsubscribeUrl}})"
+      },
+      "pl": {
+        "subject": "Pomysły z pracowni",
+        "preheader": "Fikcyjny przegląd naszego zbioru pomysłów",
+        "body": "## Pomysły na strony\n\nZbieramy pomysły na dostępne strony i dzielimy się pierwszymi szkicami.\n\n[Rezygnacja z subskrypcji]({{unsubscribeUrl}})"
+      },
+      "fr": {
+        "subject": "Des idées du studio",
+        "preheader": "Un aperçu fictif de notre collection d’idées",
+        "body": "## Des idées pour le web\n\nNous rassemblons des idées de sites accessibles et partageons nos premières esquisses.\n\n[Se désabonner]({{unsubscribeUrl}})"
+      },
+      "es": {
+        "subject": "Ideas del estudio",
+        "preheader": "Una mirada ficticia a nuestra colección de ideas",
+        "body": "## Ideas para la web\n\nRecopilamos ideas para sitios accesibles y compartimos nuestros primeros bocetos.\n\n[Cancelar la suscripción]({{unsubscribeUrl}})"
+      },
+      "nl": {
+        "subject": "Ideeën uit de studio",
+        "preheader": "Een fictief kijkje in onze verzameling ideeën",
+        "body": "## Ideeën voor het web\n\nWe verzamelen ideeën voor toegankelijke websites en delen onze eerste schetsen.\n\n[Afmelden]({{unsubscribeUrl}})"
+      },
+      "it": {
+        "subject": "Idee dallo studio",
+        "preheader": "Uno sguardo immaginario alla nostra raccolta di idee",
+        "body": "## Idee per il web\n\nRaccogliamo idee per siti accessibili e condividiamo i nostri primi schizzi.\n\n[Annullare l’iscrizione]({{unsubscribeUrl}})"
+      }
+    }
+  },
+  {
+    "id": "scheduled",
+    "name": "Demo: Next studio update",
+    "status": "scheduled",
+    "content": {
+      "de": {
+        "subject": "Unser nächster Studio-Rückblick",
+        "preheader": "Ein Ausblick auf unseren nächsten fiktiven Workshop",
+        "body": "## Was wir als Nächstes planen\n\nIm nächsten Workshop erproben wir klare Navigation und leicht verständliche Formulare.\n\n[Newsletter abbestellen]({{unsubscribeUrl}})"
+      },
+      "en": {
+        "subject": "Our next studio update",
+        "preheader": "A preview of our next fictional workshop",
+        "body": "## What we are planning next\n\nIn our next workshop we will explore clear navigation and easy-to-understand forms.\n\n[Unsubscribe]({{unsubscribeUrl}})"
+      },
+      "pl": {
+        "subject": "Kolejne spotkanie w pracowni",
+        "preheader": "Zapowiedź naszych następnych fikcyjnych warsztatów",
+        "body": "## Co planujemy dalej\n\nNa kolejnych warsztatach sprawdzimy czytelną nawigację i zrozumiałe formularze.\n\n[Rezygnacja z subskrypcji]({{unsubscribeUrl}})"
+      },
+      "fr": {
+        "subject": "Le prochain rendez-vous du studio",
+        "preheader": "Un aperçu de notre prochain atelier fictif",
+        "body": "## Nos prochains projets\n\nLors du prochain atelier, nous explorerons une navigation claire et des formulaires faciles à comprendre.\n\n[Se désabonner]({{unsubscribeUrl}})"
+      },
+      "es": {
+        "subject": "La próxima cita del estudio",
+        "preheader": "Un avance de nuestro próximo taller ficticio",
+        "body": "## Nuestros próximos planes\n\nEn el próximo taller exploraremos una navegación clara y formularios fáciles de entender.\n\n[Cancelar la suscripción]({{unsubscribeUrl}})"
+      },
+      "nl": {
+        "subject": "De volgende bijeenkomst in de studio",
+        "preheader": "Een vooruitblik op onze volgende fictieve workshop",
+        "body": "## Onze volgende plannen\n\nIn de volgende workshop onderzoeken we duidelijke navigatie en begrijpelijke formulieren.\n\n[Afmelden]({{unsubscribeUrl}})"
+      },
+      "it": {
+        "subject": "Il prossimo incontro dello studio",
+        "preheader": "Un’anteprima del nostro prossimo laboratorio immaginario",
+        "body": "## I nostri prossimi progetti\n\nNel prossimo laboratorio esploreremo una navigazione chiara e moduli facili da capire.\n\n[Annullare l’iscrizione]({{unsubscribeUrl}})"
+      }
+    }
+  },
+  {
+    "id": "sent",
+    "name": "Demo: Autumn studio review",
+    "status": "sent",
+    "content": {
+      "de": {
+        "subject": "Unser Herbst im Rückblick",
+        "preheader": "Drei Erkenntnisse aus einem fiktiven Projekt-Herbst",
+        "body": "## Ein Herbst voller Erfahrungen\n\nWir blicken auf gemeinsame Workshops, neue Prototypen und verständlichere Inhalte zurück.\n\n[Newsletter abbestellen]({{unsubscribeUrl}})"
+      },
+      "en": {
+        "subject": "Our autumn in review",
+        "preheader": "Three lessons from a fictional autumn of projects",
+        "body": "## An autumn of discoveries\n\nWe look back at collaborative workshops, new prototypes and clearer content.\n\n[Unsubscribe]({{unsubscribeUrl}})"
+      },
+      "pl": {
+        "subject": "Nasza jesień w podsumowaniu",
+        "preheader": "Trzy wnioski z fikcyjnych jesiennych projektów",
+        "body": "## Jesień pełna doświadczeń\n\nWracamy do wspólnych warsztatów, nowych prototypów i bardziej zrozumiałych treści.\n\n[Rezygnacja z subskrypcji]({{unsubscribeUrl}})"
+      },
+      "fr": {
+        "subject": "Notre automne en rétrospective",
+        "preheader": "Trois enseignements tirés de projets fictifs cet automne",
+        "body": "## Un automne riche en découvertes\n\nNous revenons sur nos ateliers collaboratifs, nos nouveaux prototypes et des contenus plus clairs.\n\n[Se désabonner]({{unsubscribeUrl}})"
+      },
+      "es": {
+        "subject": "Nuestro otoño en retrospectiva",
+        "preheader": "Tres aprendizajes de proyectos ficticios de otoño",
+        "body": "## Un otoño de descubrimientos\n\nRepasamos los talleres colaborativos, los nuevos prototipos y los contenidos más claros.\n\n[Cancelar la suscripción]({{unsubscribeUrl}})"
+      },
+      "nl": {
+        "subject": "Onze herfst in vogelvlucht",
+        "preheader": "Drie lessen uit fictieve herfstprojecten",
+        "body": "## Een herfst vol ontdekkingen\n\nWe kijken terug op gezamenlijke workshops, nieuwe prototypes en duidelijkere inhoud.\n\n[Afmelden]({{unsubscribeUrl}})"
+      },
+      "it": {
+        "subject": "Il nostro autunno in rassegna",
+        "preheader": "Tre lezioni dai progetti immaginari di questo autunno",
+        "body": "## Un autunno di scoperte\n\nRipercorriamo i laboratori collaborativi, i nuovi prototipi e i contenuti più chiari.\n\n[Annullare l’iscrizione]({{unsubscribeUrl}})"
+      }
+    }
+  },
+  {
+    "id": "partial",
+    "name": "Demo: Studio review with delivery failures",
+    "status": "sent",
+    "content": {
+      "de": {
+        "subject": "Ein zugänglicher Start für die Bibliothek",
+        "preheader": "Ein fiktiver Projektabschluss mit praktischer Checkliste",
+        "body": "## Die Bibliothek geht online\n\nUnser Bibliotheksprojekt zeigt, wie Tastaturbedienung, klare Texte und sorgfältige Tests zusammenspielen.\n\n[Newsletter abbestellen]({{unsubscribeUrl}})"
+      },
+      "en": {
+        "subject": "An accessible launch for the library",
+        "preheader": "A fictional project wrap-up with a practical checklist",
+        "body": "## The library goes online\n\nOur library project brings together keyboard navigation, clear text and careful testing.\n\n[Unsubscribe]({{unsubscribeUrl}})"
+      },
+      "pl": {
+        "subject": "Dostępny start strony biblioteki",
+        "preheader": "Fikcyjne podsumowanie projektu z praktyczną listą kontrolną",
+        "body": "## Biblioteka wchodzi do sieci\n\nProjekt biblioteki łączy obsługę klawiaturą, jasne teksty i dokładne testy.\n\n[Rezygnacja z subskrypcji]({{unsubscribeUrl}})"
+      },
+      "fr": {
+        "subject": "Un lancement accessible pour la bibliothèque",
+        "preheader": "Le bilan d’un projet fictif avec une liste de contrôle pratique",
+        "body": "## La bibliothèque arrive en ligne\n\nNotre projet de bibliothèque associe navigation au clavier, textes clairs et tests approfondis.\n\n[Se désabonner]({{unsubscribeUrl}})"
+      },
+      "es": {
+        "subject": "Un lanzamiento accesible para la biblioteca",
+        "preheader": "El cierre de un proyecto ficticio con una lista práctica",
+        "body": "## La biblioteca llega a la web\n\nNuestro proyecto de biblioteca combina navegación con teclado, textos claros y pruebas cuidadosas.\n\n[Cancelar la suscripción]({{unsubscribeUrl}})"
+      },
+      "nl": {
+        "subject": "Een toegankelijke start voor de bibliotheek",
+        "preheader": "De afronding van een fictief project met een praktische checklist",
+        "body": "## De bibliotheek gaat online\n\nOns bibliotheekproject combineert toetsenbordbediening, heldere teksten en zorgvuldig testen.\n\n[Afmelden]({{unsubscribeUrl}})"
+      },
+      "it": {
+        "subject": "Un debutto accessibile per la biblioteca",
+        "preheader": "Il bilancio di un progetto immaginario con una lista pratica",
+        "body": "## La biblioteca arriva online\n\nIl nostro progetto per la biblioteca unisce navigazione da tastiera, testi chiari e test accurati.\n\n[Annullare l’iscrizione]({{unsubscribeUrl}})"
+      }
+    },
+    "deliveries": [
+      "accepted",
+      "failed",
+      "bounced"
+    ]
+  }
+]

@@ -1,0 +1,82 @@
+<section class="view" hidden="" id="view-focus">
+  <!-- Operational entry: bounded summary, queried records, selected evidence. -->
+  <div class="entry-status-grid" aria-label="Operational summary">
+    <article class="panel entry-status">
+      <h2>Active release</h2>
+      <strong id="entry-sprint">Loading…</strong>
+      <p id="entry-sprint-detail" class="muted"></p>
+      <button class="text-button" data-go="releases">Milestone evidence ↗</button>
+    </article>
+    <article class="panel entry-status">
+      <h2>Release goal</h2>
+      <strong id="entry-release">Loading…</strong>
+      <p id="entry-release-detail" class="muted"></p>
+      <button class="text-button" data-go="releases">Release evidence ↗</button>
+    </article>
+    <article class="panel entry-status">
+      <h2>Open work</h2>
+      <strong id="entry-open-pulls">Loading…</strong>
+      <p class="muted">
+        Collected open pull requests; completion is separate from release
+        acceptance.
+      </p>
+      <button class="text-button" data-go="evidence">All evidence ↗</button>
+    </article>
+    <article class="panel entry-status">
+      <h2>Needs attention</h2>
+      <strong id="entry-attention-count">Loading…</strong>
+      <p class="muted">Source, PR and decision notices.</p>
+      <button class="text-button" data-go="guardrails">
+        Decisions and guardrails ↗
+      </button>
+    </article>
+  </div>
+  <div class="entry-grid">
+    <article class="panel entry-signals" aria-labelledby="entry-signals-title">
+      <div class="section-top">
+        <div>
+          <h2 id="entry-signals-title">Signal stream</h2>
+          <p>
+            Search all collected signals. New results wait for your explicit
+            update.
+          </p>
+        </div>
+        <button class="text-button" data-go="activity">Log history ↗</button>
+      </div>
+      <div class="query-list" id="entry-signals"></div>
+    </article>
+    <div class="entry-side">
+      <article class="panel" aria-labelledby="entry-attention-title">
+        <div class="section-top">
+          <div>
+            <h2 id="entry-attention-title">Needs attention</h2>
+            <p id="entry-attention-detail">Waiting for source evidence…</p>
+          </div>
+        </div>
+        <ul class="entry-attention-list" id="entry-attention"></ul>
+        <p class="entry-retention muted" id="entry-retention"></p>
+      </article>
+      <article class="panel">
+        <details class="entry-work" id="entry-work-details">
+          <summary>
+            Work in progress <span class="muted" id="entry-work-count"></span>
+          </summary>
+          <p class="entry-work-intro muted">
+            Open by default. Search, filter and page without loading the whole
+            PR list.
+          </p>
+          <div class="query-list" id="entry-pulls"></div>
+        </details>
+      </article>
+      <article class="panel">
+        <details class="entry-local">
+          <summary>Checkout and source details</summary>
+          <dl class="data-list" id="entry-local"></dl>
+          <button class="text-button" data-go="machine">
+            All source diagnostics ↗
+          </button>
+        </details>
+      </article>
+    </div>
+  </div>
+</section>

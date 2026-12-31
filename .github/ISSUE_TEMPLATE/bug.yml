@@ -1,0 +1,41 @@
+name: Something does not work
+description: A fault in the website, the admin area, the API or the scripts
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Is it a security problem? Then use the private form under Security instead.
+        Please remove passwords, tokens, mail addresses and data of real people from everything you paste.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The tag of the release, or the output of `git describe --tags`.
+      placeholder: v3.12.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: The steps from the start, so that somebody else can repeat them.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Your system
+      description: Operating system, version of Docker, database (MariaDB, PostgreSQL or SQLite), browser if it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or log
+      render: text

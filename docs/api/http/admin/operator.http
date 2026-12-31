@@ -1,0 +1,117 @@
+# Controlled operator mutation: capture, change one field, GET, restore, GET. Requires valid stored data.
+# Run the whole [write] chain; do not run an isolated mutation on a shared stack.
+
+### [write] Capture original operator
+GET {{base}}/api/admin/operator
+Accept: application/json
+
+> {%
+    client.test("[write] operator original is readable", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] operator original is readable");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] operator original is readable");
+            throw error;
+        }
+    });
+    const body = response.body;
+    client.global.set("operator_original", JSON.stringify(body));
+    body.legalName = body.legalName === "QA HTTP operator" ? "QA HTTP alternate" : "QA HTTP operator";
+    client.global.set("operator_changed", JSON.stringify(body));
+%}
+
+### [write] Save controlled operator change
+PUT {{base}}/api/admin/operator
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{{operator_changed}}
+
+> {%
+    client.test("[write] operator save returns exactly 200 with the changed field", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(response.body.legalName) === JSON.stringify(JSON.parse(client.global.get("operator_changed")).legalName), "changed field");
+            client.log("HTTP-CHECK PASS [write] operator save returns exactly 200 with the changed field");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] operator save returns exactly 200 with the changed field");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted operator change
+GET {{base}}/api/admin/operator
+Accept: application/json
+
+> {%
+    client.test("[write] operator GET proves the controlled change persisted", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(response.body.legalName) === JSON.stringify(JSON.parse(client.global.get("operator_changed")).legalName), "persisted field");
+            client.log("HTTP-CHECK PASS [write] operator GET proves the controlled change persisted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] operator GET proves the controlled change persisted");
+            throw error;
+        }
+    });
+%}
+
+### [write] Restore original operator
+PUT {{base}}/api/admin/operator
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{{operator_original}}
+
+> {%
+    client.test("[write] operator restore returns exactly 200", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] operator restore returns exactly 200");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] operator restore returns exactly 200");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read restored operator
+GET {{base}}/api/admin/operator
+Accept: application/json
+
+> {%
+    client.test("[write] operator GET proves the original field is restored", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(response.body.legalName) === JSON.stringify(JSON.parse(client.global.get("operator_original")).legalName), "restored field");
+            client.log("HTTP-CHECK PASS [write] operator GET proves the original field is restored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] operator GET proves the original field is restored");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Not an object
+PUT {{base}}/api/admin/operator
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+[]
+
+> {%
+    client.test("[negative] operator rejects the malformed body", () => {
+        try {
+            client.assert(response.status === 400 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] operator rejects the malformed body");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] operator rejects the malformed body");
+            throw error;
+        }
+    });
+%}

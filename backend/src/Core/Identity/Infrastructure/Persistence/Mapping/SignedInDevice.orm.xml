@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+ <entity name="App\Core\Identity\Domain\SignedInDevice" table="remember_device">
+  <indexes><index name="idx_device_user" columns="user_id,expires_at"/></indexes>
+  <unique-constraints><unique-constraint name="uniq_device_series" columns="series"/></unique-constraints>
+  <id name="id" type="string" length="36"/>
+  <field name="userId" type="string" column="user_id" length="36"/>
+  <field name="label" type="string" length="80"/>
+  <field name="entry" type="string" length="7"><options><option name="default">admin</option></options></field>
+  <field name="createdAt" type="integer" column="created_at"/>
+  <field name="lastUsedAt" type="integer" column="last_used_at"/>
+  <field name="expiresAt" type="integer" column="expires_at"/>
+  <field name="securityVersion" type="integer" column="security_version"/>
+  <field name="series" type="string" length="88" nullable="true"/>
+  <field name="validatorHash" type="string" column="validator_hash" length="129" nullable="true"/>
+  <field name="tokenUsedAt" type="integer" column="token_used_at" nullable="true"/>
+  <field name="previousValidatorHash" type="string" column="previous_validator_hash" length="129" nullable="true"/>
+  <field name="rememberUntil" type="integer" column="remember_until" nullable="true"/>
+ </entity>
+</doctrine-mapping>

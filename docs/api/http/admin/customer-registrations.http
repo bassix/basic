@@ -1,0 +1,81 @@
+# Registrations nobody has confirmed yet, in the administration (module `customer_account`, plan 31, section 6.3). In the
+# stock starter the paths do not exist. Where the module is available, staff with `customers.read` list them
+# (`status`, `q`, `sort`, `direction`, `page`, `size`; `sort=created` goes by `pendingSince`, the date the list shows).
+# `customers.delete` with a fresh password moves one to the trash, restores it or deletes it for good; `version` is the
+# one of the list.
+
+### [negative] GET customer registrations stays hidden or absent
+GET {{base}}/api/admin/customer-registrations?status=pending
+Accept: application/json
+
+> {%
+    client.test("[negative] GET customer registrations stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] GET customer registrations stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] GET customer registrations stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer registration trash stays hidden or absent
+POST {{base}}/api/admin/customer-registrations/00000000-0000-7000-8000-000000000066/trash
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1}
+
+> {%
+    client.test("[negative] POST customer registration trash stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer registration trash stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer registration trash stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer registration restore stays hidden or absent
+POST {{base}}/api/admin/customer-registrations/00000000-0000-7000-8000-000000000066/restore
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":2}
+
+> {%
+    client.test("[negative] POST customer registration restore stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer registration restore stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer registration restore stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] DELETE customer registration stays hidden or absent
+DELETE {{base}}/api/admin/customer-registrations/00000000-0000-7000-8000-000000000066
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":2}
+
+> {%
+    client.test("[negative] DELETE customer registration stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] DELETE customer registration stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] DELETE customer registration stays hidden or absent");
+            throw error;
+        }
+    });
+%}

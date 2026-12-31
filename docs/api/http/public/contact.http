@@ -1,0 +1,110 @@
+# POST /api/contact: the contact form. A form younger than 3 seconds is dropped quietly, so the step waits. Creates one request and mails.
+# Every run has its own address; admin/contact-requests.http finds exactly this request.
+# The default policy needs no acknowledgement field; legacy consent is accepted and ignored.
+# Sign in first: the write read-back uses the admin contact request list.
+
+### [smoke] Fresh form token for the form "contact"
+GET {{base}}/api/forms/token?form=contact
+Accept: application/json
+
+> {%
+    client.test("[smoke] a form token is issued", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] a form token is issued");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] a form token is issued");
+            throw error;
+        }
+    });
+    for (const key of ["ts0", "ts", "nonce", "sig"]) client.global.set(key, String(response.body[key]));
+    client.global.set("contact_email", "qa-http-" + Date.now() + "@example.org");
+%}
+
+### [write] Send a request
+< {%
+    const end = Date.now() + 4000;
+    while (Date.now() < end) {}
+%}
+POST {{base}}/api/contact
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "name": "QA Collection",
+  "email": "{{contact_email}}",
+  "subject": "HTTP collection check",
+  "message": "This request comes from the HTTP collection in docs/api/http.",
+  "locale": "en",
+  "hp": "",
+  "ts0": {{ts0}},
+  "ts": {{ts}},
+  "nonce": "{{nonce}}",
+  "sig": "{{sig}}"
+}
+
+> {%
+    client.test("[write] the request is accepted", () => {
+        try {
+            client.assert(response.status === 202, String(response.status));
+            client.log("HTTP-CHECK PASS [write] the request is accepted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the request is accepted");
+            throw error;
+        }
+    });
+%}
+
+
+### [write] Read persisted contact request
+GET {{base}}/api/admin/contact-requests?status=new&page=1&limit=50
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the contact request was stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.email === client.global.get("contact_email") && item.message === "This request comes from the HTTP collection in docs/api/http."), String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the contact request was stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the contact request was stored");
+            throw error;
+        }
+    });
+%}
+
+
+### [negative] Without a message
+< {%
+    const end = Date.now() + 4000;
+    while (Date.now() < end) {}
+%}
+POST {{base}}/api/contact
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "name": "QA Collection",
+  "email": "{{contact_email}}",
+  "consent": false,
+  "locale": "en",
+  "hp": "",
+  "ts0": {{ts0}},
+  "ts": {{ts}},
+  "nonce": "{{nonce}}",
+  "sig": "{{sig}}"
+}
+
+> {%
+    client.test("[negative] missing message is exactly 422 validation", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "validation" && response.body.violations.some(v => v.field === "message" && v.code === "required"), String(response.status));
+            client.log("HTTP-CHECK PASS [negative] missing message is exactly 422 validation");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] missing message is exactly 422 validation");
+            throw error;
+        }
+    });
+%}
+

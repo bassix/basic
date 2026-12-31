@@ -1,0 +1,18 @@
+# GET /api/admin/legal/revisions/{id}/preview: the draft rendered like the public page. Run legal-drafts.http first.
+# Needs a signed-in session of a profile with the named right (Editorial or Admin): run auth/login.http first, the HTTP client keeps the cookie.
+
+### [smoke] The draft is rendered
+GET {{base}}/api/admin/legal/revisions/{{legal_draft_id}}/preview
+Accept: application/json
+
+> {%
+    client.test("[smoke] the preview is rendered", () => {
+        try {
+            client.assert(response.status === 200 && response.body.slug === "privacy" && response.body.bodyHtml.indexOf("<script") === -1, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the preview is rendered");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the preview is rendered");
+            throw error;
+        }
+    });
+%}

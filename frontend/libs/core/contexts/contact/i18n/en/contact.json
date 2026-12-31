@@ -1,0 +1,17 @@
+{
+  "page": {
+    "title": "Contact",
+    "description": "Write to us: the form sends your message by e-mail to the operator, who replies to the address you give.",
+    "intro": "Have a question or something on your mind? Write to us – we reply by e-mail.",
+    "details": "Other contact options",
+    "write": "Write to us",
+    "mail": "Your message is sent by e-mail to the operator. The address you give is used only for the reply."
+  },
+  "summary": {
+    "title": "Your request",
+    "site": "Website",
+    "sentAt": "Sent on",
+    "print": "Print",
+    "subject": "Subject"
+  }
+}

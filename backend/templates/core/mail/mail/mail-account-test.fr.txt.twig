@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Test du compte de messagerie – {{ branding.siteName }}{% endblock %}
+{% block content %}Ceci est un message de test envoyé depuis le compte de messagerie configuré.
+
+{{ branding.siteName }}
+{% endblock %}

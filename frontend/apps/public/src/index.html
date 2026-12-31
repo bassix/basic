@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Establish layers before Angular critical CSS inlining can reorder stylesheet rules. -->
+    <style nonce="__CSP_NONCE__">
+      @layer theme, base, components, utilities;
+    </style>
+    <meta charset="utf-8" />
+    <script nonce="__CSP_NONCE__" src="/early-forms.js"></script>
+    <meta name="color-scheme" content="light dark" />
+    <!--
+      Appearance before the first paint (R-93-06): the remembered choices (cookies bx_scheme: light, dark or system, and
+      bx_theme: the colour theme) win, otherwise the system setting decides the scheme. Sets data-scheme, color-scheme and
+      data-theme on the root element synchronously, before any style is applied, so there is no flash of the wrong
+      appearance. The server already writes the attributes from the cookies of the request; the script covers the visit
+      with the system choice and a client side render. Values are checked against the allowed lists, an invalid cookie is
+      ignored (scheme: system; theme: the attribute that the server wrote). Content security policy (R-95-33): every inline
+      and external script and style carries nonce="__CSP_NONCE__"; the SSR server (server/csp.ts) replaces the placeholder
+      with a fresh value per request and names the same value in the header. No inline handler, no unsafe-inline.
+    -->
+    <script nonce="__CSP_NONCE__">
+      (function () {
+        function read(name, allowed) {
+          var found = new RegExp('(?:^|;\\s*)' + name + '=([a-z]+)(?:;|$)').exec(document.cookie);
+
+          return found && allowed.indexOf(found[1]) !== -1 ? found[1] : null;
+        }
+
+        try {
+          var choice = read('bx_scheme', ['light', 'dark', 'system']) || 'system';
+          var theme = read('bx_theme', ['basic', 'indigo', 'terracotta', 'sunset']);
+          var root = document.documentElement;
+          // a site pinned to one scheme (provideTheme with a scheme) marks the root on the server; the pin wins over
+          // the cookie and the system setting
+          var pinned = root.getAttribute('data-scheme-pinned');
+          var dark = pinned
+            ? pinned === 'dark'
+            : choice === 'system'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+              : choice === 'dark';
+
+          root.setAttribute('data-scheme', dark ? 'dark' : 'light');
+          root.style.setProperty('color-scheme', dark ? 'dark' : 'light');
+
+          if (theme) {
+            root.setAttribute('data-theme', theme);
+          }
+        } catch (error) {}
+
+        // The visitor's remembered list/grid choice of the Blog and News listings (key bx_listing_view), so the
+        // layout is right at first paint; blocked storage or an unknown value changes nothing.
+        try {
+          var view = window.localStorage.getItem('bx_listing_view');
+
+          if (view === 'list' || view === 'grid') {
+            document.documentElement.setAttribute('data-listing', view);
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <title>basic</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- brand:fonts:begin -->
+    <link
+      rel="preload"
+      href="/fonts/jost/Jost-latin-wght.woff2?v=2f3e73bb"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!--
+      Text face: Jost (SIL OFL 1.1), the brand typeface, a Futura-style geometric sans. One file holds Latin and Latin
+      Extended, so no unicode-range is needed. Declared here, not in the stylesheet, so the face and its size-adjusted
+      fallback exist at first paint (docs/fonts.md). Fallback: Arial with Jost's metrics (size-adjust is the
+      frequency-weighted lowercase advance width of Jost relative to Arial; overrides are Jost's ascent 1070 and
+      descent 375 per 1000 units divided by size-adjust, no line gap).
+    -->
+    <style nonce="__CSP_NONCE__">
+      @font-face {
+        font-family: 'Jost Variable';
+        font-style: normal;
+        font-display: swap;
+        font-weight: 100 900;
+        src: url('/fonts/jost/Jost-latin-wght.woff2?v=2f3e73bb') format('woff2-variations');
+      }
+
+      @font-face {
+        font-family: 'Jost Fallback';
+        src: local('Arial'), local('Liberation Sans'), local('Arimo');
+        size-adjust: 95.7%;
+        ascent-override: 111.8%;
+        descent-override: 39.2%;
+        line-gap-override: 0%;
+      }
+    </style>
+    <!-- brand:fonts:end -->
+    <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon/favicon-32.png" />
+    <link rel="icon" href="/assets/brand/favicon/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/favicon/favicon-180.png" />
+    <link rel="manifest" href="/assets/brand/favicon/site.webmanifest" />
+  </head>
+  <body>
+    <bx-root ngCspNonce="__CSP_NONCE__"></bx-root>
+  </body>
+</html>

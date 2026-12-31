@@ -1,0 +1,64 @@
+@for (example of examples; track example.kind) {
+  <h3>{{ 'styleguide.motionScenes.kinds.' + example.kind | transloco }}</h3>
+  @for (scheme of schemes; track scheme) {
+    <p>{{ 'styleguide.themes.' + scheme | transloco }}</p>
+    <div class="pair" bxThemeStage="basic" [bxThemeScheme]="scheme">
+      <figure>
+        <figcaption>{{ 'styleguide.motionScenes.running' | transloco }}</figcaption>
+        <bx-motion
+          [control]="example.kind === 'ticker' && control() === 'page' ? 'strip' : control()"
+          [score]="example.score"
+          [label]="'styleguide.motionScenes.kinds.' + example.kind | transloco"
+        >
+          <ng-container *ngTemplateOutlet="art; context: { $implicit: example.kind }" />
+        </bx-motion>
+      </figure>
+      <figure>
+        <figcaption>{{ 'styleguide.motionScenes.still' | transloco }}</figcaption>
+        <div class="still">
+          <ng-container *ngTemplateOutlet="art; context: { $implicit: example.kind }" />
+        </div>
+      </figure>
+    </div>
+  }
+}
+
+<ng-template #art let-kind>
+  @switch (kind) {
+    @case ('ticker') {
+      <div class="ticker" bxMotionPart="ticker">
+        <span>{{ 'styleguide.motionScenes.lineOne' | transloco }}</span>
+        <span>{{ 'styleguide.motionScenes.lineTwo' | transloco }}</span>
+      </div>
+    }
+    @case ('sequence') {
+      <div class="lines">
+        <p bxMotionPart="sequence" bxMotionStep="1">
+          {{ 'styleguide.motionScenes.lineOne' | transloco }}
+        </p>
+        <p bxMotionPart="sequence" bxMotionStep="1">
+          {{ 'styleguide.motionScenes.lineTwo' | transloco }}
+        </p>
+        <p bxMotionPart="sequence" bxMotionStep="2">
+          {{ 'styleguide.motionScenes.lineThree' | transloco }}
+        </p>
+      </div>
+    }
+    @default {
+      <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path bxMotionPath="route" d="M20 50 Q50 10 80 50" class="route" />
+        <g [attr.bxMotionPart]="kind">
+          <circle
+            [attr.cx]="kind === 'travel' ? 20 : 50"
+            [attr.cy]="kind === 'hop' ? 30 : 50"
+            [attr.r]="kind === 'hop' || kind === 'travel' ? 5 : 18"
+            class="shape"
+          />
+          @if (kind === 'rotate' || kind === 'pulse') {
+            <circle cx="50" cy="32" r="5" class="marker" />
+          }
+        </g>
+      </svg>
+    }
+  }
+</ng-template>

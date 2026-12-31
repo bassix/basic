@@ -1,0 +1,7 @@
+{% extends 'mail/base.html.twig' %}
+{% block preheader -%}
+  {%- include 'mail/_partials/preheader.html.twig' with {text: 'Über das Kontaktformular ist eine neue Anfrage eingegangen.'} -%}
+{%- endblock %}
+{% block content -%}
+  {%- include 'mail/_partials/contact-operator.html.twig' with {labels: {intro: 'Über das Kontaktformular ist eine neue Anfrage eingegangen.', name: 'Name', email: 'E-Mail', subject: 'Betreff', message: 'Nachricht', noSubject: '(kein Betreff)', attachments: 'Anhänge', reply: 'Antworten Sie auf diese E-Mail, um der Person direkt zu schreiben.'}} -%}
+{%- endblock %}

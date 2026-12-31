@@ -1,0 +1,105 @@
+<ng-template #page>
+  <div class="column">
+    <div class="content">
+      <div class="page-header">
+        <div class="page-title">
+          @if (embedded()) {
+            <h4 class="heading">{{ heading() }}</h4>
+          } @else {
+            <h1 class="heading" [class.list-heading]="listPage()" tabindex="-1">{{ heading() }}</h1>
+          }
+          <ng-content select="[pageHelp]" />
+          @if (status(); as badge) {
+            <bx-badge wrap [tone]="badge.tone">{{ badge.label }}</bx-badge>
+          }
+          @if (meta(); as line) {
+            <span class="meta">{{ line }}</span>
+          }
+        </div>
+        @if (pageActions(); as tools) {
+          <div class="page-actions"><ng-container *ngTemplateOutlet="tools" /></div>
+        }
+      </div>
+      <ng-content />
+    </div>
+  </div>
+</ng-template>
+
+@if (!embedded()) {
+  <bx-skip-link />
+}
+<div
+  #layout
+  class="layout"
+  [attr.data-collapsed]="collapsed() ? '' : null"
+  [attr.data-embedded]="embedded() ? '' : null"
+>
+  <aside class="sidebar" [id]="uid + '-sidebar'">
+    <div class="brand"><ng-content select="[brand]" /></div>
+    <div class="brand-rail"><ng-content select="[brandRail]" /></div>
+    <bx-admin-nav
+      place="sidebar"
+      [navigation]="navigation()"
+      [open]="openIds()"
+      [rail]="rail()"
+      (toggled)="toggleFolder($event)"
+      (orphaned)="focusMenu()"
+    />
+    <button
+      type="button"
+      class="sidebar-toggle"
+      [attr.aria-label]="'adminLayout.sidebar' | transloco"
+      [attr.aria-expanded]="!collapsed()"
+      [attr.aria-controls]="uid + '-sidebar'"
+      (click)="toggle()"
+    >
+      <bx-icon [name]="collapsed() ? 'left_panel_open' : 'left_panel_close'" />
+    </button>
+  </aside>
+  <div class="page" [attr.data-mode]="mode()">
+    <header #header class="header">
+      <div class="header-row">
+        <button
+          type="button"
+          class="menu"
+          aria-haspopup="dialog"
+          [attr.aria-label]="'adminLayout.menuOpen' | transloco"
+          [attr.aria-expanded]="drawer()"
+          (click)="drawer.set(true)"
+        >
+          <bx-icon name="menu" />
+        </button>
+        <span class="phone-title" aria-current="page">{{ heading() }}</span>
+        <bx-breadcrumbs
+          parentsOnly
+          class="breadcrumbs"
+          compact
+          [label]="'adminLayout.breadcrumb' | transloco"
+          [items]="breadcrumbs()"
+        />
+        <div class="actions">
+          <ng-content select="[actions]" />
+        </div>
+      </div>
+    </header>
+    @if (embedded()) {
+      <div class="main"><ng-container *ngTemplateOutlet="page" /></div>
+    } @else {
+      <main id="main" class="main"><ng-container *ngTemplateOutlet="page" /></main>
+    }
+  </div>
+</div>
+<bx-dialog
+  placement="start"
+  [heading]="'adminLayout.navLabel' | transloco"
+  [(open)]="drawer"
+  (closed)="drawerClosed()"
+>
+  <div dialog-brand><ng-content select="[drawerBrand]" /></div>
+  <bx-admin-nav
+    place="drawer"
+    [navigation]="navigation()"
+    [open]="openIds()"
+    (toggled)="toggleFolder($event)"
+  />
+</bx-dialog>

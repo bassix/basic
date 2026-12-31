@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "team",
+  "prompt": "relaxed group portrait of five German colleagues of Central European appearance at a small web agency in a Rhineland town, in a sunlit loft office, all facing the camera and smiling, well-groomed, stylish modern business-casual office wear, friendly and confident: a woman in her forties with styled auburn hair, a man in his thirties with short dark blond hair and a tidy beard, a woman in her twenties with a styled brunette bob and natural make-up, a man in his fifties with grey hair and glasses, and a woman in her thirties with elegant blonde hair; flattering soft light, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 3398116048,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Das Studioteam",
+      "en": "The studio team",
+      "fr": "L’équipe du studio",
+      "es": "El equipo del estudio",
+      "it": "Il team dello studio",
+      "nl": "Het studioteam",
+      "pl": "Zespół studia"
+    },
+    "alt": {
+      "de": "Fünf Kolleginnen und Kollegen stehen lächelnd in einem hellen Loftbüro.",
+      "en": "Five colleagues smile in a bright loft office.",
+      "fr": "Cinq collègues sourient dans un bureau lumineux aménagé dans un loft.",
+      "es": "Cinco compañeros sonríen en una oficina luminosa de estilo loft.",
+      "it": "Cinque colleghi sorridono in un luminoso ufficio in stile loft.",
+      "nl": "Vijf collega’s glimlachen in een licht loftkantoor.",
+      "pl": "Pięć osób z zespołu uśmiecha się w jasnym biurze w stylu loftowym."
+    },
+    "caption": {
+      "de": "Das Team der fiktiven Webagentur aus Dormagen.",
+      "en": "The team of the fictional web agency from Dormagen.",
+      "fr": "L’équipe de l’agence web fictive de Dormagen.",
+      "es": "El equipo de la agencia web ficticia de Dormagen.",
+      "it": "Il team dell’agenzia web immaginaria di Dormagen.",
+      "nl": "Het team van het fictieve webbureau uit Dormagen.",
+      "pl": "Zespół fikcyjnej agencji internetowej z Dormagen."
+    }
+  }
+}

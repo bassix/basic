@@ -1,0 +1,75 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .group {
+    @apply min-w-0;
+  }
+
+  .choices {
+    @apply flex min-w-0 flex-col;
+  }
+
+  .legend {
+    @apply mb-1 text-label text-on-surface;
+  }
+
+  .marker {
+    @apply ml-1 text-error;
+  }
+
+  .row {
+    @apply flex min-h-10 min-w-0 max-w-full cursor-pointer items-center gap-3 rounded-sm px-2 text-body-1 text-on-surface transition-colors duration-150 ease-standard motion-reduce:transition-none;
+
+    &:hover:has(.control:not(:disabled)) {
+      @apply bg-surface-variant text-on-surface-variant;
+    }
+
+    &:has(.control:disabled) {
+      @apply cursor-not-allowed opacity-50;
+    }
+  }
+
+  .text {
+    @apply min-w-0 wrap-anywhere;
+  }
+
+  .control {
+    @apply size-5 shrink-0 cursor-pointer rounded-full accent-primary;
+
+    &:disabled {
+      @apply cursor-not-allowed;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .group[aria-invalid='true'] .control {
+    @apply outline-2 outline-offset-2 outline-error;
+
+    &:focus-visible {
+      @apply outline-focus-ring;
+    }
+  }
+}
+
+// states for the style guide, the same look as the real ones
+:host([data-state='hover']) .row {
+  @apply bg-surface-variant text-on-surface-variant;
+}
+
+:host([data-state='focus']) .control:checked {
+  @apply outline-2 outline-offset-2 outline-focus-ring;
+}
+
+:host([data-layout='row']) .choices,
+:host([data-layout='auto'][data-density='compact']) .choices {
+  @apply flex-row flex-wrap gap-x-6;
+}
+
+:host([data-density='comfortable']) .legend {
+  @apply mb-2;
+}

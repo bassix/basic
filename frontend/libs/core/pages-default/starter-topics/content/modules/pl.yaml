@@ -1,0 +1,57 @@
+title: Moduły
+description: 'Jakie funkcje działają w tej witrynie, co wnoszą i jak je włączyć.'
+sections:
+  - heading: Moduły w tej witrynie
+    moduleList: true
+    paragraphs:
+      - 'Lista pokazuje, co teraz działa w tej witrynie. Jeśli obok nazwy jest „Włączony”, funkcja działa. Jeśli odwiedzający korzystają z niej na stronie, prowadzi tam łącze. Jeśli jest „Wyłączony”, administrator może ją włączyć. „Niedostępny” oznacza, że brakuje jeszcze jakiegoś warunku. Lista podaje, którego.'
+      - 'Pięć pozycji działa zawsze. Witryna, panel administracyjny, strony, media i e-mail są podstawą wszystkich pozostałych.'
+  - heading: Sześć modułów do wyboru
+    paragraphs:
+      - 'Blog, kontakt, newsletter i statystyki są w starterze włączone od początku. Listę klientów włączają Państwo wtedy, gdy jest potrzebna. Konta, na które będą się logować klienci, są jeszcze w budowie. Komentarze zespół programistów musi najpierw jednorazowo przygotować.'
+    items:
+      - 'Blog na wpisy z kategoriami, tagami i obrazami'
+      - 'Komentarze pod wpisami, widoczne po Państwa akceptacji'
+      - 'Kontakt z formularzem, zapytaniami, odpowiedziami i notatkami wewnętrznymi'
+      - 'Newsletter z potwierdzanym zapisem, listami i kampaniami'
+      - 'Klienci na jednej liście, osoby prywatne i firmy'
+      - 'Statystyki wizyt, bez plików cookie i bez rozpoznawania osób'
+  - heading: Co wnosi moduł
+    paragraphs:
+      - 'Moduł zawiera wszystko, czego potrzebuje jego funkcja. Newsletter daje czytelnikom formularz zapisu, a zespołowi listy i kampanie. Wysyła wiadomości w tle i dodaje osobną część do polityki prywatności.'
+      - 'Należą do niego także uprawnienia. Redakcja pisze kampanię, ogląda ją w podglądzie i wysyła sobie wiadomość testową. Do wszystkich czytelników może ją potem wysłać tylko administrator.'
+    picture:
+      alt: 'U góry jest moduł Newsletter z jednym przełącznikiem. Pod nim są trzy grupy. Czytelnicy mają formularz zapisu, potwierdzenie i możliwość wypisania się. Zespół ma zarządzanie, uprawnienia i ustawienia. W tle są wysyłka, prywatność oraz eksport i usuwanie danych. Gdy moduł jest wyłączony, formularz i wysyłka nie działają. Dane pozostają i nadal można się wypisać.'
+      caption: 'Newsletter jako przykład. Administrator włącza go lub wyłącza w całości.'
+      labels:
+        newsletter: [Moduł Newsletter, jeden przełącznik dla całości]
+        readers: Dla czytelników
+        form: [Formularz zapisu, na stronie głównej lub kontaktu]
+        mails: [Potwierdzenie, liczy się kliknięcie w e-mailu]
+        leave: [Wypisanie się, przez łącze w każdym wydaniu]
+        team: Dla zespołu
+        manage: [Zarządzanie, 'subskrybenci, listy, kampanie']
+        rights: [Uprawnienia, pisanie i wysyłka osobno]
+        settings: [Ustawienia, wysyłka i formularz]
+        background: W tle
+        sending: [Wysyłka, o zaplanowanej godzinie]
+        privacy: [Prywatność, część polityki prywatności]
+        erase: [Eksport i usuwanie, osobno dla każdej osoby]
+        off:
+          [
+            Po wyłączeniu,
+            'Formularz i wysyłka nie działają. Dane pozostają i nadal można się wypisać.',
+          ]
+  - heading: Włączanie modułu
+    paragraphs:
+      - 'Administratorzy otwierają w panelu stronę Moduły. Każdy moduł dostępny w Państwa instalacji ma tam kartę ze stanem i warunkami. Moduły opcjonalne mają też przełącznik. Zanim coś się zmieni, można przeczytać, co pojawi się w witrynie i w panelu. Moduł włącza się dopiero po potwierdzeniu.'
+      - 'Niektóre moduły opierają się na innych. Komentarze potrzebują bloga. Kontakt i newsletter potrzebują poczty, aby wysyłać wiadomości. Jeśli czegoś jeszcze brakuje, karta wymienia to z nazwy.'
+  - heading: Co się dzieje po wyłączeniu
+    paragraphs:
+      - 'Funkcja znika z witryny, a zapisane łącze już jej nie otwiera. Gdy później włączą Państwo moduł ponownie, ustawienia i treści będą na swoim miejscu. Regularne porządkowanie trwa jednak także w tym czasie, więc stare dzienne statystyki mogą już być usunięte.'
+      - 'Niektóre rzeczy celowo pozostają możliwe. Czytelnicy mogą się wypisać także wtedy, gdy newsletter jest wyłączony. Administratorzy mogą nadal przeglądać i usuwać zapisane dane osobowe.'
+      - 'Potem warto przejrzeć własne teksty. Strona zapraszająca do newslettera wprowadza czytelników w błąd, jeśli nie ma już na niej formularza. Dotyczy to każdego języka, w którym działa witryna.'
+  - heading: Własny moduł
+    paragraphs:
+      - 'Jeśli brakuje Państwu jakiejś funkcji, zespół może napisać własny moduł. Pojawia się on na tej samej stronie co pozostałe i ma taki sam przełącznik. Menu, uprawnienia i ustawienia zgłasza sam. Przewodnik dla programistów buduje krok po kroku moduł z kursami.'
+      - 'Państwa moduł znajduje się w tej części projektu, która należy do Państwa. Nowa wersja startera go nie zmienia.'

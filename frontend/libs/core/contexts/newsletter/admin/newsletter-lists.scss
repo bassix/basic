@@ -1,0 +1,38 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-6;
+
+  form,
+  fieldset {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  fieldset {
+    @apply border-0 p-0;
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  legend {
+    @apply mb-2 text-label text-on-surface;
+  }
+
+  .actions {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .list-summary {
+    @apply flex w-full min-w-0 flex-wrap items-center gap-2 text-body-2 text-on-surface-variant;
+  }
+
+  .cell-copy {
+    @apply block min-w-0 break-words whitespace-normal;
+  }
+
+  bx-alert {
+    @apply mt-4;
+  }
+}

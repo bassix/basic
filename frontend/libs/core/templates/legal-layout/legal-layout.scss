@@ -1,0 +1,106 @@
+@reference "#basic.css";
+
+// The legal text stands in the reading column of the editorial page head, like every content page (the instruction of
+// the stakeholder of 2026-11-11 replaces the full content width of the earlier decision for legal prose).
+:host {
+  @apply block min-w-0 frame-full;
+
+  // the text sits in the centred column of the head; with a section index, the index stands in the left margin of
+  // the column from xl, so the text starts on the edge of the head
+  .legal {
+    @apply mt-8 frame-page-column pb-16 md:mt-10 md:pb-24 print:mt-0 print:pb-0;
+
+    &.with-index {
+      @apply xl:grid xl:w-full xl:grid-cols-page-index xl:px-gutter print:block print:px-0;
+    }
+  }
+
+  .main {
+    @apply flex min-w-0 flex-col gap-6 md:gap-8 xl:col-start-2 print:max-w-full;
+  }
+
+  // Operator names, addresses and register entries are prose and may contain unbroken values.
+  .text {
+    @apply min-w-0 max-w-full wrap-anywhere;
+  }
+
+  .updated {
+    @apply text-body-2 text-on-surface-variant;
+
+    &.on-band {
+      @apply text-on-band-dark-variant;
+    }
+  }
+
+  // only on paper: the address of the page, so a printout says where it came from
+  // a long word of the German sections (Verbraucherstreitbeilegung) is hyphenated in the language of the page and, where no
+  // hyphenation point exists, broken anywhere: it wraps instead of widening the page at 320 px and 200% text;
+  // `anywhere`, unlike `break-word`, also lowers the minimum width of the box, so a column cannot be pushed wider by a word
+  .notice-text {
+    @apply min-w-0 hyphens-auto wrap-anywhere;
+  }
+
+  .address {
+    @apply hidden text-body-2 break-all text-on-surface-variant print:block print:empty:hidden;
+  }
+
+  // from xl: the column on the left, sticky below the header
+  .aside {
+    @apply sticky top-sticky-offset hidden max-h-below-sticky-offset self-start justify-self-end overflow-y-auto overscroll-contain print:hidden xl:col-start-1 xl:row-start-1 xl:block xl:w-full xl:pe-8 xl:max-w-aside;
+  }
+
+  .aside-title {
+    @apply mb-3 text-label text-on-surface-variant;
+  }
+
+  // below xl: a closed disclosure above the text
+  .disclosure {
+    @apply block xl:hidden print:hidden;
+  }
+
+  // the entries on a line on the left, the one in view marked on it in the primary colour
+  .entries {
+    @apply flex flex-col border-l border-outline-variant;
+
+    li {
+      @apply min-w-0;
+    }
+
+    a {
+      @apply -ml-px block min-w-0 border-l-2 border-transparent py-1.5 pr-2 pl-4 text-body-2;
+      @apply hyphens-label text-on-surface-variant no-underline;
+
+      &:hover {
+        @apply border-outline text-heading underline decoration-1 underline-offset-4;
+      }
+
+      &:focus-visible {
+        @apply rounded-sm outline-2 -outline-offset-2 outline-focus-ring;
+      }
+
+      &[aria-current='location'] {
+        @apply border-primary text-primary;
+      }
+    }
+  }
+}
+
+:host .legal.content-edge {
+  @apply frame-page-wide;
+
+  .main {
+    @apply max-w-page-column xl:col-start-1;
+  }
+
+  .aside {
+    @apply xl:col-start-2 xl:justify-self-start xl:ps-8 xl:pe-0;
+  }
+
+  &.with-index {
+    @apply xl:grid-cols-2;
+  }
+}
+
+:host .legal.small-body .text {
+  @apply text-body-2;
+}

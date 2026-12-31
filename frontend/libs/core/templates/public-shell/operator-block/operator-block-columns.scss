@@ -1,0 +1,279 @@
+@reference "#basic.css";
+
+:host(.columns) {
+  @apply grid min-w-0 grid-cols-1 items-start gap-10 md:grid-cols-2 xl:grid-cols-19;
+
+  bx-contact-noscript {
+    @apply contents;
+  }
+
+  .operator-column {
+    @apply min-w-0 xl:col-span-6;
+  }
+
+  .contact-column {
+    @apply min-w-0 xl:col-span-8;
+  }
+
+  // a footer column order (issue 1252): the columns are equally wide and share one row from 1280 px
+  &[data-count] {
+    .operator-column,
+    .contact-column {
+      @apply xl:col-span-1;
+    }
+  }
+
+  &[data-count='1'] {
+    @apply md:grid-cols-1 xl:grid-cols-1;
+  }
+
+  &[data-count='2'] {
+    @apply xl:grid-cols-2;
+  }
+
+  &[data-count='3'] {
+    @apply lg:grid-cols-3 xl:grid-cols-3;
+  }
+
+  &[data-count='4'] {
+    @apply xl:grid-cols-4;
+  }
+
+  h2 {
+    @apply mb-4 min-w-0 type-mark-title wrap-anywhere text-heading;
+  }
+
+  .card,
+  .details {
+    @apply w-full min-w-0;
+  }
+
+  // Measure the widest label plus the gap plus the widest value (including chat),
+  // even when the maxima come from different rows. The visible grid cannot query
+  // its own intrinsic width without losing it to inline size containment.
+  .contact-fit {
+    --fit-columns: minmax(0, max-content) minmax(0, 1fr);
+
+    @apply @container grid grid-cols-(--fit-columns);
+  }
+
+  .measure {
+    // Leave 1ch in the second track at equality to distinguish it from a clamped track.
+    --credit: 1ch;
+
+    @apply -ml-(--credit) invisible grid h-0 min-w-0 grid-cols-label-value gap-x-2 overflow-clip;
+
+    > div {
+      @apply contents;
+    }
+
+    .measured-value {
+      @apply flex gap-x-2;
+    }
+
+    .chat-space {
+      @apply w-6;
+    }
+  }
+
+  // Size the visible list against the whole contact column. Only the space
+  // left over from the measurement participates in the query.
+  .remaining {
+    --column-width: 100cqi;
+
+    @apply @container/contact-space grid min-w-0 grid-cols-(--column-width) justify-end;
+  }
+
+  .details {
+    @apply grid grid-cols-label-value items-start gap-x-2 gap-y-3;
+  }
+
+  .detail {
+    @apply contents;
+  }
+
+  dt {
+    @apply max-w-full justify-self-end text-right text-on-surface-variant;
+  }
+
+  dd {
+    @apply flex min-h-6 w-fit min-w-0 max-w-full flex-nowrap items-center gap-x-2;
+  }
+
+  // Prefer natural breaks; an unbroken address or number must also fit the available column.
+  .value {
+    @apply min-w-0 max-w-full wrap-anywhere;
+  }
+
+  // Start at the measured minimum. Grow only into spare space on the
+  // outside of the sign, up to the usual target width.
+  dd .chat {
+    @apply max-w-10 basis-6 grow;
+  }
+
+  .form-link {
+    @apply mt-4 inline-block;
+  }
+
+  bx-icon {
+    @apply size-5;
+  }
+}
+
+:host(.columns.compact) {
+  @apply gap-x-10 gap-y-8;
+
+  h2 {
+    @apply mb-3;
+  }
+
+  .details {
+    @apply gap-y-2;
+  }
+
+  .form-link {
+    @apply mt-3;
+  }
+}
+
+// The preview in the admin area (its container is the preview part): one column, two from 40rem of the part, as the form
+// shares the page with a side column and enlarged text narrows it further; the viewport columns of the footer do not apply.
+:host(.columns.in-preview) {
+  @apply grid-cols-1;
+
+  .operator-column,
+  .contact-column {
+    @apply col-span-1;
+  }
+}
+
+@container (width >= 40rem) {
+  :host(.columns.in-preview) {
+    @apply grid-cols-2;
+  }
+}
+
+// The default footer columns also follow their available space at enlarged root text sizes.
+@container (width < 48rem) {
+  :host(.columns:not(.row)) {
+    @apply grid-cols-1;
+
+    .operator-column,
+    .contact-column {
+      @apply col-span-1;
+    }
+  }
+}
+
+// Row layout: the columns respond to the width the footer really has (its container), not to the viewport, so a footer in a
+// narrow frame (the style guide example) never squeezes four columns into a few hundred pixels.
+:host(.columns.row[data-count]) {
+  @apply grid-cols-1;
+}
+
+@container (width >= 40rem) {
+  :host(.columns.row:is([data-count='2'], [data-count='3'], [data-count='4'])) {
+    @apply grid-cols-2;
+  }
+}
+
+@container (width >= 56rem) {
+  :host(.columns.row[data-count='3']) {
+    @apply grid-cols-3;
+  }
+
+  :host(.columns.row[data-count='4']) {
+    @apply grid-cols-4;
+  }
+}
+
+// Chromium can round the remaining track just below the 1ch credit at an exact fit.
+// Allow half a CSS pixel for rounding so a full pixel short still stacks at any text size.
+@container contact-space (width < calc(1ch - #{calc(1rem / 32)})) {
+  :host(.columns:not(.icon-labels)) {
+    .details {
+      @apply grid-cols-1 gap-y-3;
+    }
+
+    dt {
+      @apply justify-self-start text-start;
+    }
+
+    dd {
+      @apply w-full;
+    }
+  }
+}
+
+// Query the footer through both sizing wrappers. In the wide brand row the visible
+// list sets the minimum track width and neighbouring columns can wrap.
+@container public-footer (width >= 72rem) {
+  :host(.columns.in-brand-row.row[data-count]) {
+    --footer-cell: minmax(min-content, max-content);
+
+    @apply grid-flow-col grid-cols-none auto-cols-(--footer-cell) justify-start;
+
+    .contact-column,
+    .contact-fit,
+    .remaining {
+      @apply @container-normal;
+    }
+
+    .contact-fit,
+    .remaining {
+      @apply contents;
+    }
+
+    .measure {
+      @apply hidden;
+    }
+
+    .details {
+      --footer-details: max-content max-content;
+
+      @apply grid-cols-(--footer-details);
+    }
+
+    .number {
+      @apply shrink-0 whitespace-nowrap;
+    }
+  }
+}
+
+// footer linkStyle muted: contact links look like the legal links of the footer, the headings are smaller
+:host([data-link-style='muted']) {
+  h2 {
+    @apply type-mark-muted;
+  }
+
+  .link {
+    @apply text-on-surface-variant no-underline;
+
+    &:hover {
+      @apply text-link underline decoration-1;
+    }
+  }
+
+  .chat {
+    @apply text-on-surface-variant;
+  }
+}
+
+:host(.icon-labels) {
+  .contact-label {
+    @apply sr-only;
+  }
+
+  .contact-fit,
+  .remaining {
+    @apply contents;
+  }
+
+  dt {
+    @apply flex items-center justify-self-end;
+  }
+
+  dd .link {
+    @apply min-w-0 max-w-full wrap-anywhere;
+  }
+}

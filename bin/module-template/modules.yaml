@@ -1,0 +1,10 @@
+modules:
+    project_openinghours:
+        context: OpeningHours
+        actions: ['project.openinghours.read', 'project.openinghours.write']
+        routes: ['/api/admin/project/openinghours', '/api/project/openinghours']
+        services: [calendar]
+        settings:
+            open: [bool, false]
+        public_route: open
+        privacy: none

@@ -1,0 +1,74 @@
+@reference "#basic.css";
+
+:host {
+  @apply inline-flex min-w-0 max-w-full;
+
+  .chip {
+    @apply inline-flex min-w-0 max-w-full min-h-8 items-center gap-1 rounded-full border border-outline bg-surface px-3 type-mark-label text-on-surface;
+
+    &:has(.remove) {
+      @apply pr-1;
+    }
+  }
+
+  a.chip {
+    @apply no-underline transition-colors duration-(--bx-duration-fast) ease-standard motion-reduce:transition-none hover:bg-surface-container-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+
+    &[aria-current='page'] {
+      @apply border-transparent bg-primary-container text-on-primary-container;
+
+      .count {
+        @apply text-on-primary-container;
+      }
+    }
+  }
+
+  .count {
+    @apply shrink-0 text-on-surface-variant tabular-nums;
+  }
+
+  .label {
+    @apply min-w-0 truncate;
+  }
+
+  .remove {
+    @apply inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  bx-icon {
+    @apply size-4;
+  }
+}
+
+:host([data-size='sm']) .chip {
+  @apply min-h-6 px-2 type-mark-small;
+}
+
+:host .chip.current {
+  @apply border-transparent bg-secondary-container text-on-secondary-container;
+}
+
+:host([data-wrap]) .label {
+  @apply overflow-visible text-clip whitespace-normal wrap-break-word;
+}
+
+:host([data-size='lg']) .chip {
+  @apply min-h-11 px-4 text-body-2;
+}
+
+:host([data-variant='tag']) .chip {
+  @apply min-h-6 px-2 font-mono text-dense-small;
+}
+
+:host([data-current-style='tinted']) .chip.current,
+:host([data-current-style='tinted']) a.chip[aria-current='page'] {
+  @apply border-primary bg-primary-container text-on-primary-container;
+
+  .count {
+    @apply text-on-primary-container;
+  }
+}

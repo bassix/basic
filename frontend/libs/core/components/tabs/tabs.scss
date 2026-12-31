@@ -1,0 +1,85 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .list {
+    @apply flex flex-wrap gap-1;
+  }
+
+  button {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-md px-4 text-label text-on-surface-variant;
+
+    &:hover {
+      @apply bg-surface-variant;
+    }
+
+    &[aria-selected='true'] {
+      @apply bg-primary-container text-on-primary-container;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .badge {
+    @apply inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-secondary-container px-1 text-label text-on-secondary-container;
+  }
+}
+
+:host([data-views]) {
+  @apply flex flex-wrap items-center justify-between gap-2;
+
+  .list {
+    @apply min-w-0;
+  }
+
+  button {
+    @apply min-h-11 rounded-none border-b-2 border-transparent px-2;
+
+    &[aria-selected='true'] {
+      @apply border-primary bg-transparent text-on-surface;
+    }
+  }
+
+  .badge {
+    @apply order-last;
+  }
+}
+
+:host([data-variant='pill']) {
+  @apply min-w-0;
+
+  .list {
+    @apply flex-nowrap overflow-x-auto py-1;
+
+    &.overflow-start {
+      @apply mask-l-from-90% mask-l-to-100%;
+    }
+
+    &.overflow-end {
+      @apply mask-r-from-90% mask-r-to-100%;
+    }
+  }
+
+  button {
+    @apply min-h-11 shrink-0 rounded-full border border-outline whitespace-nowrap;
+  }
+}
+
+// Match the component's display rule: the global script-only utility has lower specificity.
+@media (scripting: none) {
+  :host .list {
+    @apply hidden;
+  }
+}
+
+// states for the style guide, the same look as the real ones: the second tab
+:host([data-state='hover']) button:nth-child(2) {
+  @apply bg-surface-variant;
+}
+
+:host([data-state='focus']) button:nth-child(2) {
+  @apply outline-2 outline-offset-2 outline-focus-ring;
+}

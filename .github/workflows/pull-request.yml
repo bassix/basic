@@ -1,0 +1,79 @@
+# basic · small check for pull requests on GitHub (#1997): formatting, static analysis and unit tests.
+# The complete pipeline is .gitea/workflows/ci.yml and runs where basic is developed; GitHub does not read it. Our Gitea reads .gitea/ first.
+# This workflow runs code from people we do not know. So: event pull_request (never pull_request_target), no secrets, a read-only token,
+# no cache shared with other runs, GitHub's own runners only and no third-party action; the checkout is plain git. The two images are pinned
+# by the digests of ci.yml. bin/tests/github-checks.test.sh guards all of this.
+# Projects built on basic inherit the file; the condition on each job keeps it from running there.
+name: Pull request
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pull-request-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  COMPOSER_ALLOW_SUPERUSER: '1'
+  COMPOSER_CACHE_DIR: /tmp/composer
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+  YARN_CACHE_FOLDER: /tmp/yarn
+  YARN_ENABLE_GLOBAL_CACHE: 'false'
+
+jobs:
+  backend:
+    name: Backend
+    if: github.repository == 'bassix/basic'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    container:
+      image: php:8.5-cli@sha256:9236fd373d3bcda0659cf94838a744bd79791419292958963f8c6b34a0071554
+    steps:
+      - name: Tools
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git jq >/dev/null
+      - name: Checkout
+        run: |
+          set -eu
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git init -q .
+          git fetch -q --no-tags --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+      - name: PHP extensions and Composer
+        run: .gitea/scripts/setup-php.sh
+      - name: Dependencies
+        run: .gitea/scripts/install-backend.sh
+      - name: Formatting and static analysis
+        run: bin/check/backend-quality.sh
+      - name: Unit tests
+        working-directory: backend
+        run: DB=sqlite php vendor/bin/phpunit --testsuite Unit
+
+  frontend:
+    name: Frontend
+    if: github.repository == 'bassix/basic'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    container:
+      image: node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413
+    steps:
+      - name: Checkout
+        run: |
+          set -eu
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git init -q .
+          git fetch -q --no-tags --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+      - name: Dependencies
+        run: .gitea/scripts/install-frontend.sh
+      - name: Formatting, types and lint
+        run: bin/check/frontend-quality.sh
+      - name: Unit tests
+        run: bin/check/frontend-test.sh --shard 1/1

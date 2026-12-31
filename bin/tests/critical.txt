@@ -1,0 +1,35 @@
+# Critical tooling suites (#1057): they run on every pull request, whatever the diff touches. A failure of one of
+# them would cost data, a release or the merge gate, so the list is short and every entry earns its place.
+# One suite name per line (bin/tests/<name>.test.sh); the rule is documented in docs/ci.md "Tooling self-test tiers".
+# deploy and deploy-host, and the way of the deployment key to root: entry point, privileged wrapper, runner side (a security boundary)
+deploy
+deploy-receive
+deploy-root
+deploy-remote
+# release script, release workflow, release guard, release publication
+release
+release-workflow
+release-guard
+release-publish
+changelog-assemble
+# backup and restore
+backup
+backup-retention
+restore
+# starter boundary and update
+starter-check
+starter-update
+# the merge gate and the scope selection
+ci-scope
+pr-automerge
+# secret scan and the other check scripts
+check
+# repository guards: binary size, demo media budget
+no-binaries
+fixtures-size
+# data loss and secrets, each under 15 s: volumes that must stay bound to their data, QA accounts that must stay out of
+# Git, the author check of the independent review
+demo-fresh-volumes
+docker-bind-volumes
+qa-accounts-ignore
+review-authors

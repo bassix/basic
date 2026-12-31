@@ -1,0 +1,65 @@
+@use '../../../../templates/admin-layout/editor-shell';
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-4;
+
+  .form {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .workspace {
+    @apply xl:grid-cols-3;
+  }
+
+  .website-status {
+    @apply flex min-w-0 w-full flex-wrap items-center gap-2 md:w-auto md:flex-1;
+  }
+
+  .pending-languages {
+    @apply min-w-0 break-words text-body-2 text-on-surface;
+  }
+
+  .editor-toolbar > .actions > bx-button {
+    @apply shrink-0 whitespace-nowrap;
+  }
+
+  .content-panel {
+    @apply xl:col-span-2;
+  }
+
+  .inspector,
+  .translation,
+  .seo-fields,
+  .metadata-fields {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .content-panel {
+    @apply md:p-6;
+  }
+
+  .category-options {
+    @apply flex min-w-0 max-h-44 flex-col gap-2 overflow-y-auto;
+  }
+
+  .visually-hidden {
+    @apply sr-only;
+  }
+
+  .teaser-frame {
+    @apply flex min-w-0 items-center justify-center overflow-hidden rounded-md bg-surface-variant;
+  }
+
+  .teaser-preview {
+    @apply block h-auto max-h-48 w-full object-contain;
+  }
+
+  .link {
+    @apply min-w-0 break-words text-primary underline underline-offset-4;
+
+    &:focus-visible {
+      @apply rounded-sm outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+}

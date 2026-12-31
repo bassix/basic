@@ -1,0 +1,9 @@
+# Codex project configuration (loaded only if the project is marked trusted in ~/.codex/config.toml).
+# Purpose: network access for interactive Codex sessions (CLI and IDE extension) to Gitea and Ollama (localhost:11434).
+# The IDE extension starts Codex with `--sandbox workspace-write`; the key sandbox_workspace_write.network_access applies to it.
+# The review wrapper bin/ai-codex.sh calls `codex exec --sandbox read-only`; there the network stays blocked.
+# Access is direct (no network proxy), so domain rules are not enforced.
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = true

@@ -1,0 +1,21 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .part {
+    @apply flex flex-col gap-2;
+
+    h3 {
+      @apply text-title text-on-surface;
+    }
+  }
+
+  .row {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  .stack {
+    @apply flex flex-col gap-2;
+  }
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Mail\Domain\MailIntent" table="mail_intent">
+        <indexes>
+            <index name="idx_mail_intent_status" columns="status"/>
+            <index name="idx_mail_message_id" columns="message_id"/>
+        </indexes>
+        <id name="id" type="string" column="id" length="36"/>
+        <field name="occasion" type="string" column="occasion" length="32"/>
+        <field name="recordId" type="string" column="record_id" length="36"/>
+        <field name="role" type="string" column="role" length="32"/>
+        <field name="address" type="string" column="address" length="254"/>
+        <field name="accountOwnerId" type="string" column="account_owner_id" length="36" nullable="true"/>
+        <field name="payload" type="json" column="payload" nullable="true"/>
+        <field name="status" type="string" column="status" length="16" enum-type="App\Core\Mail\Domain\MailIntentStatus"/>
+        <field name="attempts" type="smallint" column="attempts"/>
+        <field name="takeovers" type="smallint" column="takeovers"/>
+        <field name="claimedAt" type="datetime_immutable" column="claimed_at" nullable="true"/>
+        <field name="claimedBy" type="string" column="claimed_by" length="64" nullable="true"/>
+        <field name="acceptedAt" type="datetime_immutable" column="accepted_at" nullable="true"/>
+        <field name="budgetedAt" type="datetime_immutable" column="budgeted_at" nullable="true"/>
+        <field name="failureReason" type="string" column="failure_reason" length="255" nullable="true"/>
+        <field name="createdAt" type="datetime_immutable" column="created_at"/>
+        <field name="transportAccountId" type="string" column="transport_account_id" length="16" nullable="true"/>
+        <field name="transportAccountVersion" type="integer" column="transport_account_version" nullable="true"/>
+        <field name="transportFingerprint" type="string" column="transport_fingerprint" length="64" nullable="true"/>
+        <field name="transportRoute" type="string" column="transport_route" length="24" nullable="true"/>
+        <field name="snapshotSha256" type="string" column="snapshot_sha256" length="64" nullable="true"/>
+        <field name="snapshotSidecarSha256" type="string" column="snapshot_sidecar_sha256" length="64" nullable="true"/>
+        <field name="snapshotSize" type="integer" column="snapshot_size" nullable="true"/>
+        <field name="snapshotPath" type="string" column="snapshot_path" length="255" nullable="true"/>
+        <field name="contentPrunedAt" type="datetime_immutable" column="content_pruned_at" nullable="true"/>
+        <field name="messageId" type="string" column="message_id" length="255" nullable="true"/>
+        <field name="recipientName" type="string" column="recipient_name" length="200" nullable="true"/>
+        <field name="subject" type="string" column="subject" length="200" nullable="true"/>
+        <field name="resendOf" type="string" column="resend_of" length="36" nullable="true"/>
+        <field name="inReplyTo" type="string" column="in_reply_to" length="255" nullable="true"/>
+    </entity>
+</doctrine-mapping>

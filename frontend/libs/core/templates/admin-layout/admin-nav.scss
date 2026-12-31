@@ -1,0 +1,96 @@
+@reference "#basic.css";
+
+// The navigation of the admin layout (spec 4.1, 4.2, 8): homes in two slots, the host is the one scroll container. The
+// foot follows the work slot after a 1 px rule and sits at the bottom edge while everything fits (`mt-auto`); when the
+// list is taller than the viewport it scrolls with it, so no entry hides behind a pinned foot. On the rail
+// (`data-rail`: icons only, lg to xl or collapsed) a home is an icon with its count as a bubble. The rules of an entry
+// and a count are outside `:host` because the flyout of the rail renders them in a CDK overlay.
+:host {
+  @apply flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain;
+
+  .nav {
+    @apply flex min-h-full flex-1 flex-col;
+  }
+
+  .work {
+    @apply shrink-0 grow basis-auto px-3 py-2;
+  }
+
+  .foot {
+    @apply mt-auto border-t border-admin-line px-3 pt-2 pb-3;
+  }
+
+  .homes {
+    @apply flex flex-col gap-0.5;
+  }
+
+  .home {
+    @apply relative;
+  }
+
+  .home-head {
+    @apply min-h-admin-nav-item cursor-pointer gap-3 py-1.5 pr-2 pl-3 weight-medium;
+  }
+
+  .entries .entry {
+    @apply pl-11;
+  }
+
+  .chevron {
+    @apply size-4 transition-transform;
+  }
+
+  .home[data-open] .chevron {
+    @apply rotate-180;
+  }
+
+  .home[data-active] > .home-head {
+    @apply weight-semibold text-on-surface;
+  }
+
+  .home[data-open] > .home-head .count {
+    @apply hidden;
+  }
+}
+
+bx-icon {
+  @apply size-5 shrink-0;
+}
+
+ul {
+  @apply flex flex-col gap-0.5;
+}
+
+.home-head,
+.entry {
+  @apply relative flex w-full items-center rounded-md text-left text-dense-table text-on-surface-variant;
+
+  &:hover {
+    @apply bg-admin-hover text-on-surface;
+  }
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
+
+  &[aria-current='page'] {
+    @apply bg-admin-selected weight-semibold text-on-surface before:absolute before:inset-y-2 before:left-0 before:w-0.75 before:rounded-full before:bg-admin-indicator;
+  }
+}
+
+.entry {
+  @apply min-h-admin-nav-sub-item gap-2 py-1 pr-2 pl-3;
+}
+
+.label {
+  @apply min-w-0 flex-1 wrap-break-word;
+}
+
+// the number pill: new and waiting are info, failed is error (state is text and a tone, never a colour alone)
+.count {
+  @apply inline-flex h-5 min-w-5.5 shrink-0 items-center justify-center rounded-full bg-info-container px-1.5 text-dense-meta weight-semibold text-on-info-container;
+
+  &[data-tone='error'] {
+    @apply bg-error-container text-on-error-container;
+  }
+}

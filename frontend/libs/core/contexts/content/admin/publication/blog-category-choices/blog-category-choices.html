@@ -1,0 +1,48 @@
+@if (retainedTrash().length > 0) {
+  <ul>
+    @for (term of retainedTrash(); track term.id) {
+      <li>
+        <p>{{ 'admin.blog.taxonomy.trashAssignment' | transloco: { name: name(term) } }}</p>
+        <bx-button variant="tertiary" [disabled]="disabled()" (click)="choose(term.id, false)">{{
+          'admin.blog.taxonomy.removeAssignment' | transloco: { name: name(term) }
+        }}</bx-button>
+      </li>
+    }
+  </ul>
+  <p>{{ 'admin.blog.taxonomy.trashAssignmentHint' | transloco }}</p>
+}
+<bx-form-field [label]="'admin.blog.taxonomy.search' | transloco">
+  <bx-input [(value)]="query" (keydown.enter)="$event.preventDefault()" />
+</bx-form-field>
+<ng-container
+  [ngTemplateOutlet]="level"
+  [ngTemplateOutletContext]="{ $implicit: tree(), depth: 0 }"
+/>
+@if (tree().length === 0 && retainedTrash().length === 0) {
+  <bx-empty-state
+    [heading]="
+      (query() ? 'admin.blog.taxonomy.noResults' : 'admin.blog.taxonomy.empty') | transloco
+    "
+    [level]="3"
+  />
+}
+<ng-template #level let-rows let-depth="depth">
+  <ul [class.children]="depth > 0 && depth < 4">
+    @for (row of rows; track row.term.id) {
+      <li>
+        <bx-checkbox
+          [disabled]="disabled() || (!selected().includes(row.term.id) && selected().length >= 20)"
+          [checked]="selected().includes(row.term.id)"
+          (checkedChange)="choose(row.term.id, $event)"
+          >{{ name(row.term) }}</bx-checkbox
+        >
+        @if (row.children.length > 0) {
+          <ng-container
+            [ngTemplateOutlet]="level"
+            [ngTemplateOutletContext]="{ $implicit: row.children, depth: depth + 1 }"
+          />
+        }
+      </li>
+    }
+  </ul>
+</ng-template>

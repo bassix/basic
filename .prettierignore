@@ -1,0 +1,5 @@
+# Preserve meaningful line breaks in plain-text mail alternatives.
+backend/templates/**/*.txt.twig
+# This partial opens/closes nested blockquotes in separate runtime loops. An HTML AST cannot balance it statically.
+# Twig syntax compilation and the mail-rendering tests still cover the file; keep the existing generation unchanged.
+backend/templates/core/mail/_partials/contact-reply.html.twig

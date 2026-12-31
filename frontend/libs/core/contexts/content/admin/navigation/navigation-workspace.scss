@@ -1,0 +1,123 @@
+@reference "#basic.css";
+
+:host {
+  .document-link {
+    @apply flex min-w-0 flex-wrap items-center gap-2 wrap-anywhere;
+
+    bx-input {
+      @apply min-w-0 flex-1 max-sm:basis-full;
+    }
+
+    bx-button {
+      @apply max-sm:w-full max-sm:min-w-0 max-sm:max-w-full;
+    }
+
+    bx-alert,
+    [role='status'] {
+      @apply min-w-0 basis-full;
+    }
+  }
+
+  .workspace {
+    @apply grid min-w-0 grid-cols-1 items-start gap-6 xl:grid-cols-3;
+  }
+
+  .collection {
+    @apply flex min-w-0 flex-col gap-4 xl:col-span-2;
+  }
+
+  .with-inspector .collection {
+    @apply max-xl:hidden;
+  }
+
+  .inspector {
+    @apply min-w-0 xl:side-panel;
+  }
+
+  .actions {
+    @apply flex min-w-0 flex-wrap items-center gap-3;
+  }
+
+  .search {
+    @apply w-full min-w-0 flex-none md:w-auto md:flex-1;
+  }
+
+  .collection-body {
+    @apply min-w-0 rounded-lg border border-outline-variant bg-surface-container-low p-2 md:p-3;
+  }
+
+  .entries {
+    @apply m-0 flex min-w-0 list-none flex-col gap-1 p-0;
+  }
+
+  .children {
+    @apply ms-3 border-s border-outline-variant ps-3 md:ms-5 md:ps-4;
+  }
+
+  .entry-row {
+    @apply relative flex min-w-0 flex-wrap items-center gap-2 rounded-md px-2 py-2;
+
+    &:hover {
+      @apply bg-surface-variant;
+    }
+
+    &.selected {
+      @apply bg-primary-container text-on-primary-container;
+    }
+  }
+
+  .description {
+    @apply flex min-w-0 flex-1 basis-32 flex-col gap-1;
+  }
+
+  .select-entry {
+    @apply w-full cursor-pointer break-words rounded-sm text-start text-title;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    &:hover {
+      @apply underline underline-offset-4;
+    }
+  }
+
+  .metadata,
+  .notice {
+    @apply break-words text-body-2 text-on-surface-variant;
+  }
+
+  .notice {
+    @apply min-h-5;
+  }
+
+  .menu-action {
+    @apply min-h-10 cursor-pointer rounded-sm px-3 py-2 text-start text-label;
+
+    &:hover,
+    &:focus-visible {
+      @apply bg-surface-variant outline-2 outline-focus-ring;
+    }
+  }
+
+  .entry-form,
+  .preview-content {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .entry-row.dragging {
+    @apply pointer-events-none opacity-50;
+  }
+
+  .entry-row.drop-inside {
+    @apply bg-primary-container text-on-primary-container outline-2 outline-primary;
+  }
+
+  .drop-line {
+    @apply absolute inset-x-0 top-0 h-1 bg-primary;
+  }
+
+  .drop-line.after {
+    @apply bottom-0 top-auto;
+  }
+}

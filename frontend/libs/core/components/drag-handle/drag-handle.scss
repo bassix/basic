@@ -1,0 +1,42 @@
+@reference "#basic.css";
+
+:host {
+  @apply inline-flex w-11 shrink-0 text-on-surface-variant lg:w-8;
+
+  button {
+    @apply flex size-11 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-inherit lg:h-10 lg:w-8;
+
+    &:enabled:hover {
+      @apply bg-surface-variant text-on-surface;
+    }
+
+    &:enabled:active {
+      @apply cursor-grabbing;
+    }
+
+    &:disabled {
+      @apply cursor-default opacity-50;
+    }
+  }
+
+  bx-icon {
+    @apply size-5;
+  }
+}
+
+:host-context([data-row-state='selected']) {
+  @apply text-on-secondary-container;
+}
+
+:host-context([data-row-state='drop-target']) {
+  @apply text-on-primary-container;
+}
+
+:host([data-state='hover']) button:enabled {
+  @apply bg-surface-variant text-on-surface;
+}
+
+:host([data-state='dragging']) button:enabled,
+:host-context(.cdk-drag-dragging) button:enabled {
+  @apply cursor-grabbing;
+}

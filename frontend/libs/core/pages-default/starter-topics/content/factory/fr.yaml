@@ -1,0 +1,51 @@
+title: La fabrique logicielle avec IA
+description: Le chemin de votre demande jusqu’au site, vérifié à chaque étape.
+sections:
+  - heading: De l’idée à la nouvelle version
+    paragraphs:
+      - 'Prenons un cas concret. Des visiteurs appellent pour savoir si leur message envoyé par le formulaire est bien arrivé. Vous aimeriez qu’une réponse claire s’affiche juste après l’envoi. Cette seule phrase suffit à la fabrique pour commencer.'
+      - 'Elle en tire une tâche avec deux cas. Dans le premier, le message arrive. Dans le second, l’envoi échoue. Une maquette montre les deux réponses, y compris sur le petit écran d’un téléphone. Viennent ensuite la réalisation, les vérifications et la publication.'
+    picture:
+      alt: 'À gauche se trouve le formulaire de contact avant le changement, sans réponse après l’envoi. Cinq étapes descendent de la tâche à la maquette, à la réalisation, à la vérification et à la nouvelle version. Si la vérification trouve un défaut, on revient à la réalisation. À droite se trouve le formulaire après le changement. Il indique si le message est arrivé ou n’a pas été envoyé.'
+      caption: 'L’exemple du texte. Après l’envoi, le formulaire indique si le message est arrivé.'
+      labels:
+        before: Avant
+        nothing: aucune réponse
+        after: Après
+        sent: Bien arrivé
+        failed: Non envoyé
+        task: [Tâche, le visiteur sait si son message est arrivé]
+        draft: [Maquette, 'montre la réponse, aussi sur téléphone']
+        build: [Réalisation, code et tests pour les deux cas]
+        check: [Vérification, 'relecture, tests, essai dans le navigateur']
+        publish: [Nouvelle version, elle contient la réponse]
+        fix: corriger
+  - heading: Qui fait quoi
+    paragraphs:
+      - 'Le client, c’est vous. Vous décidez de ce qui doit être réalisé et vous regardez le résultat. Le product owner planifie le travail, le répartit et le valide. Ce rôle et le développement sont confiés à des agents d’IA. Chacun reçoit une tâche bien délimitée.'
+      - 'Personne ne relit son propre travail. La relecture revient à un autre agent, le plus souvent avec le modèle d’IA d’un autre fabricant. Un autre encore suit le parcours de vos visiteurs dans le navigateur. Après une erreur, il envoie par exemple un second message et regarde lequel arrive.'
+      - 'Vous essayez le résultat dans votre navigateur, sans avoir à lire le code. Si quelque chose ne vous plaît pas, dites-le avec vos mots. La fabrique reprend alors le travail.'
+  - heading: Les règles, les outils et les vérifications
+    paragraphs:
+      - 'Toutes les règles sont écrites dans le projet. Les personnes et l’IA lisent les mêmes pages. Elles y trouvent les éléments qui existent déjà et la façon dont un formulaire traite une saisie. Les règles précisent aussi quand une tâche est terminée.'
+      - 'Les tests se lancent d’eux-mêmes à chaque changement. Ils contrôlent le code et cherchent des mots de passe enregistrés par erreur. Avant chaque nouvelle version, ils parcourent aussi les pages les plus importantes. Un changement n’est retenu que si la relecture l’approuve et si tous les tests réussissent.'
+  - heading: 'Huit modèles, chacun avec un garde-fou'
+    paragraphs:
+      - 'Il existe des modèles connus pour travailler avec des agents d’IA. La fabrique en utilise huit et ne se fie à aucun d’eux seul. Chacun a son garde-fou, soit une limite, une condition d’arrêt ou un juge indépendant.'
+    items:
+      - 'Pas à pas. Une tâche passe par des étapes fixes, et chacune se termine par un contrôle mesurable.'
+      - 'La bonne place. Des règles fixent quel modèle construit et lequel vérifie. Un essai raté n’est pas répété à l’identique.'
+      - 'En parallèle. Plusieurs agents construisent en même temps, si possible dans des domaines différents. Chacun a sa propre copie de travail.'
+      - 'Réfléchir, agir, observer. L’agent mesure son avancée aux tests. Une limite de temps met fin au travail qui tourne en rond.'
+      - 'Planifier d’abord, construire ensuite. Après chaque partie, on se demande si le reste du plan tient toujours.'
+      - 'Apprendre de la critique. Le verdict vient toujours de l’extérieur, car un modèle repère mal ses propres erreurs.'
+      - 'Un seul dirige. Le product owner planifie et valide. L’exécution revient à des agents dont la mission est limitée.'
+      - 'L’humain décide. Une courte liste indique ce qui attend sa décision. Rien d’autre n’arrête le travail.'
+  - heading: Après la publication
+    paragraphs:
+      - 'Une nouvelle version paraît chaque semaine. Elle réunit ce qui est terminé et vérifié à ce moment-là. Une liste décrit avec des mots ce qui a changé et ce qu’il faut savoir avant une mise à jour. Vous pouvez la consulter à tout moment.'
+      - 'Si un défaut apparaît plus tard, il devient la tâche suivante et suit le même chemin que les autres. Un an après, on peut encore lire dans la tâche ce qui a été décidé et pourquoi.'
+  - heading: La fabrique dans votre projet
+    paragraphs:
+      - 'Votre projet reçoit les règles et les vérifications dès sa création. Votre équipe peut s’en servir ou continuer à développer comme elle en a l’habitude. Un guide suit un exemple du début à la fin et montre comment la fabrique livre un premier changement.'
+      - 'Le site lui-même fonctionne sans IA. La fabrique intervient quand vous voulez modifier ou ajouter quelque chose. Elle ne tourne pas sur le serveur de votre site.'

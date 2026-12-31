@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+namespace DoctrineMigrations\Core;
+
+use App\Core\Shared\Infrastructure\Persistence\SchemaMigration;
+use Doctrine\DBAL\Schema\Column;
+use Doctrine\DBAL\Schema\Schema;
+use Doctrine\DBAL\Schema\TableEditor;
+use Doctrine\DBAL\Types\Types;
+
+final class Version20261228173000 extends SchemaMigration
+{
+    public function getDescription(): string
+    {
+        return 'Record whether a project module was activated with a privacy fragment (#2130).';
+    }
+    public function up(Schema $schema): void
+    {
+        $this->applySchema($schema, $schema->edit()->modifyTableByUnquotedName('module_state', static function (TableEditor $table): void {
+            $table->addColumn(Column::editor()->setUnquotedName('fragment_confirmed')->setTypeName(Types::BOOLEAN)->setNotNull(false)->create());
+        })->create());
+    }
+    public function down(Schema $schema): void
+    {
+        $this->applySchema($schema, $schema->edit()->modifyTableByUnquotedName('module_state', static function (TableEditor $table): void {
+            $table->dropColumnByUnquotedName('fragment_confirmed');
+        })->create());
+    }
+}

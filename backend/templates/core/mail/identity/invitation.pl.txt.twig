@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Zaproszenie do {{ branding.siteName }}{% endblock %}
+{% block content %}Otrzymują Państwo zaproszenie do panelu administracyjnego {{ branding.siteName }}. Proszę skorzystać z poniższego linku, aby ustawić własne hasło; link działa tylko raz i wygasa {{ fields.expiresAt }}.
+
+Ustaw hasło: {{ fields.link }}
+
+Jeśli nie spodziewali się Państwo tego zaproszenia, proszę zignorować tę wiadomość; bez linku żadne konto nie zostanie aktywowane.
+
+Ta wiadomość została wysłana automatycznie.
+{% endblock %}

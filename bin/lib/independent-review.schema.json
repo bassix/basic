@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"required":["verdict","summary","blocker_ids"],"properties":{"verdict":{"type":"string","enum":["APPROVED","REQUEST_CHANGES"]},"summary":{"type":"string"},"blocker_ids":{"type":"array","items":{"type":"string"}}}}

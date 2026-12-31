@@ -1,0 +1,14 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  ol {
+    @apply flex list-decimal flex-col gap-3 pl-6 text-body-1 text-on-surface;
+  }
+
+  // a block heading keeps the number of the list item, which a flex item would lose
+  .rules strong {
+    @apply mb-1 block text-title text-heading;
+  }
+}

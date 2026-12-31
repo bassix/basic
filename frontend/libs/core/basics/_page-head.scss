@@ -1,0 +1,81 @@
+// Projected metadata keeps its caller's styles. Scope its secondary-text role to the band's on-colour in both schemes.
+bx-page-head:is([data-tone='dark'], [data-tone='dark-gradient']) {
+  --bx-on-surface-variant: var(--bx-on-band-dark-variant);
+}
+
+// Metadata is projected from the caller, so the optional date style must cross the head's view boundary.
+bx-page-head[data-date-style='mono-accent'] time {
+  font-family: var(--bx-font-mono);
+  color: var(--bx-primary);
+}
+
+bx-page-head[data-date-style='mono-accent']:is([data-tone='dark'], [data-tone='dark-gradient'])
+  time {
+  color: var(--bx-on-band-dark-link);
+}
+
+// The hero picture of a page head (`bx-page-head`, attribute `hero`). The head publishes the cap of a stacked picture as
+// the inherited properties `--bx-head-media-max-height`, `--bx-head-media-fit` and `--bx-head-media-ratio` (input
+// mediaStackedHeight). A plain `img[hero]` or the `img` of a `picture[hero]` is projected content of the page that
+// uses the head, so only a global rule reaches it. The selectors have no specificity, so a rule of the page wins, and
+// without the properties the values are the initial ones: the picture stays as it is.
+:where(bx-page-head img[hero], bx-page-head picture[hero] > img) {
+  max-height: var(--bx-head-media-max-height, none);
+  object-fit: var(--bx-head-media-fit, fill);
+  aspect-ratio: var(--bx-head-media-ratio, auto);
+}
+
+// The teaser in the hero slot keeps its crop (cover) unless the head caps it. The second attribute outranks the
+// scoped rule of the teaser's own stylesheet.
+bx-page-head[data-media-stacked] bx-blog-teaser[hero] img {
+  object-fit: var(--bx-head-media-fit, cover);
+}
+
+// Only a stacked, capped teaser uses its natural ratio. Its rendition dimensions reserve the same box before load;
+// beside the heading its existing 16/9 or 6/5 crop stays in effect. Keep these conditions with page-head-media.scss.
+@mixin reserve-stacked-teaser {
+  bx-blog-teaser[hero] img {
+    aspect-ratio: auto var(--bx-image-ratio);
+  }
+
+  // The rounded frame follows the visible picture. Give it a width from the rendition and the cap instead of
+  // intrinsic auto sizing: a lazy picture's automatic source sizes must not depend on the source they select.
+  &[data-media-frame='rounded'] bx-blog-teaser[hero] img {
+    width: min(100%, calc(var(--bx-head-media-max-height) * var(--bx-image-ratio)));
+  }
+}
+
+bx-page-head[data-media-stacked='compact']:not([data-media='beside']) {
+  @include reserve-stacked-teaser;
+}
+
+@media (width < theme(--breakpoint-md)) {
+  bx-page-head[data-media-stacked='compact'][data-media='beside'] {
+    @include reserve-stacked-teaser;
+  }
+}
+
+@media (width < theme(--breakpoint-lg)) {
+  bx-page-head[data-media-stacked='compact'][data-media='beside'][data-media-breakpoint='lg'] {
+    @include reserve-stacked-teaser;
+  }
+}
+
+// Rounded compact heads frame the visible picture, not a full-width letterbox. The head publishes auto width and
+// the frame tokens only while stacked; beside the text the image fills the slot again and the slot keeps its frame.
+// These attributes outrank the page/teaser's full-width image rule. Auto height and the cap preserve the intrinsic ratio.
+bx-page-head[data-media-stacked='compact'][data-media-frame='rounded']
+  :is(img[hero], picture[hero] > img, bx-blog-teaser[hero] img) {
+  display: block;
+  width: var(--bx-head-media-frame-width, 100%);
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--bx-head-media-frame-radius, 0);
+  box-shadow: var(--bx-head-media-frame-shadow, none);
+}
+
+// The teaser's own overflow would cut off the image shadow; the slot handles clipping when the picture is uncapped.
+bx-page-head[data-media-stacked='compact'][data-media-frame='rounded'] bx-blog-teaser[hero] {
+  overflow: visible;
+}

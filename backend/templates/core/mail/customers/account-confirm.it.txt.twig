@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Confermi il Suo indirizzo e-mail – {{ branding.siteName }}{% endblock %}
+{% block content %}Ha chiesto di creare un account su {{ branding.siteName }}. Confermi il Suo indirizzo e scelga la password con il link seguente; funziona una sola volta e scade il {{ fields.expiresAt }}.
+
+Conferma e scegli la password: {{ fields.link }}
+
+Se non lo ha richiesto, ignori questo messaggio: senza usare il link non sarà possibile accedere all’account.
+{% endblock %}

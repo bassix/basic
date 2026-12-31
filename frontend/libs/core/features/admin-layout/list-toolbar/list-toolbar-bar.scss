@@ -1,0 +1,64 @@
+@reference "#basic.css";
+
+// The bulk bar and the report that takes its place. Its row and the way it goes in a long list: list-toolbar.scss.
+:host {
+  // on a phone at the lower edge, above the upload window of the media library while that is open
+  .bulk {
+    --bx-list-bar-bottom: var(--bx-dock-inset, 0);
+
+    @apply pointer-events-auto fixed inset-x-0 bottom-(--bx-list-bar-bottom) z-header flex min-h-admin-save-bar flex-wrap items-center gap-2 border-t border-admin-line bg-secondary-container px-2 py-1 text-on-secondary-container shadow-high sm:relative sm:inset-auto sm:mt-(--bx-list-bar-start) sm:min-h-12 sm:rounded-md sm:border-0 sm:py-0 sm:shadow-none md:sticky md:top-header print:hidden;
+
+    // with enlarged text on a phone the buttons go below the sentence
+    &.refused {
+      @apply justify-end gap-x-1 bg-warning-container text-on-warning-container;
+    }
+
+    // the filters stay free for whoever types there; in the middle, so that the toasts at the right and the actions of
+    // the rows stay free as well
+    &.aside {
+      @apply sm:fixed sm:inset-x-gutter sm:bottom-gutter sm:mx-auto sm:mt-0 sm:w-fit sm:shadow-high md:top-auto;
+    }
+  }
+
+  // As long as it wants to be, up to the room beside the buttons. Where not even a word fits there, as with enlarged
+  // text beside the folders of the media library, the buttons go below it.
+  .count {
+    @apply max-w-(--bx-list-count) min-w-20 text-dense-label weight-semibold hyphens-auto wrap-anywhere tabular-nums;
+  }
+
+  .actions {
+    @apply flex min-w-(--bx-list-more) flex-1 items-center justify-end gap-2;
+  }
+
+  .action,
+  .more {
+    @apply shrink-0 whitespace-nowrap;
+  }
+
+  .more {
+    @apply rounded-md border border-outline bg-admin-card;
+  }
+
+  .action.select {
+    @apply me-auto underline underline-offset-4;
+  }
+
+  // still laid out, so the width it needs stays known, but gone for pointer, keyboard and screen reader
+  .overflow {
+    @apply invisible absolute;
+  }
+
+  .menu-action {
+    @apply flex min-h-admin-control cursor-pointer items-center rounded-sm px-3 py-2 text-start text-label text-on-surface hover:bg-surface-variant focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring;
+
+    &.danger {
+      @apply text-error;
+    }
+  }
+}
+
+:host([data-embedded]) {
+  .bulk {
+    @apply relative inset-auto z-raised mt-(--bx-list-bar-start) min-h-12 rounded-md border-0 py-0 shadow-none;
+  }
+}

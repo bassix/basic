@@ -1,0 +1,44 @@
+@reference "#basic.css";
+
+:host {
+  @apply grid min-w-0 items-center gap-6 md:grid-cols-2 md:gap-10;
+
+  .text {
+    @apply min-w-0;
+  }
+
+  img {
+    @apply block h-auto w-full max-w-full rounded-lg;
+  }
+
+  img.scheme-image {
+    @apply aspect-(--bx-image-ratio);
+  }
+}
+
+// the image on the left changes the order only on a wide screen; the DOM order stays text first
+:host([data-variant='left']) .image {
+  @apply md:order-first;
+}
+
+// In the admin preview the width of the preview frame decides, not the width of the window (R-32-53): the frame is the
+// container `blocks-preview`, and these rules say again, for its width, what the viewport rules above say for the screen.
+@container blocks-preview (min-width: 48rem) {
+  :host {
+    @apply grid-cols-2 gap-10;
+  }
+
+  :host([data-variant='left']) .image {
+    @apply order-first;
+  }
+}
+
+@container blocks-preview (max-width: 47.99rem) {
+  :host {
+    @apply grid-cols-1 gap-6;
+  }
+
+  :host([data-variant='left']) .image {
+    @apply order-none;
+  }
+}

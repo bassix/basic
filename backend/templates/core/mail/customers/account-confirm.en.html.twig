@@ -1,0 +1,6 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'You asked to create an account at ' ~ branding.siteName ~ '. Confirm your address and choose your password with the link below; it works once and expires on ' ~ fields.expiresAt ~ '.'} %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Confirm and choose password'} %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'If you did not ask for this, ignore this message; no account becomes usable without the link.'} %}
+{% endblock %}

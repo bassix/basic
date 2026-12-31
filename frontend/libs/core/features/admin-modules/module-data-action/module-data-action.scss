@@ -1,0 +1,9 @@
+@reference "#basic.css";
+
+:host {
+  @apply contents;
+
+  .content {
+    @apply flex flex-col gap-3;
+  }
+}

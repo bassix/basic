@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Mail\Domain\MailDeliveryReport" table="mail_delivery_report">
+        <indexes>
+            <index name="idx_mail_delivery_report_address" columns="address,received_at"/>
+            <index name="idx_mail_delivery_report_received" columns="received_at"/>
+        </indexes>
+        <unique-constraints>
+            <unique-constraint name="uniq_mail_delivery_report_hash" columns="report_hash"/>
+        </unique-constraints>
+        <id name="id" type="string" column="id" length="36"/>
+        <field name="reportHash" type="string" column="report_hash" length="64"/>
+        <field name="intentId" type="string" column="intent_id" length="36"/>
+        <field name="address" type="string" column="address" length="254"/>
+        <field name="outcome" type="string" column="outcome" length="16"/>
+        <field name="statusCode" type="string" column="status_code" length="16"/>
+        <field name="receivedAt" type="datetime_immutable" column="received_at"/>
+    </entity>
+</doctrine-mapping>

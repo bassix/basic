@@ -1,0 +1,47 @@
+# Production-ready defaults of the node service; development extras live in docker-compose.node.dev.yml.
+services:
+  node:
+    image: ${IMAGE_REPOSITORY:-basic}/node:${IMAGE_TAG:-dev}
+    build:
+      context: .
+      dockerfile: docker/node/Dockerfile
+      target: runtime
+    container_name: ${APP_NAME:?required}_node
+    restart: unless-stopped
+    environment:
+      SSR_PORT: "4000"
+      PORT: "4000"
+      NGINX_PUBLIC_MODE: ${NGINX_PUBLIC_MODE:-ssr}
+      PUBLIC_RENDER_MODE: ${PUBLIC_RENDER_MODE:-server}
+      SSR_API_BASE_URL: ${SSR_API_BASE_URL_DOCKER:-http://nginx:8081}
+      # authorized media only (docker/nginx/ssr-media.inc); the API listener above denies media
+      SSR_MEDIA_BASE_URL: ${SSR_MEDIA_BASE_URL_DOCKER:-http://nginx:8082}
+      NG_ALLOWED_HOSTS: ${NG_ALLOWED_HOSTS:-localhost,127.0.0.1,nginx,node}
+      CSP_FRAME_SRC: ${CSP_FRAME_SRC:-}
+      # The only peer of this container is nginx, which sets these headers itself (docker/nginx/public-*.inc); the SSR server
+      # builds the absolute canonical and hreflang URLs from them. The development overlay publishes the port and clears it.
+      NG_TRUST_PROXY_HEADERS: ${NG_TRUST_PROXY_HEADERS:-x-forwarded-proto,x-forwarded-host,x-forwarded-port}
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:$${SSR_PORT}/healthz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

@@ -1,0 +1,4 @@
+// The width of a list, in rem of its container (rem is the root font size inside a container query, so enlarged text
+// counts), from which the desktop controls beside a table show (admin-contact-inbox.scss, outbox.scss): every table of the
+// admin area has its room there. The table itself is measured by table.ts (TABLE_FROM_REM, and what its columns need).
+$controls: 51rem;

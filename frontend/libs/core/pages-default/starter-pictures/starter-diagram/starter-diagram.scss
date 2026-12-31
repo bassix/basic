@@ -1,0 +1,142 @@
+@reference "#basic.css";
+
+:host {
+  @apply @container block w-full;
+
+  figure {
+    @apply m-0 flex flex-col gap-3;
+  }
+
+  figcaption {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  summary {
+    @apply w-fit cursor-pointer rounded-sm py-1 text-body-2 text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+
+  details ul {
+    @apply mt-2 flex list-disc flex-col gap-1 pl-5 text-body-1 text-on-surface-variant;
+  }
+
+  .wide,
+  .middle {
+    @apply hidden h-auto w-full;
+  }
+
+  .narrow {
+    @apply block h-auto w-full max-w-112;
+  }
+
+  // frames: a dashed group, a filled part of the starter, a filled part of your own
+  .group {
+    @apply fill-none stroke-outline stroke-1;
+  }
+
+  .band {
+    @apply fill-secondary-container/60 stroke-diagram-line stroke-2;
+  }
+
+  .own {
+    @apply fill-primary-container/60 stroke-diagram-accent stroke-2;
+  }
+
+  // lines and their heads
+  path {
+    @apply fill-none stroke-diagram-line stroke-2;
+  }
+
+  path.accent {
+    @apply stroke-diagram-accent;
+  }
+
+  path.head {
+    @apply fill-diagram-line stroke-none;
+  }
+
+  path.head.accent {
+    @apply fill-diagram-accent;
+  }
+
+  // boxes
+  .box {
+    @apply fill-surface-container-lowest stroke-diagram-line stroke-2 dark:fill-surface-container-low;
+  }
+
+  .box.accent {
+    @apply stroke-diagram-accent;
+  }
+
+  .box.own {
+    @apply fill-primary-container/60 stroke-diagram-accent;
+  }
+
+  .box.planned {
+    @apply fill-none;
+  }
+
+  .box.step {
+    @apply fill-diagram-step stroke-none;
+  }
+
+  // the parts of a small page
+  .box.bar {
+    @apply fill-outline stroke-none dark:fill-outline;
+  }
+
+  .box.field {
+    @apply stroke-outline stroke-1;
+  }
+
+  .box.button {
+    @apply fill-diagram-line stroke-none dark:fill-diagram-line;
+  }
+
+  // text
+  text {
+    @apply fill-heading font-body weight-semibold;
+  }
+
+  text.text {
+    @apply fill-on-surface-variant weight-regular;
+  }
+
+  text.digit {
+    @apply fill-on-diagram-step weight-bold;
+  }
+}
+
+// one arrangement shows at a time; the widest picture has a third one between the two
+@container (width >= 46rem) {
+  :host .wide,
+  :host .middle {
+    @apply block;
+  }
+
+  :host .narrow,
+  :host .wide:has(~ .middle) {
+    @apply hidden;
+  }
+}
+
+@container (width >= 60rem) {
+  :host .middle {
+    @apply hidden;
+  }
+
+  :host .wide:has(~ .middle) {
+    @apply block;
+  }
+}
+
+// An SVG keeps its own colours in a high contrast mode; `current` is the text colour the visitor chose. `:is` lifts
+// each rule to the strongest one above.
+@media (forced-colors: active) {
+  :host :is(.group, .band, .own, .box, .box.accent, .box.step, path, path.accent) {
+    @apply fill-none stroke-current;
+  }
+
+  :host :is(path.head, path.head.accent, .box.bar, .box.button, text, text.text, text.digit) {
+    @apply fill-current;
+  }
+}

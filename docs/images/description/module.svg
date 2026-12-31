@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 768 437" width="768" height="437" role="img">
+<title>At the top is the newsletter module with one switch. Below it are three groups. Your readers get a sign-up form, a confirmation and a way to unsubscribe. Your team gets management pages, permissions and settings. In the background there are sending, privacy, and the export and erasure of personal data. When the module is off, the form and the sending rest. The data stays, and people can still unsubscribe.</title>
+<style>text{font-family:Arial, Helvetica, 'Liberation Sans', sans-serif}.page{fill:#faf8f5}.group{fill:none;stroke:#7a7a77}.band{fill:#cce5ff;fill-opacity:.6;stroke:#007dbd;stroke-width:2}.own{fill:#ffdbc9;fill-opacity:.6;stroke:#e06900;stroke-width:2}path{fill:none;stroke:#007dbd;stroke-width:2}path.accent{stroke:#e06900}path.head{fill:#007dbd;stroke:none}path.head.accent{fill:#e06900}.box{fill:#ffffff;stroke:#007dbd;stroke-width:2}.box.accent{stroke:#e06900}.box.own{fill:#ffdbc9;stroke:#e06900}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#7a7a77;stroke:none}.box.field{stroke:#7a7a77;stroke-width:1}.box.button{fill:#007dbd;stroke:none}text{fill:#0b2a3c;font-weight:700}text.text{fill:#4f4539;font-weight:400}text.digit{fill:#ffffff}
+@media (prefers-color-scheme:dark){.page{fill:#15171b}.group{fill:none;stroke:#a7a8ad}.band{fill:#004b73;fill-opacity:.6;stroke:#2b98dd;stroke-width:2}.own{fill:#753400;fill-opacity:.6;stroke:#fc7800;stroke-width:2}path{fill:none;stroke:#2b98dd;stroke-width:2}path.accent{stroke:#fc7800}path.head{fill:#2b98dd;stroke:none}path.head.accent{fill:#fc7800}.box{fill:#0f1115;stroke:#2b98dd;stroke-width:2}.box.accent{stroke:#fc7800}.box.own{fill:#753400;stroke:#fc7800}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#a7a8ad;stroke:none}.box.field{stroke:#a7a8ad;stroke-width:1}.box.button{fill:#2b98dd;stroke:none}text{fill:#f2f4f7;font-weight:700}text.text{fill:#d3c4b4;font-weight:400}text.digit{fill:#ffffff}}</style>
+<rect class="page" x="-16" y="-16" width="768" height="437" rx="12"/>
+<rect class="group" x="2" y="96" width="236" height="238.7" rx="14" stroke-dasharray="7 5"/>
+<rect class="group" x="250" y="96" width="236" height="238.7" rx="14" stroke-dasharray="7 5"/>
+<rect class="group" x="498" y="96" width="236" height="238.7" rx="14" stroke-dasharray="7 5"/>
+<path class="starter" d="M368 56V74"/>
+<path class="starter" d="M120 74H616"/>
+<path class="starter" d="M120 74V86"/>
+<path class="head starter" d="M120 95l-6 -11h12z"/>
+<path class="starter" d="M368 74V86"/>
+<path class="head starter" d="M368 95l-6 -11h12z"/>
+<path class="starter" d="M616 74V86"/>
+<path class="head starter" d="M616 95l-6 -11h12z"/>
+<rect class="box starter" x="203" y="2" width="330" height="54" rx="10"/>
+<rect class="box starter" x="14" y="128.7" width="212" height="54" rx="10"/>
+<rect class="box starter" x="14" y="190.7" width="212" height="70" rx="10"/>
+<rect class="box starter" x="14" y="268.7" width="212" height="54" rx="10"/>
+<rect class="box starter" x="262" y="128.7" width="212" height="54" rx="10"/>
+<rect class="box starter" x="262" y="190.7" width="212" height="54" rx="10"/>
+<rect class="box starter" x="262" y="252.7" width="212" height="54" rx="10"/>
+<rect class="box starter" x="510" y="128.7" width="212" height="54" rx="10"/>
+<rect class="box starter" x="510" y="190.7" width="212" height="54" rx="10"/>
+<rect class="box starter" x="510" y="252.7" width="212" height="54" rx="10"/>
+<rect class="box accent" x="2" y="348.7" width="732" height="54" rx="10"/>
+<text class="title" transform="translate(368 26)" font-size="15.3" text-anchor="middle">Newsletter module</text>
+<text class="text" transform="translate(368 43.1)" font-size="12.6" text-anchor="middle">one switch for everything in it</text>
+<text class="title" transform="translate(16 119.8)" font-size="15.3" text-anchor="start">For your readers</text>
+<text class="title" transform="translate(120 152.7)" font-size="15.3" text-anchor="middle">Sign-up form</text>
+<text class="text" transform="translate(120 169.8)" font-size="12.6" text-anchor="middle">on the start or contact page</text>
+<text class="title" transform="translate(120 214.7)" font-size="15.3" text-anchor="middle">Confirmation</text>
+<text class="text" transform="translate(120 231.8)" font-size="12.6" text-anchor="middle">only the click in the e-mail</text>
+<text class="text" transform="translate(120 248.6)" font-size="12.6" text-anchor="middle">counts</text>
+<text class="title" transform="translate(120 292.7)" font-size="15.3" text-anchor="middle">Unsubscribing</text>
+<text class="text" transform="translate(120 309.8)" font-size="12.6" text-anchor="middle">with a link in every issue</text>
+<text class="title" transform="translate(264 119.8)" font-size="15.3" text-anchor="start">For your team</text>
+<text class="title" transform="translate(368 152.7)" font-size="15.3" text-anchor="middle">Management</text>
+<text class="text" transform="translate(368 169.8)" font-size="12.6" text-anchor="middle">subscribers, lists, campaigns</text>
+<text class="title" transform="translate(368 214.7)" font-size="15.3" text-anchor="middle">Permissions</text>
+<text class="text" transform="translate(368 231.8)" font-size="12.6" text-anchor="middle">writing and sending kept apart</text>
+<text class="title" transform="translate(368 276.7)" font-size="15.3" text-anchor="middle">Settings</text>
+<text class="text" transform="translate(368 293.8)" font-size="12.6" text-anchor="middle">sending and form</text>
+<text class="title" transform="translate(512 119.8)" font-size="15.3" text-anchor="start">In the background</text>
+<text class="title" transform="translate(616 152.7)" font-size="15.3" text-anchor="middle">Sending</text>
+<text class="text" transform="translate(616 169.8)" font-size="12.6" text-anchor="middle">at the time you plan</text>
+<text class="title" transform="translate(616 214.7)" font-size="15.3" text-anchor="middle">Privacy</text>
+<text class="text" transform="translate(616 231.8)" font-size="12.6" text-anchor="middle">a section in the policy</text>
+<text class="title" transform="translate(616 276.7)" font-size="15.3" text-anchor="middle">Export and erasure</text>
+<text class="text" transform="translate(616 293.8)" font-size="12.6" text-anchor="middle">for each single person</text>
+<text class="title" transform="translate(368 372.7)" font-size="15.3" text-anchor="middle">Switched off</text>
+<text class="text" transform="translate(368 389.8)" font-size="12.6" text-anchor="middle">The form and the sending rest. The data stays, and people can still unsubscribe.</text>
+</svg>

@@ -1,0 +1,31 @@
+<bx-styleguide-section
+  anchor="forms-upload"
+  titleKey="styleguide.forms.upload.title"
+  whenKey="styleguide.forms.upload.when"
+  [code]="uploadCode"
+>
+  <div class="part">
+    @for (size of ['md', 'lg']; track size) {
+      @for (disabled of [false, true]; track disabled) {
+        <div class="cell">
+          <p class="state">
+            {{
+              (disabled ? 'styleguide.forms.states.disabled' : 'styleguide.forms.states.normal')
+                | transloco
+            }}
+          </p>
+          <bx-file-drop
+            [size]="size === 'lg' ? 'lg' : 'md'"
+            accept=".pdf,application/pdf"
+            [disabled]="disabled"
+            [chooseLabel]="'contact.attachments.choose' | transloco"
+            [dropLabel]="'contact.attachments.drop' | transloco"
+            [dropActiveLabel]="'contact.attachments.dropActive' | transloco"
+          >
+            {{ 'contact.attachments.hint' | transloco: { types: 'PDF', count: 3, size: '10 MB' } }}
+          </bx-file-drop>
+        </div>
+      }
+    }
+  </div>
+</bx-styleguide-section>

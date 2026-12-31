@@ -1,0 +1,5 @@
+@if (consent.eligible()) {
+  <bx-button variant="secondary" (click)="consent.open()">{{
+    'consent.settings' | transloco
+  }}</bx-button>
+}

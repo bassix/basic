@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Für Sie wurde ein Konto eingerichtet – {{ branding.siteName }}{% endblock %}
+{% block content %}{{ branding.siteName }} hat für Sie ein Konto mit dieser E-Mail-Adresse eingerichtet. Mit dem Konto melden Sie sich auf unserer Website an und können dort Ihre eigenen Angaben sehen und ändern.
+
+Wählen Sie dafür über den folgenden Link ein Passwort. Der Link funktioniert einmal und ist bis {{ fields.expiresAt }} gültig.
+
+Einladung annehmen: {{ fields.link }}
+
+Wenn Sie diese Nachricht nicht erwartet haben, müssen Sie nichts tun. Solange über den Link kein Passwort gewählt wurde, kann niemand das Konto nutzen.
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    Jemand mit einem Konto bei {{ branding.siteName }} möchte künftig diese E-Mail-Adresse für
+    dieses Konto verwenden. Diese Nachricht bestätigt keine Registrierung.
+  {%- endblock %}
+  {% endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    Wenn Sie diese Änderung nicht veranlasst haben, ignorieren Sie diese Nachricht: Es ändert sich
+    nichts und das Konto behält seine bisherige Adresse.
+  {%- endblock %}
+  {% endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    Wenn Sie die Änderung veranlasst haben, bestätigen Sie sie über den folgenden Link; er ist
+    einmal gültig und läuft am {{ fields.expiresAt }} ab.
+  {%- endblock %}
+  {% endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'E-Mail-Änderung bestätigen'} %}
+{% endblock %}

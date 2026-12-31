@@ -1,0 +1,86 @@
+# Devices, "stay signed in" and the step-up of the customer area `/api/customer/**` (module `customer_account`). The module
+# is not available in the stock starter, so every path answers 404 before a session or a password is read. Where a host
+# makes it available and it is on: sign in with `"remember": true` to stay signed in (cookie
+# `__Host-bx_customer_remember`); a session restored by that cookie confirms the password once with
+# `POST /api/customer/login/confirm` before it ends a device.
+#
+# The requests below send no session, so they are safe on any target and pass on both kinds of stack (as
+# auth/customer-session.http): 404 problem JSON where the area is absent, 401 problem JSON where it is served.
+
+### [smoke] POST customer password confirmation is absent or needs a customer session
+POST {{base}}/api/customer/login/confirm
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"password":"not-a-real-password"}
+
+> {%
+    client.test("[smoke] POST customer password confirmation is absent or needs a customer session", () => {
+        try {
+            client.assert((response.status === 404 && response.body.type === "about:blank") || (response.status === 401 && response.body.type === "about:blank"));
+            client.log("HTTP-CHECK PASS [smoke] POST customer password confirmation is absent or needs a customer session");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] POST customer password confirmation is absent or needs a customer session");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] GET customer devices is absent or needs a customer session
+GET {{base}}/api/customer/devices
+Accept: application/json
+
+> {%
+    // No device exists where the area is absent; the next request names a placeholder.
+    client.global.set("customerDeviceId", "00000000-0000-7000-8000-000000000066");
+    client.test("[smoke] GET customer devices is absent or needs a customer session", () => {
+        try {
+            client.assert((response.status === 404 && response.body.type === "about:blank") || (response.status === 401 && response.body.type === "about:blank"));
+            client.log("HTTP-CHECK PASS [smoke] GET customer devices is absent or needs a customer session");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] GET customer devices is absent or needs a customer session");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] POST customer device end is absent or needs a customer session
+POST {{base}}/api/customer/devices/{{customerDeviceId}}/end
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[smoke] POST customer device end is absent or needs a customer session", () => {
+        try {
+            client.assert((response.status === 404 && response.body.type === "about:blank") || (response.status === 401 && response.body.type === "about:blank"));
+            client.log("HTTP-CHECK PASS [smoke] POST customer device end is absent or needs a customer session");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] POST customer device end is absent or needs a customer session");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] POST customer other devices end is absent or needs a customer session
+POST {{base}}/api/customer/devices/end-others
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[smoke] POST customer other devices end is absent or needs a customer session", () => {
+        try {
+            client.assert((response.status === 404 && response.body.type === "about:blank") || (response.status === 401 && response.body.type === "about:blank"));
+            client.log("HTTP-CHECK PASS [smoke] POST customer other devices end is absent or needs a customer session");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] POST customer other devices end is absent or needs a customer session");
+            throw error;
+        }
+    });
+%}

@@ -1,0 +1,18 @@
+<div class="switch" role="group" [attr.aria-label]="'blog.viewLabel' | transloco">
+  <button
+    type="button"
+    [attr.aria-pressed]="value() === 'list'"
+    [attr.aria-label]="'blog.viewList' | transloco"
+    (click)="changed.emit('list')"
+  >
+    <bx-icon name="view_list" />
+  </button>
+  <button
+    type="button"
+    [attr.aria-pressed]="value() === 'grid'"
+    [attr.aria-label]="'blog.viewGrid' | transloco"
+    (click)="changed.emit('grid')"
+  >
+    <bx-icon name="grid_view" />
+  </button>
+</div>

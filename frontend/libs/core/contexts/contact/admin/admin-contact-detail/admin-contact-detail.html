@@ -1,0 +1,660 @@
+@let sender = item();
+<ng-template
+  bxAdminPageActions
+  [bxAdminPageStatus]="sender ? { tone: state().tone, label: (state().key | transloco) } : null"
+  [bxAdminPageMeta]="
+    sender
+      ? sender.name +
+        ' · ' +
+        sender.email +
+        ' · ' +
+        ('admin.contact.field.received' | transloco) +
+        ' ' +
+        (sender.createdAt | bxDate)
+      : null
+  "
+>
+  <p class="back">
+    <a class="link" routerLink="/contact/requests" [queryParams]="inboxParams()">{{
+      'admin.contact.back' | transloco
+    }}</a>
+  </p>
+  @if (item(); as item) {
+    <div class="heading-actions">
+      @if (item.status === 'spam') {
+        @if (session.can(actions.release)) {
+          <bx-button variant="secondary" [loading]="busy()" (click)="change('release')">{{
+            'admin.contact.release.action' | transloco
+          }}</bx-button>
+        }
+      } @else if (!readOnly() && session.can(actions.status)) {
+        @if (item.status === 'done') {
+          <bx-button
+            variant="secondary"
+            icon="check_circle"
+            [loading]="busy()"
+            (click)="reopen()"
+            >{{ 'admin.contact.reopen' | transloco }}</bx-button
+          >
+        } @else {
+          <bx-button
+            variant="secondary"
+            icon="check_circle"
+            [loading]="busy()"
+            (click)="markDone()"
+            >{{ 'admin.contact.done' | transloco }}</bx-button
+          >
+        }
+      }
+      <bx-icon-button
+        touch
+        icon="refresh"
+        [label]="'admin.contact.refreshThread' | transloco"
+        (click)="loadConversation()"
+      />
+      @if ((!readOnly() && session.can(actions.status)) || session.can(actions.delete)) {
+        <bx-menu-button
+          placement="auto"
+          touch
+          align="end"
+          icon="more_vert"
+          [label]="'admin.contact.more' | transloco"
+        >
+          @if (session.can(actions.status) && (item.status === 'new' || item.status === 'read')) {
+            <button
+              type="button"
+              role="menuitem"
+              tabindex="-1"
+              [disabled]="busy()"
+              (click)="markNew()"
+            >
+              {{ 'admin.contact.markNew' | transloco }}
+            </button>
+          }
+          @if (!readOnly() && session.can(actions.status) && item.status !== 'spam') {
+            <button
+              type="button"
+              role="menuitem"
+              tabindex="-1"
+              [disabled]="busy()"
+              (click)="spamming.set(true)"
+            >
+              {{ 'admin.contact.markSpam' | transloco }}
+            </button>
+          }
+          @for (action of trashActions(); track action) {
+            <button
+              type="button"
+              role="menuitem"
+              tabindex="-1"
+              [disabled]="busy()"
+              [class.purge-action]="action === 'purge'"
+              (click)="trashConsent.set(action)"
+            >
+              {{ trashLabel(action) | transloco }}
+            </button>
+          }
+        </bx-menu-button>
+      }
+    </div>
+  }
+</ng-template>
+@if (item(); as item) {
+  @if (warningId() === item.id) {
+    <bx-alert tone="warning">{{ 'admin.contact.incoming.warning' | transloco }}</bx-alert>
+  }
+  @if (newer()) {
+    <bx-alert tone="warning">{{ 'admin.contact.incoming.newer' | transloco }}</bx-alert>
+  }
+  @if (readOnly()) {
+    <bx-alert tone="info"
+      >{{ 'admin.contact.trashReadOnly' | transloco }}
+      @if (session.can(actions.delete)) {
+        {{ 'admin.contact.trashRestoreHint' | transloco }}
+      }
+    </bx-alert>
+  }
+  <div class="request-grid">
+    <div class="request-main">
+      <section
+        class="conversation"
+        [attr.aria-busy]="threadLoading()"
+        [attr.aria-label]="'admin.contact.refreshThread' | transloco"
+      >
+        <ol class="thread">
+          <li>
+            <bx-card [heading]="item.name" [level]="2">
+              <span meta
+                >{{ 'admin.contact.thread.request' | transloco }} ·
+                <time [attr.datetime]="item.createdAt">{{ item.createdAt | bxDate }}</time></span
+              >
+              <p class="message">{{ item.message }}</p>
+              @if (!readOnly() && attachments().length) {
+                <ul class="attachment-list">
+                  @for (file of attachments(); track file.id) {
+                    <li>
+                      <a class="link" [href]="file.url" download>{{ file.name }}</a>
+                      <span class="attachment-meta">{{ file.size }}</span>
+                    </li>
+                  }
+                </ul>
+              }
+            </bx-card>
+          </li>
+          @if (earlier()) {
+            <li>
+              <bx-button
+                variant="secondary"
+                size="sm"
+                [loading]="threadLoading()"
+                (click)="loadConversation(firstKey())"
+              >
+                {{ 'admin.contact.thread.earlier' | transloco
+                }}{{
+                  earlierUnread()
+                    ? ' (' + ('admin.contact.incoming.newAnswer' | transloco) + ')'
+                    : ''
+                }}
+              </bx-button>
+            </li>
+          }
+          @for (entry of thread(); track entryKey(entry)) {
+            <li [attr.data-entry-id]="entryKey(entry)" tabindex="-1">
+              @if (
+                entry.kind === 'status' ||
+                entry.kind === 'assignment' ||
+                entry.kind === 'trash' ||
+                entry.kind === 'restore'
+              ) {
+                <div class="change-line">
+                  <bx-icon
+                    [name]="entry.kind === 'assignment' ? 'account_circle' : 'check_circle'"
+                    aria-hidden="true"
+                  />
+                  <span class="sr-only">{{
+                    (entry.kind === 'assignment'
+                      ? 'admin.contact.thread.assignmentChange'
+                      : 'admin.contact.thread.stateChange'
+                    ) | transloco
+                  }}</span>
+                  <span
+                    >{{
+                      eventKey(entry)
+                        | transloco
+                          : { name: staffName(entry.author), assignee: staffName(entry.assignee) }
+                    }}
+                    ·
+                    <time [attr.datetime]="entry.createdAt">{{
+                      entry.createdAt | bxDate
+                    }}</time></span
+                  >
+                </div>
+              } @else {
+                <bx-card
+                  [variant]="entry.kind === 'customerReply' ? 'outlined' : 'filled'"
+                  [heading]="
+                    entry.kind === 'customerReply'
+                      ? entry.reportedFrom || item.name
+                      : staffName(entry.author)
+                  "
+                  [level]="2"
+                >
+                  <div meta class="entry-meta">
+                    <span
+                      >{{ 'admin.contact.thread.' + entry.kind | transloco }} ·
+                      <time [attr.datetime]="entry.createdAt">{{
+                        entry.createdAt | bxDate
+                      }}</time></span
+                    >
+                    @if (entry.kind === 'reply') {
+                      <bx-badge [tone]="replyTones[replyStatus(entry)]">{{
+                        'admin.contact.replies.status.' + replyStatus(entry) | transloco
+                      }}</bx-badge>
+                    } @else if (entry.kind === 'note') {
+                      <bx-badge icon="lock">{{
+                        'admin.contact.thread.teamOnly' | transloco
+                      }}</bx-badge>
+                    }
+                  </div>
+                  @if (entry.kind === 'reply') {
+                    @for (block of blocks(entry.message || ''); track $index) {
+                      <p class="message" [class.quote]="block.quoted">{{ block.text }}</p>
+                    }
+                    @if (entry.status === 'failed' || entry.status === 'cancelled') {
+                      <bx-alert tone="error">
+                        <p>{{ 'admin.contact.replies.notSent' | transloco }}</p>
+                        @if (entry.cancellationReason === 'contact_trashed') {
+                          <p>{{ 'admin.contact.trashCancelledReply' | transloco }}</p>
+                        }
+                        <div class="actions">
+                          @if (session.can('mail.outbox.read')) {
+                            <a class="link" routerLink="/email/outbox">{{
+                              'admin.contact.replies.openOutbox' | transloco
+                            }}</a>
+                          }
+                          @if (!readOnly()) {
+                            <bx-button
+                              variant="secondary"
+                              size="sm"
+                              [disabled]="replyUnknown() || replyBusy()"
+                              (click)="copyReply(entry)"
+                              >{{ 'admin.contact.replies.copy' | transloco }}</bx-button
+                            >
+                          }
+                        </div>
+                      </bx-alert>
+                    } @else if (entry.status === 'unknown' || entry.status === 'unavailable') {
+                      <bx-alert tone="warning">
+                        <p>{{ 'admin.contact.replies.unknown' | transloco }}</p>
+                        @if (session.can('mail.outbox.read')) {
+                          <a class="link" routerLink="/email/outbox">{{
+                            'admin.contact.replies.openOutbox' | transloco
+                          }}</a>
+                        }
+                      </bx-alert>
+                    }
+                  } @else {
+                    <p class="message">{{ entry.message }}</p>
+                  }
+                  @if (entry.kind === 'customerReply') {
+                    @if (entry.textState === 'shortened' || entry.textState === 'unreadable') {
+                      <p class="hint">
+                        {{ 'admin.contact.incoming.' + entry.textState | transloco }}
+                      </p>
+                    } @else if (!entry.message?.trim()) {
+                      <p class="hint">{{ 'admin.contact.incoming.empty' | transloco }}</p>
+                    }
+                    @if (entry.automatic) {
+                      <p class="hint">{{ 'admin.contact.incoming.automatic' | transloco }}</p>
+                    }
+                    <p class="hint">{{ 'admin.contact.incoming.senderWarning' | transloco }}</p>
+                    @let files = entry.attachments ?? [];
+                    @if (files.length) {
+                      <h3 class="hint">{{ 'admin.contact.incoming.files' | transloco }}</h3>
+                      <ul class="attachment-list hint">
+                        @for (file of files.slice(0, 10); track $index) {
+                          <li>
+                            @if (file.name) {
+                              <bdi>{{ file.name }}</bdi> ·
+                            }
+                            {{ file.type || 'application/octet-stream' }} ·
+                            @if (file.bytes < 1024) {
+                              {{ 'admin.contact.incoming.under' | transloco }}
+                            } @else {
+                              {{
+                                'admin.contact.incoming.about'
+                                  | transloco: { size: mailboxSize(file.bytes) }
+                              }}
+                            }
+                          </li>
+                        }
+                      </ul>
+                      @let more = (entry.attachmentCount ?? files.length) - 10;
+                      @if (more > 0) {
+                        <p class="hint">
+                          {{ 'admin.contact.incoming.more' | transloco: { count: more } }}
+                        </p>
+                      }
+                    } @else if (entry.attachmentPresent) {
+                      <p class="hint">{{ 'admin.contact.incoming.attachment' | transloco }}</p>
+                    }
+                  }
+                </bx-card>
+              }
+            </li>
+          }
+        </ol>
+        @if (threadLoading()) {
+          <bx-skeleton [lines]="6" />
+        }
+        @if (threadError()) {
+          <bx-alert tone="error">
+            <p>{{ 'admin.contact.thread.loadError' | transloco }}</p>
+            <bx-button variant="secondary" (click)="loadConversation()">{{
+              'admin.contact.retry' | transloco
+            }}</bx-button>
+          </bx-alert>
+        }
+      </section>
+      @if (!readOnly() && session.can(actions.reply)) {
+        @if (item.status === 'spam') {
+          <div class="composer">
+            <p>{{ 'admin.contact.spamNote' | transloco }}</p>
+          </div>
+        } @else {
+          <section class="composer" [attr.aria-label]="'admin.contact.composer.title' | transloco">
+            <h2>{{ 'admin.contact.composer.title' | transloco }}</h2>
+            <bx-button-group [label]="'admin.contact.composer.kind' | transloco">
+              <bx-button
+                variant="secondary"
+                [pressed]="kind() === 'reply'"
+                (click)="switchKind('reply')"
+                >{{ 'admin.contact.composer.reply' | transloco }}</bx-button
+              >
+              <bx-button
+                variant="secondary"
+                [pressed]="kind() === 'note'"
+                (click)="switchKind('note')"
+                >{{ 'admin.contact.composer.note' | transloco }}</bx-button
+              >
+            </bx-button-group>
+            @if (kind() === 'reply') {
+              <div class="reply-editor">
+                <p class="hint">
+                  {{
+                    'admin.contact.composer.to'
+                      | transloco
+                        : {
+                            name: item.name,
+                            email: item.email,
+                            subject: subject(),
+                            language: language(),
+                          }
+                  }}
+                </p>
+                <bx-form-field
+                  [label]="'admin.contact.replies.message' | transloco"
+                  [hint]="
+                    'admin.contact.counter'
+                      | transloco: { count: replyText().length | bxNumber, limit: 20000 | bxNumber }
+                  "
+                  [error]="
+                    !replyText().trim()
+                      ? ('admin.contact.replies.required' | transloco)
+                      : replyText().length > 20000
+                        ? ('admin.contact.tooLong' | transloco: { limit: 20000 | bxNumber })
+                        : ''
+                  "
+                >
+                  <bx-textarea
+                    [(value)]="replyText"
+                    [rows]="8"
+                    [characterLimit]="20000"
+                    [disabled]="replyBusy()"
+                  />
+                </bx-form-field>
+                <bx-checkbox [(checked)]="quote" [disabled]="replyBusy()">{{
+                  'admin.contact.composer.quote' | transloco
+                }}</bx-checkbox>
+                @if (replyError()) {
+                  <bx-alert tone="error">{{ replyError() | transloco }}</bx-alert>
+                }
+                @if (replyUnknown()) {
+                  <bx-alert class="reply-notice" tabindex="-1" tone="warning">{{
+                    'admin.contact.replies.unknown' | transloco
+                  }}</bx-alert>
+                }
+                @if (sentNotDone()) {
+                  <bx-alert tone="warning">
+                    <p>{{ 'admin.contact.replies.sentNotDone' | transloco }}</p>
+                    <bx-button variant="secondary" [loading]="busy()" (click)="markDone()">{{
+                      'admin.contact.done' | transloco
+                    }}</bx-button>
+                  </bx-alert>
+                }
+                <div class="actions">
+                  <bx-button
+                    [loading]="replyBusy()"
+                    [disabled]="replyInvalid() || sentNotDone() || replyConflict()"
+                    (click)="sendReply()"
+                    >{{ 'admin.contact.replies.send' | transloco }}</bx-button
+                  >
+                  @if (!readOnly() && session.can(actions.status)) {
+                    <bx-button
+                      variant="secondary"
+                      [disabled]="replyBusy() || replyInvalid() || sentNotDone() || replyConflict()"
+                      (click)="sendReply(true)"
+                      >{{ 'admin.contact.composer.sendDone' | transloco }}</bx-button
+                    >
+                  }
+                  <bx-button
+                    variant="secondary"
+                    [disabled]="replyInvalid() || replyBusy()"
+                    [loading]="previewBusy()"
+                    (click)="previewReply()"
+                    >{{ 'admin.contact.replies.previewAction' | transloco }}</bx-button
+                  >
+                </div>
+              </div>
+              <div class="reply-preview">
+                <h3 class="preview-title" tabindex="-1">
+                  {{ 'admin.contact.preview.title' | transloco }}
+                </h3>
+                @if (previewBusy()) {
+                  <bx-skeleton [lines]="6" />
+                }
+                @if (previewError()) {
+                  <bx-alert tone="error">{{
+                    'admin.contact.replies.previewError' | transloco
+                  }}</bx-alert>
+                }
+                @if (previewStale()) {
+                  <p class="hint">{{ 'admin.contact.preview.stale' | transloco }}</p>
+                  <bx-button
+                    variant="secondary"
+                    size="sm"
+                    [loading]="previewBusy()"
+                    (click)="previewReply()"
+                    >{{ 'admin.contact.preview.refresh' | transloco }}</bx-button
+                  >
+                }
+                @if (preview(); as mail) {
+                  <p>{{ mail.subject }}</p>
+                  <bx-mail-preview
+                    layout="stack"
+                    [html]="mail.html"
+                    [text]="mail.text"
+                    [htmlHeading]="'admin.contact.replies.previewHtml' | transloco"
+                    [textHeading]="'admin.contact.replies.previewText' | transloco"
+                  />
+                } @else {
+                  <p class="hint">{{ 'admin.contact.preview.empty' | transloco }}</p>
+                }
+              </div>
+            } @else {
+              <div class="note-editor">
+                <p class="hint">{{ 'admin.contact.team.private' | transloco }}</p>
+                <bx-form-field
+                  [label]="'admin.contact.team.note' | transloco"
+                  [hint]="
+                    'admin.contact.counter'
+                      | transloco: { count: noteText().length | bxNumber, limit: 5000 | bxNumber }
+                  "
+                  [error]="
+                    noteText().length > 0 && !noteText().trim()
+                      ? ('admin.contact.team.required' | transloco)
+                      : noteText().length > 5000
+                        ? ('admin.contact.tooLong' | transloco: { limit: 5000 | bxNumber })
+                        : ''
+                  "
+                >
+                  <bx-textarea
+                    [(value)]="noteText"
+                    [rows]="5"
+                    [characterLimit]="5000"
+                    [disabled]="noteBusy()"
+                  />
+                </bx-form-field>
+                <bx-admin-save-recovery [failure]="saveFailure" />
+                @if (noteError()) {
+                  <bx-alert tone="error">{{ 'admin.contact.team.noteError' | transloco }}</bx-alert>
+                }
+                <bx-button
+                  [loading]="noteBusy()"
+                  [disabled]="!noteText().trim() || noteText().length > 5000"
+                  (click)="saveNote()"
+                  >{{ 'admin.contact.team.saveNote' | transloco }}</bx-button
+                >
+              </div>
+            }
+            <p class="sr-only" role="status" aria-live="polite">
+              {{ announced() ? (announced() | transloco) : '' }}
+            </p>
+          </section>
+        }
+      }
+    </div>
+    <aside class="details">
+      <bx-card
+        class="contact-metadata"
+        variant="filled"
+        [heading]="'admin.contact.details' | transloco"
+        [level]="2"
+      >
+        @if (!readOnly() && session.can(actions.status)) {
+          <bx-form-field
+            [label]="'admin.contact.team.assignee' | transloco"
+            [hint]="'admin.contact.team.assignHint' | transloco"
+          >
+            <bx-select
+              #assigneeSelect
+              [options]="staffOptions()"
+              [value]="item.assignee?.id || ''"
+              [disabled]="assigning()"
+              (valueChange)="chooseAssignee($event)"
+            />
+          </bx-form-field>
+          @if (staffError()) {
+            <bx-alert tone="error">
+              <p>{{ 'admin.contact.team.staffError' | transloco }}</p>
+              <bx-button variant="secondary" size="sm" (click)="staff.reload()">{{
+                'admin.contact.retry' | transloco
+              }}</bx-button>
+            </bx-alert>
+          }
+          @if (assignError()) {
+            <bx-alert tone="error">{{ 'admin.contact.team.assignError' | transloco }}</bx-alert>
+          }
+          @if (item.assignee?.id !== session.me()?.id) {
+            <bx-button
+              variant="secondary"
+              size="sm"
+              [disabled]="assigning()"
+              (click)="chooseAssignee(session.me()?.id || '')"
+              >{{ 'admin.contact.team.assignMe' | transloco }}</bx-button
+            >
+          }
+        } @else {
+          <p>
+            {{ 'admin.contact.team.assignee' | transloco }}:
+            {{
+              item.assignee ? staffName(item.assignee) : ('admin.contact.team.nobody' | transloco)
+            }}
+          </p>
+        }
+        <dl class="facts">
+          <div class="fact">
+            <dt>{{ 'admin.contact.field.name' | transloco }}</dt>
+            <dd>{{ item.name }}</dd>
+          </div>
+          <div class="fact">
+            <dt>{{ 'admin.contact.field.email' | transloco }}</dt>
+            <dd class="email">{{ item.email }}</dd>
+          </div>
+          <div class="fact" *bxRecordCustomer="'enquiry'; id: item.id; let customer">
+            <dt>{{ 'admin.people.related.customer' | transloco }}</dt>
+            <dd>
+              <a
+                class="customer-link"
+                [queryParams]="{ owner: 'record' }"
+                [routerLink]="['/customers', customer.id]"
+                >{{ customer.label }}</a
+              >
+            </dd>
+          </div>
+          <div class="fact">
+            <dt>{{ 'admin.contact.field.locale' | transloco }}</dt>
+            <dd>{{ language() }}</dd>
+          </div>
+          <div class="fact">
+            <dt>{{ 'admin.contact.field.received' | transloco }}</dt>
+            <dd>{{ item.createdAt | bxDate }}</dd>
+          </div>
+          @for (extra of extras(); track extra.name) {
+            <div class="fact">
+              <dt>{{ extra.name }}</dt>
+              <dd>{{ extra.text }}</dd>
+            </div>
+          }
+        </dl>
+      </bx-card>
+    </aside>
+  </div>
+  <bx-dialog
+    [heading]="
+      'admin.trash.' +
+        (trashConsent() === 'move'
+          ? 'confirmMoveTitle'
+          : trashConsent() === 'restore'
+            ? 'confirmRestoreTitle'
+            : 'confirmPurgeTitle') | transloco: { title: item.name }
+    "
+    [open]="trashConsent() !== null"
+    (openChange)="$event || trashConsent.set(null)"
+  >
+    @if (trashConsent() === 'purge') {
+      <p>{{ 'admin.contact.trashPurgeWarning' | transloco: { name: item.name } }}</p>
+    } @else if (trashConsent() === 'move') {
+      <p>{{ 'admin.contact.trashMoveWarning' | transloco }}</p>
+    } @else if (trashConsent() === 'restore' && item.restorationStatus) {
+      <p>
+        {{
+          'admin.contact.trashRestoreWarning'
+            | transloco: { state: ('admin.contact.status.' + item.restorationStatus | transloco) }
+        }}
+      </p>
+      @if (item.restorationStatus === 'spam') {
+        <p>{{ 'admin.contact.trashSpamWarning' | transloco }}</p>
+      }
+    }
+    <bx-button dialog-actions autofocus variant="secondary" (click)="trashConsent.set(null)">{{
+      'admin.contact.cancel' | transloco
+    }}</bx-button>
+    <bx-button
+      dialog-actions
+      [variant]="trashConsent() === 'purge' ? 'danger' : 'primary'"
+      [loading]="busy()"
+      (click)="changeTrash()"
+      >{{ trashLabel(trashConsent() ?? 'move') | transloco }}</bx-button
+    >
+  </bx-dialog>
+  <bx-dialog
+    [heading]="'admin.contact.spam.title' | transloco: { name: item.name }"
+    [(open)]="spamming"
+  >
+    <p>{{ 'admin.contact.spam.text' | transloco }}</p>
+    <bx-button dialog-actions autofocus variant="secondary" (click)="spamming.set(false)">{{
+      'admin.contact.cancel' | transloco
+    }}</bx-button>
+    <bx-button dialog-actions variant="danger" [loading]="busy()" (click)="change('spam')">{{
+      'admin.contact.markSpam' | transloco
+    }}</bx-button>
+  </bx-dialog>
+} @else if (request.isLoading()) {
+  <bx-skeleton [lines]="6" /><bx-skeleton [lines]="4" />
+} @else {
+  <bx-error-state [problem]="problem()" [level]="2"
+    ><bx-button actions variant="secondary" (click)="retry()">{{
+      'admin.contact.retry' | transloco
+    }}</bx-button></bx-error-state
+  >
+}
+<bx-dialog
+  [heading]="
+    (noteText().trim() ? 'admin.contact.team.leaveTitle' : 'admin.contact.leave.title') | transloco
+  "
+  [open]="leaving()"
+  (openChange)="$event || answerLeave(false)"
+>
+  <p>
+    {{
+      (noteText().trim() ? 'admin.contact.team.leaveText' : 'admin.contact.leave.text') | transloco
+    }}
+  </p>
+  <bx-button dialog-actions autofocus variant="secondary" (click)="answerLeave(false)">{{
+    'admin.contact.leave.stay' | transloco
+  }}</bx-button>
+  <bx-button dialog-actions variant="danger" (click)="answerLeave(true)">{{
+    'admin.contact.leave.discard' | transloco
+  }}</bx-button>
+</bx-dialog>

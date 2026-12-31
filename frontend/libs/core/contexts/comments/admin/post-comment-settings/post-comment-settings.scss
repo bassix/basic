@@ -1,0 +1,21 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .section {
+    @apply flex flex-col gap-4;
+  }
+
+  h2 {
+    @apply text-dense-h2;
+  }
+
+  p {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  a {
+    @apply text-primary underline;
+  }
+}

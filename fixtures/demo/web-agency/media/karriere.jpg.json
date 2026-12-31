@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "karriere",
+  "prompt": "a German man of Central European appearance in his twenties with neatly styled light brown hair and a stylish casual shirt facing the camera with a friendly smile at a desk with a laptop, relaxed modern office, colleagues of different ages softly blurred in the background, flattering light, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 3760107011,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Ein Platz im Team",
+      "en": "A place on the team",
+      "fr": "Une place dans l’équipe",
+      "es": "Un lugar en el equipo",
+      "it": "Un posto nel team",
+      "nl": "Een plek in het team",
+      "pl": "Miejsce w zespole"
+    },
+    "alt": {
+      "de": "Ein junger Mann sitzt mit einem Laptop im Büro, Kollegen im Hintergrund.",
+      "en": "A young man sits with a laptop in an office, with colleagues in the background.",
+      "fr": "Un jeune homme est assis avec un ordinateur portable dans un bureau, avec des collègues à l’arrière-plan.",
+      "es": "Un joven está sentado con un portátil en una oficina, con compañeros al fondo.",
+      "it": "Un giovane è seduto con un portatile in ufficio, con alcuni colleghi sullo sfondo.",
+      "nl": "Een jonge man zit met een laptop in een kantoor, met collega’s op de achtergrond.",
+      "pl": "Młody mężczyzna siedzi z laptopem w biurze, a w tle widać osoby z zespołu."
+    },
+    "caption": {
+      "de": "Ein fiktiver Einblick in den Einstieg bei der Agentur.",
+      "en": "A fictional glimpse of joining the agency.",
+      "fr": "Un aperçu fictif de l’arrivée dans l’agence.",
+      "es": "Una escena ficticia de la incorporación a la agencia.",
+      "it": "Uno scorcio immaginario dell’ingresso in agenzia.",
+      "nl": "Een fictief kijkje bij de start van een nieuwe medewerker bij het bureau.",
+      "pl": "Fikcyjne spojrzenie na rozpoczęcie pracy w agencji."
+    }
+  }
+}

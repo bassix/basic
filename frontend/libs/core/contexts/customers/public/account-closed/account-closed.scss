@@ -1,0 +1,9 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  p {
+    @apply text-body-2 text-on-surface-variant;
+  }
+}

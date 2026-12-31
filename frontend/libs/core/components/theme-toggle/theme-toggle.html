@@ -1,0 +1,6 @@
+<button type="button" [attr.aria-pressed]="theme.dark()" (click)="theme.toggle()">
+  <span class="label">{{ 'theme.label' | transloco }}</span>
+  <span class="state" [class.compact]="compact()" aria-hidden="true">{{
+    (theme.dark() ? 'theme.on' : 'theme.off') | transloco
+  }}</span>
+</button>

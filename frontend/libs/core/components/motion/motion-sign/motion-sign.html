@@ -1,0 +1,23 @@
+@if (look() === 'boxed') {
+  <bx-icon-button
+    size="lg"
+    variant="secondary"
+    [pressed]="state.paused()"
+    [icon]="icon()"
+    [label]="'motion.pause' | transloco"
+    (click)="state.toggle()"
+  />
+} @else {
+  <button
+    type="button"
+    class="sign"
+    [attr.aria-pressed]="state.paused()"
+    [attr.aria-label]="'motion.pause' | transloco"
+    (click)="state.toggle()"
+  >
+    <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false">
+      <path class="halo" stroke-linejoin="round" [attr.d]="path()" />
+      <path class="glyph" [attr.d]="path()" />
+    </svg>
+  </button>
+}

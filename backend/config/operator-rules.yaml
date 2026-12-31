@@ -1,0 +1,45 @@
+# Validation matrix of the operator (plan 92 "Data contract Site", R-32-21). The admin and the setup check a record
+# against it on the server; GET /api/admin/operator/rules hands it to the admin form as JSON.
+#
+# - required:    fields that every operator fills (text not blank, list not empty, person named or `sameAs: owner`)
+# - released:    conditional details the public view (GET /api/operator, legal pages) shows for every operator when set
+# - conditional: fields that belong to the record only while an applying rule requires or releases them; otherwise
+#                they are stored empty
+# - rules:       a rule applies when every key of `when` (legalForm, countryCode, offering) holds one of its values;
+#                `require` adds required fields, `release` makes conditional details public
+#
+# Only the fields of the positive list of OperatorPublic can ever be public: `dpoEmail`, recipients and transport
+# addresses stay internal whatever a rule says (R-95-07). Legal bases (§ 5 DDG, § 18 MStV) are notes, not legal advice.
+# The whole developer group is optional and independent of legal form; every member is independently optional.
+# Only developerCompany enables the public credit: without it nothing is shown; a company needs no other member.
+# Developer phone and e-mail are published masked like operator contacts (R-95-03/04), decoded only after hydration.
+legalForms: [sole_proprietor, gbr, partg, ohg, kg, gmbh, ug, gmbh_co_kg, ag, se, eg, ev, other]
+offerings: [company, freelance, editorial]
+required:
+  - legalName
+  - legalForm
+  - offering
+  - owner
+  - contactPerson
+  - street
+  - houseNumber
+  - postalCode
+  - city
+  - countryCode
+  - publicEmail
+  - publicPhone
+  - contactRecipients
+  - systemRecipients
+  - hostingProvider
+  - hostingCountry
+released: [vatId, economicId, supervisoryAuthority, professionalInfo, dpoName, hostingProvider, hostingCountry]
+conditional: [responsiblePerson, responsibleAddress]
+rules:
+  # Entered in a commercial, partnership, cooperative or association register (§ 5 (1) no. 4 DDG).
+  - when: { legalForm: [partg, ohg, kg, gmbh, ug, gmbh_co_kg, ag, se, eg, ev] }
+    require: [registerCourt, registerNumber]
+    release: [registerCourt, registerNumber]
+  # Journalistic-editorial offerings name a responsible person with an address (§ 18 (2) MStV).
+  - when: { offering: [editorial] }
+    require: [responsiblePerson]
+    release: [responsiblePerson, responsibleAddress]

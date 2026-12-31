@@ -1,0 +1,18 @@
+# GET /api/admin/legal/placeholders: the approved public placeholders with their current public values.
+# Needs a signed-in session of a profile with the named right (Editorial or Admin): run auth/login.http first, the HTTP client keeps the cookie.
+
+### [smoke] The placeholders answer
+GET {{base}}/api/admin/legal/placeholders?locale=en
+Accept: application/json
+
+> {%
+    client.test("[smoke] the help lists public placeholders only", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(i => i.key === "operator.public.legalName") && !response.body.items.some(i => i.key.indexOf("operator.public.") !== 0 && i.key.indexOf("operator.") === 0), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the help lists public placeholders only");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the help lists public placeholders only");
+            throw error;
+        }
+    });
+%}

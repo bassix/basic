@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Newsletter\Domain\Campaign" table="newsletter_campaign">
+        <indexes>
+            <index name="idx_newsletter_campaign_status" columns="status,scheduled_at"/>
+            <index name="idx_newsletter_campaign_created" columns="created_at"/>
+        </indexes>
+        <id name="id" type="string" column="id" length="36"/>
+        <field name="name" type="string" column="name" length="120"/>
+        <field name="content" type="json" column="content"/>
+        <field name="target" type="json" column="target" nullable="true"/>
+        <field name="status" type="string" column="status" length="12" enum-type="App\Core\Newsletter\Domain\CampaignStatus"/>
+        <field name="version" type="integer" column="version" version="true">
+            <options>
+                <option name="default">1</option>
+            </options>
+        </field>
+        <field name="scheduledAt" type="datetime_immutable" column="scheduled_at" nullable="true"/>
+        <field name="expectedRecipients" type="integer" column="expected_recipients"/>
+        <field name="startedAt" type="datetime_immutable" column="started_at" nullable="true"/>
+        <field name="finishedAt" type="datetime_immutable" column="finished_at" nullable="true"/>
+        <field name="cursor" type="string" column="cursor_id" length="36"/>
+        <field name="skipped" type="integer" column="skipped"/>
+        <field name="pausedReason" type="string" column="paused_reason" length="24" nullable="true"/>
+        <field name="testedHash" type="string" column="tested_hash" length="64" nullable="true"/>
+        <field name="testedAt" type="datetime_immutable" column="tested_at" nullable="true"/>
+        <field name="scheduledBy" type="string" column="scheduled_by" length="64" nullable="true"/>
+        <field name="createdBy" type="string" column="created_by" length="64"/>
+        <field name="createdAt" type="datetime_immutable" column="created_at"/>
+        <field name="updatedAt" type="datetime_immutable" column="updated_at"/>
+    </entity>
+</doctrine-mapping>

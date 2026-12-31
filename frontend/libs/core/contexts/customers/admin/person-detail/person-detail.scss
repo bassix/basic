@@ -1,0 +1,63 @@
+@use '../../../../features/admin-layout/facts';
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-6;
+
+  .back {
+    @apply text-primary underline;
+  }
+
+  .identity {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  .kind {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .facts {
+    @apply min-w-0;
+  }
+
+  .contact {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  dl {
+    @apply grid grid-cols-1 gap-x-6 gap-y-3 text-body-2 sm:grid-cols-2 xl:grid-cols-3;
+  }
+
+  .fact {
+    @include facts.fact($beside: false);
+  }
+
+  // a text and the badge beside it stand on one line, as in the lists
+  dd:has(bx-badge) {
+    --bx-line: '\200b';
+
+    @apply flex flex-wrap items-baseline gap-x-2;
+  }
+
+  .actions {
+    @apply flex flex-wrap items-center gap-2 xl:contents;
+  }
+
+  // in the columns of the facts above; the fieldset around the fields takes no place of its own
+  .form {
+    @apply grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2;
+  }
+
+  .form bx-button {
+    @apply justify-self-start;
+  }
+
+  .form bx-button,
+  .wide {
+    @apply sm:col-span-2;
+  }
+
+  bx-alert a {
+    @apply text-primary underline;
+  }
+}

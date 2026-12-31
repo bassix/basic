@@ -1,0 +1,121 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .form {
+    @apply flex flex-wrap gap-6;
+
+    > * {
+      @apply w-full;
+    }
+  }
+
+  .form.compact {
+    @apply gap-4;
+  }
+
+  // an extra field with span 1 shares a row with its neighbour when there is room (like the identity fields)
+  .half {
+    @apply min-w-0 flex-1 basis-64;
+  }
+
+  .required-note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .privacy-notice {
+    @apply text-body-1 text-on-surface;
+  }
+
+  .identity {
+    @apply min-w-0 flex-1 basis-64;
+  }
+
+  // the honeypot is not part of the page for anyone: no box, no tab stop (tabindex), no reader (aria-hidden)
+  .hp {
+    @apply hidden;
+  }
+
+  .attachments {
+    @apply flex min-w-0 flex-col gap-2 border-0 p-0;
+  }
+
+  .attachments-label {
+    @apply text-label mb-2 p-0 text-on-surface;
+  }
+
+  .attachments-hint {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .attachments-list {
+    @apply m-0 flex list-none flex-col gap-2 p-0;
+  }
+
+  .attachment {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md bg-surface-container-low px-3 py-2;
+  }
+
+  .attachment-name {
+    @apply min-w-0 flex-1 break-all text-on-surface;
+  }
+
+  .attachment-size,
+  .attachment-status {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .attachment-error {
+    @apply basis-full text-error;
+  }
+
+  .attachment-progress {
+    @apply w-24;
+  }
+
+  .attachment-remove {
+    @apply min-h-10 min-w-10 cursor-pointer rounded-sm text-on-surface;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .link {
+    @apply text-primary underline underline-offset-4;
+
+    &:focus-visible {
+      @apply rounded-sm outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .actions {
+    @apply grid sm:flex sm:justify-start;
+  }
+}
+
+// Explicit field spacing uses token gaps; extra-field spans and the DOM order stay intact.
+:host .form[data-field-gap='compact'] {
+  @apply gap-4;
+}
+
+:host .form[data-field-gap='roomy'] {
+  @apply gap-8;
+}
+
+:host .form[data-name-email-row] .identity {
+  @apply flex-none basis-full;
+}
+
+:host .form[data-name-email-row='sm'] .identity {
+  @apply sm:flex-1 sm:basis-0;
+}
+
+:host .form[data-name-email-row='md'] .identity {
+  @apply md:flex-1 md:basis-0;
+}
+
+:host .form[data-name-email-row='lg'] .identity {
+  @apply lg:flex-1 lg:basis-0;
+}

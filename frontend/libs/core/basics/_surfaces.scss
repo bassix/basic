@@ -1,0 +1,49 @@
+// Public surface contract for project containers and the starter footer. Role aliases are resolved on the
+// container, inherited by core components, and never replace the paired on-band roles themselves.
+[data-surface='band-dark'] {
+  --bx-surface: var(--bx-band-dark);
+  --bx-surface-variant: var(--bx-band-dark-end);
+  --bx-surface-container-lowest: var(--bx-band-dark);
+  --bx-surface-container-low: var(--bx-band-dark);
+  --bx-surface-container: var(--bx-on-band-dark-fill, var(--bx-band-dark-end));
+  --bx-surface-container-high: var(--bx-on-band-dark-fill, var(--bx-band-dark-end));
+  --bx-on-surface: var(--bx-on-band-dark);
+  --bx-on-surface-variant: var(--bx-on-band-dark-variant);
+  --bx-heading: var(--bx-on-band-dark);
+  --bx-link: var(--bx-on-band-dark-link);
+  --bx-primary: var(--bx-on-band-dark-link);
+  --bx-on-primary: var(--bx-band-dark);
+  --bx-secondary: var(--bx-on-band-dark-link);
+  --bx-primary-container: var(--bx-on-band-dark-fill, var(--bx-band-dark-end));
+  --bx-on-primary-container: var(--bx-on-band-dark);
+  --bx-secondary-container: var(--bx-on-band-dark-fill, var(--bx-band-dark-end));
+  --bx-on-secondary-container: var(--bx-on-band-dark);
+  --bx-outline: var(--bx-on-band-dark-line, var(--bx-on-band-dark-variant));
+  --bx-outline-variant: var(--bx-on-band-dark-line, var(--bx-on-band-dark-variant));
+  --bx-focus-ring: var(--bx-on-band-dark);
+
+  background-color: var(--bx-band-dark);
+  color: var(--bx-on-band-dark);
+}
+
+// The optional light band uses the existing muted-band contract.
+[data-surface='band'] {
+  --bx-surface: var(--bx-band-muted);
+  --bx-on-surface: var(--bx-on-band-muted);
+
+  background-color: var(--bx-band-muted);
+  color: var(--bx-on-band-muted);
+}
+
+// Plain project links and focusable controls follow the same roles as core components. Component variants
+// retain their own foreground/background pair through the inherited aliases above.
+:where([data-surface='band-dark'], [data-surface='band']) {
+  // The credit links the full phrase for accessibility; only its agency name takes the link colour.
+  :where(a:not(bx-developer-credit a), bx-developer-credit a .name) {
+    color: var(--bx-link);
+  }
+
+  :where(:focus-visible) {
+    outline-color: var(--bx-focus-ring);
+  }
+}

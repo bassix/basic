@@ -1,0 +1,16 @@
+### [smoke] V4 feed (app.content_model=v4)
+GET {{base}}/api/feed?locale=en
+Accept: application/atom+xml
+
+> {%
+client.test("[smoke] v4 feed returns its public contract", function () {
+    try {
+        client.assert(response.status === 200, "status");
+        client.assert(typeof response.body === "string" && response.body.includes("http://www.w3.org/2005/Atom") && response.body.includes("<feed"), "public shape");
+        client.log("HTTP-CHECK PASS [smoke] v4 feed returns its public contract");
+    } catch (error) {
+        client.log("HTTP-CHECK FAIL [smoke] v4 feed returns its public contract");
+        throw error;
+    }
+});
+%}

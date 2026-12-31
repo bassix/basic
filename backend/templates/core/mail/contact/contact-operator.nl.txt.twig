@@ -1,0 +1,3 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Nieuwe contactaanvraag – {{ branding.siteName }}{% endblock %}
+{% block content %}{% include 'mail/_partials/contact-operator.txt.twig' with {labels: {intro: "Via het contactformulier is een nieuwe aanvraag binnengekomen.", name: "Naam", email: "E-mail", subject: "Onderwerp", message: "Bericht", noSubject: "(geen onderwerp)", attachments: "Bijlagen", reply: "Beantwoord deze e-mail om de afzender rechtstreeks te schrijven."}} %}{% endblock %}

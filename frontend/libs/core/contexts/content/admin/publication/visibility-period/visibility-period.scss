@@ -1,0 +1,48 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  fieldset {
+    @apply flex min-w-0 flex-col gap-2;
+  }
+
+  legend {
+    @apply mb-2 w-full min-w-0 max-w-full text-label text-on-surface hyphens-auto wrap-break-word whitespace-normal;
+  }
+
+  .folded {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-2 text-body-2 text-on-surface-variant;
+  }
+
+  .fields {
+    @apply flex min-w-0 flex-wrap gap-3;
+  }
+
+  bx-form-field {
+    @apply min-w-0 max-w-full flex-1 basis-56;
+  }
+
+  .note {
+    @apply m-0 text-body-2 text-on-surface-variant;
+  }
+}
+
+// Opt in only where a period lives inside a content card; the legacy editor keeps its field widths.
+:host(.compact) {
+  .fields {
+    @apply max-sm:flex-col;
+  }
+
+  bx-form-field {
+    @apply max-sm:min-w-0 max-sm:max-w-full max-sm:basis-auto;
+  }
+
+  .folded {
+    @apply max-sm:flex-col max-sm:items-start;
+  }
+
+  bx-button {
+    @apply max-sm:max-w-full;
+  }
+}

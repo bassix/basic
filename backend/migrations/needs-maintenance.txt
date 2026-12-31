@@ -1,0 +1,12 @@
+# Migrations that remove, rename or narrow something the previous release still uses (#2095, R-94-06).
+# One name per line, without .php, for example Version20270115120000. The deployment shows the maintenance page (503) from before such a
+# migration until the new release has passed its health check. A project lists its own in backend/migrations/<engine>/project/needs-maintenance.txt.
+# The author of the migration adds the line in the same pull request; bin/check/breaking-migrations.php finds a missing one.
+# A line stays for ever: installations skip releases, and going back past the migration is refused because of it. A deployment takes a line for new when
+# the running release does not have the file of the migration, so it never closes a site for one that ran long ago.
+# Expand and contract over two releases needs no entry here and stays the rule; after a listed migration only its backup leads back.
+Version20261028000100 # drops the table of the used form tokens
+Version20261107000100 # media: three columns that every new file needs
+Version20261127010000 # replaces page_path.entry_id
+Version20261222200100 # renames customer and customer_address
+Version20261226160000 # stop writes through number backfill and trigger installation

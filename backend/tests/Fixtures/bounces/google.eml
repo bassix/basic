@@ -1,0 +1,44 @@
+Return-Path: <>
+From: Mail Delivery Subsystem <mailer-daemon@googlemail.com>
+To: bounce@example.com
+Auto-Submitted: auto-replied
+Subject: Delivery Status Notification (Failure)
+References: {{message}}
+In-Reply-To: {{message}}
+X-Failed-Recipients: {{recipient}}
+Message-ID: <{{report}}@mx.google.com>
+Date: Sun, 02 Mar 2031 02:00:03 -0800 (PST)
+Content-Type: multipart/report; boundary="000000000000a1b2c305e1f2a3b4"; report-type=delivery-status
+
+--000000000000a1b2c305e1f2a3b4
+Content-Type: text/plain; charset="UTF-8"
+
+** Address not found **
+
+Your message wasn't delivered to {{recipient}} because the address couldn't be found, or is unable to receive mail.
+
+The response from the remote server was:
+550 5.1.1 The email account that you tried to reach does not exist.
+
+--000000000000a1b2c305e1f2a3b4
+Content-Type: message/delivery-status
+
+Reporting-MTA: dns; googlemail.com
+Arrival-Date: Sun, 02 Mar 2031 02:00:02 -0800 (PST)
+X-Original-Message-ID: {{message}}
+
+Final-Recipient: rfc822; {{recipient}}
+Action: failed
+Status: 5.1.1
+Remote-MTA: dns; mx.example.org. (192.0.2.10, the server for the domain example.org.)
+Diagnostic-Code: smtp; 550-5.1.1 The email account that you tried to reach does not exist. Please try
+ 550-5.1.1 double-checking the recipient's email address for typos or
+ 550 5.1.1 unnecessary spaces.
+Last-Attempt-Date: Sun, 02 Mar 2031 02:00:03 -0800 (PST)
+
+--000000000000a1b2c305e1f2a3b4
+Content-Type: message/rfc822
+
+{{headers}}
+
+--000000000000a1b2c305e1f2a3b4--

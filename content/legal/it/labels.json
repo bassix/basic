@@ -1,0 +1,18 @@
+{
+  "empty": "non indicato",
+  "legalForm": {
+    "sole_proprietor": "Ditta individuale",
+    "gbr": "Società semplice (GbR)",
+    "partg": "Società tra professionisti (PartG)",
+    "ohg": "Società in nome collettivo (OHG)",
+    "kg": "Società in accomandita semplice (KG)",
+    "gmbh": "GmbH",
+    "ug": "UG (responsabilità limitata)",
+    "gmbh_co_kg": "GmbH & Co. KG",
+    "ag": "Società per azioni (AG)",
+    "se": "Società europea (SE)",
+    "eg": "Società cooperativa registrata (eG)",
+    "ev": "Associazione registrata (e. V.)",
+    "other": "Altra"
+  }
+}

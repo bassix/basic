@@ -1,0 +1,13 @@
+@reference "#basic.css";
+
+:host {
+  @apply hidden;
+
+  &.shown {
+    @apply block;
+  }
+
+  .actions {
+    @apply flex flex-wrap gap-4 mt-4;
+  }
+}

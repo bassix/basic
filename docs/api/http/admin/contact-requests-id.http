@@ -1,0 +1,322 @@
+# GET, PATCH and DELETE /api/admin/contact-requests/{id}. Run admin/contact-requests.http first: it picks only the request of this run, and this file deletes it.
+# Needs a signed-in session: run auth/login.http first, the HTTP client keeps the cookie.
+
+### [smoke] One request
+GET {{base}}/api/admin/contact-requests/{{contact_id}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] the request answers", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the request answers");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the request answers");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Private activity history of this request
+GET {{base}}/api/admin/contact-requests/{{contact_id}}/activities?page=1&limit=20
+Accept: application/json
+
+> {%
+    client.test("[smoke] contact activity history answers with bounded paging", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.items), String(response.status));
+            client.assert(Number.isInteger(response.body.total) && response.body.page === 1 && Number.isInteger(response.body.pages), "Activity paging is invalid");
+            client.log("HTTP-CHECK PASS [smoke] contact activity history answers with bounded paging");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] contact activity history answers with bounded paging");
+            throw error;
+        }
+    });
+%}
+
+### [write] Keep this fixture request unassigned
+PATCH {{base}}/api/admin/contact-requests/{{contact_id}}/assignment
+Content-Type: application/merge-patch+json
+Accept: application/json
+Origin: {{base}}
+
+{"assigneeId": null}
+
+> {%
+    client.test("[write] contact assignment clear returns exactly 200", () => {
+        try {
+            client.assert(response.status === 200 && (response.body.assignee ?? null) === null, String(response.status));
+            client.log("HTTP-CHECK PASS [write] contact assignment clear returns exactly 200");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] contact assignment clear returns exactly 200");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back unassigned state
+GET {{base}}/api/admin/contact-requests/{{contact_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the fixture request is unassigned", () => {
+        try {
+            client.assert(response.status === 200 && (response.body.assignee ?? null) === null, String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the fixture request is unassigned");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the fixture request is unassigned");
+            throw error;
+        }
+    });
+%}
+
+### [write] Add an internal note removed with this fixture
+POST {{base}}/api/admin/contact-requests/{{contact_id}}/notes
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"id":"{{contact_id}}","message":"QA internal note; deleted with this fixture."}
+
+> {%
+    client.test("[write] the internal note is created without mailing the visitor", () => {
+        try {
+            client.assert(response.status === 201 && response.body.id === client.global.get("contact_id") && response.body.kind === "note" && response.body.message === "QA internal note; deleted with this fixture.", String(response.status));
+            client.log("HTTP-CHECK PASS [write] the internal note is created without mailing the visitor");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the internal note is created without mailing the visitor");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the persisted internal note
+GET {{base}}/api/admin/contact-requests/{{contact_id}}/activities?page=1&limit=20
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the internal note is in private history", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.id === client.global.get("contact_id") && item.kind === "note" && item.message === "QA internal note; deleted with this fixture."), String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the internal note is in private history");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the internal note is in private history");
+            throw error;
+        }
+    });
+%}
+
+### [write] Mark as read
+PATCH {{base}}/api/admin/contact-requests/{{contact_id}}
+Content-Type: application/merge-patch+json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "status": "read"
+}
+
+> {%
+    client.test("[write] the status is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "read", String(JSON.stringify(response.body)));
+            client.log("HTTP-CHECK PASS [write] the status is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the status is stored");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted read status
+GET {{base}}/api/admin/contact-requests/{{contact_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the contact status is read", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "read", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the contact status is read");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the contact status is read");
+            throw error;
+        }
+    });
+%}
+
+### [write] Restore new status
+PATCH {{base}}/api/admin/contact-requests/{{contact_id}}
+Content-Type: application/merge-patch+json
+Accept: application/json
+Origin: {{base}}
+
+{"status": "new"}
+
+> {%
+    client.test("[write] contact status restore returns exactly 200", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] contact status restore returns exactly 200");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] contact status restore returns exactly 200");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read restored new status
+GET {{base}}/api/admin/contact-requests/{{contact_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the contact status is restored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "new", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the contact status is restored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the contact status is restored");
+            throw error;
+        }
+    });
+%}
+
+### [write] Move this request to Trash before permanent erasure
+POST {{base}}/api/admin/contact-requests/{{contact_id}}/trash
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] contact moves to Trash", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "trash", String(response.status));
+            client.log("HTTP-CHECK PASS [write] contact moves to Trash");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] contact moves to Trash");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted Trash state
+GET {{base}}/api/admin/contact-requests/{{contact_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves contact is trashed", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "trash", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves contact is trashed");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves contact is trashed");
+            throw error;
+        }
+    });
+%}
+
+### [write] Restore without sending or reassigning
+POST {{base}}/api/admin/contact-requests/{{contact_id}}/restore
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] contact restores its previous new state", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "new", String(response.status));
+            client.log("HTTP-CHECK PASS [write] contact restores its previous new state");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] contact restores its previous new state");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read restored request
+GET {{base}}/api/admin/contact-requests/{{contact_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves restored state", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "new", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves restored state");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves restored state");
+            throw error;
+        }
+    });
+%}
+
+### [write] Move back to Trash before permanent deletion
+POST {{base}}/api/admin/contact-requests/{{contact_id}}/trash
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] contact is trashed for final erasure", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "trash", String(response.status));
+            client.log("HTTP-CHECK PASS [write] contact is trashed for final erasure");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] contact is trashed for final erasure");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read final Trash state
+GET {{base}}/api/admin/contact-requests/{{contact_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves final Trash state", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "trash", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves final Trash state");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves final Trash state");
+            throw error;
+        }
+    });
+%}
+
+### [write] Delete
+DELETE {{base}}/api/admin/contact-requests/{{contact_id}}
+Content-Type: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[write] deleting the fixture contact returns exactly 204", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [write] deleting the fixture contact returns exactly 204");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] deleting the fixture contact returns exactly 204");
+            throw error;
+        }
+    });
+%}
+
+### [write] Gone
+GET {{base}}/api/admin/contact-requests/{{contact_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the deleted request is 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the deleted request is 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the deleted request is 404");
+            throw error;
+        }
+    });
+%}

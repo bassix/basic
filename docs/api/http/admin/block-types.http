@@ -1,0 +1,18 @@
+# The block catalog the content editor generates its forms from (R-32-03, #1341). Read-only; needs blog.read.
+
+### [smoke] The catalog lists the core types with their typed fields
+GET {{base}}/api/admin/block-types
+Accept: application/json
+
+> {%
+    client.test("[smoke] The catalog lists the core types with their typed fields", () => {
+        try {
+            const names = Array.isArray(response.body.types) ? response.body.types.map(item => item.name) : [];
+            client.assert(response.status === 200 && names.includes("text") && names.includes("image") && response.body.types.every(item => Array.isArray(item.fields)), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The catalog lists the core types with their typed fields");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The catalog lists the core types with their typed fields");
+            throw error;
+        }
+    });
+%}

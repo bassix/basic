@@ -1,0 +1,27 @@
+@use '../../admin-layout/facts';
+@reference "#basic.css";
+
+:host {
+  @apply contents;
+
+  .content,
+  .facts {
+    @apply flex flex-col gap-3;
+  }
+
+  .facts.cascade {
+    @apply gap-0 divide-y divide-admin-line rounded-md border border-admin-line bg-admin-chrome;
+
+    .fact {
+      @apply p-3;
+    }
+  }
+
+  .fact {
+    @include facts.fact($beside: false);
+
+    dd {
+      @apply whitespace-pre-line;
+    }
+  }
+}

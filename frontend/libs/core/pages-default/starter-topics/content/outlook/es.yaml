@@ -1,0 +1,42 @@
+title: Qué viene después
+description: 'Qué áreas están previstas y qué puede utilizar ya hoy.'
+sections:
+  - heading: Qué hay hoy
+    paragraphs:
+      - 'El sitio web, la administración y los módulos se pueden usar ya hoy. Inicio de sesión, permisos, medios, correo y diseño existen una sola vez y sirven para todas las partes. Las próximas áreas se apoyarán en esa misma plataforma. Una tienda, por ejemplo, encontraría allí buena parte de lo que necesita. El sitio ya envía correos por sí mismo.'
+      - 'Están previstos una tienda, un portal de clientes y software empresarial. Todavía no hay fecha. Cada parte seguirá siendo opcional. Quien solo quiera un sitio web seguirá teniendo solo un sitio web.'
+      - 'Las partes nuevas llegarán como módulos. Estarán en la misma lista que el blog, con su propio interruptor. En su sitio no cambia nada mientras usted no lo use.'
+    picture:
+      alt: 'A la izquierda está lo que hay hoy, el sitio web, la administración y los módulos. A la derecha, con líneas discontinuas, están una tienda, un portal de clientes y software empresarial. Están previstos y son opcionales. Los dos lados descansan sobre una plataforma común con inicio de sesión, permisos, medios, correo y diseño.'
+      caption: 'Las líneas continuas muestran lo que existe. Las discontinuas muestran lo previsto.'
+      labels:
+        today: Hoy
+        site: [Sitio web, 'público, hasta siete idiomas']
+        admin: [Administración, 'páginas, medios, cuentas']
+        modules: [Módulos, 'por ejemplo blog, contacto, boletín']
+        planned: 'Previsto, cada parte a elegir'
+        shop: [Tienda, 'catálogo, cesta, pedido']
+        portal: [Portal de clientes, 'pedidos, documentos, mensajes']
+        business: [Software empresarial, el trabajo diario del equipo]
+        platform: Una plataforma común
+        signin: Acceso
+        rights: Permisos
+        media: Medios
+        mail: Correo
+        design: Diseño
+  - heading: Tienda
+    planned: true
+    paragraphs:
+      - 'En la tienda, los clientes podrán encontrar sus productos en un catálogo y ponerlos en la cesta. Después harán el pedido. Está pensada para proyectos que quieren vender en su sitio. Aún no se ha decidido qué formas de pago tendrá.'
+      - 'Hasta entonces, usted presenta sus productos en páginas normales, con texto e imágenes. Quien quiera comprar le escribe con el formulario de contacto. Para cantidades pequeñas suele bastar. Además verá qué preguntas surgen antes de una compra.'
+  - heading: Portal de clientes
+    planned: true
+    paragraphs:
+      - 'En el portal, los clientes podrán encontrar todo lo suyo, es decir, pedidos, documentos y mensajes. Una duda sobre una entrega se planteará junto al propio pedido.'
+      - 'La primera parte está en desarrollo. Con las cuentas de clientes, los visitantes podrán iniciar sesión y mantener sus datos al día. Usted decidirá si se puede registrar cualquiera o solo quien usted invite. Una cuenta de cliente nunca abre la administración. Esa separación valdrá también para el portal. Hasta entonces, los clientes le escriben con el formulario de contacto.'
+  - heading: Software empresarial
+    planned: true
+    paragraphs:
+      - 'Detrás de cada pedido hay trabajo. Alguien prepara el paquete y escribe la factura mientras una compañera responde preguntas. Esas tareas encontrarán más adelante su lugar en la misma plataforma, con las mismas cuentas y permisos.'
+      - 'Aún no está decidido por dónde se empezará. Para las solicitudes de contacto ya hay una lista común. Su equipo asigna allí cada solicitud a una persona, responde por correo y la marca como resuelta. Las notas entre compañeros quedan en el equipo.'
+      - 'Si quiere prepararse, siga una consulta corriente desde que llega hasta que se cierra. Anote quién la atiende y dónde se queda parada. Con esa lista verá más adelante si alguna de las partes previstas le ahorra trabajo. Quizá baste al final con una frase más clara en el sitio.'

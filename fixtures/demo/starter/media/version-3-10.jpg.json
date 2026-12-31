@@ -1,0 +1,45 @@
+{
+ "backend": "sd.cpp vulkan",
+ "format": "jpeg",
+ "height": 896,
+ "max_bytes": 2000000,
+ "model": "Z-Image-Turbo (z_image_turbo-Q8_0.gguf), text encoder Qwen3-4B-Instruct-2507-Q8_0",
+ "name": "version-3-10",
+ "prompt": "a desktop rotary card file standing on a clean white desk, a wheel of blank white index cards on a light grey metal frame with a round knob at the side, the cards fanned open at the top, exactly one bright orange index card standing among the white cards being the only coloured card, all cards empty without any writing, seen from the front slightly from the side, bright office softly out of focus behind, nothing else on the desk, simple geometry, no labels, no people, photorealistic industrial still life photograph, crisp focus, clean uncluttered composition, soft daylight from the side, neutral light grey tones with a small orange accent, shot on a full-frame camera, 50mm lens, high detail",
+ "quality": 90,
+ "quantize": 8,
+ "seed": 26122623,
+ "steps": 9,
+ "tool": "stable-diffusion.cpp",
+ "tool_version": "ghcr.io/leejet/stable-diffusion.cpp@sha256:ec23e06bd793db98fcc14917a5f79bdd7bb91e3189ff9fb21ea35c2037d11aad",
+ "width": 1600,
+ "metadata": {
+  "title": {
+   "de": "Karteikasten mit einer orangefarbenen Karte",
+   "en": "Card index box with one orange card",
+   "pl": "Skrzynka kartotekowa z jedną pomarańczową kartą",
+   "fr": "Boîte à fiches avec une fiche orange",
+   "es": "Fichero con una ficha naranja",
+   "nl": "Kaartenbak met één oranje kaartje",
+   "it": "Schedario con una scheda arancione"
+  },
+  "alt": {
+   "de": "Hellgrauer Karteikasten auf einem weißen Schreibtisch, gefüllt mit leeren weißen Karteikarten. Zwischen ihnen steckt eine einzelne orangefarbene Karte.",
+   "en": "A light grey card index box on a white desk, full of blank white cards. A single orange card sits among them.",
+   "pl": "Jasnoszara skrzynka kartotekowa na białym biurku, pełna czystych białych kart. Wśród nich tkwi jedna pomarańczowa karta.",
+   "fr": "Une boîte à fiches gris clair posée sur un bureau blanc, remplie de fiches blanches vierges. Une seule fiche orange se trouve parmi elles.",
+   "es": "Un fichero gris claro sobre un escritorio blanco, lleno de fichas blancas sin escribir. Entre ellas hay una sola ficha naranja.",
+   "nl": "Een lichtgrijze kaartenbak op een wit bureau, vol onbeschreven witte kaartjes. Daartussen zit één oranje kaartje.",
+   "it": "Uno schedario grigio chiaro su una scrivania bianca, pieno di schede bianche senza scritte. Tra queste c’è una sola scheda arancione."
+  },
+  "caption": {
+   "de": "Im vorbereiteten Kundenbereich ist ein Kunde ein Privatkunde oder eine Firma.",
+   "en": "In the prepared customer area, a customer is a private person or a company.",
+   "pl": "W przygotowanej strefie klienta klientem jest osoba prywatna albo firma.",
+   "fr": "Dans l’espace client en préparation, un client est un particulier ou une entreprise.",
+   "es": "En el área de clientes ya preparada, un cliente es un particular o una empresa.",
+   "nl": "In de voorbereide klantomgeving is een klant een particulier of een bedrijf.",
+   "it": "Nell’area clienti predisposta un cliente è un privato o un’azienda."
+  }
+ }
+}

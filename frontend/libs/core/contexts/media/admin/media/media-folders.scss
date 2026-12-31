@@ -1,0 +1,51 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-3;
+
+  .breadcrumbs,
+  .actions,
+  .folders li {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .folders li {
+    @apply flex-nowrap justify-between;
+  }
+
+  .folder-name {
+    @apply min-w-0 max-w-full;
+  }
+
+  .folder-label {
+    @apply block min-w-0 max-w-full text-left wrap-anywhere;
+  }
+
+  .folder-result {
+    @apply min-w-0 flex-1;
+  }
+
+  .folder-path {
+    @apply wrap-break-word;
+  }
+
+  .menu-action {
+    @apply block w-full px-4 py-2 text-left text-body-2 text-on-surface hover:bg-surface-variant focus:bg-surface-variant;
+  }
+
+  .delete-folder {
+    @apply text-error;
+  }
+
+  .folders {
+    @apply flex list-none flex-col gap-2 p-0;
+  }
+
+  form {
+    @apply flex flex-col gap-4;
+  }
+
+  p {
+    @apply text-body-2 text-on-surface-variant;
+  }
+}

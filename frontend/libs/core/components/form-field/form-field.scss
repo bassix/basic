@@ -1,0 +1,39 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .field {
+    @apply flex flex-col;
+  }
+
+  .label,
+  .hint {
+    @apply min-w-0 max-w-full hyphens-auto wrap-break-word whitespace-normal;
+  }
+
+  .label {
+    @apply mb-1 text-label text-on-surface;
+  }
+
+  .marker {
+    @apply ml-1 text-error;
+  }
+
+  .hint {
+    @apply mt-1 text-body-2 text-on-surface-variant;
+  }
+
+  .error {
+    @apply mt-1 flex items-start gap-1 text-body-2 text-error;
+
+    bx-icon {
+      @apply size-5;
+    }
+  }
+}
+
+// Opt-in spacing for spacious forms; existing component states remain unchanged.
+:host([data-density='comfortable']) .label {
+  @apply mb-2;
+}

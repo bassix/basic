@@ -1,0 +1,70 @@
+{
+  "home": {
+    "title": "Benvenuto in basic",
+    "hero": {
+      "hello": "Salve,",
+      "subline": "Il Suo starter per siti headless. Pronto in pochi minuti.",
+      "another": "Mostra un altro nome"
+    },
+    "statements": {
+      "code": {
+        "title": "Le pagine sono codice",
+        "text": "Ogni pagina è un componente nel repository. La modifichi, la revisioni e la pubblichi come qualsiasi altro codice. Nessun page builder si mette in mezzo."
+      },
+      "languages": {
+        "title": "Sette lingue, un clic",
+        "text": "Lo starter include inglese, tedesco, polacco, francese, spagnolo, olandese e italiano. I visitatori possono cambiare lingua con un clic e la scelta viene ricordata."
+      },
+      "colors": {
+        "title": "I Suoi colori, ovunque",
+        "text": "Scelga un colore del marchio. Da questo derivano i temi chiaro e scuro, il contrasto e lo stile di ogni componente."
+      }
+    },
+    "tiles": {
+      "label": "Scopri il sito",
+      "news": {
+        "title": "Blog",
+        "text": "Storie, novità e guide. Sfogli gli ultimi articoli o esplori una categoria.",
+        "link": "Leggi il blog"
+      },
+      "contact": {
+        "title": "Contatti",
+        "text": "Ci scriva. Il modulo invia il messaggio via e-mail al gestore.",
+        "link": "Vai al modulo di contatto"
+      },
+      "admin": {
+        "title": "Amministrazione",
+        "text": "Un'area riservata per gestire il sito. Acceda per aprirla.",
+        "link": "Vai all'accesso"
+      }
+    }
+  },
+  "seo": {
+    "start": {
+      "description": "Avvii il Suo sito headless in pochi minuti: pagine renderizzate sul server in sette lingue, temi chiari e scuri e un unico file di token per tutto il design."
+    },
+    "styleguide": {
+      "title": "Guida di stile",
+      "description": "Le basi del design in modalità chiara e scura: colori, tipografia, spaziature e componenti, con valori di contrasto conformi al livello AA.",
+      "pages": {
+        "principles": "Principi · Guida di stile",
+        "basics": "Elementi di base · Guida di stile",
+        "components": "Componenti · Guida di stile",
+        "actions": "Azioni · Guida di stile",
+        "forms": "Moduli · Guida di stile",
+        "navigation": "Navigazione · Guida di stile",
+        "feedback": "Feedback · Guida di stile",
+        "overlays": "Sovrapposizioni · Guida di stile",
+        "data": "Dati · Guida di stile",
+        "templates": "Modelli · Guida di stile",
+        "features": "Funzionalità · Guida di stile",
+        "applications": "Applicazioni · Guida di stile",
+        "email": "E-mail",
+        "cms": "Componenti CMS",
+        "formatting": "Formattazione dei contenuti (Markdown)",
+        "media": "Contenuti multimediali",
+        "buildOuts": "Build-outs"
+      }
+    }
+  }
+}

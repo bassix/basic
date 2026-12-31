@@ -1,0 +1,18 @@
+# GET /api/admin/operator/rules: which details legal form, country and offering require.
+# Needs a signed-in session: run auth/login.http first, the HTTP client keeps the cookie.
+
+### [smoke] Rules
+GET {{base}}/api/admin/operator/rules
+Accept: application/json
+
+> {%
+    client.test("[smoke] the rules answer", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the rules answer");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the rules answer");
+            throw error;
+        }
+    });
+%}

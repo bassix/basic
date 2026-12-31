@@ -1,0 +1,5 @@
+@reference "#basic.css";
+
+:host a {
+  @apply rounded-sm text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+}

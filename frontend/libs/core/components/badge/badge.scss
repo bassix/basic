@@ -1,0 +1,62 @@
+@reference "#basic.css";
+
+:host {
+  @apply inline-flex min-w-0 max-w-full;
+
+  .badge {
+    @apply inline-flex items-center gap-1 whitespace-nowrap min-h-6 max-w-full rounded-full px-3 py-1 text-label;
+  }
+
+  .text {
+    @apply truncate;
+  }
+
+  bx-icon {
+    @apply size-4 shrink-0;
+  }
+}
+
+:host([data-wrap]) {
+  // on two or three lines the pill becomes a rounded box and the icon stays at the first line
+  .badge {
+    @apply items-start rounded-lg whitespace-normal;
+  }
+
+  // the icon box is as high as a line, so it stays centred on the first line (and a one-line badge is unchanged)
+  bx-icon {
+    @apply h-lh;
+  }
+
+  .text {
+    @apply min-w-0 overflow-visible text-clip whitespace-normal wrap-anywhere;
+  }
+}
+
+:host-context(.admin-large-text) :host([data-wrap]) .badge {
+  @apply flex-wrap px-1;
+
+  // Give the label its own line if it needs the space taken by the icon.
+  .text {
+    @apply max-w-full;
+  }
+}
+
+:host([data-tone='neutral']) .badge {
+  @apply bg-surface-variant text-on-surface-variant;
+}
+
+:host([data-tone='success']) .badge {
+  @apply bg-success-container text-on-success-container;
+}
+
+:host([data-tone='warning']) .badge {
+  @apply bg-warning-container text-on-warning-container;
+}
+
+:host([data-tone='error']) .badge {
+  @apply bg-error-container text-on-error-container;
+}
+
+:host([data-tone='info']) .badge {
+  @apply bg-info-container text-on-info-container;
+}

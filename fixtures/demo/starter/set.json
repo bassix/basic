@@ -1,0 +1,149 @@
+{
+  "name": "starter",
+  "receipt": "demo-starter-v1",
+  "terms": {
+    "categories": {
+      "versions": [
+        "Versions",
+        "Versionen",
+        "Wersje",
+        "Nos versions",
+        "Versiones",
+        "Versies",
+        "Versioni"
+      ]
+    }
+  },
+  "contents": [
+    {
+      "id": "version-3-2",
+      "kind": "post",
+      "status": "published",
+      "publishedAt": "2026-11-22T08:00:00+00:00",
+      "listing": "blog",
+      "categories": [
+        "versions"
+      ],
+      "folder": "Blog",
+      "image": "version-3-2"
+    },
+    {
+      "id": "version-3-3",
+      "kind": "post",
+      "status": "published",
+      "publishedAt": "2026-11-27T08:00:00+00:00",
+      "listing": "blog",
+      "categories": [
+        "versions"
+      ],
+      "folder": "Blog",
+      "image": "version-3-3"
+    },
+    {
+      "id": "version-3-5",
+      "kind": "post",
+      "status": "published",
+      "publishedAt": "2026-12-02T08:00:00+00:00",
+      "listing": "blog",
+      "categories": [
+        "versions"
+      ],
+      "folder": "Blog",
+      "image": "version-3-5"
+    },
+    {
+      "id": "version-3-6",
+      "kind": "post",
+      "status": "published",
+      "publishedAt": "2026-12-16T08:00:00+00:00",
+      "listing": "blog",
+      "categories": [
+        "versions"
+      ],
+      "folder": "Blog",
+      "image": "version-3-6"
+    },
+    {
+      "id": "version-3-7",
+      "kind": "post",
+      "status": "published",
+      "publishedAt": "2026-12-23T03:37:00+00:00",
+      "listing": "blog",
+      "categories": [
+        "versions"
+      ],
+      "folder": "Blog",
+      "image": "version-3-7"
+    },
+    {
+      "id": "version-3-8",
+      "kind": "post",
+      "status": "published",
+      "publishedAt": "2026-12-23T08:00:00+00:00",
+      "listing": "blog",
+      "categories": [
+        "versions"
+      ],
+      "folder": "Blog",
+      "image": "version-3-8"
+    },
+    {
+      "id": "version-3-9",
+      "kind": "post",
+      "status": "published",
+      "publishedAt": "2026-12-25T03:36:03+00:00",
+      "listing": "blog",
+      "categories": [
+        "versions"
+      ],
+      "folder": "Blog",
+      "image": "version-3-9"
+    },
+    {
+      "id": "trial-server",
+      "kind": "post",
+      "status": "published",
+      "publishedAt": "2026-12-25T08:00:00+00:00",
+      "listing": "blog",
+      "categories": [],
+      "folder": "Blog",
+      "image": "trial-server"
+    },
+    {
+      "id": "version-3-10",
+      "kind": "post",
+      "status": "published",
+      "publishedAt": "2026-12-26T08:00:00+00:00",
+      "listing": "blog",
+      "categories": [
+        "versions"
+      ],
+      "folder": "Blog",
+      "image": "version-3-10"
+    },
+    {
+      "id": "version-3-11",
+      "kind": "post",
+      "status": "published",
+      "publishedAt": "2026-12-30T08:00:00+00:00",
+      "listing": "blog",
+      "categories": [
+        "versions"
+      ],
+      "folder": "Blog",
+      "image": "version-3-11"
+    },
+    {
+      "id": "version-3-12",
+      "kind": "post",
+      "status": "published",
+      "publishedAt": "2026-12-31T08:00:00+00:00",
+      "listing": "blog",
+      "categories": [
+        "versions"
+      ],
+      "folder": "Blog",
+      "image": "version-3-12"
+    }
+  ]
+}

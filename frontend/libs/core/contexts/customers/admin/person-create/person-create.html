@@ -1,0 +1,148 @@
+<bx-dialog
+  initialFocus="form input, form select"
+  [heading]="(invite() ? 'admin.customers.invite.title' : 'admin.people.create.title') | transloco"
+  [open]="open()"
+  [closeGuard]="guardClose"
+  (openChange)="$event || close()"
+  [locked]="busy()"
+>
+  <form class="form" novalidate (submit)="save($event)">
+    <fieldset [bxBusyFields]="busy()">
+      <bx-form-field class="wide" [label]="'admin.people.kind.label' | transloco"
+        ><bx-select [options]="kindOptions()" [formField]="draft.kind"
+      /></bx-form-field>
+      @if (!invite()) {
+        <p>{{ 'admin.people.number.hint' | transloco }}</p>
+      }
+      @if (company()) {
+        <bx-form-field
+          [label]="'admin.people.company.name' | transloco"
+          [required]="true"
+          [error]="fieldError('companyName')"
+          ><bx-input autocomplete="off" [formField]="draft.companyName"
+        /></bx-form-field>
+        <bx-form-field
+          [label]="'admin.people.company.vatIdOptional' | transloco"
+          [error]="fieldError('vatId')"
+          ><bx-input autocomplete="off" [formField]="draft.vatId"
+        /></bx-form-field>
+        <bx-form-field
+          [label]="'admin.people.contactPerson.companyPhone' | transloco"
+          [error]="fieldError('phone')"
+          ><bx-input type="tel" autocomplete="off" [formField]="draft.phone"
+        /></bx-form-field>
+        @if (showPerson()) {
+          <h3>
+            {{ 'admin.people.contactPerson.' + (invite() ? 'label' : 'optional') | transloco }}
+          </h3>
+        } @else {
+          <bx-button class="expand" variant="secondary" (click)="addPerson()">{{
+            'admin.people.contactPerson.add' | transloco
+          }}</bx-button>
+        }
+      }
+      @if (showPerson()) {
+        <bx-form-field
+          [label]="'admin.people.field.firstName' | transloco"
+          [error]="fieldError('firstName')"
+          ><bx-input autocomplete="off" [formField]="draft.firstName"
+        /></bx-form-field>
+        <bx-form-field
+          [label]="'admin.people.field.lastName' | transloco"
+          [hint]="
+            !invite() && !fieldError('lastName')
+              ? ('admin.people.number.identify' | transloco)
+              : undefined
+          "
+          [error]="fieldError('lastName')"
+          ><bx-input autocomplete="off" [formField]="draft.lastName"
+        /></bx-form-field>
+        <bx-form-field
+          [label]="
+            (draft.email().required() ? 'admin.users.field.email' : 'admin.people.field.email')
+              | transloco
+          "
+          [required]="draft.email().required()"
+          [error]="fieldError('email')"
+          ><bx-input type="email" autocomplete="off" [formField]="draft.email"
+        /></bx-form-field>
+        @if (company()) {
+          <bx-form-field
+            [label]="'admin.people.field.function' | transloco"
+            [error]="fieldError('function')"
+            ><bx-input autocomplete="off" [formField]="draft.function"
+          /></bx-form-field>
+        }
+        <bx-form-field
+          class="wide"
+          [label]="'admin.people.field.locale' | transloco"
+          [hint]="
+            accounts() || invite() ? ('admin.people.create.localeHint' | transloco) : undefined
+          "
+          [error]="fieldError('locale')"
+          ><bx-select
+            [options]="language.options()"
+            [formField]="draft.locale"
+            [placeholder]="'admin.users.invite.siteDefault' | transloco"
+        /></bx-form-field>
+      }
+      @if (!company()) {
+        <bx-form-field
+          [label]="'admin.people.create.phone' | transloco"
+          [error]="fieldError('phone')"
+          ><bx-input type="tel" autocomplete="off" [formField]="draft.phone"
+        /></bx-form-field>
+      }
+      @if (invite()) {
+        <bx-form-field class="wide" [hint]="'admin.people.invitation.shareHint' | transloco"
+          ><bx-checkbox [(checked)]="share">{{
+            'admin.people.invitation.share' | transloco
+          }}</bx-checkbox></bx-form-field
+        >
+      }
+    </fieldset>
+    @if (accounts() || invite()) {
+      <p>
+        {{ (invite() ? 'admin.customers.invite.note' : 'admin.people.create.note') | transloco }}
+      </p>
+    }
+    <bx-admin-save-recovery [failure]="saveFailure" />
+    @if (taken()?.text ?? error(); as error) {
+      <bx-alert tone="error"
+        >{{ error | transloco }}
+        @if (taken()?.customer; as id) {
+          <a
+            [queryParams]="taken()?.legacy || accounts() ? {} : { owner: 'record' }"
+            [routerLink]="[taken()?.legacy ? '/customers/legacy' : '/customers', id]"
+            >{{ 'admin.customers.invite.open' | transloco }}</a
+          >
+        }
+      </bx-alert>
+    }
+    <div class="buttons">
+      <bx-button variant="secondary" [disabled]="busy()" (click)="cancel()">{{
+        'admin.users.cancel' | transloco
+      }}</bx-button
+      ><bx-button type="submit" [loading]="busy()">{{
+        (invite() ? 'admin.customers.invite.send' : 'admin.people.create.save') | transloco
+      }}</bx-button>
+    </div>
+  </form>
+</bx-dialog>
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="leaving()"
+  (openChange)="$event || answer(false)"
+>
+  <p>{{ 'admin.people.leave' | transloco }}</p>
+  <ng-container dialog-actions>
+    @if (leaving()) {
+      <bx-button variant="secondary" (click)="answer(false)">{{
+        'admin.settings.leave.stay' | transloco
+      }}</bx-button>
+      <bx-button variant="danger" (click)="answer(true)">{{
+        'admin.settings.leave.discard' | transloco
+      }}</bx-button>
+    }
+  </ng-container>
+</bx-dialog>

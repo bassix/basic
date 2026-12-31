@@ -1,0 +1,129 @@
+<bx-brand-banner class="banner" [priority]="true" bleed />
+
+<section class="intro">
+  <h1 class="title">{{ 'starter.hero.title' | transloco }}</h1>
+  <p class="lead">{{ 'starter.hero.text' | transloco }}</p>
+  <div class="actions">
+    <a class="action" [href]="signIn()">{{ 'starter.hero.signIn' | transloco }}</a>
+    <a class="action secondary" [routerLink]="[]" fragment="how-it-fits">{{
+      'starter.hero.how' | transloco
+    }}</a>
+  </div>
+</section>
+
+<bx-content-section class="part" textSide="left">
+  <span heading>{{ 'starter.factory.title' | transloco }}</span>
+  <div text class="copy">
+    <p>{{ 'starter.factory.text' | transloco }}</p>
+    <ul>
+      @for (point of factoryPoints; track point) {
+        <li>{{ 'starter.factory.' + point | transloco }}</li>
+      }
+    </ul>
+    <div class="more">
+      <a [routerLink]="topicUrl('factory', locale())">{{ 'topics.links.factory' | transloco }}</a>
+    </div>
+  </div>
+  <bx-starter-illustration media name="workshop" [alt]="'starter.factory.alt' | transloco" />
+</bx-content-section>
+
+<bx-content-section class="part" textSide="right">
+  <span heading>{{ 'starter.foundation.title' | transloco }}</span>
+  <div text class="copy">
+    <p>{{ 'starter.foundation.text' | transloco }}</p>
+    <ul>
+      @for (point of factoryPoints; track point) {
+        <li>{{ 'starter.foundation.' + point | transloco }}</li>
+      }
+    </ul>
+    <div class="more">
+      <a [routerLink]="topicUrl('foundation', locale())">{{
+        'topics.links.foundation' | transloco
+      }}</a
+      ><a [routerLink]="topicUrl('modules', locale())">{{ 'topics.links.modules' | transloco }}</a>
+    </div>
+  </div>
+  <bx-starter-illustration media name="foundation" [alt]="'starter.foundation.alt' | transloco" />
+</bx-content-section>
+
+<section class="goal" [attr.aria-label]="'starter.goal.label' | transloco">
+  <p>{{ 'starter.goal.text' | transloco }}</p>
+</section>
+
+<section id="how-it-fits" class="how">
+  <h2 class="heading">{{ 'starter.how.title' | transloco }}</h2>
+  <p class="lead">{{ 'starter.how.text' | transloco }}</p>
+  <!-- not deferred: without its height the way back from another page ends at the wrong place -->
+  <bx-starter-diagram
+    name="flow"
+    [labels]="labels()"
+    [alt]="'starter.how.alt' | transloco"
+    [caption]="'starter.how.caption' | transloco"
+  />
+  <h3 class="subheading">{{ 'starter.how.steps.title' | transloco }}</h3>
+  <!-- the role keeps the list and its count where a list without markers would lose them -->
+  <ol class="steps" role="list">
+    @for (step of steps; track step) {
+      <li>
+        <span class="number" aria-hidden="true">{{ $index + 1 }}</span>
+        <div class="step">
+          <h3>{{ 'starter.how.steps.' + step + '.title' | transloco }}</h3>
+          <p>{{ 'starter.how.steps.' + step + '.text' | transloco }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+  <div class="back">
+    <h3 class="subheading">{{ 'starter.how.back.title' | transloco }}</h3>
+    <p>{{ 'starter.how.back.text' | transloco }}</p>
+  </div>
+  <div class="copy">
+    <h3 class="subheading">{{ 'starter.how.special.title' | transloco }}</h3>
+    <ul>
+      @for (point of specialPoints; track point) {
+        <li>
+          <p>
+            <strong>{{ 'starter.how.special.' + point + '.title' | transloco }}</strong>
+            {{ 'starter.how.special.' + point + '.text' | transloco }}
+          </p>
+        </li>
+      }
+    </ul>
+  </div>
+  <div class="more">
+    <a [routerLink]="topicUrl('factory', locale())">{{ 'topics.links.factory' | transloco }}</a
+    ><a [routerLink]="topicUrl('project', locale())">{{ 'topics.links.project' | transloco }}</a>
+  </div>
+</section>
+
+<bx-content-section class="part" textSide="left">
+  <span heading>{{ 'starter.outlook.title' | transloco }}</span>
+  <div text class="copy">
+    <p>{{ 'starter.outlook.text' | transloco }}</p>
+    <ul>
+      @for (item of outlook; track item) {
+        <li>
+          <strong>{{ 'starter.outlook.' + item + '.title' | transloco }}</strong>
+          <bx-badge tone="info">{{ 'starter.outlook.planned' | transloco }}</bx-badge>
+          <span>{{ 'starter.outlook.' + item + '.text' | transloco }}</span>
+        </li>
+      }
+    </ul>
+    <div class="more">
+      <a [routerLink]="topicUrl('outlook', locale())">{{ 'topics.links.outlook' | transloco }}</a>
+    </div>
+  </div>
+  <bx-starter-illustration media name="outlook" [alt]="'starter.outlook.alt' | transloco" />
+</bx-content-section>
+
+<section class="closing">
+  <h2 class="heading">{{ 'starter.closing.title' | transloco }}</h2>
+  <p class="lead">{{ 'starter.closing.text' | transloco }}</p>
+  <a class="action" [href]="signIn()">{{ 'starter.closing.action' | transloco }}</a>
+</section>
+
+@if (newsletter) {
+  @defer (on idle; hydrate on viewport) {
+    <bx-newsletter-section />
+  }
+}

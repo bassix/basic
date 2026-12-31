@@ -1,0 +1,176 @@
+@if (active()) {
+  @if (hydrated()) {
+    @if (outcome().kind === 'done') {
+      <bx-alert
+        class="success"
+        tabindex="-1"
+        tone="success"
+        [heading]="'newsletter.signup.done.title' | transloco"
+        >{{ 'newsletter.signup.done.text' | transloco }}</bx-alert
+      >
+    } @else {
+      <form
+        method="post"
+        action="#"
+        class="form"
+        novalidate
+        [attr.aria-busy]="busy() ? 'true' : null"
+        (submit)="onSubmit($event)"
+      >
+        <!-- the honeypot (R-95-10): not shown, not read, not reached with Tab, not filled by the browser -->
+        <input
+          class="hp"
+          type="text"
+          name="hp"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          [value]="hp()"
+          (input)="updateHp($event)"
+        />
+
+        <bx-form-field
+          data-density="comfortable"
+          [label]="'newsletter.signup.email' | transloco"
+          [required]="true"
+          [error]="error('email')"
+        >
+          <bx-input
+            data-density="comfortable"
+            type="email"
+            name="email"
+            autocomplete="email"
+            [ariaLabel]="'newsletter.signup.emailLabel' | transloco"
+            [value]="form.email().value()"
+            (valueChange)="form.email().value.set($event)"
+            (touch)="form.email().markAsTouched()"
+          />
+        </bx-form-field>
+
+        <bx-form-field
+          data-density="comfortable"
+          [label]="'newsletter.signup.name' | transloco"
+          [hint]="'newsletter.signup.nameHint' | transloco"
+          [error]="error('name')"
+        >
+          <bx-input
+            data-density="comfortable"
+            name="name"
+            autocomplete="name"
+            [value]="form.name().value()"
+            (valueChange)="form.name().value.set($event)"
+            (touch)="form.name().markAsTouched()"
+          />
+        </bx-form-field>
+
+        <bx-form-field data-density="comfortable" [error]="error('consent')">
+          <bx-checkbox
+            name="consent"
+            [multiline]="true"
+            [required]="true"
+            [checked]="form.consent().value()"
+            (checkedChange)="form.consent().value.set($event)"
+            (touch)="form.consent().markAsTouched()"
+          >
+            {{ 'newsletter.signup.consent' | transloco }}
+            <a class="link" [routerLink]="privacy()">{{
+              'newsletter.signup.privacy' | transloco
+            }}</a>
+          </bx-checkbox>
+        </bx-form-field>
+
+        @if (lists().length > 1) {
+          <fieldset class="lists">
+            <legend>{{ 'newsletter.signup.lists' | transloco }}</legend>
+            @for (list of lists(); track list.id) {
+              <bx-checkbox
+                [name]="'list-' + list.key"
+                [checked]="ticked().includes(list.id)"
+                (checkedChange)="tick(list.id, $event)"
+                >{{ nameOf(list) }}</bx-checkbox
+              >
+            }
+          </fieldset>
+        } @else if (loadingLists() && placeholderLists().length > 0) {
+          <!-- the topic picker keeps its room until the lists have arrived (or failed), so the button does not move -->
+          <div class="ph-lists">
+            <bx-skeleton [lines]="1" />
+            @for (row of placeholderLists(); track row) {
+              <bx-skeleton shape="block" height="action" />
+            }
+          </div>
+        }
+        @let state = outcome();
+        @if (state.kind === 'rate-limited') {
+          <bx-rate-limit-notice [retryAfter]="state.retryAfter" />
+        } @else if (state.kind === 'failed') {
+          <bx-alert tone="error" [heading]="'newsletter.signup.error.failed.title' | transloco">{{
+            'newsletter.signup.error.failed.text' | transloco
+          }}</bx-alert>
+        } @else if (state.kind === 'expired') {
+          <bx-alert tone="error" [heading]="'newsletter.signup.error.expired.title' | transloco">{{
+            'newsletter.signup.error.expired.text' | transloco
+          }}</bx-alert>
+        }
+
+        <div class="actions">
+          <bx-button
+            data-stretch
+            type="submit"
+            icon="send"
+            [variant]="buttonVariant()"
+            [loading]="busy() || loadingLists()"
+            [disabled]="busy() || loadingLists()"
+            >{{ 'newsletter.signup.submit' | transloco }}</bx-button
+          >
+        </div>
+      </form>
+    }
+  } @else {
+    <!-- the server render and the first browser render: the shape of the form (address and optional name, consent, the topic picker for two or more lists, button), so nothing below it moves when the form replaces it -->
+    <div class="placeholder">
+      <div class="ph-field">
+        <bx-skeleton [lines]="1" />
+        <bx-skeleton shape="block" height="control" />
+      </div>
+      <div class="ph-name" aria-hidden="true" inert>
+        <bx-form-field
+          class="ph-name-copy"
+          data-density="comfortable"
+          [label]="'newsletter.signup.name' | transloco"
+          [hint]="'newsletter.signup.nameHint' | transloco"
+        >
+          <bx-input data-density="comfortable" [disabled]="true" />
+        </bx-form-field>
+        <div class="ph-field ph-name-skeleton">
+          <bx-skeleton [lines]="1" />
+          <bx-skeleton shape="block" height="control" />
+          <bx-skeleton [lines]="1" />
+        </div>
+      </div>
+      <div class="ph-consent" aria-hidden="true" inert>
+        <bx-form-field class="ph-consent-copy" data-density="comfortable">
+          <bx-checkbox [multiline]="true" [required]="true">
+            {{ 'newsletter.signup.consent' | transloco }}
+            <a class="link" [routerLink]="privacy()">{{
+              'newsletter.signup.privacy' | transloco
+            }}</a>
+          </bx-checkbox>
+        </bx-form-field>
+        <bx-skeleton [lines]="2" />
+      </div>
+      @if (placeholderLists().length > 0) {
+        <div class="ph-lists">
+          <bx-skeleton [lines]="1" />
+          @for (row of placeholderLists(); track row) {
+            <bx-skeleton shape="block" height="action" />
+          }
+        </div>
+      }
+      <bx-skeleton shape="block" height="action" />
+    </div>
+    <noscript
+      ><p class="note">{{ 'newsletter.signup.needsJs' | transloco }}</p></noscript
+    >
+  }
+}

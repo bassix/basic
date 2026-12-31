@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+    <entity name="App\Core\Blog\Domain\PostTranslation" table="blog_post_translation" read-only="true">
+        <unique-constraints>
+            <unique-constraint name="uniq_blog_post_locale" columns="post_id,locale"/>
+            <unique-constraint name="uniq_blog_post_slug" columns="locale,slug"/>
+        </unique-constraints>
+        <id name="id" type="string" column="id" length="36"/>
+        <field name="postId" type="string" column="post_id" length="36"/>
+        <field name="locale" type="string" column="locale" length="5"/>
+        <field name="title" type="string" column="title" length="200"/>
+        <field name="slug" type="string" column="slug" length="160"/>
+        <field name="searchText" type="string" column="search_text" length="1024">
+            <options><option name="default"></option></options>
+        </field>
+        <field name="excerpt" type="string" column="excerpt" length="300"/>
+        <field name="bodyMarkdown" type="text" column="body_markdown" length="262144"/>
+        <field name="seoTitle" type="string" column="seo_title" length="200" nullable="true"/>
+        <field name="metaDescription" type="string" column="meta_description" length="160" nullable="true"/>
+        <field name="teaserCaption" type="text" column="teaser_caption" nullable="true"/>
+        <field name="noindex" type="boolean" column="noindex"/>
+        <field name="nofollow" type="boolean" column="nofollow"/>
+    </entity>
+</doctrine-mapping>

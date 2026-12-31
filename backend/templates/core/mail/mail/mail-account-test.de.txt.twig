@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Test des E-Mail-Kontos – {{ branding.siteName }}{% endblock %}
+{% block content %}Dies ist eine Testnachricht Ihres eingerichteten E-Mail-Kontos.
+
+{{ branding.siteName }}
+{% endblock %}

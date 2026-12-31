@@ -1,0 +1,6 @@
+framework:
+    # An empty or unset LOCK_DSN means the database store (table lock_keys) on the DATABASE_URL derived from DB, the same
+    # store the php entrypoint derives; so `docker exec ... bin/console` works without the entrypoint's exported value.
+    # flock is for dev-native only. No `resolve:` here either (#2283): DatabaseSelection replaces the project directory of the
+    # SQLite form, and a percent sign in the value belongs to an encoded password.
+    lock: '%env(default:app.lock_fallback:LOCK_DSN)%'

@@ -1,0 +1,64 @@
+// Shared by public content and admin previews. Preserve the component scope and token utilities while loading
+// code styles globally so they do not inflate the rich-text component stylesheet budget.
+bx-rich-text .body {
+  code {
+    @apply rounded-sm bg-surface-container-high px-1 text-body-2 font-mono;
+  }
+
+  pre {
+    @apply min-w-0 max-w-full overflow-x-auto rounded-md border border-outline-variant bg-surface-container-low p-4;
+
+    code {
+      @apply bg-transparent p-0;
+    }
+  }
+
+  .code-block {
+    @apply flex min-w-0 max-w-full flex-col gap-2;
+  }
+
+  .code-language {
+    @apply text-label text-on-surface-variant;
+  }
+
+  pre > code {
+    .hljs-keyword,
+    [class~='hljs-built_in'],
+    .hljs-selector-tag {
+      @apply text-code-primary;
+    }
+
+    .hljs-string,
+    .hljs-attr-value,
+    .hljs-addition {
+      @apply text-code-tertiary;
+    }
+
+    .hljs-number,
+    .hljs-literal,
+    .hljs-variable,
+    .hljs-attr,
+    .hljs-property {
+      @apply text-code-secondary;
+    }
+
+    .hljs-comment {
+      @apply text-on-surface-variant italic;
+    }
+
+    .hljs-title,
+    .hljs-function,
+    .hljs-class {
+      @apply text-on-surface weight-semibold;
+    }
+
+    .hljs-meta,
+    .hljs-doctag {
+      @apply text-code-outline;
+    }
+
+    .hljs-deletion {
+      @apply text-code-error;
+    }
+  }
+}

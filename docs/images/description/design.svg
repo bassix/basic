@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 768 268" width="768" height="268" role="img">
+<title>One file holds the colours, the typeface, the spacing and the corners. The build works out every shade and measures the contrast. The website, the admin area, the e-mails and the style guide use the result.</title>
+<style>text{font-family:Arial, Helvetica, 'Liberation Sans', sans-serif}.page{fill:#faf8f5}.group{fill:none;stroke:#7a7a77}.band{fill:#cce5ff;fill-opacity:.6;stroke:#007dbd;stroke-width:2}.own{fill:#ffdbc9;fill-opacity:.6;stroke:#e06900;stroke-width:2}path{fill:none;stroke:#007dbd;stroke-width:2}path.accent{stroke:#e06900}path.head{fill:#007dbd;stroke:none}path.head.accent{fill:#e06900}.box{fill:#ffffff;stroke:#007dbd;stroke-width:2}.box.accent{stroke:#e06900}.box.own{fill:#ffdbc9;stroke:#e06900}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#7a7a77;stroke:none}.box.field{stroke:#7a7a77;stroke-width:1}.box.button{fill:#007dbd;stroke:none}text{fill:#0b2a3c;font-weight:700}text.text{fill:#4f4539;font-weight:400}text.digit{fill:#ffffff}
+@media (prefers-color-scheme:dark){.page{fill:#15171b}.group{fill:none;stroke:#a7a8ad}.band{fill:#004b73;fill-opacity:.6;stroke:#2b98dd;stroke-width:2}.own{fill:#753400;fill-opacity:.6;stroke:#fc7800;stroke-width:2}path{fill:none;stroke:#2b98dd;stroke-width:2}path.accent{stroke:#fc7800}path.head{fill:#2b98dd;stroke:none}path.head.accent{fill:#fc7800}.box{fill:#0f1115;stroke:#2b98dd;stroke-width:2}.box.accent{stroke:#fc7800}.box.own{fill:#753400;stroke:#fc7800}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#a7a8ad;stroke:none}.box.field{stroke:#a7a8ad;stroke-width:1}.box.button{fill:#2b98dd;stroke:none}text{fill:#f2f4f7;font-weight:700}text.text{fill:#d3c4b4;font-weight:400}text.digit{fill:#ffffff}}</style>
+<rect class="page" x="-16" y="-16" width="768" height="268" rx="12"/>
+<path class="accent" d="M368 56V74"/>
+<path class="head accent" d="M368 83l-6 -11h12z"/>
+<path class="starter" d="M368 138V156"/>
+<path class="starter" d="M89 156H647"/>
+<path class="starter" d="M89 156V170"/>
+<path class="head starter" d="M89 179l-6 -11h12z"/>
+<path class="starter" d="M275 156V170"/>
+<path class="head starter" d="M275 179l-6 -11h12z"/>
+<path class="starter" d="M461 156V170"/>
+<path class="head starter" d="M461 179l-6 -11h12z"/>
+<path class="starter" d="M647 156V170"/>
+<path class="head starter" d="M647 179l-6 -11h12z"/>
+<rect class="box own" x="183" y="2" width="370" height="54" rx="10"/>
+<rect class="box starter" x="183" y="84" width="370" height="54" rx="10"/>
+<rect class="box starter" x="2" y="180" width="174" height="54" rx="10"/>
+<rect class="box starter" x="188" y="180" width="174" height="54" rx="10"/>
+<rect class="box starter" x="374" y="180" width="174" height="54" rx="10"/>
+<rect class="box starter" x="560" y="180" width="174" height="54" rx="10"/>
+<text class="title" transform="translate(368 26)" font-size="15.3" text-anchor="middle">One file</text>
+<text class="text" transform="translate(368 43.1)" font-size="12.6" text-anchor="middle">colours, typeface, spacing, corners</text>
+<text class="title" transform="translate(368 108)" font-size="15.3" text-anchor="middle">The build</text>
+<text class="text" transform="translate(368 125.1)" font-size="12.6" text-anchor="middle">works out every shade and measures the contrast</text>
+<text class="title" transform="translate(89 204)" font-size="15.3" text-anchor="middle">Website</text>
+<text class="text" transform="translate(89 221.1)" font-size="12.6" text-anchor="middle">light and dark</text>
+<text class="title" transform="translate(275 204)" font-size="15.3" text-anchor="middle">Admin area</text>
+<text class="text" transform="translate(275 221.1)" font-size="12.6" text-anchor="middle">the same components</text>
+<text class="title" transform="translate(461 204)" font-size="15.3" text-anchor="middle">E-mails</text>
+<text class="text" transform="translate(461 221.1)" font-size="12.6" text-anchor="middle">the same colours</text>
+<text class="title" transform="translate(647 204)" font-size="15.3" text-anchor="middle">Style guide</text>
+<text class="text" transform="translate(647 221.1)" font-size="12.6" text-anchor="middle">shows every part</text>
+</svg>

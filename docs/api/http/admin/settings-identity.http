@@ -1,0 +1,213 @@
+# defaultShareImage is a nullable declared public media key; omit it to preserve the value, null to clear.
+# Controlled identity mutation: capture, change one field, GET, restore, GET. Requires valid stored data.
+# Run the whole [write] chain; do not run an isolated mutation on a shared stack.
+
+### [write] Capture original identity
+GET {{base}}/api/admin/settings/identity
+Accept: application/json
+
+> {%
+    client.test("[write] identity original is readable", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(response.body.defaultShareImage === null || /^[a-z0-9][a-z0-9_-]{0,99}$/.test(response.body.defaultShareImage), "public share image key");
+            client.log("HTTP-CHECK PASS [write] identity original is readable");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] identity original is readable");
+            throw error;
+        }
+    });
+    const body = response.body;
+    client.global.set("identity_original", JSON.stringify(body));
+    body.accountHeaderLink = !body.accountHeaderLink;
+    client.global.set("identity_changed", JSON.stringify(body));
+%}
+
+### [write] Save controlled identity change
+PUT {{base}}/api/admin/settings/identity
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{{identity_changed}}
+
+> {%
+    client.test("[write] identity save returns exactly 200 with the changed field", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(response.body.accountHeaderLink) === JSON.stringify(JSON.parse(client.global.get("identity_changed")).accountHeaderLink), "changed field");
+            client.log("HTTP-CHECK PASS [write] identity save returns exactly 200 with the changed field");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] identity save returns exactly 200 with the changed field");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted identity change
+GET {{base}}/api/admin/settings/identity
+Accept: application/json
+
+> {%
+    client.test("[write] identity GET proves the controlled change persisted", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(response.body.accountHeaderLink) === JSON.stringify(JSON.parse(client.global.get("identity_changed")).accountHeaderLink), "persisted field");
+            client.log("HTTP-CHECK PASS [write] identity GET proves the controlled change persisted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] identity GET proves the controlled change persisted");
+            throw error;
+        }
+    });
+%}
+
+### [write] Restore original identity
+PUT {{base}}/api/admin/settings/identity
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{{identity_original}}
+
+> {%
+    client.test("[write] identity restore returns exactly 200", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] identity restore returns exactly 200");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] identity restore returns exactly 200");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read restored identity
+GET {{base}}/api/admin/settings/identity
+Accept: application/json
+
+> {%
+    client.test("[write] identity GET proves the original field is restored", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(response.body.accountHeaderLink) === JSON.stringify(JSON.parse(client.global.get("identity_original")).accountHeaderLink), "restored field");
+            client.log("HTTP-CHECK PASS [write] identity GET proves the original field is restored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] identity GET proves the original field is restored");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Unknown field
+PUT {{base}}/api/admin/settings/identity
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "nonsense": true
+}
+
+> {%
+    client.test("[negative] settings-identity rejects the malformed body", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "invalid_request", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] settings-identity rejects the malformed body");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] settings-identity rejects the malformed body");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] website settings are readable
+GET {{base}}/api/admin/settings/website
+Accept: application/json
+
+> {%
+    client.test("[smoke] website settings are readable", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] website settings are readable");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] website settings are readable");
+            throw error;
+        }
+    });
+%}
+
+### [negative] website rejects unknown members
+PATCH {{base}}/api/admin/settings/website
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/merge-patch+json
+
+{"unknown":true}
+
+> {%
+    client.test("[negative] website rejects unknown members", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] website rejects unknown members");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] website rejects unknown members");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] design settings are readable
+GET {{base}}/api/admin/settings/design
+Accept: application/json
+
+> {%
+    client.test("[smoke] design settings are readable", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] design settings are readable");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] design settings are readable");
+            throw error;
+        }
+    });
+%}
+
+### [negative] design rejects unknown members
+PATCH {{base}}/api/admin/settings/design
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/merge-patch+json
+
+{"unknown":true}
+
+> {%
+    client.test("[negative] design rejects unknown members", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] design rejects unknown members");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] design rejects unknown members");
+            throw error;
+        }
+    });
+%}
+
+### [negative] identity rejects unknown members
+PATCH {{base}}/api/admin/settings/identity
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/merge-patch+json
+
+{"unknown":true}
+
+> {%
+    client.test("[negative] identity rejects unknown members", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] identity rejects unknown members");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] identity rejects unknown members");
+            throw error;
+        }
+    });
+%}

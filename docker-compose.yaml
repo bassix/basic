@@ -1,0 +1,50 @@
+# Shared networks, volumes and reference values; services live in docker-compose.<service>.yml, development extras in the .dev.yml overlays.
+x-restart: &restart unless-stopped
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-healthcheck: &healthcheck
+  interval: 10s
+  timeout: 5s
+  retries: 5
+  start_period: 30s
+
+networks:
+  internal:
+  external:
+  # Only Caddy and nginx: nginx trusts X-Forwarded-For solely from Caddy's fixed address here (EDGE_CADDY_ADDR, rendered
+  # into /etc/nginx/conf.d/edge-trust.inc by docker-compose.nginx.yml). Another stack on the same host needs another
+  # EDGE_SUBNET block; it must not collide with host networks (.env.dist).
+  edge:
+    ipam:
+      config:
+        - subnet: ${EDGE_SUBNET:-172.30.250.0/29}
+  media-internal:
+    internal: true
+
+volumes:
+  caddy_data:
+  mariadb_data:
+  postgres_data:
+  data:
+  backups:
+  logs:
+  media_worker_logs:
+  sessions:
+  share:
+  media:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind,noexec,nosuid
+      device: ${MEDIA_VOLUME_PATH:?required}
+  mail:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind,noexec,nosuid
+      device: ${MAIL_VOLUME_PATH:?required}

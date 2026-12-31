@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "blog-4",
+  "prompt": "a friendly female doctor of Central European appearance in her forties with a neat auburn bob and natural make-up, in a clean white coat with a stethoscope around her neck, sitting at a bright desk of her modern medical practice with her hands folded on the empty desk, one computer monitor to her left, a plain white wall behind her, a green plant on the right, smiling warmly at the camera, soft daylight, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 1211224817,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Webauftritt für eine Praxis",
+      "en": "A website for a practice",
+      "fr": "Un site web pour un cabinet médical",
+      "es": "Un sitio web para una consulta médica",
+      "it": "Un sito web per uno studio medico",
+      "nl": "Een website voor een medische praktijk",
+      "pl": "Strona internetowa dla gabinetu lekarskiego"
+    },
+    "alt": {
+      "de": "Eine Ärztin im weißen Kittel sitzt an einem hellen Schreibtisch.",
+      "en": "A doctor in a white coat sits at a bright desk.",
+      "fr": "Une médecin en blouse blanche est assise à un bureau lumineux.",
+      "es": "Una médica con bata blanca está sentada ante un escritorio bien iluminado.",
+      "it": "Una dottoressa in camice bianco è seduta a una scrivania ben illuminata.",
+      "nl": "Een arts in een witte jas zit aan een goed verlicht bureau.",
+      "pl": "Lekarka w białym kitlu siedzi przy dobrze oświetlonym biurku."
+    },
+    "caption": {
+      "de": "Fiktives Praxisprojekt aus dem Agenturblog.",
+      "en": "A fictional medical practice project from the agency blog.",
+      "fr": "Un projet fictif de cabinet médical présenté sur le blog de l’agence.",
+      "es": "Un proyecto ficticio para una consulta médica en el blog de la agencia.",
+      "it": "Un progetto immaginario per uno studio medico dal blog dell’agenzia.",
+      "nl": "Een fictief project voor een medische praktijk op het blog van het bureau.",
+      "pl": "Fikcyjny projekt dla gabinetu lekarskiego z bloga agencji."
+    }
+  }
+}

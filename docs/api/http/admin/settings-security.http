@@ -1,0 +1,176 @@
+# Controlled security mutation: capture, change one field, GET, restore, GET. Requires valid stored data.
+# Run the whole [write] chain; do not run an isolated mutation on a shared stack.
+
+### [write] Capture original security
+GET {{base}}/api/admin/settings/security
+Accept: application/json
+
+> {%
+    client.test("[write] security original is readable", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] security original is readable");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] security original is readable");
+            throw error;
+        }
+    });
+    const body = { ...response.body };
+    delete body.usagePrivacy;
+    client.global.set("security_original", JSON.stringify(body));
+    body.antispam.spamWords = body.antispam.spamWords.includes("qa-http-marker") ? body.antispam.spamWords.filter(word => word !== "qa-http-marker") : [...body.antispam.spamWords, "qa-http-marker"];
+    client.global.set("security_changed", JSON.stringify(body));
+%}
+
+### [write] Save controlled security change
+PUT {{base}}/api/admin/settings/security
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{{security_changed}}
+
+> {%
+    client.test("[write] security save returns exactly 200 with the changed field", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(response.body.antispam.spamWords) === JSON.stringify(JSON.parse(client.global.get("security_changed")).antispam.spamWords), "changed field");
+            client.log("HTTP-CHECK PASS [write] security save returns exactly 200 with the changed field");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] security save returns exactly 200 with the changed field");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted security change
+GET {{base}}/api/admin/settings/security
+Accept: application/json
+
+> {%
+    client.test("[write] security GET proves the controlled change persisted", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(response.body.antispam.spamWords) === JSON.stringify(JSON.parse(client.global.get("security_changed")).antispam.spamWords), "persisted field");
+            client.log("HTTP-CHECK PASS [write] security GET proves the controlled change persisted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] security GET proves the controlled change persisted");
+            throw error;
+        }
+    });
+%}
+
+### [write] Restore original security
+PUT {{base}}/api/admin/settings/security
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{{security_original}}
+
+> {%
+    client.test("[write] security restore returns exactly 200", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] security restore returns exactly 200");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] security restore returns exactly 200");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read restored security
+GET {{base}}/api/admin/settings/security
+Accept: application/json
+
+> {%
+    client.test("[write] security GET proves the original field is restored", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(response.body.antispam.spamWords) === JSON.stringify(JSON.parse(client.global.get("security_original")).antispam.spamWords), "restored field");
+            client.log("HTTP-CHECK PASS [write] security GET proves the original field is restored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] security GET proves the original field is restored");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Unknown field
+PUT {{base}}/api/admin/settings/security
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "nonsense": true
+}
+
+> {%
+    client.test("[negative] settings-security rejects the malformed body", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "invalid_request", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] settings-security rejects the malformed body");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] settings-security rejects the malformed body");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] form-protection settings are readable
+GET {{base}}/api/admin/settings/form-protection
+Accept: application/json
+
+> {%
+    client.test("[smoke] form-protection settings are readable", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] form-protection settings are readable");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] form-protection settings are readable");
+            throw error;
+        }
+    });
+%}
+
+### [negative] form-protection rejects unknown members
+PATCH {{base}}/api/admin/settings/form-protection
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/merge-patch+json
+
+{"unknown":true}
+
+> {%
+    client.test("[negative] form-protection rejects unknown members", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] form-protection rejects unknown members");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] form-protection rejects unknown members");
+            throw error;
+        }
+    });
+%}
+
+### [negative] security rejects unknown members
+PATCH {{base}}/api/admin/settings/security
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/merge-patch+json
+
+{"unknown":true}
+
+> {%
+    client.test("[negative] security rejects unknown members", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] security rejects unknown members");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] security rejects unknown members");
+            throw error;
+        }
+    });
+%}

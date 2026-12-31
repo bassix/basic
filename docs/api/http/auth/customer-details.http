@@ -1,0 +1,127 @@
+# Own details, password and e-mail address of the customer area `/api/customer/**` (module `customer_account`). The module
+# is not available in the stock starter, so every path answers 404 before a session or a password is read. Where a host
+# makes it available and it is on: `PATCH /api/customer/me` takes `version` and any of `firstName`, `lastName`, `locale`
+# and `customer` (`kind`, `companyName`, `vatId`), never `email` (`version` is the number `GET /api/customer/me` gave, one over what the customer sees, not the
+# revision of staff); the address changes only through `POST /api/customer/email` and the link it sends, which
+# `POST /api/customer/email/check` reads and `POST /api/customer/email/confirm` redeems, both in a session of the
+# account that asked and with the form token of `GET /api/forms/token?form=email-change`.
+#
+# The requests below send no session and no form token, so they are safe on any target and pass on both kinds of
+# stack (as auth/customer-session.http): 404 problem JSON where the area is absent; where it is served, 401 problem
+# JSON for the rows of a signed-in customer and 401 `sign_in_required` for the two link rows.
+
+### [smoke] GET customer details is absent or needs a customer session
+GET {{base}}/api/customer/me
+Accept: application/json
+
+> {%
+    client.test("[smoke] GET customer details is absent or needs a customer session", () => {
+        try {
+            client.assert((response.status === 404 && response.body.type === "about:blank") || (response.status === 401 && response.body.type === "about:blank"));
+            client.log("HTTP-CHECK PASS [smoke] GET customer details is absent or needs a customer session");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] GET customer details is absent or needs a customer session");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] PATCH customer details change is absent or needs a customer session
+PATCH {{base}}/api/customer/me
+Content-Type: application/merge-patch+json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1,"lastName":"Example"}
+
+> {%
+    client.test("[smoke] PATCH customer details change is absent or needs a customer session", () => {
+        try {
+            client.assert((response.status === 404 && response.body.type === "about:blank") || (response.status === 401 && response.body.type === "about:blank"));
+            client.log("HTTP-CHECK PASS [smoke] PATCH customer details change is absent or needs a customer session");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] PATCH customer details change is absent or needs a customer session");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] POST customer password change is absent or needs a customer session
+POST {{base}}/api/customer/change-password
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"currentPassword":"not-a-real-password","newPassword":"not-a-real-password-either"}
+
+> {%
+    client.test("[smoke] POST customer password change is absent or needs a customer session", () => {
+        try {
+            client.assert((response.status === 404 && response.body.type === "about:blank") || (response.status === 401 && response.body.type === "about:blank"));
+            client.log("HTTP-CHECK PASS [smoke] POST customer password change is absent or needs a customer session");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] POST customer password change is absent or needs a customer session");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] POST customer e-mail change request is absent or needs a customer session
+POST {{base}}/api/customer/email
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"newEmail":"nobody@example.invalid","password":"not-a-real-password"}
+
+> {%
+    client.test("[smoke] POST customer e-mail change request is absent or needs a customer session", () => {
+        try {
+            client.assert((response.status === 404 && response.body.type === "about:blank") || (response.status === 401 && response.body.type === "about:blank"));
+            client.log("HTTP-CHECK PASS [smoke] POST customer e-mail change request is absent or needs a customer session");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] POST customer e-mail change request is absent or needs a customer session");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] POST customer e-mail change check without a session is absent or asks to sign in first
+POST {{base}}/api/customer/email/check
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"token":"0000000000000000000000000000000000000000000","hp":""}
+
+> {%
+    client.test("[smoke] POST customer e-mail change check without a session is absent or asks to sign in first", () => {
+        try {
+            client.assert((response.status === 404 && response.body.type === "about:blank") || (response.status === 401 && response.body.code === "sign_in_required"));
+            client.log("HTTP-CHECK PASS [smoke] POST customer e-mail change check without a session is absent or asks to sign in first");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] POST customer e-mail change check without a session is absent or asks to sign in first");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] POST customer e-mail change confirmation without a session is absent or asks to sign in first
+POST {{base}}/api/customer/email/confirm
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"token":"0000000000000000000000000000000000000000000","hp":""}
+
+> {%
+    client.test("[smoke] POST customer e-mail change confirmation without a session is absent or asks to sign in first", () => {
+        try {
+            client.assert((response.status === 404 && response.body.type === "about:blank") || (response.status === 401 && response.body.code === "sign_in_required"));
+            client.log("HTTP-CHECK PASS [smoke] POST customer e-mail change confirmation without a session is absent or asks to sign in first");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] POST customer e-mail change confirmation without a session is absent or asks to sign in first");
+            throw error;
+        }
+    });
+%}

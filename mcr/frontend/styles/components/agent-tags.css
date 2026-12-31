@@ -1,0 +1,34 @@
+/* components/agent-tags.css: agents in the log and the signal stream; the hue stays in the dot, the text keeps the
+   text color (issue #46). */
+
+.agent-tag {
+  color: var(--color-text);
+}
+
+.agent-tag::before {
+  background: var(--color-text-muted);
+}
+
+.agent-claude::before {
+  background: var(--color-series-1);
+}
+
+.agent-codex::before {
+  background: var(--color-series-2);
+}
+
+.agent-ollama::before {
+  background: var(--color-series-3);
+}
+
+.agent-agy::before {
+  background: var(--color-series-4);
+}
+
+.agent-human::before {
+  background: var(--color-warning);
+}
+
+.agent-gitea::before {
+  background: var(--color-secondary);
+}

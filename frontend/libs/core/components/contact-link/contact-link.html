@@ -1,0 +1,12 @@
+@if (value()) {
+  <a
+    class="link"
+    [class.plain]="linkStyle() === 'plain'"
+    [href]="href()"
+    [attr.aria-label]="'contact.label.' + kind() | transloco: { value: value() }"
+    ><span class="value">{{ value() }}</span>
+    @if (kind() === 'whatsapp') {
+      <bx-icon class="brand" name="whatsapp" label="WhatsApp" />
+    }
+  </a>
+}

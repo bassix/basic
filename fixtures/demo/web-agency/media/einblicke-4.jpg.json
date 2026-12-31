@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "einblicke-4",
+  "prompt": "a Central European musician, a woman in her thirties with long wavy chestnut hair in a casual knit cardigan, playing an acoustic guitar and smiling on a stool in a cozy rehearsal room with warm lamps and a plain wooden wall, relaxed candid moment, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 2424065647,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Zu Besuch im Proberaum",
+      "en": "Visiting the rehearsal room",
+      "fr": "Visite à la salle de répétition",
+      "es": "Visita al local de ensayo",
+      "it": "Visita in sala prove",
+      "nl": "Op bezoek in de repetitieruimte",
+      "pl": "Wizyta w sali prób"
+    },
+    "alt": {
+      "de": "Eine Musikerin sitzt mit einer akustischen Gitarre in einem gemütlichen Proberaum.",
+      "en": "A musician sits with an acoustic guitar in a cosy rehearsal room.",
+      "fr": "Une musicienne est assise avec une guitare acoustique dans une salle de répétition chaleureuse.",
+      "es": "Una música está sentada con una guitarra acústica en un acogedor local de ensayo.",
+      "it": "Una musicista è seduta con una chitarra acustica in un’accogliente sala prove.",
+      "nl": "Een muzikante zit met een akoestische gitaar in een gezellige repetitieruimte.",
+      "pl": "Muzyczka siedzi z gitarą akustyczną w przytulnej sali prób."
+    },
+    "caption": {
+      "de": "Fiktiver Kundenbesuch der Webagentur bei einer Musikerin.",
+      "en": "A fictional agency client visit to a musician.",
+      "fr": "Une visite fictive de l’agence chez une musicienne cliente.",
+      "es": "Una visita ficticia de la agencia a una música que es clienta suya.",
+      "it": "Una visita immaginaria dell’agenzia a una musicista sua cliente.",
+      "nl": "Een fictief klantbezoek van het bureau aan een muzikante.",
+      "pl": "Fikcyjna wizyta agencji u klientki zajmującej się muzyką."
+    }
+  }
+}

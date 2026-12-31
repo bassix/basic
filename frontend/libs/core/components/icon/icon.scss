@@ -1,0 +1,11 @@
+@reference "#basic.css";
+
+:host {
+  // the line is for the rows of a table: without text the lower edge of an icon stands on the baseline and lifts the
+  // badge or the button around it
+  @apply inline-flex size-6 shrink-0 items-center before:content-line;
+
+  svg {
+    @apply size-full fill-current;
+  }
+}

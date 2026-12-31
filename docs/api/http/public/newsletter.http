@@ -1,0 +1,308 @@
+# The public newsletter endpoints (R-30-11 to R-30-15): sign-up with double opt-in, confirmation, unsubscribe.
+# Read-only against any target: no case stores a subscriber or sends a mail, so the file is safe on dev and stage.
+# Every refusal comes from a missing consent or a token that does not exist; a real sign-up is covered by the PHPUnit tests.
+# Preconditions for the signup validation cases: newsletter active, SMTP verified and unpaused, no safety hold,
+# and at least one public list. With an unavailable offer, signup and list discovery instead return 404 before input parsing.
+# Confirmation, preferences and unsubscribe cases retain their token contract even with the offer or module off.
+
+### [smoke] Fresh form token for the form "newsletter"
+GET {{base}}/api/forms/token?form=newsletter
+Accept: application/json
+
+> {%
+    client.test("[smoke] a form token is issued", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] a form token is issued");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] a form token is issued");
+            throw error;
+        }
+    });
+    for (const key of ["ts0", "ts", "nonce", "sig"]) client.global.set(key, String(response.body[key]));
+%}
+
+### [negative] Without consent
+< {%
+    const end = Date.now() + 4000;
+    while (Date.now() < end) {}
+%}
+POST {{base}}/api/newsletter/subscribe
+Content-Type: application/json
+Accept: application/json
+
+{
+  "email": "qa-http-newsletter@example.org",
+  "consent": false,
+  "consentText": "I agree to receive the newsletter.",
+  "locale": "en",
+  "hp": "",
+  "ts0": {{ts0}},
+  "ts": {{ts}},
+  "nonce": "{{nonce}}",
+  "sig": "{{sig}}"
+}
+
+> {%
+    client.test("[negative] missing consent is exactly 422 validation", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "validation" && response.body.violations.some(v => v.field === "consent" && v.code === "required"), String(response.status));
+            client.log("HTTP-CHECK PASS [negative] missing consent is exactly 422 validation");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] missing consent is exactly 422 validation");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Signup name controls are rejected without echoing the value
+POST {{base}}/api/newsletter/subscribe
+Content-Type: application/json
+Accept: application/json
+
+{
+  "email": "qa-http-named@example.invalid",
+  "name": "Élodie Example\n",
+  "consent": true,
+  "consentText": "I agree to receive the newsletter.",
+  "locale": "en",
+  "hp": "",
+  "ts0": {{ts0}},
+  "ts": {{ts}},
+  "nonce": "{{nonce}}",
+  "sig": "{{sig}}"
+}
+
+> {%
+    client.test("[negative] Signup name controls are rejected without echoing the value", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "validation", String(response.status));
+            client.assert(JSON.stringify(response.body.violations) === JSON.stringify([{field: "name", code: "invalid"}]), "Fixed name violation");
+            client.assert(!JSON.stringify(response.body).includes("Élodie"), "Input must not be echoed");
+            client.log("HTTP-CHECK PASS [negative] Signup name controls are rejected without echoing the value");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Signup name controls are rejected without echoing the value");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Signup name must be a string or null
+POST {{base}}/api/newsletter/subscribe
+Content-Type: application/json
+Accept: application/json
+
+{
+  "email": "qa-http-name-type@example.invalid",
+  "name": ["Synthetic Example"],
+  "consent": true,
+  "consentText": "I agree to receive the newsletter.",
+  "locale": "en",
+  "hp": "",
+  "ts0": {{ts0}},
+  "ts": {{ts}},
+  "nonce": "{{nonce}}",
+  "sig": "{{sig}}"
+}
+
+> {%
+    client.test("[negative] Signup name must be a string or null", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "validation", String(response.status));
+            client.assert(JSON.stringify(response.body.violations) === JSON.stringify([{field: "name", code: "invalid"}]), "Fixed name violation");
+            client.log("HTTP-CHECK PASS [negative] Signup name must be a string or null");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Signup name must be a string or null");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Confirming with a token that does not exist
+POST {{base}}/api/newsletter/confirm
+Content-Type: application/json
+Accept: application/json
+
+{ "token": "AAAAAAAAAAAAAAAAAAAAAA" }
+
+> {%
+    client.test("[negative] an unknown confirmation token is exactly 410 link_invalid", () => {
+        try {
+            client.assert(response.status === 410 && response.body.type === "about:blank" && response.body.code === "link_invalid", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown confirmation token is exactly 410 link_invalid");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown confirmation token is exactly 410 link_invalid");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Unsubscribing with a token that does not exist answers like a valid one
+POST {{base}}/api/newsletter/unsubscribe
+Content-Type: application/json
+Accept: application/json
+
+{ "token": "00000000000000000000000000000000.00000000000000000000000000000000" }
+
+> {%
+    client.test("[smoke] an unknown unsubscribe token is the neutral 204", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] an unknown unsubscribe token is the neutral 204");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] an unknown unsubscribe token is the neutral 204");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The one-click link on GET changes nothing and only leads to the page
+# @no-redirect
+GET {{base}}/newsletter/unsubscribe/00000000000000000000000000000000.00000000000000000000000000000000
+
+> {%
+    client.test("[smoke] GET of the one-click link is a redirect to the page", () => {
+        try {
+            client.assert((response.status === 302 || response.status === 303) && response.headers.valueOf("Referrer-Policy") === "no-referrer", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] GET of the one-click link is a redirect to the page");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] GET of the one-click link is a redirect to the page");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] A POST without the one-click marker is refused
+POST {{base}}/newsletter/unsubscribe/00000000000000000000000000000000.00000000000000000000000000000000
+Content-Type: application/x-www-form-urlencoded
+
+other=value
+
+> {%
+    client.test("[smoke] a POST without List-Unsubscribe=One-Click is refused with 400", () => {
+        try {
+            client.assert(response.status === 400, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] a POST without List-Unsubscribe=One-Click is refused with 400");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] a POST without List-Unsubscribe=One-Click is refused with 400");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The one-click POST of an unknown token is the same 200 as a valid one
+POST {{base}}/newsletter/unsubscribe/00000000000000000000000000000000.00000000000000000000000000000000
+Content-Type: application/x-www-form-urlencoded
+
+List-Unsubscribe=One-Click
+
+> {%
+    client.test("[smoke] the one-click POST of an unknown token is 200 and changes nothing", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the one-click POST of an unknown token is 200 and changes nothing");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the one-click POST of an unknown token is 200 and changes nothing");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The public lists the sign-up form offers
+GET {{base}}/api/newsletter/lists
+Accept: application/json
+
+> {%
+    client.test("[smoke] The public lists the sign-up form offers", () => {
+        try {
+            client.assert(response.status === 200 && typeof response.body.available === "boolean" && Array.isArray(response.body.lists), String(response.status));
+            client.assert(response.body.available || response.body.lists.length === 0, "Unavailable newsletter must offer no lists");
+            client.log("HTTP-CHECK PASS [smoke] The public lists the sign-up form offers");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The public lists the sign-up form offers");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A preference token that does not exist opens nothing
+POST {{base}}/api/newsletter/preferences/read
+Accept: application/json
+Content-Type: application/json
+
+{"token": "00000000000000000000000000000000.ffffffff.00000000000000000000000000000000"}
+
+> {%
+    client.test("[negative] A preference token that does not exist opens nothing", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] A preference token that does not exist opens nothing");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] A preference token that does not exist opens nothing");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A preference change with an unsupported language is refused
+POST {{base}}/api/newsletter/preferences
+Accept: application/json
+Content-Type: application/json
+
+{"token": "x", "locale": "xx", "lists": [], "name": null}
+
+> {%
+    client.test("[negative] A preference change with an unsupported language is refused", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] A preference change with an unsupported language is refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] A preference change with an unsupported language is refused");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Invalid preference name returns a fixed violation without echoing it
+POST {{base}}/api/newsletter/preferences
+Accept: application/json
+Content-Type: application/json
+
+{"token": "x", "locale": "en", "lists": [], "name": {"private": "Name Canary"}}
+
+> {%
+    client.test("[negative] Invalid preference name returns a fixed violation without echoing it", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.assert(JSON.stringify(response.body.violations) === JSON.stringify([{field: "name", code: "invalid"}]), "Fixed name violation");
+            client.assert(!JSON.stringify(response.body).includes("Name Canary"), "Input must not be echoed");
+            client.log("HTTP-CHECK PASS [negative] Invalid preference name returns a fixed violation without echoing it");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Invalid preference name returns a fixed violation without echoing it");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Offered newsletter lists
+GET {{base}}/api/newsletter/lists
+Accept: application/json
+
+> {%
+    client.test("[smoke] Offered newsletter lists", () => {
+        try {
+            client.assert(response.status === 200 && response.body.available === true && response.body.lists.length > 0, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Offered newsletter lists");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Offered newsletter lists");
+            throw error;
+        }
+    });
+%}
+
+# Manual disabled-offer cases (copy these requests into a separate HTTP client scratch file):
+# Precondition: newsletter unavailable, sending blocked, or no public list.
+# GET {{base}}/api/newsletter/lists with Accept: application/json -> 404 application/problem+json.
+# HEAD {{base}}/api/newsletter/lists -> 404 with no body.
+# POST {{base}}/api/newsletter/subscribe with Content-Type: application/json and body {} -> the same 404 problem.
+# No personal data is needed: the refusal precedes body parsing and validation. Restore mail/list settings afterwards.

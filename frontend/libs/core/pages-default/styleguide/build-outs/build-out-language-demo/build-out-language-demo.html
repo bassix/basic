@@ -1,0 +1,15 @@
+<section role="group" [attr.aria-label]="'styleguide.buildOuts.language.public' | transloco">
+  <bx-public-header
+    siteName="basic"
+    locale="en"
+    [items]="navItems"
+    [account]="false"
+    [appearance]="false"
+    preview="desktop"
+  />
+  <div class="legal">
+    <h3>{{ 'styleguide.buildOuts.language.legal' | transloco }}</h3>
+    <p>{{ 'styleguide.buildOuts.language.body' | transloco }}</p>
+  </div>
+  <bx-public-footer inert siteName="basic" locale="en" [legalLinks]="legalLinks" />
+</section>

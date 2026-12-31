@@ -1,0 +1,9 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  img {
+    @apply block h-auto w-full;
+  }
+}

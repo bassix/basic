@@ -1,0 +1,159 @@
+<bx-styleguide-section
+  anchor="basics-radius"
+  titleKey="styleguide.sections.radius.title"
+  whenKey="styleguide.sections.radius.when"
+  [code]="radiusCode"
+>
+  <ul class="samples">
+    @for (radius of radii; track radius[0]) {
+      <li>
+        <span class="box radius" [attr.data-token]="radius[0]"></span>
+        <code>rounded-{{ radius[0] }}</code>
+        <span>{{ number(radius[1]) }} px</span>
+      </li>
+    }
+  </ul>
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="basics-elevation"
+  titleKey="styleguide.sections.elevation.title"
+  whenKey="styleguide.sections.elevation.when"
+  [code]="elevationCode"
+>
+  <ul class="samples">
+    @for (shadow of shadows; track shadow) {
+      <li>
+        <span
+          class="box elevation"
+          [attr.data-token]="shadow"
+          [bxDepthSpecimen]="{ shadow: elevations[shadow] }"
+        ></span>
+        <code>shadow-{{ shadow }}</code>
+        @if (dropShadows) {
+          <code>drop-shadow-{{ shadow }}</code>
+        }
+      </li>
+    }
+  </ul>
+  @if (blurs.length > 0) {
+    <ul class="samples">
+      @for (blur of blurs; track blur[0]) {
+        <li>
+          <span class="box" [bxDepthSpecimen]="{ blur: blur[1] }"></span>
+          <code>blur-{{ blur[0] }} / backdrop-blur-{{ blur[0] }}</code>
+          <span>{{ number(blur[1]) }} px</span>
+        </li>
+      }
+    </ul>
+  }
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="basics-texture-glass"
+  titleKey="styleguide.sections.textureGlass.title"
+  whenKey="styleguide.sections.textureGlass.when"
+  noteKey="styleguide.textureGlass.reduced"
+  [code]="
+    bandTexture || bandGlass || headingAccent ? textureCode + '\n' + bandEffectsCode : textureCode
+  "
+>
+  <div
+    class="scroll"
+    role="region"
+    tabindex="0"
+    [attr.aria-label]="'styleguide.textureGlass.caption' | transloco"
+  >
+    <table>
+      <caption>
+        {{
+          'styleguide.textureGlass.caption' | transloco
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'styleguide.textureGlass.variable' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.textureGlass.value' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.textureGlass.limit' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of textureRows; track row.variable) {
+          <tr>
+            <th scope="row">
+              <code>{{ row.variable }}</code>
+            </th>
+            <td>{{ number(row.value * 100) }} %</td>
+            <td>{{ number(row.limit) }} %</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="surfaces">
+    <div class="surface glass">
+      <h3>{{ 'styleguide.textureGlass.glass' | transloco }}</h3>
+      <p>{{ 'styleguide.textureGlass.glassText' | transloco }}</p>
+    </div>
+    <div class="surface solid">
+      <h3>{{ 'styleguide.textureGlass.solid' | transloco }}</h3>
+      <p>{{ 'styleguide.textureGlass.solidText' | transloco }}</p>
+    </div>
+  </div>
+  @if (bandTexture || bandGlass || headingAccent) {
+    <div class="scroll">
+      <table>
+        <caption>
+          <code>band-dark / heading-accent</code>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'styleguide.textureGlass.variable' | transloco }}</th>
+            <th scope="col">{{ 'styleguide.textureGlass.value' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (bandTexture) {
+            <tr>
+              <th scope="row"><code>texture.bandDark.glow.primary</code></th>
+              <td>{{ number(bandTexture.glow.primary * 100) }} %</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>texture.bandDark.glow.secondary</code></th>
+              <td>{{ number(bandTexture.glow.secondary * 100) }} %</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>texture.bandDark.grid</code></th>
+              <td>
+                {{ number(bandTexture.grid.opacity * 100) }} % /
+                {{ number(bandTexture.grid.size) }} px
+              </td>
+            </tr>
+          }
+          @if (bandGlass) {
+            <tr>
+              <th scope="row"><code>glass.bandDark</code></th>
+              <td>
+                {{ number(bandGlass.alpha * 100) }} % / <code>blur-{{ bandGlass.blur }}</code>
+              </td>
+            </tr>
+          }
+          @if (headingAccent) {
+            <tr>
+              <th scope="row"><code>headingAccent.roles</code></th>
+              <td>
+                <code>{{ headingAccent.roles.join(' / ') }}</code>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>headingAccent.backgrounds</code></th>
+              <td>
+                <code>{{ headingAccent.backgrounds.join(' / ') }}</code>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</bx-styleguide-section>

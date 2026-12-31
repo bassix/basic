@@ -1,0 +1,60 @@
+# Data export, closing and comments of the customer area `/api/customer/**` (module `customer_account`). The module is not
+# available in the stock starter, so every path answers 404 before a session or a password is read. Where a host makes it
+# available and it is on: the export is a JSON attachment of the signed-in customer, five an hour; closing takes the
+# password and signs the browser out; a comment takes the form token of `GET /api/forms/token?form=comment`.
+
+### [negative] GET customer export stays hidden or absent
+GET {{base}}/api/customer/export
+Accept: application/json
+
+> {%
+    client.test("[negative] GET customer export stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] GET customer export stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] GET customer export stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer closing stays hidden or absent
+POST {{base}}/api/customer/close
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"password":"not-a-real-password"}
+
+> {%
+    client.test("[negative] POST customer closing stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer closing stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer closing stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer comment stays hidden or absent
+POST {{base}}/api/customer/comments
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"post":"00000000-0000-7000-8000-000000000001","locale":"en","message":"Example","hp":""}
+
+> {%
+    client.test("[negative] POST customer comment stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer comment stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer comment stays hidden or absent");
+            throw error;
+        }
+    });
+%}

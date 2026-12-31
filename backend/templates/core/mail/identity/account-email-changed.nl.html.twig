@@ -1,0 +1,18 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    Het inlogadres van uw account bij {{ branding.siteName }} is gewijzigd op {{ fields.date }}. Met
+    dit adres kunt u niet meer inloggen.
+  {%- endblock %}
+  {% endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    {%- if fields.customerOnly|default('') == '1' -%}
+      Als u dit niet was, neem dan direct contact op met {{ branding.siteName }}.
+    {%- else -%}
+      Als u dit niet was, neem dan direct contact op met een beheerder van {{ branding.siteName }}.
+    {%- endif -%}
+  {%- endblock %}
+  {% endembed %}
+{% endblock %}

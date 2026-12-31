@@ -1,0 +1,207 @@
+/* patterns/event-stream.css */
+.events {
+  padding: 0 var(--space-inset);
+  min-height: 268px;
+}
+
+.event {
+  display: grid;
+  grid-template-columns: 49px 8px 1fr;
+  gap: 9px;
+  padding: 10px 0;
+  position: relative;
+}
+
+.event time {
+  font:
+    9px/1.8 "SFMono-Regular",
+    Consolas,
+    monospace;
+  color: var(--color-text-muted);
+}
+
+.event-mark {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  margin-top: 6px;
+  position: relative;
+}
+
+.event:not(:last-child) .event-mark:after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 2px;
+  width: 1px;
+  height: 31px;
+  background: var(--color-border);
+}
+
+.event-mark.gate {
+  background: var(--color-warning);
+}
+
+.event-mark.system {
+  background: var(--color-text-muted);
+}
+
+.event strong {
+  font-weight: 400;
+  font-size: 11px;
+}
+
+.event p {
+  font-size: 9px;
+  color: var(--color-text-muted);
+  margin: 3px 0 0;
+}
+
+.event .event-tag {
+  font-size: 9px;
+  color: var(--color-accent);
+  margin-left: 7px;
+}
+
+.full-events {
+  padding-bottom: 24px;
+}
+
+.full-events .event {
+  padding: 17px 0;
+  grid-template-columns: 70px 12px 1fr;
+}
+
+.full-events .event strong {
+  font-size: 14px;
+}
+
+.full-events .event p {
+  font-size: 12px;
+}
+
+.full-events .event time {
+  font-size: 11px;
+}
+
+.full-events .event-mark:after {
+  height: 53px;
+}
+
+@media (min-width: 1600px) {
+  .events {
+    min-height: 303px;
+  }
+  .event {
+    padding: 13px 0;
+  }
+  .event p {
+    font-size: 10px;
+  }
+  .event strong {
+    font-size: 12px;
+  }
+}
+
+
+@media (max-width: 900px) {
+  .events {
+    min-height: 0;
+    padding-bottom: 10px;
+  }
+  .event {
+    padding: 12px 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .full-events .event {
+    grid-template-columns: 53px 6px 1fr;
+    gap: 6px;
+  }
+  .full-events .event strong {
+    font-size: 12px;
+  }
+  .full-events .event p {
+    font-size: 10px;
+  }
+}
+
+/* Signal stream of all sources: date and age, actor tag, category mark, a click opens the target (issue #46). */
+.events .event {
+  width: 100%;
+  grid-template-columns: 86px 8px minmax(0, 1fr);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.events .event-open {
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.events .event-open:hover,
+.events .event-open:focus-visible {
+  background: var(--color-surface-raised);
+}
+
+.event time {
+  display: grid;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.event time small {
+  font-size: 10px;
+}
+
+.event-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.event-head .tag {
+  font-size: 10px;
+  padding: 1px 7px;
+}
+
+.event-mark.conversation {
+  background: var(--color-series-1);
+}
+
+.event-mark.review {
+  background: var(--color-secondary);
+}
+
+.event-mark.ci {
+  background: var(--color-border-strong);
+}
+
+.event-mark.ci.tone-success {
+  background: var(--color-accent);
+}
+
+.event-mark.ci.tone-danger {
+  background: var(--color-danger);
+}
+
+.event-mark.issue {
+  background: var(--color-warning);
+}
+
+.events .event p {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+  .events .event {
+    grid-template-columns: 70px 6px minmax(0, 1fr);
+  }
+}

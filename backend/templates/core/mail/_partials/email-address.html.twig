@@ -1,0 +1,9 @@
+<span style="overflow-wrap:normal;word-break:normal">
+  {%- for part in value|split('@') -%}
+    {%- if not loop.first -%}@<wbr>{%- endif -%}
+    {%- for word in part|split('.') -%}
+      {%- if not loop.first -%}.<wbr>{%- endif -%}
+      {{- word -}}
+    {%- endfor -%}
+  {%- endfor -%}
+</span>

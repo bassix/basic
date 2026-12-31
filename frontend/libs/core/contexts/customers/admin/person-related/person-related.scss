@@ -1,0 +1,24 @@
+@use '../../../../features/admin-layout/entry-links';
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  section {
+    @apply flex min-w-0 flex-col gap-2;
+  }
+
+  h2 {
+    @apply text-headline-5;
+  }
+
+  h3 {
+    @apply wrap-anywhere text-body-1 text-on-surface-variant;
+  }
+
+  @include entry-links.entry-links;
+
+  .entry {
+    @apply break-words text-body-1 underline underline-offset-4;
+  }
+}

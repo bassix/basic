@@ -1,0 +1,8 @@
+<bx-admin-kpi-tile
+  icon="chat_bubble"
+  [heading]="'admin.comments.title' | transloco"
+  [groups]="commentGroups()"
+  [loading]="comments.isLoading()"
+  [problem]="commentProblem()"
+  (retry)="comments.reload()"
+/>

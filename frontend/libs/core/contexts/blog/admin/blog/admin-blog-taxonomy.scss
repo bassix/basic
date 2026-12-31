@@ -1,0 +1,184 @@
+@reference "#basic.css";
+
+:host {
+  .visually-hidden {
+    @apply sr-only;
+  }
+
+  // its box stands in one line with the boxes below it
+  bx-list-select-all {
+    @apply px-3;
+  }
+
+  .back {
+    @apply min-w-0 break-words text-primary underline underline-offset-4;
+
+    &:focus-visible {
+      @apply rounded-sm outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .navigation-roots {
+    @apply flex min-w-0 flex-wrap items-end gap-3;
+
+    bx-form-field {
+      @apply min-w-0 flex-1;
+    }
+  }
+
+  @apply flex min-w-0 flex-col gap-4;
+
+  .roots-toolbar {
+    @apply flex min-w-0 flex-wrap items-end gap-3 rounded-lg border border-outline-variant p-3;
+  }
+
+  .root-selector {
+    @apply min-w-0 flex-1 basis-40;
+  }
+
+  .root-context {
+    @apply w-full break-words text-body-2 text-on-surface-variant;
+  }
+
+  .root-form,
+  .root-removal,
+  .confirmation-body {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .dialog-name {
+    @apply break-words text-title;
+  }
+
+  .toolbar,
+  .actions {
+    @apply flex min-w-0 flex-wrap items-center gap-3;
+  }
+
+  .toolbar {
+    @apply items-end;
+  }
+
+  .description,
+  .context,
+  .metadata,
+  .notice {
+    @apply break-words text-body-2 text-on-surface-variant;
+  }
+
+  .workspace {
+    @apply grid min-w-0 grid-cols-1 items-start gap-6;
+  }
+
+  .with-inspector {
+    @apply xl:grid-cols-3;
+
+    .collection {
+      @apply max-xl:hidden xl:col-span-2;
+    }
+  }
+
+  .collection {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .inspector {
+    @apply min-w-0;
+  }
+
+  .collection-body {
+    @apply min-w-0 rounded-lg border border-outline-variant bg-surface-container-low p-2 md:p-3;
+  }
+
+  .terms {
+    @apply m-0 flex min-w-0 list-none flex-col gap-1 p-0;
+  }
+
+  .search-field {
+    @apply w-full min-w-0 flex-none md:w-auto md:flex-1;
+  }
+
+  .list-bar {
+    @apply max-sm:flex-col max-sm:items-stretch;
+
+    > bx-form-field {
+      @apply min-w-0;
+    }
+  }
+
+  .views {
+    @apply flex flex-wrap gap-1;
+  }
+
+  .children {
+    @apply ms-3 border-s border-outline-variant ps-3 md:ms-5 md:ps-4;
+  }
+
+  .term {
+    @apply min-w-0;
+  }
+
+  // the name keeps a basis in rem and the row wraps: at 200 % text the checkbox, the posts link and the menu button
+  // would otherwise squeeze the name to nothing and push the menu button out of the viewport (issue 1811)
+  .term-row {
+    @apply flex min-w-0 flex-wrap items-center gap-3 rounded-md px-3 py-2;
+
+    &:hover {
+      @apply bg-surface-variant;
+    }
+
+    &.selected {
+      @apply bg-primary-container text-on-primary-container;
+    }
+  }
+
+  .term-row > .back {
+    @apply inline-flex min-h-11 shrink-0 items-center text-body-2 sm:min-h-6;
+  }
+
+  .select-term {
+    @apply flex min-w-0 flex-1 basis-16 cursor-pointer flex-col gap-1 rounded-sm text-start;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    &:hover .term-name {
+      @apply underline underline-offset-4;
+    }
+  }
+
+  .term-name {
+    @apply break-words text-title;
+  }
+
+  .term-meta {
+    @apply flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-1;
+  }
+
+  .term-slug {
+    @apply break-all;
+  }
+
+  .usage {
+    @apply flex flex-wrap gap-x-3 gap-y-1;
+  }
+
+  .menu-action {
+    @apply min-h-10 cursor-pointer rounded-sm px-3 py-2 text-start text-label;
+
+    &:hover,
+    &:focus-visible {
+      @apply bg-surface-variant outline-2 outline-focus-ring;
+    }
+  }
+
+  .term-form,
+  .translation {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .proposals {
+    @apply flex min-w-0 flex-col gap-2 break-all;
+  }
+}

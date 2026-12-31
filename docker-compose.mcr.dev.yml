@@ -1,0 +1,145 @@
+# Development overlay for the control room service: local only, never deployed.
+# The control room serves /api/* on MCR_PORT (default 10290) and reads its settings from the environment and .env.
+services:
+  mcr:
+    image: ${IMAGE_REPOSITORY:-basic}/node:${IMAGE_TAG:-dev}-dev
+    build:
+      context: .
+      dockerfile: docker/node/Dockerfile
+      target: dev
+    container_name: ${APP_NAME:?required}_mcr
+    # Collects ended child processes so finished subprocesses do not remain as zombies.
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    user: node
+    working_dir: /project
+    command: ["node", "mcr/server/main.mjs"]
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      MCR_BIND: "0.0.0.0"
+      # Private QA routes are allowed only in this explicitly local Docker stack; published ports remain loopback.
+      MCR_QA_LOCAL_DOCKER: "1"
+      # If the edge is deliberately opened to the LAN, private QA routes are disabled.
+      MCR_QA_PROXY_BIND: ${CADDY_BIND:-127.0.0.1}
+      MCR_QA_NGINX_BIND: ${NGINX_BIND:-127.0.0.1}
+      MCR_PORT: ${MCR_PORT:-10290}
+      MCR_PUBLISH_BIND: ${MCR_PUBLISH_BIND:-127.0.0.1}
+      MCR_HOSTS: ${MCR_HOSTS:-}
+      MCR_WORKBENCH: ${MCR_WORKBENCH:-}
+      MCR_PROJECT_ROOT: /project
+      MCR_DATA_DIR: /data
+      # Token sources (#948), mounted read-only below; cwd values in the files are host paths.
+      MCR_CODEX_SESSIONS_DIR: /sources/codex-sessions
+      MCR_CLAUDE_PROJECT_DIR: /sources/claude-project
+      # Opt-in: set MCR_CLAUDE_WORKTREES_HOST in .env to read subagent usage of this project's Claude worktree sessions.
+      MCR_CLAUDE_WORKTREES_DIR: ${MCR_CLAUDE_WORKTREES_HOST:+/sources/claude-worktrees}
+      MCR_AGY_CONVERSATIONS_DIR: /sources/agy-conversations
+      MCR_HOST_PROJECT_ROOT: ${MCR_HOST_PROJECT_ROOT:-}
+      # the probes of /api/services go to the host, because localhost inside the container is the container itself
+      PUBLIC_DEV_PORT: ${PUBLIC_DEV_PORT:-10242}
+      ADMIN_DEV_PORT: ${ADMIN_DEV_PORT:-10243}
+      SSR_PORT: ${SSR_PORT:-10240}
+      NATIVE_PUBLIC_PORT: ${NATIVE_PUBLIC_PORT:-10252}
+      NATIVE_ADMIN_PORT: ${NATIVE_ADMIN_PORT:-10253}
+      SYMFONY_PORT: ${SYMFONY_PORT:-10201}
+      NATIVE_MAILER_WEB_PORT: ${NATIVE_MAILER_WEB_PORT:-10250}
+      MCR_DEV_BASE_URL: ${MCR_DEV_BASE_URL:-}
+      MCR_STAGE_BASE_URL: ${MCR_STAGE_BASE_URL:-}
+      MCR_PROD_BASE_URL: ${MCR_PROD_BASE_URL:-}
+      MCR_DEV_MAIL_URL: ${MCR_DEV_MAIL_URL:-}
+      MCR_STAGE_MAIL_URL: ${MCR_STAGE_MAIL_URL:-}
+      MCR_PROBE_HOST: host.docker.internal
+      # the stack services are probed by their container names on the internal network, host services via the probe host
+      MCR_PROBE_MODE: docker
+      GITEA_URL: ${GITEA_URL:-}
+      GITEA_OWNER: ${GITEA_OWNER:-}
+      GITEA_REPO: ${GITEA_REPO:-}
+      MCR_GITEA_TOKEN: ${MCR_GITEA_TOKEN:-}
+      MCR_APPROVERS: ${MCR_APPROVERS:-}
+      # the ports and addresses of the services catalogue (/api/services) follow the same variables as the other
+      # services of the stack, so an exported value or an --env-file changes the tiles together with the published ports
+      CADDY_PORT: ${CADDY_PORT:-}
+      NGINX_PORT: ${NGINX_PORT:-}
+      MAILER_WEB_PORT: ${MAILER_WEB_PORT:-}
+      ADMINER_PORT: ${ADMINER_PORT:-}
+      PHPMYADMIN_PORT: ${PHPMYADMIN_PORT:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      DOZZLE_URL: ${DOZZLE_URL:-}
+      OPEN_WEBUI_URL: ${OPEN_WEBUI_URL:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - type: bind
+        source: .
+        target: /project
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: volume
+        source: mcr_data
+        target: /data
+      # Usage-only readers (#948): Codex session files and the Claude Code transcripts of this project, never written.
+      - type: bind
+        source: ${MCR_CODEX_SESSIONS_HOST:-./.cache/mcr-no-codex-source}
+        target: /sources/codex-sessions
+        read_only: true
+      - type: bind
+        source: ${MCR_CLAUDE_PROJECT_HOST:-./.cache/mcr-no-claude-source}
+        target: /sources/claude-project
+        read_only: true
+      # Opt-in (empty by default, then an empty placeholder folder is mounted and nothing is read).
+      - type: bind
+        source: ${MCR_CLAUDE_WORKTREES_HOST:-./.cache/mcr-no-claude-worktrees}
+        target: /sources/claude-worktrees
+        read_only: true
+      # Only the conversations subfolder is mounted read-only (never ~/.gemini, which holds credentials).
+      - type: bind
+        source: ${MCR_AGY_CONVERSATIONS_HOST:-./.cache/mcr-no-agy-source}
+        target: /sources/agy-conversations
+        read_only: true
+    ports:
+      - target: ${MCR_PORT:-10290}
+        published: "${MCR_PORT:-10290}"
+        host_ip: ${MCR_PUBLISH_BIND:-127.0.0.1}
+        protocol: tcp
+    networks:
+      - internal
+      - external
+      # the dev-only side network to Caddy for the probes of the advertised routes; the edge network stays Caddy and nginx only
+      - mcr-probe
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -q -O /dev/null http://127.0.0.1:$${MCR_PORT}/api/health || exit 1",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  # Caddy joins the dev-only side network so the control room can probe the advertised routes through it
+  # (https://caddy:8443); its edge membership and fixed address come from docker-compose.caddy.yml unchanged.
+  caddy:
+    networks:
+      mcr-probe: {}
+
+volumes:
+  mcr_data:
+
+networks:
+  # dev only: Caddy and the control room, no fixed addresses; the edge network stays Caddy and nginx
+  mcr-probe:
+    name: ${APP_NAME:?required}_mcr_probe
+    driver: bridge
+    internal: true

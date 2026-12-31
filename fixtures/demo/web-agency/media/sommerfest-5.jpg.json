@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "sommerfest-5",
+  "prompt": "three German colleagues of Central European appearance in their twenties and thirties sitting on a wooden bench on a rooftop terrace, a woman with a ponytail, a man with glasses and a woman with short hair, chatting and laughing, soft evening light, empty hands, no cameras, no devices, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 3591691977,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Gespräche am Abend",
+      "en": "Evening conversations",
+      "fr": "Conversations du soir",
+      "es": "Conversaciones al atardecer",
+      "it": "Conversazioni serali",
+      "nl": "Gesprekken in de avond",
+      "pl": "Wieczorne rozmowy"
+    },
+    "alt": {
+      "de": "Drei Kollegen sitzen lachend auf einer Holzbank auf der Dachterrasse.",
+      "en": "Three colleagues laugh together on a wooden bench on the rooftop terrace.",
+      "fr": "Trois collègues rient ensemble sur un banc en bois sur le toit-terrasse.",
+      "es": "Tres compañeros ríen juntos en un banco de madera en la azotea.",
+      "it": "Tre colleghi ridono insieme su una panchina di legno sulla terrazza sul tetto.",
+      "nl": "Drie collega’s lachen samen op een houten bank op het dakterras.",
+      "pl": "Trzy osoby z zespołu śmieją się razem na drewnianej ławce na tarasie na dachu."
+    },
+    "caption": {
+      "de": "Ein Gespräch beim Sommerfest der fiktiven Agentur.",
+      "en": "A conversation at the fictional agency's summer party.",
+      "fr": "Une conversation lors de la fête d’été de l’agence fictive.",
+      "es": "Una conversación en la fiesta de verano de la agencia ficticia.",
+      "it": "Una conversazione alla festa estiva dell’agenzia immaginaria.",
+      "nl": "Een gesprek op het zomerfeest van het fictieve bureau.",
+      "pl": "Rozmowa podczas letniej imprezy fikcyjnej agencji."
+    }
+  }
+}

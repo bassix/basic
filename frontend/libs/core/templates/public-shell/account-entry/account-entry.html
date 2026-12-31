@@ -1,0 +1,25 @@
+@if (account.shown()) {
+  @if (account.signedIn()) {
+    @defer (on immediate) {
+      <bx-account-menu
+        [locale]="locale()"
+        [compact]="compact()"
+        [editHref]="editHref()"
+        (signOutRequested)="signOut()"
+      />
+    } @placeholder {
+      <ng-container [ngTemplateOutlet]="signInLink" />
+    } @error {
+      <ng-container [ngTemplateOutlet]="signInLink" />
+    }
+  } @else {
+    <ng-container [ngTemplateOutlet]="signInLink" />
+  }
+}
+
+<ng-template #signInLink>
+  <a #link class="sign-in" [class.compact]="compact()" [href]="signIn()">
+    <bx-icon name="account_circle" />
+    <span class="label">{{ 'shell.account.signIn' | transloco }}</span>
+  </a>
+</ng-template>

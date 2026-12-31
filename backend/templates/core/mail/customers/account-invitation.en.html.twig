@@ -1,0 +1,22 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    {{- branding.siteName }} has set up an account for you with this e-mail address. With the
+    account you sign in on our website and can see and change your own details there.
+  {%- endblock -%}
+  {%- endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    To use it, choose a password through the link below. The link works once and is valid until
+    {{ fields.expiresAt }}.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Accept invitation'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    If you did not expect this message, you do not need to do anything. Nobody can use the account
+    until a password has been chosen through the link.
+  {%- endblock -%}
+  {%- endembed %}
+{% endblock %}

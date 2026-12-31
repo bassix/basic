@@ -1,0 +1,33 @@
+# GET /api/legal/{locale}/{slug}: a legal page as HTML.
+
+### [smoke] Legal notice in German
+GET {{base}}/api/legal/de/legal-notice
+Accept: application/json
+
+> {%
+    client.test("[smoke] the page exists", () => {
+        try {
+            client.assert(response.status === 200 && response.body.slug === "legal-notice", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the page exists");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the page exists");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Unknown page
+GET {{base}}/api/legal/de/does-not-exist
+Accept: application/json
+
+> {%
+    client.test("[negative] an unknown page is 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown page is 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown page is 404");
+            throw error;
+        }
+    });
+%}

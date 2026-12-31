@@ -1,0 +1,29 @@
+<h2>{{ 'legal.developerHeading' | transloco }}</h2>
+<address>
+  <p>{{ developer().company }}</p>
+  @if (developer().street) {
+    <p>{{ developer().street }}</p>
+  }
+  @if (city()) {
+    <p>{{ city() }}</p>
+  }
+  @if (country()) {
+    <p>{{ country() }}</p>
+  }
+  @for (row of contacts(); track row.kind; let first = $first) {
+    <p [class.first-contact]="first">
+      {{ 'shell.contactFields.' + row.kind | transloco }}{{ ' ' }}
+      <a
+        [href]="row.href"
+        [attr.aria-label]="'contact.label.' + row.kind | transloco: { value: row.value }"
+        >{{ row.value }}</a
+      >
+    </p>
+  }
+  @if (developer().url; as url) {
+    <p>
+      {{ 'shell.contactFields.website' | transloco }}{{ ' ' }}
+      <a [href]="url" rel="noopener noreferrer">{{ website() }}</a>
+    </p>
+  }
+</address>

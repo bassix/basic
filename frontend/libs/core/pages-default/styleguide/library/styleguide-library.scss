@@ -1,0 +1,23 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  // the whole library at once: the page scrolls, not a box inside it, and on a small screen the cells wrap (a name
+  // after its hyphens) instead of hiding a column behind a horizontal scroll
+  .scroll {
+    @apply max-h-none;
+  }
+
+  table {
+    @apply min-w-0;
+  }
+
+  a {
+    @apply text-link underline underline-offset-4;
+  }
+
+  .none {
+    @apply text-on-surface-variant;
+  }
+}

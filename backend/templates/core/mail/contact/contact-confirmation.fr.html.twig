@@ -1,0 +1,11 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Merci pour votre message. Nous l'avons bien reçu et vous répondrons dès que possible.
+  {%- endblock -%}
+  {%- endembed %}
+  {% embed 'mail/_partials/note.html.twig' -%}
+  {%- block text %}Ce message a été envoyé automatiquement.{% endblock -%}
+  {%- endembed %}
+{% endblock %}

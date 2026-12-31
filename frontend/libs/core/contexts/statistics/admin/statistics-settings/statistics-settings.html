@@ -1,0 +1,147 @@
+@switch (page.state()) {
+  @case ('loading') {
+    <div class="loading" [attr.aria-label]="'admin.settings.loading' | transloco" role="status">
+      <bx-skeleton />
+    </div>
+  }
+  @case ('failed') {
+    <bx-alert tone="error" [heading]="'admin.settings.loadFailed' | transloco">
+      <bx-button variant="secondary" icon="refresh" (click)="page.load()">{{
+        'admin.settings.retry' | transloco
+      }}</bx-button>
+    </bx-alert>
+  }
+  @default {
+    @if (modules.active('statistics')) {
+      <bx-module-settings-header [module]="'statistics'" />
+    }
+    <div class="settings-body">
+      <bx-section-nav [sections]="sections()" [label]="'admin.nav.settings' | transloco" />
+      <div class="cards">
+        <form class="form" novalidate (submit)="page.submit(form, $event)">
+          @if (!page.canWrite) {
+            <bx-alert tone="info" [heading]="'admin.settings.readOnly' | transloco" />
+          }
+          <section class="section" aria-labelledby="settings-usage" data-section="settings-usage">
+            <h2 tabindex="-1" class="heading" id="settings-usage">
+              {{ 'admin.settings.security.usage.title' | transloco }}
+            </h2>
+            @if (modules.active('statistics')) {
+              <p class="note">{{ 'admin.settings.security.usage.note' | transloco }}</p>
+              @if (page.model().usagePrivacy.ownText) {
+                <bx-alert
+                  tone="info"
+                  [heading]="'admin.settings.security.usage.ownText' | transloco"
+                />
+              }
+              <div
+                class="usage-copy"
+                role="region"
+                tabindex="0"
+                [attr.aria-label]="'admin.settings.security.usage.templateLabel' | transloco"
+                [textContent]="privacyText()"
+              ></div>
+              @if (session.can('modules.read')) {
+                <p class="note">
+                  <a routerLink="/modules">{{ 'admin.modules.activationInModules' | transloco }}</a>
+                </p>
+              }
+              <bx-form-field
+                [label]="'admin.settings.security.usage.retention' | transloco"
+                [hint]="'admin.settings.security.usage.retentionHint' | transloco"
+                [error]="page.error(form.usage.retentionDays())"
+              >
+                <bx-input type="number" [step]="1" [formField]="form.usage.retentionDays" />
+              </bx-form-field>
+              <p class="note">{{ 'admin.settings.security.usage.retentionNote' | transloco }}</p>
+              <bx-form-field
+                [label]="'admin.settings.security.usage.respect' | transloco"
+                [hint]="
+                  (page.model().usage.respectPrivacySignals
+                    ? 'admin.settings.security.usage.respectHint'
+                    : 'admin.settings.security.usage.ignoreHint'
+                  ) | transloco
+                "
+              >
+                <bx-switch
+                  #privacySwitch
+                  [checked]="pendingPrivacy() ?? page.model().usage.respectPrivacySignals"
+                  [disabled]="!page.canWrite || page.saving()"
+                  (checkedChange)="togglePrivacy($event)"
+                >
+                  {{ 'admin.settings.security.usage.respect' | transloco }}
+                </bx-switch>
+              </bx-form-field>
+              @if (page.canWrite) {
+                <bx-section-footer
+                  [saving]="page.saving() && page.active() === 'settings-usage'"
+                  [error]="page.message('settings-usage')"
+                  [changes]="page.count('settings-usage')"
+                  [busy]="page.saving()"
+                  (discard)="page.discard('settings-usage')"
+                  (save)="page.submit(form, $event, 'settings-usage')"
+                />
+              }
+            } @else {
+              <p>
+                {{ 'admin.settings.off' | transloco }}
+                @if (session.can('modules.read')) {
+                  <a routerLink="/modules">{{ 'admin.nav.modules' | transloco }}</a>
+                }
+              </p>
+            }
+          </section>
+          @if (!(confirming() !== null)) {
+            <bx-admin-save-recovery [failure]="page.saveFailure" />
+          }
+        </form>
+      </div>
+    </div>
+  }
+}
+
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="page.leaving()"
+  (openChange)="$event || page.answer(false)"
+>
+  <p>{{ 'admin.settings.leave.text' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="page.answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="page.answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>
+
+<bx-dialog
+  [heading]="'admin.settings.security.usage.privacyTitle' | transloco"
+  [open]="confirming() === 'privacy'"
+  initialFocus=".usage-cancel button"
+  [closeGuard]="usageCloseGuard"
+  (openChange)="$event || cancelUsage()"
+  (closed)="restoreSwitchFocus()"
+>
+  <p>{{ 'admin.settings.security.usage.privacyText' | transloco }}</p>
+  @if (confirming() === 'privacy') {
+    <bx-admin-save-recovery [failure]="page.saveFailure" />
+  }
+  @if (page.outcome() === 'failed') {
+    <bx-alert tone="error" [heading]="'admin.settings.saveFailed' | transloco" />
+  }
+  <ng-container dialog-actions>
+    <bx-button
+      class="usage-cancel"
+      variant="secondary"
+      [disabled]="page.saving()"
+      (click)="cancelUsage()"
+    >
+      {{ 'admin.settings.security.usage.cancel' | transloco }}
+    </bx-button>
+    <bx-button [loading]="page.saving()" (click)="confirmUsage()">
+      {{ 'admin.settings.security.usage.privacyAction' | transloco }}
+    </bx-button>
+  </ng-container>
+</bx-dialog>

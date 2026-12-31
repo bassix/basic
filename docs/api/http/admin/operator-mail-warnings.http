@@ -1,0 +1,18 @@
+# GET /api/admin/operator/mail-warnings: routing fields that need attention.
+# Needs a signed-in session: run auth/login.http first, the HTTP client keeps the cookie.
+
+### [smoke] Operator mail warnings
+GET {{base}}/api/admin/operator/mail-warnings
+Accept: application/json
+
+> {%
+    client.test("[smoke] operator mail warnings answer", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] operator mail warnings answer");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] operator mail warnings answer");
+            throw error;
+        }
+    });
+%}

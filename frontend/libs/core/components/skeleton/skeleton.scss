@@ -1,0 +1,55 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .shapes {
+    @apply flex flex-col gap-2;
+  }
+
+  .shape {
+    @apply block rounded-sm bg-surface-container-highest;
+  }
+
+  .visually-hidden {
+    @apply sr-only;
+  }
+}
+
+:host([data-shape='text']) .shape {
+  @apply h-4 w-full;
+
+  &:last-child:not(:first-child) {
+    @apply w-2/3;
+  }
+}
+
+:host([data-shape='block']) .shape {
+  @apply h-32 w-full rounded-md;
+}
+
+:host([data-shape='block'][data-height='control']) .shape {
+  @apply h-12;
+}
+
+:host([data-shape='block'][data-height='action']) .shape {
+  @apply h-10;
+}
+
+:host([data-shape='block'][data-height='fill']) {
+  @apply h-full;
+
+  .shapes,
+  .shape {
+    @apply h-full;
+  }
+}
+
+:host([data-shape='circle']) {
+  @apply size-12;
+
+  .shapes,
+  .shape {
+    @apply size-full rounded-full;
+  }
+}

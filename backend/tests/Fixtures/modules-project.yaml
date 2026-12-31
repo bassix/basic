@@ -1,0 +1,7 @@
+# A module of a build-out (R-42-13) for the contract tests; ProbeKernel adds its grant and its route.
+modules:
+    project_probe:
+        context: Probe
+        actions: ['project.probe.read']
+        routes: ['/api/admin/project/probe']
+        privacy: none

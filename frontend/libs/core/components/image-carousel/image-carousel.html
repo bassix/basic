@@ -1,0 +1,125 @@
+<div class="stage">
+  @if (images().length > 0) {
+    <div
+      #track
+      class="track"
+      tabindex="-1"
+      (scroll)="onScroll()"
+      (scrollend)="onScrollEnd()"
+      (click)="openViewer()"
+      (keydown)="onKey($event)"
+    >
+      @for (slide of slides(); track slide.copy ? 'copy-' + $index : slide.index) {
+        <div
+          class="slide"
+          [attr.id]="slide.copy ? null : uid + '-panel-' + slide.index"
+          [attr.role]="!slide.copy && withStrip() ? 'tabpanel' : null"
+          [attr.aria-labelledby]="!slide.copy && withStrip() ? uid + '-tab-' + slide.index : null"
+          [attr.aria-hidden]="slide.copy || slide.index !== current() ? true : null"
+        >
+          @if (failures().has(slide.image) || slide.image.variants.length === 0) {
+            <p class="message">{{ 'imageCarousel.failed' | transloco }}</p>
+          } @else {
+            <bx-picture
+              [image]="slide.image"
+              [alt]="slide.copy ? '' : slide.image.alt"
+              fit="contain"
+              [sizes]="sizes()"
+              [priority]="!slide.copy && slide.index === 0"
+              [loading]="eager(slide.index) ? 'eager' : 'lazy'"
+              (loaded)="loaded(slide.image)"
+              (failed)="failed(slide.image)"
+            />
+          }
+        </div>
+      }
+    </div>
+    @if (images().length > 1) {
+      <bx-icon-button
+        class="control arrow previous"
+        [tabIndex]="-1"
+        size="lg"
+        onImage
+        icon="chevron_left"
+        [label]="'lightbox.previous' | transloco"
+        (click)="go(current() - 1)"
+      />
+      <bx-icon-button
+        class="control arrow next"
+        [tabIndex]="-1"
+        size="lg"
+        onImage
+        icon="chevron_right"
+        [label]="'lightbox.next' | transloco"
+        (click)="go(current() + 1)"
+      />
+      <span class="position" aria-hidden="true">{{
+        'lightbox.position' | transloco: position()
+      }}</span>
+    }
+    <bx-icon-button
+      #opener
+      class="control opener"
+      size="lg"
+      onImage
+      icon="open_in_full"
+      [label]="'imageCarousel.open' | transloco"
+      (click)="openViewer()"
+      (keydown)="onKey($event)"
+    />
+  } @else {
+    <p class="message empty">{{ 'imageCarousel.empty' | transloco }}</p>
+  }
+</div>
+@if (withStrip()) {
+  <div
+    #strip
+    class="strip"
+    role="tablist"
+    tabindex="-1"
+    [attr.aria-label]="'imageCarousel.images' | transloco"
+    (keydown)="onKey($event, true)"
+  >
+    @for (image of thumbnails(); track $index) {
+      <button
+        #tab
+        class="thumbnail"
+        type="button"
+        role="tab"
+        [id]="uid + '-tab-' + $index"
+        [attr.aria-controls]="uid + '-panel-' + $index"
+        [attr.aria-label]="
+          ('lightbox.position' | transloco: { position: $index + 1, total: images().length }) +
+          (image.alt ? ': ' + image.alt : '')
+        "
+        [attr.aria-selected]="$index === current()"
+        [tabIndex]="$index === current() ? 0 : -1"
+        (click)="go($index, false, false)"
+        (focus)="go($index, false, false)"
+      >
+        @if (thumbnailFailed($index)) {
+          <bx-icon class="missing-image" name="photo_library" />
+        } @else {
+          <bx-picture
+            [image]="image"
+            alt=""
+            fit="contain"
+            sizes="4rem"
+            (failed)="failThumbnail($index)"
+          />
+        }
+        <span class="marker" aria-hidden="true"></span>
+      </button>
+    }
+  </div>
+}
+<p class="live" aria-live="polite" aria-atomic="true">{{ announcement() }}</p>
+<bx-lightbox
+  [items]="viewerItems()"
+  [index]="current()"
+  (indexChange)="viewerIndex($event)"
+  [(open)]="viewerOpen"
+/>
+@if (viewerItems()[0]; as first) {
+  <bx-image-carousel-noscript [href]="first.src" />
+}

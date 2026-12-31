@@ -1,0 +1,52 @@
+@use '../../templates/stretched-link' as link;
+@reference "#basic.css";
+
+:host {
+  @apply block h-full min-w-0;
+
+  .card {
+    @apply relative flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest transition-shadow duration-200 ease-standard hover:shadow-medium motion-reduce:transition-none;
+  }
+
+  // a card without an image keeps a calm band in a container colour, so a row of cards stays even
+  .image:empty {
+    @apply block aspect-16/9 bg-secondary-container;
+  }
+
+  .content {
+    @apply flex flex-1 flex-col gap-2 p-5;
+  }
+
+  .heading {
+    @apply text-title text-heading;
+  }
+
+  a {
+    @include link.stretched-link;
+    @apply rounded-sm text-heading no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+
+  p {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .more {
+    @apply mt-auto inline-flex items-center gap-1 pt-2 text-label text-link;
+
+    bx-icon {
+      @apply size-4;
+    }
+  }
+
+  .compact .heading {
+    @apply flex items-center justify-between gap-4;
+
+    a {
+      @apply min-w-0 wrap-anywhere;
+    }
+
+    bx-icon {
+      @apply pointer-events-none size-5 shrink-0 text-link;
+    }
+  }
+}

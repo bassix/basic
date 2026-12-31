@@ -1,0 +1,21 @@
+<bx-dialog
+  [open]="open()"
+  [locked]="busy()"
+  (openChange)="open.set($event)"
+  (closed)="reset()"
+  [heading]="'admin.people.endSessions.title' | transloco: { name: name(person()) }"
+  initialFocus="[data-safe] button"
+>
+  <p>{{ 'admin.people.endSessions.text' | transloco: { name: name(person()) } }}</p>
+  @if (error(); as error) {
+    <bx-alert tone="error">{{ error | transloco }}</bx-alert>
+  }
+  <ng-container dialog-actions>
+    <bx-button data-safe variant="secondary" [disabled]="busy()" (click)="open.set(false)">{{
+      'admin.users.cancel' | transloco
+    }}</bx-button>
+    <bx-button [loading]="busy()" (click)="run()">{{
+      'admin.people.endSessions.action' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>

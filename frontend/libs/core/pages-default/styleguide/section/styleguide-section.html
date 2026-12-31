@@ -1,0 +1,17 @@
+<section [id]="anchor()" [attr.data-visual]="anchor()" [attr.aria-labelledby]="anchor() + '-title'">
+  <h2 [id]="anchor() + '-title'">{{ titleKey() | transloco }}</h2>
+  <p class="when">
+    <strong>{{ 'styleguide.frame.when' | transloco }}</strong> {{ whenKey() | transloco }}
+  </p>
+  <div class="example"><ng-content /></div>
+  @if (noteKey(); as note) {
+    <p class="note">{{ note | transloco }}</p>
+  }
+  @if (code(); as source) {
+    <details>
+      <summary>{{ 'styleguide.frame.code' | transloco }}</summary>
+      <pre tabindex="0"><code>{{ source }}</code></pre>
+    </details>
+  }
+  <ng-content select="[section-docs]" />
+</section>

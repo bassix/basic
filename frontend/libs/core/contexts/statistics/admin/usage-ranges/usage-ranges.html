@@ -1,0 +1,21 @@
+<bx-button-group class="ranges" [label]="'admin.statistics.range' | transloco">
+  @for (choice of choices(); track choice.range) {
+    <span class="choice" [attr.title]="choice.reason">
+      <bx-button
+        variant="secondary"
+        size="sm"
+        data-stretch
+        [pressed]="feed.range() === choice.range"
+        [disabled]="choice.reason !== null"
+        [describedBy]="choice.reason ? name() + '-' + choice.range : undefined"
+        (click)="choice.reason === null && choose(choice.range)"
+      >
+        {{ choice.label }}
+      </bx-button>
+      @if (choice.reason) {
+        <span class="sr-only" [id]="name() + '-' + choice.range">{{ choice.reason }}</span>
+      }
+    </span>
+  }
+</bx-button-group>
+<p class="sr-only" role="status">{{ announcement() }}</p>

@@ -1,0 +1,811 @@
+@if (!(adding() || blocking() || importing())) {
+  <bx-admin-save-recovery [failure]="saveFailure" />
+}
+@if (selected() && trashResult(); as result) {
+  <bx-list-result-alert #trashFeedback [result]="result" [changedLabel]="trashChangedLabel()" />
+}
+@if (selected()) {
+  @let subscriber = detail.hasValue() ? detail.value()?.subscriber : null;
+  <ng-template
+    bxAdminPageActions
+    [bxAdminPageStatus]="
+      subscriber
+        ? {
+            tone: tones[subscriber.status],
+            label:
+              ((subscriber.status === 'trash'
+                ? 'admin.trash.label'
+                : 'admin.newsletter.statusLabel.' + subscriber.status
+              ) | transloco),
+          }
+        : null
+    "
+  >
+    <a
+      class="link"
+      routerLink="/newsletter/subscribers"
+      [queryParams]="backQuery()"
+      [preserveFragment]="true"
+      >{{ 'admin.newsletter.back' | transloco }}</a
+    >
+    @if (subscriber) {
+      <div class="subscriber-actions">
+        @if (session.can('newsletter.export')) {
+          <bx-button
+            variant="secondary"
+            [disabled]="busy()"
+            (click)="accessExport(subscriber.id)"
+            >{{ 'admin.newsletter.accessExport' | transloco }}</bx-button
+          >
+        }
+        @if (
+          modules.active('newsletter') &&
+          session.can('newsletter.subscribers.write') &&
+          subscriber.status !== 'blocked' &&
+          subscriber.status !== 'trash'
+        ) {
+          <bx-button
+            variant="danger"
+            (click)="
+              manual.set(null); manualField.set(''); retryAfter.set(null); blocking.set(true)
+            "
+            >{{ 'admin.newsletter.block' | transloco }}</bx-button
+          >
+        }
+        @for (action of actionsFor(subscriber.status === 'trash'); track action) {
+          <bx-button
+            [variant]="action === 'restore' ? 'secondary' : 'danger'"
+            [disabled]="busy()"
+            (click)="askTrash(action, subscriber)"
+            >{{ trashActionText(action) | transloco }}</bx-button
+          >
+        }
+      </div>
+    }
+  </ng-template>
+  @if (detail.isLoading()) {
+    <bx-skeleton [lines]="5" />
+  } @else if (detail.error()) {
+    @if (waitFor(detail.error()); as wait) {
+      <bx-rate-limit-notice [retryAfter]="wait" />
+    }
+    @if (gone()) {
+      <bx-error-state [problem]="{ title: text('gone') }" [level]="2">
+        <bx-button actions variant="secondary" (click)="back()">{{
+          'admin.newsletter.back' | transloco
+        }}</bx-button>
+      </bx-error-state>
+    } @else {
+      <bx-error-state [problem]="{ title: text('loadFailed') }" [level]="2"
+        ><bx-button actions variant="secondary" (click)="detail.reload()">{{
+          'admin.newsletter.retry' | transloco
+        }}</bx-button></bx-error-state
+      >
+    }
+  } @else if (detail.hasValue()) {
+    @if (detail.value(); as data) {
+      <div class="editor-toolbar">
+        <div class="identity">
+          <div class="subscriber-identity">
+            @if (data.subscriber.name; as name) {
+              <p class="subscriber-name">{{ name }}</p>
+            }
+            <h2 class="heading address">{{ data.subscriber.email }}</h2>
+          </div>
+        </div>
+      </div>
+      @if (data.subscriber.status === 'unsubscribed') {
+        <p class="note">
+          @if (data.subscriber.unsubscribedAt; as when) {
+            {{ 'admin.newsletter.unsubscribedOn' | transloco: { when: dateText(when) } }}
+          }
+          {{ 'admin.newsletter.unsubscribedHelp' | transloco }}
+        </p>
+      }
+      @if (!blocking() && !trashOpen() && retryAfter(); as wait) {
+        <bx-rate-limit-notice [retryAfter]="wait" />
+      }
+      @if (failed() === 'access') {
+        <bx-alert tone="error">{{ 'admin.newsletter.exportFailed' | transloco }}</bx-alert>
+      }
+      <div class="detail-grid">
+        <section class="section">
+          <h2 class="heading">{{ 'admin.newsletter.details' | transloco }}</h2>
+          <dl class="facts">
+            @if (data.subscriber.name; as name) {
+              <div>
+                <dt>{{ 'admin.newsletter.subscriberName' | transloco }}</dt>
+                <dd class="subscriber-name">{{ name }}</dd>
+              </div>
+            }
+            <div *bxRecordCustomer="'subscriber'; id: data.subscriber.id; let customer">
+              <dt>{{ 'admin.people.related.customer' | transloco }}</dt>
+              <dd>
+                <a
+                  class="customer-link"
+                  [queryParams]="{ owner: 'record' }"
+                  [routerLink]="['/customers', customer.id]"
+                  >{{ customer.label }}</a
+                >
+              </dd>
+            </div>
+            <div>
+              <dt>{{ 'admin.newsletter.signedUp' | transloco }}</dt>
+              <dd>{{ dateText(data.subscriber.createdAt) }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'admin.newsletter.confirmedAt' | transloco }}</dt>
+              <dd>
+                {{
+                  data.subscriber.confirmedAt
+                    ? dateText(data.subscriber.confirmedAt)
+                    : text('notConfirmed')
+                }}
+              </dd>
+            </div>
+            <div>
+              <dt>{{ 'admin.newsletter.locale' | transloco }}</dt>
+              <dd>{{ languageName(data.subscriber.locale) }}</dd>
+            </div>
+          </dl>
+        </section>
+        <section class="section">
+          <h2 class="heading">{{ 'admin.lists.title' | transloco }}</h2>
+          @if (lists.error()) {
+            @if (waitFor(lists.error()); as wait) {
+              <bx-rate-limit-notice [retryAfter]="wait" />
+            }
+            <bx-error-state [problem]="{ title: text('listsLoadFailed') }"
+              ><bx-button actions variant="secondary" (click)="lists.reload()">{{
+                'admin.newsletter.retry' | transloco
+              }}</bx-button></bx-error-state
+            >
+          } @else if (lists.isLoading()) {
+            <bx-skeleton [lines]="2" />
+          } @else if (
+            modules.active('newsletter') &&
+            session.can('newsletter.subscribers.write') &&
+            data.subscriber.status !== 'trash'
+          ) {
+            <form class="memberships" (submit)="saveLists($event, data.subscriber.id)">
+              @for (list of availableLists(); track list.id) {
+                <bx-checkbox [name]="list.id" [checked]="listChecked(data.lists, list.id)">{{
+                  listName(list.id)
+                }}</bx-checkbox>
+              } @empty {
+                <p class="note">{{ 'admin.newsletter.noLists' | transloco }}</p>
+              }
+              @if (availableLists().length) {
+                <bx-button type="submit" variant="secondary" [loading]="busy()">{{
+                  'admin.newsletter.saveLists' | transloco
+                }}</bx-button>
+              }
+            </form>
+          } @else {
+            @for (list of data.lists; track list.id) {
+              <p>{{ listName(list.id) }}</p>
+            } @empty {
+              <p class="note">{{ 'admin.newsletter.noLists' | transloco }}</p>
+            }
+          }
+          @if (manual() && !blocking()) {
+            <bx-alert tone="error">{{
+              'admin.newsletter.problem.' + manual() | transloco
+            }}</bx-alert>
+          }
+        </section>
+        <section class="section history">
+          <h2 class="heading">{{ 'admin.newsletter.timeline' | transloco }}</h2>
+          <ol class="timeline">
+            @for (entry of data.consents; track $index) {
+              <li>
+                <strong>{{ 'admin.newsletter.event.' + entry.event | transloco }}</strong>
+                <span
+                  >{{ dateText(entry.occurredAt) }} ·
+                  {{ 'admin.newsletter.source.' + entry.source | transloco }} ·
+                  {{ languageName(entry.locale) }}</span
+                >
+                @if (entry.evidence) {
+                  <p class="note">{{ entry.evidence }}</p>
+                }
+              </li>
+            }
+          </ol>
+        </section>
+      </div>
+      @if (modules.active('newsletter') && session.can('newsletter.subscribers.write')) {
+        <bx-dialog
+          [heading]="'admin.newsletter.blockTitle' | transloco: { address: data.subscriber.email }"
+          [(open)]="blocking"
+          (closed)="closeBlock()"
+        >
+          <bx-admin-save-recovery [failure]="saveFailure" />
+          <p class="dialog-text">{{ 'admin.newsletter.blockText' | transloco }}</p>
+          <bx-form-field
+            [label]="'admin.newsletter.blockReason' | transloco"
+            [error]="
+              manualField() === 'reason' && manual() ? text('problem.' + manual()) : undefined
+            "
+            ><bx-input #blockField [(value)]="reason" [characterLimit]="250" [required]="true"
+          /></bx-form-field>
+          @if (manual(); as key) {
+            @if (!manualField()) {
+              <bx-alert tone="error">{{ 'admin.newsletter.problem.' + key | transloco }}</bx-alert>
+            }
+          }
+          <bx-button
+            dialog-actions
+            variant="secondary"
+            [disabled]="busy()"
+            (click)="blocking.set(false)"
+            >{{ 'admin.newsletter.cancel' | transloco }}</bx-button
+          >
+          <bx-button
+            dialog-actions
+            variant="danger"
+            [loading]="busy()"
+            [disabled]="!reason().trim()"
+            (click)="block(data.subscriber.id)"
+            >{{ 'admin.newsletter.blockConfirm' | transloco }}</bx-button
+          >
+        </bx-dialog>
+      }
+    }
+  }
+} @else {
+  <bx-tabs
+    [label]="'admin.newsletter.tabs.label' | transloco"
+    [selected]="tabIndex()"
+    (selectedChange)="chooseTab($event)"
+  >
+    <bx-tab [label]="'admin.newsletter.tabs.subscribers' | transloco">
+      @if (tabIndex() === 0) {
+        <div class="subscriber-list">
+          @if (signupHold()) {
+            <bx-alert
+              tone="warning"
+              [heading]="'admin.newsletter.signups.noticeHeading' | transloco: signupParams()"
+            >
+              {{ 'admin.newsletter.signups.noticeText' | transloco: signupParams() }}
+            </bx-alert>
+          }
+          <div class="tiles">
+            <bx-admin-kpi-tile
+              [heading]="'admin.newsletter.tabs.subscribers' | transloco"
+              [groups]="groups()"
+              [loading]="page.isLoading() && !page.hasValue()"
+            />
+            @if (modules.active('newsletter')) {
+              <bx-admin-kpi-tile
+                [heading]="'admin.newsletter.signups.heading' | transloco"
+                [groups]="signupGroups()"
+                [loading]="signups.isLoading()"
+                [problem]="signups.error() ? { title: text('signups.loadFailed') } : null"
+                [note]="
+                  signupData()?.resetsAt
+                    ? 'admin.newsletter.signups.noteTime'
+                    : 'admin.newsletter.signups.note'
+                "
+                [noteParams]="signupParams()"
+                (retry)="signups.reload()"
+              />
+            }
+          </div>
+          <bx-tabs
+            [label]="'admin.newsletter.tabs.subscribers' | transloco"
+            [selected]="inTrash() ? 1 : 0"
+            (selectedChange)="chooseSubscriberView($event)"
+          >
+            @for (view of subscriberViews(); track view.value) {
+              <bx-tab [label]="view.label + ' (' + view.count + ')'" />
+            }
+          </bx-tabs>
+          <bx-list-toolbar
+            [selected]="selectionCount()"
+            [actions]="bulkActions()"
+            [busy]="busy()"
+            [result]="bulkReport()"
+            [changedLabel]="trashResult() ? trashChangedLabel() : 'changed'"
+            [status]="
+              allMatching()
+                ? ('admin.newsletter.bulk.matchingMode' | transloco: { count: selectionCount() })
+                : undefined
+            "
+            (acted)="actOnSelection($event)"
+            (cleared)="clearSelection()"
+          >
+            <bx-action-bar>
+              <bx-list-filters [count]="activeFilters().length" (cleared)="clearFilters()">
+                <bx-form-field filter-search [label]="'admin.newsletter.search' | transloco">
+                  <bx-search-field
+                    [label]="'admin.newsletter.search' | transloco"
+                    [value]="query().search ?? ''"
+                    [maxlength]="200"
+                    (submitted)="change('search', $event.trim())"
+                  />
+                </bx-form-field>
+                <bx-form-field [label]="'admin.newsletter.status' | transloco"
+                  ><bx-select
+                    [value]="query().status ?? ''"
+                    [options]="statusOptions()"
+                    (valueChange)="change('status', $event)"
+                /></bx-form-field>
+                <bx-form-field [label]="'admin.newsletter.locale' | transloco"
+                  ><bx-select
+                    [value]="query().locale ?? ''"
+                    [options]="localeOptions()"
+                    (valueChange)="change('locale', $event)"
+                /></bx-form-field>
+                <bx-form-field [label]="'admin.newsletter.list' | transloco"
+                  ><bx-select
+                    [value]="query().list ?? ''"
+                    [options]="listOptions()"
+                    (valueChange)="change('list', $event)"
+                /></bx-form-field>
+                <div
+                  class="registration-dates"
+                  role="group"
+                  [attr.aria-label]="'admin.newsletter.signedUp' | transloco"
+                >
+                  <bx-form-field [label]="'admin.newsletter.from' | transloco"
+                    ><bx-date-field
+                      #fromDate
+                      [max]="query().to ?? ''"
+                      [value]="query().from ?? ''"
+                      (valueChange)="change('from', $event)"
+                  /></bx-form-field>
+                  <bx-form-field [label]="'admin.newsletter.to' | transloco"
+                    ><bx-date-field
+                      #toDate
+                      [min]="query().from ?? ''"
+                      [value]="query().to ?? ''"
+                      (valueChange)="change('to', $event)"
+                  /></bx-form-field>
+                </div>
+              </bx-list-filters>
+              <p bar-status aria-live="polite">
+                @if (page.hasValue()) {
+                  {{ 'admin.newsletter.matching' | transloco: { count: page.value().total } }}
+                }
+              </p>
+              <div *bxAdminPageActions class="subscriber-actions">
+                @if (
+                  !inTrash() && modules.active('newsletter') && session.can('newsletter.export')
+                ) {
+                  <bx-button variant="secondary" [disabled]="busy()" (click)="exportCsv()">{{
+                    'admin.newsletter.export' | transloco
+                  }}</bx-button>
+                }
+                @if (
+                  !inTrash() && modules.active('newsletter') && session.can('newsletter.import')
+                ) {
+                  <bx-button variant="secondary" (click)="startImport()">{{
+                    'admin.newsletter.import' | transloco
+                  }}</bx-button>
+                }
+                @if (
+                  !inTrash() &&
+                  modules.active('newsletter') &&
+                  session.can('newsletter.subscribers.write')
+                ) {
+                  <bx-button
+                    (click)="
+                      manual.set(null); manualField.set(''); retryAfter.set(null); adding.set(true)
+                    "
+                    >{{ 'admin.newsletter.add' | transloco }}</bx-button
+                  >
+                }
+              </div>
+            </bx-action-bar>
+          </bx-list-toolbar>
+          <bx-active-filters
+            [filters]="activeFilters()"
+            (removed)="clearFilter($event)"
+            (cleared)="clearFilters()"
+          />
+          @if (!adding() && !importing() && retryAfter(); as wait) {
+            <bx-rate-limit-notice [retryAfter]="wait" />
+          }
+          @if (failed() === 'export') {
+            <bx-alert tone="error">{{ 'admin.newsletter.exportFailed' | transloco }}</bx-alert>
+          }
+          <bx-list-rows class="rows" [of]="page">
+            @if (page.error()) {
+              @if (waitFor(page.error()); as wait) {
+                <bx-rate-limit-notice [retryAfter]="wait" />
+              }
+              <bx-error-state [problem]="{ title: text('loadFailed') }" [level]="2"
+                ><bx-button actions variant="secondary" (click)="page.reload()">{{
+                  'admin.newsletter.retry' | transloco
+                }}</bx-button></bx-error-state
+              >
+            } @else if (page.hasValue()) {
+              @if (page.value(); as result) {
+                @if (!result.items.length) {
+                  <bx-empty-state
+                    [heading]="
+                      (inTrash() && !filtered()
+                        ? 'admin.trash.empty'
+                        : filtered()
+                          ? 'admin.newsletter.filteredEmpty'
+                          : 'admin.newsletter.empty'
+                      ) | transloco
+                    "
+                    [level]="2"
+                  >
+                    @if (!inTrash() || filtered()) {
+                      {{
+                        (filtered()
+                          ? 'admin.newsletter.filteredEmptyHelp'
+                          : 'admin.newsletter.emptyHelp'
+                        ) | transloco
+                      }}
+                    }
+                    @if (filtered()) {
+                      <bx-button actions variant="secondary" (click)="clearFilters()">{{
+                        'admin.newsletter.clear' | transloco
+                      }}</bx-button>
+                    }
+                  </bx-empty-state>
+                } @else {
+                  @if (canSelect()) {
+                    <p class="note">
+                      {{ 'admin.newsletter.bulk.limit' | transloco: { count: bulkCap } }}
+                    </p>
+                  }
+                  <ng-template #addressCell let-row>
+                    <span class="subscriber-identity">
+                      @if (row['subscriberName']) {
+                        <span class="subscriber-name">{{ row['subscriberName'] }}</span>
+                      }
+                      <span class="address">{{ row['email'] }}</span>
+                    </span>
+                  </ng-template>
+                  <ng-template #statusCell let-row
+                    ><bx-badge [tone]="tone(row['status'])">{{
+                      (row['status'] === 'trash'
+                        ? 'admin.trash.label'
+                        : 'admin.newsletter.statusLabel.' + row['status']
+                      ) | transloco
+                    }}</bx-badge></ng-template
+                  >
+                  <ng-template #actionsCell let-row>
+                    @if (trashActions().length) {
+                      <bx-menu-button
+                        icon="more_vert"
+                        [label]="'admin.list.column.actions' | transloco"
+                        placement="auto"
+                      >
+                        @for (action of trashActions(); track action) {
+                          <button
+                            class="menu-action"
+                            [class.danger]="action === 'purge'"
+                            type="button"
+                            role="menuitem"
+                            tabindex="-1"
+                            [disabled]="busy()"
+                            (click)="
+                              askTrash(action, {
+                                id: row['selectionId'],
+                                email: row['email'],
+                                status: row['status'],
+                              })
+                            "
+                          >
+                            {{ trashActionText(action) | transloco }}
+                          </button>
+                        }
+                      </bx-menu-button>
+                    }
+                  </ng-template>
+                  <bx-table
+                    [cards]="true"
+                    [caption]="'admin.newsletter.caption' | transloco"
+                    [columns]="columns()"
+                    [rows]="rows()"
+                    link="href"
+                    [linkQueryParams]="backQuery()"
+                    [cellTemplates]="{
+                      email: addressCell,
+                      status: statusCell,
+                      actions: actionsCell,
+                    }"
+                    [wrap]="true"
+                    [selectable]="canSelect()"
+                    [selectionDisabled]="busy()"
+                    [selectedIds]="selectedIds()"
+                    (selectedIdsChange)="selectRows($event)"
+                  />
+                }
+              }
+            }
+          </bx-list-rows>
+          <bx-pagination
+            [label]="'admin.newsletter.caption' | transloco"
+            [page]="paging().state.page"
+            [pages]="page.hasValue() ? page.value().pages : 1"
+            [size]="paging().state.size"
+            [sizeChoices]="profile.options"
+            [total]="pageState() === 'success' && page.hasValue() ? page.value().total : null"
+            [state]="pageState()"
+            (paginationChange)="resize($event.size)"
+          />
+        </div>
+      }
+    </bx-tab>
+    @if (modules.active('newsletter')) {
+      <bx-tab [label]="'admin.newsletter.tabs.lists' | transloco">
+        @if (tabIndex() === 1) {
+          <bx-admin-newsletter-lists section="lists" />
+        }
+      </bx-tab>
+      <bx-tab [label]="'admin.newsletter.tabs.segments' | transloco">
+        @if (tabIndex() === 2) {
+          <bx-admin-newsletter-lists section="segments" />
+        }
+      </bx-tab>
+    }
+  </bx-tabs>
+  @if (modules.active('newsletter') && session.can('newsletter.subscribers.write')) {
+    @if (modules.active('newsletter')) {
+      <bx-dialog
+        [heading]="
+          'admin.newsletter.bulk.' + (bulkAction() === 'add' ? 'add' : 'remove') | transloco
+        "
+        [(open)]="bulkOpen"
+      >
+        @if (bulkOpen()) {
+          <div class="bulk-form">
+            <p>{{ 'admin.newsletter.bulk.selected' | transloco: { count: selectionCount() } }}</p>
+            @if (lists.error()) {
+              <bx-error-state [problem]="{ title: text('listsLoadFailed') }">
+                <bx-button actions variant="secondary" (click)="lists.reload()">{{
+                  'admin.newsletter.retry' | transloco
+                }}</bx-button>
+              </bx-error-state>
+            } @else if (lists.isLoading()) {
+              <bx-skeleton [lines]="2" />
+            } @else {
+              <bx-form-field [label]="'admin.newsletter.list' | transloco">
+                <bx-select [options]="bulkListOptions()" [(value)]="bulkList" [disabled]="busy()" />
+              </bx-form-field>
+              @if (!availableLists().length) {
+                <p class="note">{{ 'admin.newsletter.noLists' | transloco }}</p>
+              }
+            }
+            @if (bulkAction() === 'add') {
+              <bx-checkbox
+                [(checked)]="bulkConsent"
+                [disabled]="busy()"
+                [multiline]="true"
+                [required]="true"
+                >{{ 'admin.newsletter.bulk.consent' | transloco }}</bx-checkbox
+              >
+            }
+            @if (retryAfter(); as wait) {
+              <bx-rate-limit-notice [retryAfter]="wait" />
+            }
+            @if (bulkProblem(); as key) {
+              <bx-alert tone="error">{{
+                'admin.newsletter.bulk.' + key | transloco: { count: bulkCap }
+              }}</bx-alert>
+            }
+          </div>
+        }
+        <bx-button
+          dialog-actions
+          variant="secondary"
+          [disabled]="busy()"
+          (click)="bulkOpen.set(false)"
+          >{{ 'admin.newsletter.cancel' | transloco }}</bx-button
+        >
+        <bx-button
+          dialog-actions
+          [loading]="busy()"
+          [disabled]="
+            !bulkList() ||
+            lists.isLoading() ||
+            !!lists.error() ||
+            (bulkAction() === 'add' && !bulkConsent())
+          "
+          (click)="runBulk()"
+          >{{
+            'admin.newsletter.bulk.' + (bulkAction() === 'add' ? 'confirmAdd' : 'confirmRemove')
+              | transloco
+          }}</bx-button
+        >
+      </bx-dialog>
+    }
+    <bx-dialog [heading]="'admin.newsletter.addTitle' | transloco" [(open)]="adding">
+      @if (adding()) {
+        <p class="note dialog-text">{{ 'admin.newsletter.addHelp' | transloco }}</p>
+        <form class="add-form" novalidate (submit)="add($event)">
+          <bx-admin-save-recovery [failure]="saveFailure" />
+          <bx-form-field
+            [label]="'admin.newsletter.emailAddress' | transloco"
+            [error]="
+              manualField() === 'email' && manual() ? text('problem.' + manual()) : undefined
+            "
+            ><bx-input #emailField type="email" name="email" [required]="true"
+          /></bx-form-field>
+          <bx-form-field
+            [label]="'admin.newsletter.locale' | transloco"
+            [hint]="'admin.newsletter.localeHint' | transloco"
+            ><bx-select name="locale" value="en" [options]="languageOptions"
+          /></bx-form-field>
+          <fieldset>
+            <legend>{{ 'admin.lists.title' | transloco }}</legend>
+            @for (list of availableLists(); track list.id) {
+              <bx-checkbox [name]="list.id">{{ listName(list.id) }}</bx-checkbox>
+            }
+          </fieldset>
+          @if (manual(); as key) {
+            @if (!manualField()) {
+              <bx-alert tone="error">{{ 'admin.newsletter.problem.' + key | transloco }}</bx-alert>
+            }
+          }
+          <div class="actions dialog-actions">
+            <bx-button variant="secondary" [disabled]="busy()" (click)="adding.set(false)">{{
+              'admin.newsletter.cancel' | transloco
+            }}</bx-button
+            ><bx-button type="submit" [loading]="busy()">{{
+              'admin.newsletter.add' | transloco
+            }}</bx-button>
+          </div>
+        </form>
+      }
+    </bx-dialog>
+  }
+  @if (modules.active('newsletter') && session.can('newsletter.import')) {
+    <bx-dialog
+      size="large"
+      [heading]="
+        (report() ? 'admin.newsletter.importFinished' : 'admin.newsletter.importTitle') | transloco
+      "
+      [(open)]="importing"
+    >
+      @if (importing()) {
+        @if (report(); as result) {
+          <dl class="facts report" role="status">
+            <div>
+              <dt>{{ 'admin.newsletter.rowsRead' | transloco }}</dt>
+              <dd>{{ result.rows }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'admin.newsletter.created' | transloco }}</dt>
+              <dd>{{ result.created }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'admin.newsletter.mailed' | transloco }}</dt>
+              <dd>{{ result.mailed }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'admin.newsletter.skipped' | transloco }}</dt>
+              <dd>{{ result.skipped }}</dd>
+            </div>
+          </dl>
+          @if (result.waiting > 0) {
+            <p>
+              {{
+                'admin.newsletter.reportWaiting'
+                  | transloco: { waiting: result.waiting, hours: result.waitingHours }
+              }}
+            </p>
+          }
+          @if (result.skippedRows.length) {
+            <h3 class="heading">
+              {{ 'admin.newsletter.skippedCaption' | transloco }}: {{ result.skippedRows.length }}
+            </h3>
+            <bx-table
+              [caption]="'admin.newsletter.skippedCaption' | transloco"
+              [columns]="skippedColumns()"
+              [rows]="skippedRows()"
+              [cards]="true"
+            />
+          }
+          <div class="actions dialog-actions">
+            <bx-button variant="secondary" (click)="importing.set(false)">{{
+              'admin.newsletter.close' | transloco
+            }}</bx-button>
+          </div>
+        } @else {
+          <p class="note dialog-text">{{ 'admin.newsletter.importHelp' | transloco }}</p>
+          <form class="import-form" novalidate (submit)="runImport($event)">
+            <bx-admin-save-recovery [failure]="saveFailure" />
+            <bx-file-drop
+              accept=".csv,text/csv"
+              [multiple]="false"
+              [disabled]="busy()"
+              [chooseLabel]="'admin.newsletter.file' | transloco"
+              [dropLabel]="'admin.newsletter.drop' | transloco"
+              [dropActiveLabel]="'admin.newsletter.dropActive' | transloco"
+              (filesChosen)="chooseFile($event)"
+            />
+            @if (fileName()) {
+              <div class="actions">
+                <span class="address">{{ fileName() }}</span
+                ><bx-button variant="tertiary" [disabled]="busy()" (click)="chooseFile([])">{{
+                  'admin.newsletter.remove' | transloco
+                }}</bx-button>
+              </div>
+            }
+            <bx-form-field [label]="'admin.newsletter.mode' | transloco"
+              ><bx-select
+                [value]="mode()"
+                (valueChange)="mode.set($event === 'confirmed' ? 'confirmed' : 'pending')"
+                [options]="modeOptions()"
+                [disabled]="busy()"
+            /></bx-form-field>
+            @if (session.can('newsletter.import.confirmed') && mode() === 'confirmed') {
+              <bx-form-field
+                [label]="'admin.newsletter.attestation' | transloco"
+                [hint]="'admin.newsletter.attestationHint' | transloco"
+                [error]="
+                  importProblem() === 'noAttestation' || importProblem() === 'attestationTooLong'
+                    ? text('importProblem.' + importProblem())
+                    : undefined
+                "
+                ><bx-textarea
+                  #attestationField
+                  name="attestation"
+                  [characterLimit]="400"
+                  [required]="true"
+              /></bx-form-field>
+            }
+            @if (importProblem(); as key) {
+              <bx-alert tone="error">{{
+                'admin.newsletter.importProblem.' + key | transloco
+              }}</bx-alert>
+            }
+            <div class="actions dialog-actions">
+              <bx-button variant="secondary" [disabled]="busy()" (click)="importing.set(false)">{{
+                'admin.newsletter.cancel' | transloco
+              }}</bx-button
+              ><bx-button type="submit" [loading]="busy()">{{
+                'admin.newsletter.import' | transloco
+              }}</bx-button>
+            </div>
+          </form>
+        }
+      }
+    </bx-dialog>
+  }
+}
+
+<bx-dialog
+  [heading]="trashHeading()"
+  [open]="trashOpen()"
+  (openChange)="!$event && trashPending.set(null)"
+>
+  @if (trashPending(); as pending) {
+    <p>
+      {{
+        (pending.action === 'purge'
+          ? 'admin.newsletter.eraseText'
+          : pending.action === 'move'
+            ? 'admin.newsletter.trash.moveHint'
+            : 'admin.newsletter.trash.restoreHint'
+        ) | transloco
+      }}
+    </p>
+    @if (pending.rows.length > 1) {
+      <ul>
+        @for (row of pending.rows; track row.id) {
+          <li class="address">{{ row.label }}</li>
+        }
+      </ul>
+    }
+  }
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" [disabled]="busy()" (click)="trashPending.set(null)">
+      {{ 'admin.newsletter.cancel' | transloco }}
+    </bx-button>
+    <bx-button
+      [variant]="trashPending()?.action === 'restore' ? 'primary' : 'danger'"
+      [loading]="busy()"
+      (click)="runTrash()"
+    >
+      {{ trashActionText(trashPending()?.action ?? 'move') | transloco }}
+    </bx-button>
+  </ng-container>
+</bx-dialog>

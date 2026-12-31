@@ -1,0 +1,91 @@
+{% if footer is not null %}
+  <table
+    role="presentation"
+    width="100%"
+    border="0"
+    cellpadding="0"
+    cellspacing="0"
+    style="table-layout:fixed"
+    ><tr>
+      <td
+        class="footer-column"
+        width="34%"
+        valign="top"
+        style="padding:0 16px 16px 0;vertical-align:top"
+      >
+        {% for line in footer.lines -%}
+          {%- if loop.first -%}
+            <strong>{{ line }}</strong>
+          {%- else -%}
+            <br>
+            {{ line -}}
+          {%- endif -%}
+        {%- endfor %}
+      </td>
+      <td
+        class="footer-column"
+        width="36%"
+        valign="top"
+        style="padding:0 16px 16px 0;vertical-align:top"
+      >
+        {% if footer.contacts is not empty or footer.links.contactForm is defined -%}
+          <strong>{{ labels.contact }}</strong>
+        {%- endif %}
+        {% for kind, contact in footer.contacts -%}
+          <br>
+          {{ labels[kind] }}:
+          <a
+            href="{{ contact.href }}"
+            style="color:{{ mail.colors.on_surface }};text-decoration:underline{% if kind in ['phone', 'mobile', 'whatsapp'] %};white-space:nowrap{% endif %}"
+          >
+            {%- if kind == 'email' -%}
+              {%- include 'mail/_partials/email-address.html.twig' with {value: contact.value} -%}
+            {%- else -%}
+              {{- contact.value -}}
+            {%- endif -%}
+          </a>
+        {%- endfor %}
+        {% if footer.links.contactForm is defined -%}
+          <br>
+          <a
+            href="{{ footer.links.contactForm }}"
+            style="color:{{ mail.colors.on_surface }};text-decoration:underline"
+          >
+            {{- labels.contactForm -}}
+          </a>
+        {%- endif %}
+      </td>
+      <td
+        class="footer-column"
+        width="30%"
+        valign="top"
+        style="padding:0 0 16px;vertical-align:top"
+      >
+        {% if footer.links.legalNotice is defined or footer.links.privacy is defined or footer.links.terms is defined -%}
+          <strong>{{ labels.legal }}</strong>
+        {%- endif %}
+        {% for kind, url in footer.links -%}
+          {%- if kind != 'contactForm' -%}
+            <br>
+            <a
+              href="{{ url }}"
+              style="color:{{ mail.colors.on_surface }};text-decoration:underline"
+            >
+              {{- labels[kind] -}}
+            </a>
+          {%- endif -%}
+        {%- endfor %}
+      </td></tr
+    ></table
+  >
+  {% if footer.details is not empty -%}
+    <p style="margin:0;font-size:14px;line-height:22px">
+      {%- for kind, value in footer.details -%}
+        {{- labels[kind] }}: {{ value -}}
+        {%- if not loop.last %} · {% endif -%}
+      {%- endfor -%}
+    </p>
+  {%- endif %}
+{% else -%}
+  {{- branding.siteName }}
+{% endif %}

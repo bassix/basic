@@ -1,0 +1,38 @@
+<bx-dialog
+  [heading]="heading() | transloco"
+  [open]="open()"
+  (openChange)="$event || dismissed.emit()"
+>
+  <form class="root-form" novalidate (submit)="submit($event)">
+    <p>{{ 'admin.blog.roots.labelsHint' | transloco }}</p>
+    @if (conflict()) {
+      <bx-alert tone="warning" [heading]="'admin.blog.roots.changed' | transloco">
+        <bx-button variant="secondary" [disabled]="busy()" (click)="reload.emit()">{{
+          'admin.blog.roots.reload' | transloco
+        }}</bx-button>
+      </bx-alert>
+    } @else if (error()) {
+      <bx-alert tone="error">{{ error() | transloco }}</bx-alert>
+    }
+    <bx-tabs [label]="'admin.blog.languages' | transloco" [(selected)]="selected">
+      @for (language of languages; track language.locale; let index = $index) {
+        <bx-tab [label]="language.name">
+          @if (selected() === index) {
+            <bx-form-field [label]="'admin.blog.roots.label' | transloco"
+              ><bx-input [formField]="fields[language.locale]"
+            /></bx-form-field>
+          }
+        </bx-tab>
+      }
+    </bx-tabs>
+    <ng-content />
+    <div class="actions">
+      <bx-button type="submit" [loading]="busy()" [disabled]="conflict()">{{
+        'admin.blog.save' | transloco
+      }}</bx-button
+      ><bx-button variant="secondary" [disabled]="busy()" (click)="dismissed.emit()">{{
+        'admin.legal.confirm.cancel' | transloco
+      }}</bx-button>
+    </div>
+  </form>
+</bx-dialog>

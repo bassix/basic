@@ -1,0 +1,29 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .list {
+    @apply flex flex-col gap-3;
+  }
+
+  .legend {
+    @apply mb-2 text-label text-on-surface;
+  }
+
+  .row {
+    @apply flex items-start gap-2;
+  }
+
+  .field {
+    @apply flex-1;
+  }
+
+  .remove {
+    @apply mt-6;
+  }
+
+  .add {
+    @apply self-start;
+  }
+}

@@ -1,0 +1,507 @@
+@let site =
+  [
+    {
+      label: ('styleguide.navigation.demo.home' | transloco),
+      href: page(),
+      fragment: 'navigation',
+      current: true,
+    },
+    {
+      label: ('styleguide.navigation.demo.services' | transloco),
+      href: page(),
+      fragment: 'navigation-header-menus',
+      linkParent: true,
+      children: [
+        {
+          label: ('styleguide.navigation.demo.consulting' | transloco),
+          href: page(),
+          fragment: 'navigation-breadcrumbs',
+        },
+        {
+          label: ('styleguide.navigation.demo.training' | transloco),
+          href: page(),
+          fragment: 'navigation-pagination',
+        },
+        {
+          label: ('styleguide.navigation.demo.support' | transloco),
+          href: page(),
+          fragment: 'navigation-tabs',
+        },
+      ],
+    },
+    {
+      label: ('styleguide.navigation.demo.projects' | transloco),
+      href: page(),
+      fragment: 'navigation-accordion',
+    },
+    {
+      label: ('styleguide.navigation.demo.contact' | transloco),
+      href: page(),
+      fragment: 'navigation-language',
+    },
+  ];
+@let side =
+  [
+    {
+      label: ('styleguide.navigation.demo.overview' | transloco),
+      href: page(),
+      fragment: 'navigation',
+    },
+    {
+      label: ('styleguide.navigation.demo.guides' | transloco),
+      href: page(),
+      fragment: 'navigation-header-menus',
+      linkParent: true,
+      children: [
+        {
+          label: ('styleguide.navigation.demo.start' | transloco),
+          href: page(),
+          fragment: 'navigation-tabs',
+          current: true,
+        },
+        {
+          label: ('styleguide.navigation.demo.reference' | transloco),
+          href: page(),
+          fragment: 'navigation-accordion',
+        },
+      ],
+    },
+    {
+      label: ('styleguide.navigation.demo.contact' | transloco),
+      href: page(),
+      fragment: 'navigation-language',
+    },
+  ];
+@let one =
+  [
+    {
+      label: ('styleguide.navigation.demo.home' | transloco),
+      href: page(),
+      fragment: 'navigation',
+    },
+  ];
+@let trail =
+  [
+    {
+      label: ('styleguide.navigation.demo.home' | transloco),
+      href: page(),
+      fragment: 'navigation',
+    },
+    {
+      label: ('styleguide.navigation.demo.services' | transloco),
+      href: page(),
+      fragment: 'navigation-header-menus',
+    },
+    { label: ('styleguide.navigation.demo.consulting' | transloco) },
+  ];
+<bx-styleguide-section
+  anchor="navigation"
+  titleKey="styleguide.navigation.site.title"
+  whenKey="styleguide.navigation.site.when"
+  [code]="siteCode"
+>
+  <div class="part">
+    <h3>{{ 'styleguide.navigation.site.top' | transloco }}</h3>
+    <div class="tall">
+      <bx-navigation
+        preserveQuery
+        [label]="'styleguide.navigation.demo.main' | transloco"
+        [items]="site"
+      />
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.navigation.site.side' | transloco }}</h3>
+    <div class="narrow">
+      <bx-navigation
+        preserveQuery
+        orientation="side"
+        [label]="'styleguide.navigation.demo.handbook' | transloco"
+        [items]="side"
+      />
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.navigation.states.title' | transloco }}</h3>
+    <div class="cells" data-testid="states-navigation">
+      @for (state of states; track state) {
+        <div class="cell">
+          <p class="state">{{ 'styleguide.navigation.states.' + state | transloco }}</p>
+          <bx-navigation
+            preserveQuery
+            [attr.data-state]="state === 'normal' ? null : state"
+            [label]="
+              ('styleguide.navigation.demo.main' | transloco) +
+              ': ' +
+              ('styleguide.navigation.states.' + state | transloco)
+            "
+            [items]="one"
+          />
+        </div>
+      }
+    </div>
+  </div>
+
+  <bx-styleguide-notes [keys]="siteNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="navigation-breadcrumbs"
+  titleKey="styleguide.navigation.breadcrumbs.title"
+  whenKey="styleguide.navigation.breadcrumbs.when"
+  [code]="breadcrumbCode"
+>
+  <div class="part">
+    <div class="cells" data-testid="states-breadcrumbs">
+      @for (state of states; track state) {
+        <div class="cell">
+          <p class="state">{{ 'styleguide.navigation.states.' + state | transloco }}</p>
+          <bx-breadcrumbs
+            preserveQuery
+            [attr.data-state]="state === 'normal' ? null : state"
+            [label]="
+              ('styleguide.navigation.demo.breadcrumb' | transloco) +
+              ': ' +
+              ('styleguide.navigation.states.' + state | transloco)
+            "
+            [items]="trail"
+          />
+        </div>
+      }
+    </div>
+  </div>
+
+  <bx-styleguide-notes [keys]="breadcrumbNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="navigation-pagination"
+  titleKey="styleguide.navigation.pagination.title"
+  whenKey="styleguide.navigation.pagination.when"
+  [code]="paginationCode"
+>
+  <div class="part">
+    <bx-view-switch
+      variant="separate"
+      [value]="listingView()"
+      (changed)="listingView.set($event)"
+    />
+    <bx-pagination variant="pill" [label]="'blog.pagination' | transloco" [pages]="12" [page]="3" />
+    <div class="cells" data-testid="states-pagination">
+      @for (position of positions; track position.id) {
+        <div class="cell wide">
+          <p class="state">{{ 'styleguide.navigation.pagination.' + position.id | transloco }}</p>
+          <bx-pagination
+            [label]="
+              ('styleguide.navigation.demo.pagination' | transloco) +
+              ': ' +
+              ('styleguide.navigation.pagination.' + position.id | transloco)
+            "
+            [pages]="12"
+            [page]="position.page"
+          />
+        </div>
+      }
+      @for (state of hoverFocus; track state) {
+        <div class="cell wide">
+          <p class="state">{{ 'styleguide.navigation.states.' + state | transloco }}</p>
+          <bx-pagination
+            [attr.data-state]="state"
+            [label]="
+              ('styleguide.navigation.demo.pagination' | transloco) +
+              ': ' +
+              ('styleguide.navigation.states.' + state | transloco)
+            "
+            [pages]="5"
+            [page]="3"
+          />
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="pagination-specimens" data-testid="sized-pagination">
+    @for (example of sizedExamples; track example.id) {
+      @let widthLabel =
+        example.width === 360
+          ? '360 px'
+          : ('styleguide.navigation.pagination.columnWidth' | transloco);
+      <div
+        class="part"
+        [class.pagination-narrow]="example.width === 360"
+        [class.pagination-column]="example.width === 'column'"
+        [attr.data-example]="example.id"
+        [attr.data-width]="example.width"
+      >
+        <h3>
+          {{ 'styleguide.navigation.pagination.' + example.kind | transloco
+          }}{{ example.id === 'fixed' ? ' · 25' : '' }}
+        </h3>
+        <p class="state">{{ widthLabel }}</p>
+        @for (list of example.id === 'independent' ? [1, 2] : [0]; track list) {
+          @let id =
+            list === 0 ? (example.id === 'narrow' ? example.kind : example.id) : example.id + list;
+          @let current = paginationState()[id];
+          @let size = example.id === 'fixed' ? 25 : (current?.size ?? 20);
+          <bx-pagination
+            [label]="
+              ('styleguide.navigation.pagination.' + example.kind | transloco) +
+              ' ' +
+              widthLabel +
+              (example.id === 'fixed' ? ' 25' : '') +
+              (list === 0 ? '' : ' ' + list)
+            "
+            [mode]="example.kind === 'sized' ? 'routed' : 'local'"
+            pageParam="demoPage"
+            sizeParam="demoSize"
+            [page]="current?.page ?? 1"
+            [pages]="pageCount(example.total, size)"
+            [size]="size"
+            [showSizeControl]="example.id !== 'fixed'"
+            [sizeChoices]="[20, 25, 50, 100]"
+            [total]="example.total"
+            [state]="example.state"
+            (paginationChange)="updatePagination(id, $event)"
+          />
+        }
+      </div>
+    }
+  </div>
+
+  <div class="pagination-navigator" data-testid="navigator-pagination">
+    @let folderPage = paginationState()['navigator'];
+    <bx-pagination
+      [label]="'styleguide.navigation.demo.pagination' | transloco"
+      mode="local"
+      layout="stacked"
+      [page]="folderPage?.page ?? 1"
+      [pages]="pageCount(101, folderPage?.size ?? 20)"
+      [size]="folderPage?.size ?? 20"
+      [sizeChoices]="[20, 24, 48, 96]"
+      [total]="101"
+      (paginationChange)="updatePagination('navigator', $event)"
+    />
+  </div>
+
+  <bx-styleguide-notes [keys]="paginationNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="navigation-tabs"
+  titleKey="styleguide.navigation.tabs.title"
+  whenKey="styleguide.navigation.tabs.when"
+  [code]="tabsCode"
+>
+  <div class="part">
+    <bx-tabs [label]="'styleguide.navigation.demo.tabs.label' | transloco">
+      <bx-tab [label]="'styleguide.navigation.demo.tabs.overview' | transloco">{{
+        'styleguide.navigation.demo.tabs.overviewText' | transloco
+      }}</bx-tab>
+      <bx-tab [label]="'styleguide.navigation.demo.tabs.details' | transloco">{{
+        'styleguide.navigation.demo.tabs.detailsText' | transloco
+      }}</bx-tab>
+      <bx-tab [label]="'styleguide.navigation.demo.tabs.reviews' | transloco">{{
+        'styleguide.navigation.demo.tabs.reviewsText' | transloco
+      }}</bx-tab>
+    </bx-tabs>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.navigation.states.title' | transloco }}</h3>
+    <div class="cells" data-testid="states-tabs">
+      @for (state of states; track state) {
+        <div class="cell">
+          <p class="state">{{ 'styleguide.navigation.states.' + state | transloco }}</p>
+          <bx-tabs
+            [attr.data-state]="state === 'normal' ? null : state"
+            [label]="
+              ('styleguide.navigation.demo.tabs.label' | transloco) +
+              ': ' +
+              ('styleguide.navigation.states.' + state | transloco)
+            "
+          >
+            <bx-tab [label]="'styleguide.navigation.demo.tabs.overview' | transloco" />
+            <bx-tab [label]="'styleguide.navigation.demo.tabs.details' | transloco" />
+          </bx-tabs>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="part" data-testid="tabs-pill">
+    <bx-tabs variant="pill" [label]="'styleguide.navigation.demo.tabs.label' | transloco">
+      <bx-tab [label]="'styleguide.navigation.demo.tabs.overview' | transloco" [badge]="0">{{
+        'styleguide.navigation.demo.tabs.overviewText' | transloco
+      }}</bx-tab>
+      <bx-tab [label]="'styleguide.navigation.demo.tabs.details' | transloco" [badge]="12">{{
+        'styleguide.navigation.demo.tabs.detailsText' | transloco
+      }}</bx-tab>
+      <bx-tab [label]="'styleguide.navigation.demo.tabs.reviews' | transloco" [badge]="3">{{
+        'styleguide.navigation.demo.tabs.reviewsText' | transloco
+      }}</bx-tab>
+    </bx-tabs>
+  </div>
+
+  <bx-styleguide-notes [keys]="tabsNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="navigation-accordion"
+  titleKey="styleguide.navigation.accordion.title"
+  whenKey="styleguide.navigation.accordion.when"
+  [code]="accordionCode"
+>
+  <div class="part">
+    <h3>{{ 'styleguide.navigation.accordion.group' | transloco }}</h3>
+    <div class="stack" data-testid="accordion-group">
+      @for (item of questions; track item) {
+        <bx-accordion-item
+          name="styleguide-faq"
+          [heading]="'styleguide.navigation.demo.faq.' + item + '.question' | transloco"
+          [open]="item === 'included'"
+          >{{ 'styleguide.navigation.demo.faq.' + item + '.answer' | transloco }}</bx-accordion-item
+        >
+      }
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.navigation.states.title' | transloco }}</h3>
+    <div class="cells" data-testid="states-accordion">
+      @for (state of states; track state) {
+        <div class="cell">
+          <p class="state">{{ 'styleguide.navigation.states.' + state | transloco }}</p>
+          <bx-accordion-item
+            [attr.data-state]="state === 'normal' ? null : state"
+            [heading]="'styleguide.navigation.demo.faq.included.question' | transloco"
+            >{{ 'styleguide.navigation.demo.faq.included.answer' | transloco }}</bx-accordion-item
+          >
+        </div>
+      }
+      <div class="cell">
+        <p class="state">{{ 'styleguide.navigation.states.open' | transloco }}</p>
+        <bx-accordion-item
+          [heading]="'styleguide.navigation.demo.faq.included.question' | transloco"
+          [open]="true"
+          >{{ 'styleguide.navigation.demo.faq.included.answer' | transloco }}</bx-accordion-item
+        >
+      </div>
+    </div>
+  </div>
+
+  <bx-styleguide-notes [keys]="accordionNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="navigation-language"
+  titleKey="styleguide.navigation.language.title"
+  whenKey="styleguide.navigation.language.when"
+  [code]="languageCode"
+>
+  <p class="note">{{ 'styleguide.navigation.language.live' | transloco }}</p>
+  <div
+    class="scroll"
+    role="region"
+    tabindex="0"
+    [attr.aria-label]="'styleguide.navigation.language.tableLabel' | transloco"
+  >
+    <table data-testid="language-targets">
+      <caption>
+        {{
+          'styleguide.navigation.language.caption' | transloco
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'styleguide.navigation.language.language' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.navigation.language.target' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of targets(); track item.locale) {
+          <tr>
+            <th scope="row">{{ item.name }}</th>
+            <td>
+              <code>{{ item.path }}</code>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <bx-styleguide-notes [keys]="languageNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="navigation-header-menus"
+  titleKey="styleguide.navigation.headerMenus.title"
+  whenKey="styleguide.navigation.headerMenus.when"
+  [code]="headerMenusCode"
+>
+  <p class="note">{{ 'styleguide.navigation.headerMenus.live' | transloco }}</p>
+  <div class="row" data-testid="header-menus">
+    <bx-language-menu align="start" [active]="locale()" />
+    <bx-appearance-menu align="start">
+      <span appearance-label>{{ 'appearance.label' | transloco }}</span>
+      <bx-icon appearance-icon name="palette" />
+    </bx-appearance-menu>
+  </div>
+  <bx-styleguide-notes [keys]="headerMenusNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="navigation-skip"
+  titleKey="styleguide.navigation.skip.title"
+  whenKey="styleguide.navigation.skip.when"
+  [code]="skipCode"
+>
+  <p class="note">{{ 'styleguide.navigation.skip.try' | transloco }}</p>
+  <div class="row">
+    <bx-skip-link data-state="shown" />
+  </div>
+  <bx-styleguide-notes [keys]="skipNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="navigation-breadcrumbs-muted"
+  titleKey="styleguide.navigation.breadcrumbsMuted.title"
+  whenKey="styleguide.navigation.breadcrumbsMuted.when"
+  [code]="breadcrumbMutedCode"
+>
+  <div class="part">
+    <p class="state"><code>linkTone="muted"</code></p>
+    <div class="cells" data-testid="states-breadcrumbs-muted">
+      @for (state of states; track state) {
+        <div class="cell">
+          <p class="state">{{ 'styleguide.navigation.states.' + state | transloco }}</p>
+          <bx-breadcrumbs
+            linkTone="muted"
+            preserveQuery
+            [attr.data-state]="state === 'normal' ? null : state"
+            [label]="
+              ('styleguide.navigation.demo.breadcrumb' | transloco) +
+              ' (muted): ' +
+              ('styleguide.navigation.states.' + state | transloco)
+            "
+            [items]="trail"
+          />
+        </div>
+      }
+      <div class="cell wide">
+        <p class="state"><code>tone="dark" density="compact" linkTone="muted"</code></p>
+        <div class="band" data-testid="breadcrumbs-muted-dark">
+          <bx-breadcrumbs
+            tone="dark"
+            density="compact"
+            linkTone="muted"
+            preserveQuery
+            [label]="('styleguide.navigation.demo.breadcrumb' | transloco) + ' (muted, dark)'"
+            [items]="trail"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</bx-styleguide-section>

@@ -1,0 +1,50 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  .part {
+    @apply flex flex-col gap-2;
+
+    h3 {
+      @apply text-title text-on-surface;
+    }
+  }
+
+  .row {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  .cells {
+    @apply grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-2;
+  }
+
+  .cell {
+    @apply flex flex-col gap-1;
+  }
+
+  // room for the bubble that stands above the control
+  .room {
+    @apply pt-14;
+  }
+
+  .state {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .form {
+    @apply flex flex-col gap-4;
+  }
+
+  .fields {
+    @apply flex flex-col gap-2;
+  }
+
+  .text {
+    @apply text-body-1 text-on-surface;
+  }
+
+  output {
+    @apply text-body-1 text-on-surface;
+  }
+}

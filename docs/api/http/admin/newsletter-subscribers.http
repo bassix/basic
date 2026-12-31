@@ -1,0 +1,436 @@
+# The subscriber management of the admin (R-30-20 to R-30-25, newsletter package 3). Needs a signed-in Administrator
+# (run auth/login.http first). Read-only against any target: no case imports, exports an address into a file the run keeps
+# or erases anyone (the erasure case names an id that never exists); the import, the CSV export and the erasure are covered by the PHPUnit tests.
+# Private reads include name: "Alex Example" for a synthetic named subscriber, null for an unnamed one.
+# Detail and Art. 15 JSON keep subscriber.name literally. CSV appends name after lists, using an empty cell for null;
+# every formula prefix (=, +, -, @) is neutralised with a leading apostrophe. Permissions and no-store are unchanged.
+# Import accepts an optional name column in both modes; missing or empty means null for a new row. Existing rows are
+# skipped without changing their names. Names use the shared trimmed NFC 120-code-point rule; raw controls or excessive
+# length skip a row with only its line number and fixed invalid_name reason, never the cell. No truncation occurs.
+# Synthetic pending body: {"csv":"email,name,locale\nalex@example.invalid,Alex Example,en\nunnamed@example.invalid,,en\n","mode":"pending"}.
+# Confirmed mode still needs attestation and each row's consented_at and source. An export-added apostrophe stays literal
+# on reimport and counts towards the name limit: '=Name stays '=Name; a protected 120-character name is now too long.
+
+### [smoke] The subscriber list with its filters
+GET {{base}}/api/admin/newsletter/subscribers?status=confirmed&limit=5
+Accept: application/json
+
+> {%
+    client.test("[smoke] the list answers a page with counts per status", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.items), String(response.status));
+            client.assert(response.body.items.every(item => item.status === "confirmed"), "The filter let another status through");
+            client.assert(response.body.items.every(item => item.name === null || typeof item.name === "string"), "Nullable name is missing");
+            client.assert(["pending", "confirmed", "unsubscribed", "bounced", "blocked"].every(key => Number.isInteger(response.body.counts[key])), "Counts are missing");
+            client.log("HTTP-CHECK PASS [smoke] the list answers a page with counts per status");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the list answers a page with counts per status");
+            throw error;
+        }
+    });
+%}
+
+### [negative] An unknown status is a validation problem that does not echo the value
+GET {{base}}/api/admin/newsletter/subscribers?status=canary-status
+Accept: application/json
+
+> {%
+    client.test("[negative] an unknown status is refused", () => {
+        try {
+            client.assert(response.status === 422, String(response.status));
+            client.assert(response.body.type === "about:blank" && response.body.code === "validation", "Unexpected problem");
+            client.assert(!JSON.stringify(response.body).includes("canary-status"), "The value was echoed");
+            client.log("HTTP-CHECK PASS [negative] an unknown status is refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown status is refused");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A subscriber that does not exist
+GET {{base}}/api/admin/newsletter/subscribers/00000000-0000-4000-8000-000000000000
+Accept: application/json
+
+> {%
+    client.test("[negative] an unknown subscriber is a 404", () => {
+        try {
+            client.assert(response.status === 404, String(response.status));
+            client.assert(response.body.type === "about:blank", "Unexpected problem");
+            client.log("HTTP-CHECK PASS [negative] an unknown subscriber is a 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown subscriber is a 404");
+            throw error;
+        }
+    });
+%}
+
+### [negative] An import without an email column changes nothing
+POST {{base}}/api/admin/newsletter/imports
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"csv": "name\nnobody\n", "mode": "pending"}
+
+> {%
+    client.test("[negative] a file without an email column is refused", () => {
+        try {
+            client.assert(response.status === 422, String(response.status));
+            client.assert(response.body.type === "about:blank" && response.body.code === "validation", "Unexpected problem");
+            client.log("HTTP-CHECK PASS [negative] a file without an email column is refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] a file without an email column is refused");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The CSV export of a filter
+GET {{base}}/api/admin/newsletter/export.csv?status=blocked
+Accept: text/csv
+
+> {%
+    client.test("[smoke] the export is a private CSV download", () => {
+        try {
+            client.assert(response.status === 200 && String(response.headers.valueOf("Content-Type")).startsWith("text/csv") && String(response.headers.valueOf("Cache-Control")).includes("no-store"), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the export is a private CSV download");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the export is a private CSV download");
+            throw error;
+        }
+    });
+%}
+
+### [negative] The access export of an unknown subscriber
+GET {{base}}/api/admin/newsletter/subscribers/00000000-0000-4000-8000-000000000000/export
+Accept: application/json
+
+> {%
+    client.test("[negative] the access export of an unknown subscriber is a 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] the access export of an unknown subscriber is a 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] the access export of an unknown subscriber is a 404");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Permanent deletion of an unknown subscriber is a 404
+DELETE {{base}}/api/admin/newsletter/subscribers/00000000-0000-4000-8000-000000000000
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[smoke] erasing an unknown subscriber changes nothing and answers 404", () => {
+        try {
+            client.assert(response.status === 404, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] erasing an unknown subscriber changes nothing and answers 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] erasing an unknown subscriber changes nothing and answers 404");
+            throw error;
+        }
+    });
+%}
+
+# Lists, segments and the manual actions of the Lists tab (package 5, #1326). Refusals and reads only: the same unknown ids prove
+# the routes without creating a list, a segment or a subscriber on the target; creating and changing are covered by the PHPUnit tests.
+
+### [smoke] The subscriber list filters by a list
+GET {{base}}/api/admin/newsletter/subscribers?list=018f0000-0000-7000-8000-000000000000
+Accept: application/json
+
+> {%
+    client.test("[smoke] The subscriber list filters by a list", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.items) && response.body.items.length === 0, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The subscriber list filters by a list");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The subscriber list filters by a list");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The Lists tab answers lists and segments with counts
+GET {{base}}/api/admin/newsletter/lists
+Accept: application/json
+
+> {%
+    client.test("[smoke] The Lists tab answers lists and segments with counts", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.lists) && Array.isArray(response.body.segments), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The Lists tab answers lists and segments with counts");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The Lists tab answers lists and segments with counts");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A list key with a space is refused
+POST {{base}}/api/admin/newsletter/lists
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"key": "bad key", "names": {"en": "Bad"}}
+
+> {%
+    client.test("[negative] A list key with a space is refused", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] A list key with a space is refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] A list key with a space is refused");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A segment cannot hold a behavioural criterion
+POST {{base}}/api/admin/newsletter/segments
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"name": "Openers", "criteria": {"opened": "yes"}}
+
+> {%
+    client.test("[negative] A segment cannot hold a behavioural criterion", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] A segment cannot hold a behavioural criterion");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] A segment cannot hold a behavioural criterion");
+            throw error;
+        }
+    });
+%}
+
+### [negative] An unknown list cannot be changed
+PUT {{base}}/api/admin/newsletter/lists/018f0000-0000-7000-8000-000000000000
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"key": "news", "names": {"en": "News"}}
+
+> {%
+    client.test("[negative] An unknown list cannot be changed", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] An unknown list cannot be changed");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] An unknown list cannot be changed");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A person is not added with an invalid address
+POST {{base}}/api/admin/newsletter/subscribers
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"email": "not-an-address"}
+
+> {%
+    client.test("[negative] A person is not added with an invalid address", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] A person is not added with an invalid address");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] A person is not added with an invalid address");
+            throw error;
+        }
+    });
+%}
+
+### [negative] The memberships of an unknown subscriber
+PUT {{base}}/api/admin/newsletter/subscribers/018f0000-0000-7000-8000-000000000000/lists
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"lists": []}
+
+> {%
+    client.test("[negative] The memberships of an unknown subscriber", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] The memberships of an unknown subscriber");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] The memberships of an unknown subscriber");
+            throw error;
+        }
+    });
+%}
+
+### [negative] An unknown subscriber cannot be blocked
+POST {{base}}/api/admin/newsletter/subscribers/018f0000-0000-7000-8000-000000000000/block
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"reason": "QA refusal check"}
+
+> {%
+    client.test("[negative] An unknown subscriber cannot be blocked", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] An unknown subscriber cannot be blocked");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] An unknown subscriber cannot be blocked");
+            throw error;
+        }
+    });
+%}
+
+### [negative] An unknown segment cannot be changed
+PUT {{base}}/api/admin/newsletter/segments/018f0000-0000-7000-8000-000000000000
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"name": "QA", "criteria": {}}
+
+> {%
+    client.test("[negative] An unknown segment cannot be changed", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] An unknown segment cannot be changed");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] An unknown segment cannot be changed");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Deleting an unknown list is idempotent
+DELETE {{base}}/api/admin/newsletter/lists/018f0000-0000-7000-8000-000000000000
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[smoke] Deleting an unknown list is idempotent", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Deleting an unknown list is idempotent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Deleting an unknown list is idempotent");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Deleting an unknown segment is idempotent
+DELETE {{base}}/api/admin/newsletter/segments/018f0000-0000-7000-8000-000000000000
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[smoke] Deleting an unknown segment is idempotent", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Deleting an unknown segment is idempotent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Deleting an unknown segment is idempotent");
+            throw error;
+        }
+    });
+%}
+
+# A successful bulk-lists response contains changed, unchanged, skipped and failed counts plus at most 500 rows.
+# Each row has id (null when unavailable), outcome (changed/unchanged/skipped/failed) and the closed reason
+# changed/unchanged/ineligible/unavailable/failed. No addresses, erased IDs, hashes or exception text are returned.
+# A per-row failure does not undo earlier committed rows; a transport failure leaves the request outcome unknown.
+### [negative] Bulk assignment requires explicit confirmation of consent
+POST {{base}}/api/admin/newsletter/subscribers/bulk-lists
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{"action": "add", "list": "018f0000-0000-7000-8000-000000000000", "allMatching": true, "filter": {"status": "confirmed"}}
+
+> {%
+    client.test("[negative] Bulk assignment requires explicit confirmation of consent", () => {
+        try {
+            client.assert(response.status === 422 && response.body.violations[0].field === "consentConfirmed", String(response.status));
+            client.assert(response.body.type === "about:blank", "Unexpected problem");
+            client.log("HTTP-CHECK PASS [negative] Bulk assignment requires explicit confirmation of consent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Bulk assignment requires explicit confirmation of consent");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Current sign-up protection numbers (newsletter.subscribers.read; no-store)
+GET {{base}}/api/admin/newsletter/signup-protection
+Accept: application/json
+
+> {%
+    client.test("[smoke] sign-up protection exposes only aggregate numbers and a reset time", () => {
+        try {
+            const data = response.body;
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(Object.keys(data).sort()) === JSON.stringify(["mails", "publicWaiting", "refused", "resetsAt", "waiting"]), "Unexpected fields");
+            client.assert([data.mails.used, data.mails.limit, data.refused, data.waiting.rows, data.waiting.limit, data.publicWaiting.rows, data.publicWaiting.limit].every(value => Number.isInteger(value) && value >= 0), "Missing numbers");
+            client.assert(data.resetsAt === null || Number.isFinite(Date.parse(data.resetsAt)), "Invalid reset time");
+            client.assert(String(response.headers.valueOf("Cache-Control")).includes("no-store"), "Missing no-store");
+            client.log("HTTP-CHECK PASS [smoke] sign-up protection exposes only aggregate numbers and a reset time");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] sign-up protection exposes only aggregate numbers and a reset time");
+            throw error;
+        }
+    });
+%}
+
+### [negative] trash an unknown newsletter subscriber
+POST {{base}}/api/admin/newsletter/subscribers/00000000-0000-4000-8000-000000000000/trash
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] trash of an unknown subscriber is a 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] trash of an unknown subscriber is a 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] trash of an unknown subscriber is a 404");
+            throw error;
+        }
+    });
+%}
+
+### [negative] restore an unknown newsletter subscriber
+POST {{base}}/api/admin/newsletter/subscribers/00000000-0000-4000-8000-000000000000/restore
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] restore of an unknown subscriber is a 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] restore of an unknown subscriber is a 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] restore of an unknown subscriber is a 404");
+            throw error;
+        }
+    });
+%}

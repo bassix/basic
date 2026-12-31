@@ -1,0 +1,105 @@
+# Development overlay for the nginx service: extras on top of docker-compose.nginx.yml.
+services:
+  nginx:
+    image: ${IMAGE_REPOSITORY:-basic}/nginx:${IMAGE_TAG:-dev}-dev
+    environment:
+      NGINX_HTTP_REDIRECT: "off"
+      # upstream of the control-room API for the mcr-dev.inc template (rendered into /tmp at start, like edge-trust)
+      EDGE_MCR_UPSTREAM: mcr:${MCR_PORT:-10290}
+      EDGE_MCR_PORT: ${MCR_PORT:-10290}
+    ports: !override
+      - 127.0.0.1:${NGINX_PORT:-10200}:8088
+    volumes:
+      - type: bind
+        source: ./docker/nginx/default.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./docker/nginx/public-${NGINX_PUBLIC_MODE:-ssr}.inc
+        target: /etc/nginx/conf.d/public-mode.inc
+        read_only: true
+        bind:
+          create_host_path: false
+      # The Angular dev server needs the WebSocket upgrade for hot reload; the image's empty ssr-upgrade.inc (production) forwards none.
+      - type: bind
+        source: ./docker/nginx/ssr-upgrade-dev.inc
+        target: /etc/nginx/conf.d/ssr-upgrade.inc
+        read_only: true
+        bind:
+          create_host_path: false
+      # The dev image has no browser build on disk: the hashed assets come from the Angular dev server through the catch-all, so the image's disk-serving ssr-assets.inc is emptied.
+      - type: bind
+        source: ./docker/nginx/ssr-assets-dev.inc
+        target: /etc/nginx/conf.d/ssr-assets.inc
+        read_only: true
+        bind:
+          create_host_path: false
+      # The Angular dev server's pre-bundled dependencies sit under the dot directory .angular, which the dotfile rule denies; the image's empty vite-deps.inc (production) allows nothing.
+      - type: bind
+        source: ./docker/nginx/vite-deps-dev.inc
+        target: /etc/nginx/conf.d/vite-deps.inc
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./docker/nginx/admin-${NGINX_ADMIN_MODE:-dev}.inc
+        target: /etc/nginx/conf.d/admin-mode.inc
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./docker/nginx/mcr-dev.inc
+        target: /etc/nginx/conf.d/mcr-mode.inc
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./docker/nginx/mcr-dev.inc.template
+        target: /etc/nginx/templates/mcr-dev.inc.template
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./docker/nginx/security-headers.inc
+        target: /etc/nginx/conf.d/security-headers.inc
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./backend/public
+        target: /var/www/html/backend/public
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./docker/nginx/fastcgi-php.inc
+        target: /etc/nginx/conf.d/fastcgi-php.inc
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./docker/nginx/limits.inc
+        target: /etc/nginx/conf.d/limits.inc
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./docker/nginx/ssr-api.inc
+        target: /etc/nginx/conf.d/ssr-api.inc
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./docker/nginx/ssr-media.inc
+        target: /etc/nginx/conf.d/ssr-media.inc
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./docker/nginx/admin-allow.inc
+        target: /etc/nginx/conf.d/admin-allow.inc
+        read_only: true
+        bind:
+          create_host_path: false

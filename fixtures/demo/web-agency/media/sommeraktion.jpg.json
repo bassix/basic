@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "sommeraktion",
+  "prompt": "flat lay on a sunny wooden table: an open laptop, sunglasses, a glass of iced lemonade with a lemon slice and an empty open notebook with a pen, bright summer mood, soft shadows, no camera, no people, no writing, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 1982287240,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Sommer am Schreibtisch",
+      "en": "Summer at the desk",
+      "fr": "L’été au bureau",
+      "es": "Verano en el escritorio",
+      "it": "L’estate alla scrivania",
+      "nl": "Zomer aan het bureau",
+      "pl": "Lato przy biurku"
+    },
+    "alt": {
+      "de": "Laptop, Sonnenbrille, Limonade und Notizbuch liegen auf einem Holztisch.",
+      "en": "A laptop, sunglasses, lemonade and a notebook sit on a wooden table.",
+      "fr": "Un ordinateur portable, des lunettes de soleil, de la limonade et un carnet sont posés sur une table en bois.",
+      "es": "Un portátil, unas gafas de sol, limonada y un cuaderno están sobre una mesa de madera.",
+      "it": "Un portatile, un paio di occhiali da sole, una limonata e un taccuino sono su un tavolo di legno.",
+      "nl": "Een laptop, zonnebril, limonade en notitieboek liggen op een houten tafel.",
+      "pl": "Laptop, okulary przeciwsłoneczne, lemoniada i notatnik znajdują się na drewnianym stole."
+    },
+    "caption": {
+      "de": "Sommermotiv zur fiktiven Agenturaktion.",
+      "en": "A summer scene for the fictional agency's offer.",
+      "fr": "Une scène estivale pour l’offre de l’agence fictive.",
+      "es": "Una escena veraniega para la oferta de la agencia ficticia.",
+      "it": "Una scena estiva per l’offerta dell’agenzia immaginaria.",
+      "nl": "Een zomers tafereel bij de aanbieding van het fictieve bureau.",
+      "pl": "Letnia scena ilustrująca ofertę fikcyjnej agencji."
+    }
+  }
+}

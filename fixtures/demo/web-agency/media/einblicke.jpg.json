@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "einblicke",
+  "prompt": "relaxed collage-like wide scene of a team of Central European appearance at a web agency in a Rhineland town, sitting casually on a sunlit studio sofa looking at a large screen together, a woman in her thirties with wavy light brown hair laughing, a man with a short beard in a casual knit sweater, a woman with a dark bob and round glasses, mugs and plants, warm flattering daylight, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 619866763,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Austausch im Studio",
+      "en": "Sharing ideas at the studio",
+      "fr": "Échanges au studio",
+      "es": "Intercambio de ideas en el estudio",
+      "it": "Scambio di idee in studio",
+      "nl": "Ideeën uitwisselen in de studio",
+      "pl": "Wymiana pomysłów w studiu"
+    },
+    "alt": {
+      "de": "Kolleginnen und Kollegen sitzen auf einem Sofa und betrachten gemeinsam einen großen Bildschirm.",
+      "en": "Colleagues sit on a sofa and look at a large screen together.",
+      "fr": "Des collègues sont assis sur un canapé et regardent ensemble un grand écran.",
+      "es": "Varios compañeros están sentados en un sofá y miran juntos una pantalla grande.",
+      "it": "Alcuni colleghi sono seduti su un divano e guardano insieme un grande schermo.",
+      "nl": "Collega’s zitten op een bank en kijken samen naar een groot scherm.",
+      "pl": "Osoby z zespołu siedzą na kanapie i wspólnie patrzą na duży ekran."
+    },
+    "caption": {
+      "de": "Das fiktive Studioteam tauscht sich über Kundenprojekte aus.",
+      "en": "The fictional studio team discusses client projects.",
+      "fr": "L’équipe du studio fictif échange sur les projets de ses clients.",
+      "es": "El equipo del estudio ficticio comenta los proyectos de sus clientes.",
+      "it": "Il team dello studio immaginario discute i progetti dei clienti.",
+      "nl": "Het fictieve studioteam bespreekt klantprojecten.",
+      "pl": "Zespół fikcyjnego studia omawia projekty klientów."
+    }
+  }
+}

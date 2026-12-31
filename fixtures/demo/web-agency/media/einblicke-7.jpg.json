@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "einblicke-7",
+  "prompt": "a Central European warehouse worker, a woman in her late twenties with a blonde ponytail wearing a high-visibility vest and work gloves, smiling and holding a tablet between tall shelves of plain cardboard boxes in a bright tidy warehouse, confident and friendly, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 3437140064,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Zu Besuch im Lager",
+      "en": "Visiting the warehouse",
+      "fr": "Visite à l’entrepôt",
+      "es": "Visita al almacén",
+      "it": "Visita al magazzino",
+      "nl": "Op bezoek in het magazijn",
+      "pl": "Wizyta w magazynie"
+    },
+    "alt": {
+      "de": "Eine Mitarbeiterin mit Warnweste hält ein Tablet zwischen Regalen voller Kartons.",
+      "en": "A worker wearing a high-visibility vest holds a tablet between shelves of boxes.",
+      "fr": "Une employée portant un gilet haute visibilité tient une tablette entre des rayonnages de cartons.",
+      "es": "Una trabajadora con un chaleco de alta visibilidad sostiene una tableta entre estanterías llenas de cajas.",
+      "it": "Una lavoratrice con un gilet ad alta visibilità tiene un tablet tra scaffali pieni di scatole.",
+      "nl": "Een medewerkster met een reflecterend hesje houdt een tablet vast tussen stellingen vol dozen.",
+      "pl": "Pracownica w kamizelce odblaskowej trzyma tablet między regałami pełnymi pudeł."
+    },
+    "caption": {
+      "de": "Fiktiver Kundenbesuch der Webagentur in einem Lager.",
+      "en": "A fictional agency client visit to a warehouse.",
+      "fr": "Une visite fictive de l’agence chez un client dans un entrepôt.",
+      "es": "Una visita ficticia de la agencia a un cliente en un almacén.",
+      "it": "Una visita immaginaria dell’agenzia a un cliente in un magazzino.",
+      "nl": "Een fictief klantbezoek van het bureau aan een magazijn.",
+      "pl": "Fikcyjna wizyta agencji u klienta w magazynie."
+    }
+  }
+}

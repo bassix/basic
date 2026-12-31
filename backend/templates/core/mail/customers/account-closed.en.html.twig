@@ -1,0 +1,25 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% if fields.customerAccessOnly|default('0') == '1' %}
+    {% include 'mail/_partials/paragraph.html.twig' with {text: 'Your customer access has ended. Your access to the administration stays.'} %}
+  {% elseif fields.closedAt is defined %}
+    {% embed 'mail/_partials/paragraph.html.twig' %}
+    {% block text -%}
+      Your account at {{ branding.siteName }} was closed on {{ fields.closedAt }} and can no longer
+      be used.
+    {%- endblock %}
+    {% endembed %}
+  {% else %}
+    {% include 'mail/_partials/paragraph.html.twig' with {text: 'Someone, probably you, has just entered this e-mail address at ' ~ branding.siteName ~ '. We could not complete the request with this address.'} %}
+  {% endif %}
+  {% if footer.links.contactForm is defined %}
+    {% include 'mail/_partials/button.html.twig' with {url: footer.links.contactForm, label: 'Contact us'} %}
+  {% endif %}
+  {% if fields.customerAccessOnly|default('0') != '1' %}
+    {% if fields.closedAt is defined %}
+      {% include 'mail/_partials/paragraph.html.twig' with {text: 'To use it again, or to have your data erased, contact us.'} %}
+    {% else %}
+      {% include 'mail/_partials/paragraph.html.twig' with {text: 'To use this address with us, or to have your data erased, contact us. If this was not you, you do not need to do anything.'} %}
+    {% endif %}
+  {% endif %}
+{% endblock %}

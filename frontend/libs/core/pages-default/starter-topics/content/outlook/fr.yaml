@@ -1,0 +1,42 @@
+title: Les prochaines étapes
+description: 'Les domaines prévus et ce que vous pouvez déjà utiliser aujourd’hui.'
+sections:
+  - heading: Ce qui existe aujourd’hui
+    paragraphs:
+      - 'Vous pouvez déjà utiliser le site, l’administration et les modules. La connexion, les droits, les médias, l’e-mail et le design n’existent qu’une fois et servent à tous. Les prochains domaines doivent s’appuyer sur la même plateforme. Une boutique, par exemple, y trouverait déjà une bonne partie de ce qu’il lui faut. Le site envoie déjà lui-même des e-mails.'
+      - 'Une boutique, un portail client et des logiciels de gestion sont prévus. Il n’y a pas encore de date. Chaque partie reste facultative. Si vous ne voulez qu’un site, vous n’aurez toujours qu’un site.'
+      - 'Les nouvelles parties doivent arriver sous forme de modules. Elles seront dans la même liste que le blog, avec leur propre interrupteur. Rien ne change sur votre site tant que vous n’y touchez pas.'
+    picture:
+      alt: 'À gauche se trouve ce qui existe aujourd’hui, le site, l’administration et les modules. À droite, en traits discontinus, se trouvent une boutique, un portail client et des logiciels de gestion. Ils sont prévus et tous facultatifs. Les deux côtés reposent sur une plateforme commune avec la connexion, les droits, les médias, l’e-mail et le design.'
+      caption: 'Les traits pleins montrent ce qui existe. Les traits discontinus montrent ce qui est prévu.'
+      labels:
+        today: Aujourd’hui
+        site: [Site web, 'public, jusqu’à sept langues']
+        admin: [Administration, 'pages, médias, comptes']
+        modules: [Modules, 'blog, contact, newsletter et d’autres']
+        planned: 'Prévu, chaque partie au choix'
+        shop: [Boutique, 'catalogue, panier, commande']
+        portal: [Portail client, 'commandes, documents, messages']
+        business: [Logiciels de gestion, le travail quotidien de l’équipe]
+        platform: Une plateforme commune
+        signin: Connexion
+        rights: Droits
+        media: Médias
+        mail: E-mail
+        design: Design
+  - heading: Boutique
+    planned: true
+    paragraphs:
+      - 'Dans la boutique, les clients pourront trouver vos produits dans un catalogue et les mettre au panier. Ils passeront ensuite leur commande. Elle s’adresse aux projets qui veulent vendre par leur site. Les moyens de paiement ne sont pas encore décidés.'
+      - 'D’ici là, vous présentez vos produits sur des pages ordinaires, avec du texte et des images. Une personne intéressée vous écrit par le formulaire de contact. Pour de petites quantités, cela suffit souvent. Vous apprenez aussi quelles questions se posent avant un achat.'
+  - heading: Portail client
+    planned: true
+    paragraphs:
+      - 'Dans le portail, les clients pourront trouver tout ce qui les concerne, donc leurs commandes, leurs documents et leurs messages. Une question sur une livraison se posera directement à côté de la commande.'
+      - 'La première partie est en cours de développement. Avec les comptes clients, les visiteurs pourront se connecter et tenir eux-mêmes leurs données à jour. Vous déciderez si tout le monde peut s’inscrire ou seulement vos invités. Un compte client n’ouvre jamais l’administration. Cette séparation doit aussi valoir pour le portail. D’ici là, les clients vous écrivent par le formulaire de contact.'
+  - heading: Logiciels de gestion
+    planned: true
+    paragraphs:
+      - 'Derrière chaque commande, il y a du travail. Quelqu’un prépare le colis et écrit la facture, une collègue répond aux questions. Ces tâches doivent trouver leur place plus tard sur la même plateforme, avec les mêmes comptes et les mêmes droits.'
+      - 'Le premier de ces domaines n’est pas encore choisi. Pour les demandes de contact, il existe déjà une liste commune. Votre équipe y attribue une demande à une personne, répond par e-mail et la marque comme traitée. Les notes entre collègues restent internes.'
+      - 'Pour vous préparer, suivez une demande ordinaire de son arrivée à sa fin. Notez qui la prend en main et où elle reste en attente. Cette liste vous aidera à voir si l’une des parties prévues vous ferait gagner du temps. Peut-être suffira-t-il d’une phrase plus claire sur le site.'

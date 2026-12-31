@@ -1,0 +1,21 @@
+<bx-styleguide-layout page="media">
+  <bx-styleguide-section
+    anchor="image-carousel"
+    titleKey="styleguide.imageCarousel.title"
+    whenKey="styleguide.imageCarousel.when"
+    [code]="code"
+  >
+    <div class="fixtures">
+      @for (fixture of fixtures(); track fixture.key) {
+        <div class="fixture" [attr.data-fixture]="fixture.key">
+          <h3>{{ 'styleguide.imageCarousel.' + fixture.key | transloco }}</h3>
+          <bx-image-carousel
+            [images]="fixture.images"
+            [label]="'styleguide.imageCarousel.' + fixture.key | transloco"
+          />
+        </div>
+      }
+    </div>
+  </bx-styleguide-section>
+  <bx-styleguide-motion />
+</bx-styleguide-layout>

@@ -1,0 +1,46 @@
+title: The website foundation
+description: 'What visitors see, what your team looks after and what works behind it.'
+sections:
+  - heading: What visitors see
+    paragraphs:
+      - 'Visitors find a website with a start page, a menu, a contact form and legal pages. The server sends the finished text with its first answer. People can read while the rest is still loading, and search engines receive the same text. On a phone the menu opens across the whole page, and everything also works with the keyboard.'
+      - 'Every language has its own address. Change the language at the top of this page and you arrive at the translation of the same topic. Next to it, visitors choose a colour theme and the light or the dark view. The website remembers the choice.'
+  - heading: What your team looks after
+    paragraphs:
+      - 'In the admin area your team writes pages, uploads pictures and answers enquiries. A preview shows how a text looks on a phone, a tablet and a computer. A new text stays a draft until someone publishes it.'
+      - 'Everyone has their own account. Editors write and look after the pictures, the contact service handles the contact requests. Accounts, modules and settings stay with the administrators.'
+      - 'All pictures are kept in one library. A picture becomes public only when someone releases it. There is a handbook for daily work. It opens in the admin area under “Help” and asks for no technical knowledge.'
+  - heading: What you can switch on
+    paragraphs:
+      - 'Blog, comments, contact, newsletter, customers and statistics are modules. An administrator switches them on and off, all on the same page. The page also says which module needs another one. If you have no use for a newsletter, for example, leave it off.'
+      - 'The statistics count visits without cookies and without recognizing anyone. The newsletter writes only to people who have agreed to it. A comment appears once your team has approved it. Accounts for your customers are still being built.'
+  - heading: How the parts work together
+    paragraphs:
+      - 'The website and the admin area never open the database themselves. Between them sits an interface, the API. For every request it checks who is asking and what that person may see. A draft therefore never leaves the server on its way to a visitor.'
+      - 'Both sides use the same design system. Change a colour or the typeface there and everything follows, including the e-mails.'
+    picture:
+      alt: 'At the top are your visitors and your team. Visitors use the public website, your team uses the admin area. Both share one design system and ask the same API, which checks what a person may see. Below are the modules. Pages, media and e-mail are always there. Blog, comments, contact, newsletter, customers and statistics are optional. At the bottom is the database.'
+      caption: 'Visitors and your team use the same foundation. Every request goes through the API.'
+      labels:
+        visitors: Visitors
+        team: Your team
+        system: One design system
+        site: [Public website, 'read, ask, subscribe']
+        admin: [Admin area, write and publish content]
+        api: [API, hands out what this person may see]
+        always: Always there
+        pages: Pages
+        media: Media
+        mail: E-mail
+        chosen: Your choice
+        blog: Blog
+        comments: Comments
+        contact: Contact
+        newsletter: Newsletter
+        accounts: Customers
+        statistics: Statistics
+        data: [Database, 'MariaDB, PostgreSQL or SQLite']
+  - heading: Where your website runs
+    paragraphs:
+      - 'basic runs on your own server and needs no cloud service for it. Texts, pictures and enquiries stay with you. For the database, your team chooses between MariaDB, PostgreSQL and SQLite. A few commands start all of it, and there is one for the backup too.'
+      - 'The contact form fends off automated submissions. For the legal notice and the privacy policy there are templates that take in your details. Have both texts checked before you publish the website.'

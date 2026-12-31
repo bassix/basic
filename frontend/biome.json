@@ -1,0 +1,41 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "./apps/**/*.ts",
+      "./libs/**/*.ts",
+      "./e2e/**/*.ts",
+      "./setup-jest.ts",
+      "./*.mjs",
+      "./tools/**/*.mjs",
+      "!!**/tools/fixtures",
+      "!!**/dist",
+      "!!**/.angular"
+    ]
+  },
+  "linter": { "enabled": false },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "formatWithErrors": false,
+    "attributePosition": "auto",
+    "lineWidth": 100,
+    "lineEnding": "lf"
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "arrowParentheses": "asNeeded",
+      "bracketSameLine": false,
+      "bracketSpacing": true,
+      "quoteProperties": "asNeeded",
+      "semicolons": "always",
+      "trailingCommas": "all"
+    },
+    "parser": { "unsafeParameterDecoratorsEnabled": true }
+  },
+  "json": { "formatter": { "trailingCommas": "none" } },
+  "assist": { "enabled": true, "actions": { "source": { "organizeImports": "on" } } }
+}

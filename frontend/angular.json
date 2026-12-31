@@ -1,0 +1,243 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "yarn",
+    "analytics": false
+  },
+  "newProjectRoot": "apps",
+  "schematics": {
+    "@schematics/angular:component": {
+      "style": "scss",
+      "type": "",
+      "addTypeToClassName": false
+    },
+    "@schematics/angular:directive": {
+      "type": "",
+      "addTypeToClassName": false
+    },
+    "@schematics/angular:service": {
+      "type": "",
+      "addTypeToClassName": false
+    }
+  },
+  "projects": {
+    "public": {
+      "projectType": "application",
+      "root": "apps/public",
+      "sourceRoot": "apps/public/src",
+      "prefix": "bx",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/public",
+            "index": {
+              "input": "libs/project/basics-generated/brand/public-index.html",
+              "output": "index.html"
+            },
+            "browser": "apps/public/src/main.ts",
+            "tsConfig": "apps/public/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "styles": ["apps/public/src/styles.scss"],
+            "server": "apps/public/src/main.server.ts",
+            "outputMode": "server",
+            "security": {
+              "allowedHosts": []
+            },
+            "ssr": {
+              "entry": "apps/public/src/server.ts"
+            },
+            "assets": [
+              {
+                "glob": "early-forms.js",
+                "input": "assets",
+                "output": "/"
+              },
+              {
+                "glob": "{*.woff2,OFL.txt}",
+                "input": "assets/fonts/jost",
+                "output": "/fonts/jost/"
+              },
+              {
+                "glob": "{files/*-latin*-wght-normal.woff2,LICENSE}",
+                "input": "node_modules/@fontsource-variable/jetbrains-mono",
+                "output": "/fonts/jetbrains-mono/"
+              },
+              {
+                "glob": "**/*",
+                "input": "libs/project/basics-generated/brand/fonts",
+                "output": "/fonts/brand/"
+              },
+              {
+                "glob": "**/*",
+                "input": "apps/public/public",
+                "ignore": ["assets/brand/**"]
+              },
+              {
+                "glob": "assets/**/*",
+                "input": "libs/project/basics-generated/brand/public"
+              },
+              {
+                "glob": "**/*",
+                "input": "assets/block-samples",
+                "output": "assets/block-samples/"
+              },
+              {
+                "glob": "**/*",
+                "input": "assets/notices",
+                "output": "assets/notices/"
+              }
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "860kB",
+                  "maximumError": "955kB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 10242
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "public:build:production"
+            },
+            "development": {
+              "buildTarget": "public:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "admin": {
+      "projectType": "application",
+      "root": "apps/admin",
+      "sourceRoot": "apps/admin/src",
+      "prefix": "bx",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/admin",
+            "baseHref": "/admin/",
+            "index": {
+              "input": "libs/project/basics-generated/brand/admin-index.html",
+              "output": "index.html"
+            },
+            "browser": "apps/admin/src/main.ts",
+            "tsConfig": "apps/admin/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "styles": ["apps/admin/src/styles.scss"],
+            "assets": [
+              {
+                "glob": "early-forms.js",
+                "input": "assets",
+                "output": "/"
+              },
+              {
+                "glob": "{*.woff2,OFL.txt}",
+                "input": "assets/fonts/jost",
+                "output": "fonts/jost/"
+              },
+              {
+                "glob": "**/*",
+                "input": "libs/project/basics-generated/brand/fonts",
+                "output": "fonts/brand/"
+              },
+              {
+                "glob": "assets/**/*",
+                "input": "libs/project/basics-generated/brand/admin"
+              },
+              {
+                "glob": "**/*",
+                "input": "assets/block-samples",
+                "output": "assets/block-samples/"
+              },
+              {
+                "glob": "**/*",
+                "input": "assets/notices",
+                "output": "assets/notices/"
+              }
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "700kB",
+                  "maximumError": "700kB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all",
+              "statsJson": true
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            },
+            "fake": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "apps/admin/src/app/api.providers.ts",
+                  "with": "apps/admin/src/app/api.providers.fake.ts"
+                }
+              ]
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 10243,
+            "proxyConfig": "proxy.conf.mjs"
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "admin:build:production"
+            },
+            "development": {
+              "buildTarget": "admin:build:development"
+            },
+            "fake": {
+              "buildTarget": "admin:build:fake"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  }
+}

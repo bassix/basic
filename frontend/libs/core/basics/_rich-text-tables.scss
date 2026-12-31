@@ -1,0 +1,54 @@
+// Shared by public content and admin previews, with the same selectors and rule order as rich-text.scss.
+// Table styles load globally to leave room for build-out tokens in the component stylesheet.
+bx-rich-text .body {
+  // a table wider than the text scrolls inside its own named region, never the page (WCAG 1.4.10)
+  .table-scroll {
+    @apply max-w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+
+  // a calm data table: lines between the rows only, the heading row in the label style above a stronger line
+  table {
+    @apply w-full border-collapse border-t border-outline-variant text-left text-body-2;
+
+    // Prose cells keep language-aware hyphenation; labels wrap without automatic hyphens.
+    // Value-cell links may break anywhere; inline code (for example a cookie name) stays whole.
+    :is(th, td) {
+      @apply border-b border-outline-variant py-2.5 pr-4 align-baseline wrap-break-word hyphens-auto last:pr-0;
+
+      // GFM alignment survives sanitizing as an attribute, never as an inline style.
+      &[align='left'] {
+        @apply text-left;
+      }
+
+      &[align='center'] {
+        @apply text-center;
+      }
+
+      &[align='right'] {
+        @apply text-right;
+      }
+
+      a {
+        @apply wrap-anywhere;
+      }
+
+      code {
+        @apply whitespace-nowrap wrap-normal;
+      }
+    }
+
+    th {
+      @apply border-outline text-label text-on-surface-variant hyphens-label;
+    }
+
+    // a label and its value: the same split in every two-column table of a text
+    :is(th, td):first-child:nth-last-child(2) {
+      @apply w-2/5 hyphens-label;
+    }
+
+    th a,
+    :is(th, td):first-child:nth-last-child(2) a {
+      @apply hyphens-label;
+    }
+  }
+}

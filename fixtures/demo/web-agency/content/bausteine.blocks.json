@@ -1,0 +1,509 @@
+[
+  {
+    "type": "text",
+    "translations": {
+      "en": {
+        "body": "The first three examples come from the same sample block, `x-demo`. The `motion` field makes the difference: `rotate` turns a small drawing, `ticker` scrolls the heading. Visitors can pause both. Anyone who has set their system to reduce motion sees a still picture."
+      },
+      "de": {
+        "body": "Die ersten drei Beispiele stammen aus demselben Musterbaustein `x-demo`. Den Unterschied macht das Feld `motion`: `rotate` dreht eine kleine Zeichnung, `ticker` lässt die Überschrift laufen. Beides lässt sich anhalten. Wer im System weniger Bewegung eingestellt hat, sieht ein stehendes Bild."
+      },
+      "pl": {
+        "body": "Pierwsze trzy przykłady pochodzą z jednego wzorcowego bloku `x-demo`. O różnicy decyduje pole `motion`: `rotate` obraca mały rysunek, a `ticker` przesuwa nagłówek. Obie animacje można zatrzymać. Kto ograniczył ruch w ustawieniach systemu, zobaczy nieruchomy obraz."
+      },
+      "fr": {
+        "body": "Les trois premiers exemples viennent du même bloc modèle, `x-demo`. Le champ `motion` fait la différence : `rotate` fait tourner un petit dessin, `ticker` fait défiler le titre. On peut arrêter les deux. Si vous avez réduit les animations dans votre système, l’image reste fixe."
+      },
+      "es": {
+        "body": "Los tres primeros ejemplos salen del mismo bloque de muestra, `x-demo`. La diferencia está en el campo `motion`: `rotate` hace girar un pequeño dibujo y `ticker` desplaza el título. Ambos se pueden detener. Si usted ha reducido el movimiento en su sistema, verá una imagen fija."
+      },
+      "nl": {
+        "body": "De eerste drie voorbeelden komen uit hetzelfde voorbeeldblok, `x-demo`. Het veld `motion` maakt het verschil: `rotate` draait een kleine tekening, `ticker` laat de kop lopen. Beide zijn stil te zetten. Wie in het systeem minder beweging heeft ingesteld, ziet een stilstaand beeld."
+      },
+      "it": {
+        "body": "I primi tre esempi nascono dallo stesso blocco modello, `x-demo`. A fare la differenza è il campo `motion`: `rotate` fa girare un piccolo disegno, `ticker` fa scorrere il titolo. Entrambi si possono fermare. Se nel sistema è attiva la riduzione del movimento, l’immagine resta ferma."
+      }
+    }
+  },
+  {
+    "type": "x-demo",
+    "shared": {
+      "motion": "rotate",
+      "variant": "light"
+    },
+    "translations": {
+      "en": {
+        "heading": "From idea to website",
+        "intro": "We plan, design and build websites with you."
+      },
+      "de": {
+        "heading": "Von der Idee zur Website",
+        "intro": "Wir planen, gestalten und entwickeln Websites mit Ihnen."
+      },
+      "pl": {
+        "heading": "Od pomysłu do witryny",
+        "intro": "Razem z Państwem planujemy, projektujemy i budujemy witryny."
+      },
+      "fr": {
+        "heading": "De l’idée au site web",
+        "intro": "Nous planifions, concevons et construisons des sites avec vous."
+      },
+      "es": {
+        "heading": "De la idea al sitio web",
+        "intro": "Planificamos, diseñamos y construimos sitios web con usted."
+      },
+      "nl": {
+        "heading": "Van idee naar website",
+        "intro": "We plannen, ontwerpen en bouwen samen met u websites."
+      },
+      "it": {
+        "heading": "Dall’idea al sito web",
+        "intro": "Pianifichiamo, progettiamo e realizziamo siti web insieme a Lei."
+      }
+    }
+  },
+  {
+    "type": "x-demo",
+    "shared": {
+      "motion": "ticker",
+      "variant": "light"
+    },
+    "translations": {
+      "en": {
+        "heading": "Plan clearly. Design accessibly. Build reliably."
+      },
+      "de": {
+        "heading": "Klar planen. Barrierefrei gestalten. Zuverlässig entwickeln."
+      },
+      "pl": {
+        "heading": "Jasny plan. Dostępny projekt. Niezawodne wykonanie."
+      },
+      "fr": {
+        "heading": "Un plan clair. Un design accessible. Un site fiable."
+      },
+      "es": {
+        "heading": "Planificar con claridad. Diseñar sin barreras. Construir con fiabilidad."
+      },
+      "nl": {
+        "heading": "Helder plannen. Toegankelijk ontwerpen. Betrouwbaar bouwen."
+      },
+      "it": {
+        "heading": "Un piano chiaro. Un design accessibile. Un sito affidabile."
+      }
+    }
+  },
+  {
+    "type": "text",
+    "translations": {
+      "en": {
+        "body": "## Categories in colour\n\nEach card can carry a category. The colours come from the design tokens and keep enough contrast in light and dark."
+      },
+      "de": {
+        "body": "## Kategorien in Farbe\n\nJede Karte kann eine Kategorie tragen. Die Farben stammen aus den Design-Tokens und sind in Hell und Dunkel gut lesbar."
+      },
+      "pl": {
+        "body": "## Kategorie w kolorze\n\nKażda karta może mieć kategorię. Kolory pochodzą z tokenów projektowych i są czytelne w jasnym oraz ciemnym motywie."
+      },
+      "fr": {
+        "body": "## Des catégories en couleur\n\nChaque carte peut porter une catégorie. Les couleurs viennent des jetons de design et restent lisibles en mode clair comme en mode sombre."
+      },
+      "es": {
+        "body": "## Categorías en color\n\nCada tarjeta puede llevar una categoría. Los colores salen de los tokens de diseño y se leen bien en modo claro y en modo oscuro."
+      },
+      "nl": {
+        "body": "## Categorieën in kleur\n\nElke kaart kan een categorie krijgen. De kleuren komen uit de design-tokens en blijven leesbaar in licht en donker."
+      },
+      "it": {
+        "body": "## Categorie a colori\n\nOgni scheda può avere una categoria. I colori vengono dai token di design e si leggono bene sia con il tema chiaro sia con quello scuro."
+      }
+    }
+  },
+  {
+    "type": "x-demo",
+    "shared": {
+      "variant": "light",
+      "categories": [
+        {
+          "name": "webdesign"
+        },
+        {
+          "name": "development"
+        },
+        {
+          "name": "hosting"
+        },
+        {
+          "name": "seo"
+        },
+        {
+          "name": "content"
+        },
+        {
+          "name": "accessibility"
+        }
+      ]
+    },
+    "translations": {
+      "en": {
+        "heading": "Our services",
+        "cards": [
+          {
+            "title": "Web design",
+            "href": "/en/services/web-design",
+            "categoryLabel": "Web design"
+          },
+          {
+            "title": "Development",
+            "href": "/en/services",
+            "categoryLabel": "Development"
+          },
+          {
+            "title": "Hosting",
+            "href": "/en/services/hosting",
+            "categoryLabel": "Hosting"
+          },
+          {
+            "title": "Search optimisation",
+            "href": "/en/services/seo",
+            "categoryLabel": "Search optimisation"
+          },
+          {
+            "title": "Content",
+            "href": "/en/services",
+            "categoryLabel": "Content"
+          },
+          {
+            "title": "Accessibility",
+            "href": "/en/services",
+            "categoryLabel": "Accessibility"
+          }
+        ]
+      },
+      "de": {
+        "heading": "Unsere Leistungen",
+        "cards": [
+          {
+            "title": "Webdesign",
+            "href": "/de/leistungen/webdesign",
+            "categoryLabel": "Webdesign"
+          },
+          {
+            "title": "Entwicklung",
+            "href": "/de/leistungen",
+            "categoryLabel": "Entwicklung"
+          },
+          {
+            "title": "Hosting",
+            "href": "/de/leistungen/hosting",
+            "categoryLabel": "Hosting"
+          },
+          {
+            "title": "Suchmaschinen",
+            "href": "/de/leistungen/seo",
+            "categoryLabel": "Suchmaschinenoptimierung"
+          },
+          {
+            "title": "Inhalte",
+            "href": "/de/leistungen",
+            "categoryLabel": "Inhalte"
+          },
+          {
+            "title": "Barrierefreiheit",
+            "href": "/de/leistungen",
+            "categoryLabel": "Barrierefreiheit"
+          }
+        ]
+      },
+      "pl": {
+        "heading": "Nasze usługi",
+        "cards": [
+          {
+            "title": "Projektowanie stron",
+            "href": "/pl/uslugi/projektowanie-stron",
+            "categoryLabel": "Projektowanie stron"
+          },
+          {
+            "title": "Programowanie",
+            "href": "/pl/uslugi",
+            "categoryLabel": "Programowanie"
+          },
+          {
+            "title": "Hosting stron",
+            "href": "/pl/uslugi/hosting-z-opieka",
+            "categoryLabel": "Hosting stron"
+          },
+          {
+            "title": "Optymalizacja wyszukiwania",
+            "href": "/pl/uslugi/lokalne-seo",
+            "categoryLabel": "Optymalizacja wyszukiwania"
+          },
+          {
+            "title": "Treści",
+            "href": "/pl/uslugi",
+            "categoryLabel": "Treści"
+          },
+          {
+            "title": "Dostępność",
+            "href": "/pl/uslugi",
+            "categoryLabel": "Dostępność"
+          }
+        ]
+      },
+      "fr": {
+        "heading": "Nos prestations",
+        "cards": [
+          {
+            "title": "Conception web",
+            "href": "/fr/prestations/web-design",
+            "categoryLabel": "Conception web"
+          },
+          {
+            "title": "Développement",
+            "href": "/fr/prestations",
+            "categoryLabel": "Développement"
+          },
+          {
+            "title": "Hébergement",
+            "href": "/fr/prestations/hebergement-gere",
+            "categoryLabel": "Hébergement"
+          },
+          {
+            "title": "Référencement",
+            "href": "/fr/prestations/referencement-local",
+            "categoryLabel": "Référencement"
+          },
+          {
+            "title": "Contenu",
+            "href": "/fr/prestations",
+            "categoryLabel": "Contenu"
+          },
+          {
+            "title": "Accessibilité",
+            "href": "/fr/prestations",
+            "categoryLabel": "Accessibilité"
+          }
+        ]
+      },
+      "es": {
+        "heading": "Nuestros servicios",
+        "cards": [
+          {
+            "title": "Diseño web",
+            "href": "/es/servicios/diseno-web",
+            "categoryLabel": "Diseño web"
+          },
+          {
+            "title": "Desarrollo",
+            "href": "/es/servicios",
+            "categoryLabel": "Desarrollo"
+          },
+          {
+            "title": "Alojamiento",
+            "href": "/es/servicios/alojamiento-gestionado",
+            "categoryLabel": "Alojamiento"
+          },
+          {
+            "title": "Optimización en buscadores",
+            "href": "/es/servicios/seo-local",
+            "categoryLabel": "Optimización en buscadores"
+          },
+          {
+            "title": "Contenido",
+            "href": "/es/servicios",
+            "categoryLabel": "Contenido"
+          },
+          {
+            "title": "Accesibilidad",
+            "href": "/es/servicios",
+            "categoryLabel": "Accesibilidad"
+          }
+        ]
+      },
+      "nl": {
+        "heading": "Onze diensten",
+        "cards": [
+          {
+            "title": "Webontwerp",
+            "href": "/nl/diensten/webdesign",
+            "categoryLabel": "Webontwerp"
+          },
+          {
+            "title": "Ontwikkeling",
+            "href": "/nl/diensten",
+            "categoryLabel": "Ontwikkeling"
+          },
+          {
+            "title": "Webhosting",
+            "href": "/nl/diensten/beheerde-hosting",
+            "categoryLabel": "Webhosting"
+          },
+          {
+            "title": "Zoekmachineoptimalisatie",
+            "href": "/nl/diensten/lokale-seo",
+            "categoryLabel": "Zoekmachineoptimalisatie"
+          },
+          {
+            "title": "Inhoud",
+            "href": "/nl/diensten",
+            "categoryLabel": "Inhoud"
+          },
+          {
+            "title": "Toegankelijkheid",
+            "href": "/nl/diensten",
+            "categoryLabel": "Toegankelijkheid"
+          }
+        ]
+      },
+      "it": {
+        "heading": "I nostri servizi",
+        "cards": [
+          {
+            "title": "Progettazione web",
+            "href": "/it/servizi/web-design",
+            "categoryLabel": "Progettazione web"
+          },
+          {
+            "title": "Sviluppo",
+            "href": "/it/servizi",
+            "categoryLabel": "Sviluppo"
+          },
+          {
+            "title": "Hosting web",
+            "href": "/it/servizi/hosting-gestito",
+            "categoryLabel": "Hosting web"
+          },
+          {
+            "title": "Ottimizzazione per i motori di ricerca",
+            "href": "/it/servizi/seo-locale",
+            "categoryLabel": "Ottimizzazione per i motori di ricerca"
+          },
+          {
+            "title": "Contenuti",
+            "href": "/it/servizi",
+            "categoryLabel": "Contenuti"
+          },
+          {
+            "title": "Accessibilità",
+            "href": "/it/servizi",
+            "categoryLabel": "Accessibilità"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "text",
+    "translations": {
+      "en": {
+        "body": "## A table\n\nYou write tables straight into the text. Each column can be aligned left, centre or right.\n\n| Deliverable | Owner | Days |\n| :--- | :---: | ---: |\n| Concept | Editorial team | 2 |\n| Review | Agency | 1 |"
+      },
+      "de": {
+        "body": "## Eine Tabelle\n\nTabellen schreiben Sie direkt in den Text. Jede Spalte lässt sich links, mittig oder rechts ausrichten.\n\n| Ergebnis | Verantwortung | Tage |\n| :--- | :---: | ---: |\n| Konzept | Redaktion | 2 |\n| Prüfung | Agentur | 1 |"
+      },
+      "pl": {
+        "body": "## Tabela\n\nTabele wpisuje się bezpośrednio w tekście. Każdą kolumnę można wyrównać do lewej, do środka lub do prawej.\n\n| Rezultat | Odpowiedzialność | Dni |\n| :--- | :---: | ---: |\n| Koncepcja | Redakcja | 2 |\n| Ocena | Agencja | 1 |"
+      },
+      "fr": {
+        "body": "## Un tableau\n\nLes tableaux s’écrivent directement dans le texte. Chaque colonne s’aligne à gauche, au centre ou à droite.\n\n| Livrable | Responsable | Jours |\n| :--- | :---: | ---: |\n| Concept initial | Équipe éditoriale | 2 |\n| Relecture | Agence | 1 |"
+      },
+      "es": {
+        "body": "## Una tabla\n\nLas tablas se escriben directamente en el texto. Cada columna se alinea a la izquierda, al centro o a la derecha.\n\n| Entrega | Responsable | Días |\n| :--- | :---: | ---: |\n| Concepto | Equipo editorial | 2 |\n| Revisión | Agencia | 1 |"
+      },
+      "nl": {
+        "body": "## Een tabel\n\nTabellen schrijft u gewoon in de tekst. Elke kolom kunt u links, in het midden of rechts uitlijnen.\n\n| Resultaat | Verantwoordelijke | Dagen |\n| :--- | :---: | ---: |\n| Concept | Redactieteam | 2 |\n| Beoordeling | Bureau | 1 |"
+      },
+      "it": {
+        "body": "## Una tabella\n\nLe tabelle si scrivono direttamente nel testo. Ogni colonna si allinea a sinistra, al centro o a destra.\n\n| Consegna | Responsabile | Giorni |\n| :--- | :---: | ---: |\n| Concept | Redazione | 2 |\n| Revisione | Agenzia | 1 |"
+      }
+    }
+  },
+  {
+    "type": "text",
+    "translations": {
+      "en": {
+        "body": "## A video from another site\n\nThe video only loads once the visitor agrees. Until then, no request is sent to the provider."
+      },
+      "de": {
+        "body": "## Ein externes Video\n\nDas Video lädt erst, wenn jemand zustimmt. Vorher geht keine Anfrage an den Anbieter."
+      },
+      "pl": {
+        "body": "## Film z innego serwisu\n\nFilm wczytuje się dopiero po wyrażeniu zgody. Wcześniej do dostawcy nie trafia żadne zapytanie."
+      },
+      "fr": {
+        "body": "## Une vidéo externe\n\nLa vidéo ne se charge qu’avec l’accord du visiteur. Avant cela, aucune requête ne part vers le fournisseur."
+      },
+      "es": {
+        "body": "## Un vídeo externo\n\nEl vídeo solo se carga cuando el visitante da su consentimiento. Hasta entonces no se envía ninguna petición al proveedor."
+      },
+      "nl": {
+        "body": "## Een externe video\n\nDe video laadt pas als iemand akkoord gaat. Tot dat moment gaat er geen verzoek naar de aanbieder."
+      },
+      "it": {
+        "body": "## Un video esterno\n\nIl video si carica solo dopo il consenso. Prima di allora non parte alcuna richiesta verso il fornitore."
+      }
+    }
+  },
+  {
+    "type": "embed",
+    "shared": {
+      "url": "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ",
+      "variant": "wide"
+    },
+    "translations": {
+      "en": {
+        "title": "Big Buck Bunny: sample video",
+        "caption": "Example of an external video. Playback requires your consent."
+      },
+      "de": {
+        "title": "Big Buck Bunny: Beispielvideo",
+        "caption": "Beispiel für ein externes Video. Die Wiedergabe erfordert Ihre Einwilligung."
+      },
+      "pl": {
+        "title": "Big Buck Bunny: przykładowy film",
+        "caption": "Przykład zewnętrznego filmu. Odtwarzanie wymaga Państwa zgody."
+      },
+      "fr": {
+        "title": "Big Buck Bunny : vidéo d’exemple",
+        "caption": "Exemple de vidéo externe. La lecture nécessite votre consentement."
+      },
+      "es": {
+        "title": "Big Buck Bunny: vídeo de ejemplo",
+        "caption": "Ejemplo de vídeo externo. La reproducción requiere su consentimiento."
+      },
+      "nl": {
+        "title": "Big Buck Bunny: voorbeeldvideo",
+        "caption": "Voorbeeld van een externe video. Afspelen vereist uw toestemming."
+      },
+      "it": {
+        "title": "Big Buck Bunny: video di esempio",
+        "caption": "Esempio di video esterno. La riproduzione richiede il Suo consenso."
+      }
+    }
+  },
+  {
+    "type": "text",
+    "translations": {
+      "en": {
+        "body": "## Where to go from here\n\nUnder “Build-outs”, the style guide shows what a build-out can change. It opens for signed-in staff only.\n\nQuestions about your own block? Use our [contact form](/en/contact)."
+      },
+      "de": {
+        "body": "## Wie es weitergeht\n\nWas ein Build-out verändern kann, zeigt der Styleguide unter „Build-outs“. Er ist nur für angemeldete Teammitglieder zu sehen.\n\nFragen zu einem eigenen Baustein? Schreiben Sie uns über das [Kontaktformular](/de/kontakt)."
+      },
+      "pl": {
+        "body": "## Co dalej\n\nCo może zmienić build-out, pokazuje przewodnik stylu w części „Build-outy”. Jest dostępny tylko dla zalogowanych członków zespołu.\n\nMają Państwo pytania o własny blok? Zapraszamy do [formularza kontaktowego](/pl/kontakt)."
+      },
+      "fr": {
+        "body": "## Pour aller plus loin\n\nLe guide de style montre, sous « Build-outs », ce qu’un build-out peut changer. Il ne s’ouvre qu’aux membres de l’équipe connectés.\n\nUne question sur votre propre bloc ? Passez par le [formulaire de contact](/fr/contact)."
+      },
+      "es": {
+        "body": "## Cómo seguir\n\nLa guía de estilo enseña en «Build-outs» qué puede cambiar un build-out. Solo se abre para el equipo con sesión iniciada.\n\n¿Tiene preguntas sobre un bloque propio? Use nuestro [formulario de contacto](/es/contacto)."
+      },
+      "nl": {
+        "body": "## Verder kijken\n\nWat een build-out kan veranderen, staat in de stijlgids onder ‘Build-outs’. Die is alleen te openen door teamleden die zijn ingelogd.\n\nVragen over een eigen blok? Gebruik ons [contactformulier](/nl/contact)."
+      },
+      "it": {
+        "body": "## Per continuare\n\nLa guida di stile mostra alla voce «Build-out» che cosa può cambiare un build-out. Si apre solo per i membri del team che hanno effettuato l’accesso.\n\nDomande su un blocco Suo? Ci scriva dal [modulo di contatto](/it/contatti)."
+      }
+    }
+  }
+]

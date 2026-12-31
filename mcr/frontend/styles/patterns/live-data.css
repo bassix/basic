@@ -1,0 +1,282 @@
+/* patterns/live-data.css: freshness display, classification per view, log list and data tables (package 51).
+   Only semantic color roles from themes.css; status uses the existing badge variants. */
+
+.freshness {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-inset);
+}
+
+.freshness-summary {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.freshness-summary.failure-text {
+  color: var(--color-danger);
+}
+
+.freshness-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1 1 320px;
+}
+
+.source-chip {
+  font-size: 11px;
+}
+
+.freshness .button {
+  margin-left: auto;
+}
+
+.classification {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  font-size: 12px;
+}
+
+.classification.live {
+  border-color: var(--color-success-border);
+  background: var(--color-success-surface);
+}
+
+.classification.draft {
+  border-color: var(--color-warning-border);
+  background: var(--color-warning-surface);
+}
+
+.classification.mixed {
+  border-color: var(--color-border-strong);
+}
+
+.classification.simulation {
+  border-color: var(--color-info-border);
+  background: var(--color-info-surface);
+}
+
+.log-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-inset) var(--space-3);
+}
+
+.log-list {
+  margin: 0;
+  padding: 0 var(--space-inset) 21px;
+  list-style: none;
+}
+
+.log-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+  gap: 2px var(--space-3);
+  border-top: 1px solid var(--color-border);
+  padding: 10px 0;
+  font-size: 12px;
+}
+
+.log-entry .log-event,
+.log-entry .log-meta {
+  grid-column: 2;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.log-time {
+  color: var(--color-text-muted);
+}
+
+.live-table-scroll {
+  overflow-x: auto;
+  padding: 0 var(--space-inset) 21px;
+}
+
+.live-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.live-table th,
+.live-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.live-table :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.live-table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+/* Column kinds of record tables (labelRecords): short values keep their width, long text wraps in the wide column. */
+.live-table .col-num,
+.live-table .col-count,
+.live-table .col-time {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.live-table .col-state {
+  min-width: 11ch;
+}
+
+.live-table .col-text {
+  min-width: 12ch;
+}
+
+.live-table .col-mono {
+  min-width: 14ch;
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.live-table .col-wide {
+  min-width: 28ch;
+  width: 40%;
+}
+
+.live-table .col-chips {
+  min-width: 18ch;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip-list .badge {
+  overflow-wrap: anywhere;
+}
+
+/* Below 900 px every row of a record table becomes a card: label in front, value after it, nothing scrolls sideways. */
+@media (max-width: 900px) {
+  .live-table.records,
+  .live-table.records tbody,
+  .live-table.records tr,
+  .live-table.records td {
+    display: block;
+    width: auto;
+    min-width: 0;
+  }
+
+  .live-table.records .records-head {
+    display: none;
+  }
+
+  .live-table.records tr {
+    margin-bottom: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .live-table.records td {
+    display: grid;
+    grid-template-columns: minmax(7rem, 35%) minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: 4px 0;
+    border-bottom: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .live-table.records td::before {
+    content: attr(data-label);
+    color: var(--color-text-muted);
+  }
+
+  .live-table.records td[colspan] {
+    display: block;
+  }
+
+  .live-table.records td[colspan]::before {
+    content: none;
+  }
+}
+
+.live-table th {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.stats-output {
+  margin: 0 var(--space-inset) 21px;
+  max-height: 320px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: pre;
+}
+
+@media (max-width: 650px) {
+  .log-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .log-entry .log-event,
+  .log-entry .log-meta {
+    grid-column: 1;
+  }
+
+  .freshness .button {
+    margin-left: 0;
+  }
+}
+
+/* Blockers and notices of the overview (K-43). */
+.notice-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0 var(--space-inset) 21px;
+  list-style: none;
+}
+
+.live-table a {
+  color: var(--color-accent);
+}
+
+/* Usage cells and notes below tables (issue #46). */
+.warning-text {
+  color: var(--color-warning);
+}
+
+.usage-cell {
+  display: grid;
+  gap: 2px;
+}
+
+.usage-cell small,
+.live-table small {
+  font-size: 10px;
+}
+
+.table-note {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}

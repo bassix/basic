@@ -1,0 +1,10 @@
+/* Shared and project Playwright types for typecheck:e2e and typed ESLint, separate from Angular builds. */
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["@playwright/test"]
+  },
+  "include": ["**/*.ts", "../libs/project/e2e/**/*.ts"]
+}

@@ -1,0 +1,16 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Państwa konto w {{ branding.siteName }} jest ponownie aktywne. Mogą Państwo logować się jak
+    dotąd, swoim adresem e-mail i hasłem.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Zaloguj się'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Jeśli nie pamiętają Państwo hasła, proszę poprosić o nowe na stronie logowania. Jeśli nie chcą
+    Państwo korzystać z konta, nie trzeba nic robić.
+  {%- endblock -%}
+  {%- endembed %}
+{% endblock %}

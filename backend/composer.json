@@ -1,0 +1,216 @@
+{
+    "type": "project",
+    "license": "MIT",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.5",
+        "ext-ctype": "*",
+        "ext-iconv": "*",
+        "api-platform/doctrine-orm": "4.4.*",
+        "api-platform/symfony": "4.4.*",
+        "ddeboer/imap": "1.23.0",
+        "doctrine/doctrine-bundle": "^3.3.4",
+        "doctrine/doctrine-migrations-bundle": "^4.0",
+        "doctrine/orm": "^3.7.6",
+        "league/commonmark": "^2.12.1",
+        "nelmio/cors-bundle": "^2.6",
+        "symfony/console": "8.1.*",
+        "symfony/doctrine-messenger": "8.1.*",
+        "symfony/dotenv": "8.1.*",
+        "symfony/flex": "^2",
+        "symfony/framework-bundle": "8.1.*",
+        "symfony/html-sanitizer": "8.1.*",
+        "symfony/http-client": "8.1.*",
+        "symfony/lock": "8.1.*",
+        "symfony/mailer": "8.1.*",
+        "symfony/messenger": "8.1.*",
+        "symfony/monolog-bundle": "^4.1",
+        "symfony/property-access": "8.1.*",
+        "symfony/property-info": "8.1.*",
+        "symfony/rate-limiter": "8.1.*",
+        "symfony/runtime": "8.1.*",
+        "symfony/scheduler": "8.1.*",
+        "symfony/security-bundle": "8.1.*",
+        "symfony/serializer": "8.1.*",
+        "symfony/twig-bundle": "8.1.*",
+        "symfony/uid": "8.1.*",
+        "symfony/validator": "8.1.*",
+        "symfony/yaml": "8.1.*"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true,
+            "symfony/flex": true,
+            "symfony/runtime": true,
+            "phpstan/extension-installer": true
+        },
+        "audit": {
+            "ignore-abandoned": {
+                "doctrine/common": "Abandoned upstream, no replacement; required by api-platform/doctrine-common ^3.2.2, no advisory (#2170)"
+            }
+        },
+        "bump-after-update": true,
+        "sort-packages": true
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
+        }
+    },
+    "replace": {
+        "symfony/polyfill-ctype": "*",
+        "symfony/polyfill-iconv": "*",
+        "symfony/polyfill-php72": "*",
+        "symfony/polyfill-php73": "*",
+        "symfony/polyfill-php74": "*",
+        "symfony/polyfill-php80": "*",
+        "symfony/polyfill-php81": "*",
+        "symfony/polyfill-php82": "*",
+        "symfony/polyfill-php83": "*",
+        "symfony/polyfill-php84": "*"
+    },
+    "scripts": {
+        "auto-scripts": {
+            "cache:clear": "symfony-cmd",
+            "assets:install %PUBLIC_DIR%": "symfony-cmd"
+        },
+        "post-install-cmd": [
+            "@auto-scripts"
+        ],
+        "post-update-cmd": [
+            "@auto-scripts"
+        ],
+        "lint": [
+            "@php ../bin/check/breaking-migrations.php",
+            "@cs:check",
+            "@analyse",
+            "@deptrac",
+            "@php bin/console lint:yaml config --parse-tags",
+            "@php bin/console lint:twig templates",
+            "@php bin/console lint:container",
+            "@php bin/console doctrine:schema:validate --skip-sync",
+            "@rector:check"
+        ],
+        "test": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php ../bin/backend-test-suites.php"
+        ],
+        "test:parallel": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php vendor/bin/paratest --max-batch-size=40 --exclude-group serial"
+        ],
+        "test:serial": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php vendor/bin/phpunit --group serial"
+        ],
+        "test:critical": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php ../bin/backend-test-suites.php --group critical"
+        ],
+        "test:critical:parallel": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php vendor/bin/paratest --max-batch-size=40 --group critical --exclude-group serial"
+        ],
+        "test:modules": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php ../bin/backend-test-suites.php --exclude-group critical"
+        ],
+        "test:modules:parallel": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php vendor/bin/paratest --max-batch-size=40 --exclude-group critical --exclude-group serial"
+        ],
+        "test:modules:serial": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php vendor/bin/phpunit --group serial --exclude-group critical"
+        ],
+        "test:compat": [
+            "Composer\\Config::disableProcessTimeout",
+            "@putenv TEST_REQUIRE_SERVER_DATABASE=1",
+            "@php ../bin/backend-test-suites.php --testsuite Integration,Functional"
+        ],
+        "test:compat:parallel": [
+            "Composer\\Config::disableProcessTimeout",
+            "@putenv TEST_REQUIRE_SERVER_DATABASE=1",
+            "@php vendor/bin/paratest --max-batch-size=40 --testsuite Integration,Functional --exclude-group serial"
+        ],
+        "test:compat:serial": [
+            "Composer\\Config::disableProcessTimeout",
+            "@putenv TEST_REQUIRE_SERVER_DATABASE=1",
+            "@php vendor/bin/phpunit --testsuite Integration,Functional --group serial"
+        ],
+        "test:performance": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php tests/Performance/run-publication.php"
+        ],
+        "fix": [
+            "@cs:fix",
+            "@php vendor/bin/rector process"
+        ],
+        "analyse": [
+            "@putenv APP_DEBUG=1",
+            "@php bin/console cache:warmup --env=test",
+            "@php vendor/bin/phpstan analyse --memory-limit=1G"
+        ],
+        "cs:check": "@php vendor/bin/php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "@php vendor/bin/php-cs-fixer fix",
+        "rector:check": "@php vendor/bin/rector process --dry-run",
+        "check": [
+            "@lint",
+            "@test"
+        ],
+        "deptrac": "@php vendor/bin/deptrac analyse --no-progress"
+    },
+    "conflict": {
+        "symfony/http-foundation": "<8.1.15",
+        "symfony/symfony": "*"
+    },
+    "extra": {
+        "symfony": {
+            "allow-contrib": "true",
+            "require": "8.1.*",
+            "docker": "false"
+        }
+    },
+    "require-dev": {
+        "brianium/paratest": "^7.27",
+        "dama/doctrine-test-bundle": "^8.7",
+        "deptrac/deptrac": "^4.7",
+        "friendsofphp/php-cs-fixer": "^3",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.3.5",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-doctrine": "^2.0.29",
+        "phpstan/phpstan-strict-rules": "^2.1.1",
+        "phpstan/phpstan-symfony": "^2.1.1",
+        "phpunit/phpunit": "^13.4.6",
+        "rector/rector": "^2.8.4",
+        "symfony/browser-kit": "8.1.*",
+        "symfony/css-selector": "8.1.*",
+        "zenstruck/foundry": "^2.14"
+    },
+    "name": "bassix/basic-backend",
+    "description": "basic backend: Symfony 8.1 JSON API with API Platform",
+    "scripts-descriptions": {
+        "lint": "Check that breaking migrations are declared, PHP style, PHPStan level 8, Deptrac layers, YAML, container, Doctrine mapping and Rector without changing files",
+        "analyse": "Warm the test container and run PHPStan level 8 with strict, Doctrine, Symfony and deprecation rules",
+        "deptrac": "Check the Core/Project and context layer rules with Deptrac without changing files",
+        "cs:check": "Check the configured PHP-CS-Fixer rules without changing files; show diffs",
+        "cs:fix": "Apply the configured PHP-CS-Fixer rules",
+        "rector:check": "Check PHP 8.5, dead code, code quality and type declarations with Rector without changing files",
+        "fix": "Apply PHP-CS-Fixer and Rector changes",
+        "test": "Run every configured PHPUnit suite (starter and Project) sequentially in separate processes on SQLite; run all suites and fail at the end",
+        "test:parallel": "Run every test outside the group serial in parallel worker processes with ParaTest, one SQLite database per worker (tests/bootstrap.php); pass -p <workers>; run composer test:serial after it",
+        "test:serial": "Run the group serial (tests that start PHP processes or race on locks) in one process; the second half of the parallel full run",
+        "test:critical": "Run the PHPUnit group critical, one process per suite (security, contact and mail, publication, data safety, public contracts, unit tests; see docs/ci.md); the tier of a pull request to develop",
+        "test:modules": "Run the tests outside the group critical, one process per suite; pass --filter with the namespaces of the changed modules (bin/check/backend-test.sh does)",
+        "test:compat": "Run Integration then Functional in separate processes against a server database, failing after both run (DB=mariadb or postgres plus DATABASE_URL from the environment; refuses SQLite); needs a running server and is not part of check",
+        "check": "Run lint then test using the same stackable Composer scripts",
+        "test:performance": "Assert the unchanged publication read time/query budgets under controlled conditions, isolated per engine"
+    }
+}

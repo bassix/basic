@@ -1,0 +1,53 @@
+@switch (kind) {
+  @case ('confirm') {
+    <bx-page-head
+      leadRole="status"
+      [tone]="head.tone ?? 'default'"
+      [align]="head.align ?? 'column'"
+      [heading]="'newsletter.confirm.title' | transloco"
+      [lead]="
+        outcome() === 'done'
+          ? ('newsletter.confirm.done' | transloco)
+          : outcome() === 'invalid'
+            ? ('newsletter.confirm.invalid' | transloco)
+            : outcome() === 'failed'
+              ? ('newsletter.error.failed' | transloco)
+              : ('newsletter.confirm.text' | transloco)
+      "
+    />
+    @if (outcome() === 'idle' || outcome() === 'sending' || outcome() === 'failed') {
+      <div class="actions">
+        <bx-button [loading]="busy()" [disabled]="busy()" (click)="act()">{{
+          'newsletter.confirm.button' | transloco
+        }}</bx-button>
+      </div>
+    }
+  }
+  @case ('unsubscribe') {
+    <bx-page-head
+      leadRole="status"
+      [tone]="head.tone ?? 'default'"
+      [align]="head.align ?? 'column'"
+      [heading]="'newsletter.unsubscribe.title' | transloco"
+      [lead]="
+        outcome() === 'done'
+          ? ('newsletter.unsubscribe.done' | transloco)
+          : outcome() === 'invalid'
+            ? ('newsletter.unsubscribe.invalid' | transloco)
+            : outcome() === 'failed'
+              ? ('newsletter.error.failed' | transloco)
+              : ('newsletter.unsubscribe.text' | transloco)
+      "
+    />
+    @if (outcome() === 'idle' || outcome() === 'sending' || outcome() === 'failed') {
+      <div class="actions">
+        <bx-button [loading]="busy()" [disabled]="busy()" (click)="act()">{{
+          'newsletter.unsubscribe.button' | transloco
+        }}</bx-button>
+      </div>
+    }
+  }
+}
+<div class="actions">
+  <a class="link" [routerLink]="['/', locale()]">{{ 'newsletter.home' | transloco }}</a>
+</div>

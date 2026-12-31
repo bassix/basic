@@ -1,0 +1,189 @@
+<footer>
+  <bx-page-frame>
+    <div
+      class="main"
+      [attr.data-surface]="options.surface === 'band-dark' ? 'band-dark' : null"
+      [class.row-columns]="options.columns === 'row'"
+      [class.brand-in-row]="brandRow"
+    >
+      @if (brandRow) {
+        <div class="brand-grid">
+          <ng-container [ngTemplateOutlet]="brand" />
+          <div class="columns-region"><ng-container [ngTemplateOutlet]="cols" /></div>
+        </div>
+      } @else {
+        <ng-container [ngTemplateOutlet]="brand" />
+        <ng-container [ngTemplateOutlet]="cols" />
+      }
+      @if ((claimKey || claimComponent) && claimAfterColumns()) {
+        <div class="brand-row"><ng-container [ngTemplateOutlet]="claim" /></div>
+      }
+      @if (!darkBar) {
+        <ng-container [ngTemplateOutlet]="base" />
+      }
+    </div>
+  </bx-page-frame>
+  @if (darkBar) {
+    <div class="bar-band" [attr.data-surface]="bandDark ? 'band-dark' : null">
+      <bx-page-frame><ng-container [ngTemplateOutlet]="base" /></bx-page-frame>
+    </div>
+  }
+</footer>
+
+<ng-template #base>
+  <div class="base">
+    <div class="credits">
+      <p class="copyright">{{ 'shell.copyright' | transloco: { year: year, name: siteName() } }}</p>
+      @if (bottomKey) {
+        <p class="bottom">{{ bottomKey | transloco }}</p>
+      } @else if (bottomComponent) {
+        <div class="bottom"><ng-container [ngComponentOutlet]="bottomComponent" /></div>
+      }
+      @if (developer(); as credit) {
+        <bx-developer-credit [developer]="credit" [bar]="options.bar ?? 'default'" />
+      }
+    </div>
+    @if (showAppearance || (multilingual && !brandLanguages) || consent.eligible()) {
+      <div class="settings">
+        @if (consent.eligible()) {
+          <bx-button variant="secondary" (click)="consent.open()">{{
+            'consent.settings' | transloco
+          }}</bx-button>
+        }
+        @if (showAppearance) {
+          <bx-appearance-menu align="start" placement="above" />
+        }
+        @if (multilingual && !brandLanguages) {
+          <ng-container [ngTemplateOutlet]="languages" />
+        }
+      </div>
+    }
+  </div>
+</ng-template>
+
+<ng-template #languages>
+  @if (inlineLanguages) {
+    <bx-language-switch
+      inline
+      [class.brand-languages]="brandLanguages"
+      [inverse]="!brandLanguages && darkBar && !bandDark"
+      [bandDark]="languageBandDark"
+      [active]="locale()"
+      [order]="languageOrder"
+      [label]="'shell.footerLanguage' | transloco"
+    />
+  } @else {
+    <bx-language-switch
+      plain
+      [class.brand-languages]="brandLanguages"
+      [inverse]="!brandLanguages && darkBar && !bandDark"
+      [bandDark]="languageBandDark"
+      [active]="locale()"
+      [order]="languageOrder"
+      [label]="'shell.footerLanguage' | transloco"
+    />
+  }
+</ng-template>
+
+<ng-template #brand>
+  @if (options.logo || ((claimKey || claimComponent) && !claimAfterColumns()) || brandLanguages) {
+    <div
+      class="brand-row"
+      [class.claim-end]="options.claimAlign === 'end'"
+      [class.with-languages]="brandLanguages"
+    >
+      @if (options.logo; as logo) {
+        <bx-logo
+          [variant]="logo"
+          [compact]="localeLogo() ? null : (options.logoCompact ?? null)"
+          [override]="localeLogo()"
+          [label]="siteName()"
+        />
+      }
+      @if (!claimAfterColumns()) {
+        <ng-container [ngTemplateOutlet]="claim" />
+      }
+      @if (brandLanguages) {
+        <ng-container [ngTemplateOutlet]="languages" />
+      }
+    </div>
+  }
+</ng-template>
+<ng-template #claim>
+  @if (claimKey) {
+    <p class="claim">{{ claimKey | transloco }}</p>
+  } @else if (claimComponent) {
+    <div class="claim"><ng-container [ngComponentOutlet]="claimComponent" /></div>
+  }
+</ng-template>
+<ng-template #cols>
+  @if (navigationItems().length && !navigationRow) {
+    <bx-navigation
+      orientation="side"
+      [label]="'shell.footerNav' | transloco"
+      [submenuLabel]="'shell.navSubmenu' | transloco"
+      [items]="navigationItems()"
+    />
+  }
+  @if (navigationItems().length && navigationRow) {
+    <bx-navigation
+      orientation="top"
+      [label]="'shell.footerNav' | transloco"
+      [submenuLabel]="'shell.navSubmenu' | transloco"
+      [items]="navigationItems()"
+    />
+  }
+  <bx-operator-block
+    columns
+    [row]="options.columns === 'row'"
+    [contactLabels]="options.contactLabels ?? 'text'"
+    [compact]="options.density === 'compact'"
+    [positions]="positions()"
+    [hiddenColumns]="hidden"
+    [quick]="quick"
+    [legal]="legalColumn"
+    [brandRow]="brandRow"
+    [muted]="options.linkStyle === 'muted'"
+  />
+  <ng-template #quick>
+    @if (quickLinks().length > 0 && !hidden.includes('quick')) {
+      <section class="legal-column quick-column" [attr.data-pos]="positions()?.quick ?? null">
+        <h2>{{ 'shell.quickLinksTitle' | transloco }}</h2>
+        <nav [attr.aria-label]="'shell.quickLinksTitle' | transloco">
+          <ul class="legal-links" role="list">
+            @for (link of quickLinks(); track link.href) {
+              <li>
+                <a
+                  class="legal-link"
+                  [routerLink]="link.href"
+                  [attr.aria-current]="link.current ? 'page' : null"
+                  >{{ link.label }}</a
+                >
+              </li>
+            }
+          </ul>
+        </nav>
+      </section>
+    }</ng-template
+  ><ng-template #legalColumn>
+    @if (legal().length > 0) {
+      <section class="legal-column" [attr.data-pos]="positions()?.legal ?? null">
+        <h2>{{ 'shell.legalTitle' | transloco }}</h2>
+        <nav [attr.aria-label]="'shell.legalTitle' | transloco">
+          <ul class="legal-links" role="list">
+            @for (link of legal(); track link.href) {
+              <li>
+                <a
+                  class="legal-link"
+                  [routerLink]="link.href"
+                  [attr.aria-current]="link.current ? 'page' : null"
+                  >{{ link.label }}</a
+                >
+              </li>
+            }
+          </ul>
+        </nav>
+      </section>
+    }
+  </ng-template>
+</ng-template>

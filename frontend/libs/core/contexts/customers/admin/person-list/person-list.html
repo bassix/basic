@@ -1,0 +1,257 @@
+<div *bxAdminPageActions class="page-actions">
+  @if (customerModel.accounts() && modules.active('customers')) {
+    <a routerLink="/customers/registrations">{{ 'admin.registrations.title' | transloco }}</a>
+  }
+  @if (area() && customerModel.pages() && session.can('customers.invite')) {
+    <bx-button variant="secondary" [disabled]="closed()" (click)="create(true)">{{
+      'admin.customers.invite.title' | transloco
+    }}</bx-button>
+  }
+  @if (session.can('customers.write')) {
+    <bx-button
+      [disabled]="!modules.active('customers')"
+      [describedBy]="!modules.active('customers') ? 'customer-module-off' : undefined"
+      (click)="create(false)"
+      >{{ 'admin.people.create.title' | transloco }}</bx-button
+    >
+  }
+</div>
+<bx-customer-module-notice id="customer-module-off" />
+@if (area() && customerModel.explainInvitations()) {
+  <bx-alert tone="info">{{ 'admin.people.noPages' | transloco }}</bx-alert>
+} @else if (area() && closed() && session.can('customers.invite')) {
+  <bx-alert tone="info">{{ 'admin.customers.invite.off' | transloco }}</bx-alert>
+}
+<bx-list-toolbar
+  [selected]="selection.selectedIds().length"
+  [actions]="bulkChoices()"
+  [busy]="!ready()"
+  [result]="result()"
+  [changedLabel]="changedLabel()"
+  (acted)="confirm($event)"
+  (cleared)="selection.clear()"
+>
+  <bx-action-bar>
+    <bx-list-filters [count]="activeFilters().length" (cleared)="clearFilters()">
+      <bx-form-field filter-search [label]="'admin.people.search' | transloco">
+        <bx-search-field
+          [label]="'admin.people.search' | transloco"
+          [value]="search()"
+          [maxlength]="200"
+          (valueChange)="search.set($event)"
+      /></bx-form-field>
+      <bx-form-field [label]="'admin.people.kind.label' | transloco"
+        ><bx-select
+          [options]="kinds()"
+          [value]="state().query.kind ?? ''"
+          (valueChange)="filter({ kind: $event })"
+      /></bx-form-field>
+      <bx-form-field [label]="'admin.users.field.locale' | transloco"
+        ><bx-select
+          [options]="languages()"
+          [value]="state().query.locale ?? ''"
+          (valueChange)="filter({ locale: $event })"
+      /></bx-form-field>
+      <bx-form-field [label]="'admin.users.sort.label' | transloco"
+        ><bx-select
+          [options]="sorts()"
+          [value]="state().query.sort ?? 'created'"
+          (valueChange)="filter({ sort: $event })"
+      /></bx-form-field>
+      <bx-form-field [label]="'admin.users.sort.direction' | transloco"
+        ><bx-select
+          [options]="directions()"
+          [value]="state().query.direction ?? 'asc'"
+          (valueChange)="filter({ direction: $event })"
+      /></bx-form-field>
+    </bx-list-filters>
+    @if (page.hasValue()) {
+      <p bar-status aria-live="polite">
+        {{ matching() | transloco: { count: page.value().total } }}
+      </p>
+    }
+  </bx-action-bar>
+</bx-list-toolbar>
+<bx-active-filters
+  [filters]="activeFilters()"
+  (removed)="clearFilter($event)"
+  (cleared)="clearFilters()"
+/>
+<bx-tabs
+  [label]="'admin.customers.title' | transloco"
+  [selected]="viewIndex()"
+  (selectedChange)="filter({ view: tabs()[$event]?.view ?? 'all' })"
+>
+  @for (tab of tabs(); track tab.view) {
+    <bx-tab [label]="tab.label">
+      @if (tab.view === state().view) {
+        <ng-container [ngTemplateOutlet]="workspace" />
+      }
+    </bx-tab>
+  }
+</bx-tabs>
+<ng-template #workspace>
+  <bx-list-rows [of]="page" [lines]="6">
+    @if (page.error()) {
+      <bx-error-state [problem]="problem()" [level]="2"
+        ><bx-button actions variant="secondary" (click)="page.reload()">{{
+          'admin.users.retry' | transloco
+        }}</bx-button></bx-error-state
+      >
+    } @else if (page.hasValue() && people().length === 0) {
+      <bx-empty-state icon="group" [level]="2" [heading]="emptyHeading() | transloco">
+        @if (state().view === 'all' && !filtered()) {
+          <p>{{ 'admin.people.emptyHint' | transloco }}</p>
+        }
+        @if (filtered()) {
+          <bx-button actions variant="secondary" (click)="clearFilters()">{{
+            'admin.users.reset' | transloco
+          }}</bx-button>
+        } @else if (addable()) {
+          <bx-button
+            actions
+            variant="secondary"
+            [disabled]="!modules.active('customers')"
+            [describedBy]="!modules.active('customers') ? 'customer-module-off' : undefined"
+            (click)="create(false)"
+            >{{ 'admin.people.create.title' | transloco }}</bx-button
+          >
+        }
+      </bx-empty-state>
+    } @else if (page.hasValue()) {
+      <bx-table
+        [caption]="'admin.customers.title' | transloco"
+        [columns]="columns()"
+        [rows]="rows()"
+        [cards]="true"
+        cardBreakpoint="lg"
+        [cardSort]="false"
+        [linkQueryParams]="detailParams()"
+        [serverSort]="sort()"
+        (sortChange)="changeSort($event)"
+        [selectable]="bulkActions().length > 0 || selection.selectedIds().length > 0"
+        [selectionDisabled]="!ready()"
+        [selectedIds]="selection.selectedIds()"
+        (selectedIdsChange)="selection.select($event)"
+        [cellTemplates]="{
+          customer: identity,
+          status: status,
+          contact: contact,
+          actions: actionsCell,
+        }"
+      />
+    }
+  </bx-list-rows>
+  <bx-pagination
+    [label]="'admin.customers.title' | transloco"
+    [page]="state().query.page"
+    [pages]="page.hasValue() ? page.value().pages : 1"
+    [size]="state().query.size"
+    [sizeChoices]="sizes"
+    [total]="page.hasValue() ? page.value().total : null"
+    [state]="page.state()"
+    (paginationChange)="navigate({ page: $event.page, size: $event.size })"
+  />
+</ng-template>
+<ng-template #identity let-row>
+  @let customer = person(row);
+  <span class="customer-identity">
+    <a
+      [routerLink]="[customer.owner === 'legacy' ? '/customers/legacy' : '/customers', customer.id]"
+      [queryParams]="customer.owner === 'legacy' ? state().params : detailParams()"
+      >{{ name(customer) }}</a
+    >
+    @if (row['number']) {
+      <span class="secondary"
+        >{{ 'admin.people.number.label' | transloco }} {{ row['number'] }}</span
+      >
+    }
+    @if (customer.owner === 'legacy') {
+      <span
+        >{{
+          (customerModel.accounts() ? 'admin.people.legacy' : 'admin.people.existingCustomer')
+            | transloco
+        }}
+        @if (!customerModel.accounts()) {
+          · {{ stateLabel(customer) | transloco }}
+        }
+      </span>
+    }
+    @if (second(customer); as line) {
+      <span class="address">{{ line }}</span>
+    }
+  </span>
+</ng-template>
+<ng-template #contact let-row>
+  <span class="contact">{{ row['contact'] }}</span>
+</ng-template>
+<ng-template #status let-row>
+  @let customer = person(row);
+  <bx-badge [tone]="tones[stateOf(customer)]">{{ stateLabel(customer) | transloco }}</bx-badge>
+  @if (customer.owner !== 'legacy' && invitation(customer); as state) {
+    <span class="invitation-fact">{{
+      'admin.customers.invitationDelivery.' + state | transloco
+    }}</span>
+  }
+  <span class="secondary">
+    {{ 'admin.users.sort.lastLogin' | transloco }}
+    @if ((customer.accountHolder ?? customer.mainPerson)?.lastLoginAt; as date) {
+      {{ date | bxDate }}
+    } @else {
+      {{ 'admin.users.never' | transloco }}
+    }
+  </span>
+</ng-template>
+<ng-template #actionsCell let-row>
+  @let customer = person(row);
+  @if (actions(customer).length) {
+    <bx-menu-button
+      icon="more_vert"
+      [label]="'admin.customers.actions' | transloco"
+      placement="auto"
+      align="end"
+    >
+      @for (action of actions(customer); track action) {
+        <button
+          type="button"
+          role="menuitem"
+          tabindex="-1"
+          [disabled]="!ready() || disabled(action)"
+          [attr.aria-describedby]="disabled(action) ? 'customer-module-off' : null"
+          (click)="offer(action, customer)"
+        >
+          @if (action === 'reactivate' && customer.kind === 'company') {
+            {{ 'admin.people.reactivate.button' | transloco: { name: holder(customer) } }}
+          } @else {
+            {{ actionLabel(action) | transloco }}
+          }
+        </button>
+      }
+    </bx-menu-button>
+  }
+</ng-template>
+<bx-person-create
+  [accounts]="customerModel.accounts()"
+  [(open)]="creating"
+  [invite]="invites()"
+  (created)="created($event)"
+/>
+@if (invitee(); as person) {
+  <bx-person-invite
+    [(open)]="inviting"
+    [person]="person"
+    (invited)="invited()"
+    (reloaded)="invited()"
+  />
+}
+@if (operation(); as operation) {
+  <bx-person-operations
+    [accounts]="customerModel.accounts()"
+    [(open)]="confirming"
+    [action]="operation.action"
+    [people]="operation.people"
+    [bulk]="operation.bulk"
+    (changed)="changed($event.result)"
+    (reloaded)="reload()"
+  />
+}

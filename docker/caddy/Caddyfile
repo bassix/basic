@@ -1,0 +1,161 @@
+# What no log of Caddy may hold. Error logs (for example a request while nginx restarts) print the request URI: drop the query, it can carry
+# the signature of a form token, and name a newsletter link page without its token, which is a path segment (R-95-37, the
+# same as the nginx log map). An address with an escape is cut off there, because the escape can hide such a page. There is no access log.
+(private_log) {
+	format filter {
+		# The entry message is encoded separately from structured fields.
+		wrap json {
+			message_key ""
+		}
+		fields {
+			# Headers can repeat the peer or carry an entire forwarding chain.
+			request>headers delete
+			request>remote_ip delete
+			request>client_ip delete
+			remote_ip delete
+			client_ip delete
+			remote_addr delete
+			# Transport errors can include both ends of a TCP connection.
+			error delete
+			msg delete
+			# The error page failed itself: then the first error comes under this name.
+			first_error>msg delete
+			request>uri regexp "^(/(?:[^?%]*?/)?newsletter[/.]+(?:confirm|unsubscribe|preferences)[/.]+).*|([?%]).*" "${1}${2}redacted"
+		}
+	}
+}
+
+{
+	admin off
+	auto_https disable_redirects
+	skip_install_trust
+	# IP clients can omit SNI; select the matching IP certificate.
+	default_sni {$CADDY_DEFAULT_SNI:127.0.0.1}
+	persist_config off
+	# Only TCP is published; avoid advertising an unreachable HTTP/3 port.
+	servers {
+		protocols h1 h2
+		# Outer TLS proxies whose X-Forwarded-For Caddy believes (CADDY_TRUSTED_PROXIES, space-separated CIDRs; empty = none,
+		# the visitor is the connection peer). Strict: the right-most address no listed proxy owns is the client, so a prefix the
+		# visitor sent cannot pick the address.
+		trusted_proxies static {$CADDY_TRUSTED_PROXIES}
+		trusted_proxies_strict
+	}
+	log {
+		exclude http.log.error
+		import private_log
+	}
+	# A request that nginx did not answer. Caddy writes it with the level DEBUG as soon as a page of handle_errors has answered it, so the
+	# logger above, which starts at INFO, would never show it. Only this one name gets the lower level: other DEBUG entries hold more.
+	log unanswered {
+		level DEBUG
+		include http.log.error
+		import private_log
+	}
+}
+
+# The answer while the site cannot serve (#2095): containers are being replaced, or a deployment has set the maintenance mark. Status 503
+# with Retry-After tells search engines and caches that this is temporary. The page needs no other file and follows the
+# light or dark setting of the browser; it stands in English and German, because no part of the site can be asked for its languages. A request to
+# the API gets the same as problem JSON, because no person reads it.
+(unavailable) {
+	@api path /api /api/*
+	@page not path /api /api/*
+	header {
+		Retry-After 30
+		Cache-Control "no-store"
+		X-Content-Type-Options nosniff
+	}
+	header @api Content-Type "application/problem+json"
+	header @page {
+		Content-Type "text/html; charset=utf-8"
+		Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'"
+	}
+	respond @api `{"type":"about:blank","title":"Service Unavailable","status":503,"code":"maintenance","detail":"This website is being updated. Please try again in a moment."}` 503
+	respond @page <<HTML
+		<!doctype html>
+		<html lang="en">
+		<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta http-equiv="refresh" content="30">
+		<title>Back in a moment · Gleich wieder da</title>
+		<style>:root { color-scheme: light dark; font: 1.125rem/1.6 system-ui, sans-serif } body { max-width: 34rem; margin: 20vh auto 0; padding: 0 1.5rem } h1, h2 { font-size: 1.5rem; line-height: 1.3 } section + section { margin-top: 3rem }</style>
+		</head>
+		<body>
+		<main>
+		<section>
+		<h1>Back in a moment</h1>
+		<p>This website is being updated. The page reloads by itself.</p>
+		</section>
+		<section lang="de">
+		<h2>Gleich wieder da</h2>
+		<p>Diese Website wird gerade aktualisiert. Die Seite lädt von selbst neu.</p>
+		</section>
+		</main>
+		</body>
+		</html>
+		HTML 503
+}
+
+{$CADDY_SITE_ADDRESS:localhost:8443, 127.0.0.1:8443} {
+	tls internal
+	# ROBOTS_NOINDEX=1 (derived in bin/_docker.sh: dev and staging, never production): no search engine indexes this stack.
+	@noindex expression "{$ROBOTS_NOINDEX:0}" == "1"
+	header @noindex X-Robots-Tag "noindex, nofollow"
+	# Strict-Transport-Security has one source (R-94-02): HSTS_POLICY, derived like ROBOTS_NOINDEX (subdomains in production, off
+	# elsewhere). The copy of the application is removed below, so an answer never carries two values or one that the mode forbids.
+	@hsts_subdomains expression "{$HSTS_POLICY:off}" == "subdomains"
+	header @hsts_subdomains Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	@hsts_host expression "{$HSTS_POLICY:off}" == "host"
+	header @hsts_host Strict-Transport-Security "max-age=31536000"
+	# The way back: a browser that sees this forgets the policy it kept for a year.
+	@hsts_clear expression "{$HSTS_POLICY:off}" == "clear"
+	header @hsts_clear Strict-Transport-Security "max-age=0"
+	# Port of the visitor's URL (the SSR builds canonical and hreflang from it). Directly: the published CADDY_PORT. From a
+	# trusted outer proxy (CADDY_TRUSTED_PROXIES): the port it forwarded, else 443 (the proxy terminates TLS; 443 names no port).
+	# A client-sent X-Forwarded-Port never counts.
+	map {http.vars.trusted_proxy} {outer_port} {
+		true "{http.request.header.X-Forwarded-Port}"
+		default "{$CADDY_PORT}"
+	}
+	map {outer_port} {forwarded_port} {
+		"" 443
+		default "{outer_port}"
+	}
+	# The maintenance mark of bin/deploy-host.sh. It lives on the data volume, so it survives the replacement of this container. It stays until
+	# a release that fits the database has passed its check. Checks from inside the container pass: its own health check and the one of
+	# the deployment. No visitor arrives from 127.0.0.1 there.
+	@maintenance {
+		file {
+			root /data/maintenance
+			try_files /on
+		}
+		not remote_ip 127.0.0.1
+	}
+	handle @maintenance {
+		import unavailable
+	}
+	reverse_proxy nginx:8080 {
+		# nginx answers 502 while PHP or the SSR is being replaced. A 503 of the application passes unchanged. So does a 504: that is one slow
+		# request on a site that works, and a page that reloads itself would repeat it every 30 seconds.
+		@replaced status 502
+		handle_response @replaced {
+			import unavailable
+		}
+		# nginx runs on the same host, so a connection stands at once. If not, nginx is just being replaced, and the visitor gets the page and does
+		# not wait three seconds for it.
+		transport http {
+			dial_timeout 1s
+		}
+		header_up X-Forwarded-Port {forwarded_port}
+		# Exactly one address for nginx's 8080 listener (it ignores lists): the client Caddy resolved above.
+		header_up X-Forwarded-For {client_ip}
+		header_down -Strict-Transport-Security
+	}
+	# nginx itself cannot be reached.
+	handle_errors 502 503 {
+		import unavailable
+	}
+}

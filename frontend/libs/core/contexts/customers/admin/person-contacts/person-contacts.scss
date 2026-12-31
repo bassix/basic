@@ -1,0 +1,41 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  section {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  h2 {
+    @apply text-headline-5;
+  }
+
+  .head {
+    @apply flex flex-wrap items-center justify-between gap-3;
+  }
+
+  .buttons {
+    @apply flex flex-wrap justify-end gap-3;
+  }
+
+  .detail {
+    @apply flex min-w-0 flex-col wrap-anywhere;
+  }
+
+  .form {
+    @apply flex flex-col gap-4;
+  }
+
+  .refusal {
+    @apply flex flex-col items-start gap-3;
+  }
+
+  .refusal bx-alert {
+    @apply self-stretch;
+  }
+
+  .label {
+    @apply wrap-anywhere text-body-2 text-on-surface-variant;
+  }
+}

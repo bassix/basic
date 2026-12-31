@@ -1,0 +1,37 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .rows {
+    @apply flex flex-col gap-2;
+  }
+
+  ol.rows {
+    @apply list-decimal pl-6;
+  }
+
+  .row {
+    @apply flex items-center gap-3 rounded-md bg-surface-container-low px-4 py-3;
+  }
+
+  bx-icon {
+    @apply size-5 text-primary;
+  }
+
+  .main {
+    @apply flex min-w-0 flex-1 flex-col;
+  }
+
+  .title {
+    @apply text-body-1 text-on-surface;
+  }
+
+  .text {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .meta {
+    @apply shrink-0 text-body-2 text-on-surface-variant;
+  }
+}

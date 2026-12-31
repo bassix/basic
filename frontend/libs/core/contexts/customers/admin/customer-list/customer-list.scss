@@ -1,0 +1,29 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-4;
+
+  .page-actions {
+    @apply flex justify-end;
+  }
+
+  .address {
+    @apply block wrap-anywhere text-body-2 text-on-surface-variant;
+  }
+
+  .customer-identity {
+    @apply flex min-w-0 flex-col wrap-normal;
+  }
+
+  .status {
+    @apply flex flex-wrap items-baseline gap-x-2 gap-y-1;
+  }
+
+  .invitation-fact {
+    @apply basis-full;
+  }
+
+  a {
+    @apply wrap-anywhere text-primary underline;
+  }
+}

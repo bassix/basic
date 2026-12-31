@@ -1,0 +1,4 @@
+---
+{"title":"One useful question at the end of a draft","slug":"one-useful-question-at-the-end-of-a-draft","excerpt":"Our fictional team closes an editorial review with one question: what can a reader do or understand after this article that they could not do before?"}
+---
+Our fictional team closes an editorial review with one question: what can a reader do or understand after this article that they could not do before? A concrete answer usually improves the final paragraph. If the answer is vague, the draft may need a narrower subject rather than more words. We keep the question beside the publication checklist because it works for both a short announcement and a longer guide. It also makes a sensible stopping point: a complete, helpful article can be published without adding every related idea.

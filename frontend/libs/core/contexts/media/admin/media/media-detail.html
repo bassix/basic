@@ -1,0 +1,504 @@
+<section class="detail" [attr.aria-label]="kindText('media.details') | transloco">
+  @if (!embedded()) {
+    <div class="back">
+      <bx-button variant="secondary" (click)="close()">{{ 'media.back' | transloco }}</bx-button>
+    </div>
+  }
+  @if (embedded()) {
+    <h2>{{ kindText('media.details') | transloco }}</h2>
+  } @else {
+    <h2>{{ label() }}</h2>
+  }
+  @if (!embedded() && thumbnail(current()); as src) {
+    <img
+      [attr.width]="asset().width"
+      [attr.height]="asset().height"
+      sizes="auto, (min-width: 1024px) 40vw, 100vw"
+      [attr.srcset]="sourceSet(current())"
+      [src]="src"
+      loading="lazy"
+      [alt]="asset().alt[locale()] ?? ''"
+    />
+  }
+  <ul class="summary">
+    <li class="folder-path">
+      <bx-badge icon="folder"
+        ><span class="sr-only">{{ 'media.folder' | transloco }}: </span>
+        @for (crumb of asset().folderPath; track crumb.id; let last = $last) {
+          {{ crumb.name }}
+          @if (!last) {
+            /
+          }
+        } @empty {
+          {{ 'media.root' | transloco }}
+        }
+      </bx-badge>
+    </li>
+    @if (current().status !== 'ready') {
+      <li>
+        <bx-badge [tone]="stateTones[current().status]">{{
+          kindText('media.status.' + current().status) | transloco
+        }}</bx-badge>
+      </li>
+    }
+    <li>
+      <bx-badge
+        role="status"
+        [tone]="current().releaseState === 'public' ? 'success' : 'neutral'"
+        [icon]="current().releaseState === 'public' ? undefined : 'lock'"
+        >{{
+          kindText(
+            current().releaseState === 'public' ? 'media.publicPreview' : 'media.protectedPreview'
+          ) | transloco
+        }}</bx-badge
+      >
+    </li>
+    @if (current().key) {
+      <li>
+        <code class="asset-key">{{ current().key }}</code>
+      </li>
+    }
+  </ul>
+  <form (submit)="$event.preventDefault(); save()">
+    <bx-form-field [label]="'media.language' | transloco"
+      ><bx-select [options]="languages" [value]="language()" (valueChange)="lang($event)"
+    /></bx-form-field>
+    <bx-form-field [label]="'media.fieldTitle' | transloco"
+      ><bx-input [formField]="fields[language()].title"
+    /></bx-form-field>
+    @if (asset().kind === 'image') {
+      <bx-form-field [label]="'media.alt' | transloco" [hint]="'media.altHelp' | transloco"
+        ><bx-input [formField]="fields[language()].alt"
+      /></bx-form-field>
+      @if (altSuggestion(); as text) {
+        <p class="alt-state">
+          {{ 'media.altSuggestion' | transloco: { text } }}
+          <bx-button
+            variant="tertiary"
+            size="sm"
+            [disabled]="busy()"
+            (click)="useAltSuggestion()"
+            >{{ 'media.useAltSuggestion' | transloco }}</bx-button
+          >
+        </p>
+      } @else if (altIsFileName()) {
+        <p class="alt-state">{{ 'media.altIsFileName' | transloco }}</p>
+      }
+    }
+    <bx-form-field
+      [label]="kindText('media.caption') | transloco"
+      [hint]="kindText('media.captionHelp') | transloco"
+      ><bx-input [formField]="fields[language()].caption"
+    /></bx-form-field>
+    <bx-form-field
+      class="public-name"
+      [describedById]="addressPreview() ? 'media-public-address' : undefined"
+      [label]="'media.publicName.label' | transloco"
+      [hint]="can('media.update') ? ('media.publicName.help' | transloco) : ''"
+      [error]="nameProblem() ? ('media.publicName.' + nameProblem() | transloco) : ''"
+      (focusout)="settleName()"
+      ><bx-input [formField]="nameFields.publicName"
+    /></bx-form-field>
+    @if (can('media.update')) {
+      @if (showsProposal()) {
+        <p class="name-state">{{ 'media.publicName.proposed' | transloco }}</p>
+      } @else if (offersProposal()) {
+        <p class="name-state">
+          {{ 'media.publicName.unnamed' | transloco }}
+          @if (suggestedName(); as name) {
+            <bx-button variant="tertiary" size="sm" [disabled]="busy()" (click)="useProposal()">{{
+              'media.publicName.useProposal' | transloco: { name }
+            }}</bx-button>
+          }
+        </p>
+      }
+    }
+    @if (addressPreview(); as address) {
+      <!-- the field is described by this line, and a change of the address is announced without taking the focus -->
+      <p class="address-preview" id="media-public-address" aria-live="polite">
+        {{ 'media.publicName.address' | transloco }}
+        <code>{{ address }}</code>
+        @if (renaming()) {
+          <span>{{ 'media.publicName.redirectHelp' | transloco }}</span>
+        }
+      </p>
+    }
+    @if (error()) {
+      <bx-alert class="save-error" tabindex="-1" tone="error">{{
+        kindText(error()) | transloco
+      }}</bx-alert>
+    }
+    @if (conflict()) {
+      <p>
+        {{
+          kindText(releaseConflict() ? 'media.releaseConflictHelp' : 'media.conflictHelp')
+            | transloco
+        }}
+      </p>
+      <div class="actions">
+        @if (releaseConflict()) {
+          <bx-button variant="secondary" [disabled]="busy()" (click)="reload(true, false)">{{
+            'media.reloadAccess' | transloco
+          }}</bx-button>
+        } @else {
+          <bx-button variant="secondary" [disabled]="busy()" (click)="reload()">{{
+            'media.reload' | transloco
+          }}</bx-button>
+          <bx-button variant="secondary" [disabled]="busy()" (click)="reload(true)">{{
+            'media.reapply' | transloco
+          }}</bx-button>
+        }
+      </div>
+    }
+    @if (can('media.update')) {
+      <bx-button type="submit" [disabled]="!dirty() || nameProblem() !== ''" [loading]="busy()">{{
+        'media.save' | transloco
+      }}</bx-button>
+    }
+    <bx-admin-save-recovery [failure]="saveFailure" />
+  </form>
+  @if (!current().trashed) {
+    <section class="preview-access" [attr.aria-label]="kindText('media.previewAccess') | transloco">
+      @if (
+        current().kind === 'document' &&
+        current().releaseState === 'public' &&
+        current().releaseCurrent === false
+      ) {
+        <p>{{ 'media.documentWaiting' | transloco }}</p>
+      }
+      @if (can('media.publish')) {
+        @if (current().releaseState === 'public' && current().releaseCurrent === false) {
+          <bx-button
+            variant="secondary"
+            [disabled]="busy() || dirty() || conflict()"
+            (click)="changeRelease(true)"
+            >{{
+              (current().kind === 'document'
+                ? kindText('media.releasePreview')
+                : 'media.regeneration.replaceRelease'
+              ) | transloco
+            }}</bx-button
+          >
+          @if (current().kind === 'image') {
+            <p>{{ 'media.regeneration.releaseHelp' | transloco }}</p>
+          }
+        }
+        <bx-button
+          variant="secondary"
+          [disabled]="
+            busy() ||
+            conflict() ||
+            (current().releaseState !== 'public' &&
+              (dirty() || current().status !== 'ready' || needsAlt()))
+          "
+          [loading]="busy()"
+          (click)="requestRelease()"
+          >{{
+            kindText(
+              current().releaseState === 'public' ? 'media.revokePreview' : 'media.releasePreview'
+            ) | transloco
+          }}</bx-button
+        >
+        @if (dirty() && current().releaseState !== 'public') {
+          <p>{{ kindText('media.releaseDirtyHelp') | transloco }}</p>
+        } @else if (needsAlt()) {
+          <p>{{ 'media.releaseNeedsAlt' | transloco }}</p>
+        }
+        @if (
+          (current().releaseState !== 'public' ||
+            (current().kind === 'image' &&
+              current().releaseCurrent === false &&
+              !current().publicName)) &&
+            releaseName();
+          as name
+        ) {
+          <p class="release-name">{{ 'media.publicName.atRelease' | transloco: { name } }}</p>
+        }
+        @if (publicTitle(); as title) {
+          <p class="release-name">{{ 'media.publicTitleAtRelease' | transloco: { title } }}</p>
+        }
+      }
+      @if (can('media.read') && current().originalUrl) {
+        <a [href]="current().originalUrl" download>{{ 'media.downloadOriginal' | transloco }}</a>
+      }
+    </section>
+  }
+  @if (asset().kind === 'image' && !current().trashed) {
+    <section class="preview-access" [attr.aria-label]="'media.regeneration.heading' | transloco">
+      @if (regeneration(); as job) {
+        <bx-badge
+          aria-live="polite"
+          [tone]="stateTones[regenerationInterrupted() ? 'interrupted' : job.status]"
+        >
+          {{
+            (regenerationInterrupted()
+              ? 'media.regeneration.interrupted'
+              : 'media.regeneration.' + job.status
+            ) | transloco
+          }}
+        </bx-badge>
+        @if (job.error) {
+          <bx-alert [tone]="job.status === 'failed' ? 'error' : 'info'">{{
+            regenerationError() | transloco
+          }}</bx-alert>
+        }
+      }
+      @if (regenerationLoadError()) {
+        <bx-alert tone="error"
+          >{{ 'media.regeneration.loadFailed' | transloco }}
+          <bx-button variant="secondary" (click)="refreshRegeneration()">{{
+            'media.reload' | transloco
+          }}</bx-button>
+        </bx-alert>
+      }
+      @if (can('media.update')) {
+        <bx-button
+          variant="secondary"
+          [disabled]="
+            busy() ||
+            dirty() ||
+            conflict() ||
+            (regenerating() && !regenerationInterrupted()) ||
+            current().status === 'processing'
+          "
+          (click)="regenerate()"
+          >{{ 'media.regeneration.action' | transloco }}</bx-button
+        >
+        @if (dirty()) {
+          <p>{{ 'media.regeneration.dirtyHelp' | transloco }}</p>
+        }
+      }
+    </section>
+  }
+  <dl>
+    <dt>{{ 'media.filename' | transloco }}</dt>
+    <dd>
+      @for (part of filenameParts(); track $index) {
+        <ng-container>{{ part }}</ng-container
+        ><wbr />
+      }
+    </dd>
+    <dt>{{ 'media.type' | transloco }}</dt>
+    <dd>{{ asset().mime }}</dd>
+    @if (asset().kind === 'image') {
+      <dt>{{ 'media.dimensions' | transloco }}</dt>
+      <dd>{{ asset().width }} × {{ asset().height }}</dd>
+    }
+    <dt>{{ 'media.size' | transloco }}</dt>
+    <dd>{{ size() }}</dd>
+    <dt>{{ 'media.uploadDate' | transloco }}</dt>
+    <dd>{{ date() }}</dd>
+    @if (asset().origin; as origin) {
+      <dt>{{ 'media.sourceModule' | transloco }}</dt>
+      <dd>{{ origin }}</dd>
+    }
+  </dl>
+  <h3 class="head">
+    {{ kindText('media.usedIn') | transloco }}
+    @if (loadedUsages.hasValue() && loadedUsages.value().items.length > 0) {
+      <bx-badge>{{ loadedUsages.value().items.length }}</bx-badge>
+    }
+  </h3>
+  @if (loadedUsages.isLoading()) {
+    <bx-skeleton [lines]="2" />
+  }
+  @if (loadedUsages.error()) {
+    <bx-alert tone="error"
+      >{{ 'media.usagesFailed' | transloco
+      }}<bx-button (click)="loadedUsages.reload()">{{
+        'media.retry' | transloco
+      }}</bx-button></bx-alert
+    >
+  }
+  @if (loadedUsages.hasValue()) {
+    <ul class="usages">
+      @for (usage of loadedUsages.value().items; track usage.id) {
+        <li>
+          @if (usage.href) {
+            <a [href]="usage.href"
+              ><bx-icon name="article" /><span>{{ usage.label }}</span
+              ><bx-icon name="chevron_right"
+            /></a>
+          } @else {
+            <span class="plain"
+              ><bx-icon name="article" /><span>{{ usage.label }}</span></span
+            >
+          }
+        </li>
+      } @empty {
+        <li>{{ kindText('media.unused') | transloco }}</li>
+      }
+    </ul>
+    @if (canReplace()) {
+      <bx-file-drop
+        [chooseLabel]="'media.replaceFile' | transloco"
+        [dropLabel]="'media.replaceHelp' | transloco"
+        [dropActiveLabel]="'media.replaceHelp' | transloco"
+        [accept]="replacementTypes()"
+        [multiple]="false"
+        [disabled]="busy() || dirty() || conflict() || loadedUsages.isLoading()"
+        (filesChosen)="replaceFile($event)"
+      />
+    }
+  }
+  @if (!current().trashed) {
+    <section>
+      <div class="head">
+        <h3>{{ kindText('media.previewAccess') | transloco }}</h3>
+        <bx-admin-hint
+          hintId="media.preview-access"
+          compact
+          [label]="
+            'adminHint.about' | transloco: { topic: (kindText('media.previewAccess') | transloco) }
+          "
+        >
+          {{ kindText('media.previewAccessHelp') | transloco }}
+        </bx-admin-hint>
+      </div>
+    </section>
+    @if (asset().kind === 'image') {
+      <section>
+        <div class="head">
+          <h3>{{ 'media.regeneration.heading' | transloco }}</h3>
+          <bx-admin-hint
+            hintId="media.regeneration"
+            compact
+            [label]="
+              'adminHint.about' | transloco: { topic: ('media.regeneration.heading' | transloco) }
+            "
+          >
+            {{ 'media.regeneration.help' | transloco }}
+          </bx-admin-hint>
+        </div>
+      </section>
+    }
+  }
+  <div class="actions">
+    @if (current().publicUrl) {
+      <bx-button variant="secondary" [disabled]="busy()" (click)="copy()">{{
+        kindText('media.copyPublicUrl') | transloco
+      }}</bx-button>
+    }
+    @if (current().kind === 'document' && !current().trashed) {
+      <bx-button variant="secondary" [disabled]="busy()" (click)="copyTextLink()">{{
+        'media.copyTextLink' | transloco
+      }}</bx-button>
+    }
+    @if (can('media.update')) {
+      <bx-button
+        variant="secondary"
+        [disabled]="dirty() || busy()"
+        (click)="move.emit(base() ?? asset())"
+        >{{ kindText('media.move') | transloco }}</bx-button
+      >
+    }
+    @if (lifecycle() && can('media.delete') && current().trashed && trashContext()) {
+      <bx-button variant="secondary" [disabled]="busy()" (click)="askRestore()">{{
+        'media.trash.restore' | transloco
+      }}</bx-button>
+    }
+    @if (lifecycle() && can('media.delete') && (current().trashed === true) === trashContext()) {
+      <bx-button class="delete-action" variant="danger" [disabled]="busy()" (click)="askDelete()">{{
+        (current().trashed ? 'media.trash.purge' : 'media.trash.move') | transloco
+      }}</bx-button>
+    }
+  </div>
+</section>
+<bx-dialog
+  [heading]="
+    'media.trash.' +
+      (restoring()
+        ? 'confirmRestoreTitle'
+        : current().trashed
+          ? 'confirmPurgeTitle'
+          : 'confirmMoveTitle') | transloco: { title: label() }
+  "
+  [open]="confirming()"
+  (openChange)="confirming.set($event)"
+  (closed)="restoreDeleteFocus()"
+>
+  <p>
+    {{
+      (restoring()
+        ? !current().folderId && current().formerFolderName
+          ? 'media.trash.confirmRestoreRoot'
+          : 'media.trash.confirmRestoreSingle'
+        : current().trashed
+          ? kindText('media.confirmDelete')
+          : 'media.trash.confirmSingle'
+      ) | transloco: { title: label(), folder: current().formerFolderName }
+    }}
+  </p>
+  @if (usages()?.items?.length) {
+    <p>{{ kindText('media.usedIn') | transloco }}</p>
+  }
+  <ul class="usages">
+    @for (usage of usages()?.items; track usage.id) {
+      <li>
+        @if (usage.href) {
+          <a [href]="usage.href"
+            ><bx-icon name="article" /><span>{{ usage.label }}</span
+            ><bx-icon name="chevron_right"
+          /></a>
+        } @else {
+          <span class="plain"
+            ><bx-icon name="article" /><span>{{ usage.label }}</span></span
+          >
+        }
+      </li>
+    }
+  </ul>
+  @if (error()) {
+    <bx-alert tone="error"
+      >{{ kindText(error()) | transloco }}
+      <bx-button variant="secondary" [disabled]="busy()" (click)="reloadDeletion()">{{
+        'media.reload' | transloco
+      }}</bx-button>
+    </bx-alert>
+  }
+  <div dialog-actions>
+    <bx-button variant="secondary" (click)="confirming.set(false)">{{
+      'media.cancel' | transloco
+    }}</bx-button>
+    <bx-button
+      [variant]="restoring() ? 'primary' : 'danger'"
+      [loading]="busy()"
+      (click)="remove()"
+      >{{ 'media.confirm' | transloco }}</bx-button
+    >
+  </div>
+</bx-dialog>
+<bx-dialog
+  [heading]="'media.unsaved' | transloco"
+  [open]="leaving()"
+  (openChange)="$event || answer(false)"
+>
+  <p>{{ 'media.unsavedHelp' | transloco }}</p>
+  <div dialog-actions>
+    <bx-button variant="secondary" (click)="answer(false)">{{
+      'media.cancel' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="answer(true)">{{ 'media.discard' | transloco }}</bx-button>
+  </div>
+</bx-dialog>
+
+<bx-dialog
+  [heading]="kindText('media.revokePreview') | transloco"
+  [open]="revoking()"
+  (openChange)="revoking.set($event)"
+>
+  <p>{{ kindText('media.revokePreviewHelp') | transloco }}</p>
+  <p>{{ 'media.revokeCacheHelp' | transloco }}</p>
+  <div dialog-actions>
+    <bx-button variant="secondary" [disabled]="busy()" (click)="revoking.set(false)">{{
+      'media.cancel' | transloco
+    }}</bx-button>
+    <bx-button
+      variant="danger"
+      [disabled]="busy()"
+      [loading]="busy()"
+      (click)="changeRelease(false)"
+      >{{ 'media.confirmRevoke' | transloco }}</bx-button
+    >
+  </div>
+</bx-dialog>

@@ -1,0 +1,86 @@
+<section class="page page-stack" id="page-workbench">
+  <!-- Block: workbench | owner: views/workbench.js | live: tasks through /api/tasks -->
+  <section class="panel" hidden id="workbench-disabled" role="status">
+    <p class="muted panel-note">The workbench is switched off. This control room is read-only. An operator switches it on with MCR_WORKBENCH=1 (see mcr/README.md).</p>
+  </section>
+  <section class="panel" hidden id="workbench-error">
+    <p class="form-error" id="workbench-error-text" role="alert"></p>
+  </section>
+  <div class="agent-grid" hidden id="workbench-content">
+    <form class="panel task-form" id="task-form" novalidate>
+      <div class="panel-head">
+        <div>
+          <h2>Delegate a task</h2>
+          <p>Goal and acceptance stay in your hands; the agent gets them as one prompt.</p>
+        </div>
+        <span class="badge" hidden id="task-revision"></span>
+      </div>
+      <div class="composer-body">
+        <label class="field-label" for="task-issue">Issue</label>
+        <input class="title-field" id="task-issue" inputmode="numeric" list="task-issues" maxlength="6" placeholder="Open issue number" required />
+        <datalist id="task-issues"></datalist>
+        <label class="field-label" for="task-title">Title</label>
+        <input class="title-field" id="task-title" maxlength="120" required />
+        <label class="field-label" for="task-goal">Goal</label>
+        <textarea id="task-goal" maxlength="8000" required rows="5"></textarea>
+        <label class="field-label" for="task-criteria">Acceptance criteria</label>
+        <textarea id="task-criteria" maxlength="4000" rows="3"></textarea>
+        <label class="field-label" for="task-scope">Scope</label>
+        <textarea id="task-scope" maxlength="3000" rows="2" placeholder="Files or areas the agent may change"></textarea>
+        <fieldset id="task-credential-references" aria-describedby="task-credential-status">
+          <legend>Credential references (names only)</legend>
+          <p id="task-credential-status" class="muted" role="status" aria-live="polite">Available QA account names load when you open the workbench.</p>
+          <div id="task-credential-options"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Agent</legend>
+          <div class="agents">
+            <label class="agent-choice">
+              <input checked name="agent" type="radio" value="ollama" />
+              <span class="agent-icon"> OL </span>
+              <span><strong> Ollama </strong><small> Local model in the Claude Code harness · edits only </small></span>
+            </label>
+            <label class="agent-choice">
+              <input name="agent" type="radio" value="codex" />
+              <span class="agent-icon"> CX </span>
+              <span><strong> Codex </strong><small> OpenAI API · reads the whole file system </small></span>
+            </label>
+            <label class="agent-choice">
+              <input name="agent" type="radio" value="claude" />
+              <span class="agent-icon"> CC </span>
+              <span><strong> Claude Code </strong><small> Anthropic API · edits only </small></span>
+            </label>
+          </div>
+        </fieldset>
+        <p class="form-error" id="task-error" role="alert"></p>
+      </div>
+      <div class="composer-footer">
+        <small>One task at a time · 30 minutes · 1 MiB output · a pull request only on an explicit click</small>
+        <button class="button primary" id="task-start" type="submit">Start task</button>
+      </div>
+    </form>
+    <section class="panel task-current" aria-live="polite" id="task-current">
+      <div class="panel-head">
+        <div>
+          <h2 id="task-current-title" tabindex="-1">No task selected</h2>
+          <p id="task-current-meta">Start a task or open one under "Tasks &amp; revisions".</p>
+        </div>
+        <span id="task-current-state"></span>
+      </div>
+      <div class="task-actions">
+        <button class="button" hidden id="task-cancel" type="button">Cancel task</button>
+        <button class="button soft" hidden id="task-revise" type="button">Revise prompt</button>
+        <button class="button primary" hidden id="task-pull-start" type="button">Create pull request</button>
+      </div>
+      <details class="task-diff"><summary>Saved immutable prompt</summary><pre class="task-output" id="task-saved-prompt"></pre></details>
+      <details class="task-diff"><summary id="task-output-summary">Output</summary><pre class="task-output" id="task-output"></pre></details>
+      <h3 class="section-label">Changed files</h3>
+      <ul class="task-files" id="task-files"></ul>
+      <p class="task-pull" hidden id="task-pull"></p>
+      <details class="task-diff" hidden id="task-diff-box">
+        <summary>Diff</summary>
+        <pre class="task-output" id="task-diff"></pre>
+      </details>
+    </section>
+  </div>
+</section>

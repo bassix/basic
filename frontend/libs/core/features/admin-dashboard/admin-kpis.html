@@ -1,0 +1,102 @@
+@if (canContent() || canMedia()) {
+  <section class="kpi-section" aria-labelledby="dashboard-content-media">
+    <h2 id="dashboard-content-media" class="section-heading">
+      {{ 'admin.dashboard.contentMedia' | transloco }}
+    </h2>
+    <div class="tiles">
+      @if (canContent()) {
+        <bx-admin-kpi-tile
+          icon="edit_note"
+          class="content"
+          [heading]="'admin.dashboard.kpi.content.title' | transloco"
+          [groups]="contentGroups()"
+          [loading]="content.isLoading()"
+          [problem]="contentProblem()"
+          [note]="contentNote()"
+          (retry)="content.reload()"
+        />
+      }
+      @if (canMedia()) {
+        <bx-admin-kpi-tile
+          icon="photo_library"
+          [heading]="'admin.dashboard.kpi.media.title' | transloco"
+          [groups]="mediaGroups()"
+          [loading]="media.isLoading()"
+          [problem]="mediaProblem()"
+          (retry)="media.reload()"
+        />
+      }
+    </div>
+  </section>
+}
+@if (messages().length || canOutbox() || canMail()) {
+  <section class="kpi-section" aria-labelledby="dashboard-communication">
+    <h2 id="dashboard-communication" class="section-heading">
+      {{ 'admin.dashboard.messagesTitle' | transloco }}
+    </h2>
+    <div class="tiles">
+      @for (tile of messages(); track tile) {
+        <div class="module-tile">
+          @if (tile.component.hasValue()) {
+            <ng-container [ngComponentOutlet]="tile.component.value()" />
+          } @else if (tile.component.isLoading()) {
+            <bx-admin-kpi-tile
+              [heading]="tile.label | transloco"
+              [icon]="tile.icon"
+              [loadingLabels]="tile.loadingLabels ?? []"
+              [loading]="true"
+            />
+          }
+        </div>
+      }
+      @if (canOutbox()) {
+        <bx-admin-kpi-tile
+          icon="send"
+          [heading]="'admin.dashboard.kpi.outbox.title' | transloco"
+          [groups]="outboxGroups()"
+          [loading]="failedMail.isLoading()"
+          [problem]="outboxProblem()"
+          (retry)="failedMail.reload()"
+        />
+      }
+      @if (canMail()) {
+        <div class="module-tile">
+          @if (mailTile(); as tile) {
+            @if (tile.component.hasValue()) {
+              <ng-container [ngComponentOutlet]="tile.component.value()" />
+            } @else if (tile.component.isLoading()) {
+              <bx-admin-kpi-tile
+                icon="mail"
+                [groups]="mailPlaceholder"
+                [heading]="'admin.dashboard.kpi.mail.title' | transloco"
+                [loading]="true"
+              />
+            }
+          } @else {
+            <bx-admin-mail-tile [available]="mailAvailable()" />
+          }
+        </div>
+      }
+    </div>
+  </section>
+}
+@if (canHealth()) {
+  <bx-admin-health-card />
+}
+@if (canRecent()) {
+  <bx-admin-recent-card
+    [activity]="activity()"
+    [content]="recentContent()"
+    [media]="recentMedia()"
+    [loading]="recentLoading()"
+    [problem]="recentProblem()"
+    (retry)="reloadRecent()"
+  />
+}
+@for (tile of overviews(); track tile) {
+  @if (tile.component.hasValue()) {
+    <ng-container [ngComponentOutlet]="tile.component.value()" />
+  } @else if (tile.component.isLoading()) {
+    <bx-skeleton class="overview-loading" [lines]="3" />
+  }
+}

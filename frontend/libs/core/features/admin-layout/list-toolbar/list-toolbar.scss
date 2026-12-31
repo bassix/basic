@@ -1,0 +1,70 @@
+@reference "#basic.css";
+
+// The bar lies over the filters and takes no part in the height of the row: the list below cannot move.
+:host {
+  @apply relative flex min-w-0 flex-col justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+
+  .tools {
+    @apply min-w-0;
+  }
+
+  .tools.covered {
+    @apply sm:invisible;
+  }
+
+  // the colour over the whole row; the bar itself is one line high and stands in its middle
+  .cover {
+    @apply absolute inset-0 hidden rounded-md bg-secondary-container sm:block print:hidden;
+
+    &.refused {
+      @apply bg-warning-container;
+    }
+  }
+
+  // From the row to the end of the list, without a room of its own: the way the bar can go while the list is scrolled.
+  // On a phone the bar has the layer of the header, so the rail must not be a layer around it.
+  .rail {
+    @apply pointer-events-none absolute inset-x-0 top-0 h-(--bx-list-rail) sm:z-raised;
+  }
+
+  .announcement {
+    @apply sr-only;
+  }
+}
+
+// A row without filters (only a number or a hint) is still as high as the bar that takes its place.
+:host([data-bulk]) {
+  @apply sm:min-h-12;
+}
+
+:host([data-embedded]) {
+  @apply min-h-12;
+
+  .tools.covered {
+    @apply invisible;
+  }
+
+  .cover {
+    @apply block;
+  }
+}
+
+// An example in a page from the server that no script has reached yet has not been measured: it knows neither which
+// actions fit nor the middle of the row. Until then the row grows with the lines the actions need.
+:host([data-embedded]:not([data-measured])) {
+  @apply grid grid-cols-1 items-center;
+
+  .tools,
+  .cover,
+  .rail {
+    @apply col-start-1 row-start-1;
+  }
+
+  .rail {
+    @apply relative h-auto;
+  }
+
+  .actions {
+    @apply flex-wrap py-1;
+  }
+}

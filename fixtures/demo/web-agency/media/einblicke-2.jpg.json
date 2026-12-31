@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "einblicke-2",
+  "prompt": "a friendly female doctor of Central European appearance in her thirties with her hair in a loose braid, wearing a white coat and a stethoscope, smiling warmly at the camera in her bright modern practice, plants and a window with soft daylight, casual and approachable, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 1381436523,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Zu Besuch in der Praxis",
+      "en": "Visiting the practice",
+      "fr": "Visite au cabinet médical",
+      "es": "Visita a la consulta médica",
+      "it": "Visita allo studio medico",
+      "nl": "Op bezoek bij de medische praktijk",
+      "pl": "Wizyta w gabinecie lekarskim"
+    },
+    "alt": {
+      "de": "Eine Ärztin mit Stethoskop lächelt in einer hellen Praxis.",
+      "en": "A doctor wearing a stethoscope smiles in a bright medical practice.",
+      "fr": "Une médecin portant un stéthoscope sourit dans un cabinet médical lumineux.",
+      "es": "Una médica con un estetoscopio sonríe en una consulta luminosa.",
+      "it": "Una dottoressa con uno stetoscopio sorride in uno studio medico luminoso.",
+      "nl": "Een arts met een stethoscoop glimlacht in een lichte medische praktijk.",
+      "pl": "Lekarka ze stetoskopem uśmiecha się w jasnym gabinecie."
+    },
+    "caption": {
+      "de": "Fiktiver Kundenbesuch der Webagentur in einer Praxis.",
+      "en": "A fictional agency client visit to a medical practice.",
+      "fr": "Une visite fictive de l’agence chez un client dans un cabinet médical.",
+      "es": "Una visita ficticia de la agencia a un cliente en una consulta médica.",
+      "it": "Una visita immaginaria dell’agenzia a un cliente in uno studio medico.",
+      "nl": "Een fictief klantbezoek van het bureau aan een medische praktijk.",
+      "pl": "Fikcyjna wizyta agencji u klienta w gabinecie lekarskim."
+    }
+  }
+}

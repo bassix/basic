@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "hosting",
+  "prompt": "inside a modern data centre, a long aisle of black server racks with blue and green status lights, tidy cabling, cool lighting, symmetrical perspective, no people, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 1488308647,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Server im Rechenzentrum",
+      "en": "Data centre servers",
+      "fr": "Serveurs du centre de données",
+      "es": "Servidores del centro de datos",
+      "it": "Server del centro dati",
+      "nl": "Servers in het datacentrum",
+      "pl": "Serwery w centrum danych"
+    },
+    "alt": {
+      "de": "Ein Gang zwischen schwarzen Serverschränken mit blauen und grünen Anzeigen.",
+      "en": "An aisle between black server racks with blue and green status lights.",
+      "fr": "Une allée entre des baies de serveurs noires aux voyants bleus et verts.",
+      "es": "Un pasillo entre bastidores de servidores negros con indicadores luminosos azules y verdes.",
+      "it": "Un corridoio tra armadi server neri con spie di stato blu e verdi.",
+      "nl": "Een gangpad tussen zwarte serverkasten met blauwe en groene statuslampjes.",
+      "pl": "Przejście między czarnymi szafami serwerowymi z niebieskimi i zielonymi kontrolkami stanu."
+    },
+    "caption": {
+      "de": "Illustration des Hosting-Angebots der fiktiven Agentur.",
+      "en": "Illustration of the fictional agency's hosting service.",
+      "fr": "Illustration du service d’hébergement de l’agence fictive.",
+      "es": "Ilustración del servicio de alojamiento de la agencia ficticia.",
+      "it": "Immagine del servizio di hosting dell’agenzia immaginaria.",
+      "nl": "Illustratie van de hostingdienst van het fictieve bureau.",
+      "pl": "Ilustracja usługi hostingowej fikcyjnej agencji."
+    }
+  }
+}

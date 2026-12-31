@@ -1,0 +1,46 @@
+title: La base del sito web
+description: 'Che cosa vedono i visitatori, che cosa gestisce il suo team e che cosa lavora dietro le quinte.'
+sections:
+  - heading: Che cosa vedono i visitatori
+    paragraphs:
+      - 'I visitatori trovano un sito con pagina iniziale, menu, modulo di contatto e pagine legali. Il server invia il testo completo già con la prima risposta. Si può leggere mentre il resto si carica, e i motori di ricerca ricevono lo stesso testo. Sul telefono il menu occupa tutta la pagina. Tutto si può usare anche con la tastiera.'
+      - 'Ogni lingua ha il proprio indirizzo. Cambi la lingua in alto in questa pagina e arriverà alla traduzione dello stesso argomento. Accanto si scelgono un tema di colori e la versione chiara o scura. Il sito ricorda la scelta.'
+  - heading: Che cosa gestisce il suo team
+    paragraphs:
+      - 'Nell’amministrazione il suo team scrive pagine, carica immagini e risponde alle richieste. Un’anteprima mostra il testo su un telefono, un tablet e un computer. Un testo nuovo resta una bozza finché qualcuno non lo pubblica.'
+      - 'Ogni persona ha il proprio account. La redazione scrive e cura le immagini, il servizio contatti segue le richieste di contatto. Account, moduli e impostazioni restano agli amministratori.'
+      - 'Tutte le immagini si trovano in una libreria. Un’immagine diventa pubblica quando qualcuno la autorizza. Per il lavoro di ogni giorno c’è un manuale. Si apre nell’amministrazione con «Aiuto» e non richiede conoscenze tecniche.'
+  - heading: Che cosa può attivare
+    paragraphs:
+      - 'Blog, commenti, contatti, newsletter, clienti e statistiche sono moduli. Un amministratore li attiva e li disattiva in un’unica pagina. Lì si vede anche quale modulo ne richiede un altro. Se per esempio la newsletter non le serve, la lasci disattivata.'
+      - 'Le statistiche contano le visite senza cookie e senza riconoscere nessuno. La newsletter scrive solo a chi ha dato il proprio consenso. Un commento compare quando il suo team lo approva. Gli account per i suoi clienti sono ancora in fase di sviluppo.'
+  - heading: Come lavora tutto insieme
+    paragraphs:
+      - 'Né il sito né l’amministrazione accedono direttamente al database. In mezzo c’è un’interfaccia, l’API. A ogni richiesta controlla chi la fa e che cosa quella persona può vedere. Una bozza quindi non lascia mai il server diretta a un visitatore.'
+      - 'Le due parti usano lo stesso sistema di design. Se lì cambia un colore o il carattere, cambia tutto il resto, comprese le e-mail.'
+    picture:
+      alt: 'In alto ci sono i suoi visitatori e il suo team. I visitatori usano il sito pubblico, il team usa l’amministrazione. Entrambi condividono un sistema di design e interrogano la stessa API, che controlla che cosa una persona può vedere. Sotto ci sono i moduli. Pagine, media ed e-mail ci sono sempre. Blog, commenti, contatti, newsletter, clienti e statistiche sono a scelta. In fondo c’è il database.'
+      caption: 'I visitatori e il suo team usano la stessa base. Ogni richiesta passa dall’API.'
+      labels:
+        visitors: Visitatori
+        team: Il suo team
+        system: Un solo sistema di design
+        site: [Sito pubblico, 'leggere, chiedere, iscriversi']
+        admin: [Amministrazione, scrivere e pubblicare contenuti]
+        api: [API, consegna solo ciò che la persona può vedere]
+        always: Sempre presenti
+        pages: Pagine
+        media: Media
+        mail: E-mail
+        chosen: A scelta
+        blog: Blog
+        comments: Commenti
+        contact: Contatti
+        newsletter: Newsletter
+        accounts: Clienti
+        statistics: Statistiche
+        data: [Database, 'MariaDB, PostgreSQL o SQLite']
+  - heading: Dove funziona il suo sito
+    paragraphs:
+      - 'basic funziona sul suo server e non ha bisogno di alcun servizio nel cloud. Testi, immagini e richieste restano da lei. Come database il suo team sceglie MariaDB, PostgreSQL o SQLite. Bastano pochi comandi per avviare tutto, e un altro esegue la copia di sicurezza.'
+      - 'Il modulo di contatto respinge gli invii automatici. Per le note legali e l’informativa sulla privacy ci sono modelli che riprendono i suoi dati. Faccia controllare entrambi i testi prima di pubblicare il sito.'

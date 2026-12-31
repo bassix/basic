@@ -1,0 +1,16 @@
+<bx-icon [name]="icons[toast().kind]" />
+<p>
+  <strong>{{ 'toast.' + toast().kind | transloco }}</strong>
+  {{ toast().message }}
+</p>
+@if (toast().action; as action) {
+  <button type="button" class="action" (click)="act()">{{ action.label }}</button>
+}
+<button
+  type="button"
+  class="dismiss"
+  [attr.aria-label]="'toast.dismiss' | transloco"
+  (click)="dismissed.emit()"
+>
+  <bx-icon name="close" />
+</button>

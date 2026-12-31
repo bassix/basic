@@ -1,0 +1,78 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  .part {
+    @apply flex flex-col gap-2;
+
+    h3 {
+      @apply text-title text-on-surface;
+    }
+  }
+
+  .pagination-specimens {
+    @apply flex min-w-0 max-w-full flex-col gap-6;
+
+    .part {
+      @apply min-w-0 max-w-full;
+    }
+  }
+
+  .pagination-narrow {
+    @apply w-90;
+  }
+
+  .pagination-column {
+    @apply w-full;
+  }
+
+  .pagination-navigator {
+    @apply w-full max-w-aside;
+  }
+
+  .row {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  // room for the submenu that opens below the top navigation
+  .tall {
+    @apply min-h-48;
+  }
+
+  .narrow {
+    @apply max-w-64;
+  }
+
+  .stack {
+    @apply flex flex-col gap-2;
+  }
+
+  .cells {
+    @apply grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-2 xl:grid-cols-4;
+  }
+
+  .cell {
+    @apply flex flex-col gap-1;
+
+    &.wide {
+      @apply md:col-span-2;
+    }
+  }
+
+  .state {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .band {
+    @apply bg-band-dark p-4;
+  }
+
+  .note {
+    @apply text-body-1 text-on-surface-variant;
+  }
+
+  td code {
+    @apply font-mono;
+  }
+}

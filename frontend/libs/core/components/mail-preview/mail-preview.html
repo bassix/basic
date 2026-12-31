@@ -1,0 +1,33 @@
+@if (inbox(); as line) {
+  <div class="inbox">
+    <p class="inbox-label">{{ 'mailPreview.inbox' | transloco }}</p>
+    <p class="inbox-line">
+      <strong>{{ line.subject || ('mailPreview.noSubject' | transloco) }}</strong>
+      <span>{{ ' ' + line.previewText }}</span>
+    </p>
+  </div>
+}
+<div class="previews">
+  <div class="preview-panel">
+    @if (htmlHeading()) {
+      <h4>{{ htmlHeading() }}</h4>
+    }
+    <iframe
+      sandbox=""
+      [attr.height]="size() === 'page' ? 1000 : 512"
+      [bxMailFrame]="html()"
+      [scheme]="scheme()"
+      [width]="width()"
+      [bxMailFit]="size() === 'page' ? 1600 : 512"
+      [html]="html()"
+      data-testid="email-frame"
+      [attr.title]="frameTitle() || htmlHeading()"
+    ></iframe>
+  </div>
+  @if (textHeading()) {
+    <div class="preview-panel">
+      <h4>{{ textHeading() }}</h4>
+      <pre class="plain-text" tabindex="0" data-testid="email-text">{{ text() }}</pre>
+    </div>
+  }
+</div>

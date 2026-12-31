@@ -1,0 +1,64 @@
+@switch (page.state()) {
+  @case ('loading') {
+    <div class="loading" [attr.aria-label]="'admin.settings.loading' | transloco" role="status">
+      <bx-skeleton />
+    </div>
+  }
+  @case ('failed') {
+    <bx-alert tone="error" [heading]="'admin.settings.loadFailed' | transloco">
+      <bx-button variant="secondary" icon="refresh" (click)="page.load()">{{
+        'admin.settings.retry' | transloco
+      }}</bx-button>
+    </bx-alert>
+  }
+  @default {
+    @if (modules.active(module)) {
+      <bx-module-settings-header [module]="module" />
+    }
+    <div class="settings-body">
+      <bx-section-nav [sections]="sections()" [label]="'admin.nav.settings' | transloco" />
+      <div class="cards">
+        @if (content) {
+          <form class="form" novalidate (submit)="page.submit(form, $event)">
+            @if (!page.canWrite) {
+              <bx-alert tone="info" [heading]="'admin.settings.readOnly' | transloco" />
+            }
+            <section class="section" data-section="settings-blog">
+              <h2 class="heading" tabindex="-1" id="settings-blog">
+                {{ 'admin.moduleSettings.view' | transloco }}
+              </h2>
+              <bx-radio-group [formField]="form.blog.view" [options]="views()" />
+              @if (page.canWrite) {
+                <bx-section-footer
+                  [saving]="page.saving() && page.active() === 'settings-blog'"
+                  [error]="page.message('settings-blog')"
+                  [changes]="page.count('settings-blog')"
+                  [busy]="page.saving()"
+                  (discard)="page.discard('settings-blog')"
+                  (save)="page.submit(form, $event, 'settings-blog')"
+                />
+              }
+            </section>
+            <bx-admin-save-recovery [failure]="page.saveFailure" />
+          </form>
+        }
+      </div>
+    </div>
+  }
+}
+
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="page.leaving()"
+  (openChange)="$event || page.answer(false)"
+>
+  <p>{{ 'admin.settings.leave.text' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="page.answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="page.answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>

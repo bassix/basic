@@ -1,0 +1,37 @@
+<aside class="navigator" [attr.aria-label]="'media.folders' | transloco">
+  <div class="navigator-heading">
+    <strong>{{ 'media.folders' | transloco }}</strong>
+    <button
+      type="button"
+      class="navigator-toggle"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="navigatorId + '-folders'"
+      (click)="open.set(!open())"
+    >
+      {{ 'media.explorer.browse' | transloco }}
+    </button>
+  </div>
+  <div class="navigator-content" [id]="navigatorId + '-folders'" [class.expanded]="open()">
+    <bx-button
+      class="all-media"
+      variant="secondary"
+      size="sm"
+      [pressed]="allActive()"
+      (click)="allRequested.emit()"
+      >{{ allLabel() | transloco }}</bx-button
+    >
+    <bx-media-folders
+      paginationLayout="stacked"
+      [tree]="!choosing()"
+      [active]="!allActive()"
+      [controlled]="true"
+      (requested)="navigate.emit($event)"
+      [folderId]="folderId()"
+      (folderIdChange)="navigate.emit($event)"
+      [permissions]="permissions()"
+      [userId]="userId()"
+      [manage]="!choosing()"
+      (changed)="changed.emit()"
+    />
+  </div>
+</aside>

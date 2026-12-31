@@ -1,0 +1,70 @@
+{
+  "extends": ["stylelint-config-standard", "stylelint-config-standard-scss"],
+  "plugins": ["stylelint-scss", "./tools/stylelint/page-frame.mjs"],
+  "rules": {
+    "media-feature-range-notation": null,
+    "no-descending-specificity": null,
+    "scss/load-partial-extension": null,
+    "scss/load-no-partial-leading-underscore": null,
+    "scss/no-global-function-names": null,
+    "color-hex-length": null,
+    "value-keyword-case": null,
+    "font-family-name-quotes": null,
+    "scss/at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": ["apply", "reference", "theme", "utility", "source", "layer", "tailwind"]
+      }
+    ],
+    "color-no-hex": true,
+    "declaration-no-important": true,
+    "selector-pseudo-element-no-unknown": true
+  },
+  "overrides": [
+    {
+      "files": ["libs/**/*.scss", "apps/*/src/**/*.scss"],
+      "rules": { "basic/page-frame": true }
+    },
+    {
+      "files": [
+        "libs/core/templates/page-frame/*.scss",
+        "libs/core/templates/admin-layout/*.scss",
+        "libs/core/templates/logo/*.scss",
+        "libs/core/components/**/*.scss",
+        "libs/core/pages-default/styleguide/**/*.scss"
+      ],
+      "rules": { "basic/page-frame": null }
+    },
+    {
+      "files": ["apps/*/src/**/*.scss", "libs/**/*.scss"],
+      "rules": {
+        "at-rule-disallowed-list": ["keyframes", "-webkit-keyframes"],
+        "property-disallowed-list": ["/^(?!--)/"],
+        "declaration-property-value-disallowed-list": {
+          "/^--/": ["/#|rgb|hsl|\\d(px|rem|em|%)/"]
+        }
+      }
+    },
+    {
+      "files": ["apps/*/src/styles.scss"],
+      "rules": {
+        "selector-max-type": [
+          3,
+          {
+            "ignore": ["child", "compounded"]
+          }
+        ],
+        "property-disallowed-list": null,
+        "at-rule-disallowed-list": null
+      }
+    },
+    {
+      "files": ["libs/core/basics/**/*.scss"],
+      "rules": {
+        "property-disallowed-list": null,
+        "at-rule-disallowed-list": null
+      }
+    }
+  ],
+  "ignoreFiles": ["libs/project/basics-generated/**"]
+}

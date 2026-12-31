@@ -1,0 +1,12 @@
+<bx-tabs
+  [label]="'styleguide.buildOuts.deferred.title' | transloco"
+  [selected]="selected()"
+  (selectedChange)="select($event)"
+>
+  <bx-tab [label]="'styleguide.buildOuts.deferred.overview' | transloco">{{
+    'styleguide.buildOuts.deferred.before' | transloco
+  }}</bx-tab>
+  <bx-tab [label]="'styleguide.buildOuts.deferred.details' | transloco">{{
+    'styleguide.buildOuts.deferred.after' | transloco
+  }}</bx-tab>
+</bx-tabs>

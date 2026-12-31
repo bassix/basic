@@ -1,0 +1,6 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'U hebt een account bij ' ~ branding.siteName ~ ' aangevraagd. Bevestig uw adres en kies uw wachtwoord via de onderstaande link; deze werkt één keer en verloopt op ' ~ fields.expiresAt ~ '.'} %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Bevestigen en wachtwoord kiezen'} %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Hebt u dit niet aangevraagd, negeer dit bericht dan; zonder de link wordt geen account bruikbaar.'} %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    {{- branding.siteName }} a créé pour vous un compte avec cette adresse e-mail. Ce compte vous
+    permet de vous connecter à notre site et d’y consulter et modifier vos informations.
+  {%- endblock -%}
+  {%- endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Pour l’utiliser, choisissez un mot de passe avec le lien ci-dessous. Ce lien ne fonctionne
+    qu’une fois et reste valable jusqu’au {{ fields.expiresAt }}.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Accepter l’invitation'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Si vous n’attendiez pas ce message, vous n’avez rien à faire. Tant qu’aucun mot de passe n’a été
+    choisi avec le lien, personne ne peut utiliser le compte.
+  {%- endblock -%}
+  {%- endembed %}
+{% endblock %}

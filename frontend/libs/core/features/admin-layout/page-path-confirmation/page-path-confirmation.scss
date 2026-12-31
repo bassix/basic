@@ -1,0 +1,12 @@
+@reference "#basic.css";
+
+:host {
+  ul {
+    @apply my-4 flex min-w-0 list-disc flex-col gap-3 ps-6;
+  }
+
+  li,
+  code {
+    @apply wrap-anywhere;
+  }
+}

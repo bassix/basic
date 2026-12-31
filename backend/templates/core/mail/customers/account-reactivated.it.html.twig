@@ -1,0 +1,16 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Il Suo account su {{ branding.siteName }} è di nuovo attivo. Può accedere come prima, con il Suo
+    indirizzo e-mail e la Sua password.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Accedere'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Se non ricorda più la password, ne richieda una nuova nella pagina di accesso. Se non desidera
+    usare l’account, non deve fare nulla.
+  {%- endblock -%}
+  {%- endembed %}
+{% endblock %}

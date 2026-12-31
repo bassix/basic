@@ -1,0 +1,8 @@
+{
+  "blocks": {
+    "demo": {
+      "label": "Beispielblock",
+      "description": "Ein Beispiel für einen Projektblock mit Überschrift und Karten."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    W {{ branding.siteName }} utworzono dla Państwa konto z tym adresem e-mail. Za pomocą konta mogą
+    Państwo logować się w naszej witrynie oraz przeglądać i zmieniać tam swoje dane.
+  {%- endblock -%}
+  {%- endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Aby z niego korzystać, proszę wybrać hasło za pomocą poniższego linku. Link działa jeden raz i
+    jest ważny do {{ fields.expiresAt }}.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Przyjmij zaproszenie'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Jeśli nie spodziewali się Państwo tej wiadomości, nie trzeba nic robić. Dopóki za pomocą linku
+    nie zostanie wybrane hasło, nikt nie może korzystać z konta.
+  {%- endblock -%}
+  {%- endembed %}
+{% endblock %}

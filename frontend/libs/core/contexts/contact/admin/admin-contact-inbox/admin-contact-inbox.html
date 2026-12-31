@@ -1,0 +1,337 @@
+<bx-list-toolbar
+  [selected]="selectedIds().length"
+  [actions]="bulkActions()"
+  [busy]="bulkBusy()"
+  [status]="
+    countKey('admin.contact.bulk.selected', selectedIds().length)
+      | transloco: { count: selectedIds().length }
+  "
+  [result]="bulkResult()"
+  [changedLabel]="changedLabel()"
+  (acted)="confirm($event)"
+  (cleared)="clearSelection()"
+>
+  <bx-action-bar class="inbox-controls">
+    <bx-list-filters folds [count]="activeFilters().length" (cleared)="reset()">
+      <bx-form-field filter-search [label]="'admin.contact.search' | transloco">
+        <bx-search-field
+          [label]="'admin.contact.search' | transloco"
+          [value]="query().get('search') ?? ''"
+          (submitted)="search($event)"
+        />
+      </bx-form-field>
+      <bx-form-field class="card-sort" filter-sort [label]="'admin.contact.sort.label' | transloco">
+        <bx-select
+          [value]="mobileSort()"
+          [options]="sortOptions()"
+          (valueChange)="chooseSort($event)"
+        />
+      </bx-form-field>
+      <bx-icon-button
+        filter-tools
+        icon="refresh"
+        [label]="'admin.contact.refresh' | transloco"
+        [disabled]="bulkBusy()"
+        (click)="refresh()"
+      />
+      <bx-form-field [label]="'admin.contact.team.filter' | transloco">
+        <bx-select
+          [value]="assignment()"
+          [options]="assignmentOptions()"
+          (valueChange)="chooseAssignment($event)"
+        />
+      </bx-form-field>
+      <bx-form-field [label]="'admin.contact.dateFrom' | transloco">
+        <bx-date-field
+          #fromDate
+          [max]="query().get('to') ?? ''"
+          [value]="query().get('from') ?? ''"
+          (valueChange)="filterDate('from', $event)"
+        />
+      </bx-form-field>
+      <bx-form-field [label]="'admin.contact.dateTo' | transloco">
+        <bx-date-field
+          #toDate
+          [min]="query().get('from') ?? ''"
+          [value]="query().get('to') ?? ''"
+          (valueChange)="filterDate('to', $event)"
+        />
+      </bx-form-field>
+    </bx-list-filters>
+    @if (
+      importStatus.error() || (importStatus.hasValue() && importStatus.value().state !== 'off')
+    ) {
+      <span bar-status role="status">
+        @if (importStatus.error()) {
+          {{ 'admin.contact.incoming.statusError' | transloco }}
+        } @else if (importStatus.hasValue()) {
+          @let incoming = importStatus.value();
+          @let checked = incoming.lastCheckedAt;
+          @let dated = checked && checkStyle(checked) === 'datetime';
+          @let stamp =
+            {
+              time: checked ? (checked | bxDate: 'time') : '',
+              date: dated && checked ? (checked | bxDate: 'date') : '',
+            };
+          @switch (incoming.state) {
+            @case ('ok') {
+              @if (checked) {
+                {{
+                  (dated ? 'admin.contact.incoming.checkedOn' : 'admin.contact.incoming.checked')
+                    | transloco: stamp
+                }}
+              }
+            }
+            @case ('starting') {
+              {{ 'admin.contact.incoming.starting' | transloco }}
+            }
+            @case ('recovering') {
+              {{ 'admin.contact.incoming.recovering' | transloco }}
+            }
+            @case ('recovery_failed') {
+              {{ 'admin.contact.incoming.recovery_failed' | transloco }}
+            }
+            @case ('catching_up') {
+              {{ 'admin.contact.incoming.catching_up' | transloco }}
+              @if (checked) {
+                {{
+                  (dated ? 'admin.contact.incoming.checkedOn' : 'admin.contact.incoming.checked')
+                    | transloco: stamp
+                }}.
+              }
+            }
+            @case ('away')
+            @case ('stopped') {
+              @if (checked) {
+                {{
+                  (dated ? 'admin.contact.incoming.stoppedOn' : 'admin.contact.incoming.stopped')
+                    | transloco: stamp
+                }}
+              } @else {
+                {{ 'admin.contact.incoming.notChecked' | transloco }}
+              }
+              @if (session.can('mail.accounts.read')) {
+                <a routerLink="/email/settings" fragment="mail-imap">{{
+                  'admin.moduleSettings.email' | transloco
+                }}</a>
+              }
+            }
+          }
+        }
+      </span>
+    }
+    <div bar-actions [class.filters-active]="hasFilters()">
+      @if (hasFilters()) {
+        <bx-button variant="tertiary" icon="close" (click)="reset()">{{
+          'admin.contact.reset' | transloco
+        }}</bx-button>
+      }
+      <bx-icon-button
+        class="desktop-refresh"
+        icon="refresh"
+        [label]="'admin.contact.refresh' | transloco"
+        [disabled]="bulkBusy()"
+        (click)="refresh()"
+      />
+    </div>
+  </bx-action-bar>
+</bx-list-toolbar>
+<bx-active-filters
+  [filters]="activeFilters()"
+  (removed)="clearFilter($event)"
+  (cleared)="reset()"
+/>
+@if (importStatus.hasValue()) {
+  @let incoming = importStatus.value();
+  @if (incoming.serverFault) {
+    <bx-alert tone="warning">{{ 'admin.contact.incoming.serverSilent' | transloco }}</bx-alert>
+  }
+  @if (incoming.unmatchedCount > 0) {
+    <bx-alert tone="warning">
+      <p>
+        {{
+          countKey('admin.contact.incoming.problem', incoming.unmatchedCount)
+            | transloco: { count: incoming.unmatchedCount }
+        }}
+      </p>
+      <p>{{ 'admin.contact.incoming.how' | transloco }}</p>
+      <bx-button variant="tertiary" (click)="showUnmatched()">{{
+        'admin.contact.incoming.show' | transloco
+      }}</bx-button>
+    </bx-alert>
+  }
+}
+<bx-tabs
+  [label]="'admin.contact.tabs' | transloco"
+  [selected]="unmatched() ? -1 : selected()"
+  (selectedChange)="choose($event)"
+>
+  @for (tab of tabs(); track tab.status; let index = $index) {
+    <bx-tab [label]="tab.label">
+      @if (!unmatched() && index === selected()) {
+        <ng-container [ngTemplateOutlet]="results" />
+      }
+    </bx-tab>
+  }
+</bx-tabs>
+@if (unmatched()) {
+  <ng-container [ngTemplateOutlet]="results" />
+}
+<ng-template #results>
+  <section class="inbox">
+    <bx-list-rows class="rows" [of]="requests">
+      @if (requests.error()) {
+        <bx-error-state [problem]="problem()" [level]="2">
+          <bx-button actions variant="secondary" icon="refresh" (click)="requests.reload()">{{
+            'admin.contact.retry' | transloco
+          }}</bx-button>
+        </bx-error-state>
+      } @else if (requests.hasValue()) {
+        @let list = requests.value();
+        @if (list.total > 0 || chip() !== null) {
+          <div class="count-row">
+            @if (list.total > 0) {
+              <span class="matching-count">{{
+                countKey('admin.contact.matchingCount', list.total)
+                  | transloco: { count: list.total }
+              }}</span>
+            }
+            @if (chip(); as status) {
+              <ul class="chips">
+                <li>
+                  <bx-chip
+                    [label]="'admin.contact.chip.' + status | transloco"
+                    [removable]="true"
+                    (removed)="removeChip()"
+                  />
+                </li>
+              </ul>
+            }
+          </div>
+        }
+        @if (list.items.length === 0) {
+          <bx-empty-state
+            [heading]="
+              (hasFilters()
+                ? 'admin.contact.noMatch'
+                : status() === 'trash'
+                  ? 'admin.trash.empty'
+                  : status() === 'new'
+                    ? 'admin.contact.emptyNew'
+                    : status() === 'done'
+                      ? 'admin.contact.emptyDone'
+                      : status() === 'spam'
+                        ? 'admin.contact.emptySpam'
+                        : 'admin.contact.empty'
+              ) | transloco
+            "
+            [level]="2"
+          >
+            @if (hasFilters()) {
+              <bx-button actions variant="secondary" (click)="reset()">{{
+                'admin.contact.reset' | transloco
+              }}</bx-button>
+            } @else if (status() !== 'done' && status() !== 'trash') {
+              <p>
+                {{
+                  (status() === 'spam' ? 'admin.contact.emptySpamText' : 'admin.contact.emptyText')
+                    | transloco
+                }}
+              </p>
+            }
+          </bx-empty-state>
+        } @else {
+          <bx-table
+            link="href"
+            emphasisKey="unread"
+            [linkQueryParams]="inboxParams()"
+            [cards]="true"
+            [cardSort]="false"
+            [caption]="
+              'admin.contact.caption'
+                | transloco
+                  : {
+                      status: unmatched()
+                        ? ('admin.contact.incoming.show' | transloco)
+                        : (tabs()[selected()]?.label ?? ''),
+                    }
+            "
+            [columns]="columns()"
+            [rows]="rows()"
+            [selectable]="canSelect()"
+            [selectionDisabled]="bulkBusy()"
+            [selectedIds]="selectedIds()"
+            (selectedIdsChange)="setSelection($event)"
+            [serverSort]="tableSort()"
+            (sortChange)="sortBy($event)"
+          />
+        }
+      }
+    </bx-list-rows>
+    <bx-pagination
+      [label]="'admin.nav.contact' | transloco"
+      [page]="inboxParams().page"
+      [pages]="footerPages()"
+      [size]="size()"
+      [sizeChoices]="profile.options"
+      [total]="footerTotal()"
+      [state]="footerState()"
+      (paginationChange)="resize($event)"
+    />
+  </section>
+</ng-template>
+<bx-dialog
+  initialFocus="bx-button[autofocus] button"
+  [heading]="
+    (confirming() === 'spam'
+      ? countKey('admin.contact.bulk.' + confirming() + 'Title', confirmationCount())
+      : countKey('admin.selection.confirmation', confirmationCount())
+    ) | transloco: { count: confirmationCount(), action: actionLabel(confirming()) }
+  "
+  [open]="confirming() !== null"
+  (openChange)="$event || cancelBulk()"
+  (closed)="selectedIds().length === 0 && focusSelection()"
+>
+  @if (confirming() === 'move') {
+    <p>{{ 'admin.contact.trashMoveBulkWarning' | transloco }}</p>
+  } @else if (confirming() === 'restore') {
+    @if (confirmationCount() === 1 ? restorationCounts()[0] : null; as target) {
+      <p>
+        {{
+          'admin.contact.trashRestoreWarning'
+            | transloco: { state: ('admin.contact.status.' + target.state | transloco) }
+        }}
+      </p>
+    } @else {
+      <p>{{ 'admin.contact.trashRestoreBulk' | transloco }}</p>
+      <ul>
+        @for (target of restorationCounts(); track target.state) {
+          <li>{{ 'admin.contact.status.' + target.state | transloco }} ({{ target.count }})</li>
+        }
+      </ul>
+    }
+    @if (restoresSpam()) {
+      <p>{{ 'admin.contact.trashSpamWarning' | transloco }}</p>
+    }
+  } @else if (confirming() === 'spam' || confirming() === 'purge') {
+    <p>
+      {{
+        (confirming() === 'purge'
+          ? 'admin.contact.trashPurgeBulk'
+          : 'admin.contact.bulk.spamWarning'
+        ) | transloco
+      }}
+    </p>
+  }
+  <ng-container dialog-actions>
+    <bx-button autofocus variant="secondary" (click)="cancelBulk()">{{
+      'admin.contact.cancel' | transloco
+    }}</bx-button>
+    <bx-button
+      [variant]="confirming() === 'purge' || confirming() === 'spam' ? 'danger' : 'primary'"
+      [disabled]="bulkBusy()"
+      (click)="applyBulk()"
+      >{{ actionLabel(confirming()) }}</bx-button
+    >
+  </ng-container>
+</bx-dialog>

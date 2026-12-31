@@ -1,0 +1,28 @@
+# Ruleset for bin/check/secret-scan.sh (job secret-scan, plan/10-foundation/14-pipeline.md): default gitleaks rules
+# plus one narrowly scoped exception. New exceptions only with a reason in the PR (skill security, "no silent green").
+title = "basic"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Deliberate test canaries of the shell tests: only under bin/tests/ and only with the canary pattern"
+condition = "AND"
+paths = ['''^bin/tests/''']
+regexes = ['''^canary[0-9a-z]*$''', '''^(dbpass|appsecret)-[A-Z0-9]+$''']
+
+[[allowlists]]
+description = "Audit reports are running text: phrases such as 'Profil/Passwortwechsel' (profile/password change) are not keys (false positive generic-api-key, checked 2026-10-24 and 2026-10-25)"
+condition = "AND"
+paths = ['''^docs/audit/''']
+regexes = ['''Passwortwechsel''', '''password change''', '''DSGVO/Maskierung''', '''GDPR/masking''']
+
+[[allowlists]]
+description = "SHA-256 digests of generated starter CSS in the project-token regression test, including historical commits (#1977)"
+condition = "AND"
+paths = ['''^frontend/tools/tokens/project-tokens\.test\.mjs$''']
+regexes = [
+  '''^89e4757877ee54f917f8bc500e6b817e8818854cd95c3cfc8a24a71ff1eb32fd$''',
+  '''^45d6b9e8e150a6666ee12645c3a14f9226f74dd53f5eccfddfdd17cde3fdf5c9$''',
+  '''^66481654781fdf414450fecab5f29717bc2c164d6b00e2a0b6c13c857bcf65ac$''',
+]

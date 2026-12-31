@@ -1,0 +1,439 @@
+<ng-template #control let-place>
+  @let leaf = place.leaf; @let message = error(place);
+  @if (leaf.kind === 'media' || leaf.kind === 'document') {
+    <div class="media" role="group" [attr.aria-label]="fieldLabel(leaf)">
+      <span class="media-label"
+        >{{ fieldLabel(leaf) }}
+        @if (leaf.required) {
+          <span aria-hidden="true"> *</span>
+        }
+      </span>
+      @if (leaf.name === 'darkMedia') {
+        <p class="note">{{ 'admin.blocks.hints.darkMedia' | transloco }}</p>
+      }
+      @if (value(place); as current) {
+        <span class="media-name">{{ mediaName(current, leaf.kind) }}</span>
+        @if (leaf.kind === 'media' && mediaNotice(current); as notice) {
+          <bx-alert tone="warning">{{ notice | transloco }}</bx-alert>
+        }
+      } @else {
+        <span class="note">{{ 'admin.blocks.noMedia' | transloco }}</span>
+      }
+      <span class="row">
+        @if (canMedia()) {
+          <bx-button
+            variant="secondary"
+            [disabled]="disabled()"
+            [attr.data-invalid]="message ? 'true' : null"
+            (click)="choose(place)"
+            >{{
+              (value(place) ? 'admin.blocks.changeMedia' : 'admin.blocks.chooseMedia') | transloco
+            }}</bx-button
+          >
+        }
+        @if (value(place)) {
+          <bx-button variant="secondary" [disabled]="disabled()" (click)="set(place, '')">{{
+            'admin.blocks.removeMedia' | transloco
+          }}</bx-button>
+        }
+      </span>
+      @if (
+        message && !(leaf.kind === 'media' && mediaNotice(value(place)) === 'media.trash.reference')
+      ) {
+        <p class="error" role="alert" tabindex="-1" [class.without-key]="withoutKey(place)">
+          {{ message }}
+        </p>
+      }
+    </div>
+  } @else if (leaf.kind === 'page' && contentMode()) {
+    <div class="page-choice">
+      <bx-form-field [label]="'admin.pages.search' | transloco">
+        <bx-search-field
+          [label]="'admin.pages.search' | transloco"
+          [value]="pageSearch()"
+          (valueChange)="pageSearch.set($event)"
+          (submitted)="searchPages($event)"
+          [maxlength]="120"
+          [disabled]="disabled()"
+        />
+      </bx-form-field>
+      <bx-form-field
+        [label]="fieldLabel(leaf)"
+        [hint]="hint(leaf)"
+        [error]="message"
+        [required]="leaf.required"
+      >
+        <bx-select
+          [options]="remotePageOptions()"
+          [value]="value(place)"
+          [disabled]="disabled() || pageChoices.isLoading() || selectedPages.isLoading()"
+          [invalid]="!!message"
+          (valueChange)="set(place, $event)"
+        />
+      </bx-form-field>
+      @if (pageChoices.isLoading() || selectedPages.isLoading()) {
+        <p class="note" role="status">{{ 'spinner.loading' | transloco }}</p>
+      }
+      @if (pageChoices.error() || selectedPages.error()) {
+        <p class="error" role="alert">{{ 'admin.pages.area.failed' | transloco }}</p>
+        <bx-button variant="secondary" [disabled]="disabled()" (click)="retryPages()">{{
+          'admin.legal.retry' | transloco
+        }}</bx-button>
+      }
+      @if (pageChoices.hasValue()) {
+        <bx-pagination
+          mode="local"
+          layout="stacked"
+          [label]="'table.pagination' | transloco: { caption: fieldLabel(leaf) }"
+          [page]="pageQuery().page"
+          [size]="25"
+          [showSizeControl]="false"
+          [pages]="pageChoices.value().pages"
+          [total]="pageChoices.value().total"
+          [state]="disabled() || pageChoices.isLoading() ? 'loading' : 'success'"
+          (paginationChange)="pageChanged($event.page)"
+        />
+      }
+    </div>
+  } @else {
+    <bx-form-field
+      [label]="fieldLabel(leaf)"
+      [hint]="hint(leaf)"
+      [error]="message"
+      [required]="leaf.required"
+    >
+      @switch (leaf.kind) {
+        @case ('markdown') {
+          @if (contentMode()) {
+            <bx-blog-body-editor
+              [rows]="6"
+              [value]="value(place)"
+              (valueChange)="set(place, $event)"
+              [locale]="locale()"
+              [permissions]="permissions()"
+              [userId]="userId()"
+              writePermission="content.write"
+              documentLinks
+              [showPreview]="false"
+              [disabled]="disabled()"
+              [invalid]="!!message"
+              [required]="leaf.required"
+            />
+          } @else {
+            <bx-textarea
+              [rows]="6"
+              [value]="value(place)"
+              [disabled]="disabled()"
+              [invalid]="!!message"
+              (valueChange)="set(place, $event)"
+            />
+          }
+        }
+        @case ('choice') {
+          <bx-select
+            [options]="options(leaf)"
+            [value]="value(place) || (leaf.options?.[0] ?? '')"
+            [disabled]="disabled()"
+            (valueChange)="set(place, $event)"
+          />
+        }
+        @case ('page') {
+          <bx-select
+            [options]="pageOptions()"
+            [value]="value(place)"
+            [disabled]="disabled()"
+            [invalid]="!!message"
+            (valueChange)="set(place, $event)"
+          />
+        }
+        @case ('link') {
+          <div class="row document-link">
+            <bx-input
+              [type]="documents.notice(value(place)) ? 'text' : 'url'"
+              [value]="documents.display(value(place))"
+              [disabled]="disabled()"
+              [invalid]="!!message"
+              (valueChange)="set(place, $event)"
+            />
+            @if (!leaf.external && canMedia()) {
+              <bx-button variant="secondary" [disabled]="disabled()" (click)="choose(place)">{{
+                'media.chooseDocument' | transloco
+              }}</bx-button>
+            }
+            @if (!leaf.external && documents.notice(value(place)); as doc) {
+              @if (doc.warning) {
+                <bx-alert tone="warning">{{
+                  doc.warning | transloco: { name: doc.name }
+                }}</bx-alert>
+              } @else {
+                <span role="status">{{
+                  doc.loading ? ('media.document.viewer.loading' | transloco) : doc.name
+                }}</span>
+              }
+            }
+          </div>
+        }
+        @default {
+          <bx-input
+            [value]="value(place)"
+            [type]="leaf.kind === 'embed' ? 'url' : 'text'"
+            [disabled]="disabled()"
+            [invalid]="!!message"
+            (valueChange)="set(place, $event)"
+          />
+        }
+      }
+    </bx-form-field>
+  }
+</ng-template>
+
+<div class="blocks" [class.content-mode]="contentMode()" [attr.lang]="locale()">
+  @if (showHint()) {
+    <p class="note">{{ 'admin.blocks.hint' | transloco }}</p>
+  }
+  <p class="visually-hidden" role="status">{{ status() }}</p>
+  @if (canPreview()) {
+    <div class="row">
+      <bx-button variant="secondary" [loading]="previewing()" (click)="preview()">
+        {{ 'admin.blog.bodyEditor.preview' | transloco }}
+      </bx-button>
+    </div>
+  }
+  @if (previewFailed()) {
+    <bx-alert tone="error">{{ 'admin.blog.bodyEditor.previewError' | transloco }}</bx-alert>
+  }
+  @if (blocks().length === 0) {
+    <p class="empty">
+      {{ (contentMode() ? 'admin.content.blocks.empty' : 'admin.blocks.empty') | transloco }}
+    </p>
+  }
+  <ol class="list">
+    @for (
+      row of rows();
+      track row.block.id ?? $index;
+      let index = $index;
+      let first = $first;
+      let last = $last
+    ) {
+      <li class="entry" [attr.data-type]="row.block.type">
+        <section [attr.aria-labelledby]="uid + '-heading-' + index">
+          <header class="head">
+            <ng-template #blockTitle>
+              {{ typeLabel(row.block.type) }}
+              <span class="position">{{
+                'admin.blocks.position' | transloco: { position: index + 1, count: blocks().length }
+              }}</span>
+            </ng-template>
+            @if (headingLevel() === 2) {
+              <h2 class="title" [id]="uid + '-heading-' + index">
+                <ng-container [ngTemplateOutlet]="blockTitle" />
+              </h2>
+            } @else if (headingLevel() === 4) {
+              <h4 class="title" [id]="uid + '-heading-' + index">
+                <ng-container [ngTemplateOutlet]="blockTitle" />
+              </h4>
+            } @else {
+              <h3 class="title" [id]="uid + '-heading-' + index">
+                <ng-container [ngTemplateOutlet]="blockTitle" />
+              </h3>
+            }
+            @if (periodState(row.block); as state) {
+              <bx-badge [tone]="state === 'scheduled' ? 'info' : 'neutral'">{{
+                'admin.blog.' + state | transloco
+              }}</bx-badge>
+            }
+            <div class="row">
+              <bx-button
+                variant="secondary"
+                [disabled]="disabled() || first"
+                [label]="
+                  'admin.blocks.moveUp'
+                    | transloco: { type: typeLabel(row.block.type), position: index + 1 }
+                "
+                (click)="move(index, -1)"
+                >{{ 'admin.blocks.up' | transloco }}</bx-button
+              >
+              <bx-button
+                variant="secondary"
+                [disabled]="disabled() || last"
+                [label]="
+                  'admin.blocks.moveDown'
+                    | transloco: { type: typeLabel(row.block.type), position: index + 1 }
+                "
+                (click)="move(index, 1)"
+                >{{ 'admin.blocks.down' | transloco }}</bx-button
+              >
+              @if (!row.block.unavailable) {
+                <bx-button
+                  variant="danger"
+                  [disabled]="disabled()"
+                  [label]="
+                    'admin.blocks.removeLabel'
+                      | transloco: { type: typeLabel(row.block.type), position: index + 1 }
+                  "
+                  (click)="remove(index)"
+                  >{{ 'admin.blocks.remove' | transloco }}</bx-button
+                >
+              }
+            </div>
+          </header>
+          @if (row.schema; as schema) {
+            <div class="fields">
+              @for (field of schema.fields; track field.name) {
+                @if (field.kind === 'items') {
+                  <fieldset class="items">
+                    <legend>{{ fieldLabel(field) }}</legend>
+                    @if (listProblem(index, field); as problem) {
+                      <p class="error" role="alert">{{ problem }}</p>
+                    }
+                    @for (item of items(index, field); track $index; let at = $index) {
+                      <div class="item">
+                        <p class="note">
+                          {{ 'admin.blocks.item' | transloco: { position: at + 1 } }}
+                        </p>
+                        @for (leaf of field.items ?? []; track leaf.name) {
+                          <ng-container
+                            [ngTemplateOutlet]="control"
+                            [ngTemplateOutletContext]="{ $implicit: place(index, field, at, leaf) }"
+                          />
+                        }
+                        <bx-button
+                          variant="secondary"
+                          [disabled]="disabled()"
+                          (click)="removeRecord(index, field, at)"
+                          >{{
+                            'admin.blocks.removeItem' | transloco: { position: at + 1 }
+                          }}</bx-button
+                        >
+                      </div>
+                    }
+                    <bx-button
+                      variant="secondary"
+                      [disabled]="disabled() || items(index, field).length >= (field.max ?? 0)"
+                      (click)="addRecord(index, field)"
+                      >{{ 'admin.blocks.addItem' | transloco }}</bx-button
+                    >
+                  </fieldset>
+                } @else {
+                  <ng-container
+                    [ngTemplateOutlet]="control"
+                    [ngTemplateOutletContext]="{ $implicit: place(index, field) }"
+                  />
+                }
+              }
+            </div>
+            <fieldset class="omit">
+              <legend>{{ 'admin.blocks.omit' | transloco }}</legend>
+              <div class="row">
+                @for (language of languages; track language.code) {
+                  <bx-checkbox
+                    [checked]="omitted(row.block, language.code)"
+                    [disabled]="disabled()"
+                    (checkedChange)="omit(index, language.code, $event)"
+                    >{{ language.name }}</bx-checkbox
+                  >
+                }
+              </div>
+            </fieldset>
+            <bx-visibility-period
+              [compact]="contentMode()"
+              subject="block"
+              [from]="row.block.visibleFrom ?? null"
+              [until]="row.block.visibleUntil ?? null"
+              (fromChange)="period(index, 'visibleFrom', $event)"
+              (untilChange)="period(index, 'visibleUntil', $event)"
+              [disabled]="disabled()"
+              [fromError]="errors()[index + '.visibleFrom']"
+              [untilError]="errors()[index + '.visibleUntil']"
+              (edited)="periodEdited.emit()"
+            />
+          } @else {
+            <bx-alert tone="warning">{{ 'admin.blocks.unavailable' | transloco }}</bx-alert>
+          }
+        </section>
+      </li>
+    }
+  </ol>
+  @if (listError(); as problem) {
+    <p class="error" role="alert" tabindex="-1">{{ problem }}</p>
+  }
+  @if (!disabled()) {
+    <div class="add row">
+      <bx-form-field [label]="'admin.blocks.type' | transloco" [hint]="typeDescription()">
+        <bx-select
+          [options]="typeOptions()"
+          [value]="adding() || (types()[0]?.name ?? '')"
+          (valueChange)="adding.set($event)"
+        />
+      </bx-form-field>
+      <bx-button
+        [variant]="contentMode() ? 'secondary' : 'primary'"
+        [disabled]="full()"
+        (click)="add()"
+        >{{ 'admin.blocks.add' | transloco }}</bx-button
+      >
+    </div>
+    @if (full()) {
+      <p class="note">
+        {{ (contentMode() ? 'admin.content.blocks.full' : 'admin.blocks.full') | transloco }}
+      </p>
+    }
+  }
+</div>
+<bx-dialog
+  [heading]="'admin.blog.bodyEditor.preview' | transloco"
+  placement="fullscreen"
+  [(open)]="previewOpen"
+  (closed)="previewBlocks.set(null)"
+>
+  @if (previewBlocks(); as shown) {
+    <div class="preview-bar">
+      <bx-button variant="primary" (click)="previewOpen.set(false)">
+        {{ 'admin.blog.bodyEditor.backToEditing' | transloco }}
+      </bx-button>
+      <bx-button-group [label]="'admin.blog.bodyEditor.previewWidth' | transloco">
+        @for (size of previewWidths; track size) {
+          <bx-button
+            variant="secondary"
+            [pressed]="previewWidth() === size"
+            (click)="previewWidth.set(size)"
+            >{{ size }}</bx-button
+          >
+        }
+      </bx-button-group>
+    </div>
+    <section
+      class="preview"
+      [attr.aria-label]="'admin.blog.bodyEditor.preview' | transloco"
+      [attr.lang]="locale()"
+    >
+      <bx-block-preview-frame
+        [width]="previewWidth()"
+        [bxBlockPreviewTexts]="locale()"
+        #texts="bxBlockPreviewTexts"
+      >
+        @if (texts.ready() && shown.length > 0) {
+          <bx-blocks [blocks]="shown" [framed]="previewWide()" />
+        } @else if (shown.length === 0) {
+          <p class="note">{{ 'admin.blog.bodyEditor.emptyPreview' | transloco }}</p>
+        }
+      </bx-block-preview-frame>
+      @if (texts.failed()) {
+        <bx-alert tone="error">{{ 'admin.blog.bodyEditor.previewError' | transloco }}</bx-alert>
+      }
+    </section>
+  }
+</bx-dialog>
+@if (canMedia()) {
+  <bx-media-picker
+    [kind]="
+      picking()?.leaf?.kind === 'document' || picking()?.leaf?.kind === 'link'
+        ? 'document'
+        : 'image'
+    "
+    [(open)]="picker"
+    [userId]="userId()"
+    [permissions]="permissions()"
+    (selected)="picked($event)"
+  />
+}

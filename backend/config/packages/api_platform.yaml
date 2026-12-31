@@ -1,0 +1,34 @@
+api_platform:
+    title: basic
+    version: 1.0.0
+    mapping:
+        paths:
+            - '%kernel.project_dir%/src/Core/Shared/Presentation'
+            - '%kernel.project_dir%/src/Core/Site/Presentation'
+            - '%kernel.project_dir%/src/Core/Identity/Presentation/Api'
+            - '%kernel.project_dir%/src/Core/Customers/Presentation/Api'
+            - '%kernel.project_dir%/src/Core/CustomerAccount/Presentation/Api'
+            - '%kernel.project_dir%/src/Core/Contact/Presentation'
+            - '%kernel.project_dir%/src/Core/Comment/Presentation'
+            - '%kernel.project_dir%/src/Core/Blog/Presentation'
+            - '%kernel.project_dir%/src/Core/Content/Presentation'
+            - '%kernel.project_dir%/src/Core/Media/Presentation'
+            - '%kernel.project_dir%/src/Core/Mail/Presentation'
+            - '%kernel.project_dir%/src/Core/Newsletter/Presentation/Api'
+            - '%kernel.project_dir%/src/Core/Insights/Presentation'
+            - '%kernel.project_dir%/src/Project'
+    formats:
+        json: ['application/json']
+    # Errors follow RFC 9457.
+    error_formats:
+        jsonproblem: ['application/problem+json']
+    defaults:
+        stateless: true
+        cache_headers:
+            etag: false
+            vary: ['Content-Type', 'Authorization', 'Origin']
+    # Interactive documentation is not part of the starter's public surface.
+    enable_docs: false
+    enable_entrypoint: false
+    enable_swagger_ui: false
+    enable_re_doc: false

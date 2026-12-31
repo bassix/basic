@@ -1,0 +1,75 @@
+@if (closing(); as closing) {
+  @if (enabled()) {
+    <section
+      class="closing"
+      [attr.aria-labelledby]="closing.component ? null : titleId"
+      [attr.aria-label]="closing.component ? (closing.titleKey | transloco) : null"
+      [attr.data-lead]="closing.leadSize === 'small' ? 'small' : null"
+      [attr.data-padding]="closing.padding === 'none' ? 'none' : null"
+    >
+      @if (imageKey(); as key) {
+        <bx-picture class="picture" [key]="key" alt="" fit="cover" />
+      } @else if (image(); as image) {
+        <img
+          class="picture"
+          [src]="image"
+          [attr.srcset]="srcset()"
+          [attr.sizes]="srcset() ? '100vw' : null"
+          [attr.width]="closing.imageWidth ?? null"
+          [attr.height]="closing.imageHeight ?? null"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      }
+      <div
+        class="inner"
+        [class.project-body]="!!closing.component"
+        [class.stacked]="!closing.component && closing.layout === 'stacked'"
+        [class.with-accent]="!closing.component && accent()"
+        [attr.data-claim-span]="
+          accent() && closing.secondLineSpan !== 'equal' ? (closing.secondLineSpan ?? null) : null
+        "
+      >
+        @if (closing.component; as component) {
+          <ng-container [ngComponentOutlet]="component" />
+        } @else {
+          <div class="statement">
+            <h2 [id]="titleId">{{ closing.titleKey | transloco }}</h2>
+            @if (closing.textKey) {
+              <p>{{ closing.textKey | transloco }}</p>
+            }
+            @if (closing.secondLineKey && !accent()) {
+              <p class="second" [attr.lang]="closing.secondLineLang ?? null">
+                {{ closing.secondLineKey | transloco }}
+              </p>
+            }
+          </div>
+          <a class="action" [href]="action().href"
+            >{{ action().labelKey | transloco }}
+            @if (action().icon; as icon) {
+              <bx-icon [name]="icon" />
+            }
+          </a>
+          @if (accent()) {
+            <p
+              class="accent"
+              [class.tilted]="closing.secondLineStyle === 'accent-tilted'"
+              [attr.lang]="closing.secondLineLang ?? null"
+            >
+              <span>{{ closing.secondLineKey ?? '' | transloco }}</span>
+            </p>
+          }
+        }
+      </div>
+    </section>
+  }
+} @else if (enabled()) {
+  <section class="band" [attr.aria-labelledby]="titleId">
+    <div class="statement">
+      <h2 [id]="titleId">{{ 'page.cta.title' | transloco }}</h2>
+      <p>{{ 'page.cta.text' | transloco }}</p>
+    </div>
+    <a class="action" [href]="contact()">{{ 'page.cta.action' | transloco }}</a>
+  </section>
+}

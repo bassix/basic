@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Identity\Domain\Invitation" table="invitation">
+        <indexes>
+            <index name="idx_invitation_user" columns="user_id"/>
+        </indexes>
+        <unique-constraints>
+            <unique-constraint name="uniq_invitation_token_hash" columns="token_hash"/>
+        </unique-constraints>
+        <id name="id" type="string" column="id" length="36"/>
+        <field name="userId" type="string" column="user_id" length="36"/>
+        <field name="purpose" type="string" column="purpose" length="16"/>
+        <field name="newEmail" type="string" column="new_email" length="254" nullable="true"/>
+        <field name="entry" type="string" column="entry" length="7"><options><option name="default">admin</option></options></field>
+        <field name="tokenHash" type="string" column="token_hash" length="64"/>
+        <field name="expiresAt" type="datetime_immutable" column="expires_at"/>
+        <field name="createdBy" type="string" column="created_by" length="36" nullable="true"/>
+        <field name="securityVersion" type="integer" column="security_version"/>
+        <field name="createdAt" type="datetime_immutable" column="created_at"/>
+        <field name="acceptedAt" type="datetime_immutable" column="accepted_at" nullable="true"/>
+        <field name="revokedAt" type="datetime_immutable" column="revoked_at" nullable="true"/>
+    </entity>
+</doctrine-mapping>

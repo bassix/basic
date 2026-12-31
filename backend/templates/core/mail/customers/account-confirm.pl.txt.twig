@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Proszę potwierdzić adres e-mail – {{ branding.siteName }}{% endblock %}
+{% block content %}Poprosili Państwo o utworzenie konta w {{ branding.siteName }}. Proszę potwierdzić adres i wybrać hasło za pomocą poniższego linku; działa on jeden raz i wygasa {{ fields.expiresAt }}.
+
+Potwierdź i wybierz hasło: {{ fields.link }}
+
+Jeśli nie prosili Państwo o to, proszę zignorować tę wiadomość; bez linku żadne konto nie zostanie aktywowane.
+{% endblock %}

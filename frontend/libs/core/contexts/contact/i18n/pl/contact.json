@@ -1,0 +1,17 @@
+{
+  "page": {
+    "title": "Kontakt",
+    "description": "Proszę do nas napisać: formularz wysyła Państwa wiadomość e-mailem do operatora, który odpowiada na podany adres.",
+    "intro": "Mają Państwo pytanie lub sprawę do omówienia? Proszę do nas napisać – odpowiemy e-mailem.",
+    "details": "Inne możliwości kontaktu",
+    "write": "Prosimy do nas napisać",
+    "mail": "Państwa wiadomość jest wysyłana e-mailem do operatora. Podany adres służy wyłącznie do odpowiedzi."
+  },
+  "summary": {
+    "title": "Zapytanie",
+    "site": "Strona",
+    "sentAt": "Wysłano",
+    "print": "Drukuj",
+    "subject": "Temat"
+  }
+}

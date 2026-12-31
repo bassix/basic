@@ -1,0 +1,22 @@
+@use '../../button/button';
+@reference "#basic.css";
+
+:host {
+  @apply max-w-full rounded-md no-underline;
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
+
+  .button {
+    @apply min-w-0 max-w-full;
+  }
+
+  &:hover .layer {
+    @apply opacity-8;
+  }
+
+  &:active .layer {
+    @apply opacity-12;
+  }
+}

@@ -1,0 +1,103 @@
+@reference "#basic.css";
+
+:host {
+  // a full-width host: the glow of the head reaches both edges, the record sits in the reading column
+  @apply block min-w-0 frame-full;
+
+  .thanks {
+    @apply mt-8 frame-page-column pb-16 md:mt-10 md:pb-24;
+  }
+
+  .content {
+    @apply flex w-full max-w-page-column min-w-0 flex-col gap-8;
+  }
+
+  .confirmation bx-icon {
+    @apply size-10 text-primary;
+  }
+
+  .actions {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  .link {
+    @apply inline-flex min-h-10 items-center justify-center rounded-md border border-transparent bg-primary px-4 text-label text-on-primary;
+
+    &:hover {
+      @apply bg-primary-container text-on-primary-container;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .summary {
+    @apply flex min-w-0 flex-col gap-6 rounded-lg border border-outline-variant bg-surface-container-low p-4 sm:p-6;
+
+    h2 {
+      @apply text-headline-5 font-heading text-heading;
+    }
+
+    dt {
+      @apply mb-2 text-label text-on-surface-variant;
+    }
+
+    dd {
+      @apply text-body-1 whitespace-pre-wrap wrap-anywhere text-on-surface;
+    }
+  }
+
+  .metadata {
+    @apply flex flex-wrap gap-x-8 gap-y-4;
+
+    div {
+      @apply min-w-0;
+    }
+  }
+
+  .fields {
+    @apply grid grid-cols-1 gap-6 sm:grid-cols-2;
+
+    .row {
+      @apply col-span-full min-w-0;
+    }
+
+    .identity {
+      @apply sm:col-span-1;
+    }
+  }
+
+  .metadata dd {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  // On paper only the complete summary under its heading; the shell hides header and footer.
+  .recorded {
+    @apply print:hidden;
+  }
+
+  .sent {
+    @apply print:mt-0 print:pb-0;
+
+    .content {
+      @apply print:max-w-none print:gap-0;
+    }
+
+    .actions {
+      @apply print:hidden;
+    }
+
+    .summary {
+      @apply print:border-0 print:bg-transparent print:p-0;
+    }
+
+    .fields {
+      @apply print:block;
+
+      .row {
+        @apply print:mb-6;
+      }
+    }
+  }
+}

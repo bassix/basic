@@ -1,0 +1,50 @@
+# GET /api/forms/token: a signed token per form (contact, login, forgot, reset, invite); every POST form needs one.
+
+### [smoke] Fresh form token for the form "contact"
+GET {{base}}/api/forms/token?form=contact
+Accept: application/json
+
+> {%
+    client.test("[smoke] a form token is issued", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] a form token is issued");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] a form token is issued");
+            throw error;
+        }
+    });
+    for (const key of ["ts0", "ts", "nonce", "sig"]) client.global.set(key, String(response.body[key]));
+%}
+
+### [smoke] Refresh keeps ts0
+GET {{base}}/api/forms/token?form=contact&ts0={{ts0}}&ts={{ts}}&nonce={{nonce}}&sig={{sig}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] the refresh is accepted", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the refresh is accepted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the refresh is accepted");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Unknown form
+GET {{base}}/api/forms/token?form=nonsense
+Accept: application/json
+
+> {%
+    client.test("[negative] an unknown form is refused", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "unsupported_form", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown form is refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown form is refused");
+            throw error;
+        }
+    });
+%}

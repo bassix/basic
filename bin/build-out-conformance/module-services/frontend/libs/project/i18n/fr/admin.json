@@ -1,0 +1,36 @@
+{
+  "services": {
+    "name": "Services",
+    "title": "Services",
+    "purpose": "Les services exploités par l’agence, lus dans un fichier du projet.",
+    "facts": {
+      "website": "Aucun changement.",
+      "admin": "La page Services, pour chaque compte autorisé à la consulter.",
+      "mail": "Aucun e-mail ni tâche planifiée.",
+      "data": "Adresses électroniques pour les demandes d’assistance."
+    },
+    "filter": { "area": "Domaine", "status": "État", "all": "Tous" },
+    "column": {
+      "name": "Service",
+      "area": "Domaine",
+      "purpose": "Fonction",
+      "status": "État",
+      "place": "Exécuté sur",
+      "address": "Adresse",
+      "documentation": "Documentation",
+      "nextStep": "Prochaine étape"
+    },
+    "count": {
+      "one": "{{count}} service",
+      "few": "{{count}} services",
+      "many": "{{count}} services",
+      "other": "{{count}} services"
+    },
+    "empty": "Aucun service ne correspond aux filtres",
+    "retry": "Réessayer",
+    "unavailable": {
+      "title": "Impossible de charger les services",
+      "text": "Veuillez réessayer dans un instant."
+    }
+  }
+}

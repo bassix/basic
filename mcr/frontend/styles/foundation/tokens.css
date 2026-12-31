@@ -1,0 +1,26 @@
+:root {
+  --motion-fast: 150ms;
+  --font-body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius-sm: 4px;
+  --radius-control: 5px;
+  --radius-md: 6px;
+  --radius-panel: 9px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  /* The one gap between panels of a view, page or panel grid (issue #60). */
+  --space-panel: 18px;
+  --space-inset: 21px;
+  --layout-entry-max: 2080px;
+  --shadow-dialog: 0 18px 70px var(--color-shadow);
+}
+
+@media (max-width: 1150px) {
+  :root {
+    --space-inset: 15px;
+  }
+}

@@ -1,0 +1,51 @@
+title: Die KI-Softwarefabrik
+description: So kommt ein Wunsch von Ihnen Schritt für Schritt geprüft auf die Website.
+sections:
+  - heading: Von der Idee bis zur Veröffentlichung
+    paragraphs:
+      - 'Nehmen wir ein Beispiel. Besucher rufen an und fragen, ob ihre Nachricht über das Kontaktformular angekommen ist. Sie möchten deshalb, dass gleich nach dem Absenden eine klare Antwort erscheint. Mit diesem einen Satz kann die Fabrik anfangen.'
+      - 'Daraus wird eine Aufgabe mit zwei Fällen. Einmal kommt die Nachricht an, einmal geht das Senden schief. Ein Entwurf zeigt beide Antworten, auch auf dem kleinen Bildschirm eines Telefons. Danach wird gebaut, geprüft und veröffentlicht.'
+    picture:
+      alt: 'Links steht das Kontaktformular vorher, ohne Antwort nach dem Absenden. Fünf Schritte führen nach unten, von der Aufgabe über Entwurf, Umsetzung und Prüfung bis zum Release. Findet die Prüfung etwas, geht es zurück zur Umsetzung. Rechts steht das Formular nachher. Es meldet, ob die Nachricht angekommen ist oder nicht gesendet wurde.'
+      caption: 'Das Beispiel aus dem Text. Nach dem Absenden zeigt das Formular, ob die Nachricht angekommen ist.'
+      labels:
+        before: Vorher
+        nothing: keine Antwort
+        after: Nachher
+        sent: Angekommen
+        failed: Nicht gesendet
+        task: [Aufgabe, 'Besucher sehen, ob ihre Nachricht ankam']
+        draft: [Entwurf, 'zeigt die Antwort, auch auf dem Telefon']
+        build: [Umsetzung, Code und Tests für beide Fälle]
+        check: [Prüfung, 'Review, Tests, Durchgang im Browser']
+        publish: [Release, die Antwort gehört zur neuen Version]
+        fix: nachbessern
+  - heading: Wer welche Aufgabe hat
+    paragraphs:
+      - 'Der Auftraggeber sind Sie. Sie entscheiden, was gebaut wird, und sehen sich das Ergebnis an. Der Product Owner plant die Arbeit, verteilt sie und nimmt sie ab. Diese Rolle und die Entwicklung übernehmen KI-Agenten. Jeder Agent bekommt eine abgegrenzte Aufgabe.'
+      - 'Wer etwas gebaut hat, prüft es nie selbst. Das Review übernimmt ein anderer Agent, meist mit dem KI-Modell eines anderen Herstellers. Ein weiterer geht im Browser den Weg Ihrer Besucher. Er schickt zum Beispiel nach einem Fehler eine zweite Nachricht und schaut nach, welche ankommt.'
+      - 'Was Sie am Ende sehen, probieren Sie im Browser aus. Den Programmcode dahinter müssen Sie dafür nicht lesen. Gefällt Ihnen etwas nicht, sagen Sie es in Ihren eigenen Worten, und die Fabrik bessert nach.'
+  - heading: Regeln, Werkzeuge und Prüfungen
+    paragraphs:
+      - 'Alle Regeln stehen als Text im Projekt. Menschen und KI lesen dieselben Seiten. Sie erfahren dort, welche Bausteine es schon gibt, wie ein Formular mit Eingaben umgeht und wann eine Aufgabe fertig ist.'
+      - 'Bei jeder Änderung starten die Tests von allein. Sie prüfen den Programmcode und suchen nach versehentlich gespeicherten Passwörtern. Vor jeder neuen Version klicken sie sich auch durch die wichtigsten Seiten. Aufgenommen wird eine Änderung erst, wenn das Review zustimmt und alle Tests grün sind.'
+  - heading: 'Acht Muster, jedes mit einer Sicherung'
+    paragraphs:
+      - 'Für die Arbeit mit KI-Agenten gibt es bekannte Muster. Die Fabrik verwendet acht davon und verlässt sich auf keines allein. Zu jedem gehört eine Sicherung, also eine Grenze, eine Bedingung zum Abbruch oder ein unabhängiger Prüfer.'
+    items:
+      - 'Schritt für Schritt. Eine Aufgabe durchläuft feste Stationen, und jede endet mit einer messbaren Prüfung.'
+      - 'Die passende Stelle. Regeln legen fest, welches Modell baut und welches prüft. Ein Versuch, der scheitert, wird nicht unverändert wiederholt.'
+      - 'Nebeneinander. Mehrere Agenten bauen gleichzeitig, möglichst in verschiedenen Bereichen. Jeder hat seine eigene Arbeitskopie.'
+      - 'Denken, handeln, nachsehen. Der Agent misst seinen Fortschritt an den Tests. Eine Zeitgrenze beendet, was sich im Kreis dreht.'
+      - 'Erst planen, dann bauen. Nach jedem Teilstück wird gefragt, ob der Rest des Plans noch stimmt.'
+      - 'Aus Kritik lernen. Das Urteil kommt immer von außen, denn ein Modell findet seine eigenen Fehler schlecht.'
+      - 'Einer führt. Der Product Owner plant und nimmt ab. Die Ausführung liegt bei Agenten mit begrenztem Auftrag.'
+      - 'Der Mensch entscheidet. Eine kurze Liste nennt, was auf ihn wartet. Alles andere hält die Arbeit nicht auf.'
+  - heading: Nach der Veröffentlichung
+    paragraphs:
+      - 'Einmal in der Woche entsteht eine neue Version. Sie enthält, was bis dahin fertig und geprüft ist. Eine Liste beschreibt in Worten, was sich geändert hat und was bei der Aktualisierung zu beachten ist. Sie können sie jederzeit nachlesen.'
+      - 'Fällt später ein Fehler auf, wird daraus die nächste Aufgabe. Sie geht denselben Weg wie jede andere. In der Aufgabe steht dann auch in einem Jahr noch, was damals entschieden wurde und warum.'
+  - heading: Die Fabrik in Ihrem Projekt
+    paragraphs:
+      - 'Ihr eigenes Projekt bekommt Regeln und Prüfungen beim Anlegen mit. Ihr Team kann damit arbeiten oder so entwickeln, wie es das gewohnt ist. Eine Anleitung zeigt an einem durchgehenden Beispiel, wie die Fabrik die erste Änderung liefert.'
+      - 'Die Website selbst braucht keine KI, um zu laufen. Die Fabrik kommt ins Spiel, wenn Sie etwas ändern oder dazubauen möchten. Auf dem Server Ihrer Website läuft sie nicht mit.'

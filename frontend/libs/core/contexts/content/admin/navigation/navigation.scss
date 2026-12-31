@@ -1,0 +1,103 @@
+@reference "#basic.css";
+
+:host {
+  .pages-workspace.with-inspector .collection > .structure-toolbar,
+  .pages-workspace.with-inspector .collection > .collection-body {
+    @apply max-xl:hidden;
+  }
+
+  .inspector-actions {
+    @apply justify-end;
+  }
+
+  .pages-workspace.with-inspector .structure-toolbar .search {
+    @apply w-full flex-none;
+  }
+
+  .pages-workspace.with-inspector .collection {
+    @apply max-xl:flex;
+  }
+
+  .address {
+    @apply min-w-0 break-all text-body-2 text-on-surface-variant;
+  }
+
+  .group-settings {
+    @apply m-0 flex min-w-0 flex-col gap-3 rounded-md border border-outline-variant p-3;
+
+    legend {
+      @apply px-1 text-label;
+    }
+  }
+
+  .link {
+    @apply break-words text-primary underline underline-offset-4;
+
+    &:focus-visible {
+      @apply rounded-sm outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .entry-row bx-badge {
+    @apply shrink-0;
+  }
+
+  .page-content {
+    @apply mt-3 flex min-w-0 flex-col gap-3;
+  }
+
+  .pages-workspace .entry-form {
+    @apply gap-3;
+
+    bx-tab {
+      @apply py-2;
+    }
+  }
+
+  .url-preview {
+    @apply break-all text-body-2 text-on-surface-variant;
+  }
+
+  .validation {
+    @apply text-body-2 text-error;
+  }
+
+  .listing-members {
+    @apply flex max-h-80 flex-col gap-3 overflow-auto;
+  }
+
+  .identity-fields {
+    @apply grid min-w-0 gap-3;
+
+    &.routable {
+      @apply md:grid-cols-2;
+    }
+
+    .url-preview,
+    .validation {
+      @apply md:col-span-2;
+    }
+  }
+
+  .roots-toolbar {
+    @apply flex min-w-0 flex-wrap items-end gap-3 rounded-lg border border-outline-variant p-3;
+  }
+
+  .trash-filter {
+    @apply w-full min-w-0 flex-none;
+  }
+
+  .root-selector {
+    @apply min-w-0 flex-1 basis-40;
+  }
+
+  .root-context {
+    @apply w-full break-words text-body-2 text-on-surface-variant;
+  }
+
+  .root-removal {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  @apply flex min-w-0 flex-col gap-4;
+}

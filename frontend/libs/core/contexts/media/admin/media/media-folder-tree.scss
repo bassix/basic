@@ -1,0 +1,70 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  cdk-tree {
+    @apply block min-w-0;
+  }
+
+  cdk-tree-node {
+    @apply flex min-h-11 min-w-0 items-center gap-1 rounded-md pr-1 text-body-2 text-on-surface focus-visible:outline-2 focus-visible:outline-focus-ring;
+  }
+
+  cdk-tree-node.selected {
+    @apply bg-secondary-container text-on-secondary-container;
+  }
+
+  cdk-tree-node.drop-before {
+    @apply border-t-2 border-primary;
+  }
+
+  cdk-tree-node.drop-after {
+    @apply border-b-2 border-primary;
+  }
+
+  cdk-tree-node.drop-inside {
+    @apply bg-primary-container text-on-primary-container outline-2 outline-primary;
+  }
+
+  .handle-spacer {
+    @apply size-11 shrink-0 lg:h-10 lg:w-8;
+  }
+
+  .drop-feedback {
+    @apply py-2 text-body-2 text-on-surface-variant;
+  }
+
+  .toggle {
+    @apply text-inherit hover:text-on-surface;
+  }
+
+  .toggle,
+  .toggle-spacer {
+    @apply inline-flex h-10 w-8 shrink-0 items-center justify-center;
+  }
+
+  .folder-name {
+    @apply min-w-0 flex-1 cursor-pointer py-2 text-left wrap-break-word;
+  }
+
+  .empty {
+    @apply block text-on-surface-variant;
+  }
+
+  .menu-action {
+    @apply block w-full px-4 py-2 text-left text-body-2 text-on-surface hover:bg-surface-variant focus:bg-surface-variant;
+  }
+
+  .delete-folder {
+    @apply text-error;
+  }
+
+  button {
+    @apply cursor-pointer rounded-md text-body-2 hover:bg-surface-variant focus-visible:outline-2 focus-visible:outline-focus-ring disabled:cursor-default disabled:opacity-50;
+  }
+
+  .branch-pages {
+    @apply min-w-0 flex-1 py-2 text-on-surface-variant;
+  }
+}

@@ -1,0 +1,35 @@
+@reference "#basic.css";
+
+:host {
+  @apply contents;
+
+  .form {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
+  }
+
+  .wide,
+  .expand,
+  h3,
+  p,
+  bx-admin-save-recovery,
+  bx-alert,
+  .buttons {
+    @apply sm:col-span-2;
+  }
+
+  .expand {
+    @apply justify-self-start;
+  }
+
+  .buttons {
+    @apply flex flex-wrap justify-end gap-3;
+  }
+
+  h3 {
+    @apply text-body-1 weight-semibold;
+  }
+
+  a {
+    @apply text-primary underline;
+  }
+}

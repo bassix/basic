@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Nieuw e-mailadres voor een bestaand account – {{ branding.siteName }}{% endblock %}
+{% block content %}Iemand met een account bij {{ branding.siteName }} wil dit e-mailadres voortaan voor dat account gebruiken. Dit bericht bevestigt geen registratie.
+
+Hebt u deze wijziging niet aangevraagd, dan kunt u dit bericht negeren: er verandert niets en het account houdt zijn huidige adres.
+
+Hebt u de wijziging wel aangevraagd, bevestig deze dan via de onderstaande link; de link werkt één keer en verloopt op {{ fields.expiresAt }}.
+
+E-mailwijziging bevestigen: {{ fields.link }}
+{% endblock %}

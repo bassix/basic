@@ -1,0 +1,14 @@
+@reference "#basic.css";
+
+:host {
+  @apply block max-md:w-full;
+
+  // three equal buttons over the width of a phone; with enlarged text they go below each other
+  .choice {
+    @apply relative flex max-md:flex-1 max-md:basis-22;
+  }
+
+  bx-button {
+    @apply flex-1;
+  }
+}

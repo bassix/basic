@@ -1,0 +1,5 @@
+@reference "#basic.css";
+
+:host .buttons {
+  @apply flex flex-wrap justify-end gap-3;
+}

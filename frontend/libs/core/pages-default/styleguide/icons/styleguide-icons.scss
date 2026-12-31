@@ -1,0 +1,21 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .icons {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
+
+    li {
+      @apply flex min-w-0 items-center gap-3 text-body-2 text-on-surface;
+    }
+
+    code {
+      @apply whitespace-nowrap;
+    }
+  }
+
+  .labelled {
+    @apply flex items-center gap-2 text-body-1 text-on-surface;
+  }
+}

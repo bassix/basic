@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "einblicke-8",
+  "prompt": "a Central European fashion designer, a stylish woman in her thirties with sleek dark hair and a tasteful tailored beige coat, adjusting a garment on a mannequin in her airy atelier with fabric rolls and a rack of plain clothes, smiling softly, elegant and modest clothing, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 3753846650,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Zu Besuch im Modeatelier",
+      "en": "Visiting the fashion atelier",
+      "fr": "Visite à l’atelier de mode",
+      "es": "Visita al taller de moda",
+      "it": "Visita all’atelier di moda",
+      "nl": "Op bezoek in het modeatelier",
+      "pl": "Wizyta w atelier mody"
+    },
+    "alt": {
+      "de": "Eine Modedesignerin rückt ein Kleidungsstück an einer Schneiderpuppe zurecht.",
+      "en": "A fashion designer adjusts a garment on a mannequin.",
+      "fr": "Une styliste ajuste un vêtement sur un mannequin de couture.",
+      "es": "Una diseñadora de moda ajusta una prenda sobre un maniquí.",
+      "it": "Una stilista sistema un capo su un manichino.",
+      "nl": "Een modeontwerpster past een kledingstuk aan op een paspop.",
+      "pl": "Projektantka mody poprawia ubranie na manekinie."
+    },
+    "caption": {
+      "de": "Fiktiver Kundenbesuch der Webagentur in einem Modeatelier.",
+      "en": "A fictional agency client visit to a fashion atelier.",
+      "fr": "Une visite fictive de l’agence chez un client dans un atelier de mode.",
+      "es": "Una visita ficticia de la agencia a un cliente en un taller de moda.",
+      "it": "Una visita immaginaria dell’agenzia a un cliente in un atelier di moda.",
+      "nl": "Een fictief klantbezoek van het bureau aan een modeatelier.",
+      "pl": "Fikcyjna wizyta agencji u klienta w atelier mody."
+    }
+  }
+}

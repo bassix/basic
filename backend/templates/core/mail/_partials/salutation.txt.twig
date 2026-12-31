@@ -1,0 +1,3 @@
+{% set recipientName = fields.recipientName|default('')|trim %}
+{% if locale == 'de' %}Guten Tag{% elseif locale == 'pl' %}Dzień dobry{% elseif locale == 'fr' %}Bonjour{% elseif locale == 'es' %}Hola{% elseif locale == 'nl' %}Goedendag{% elseif locale == 'it' %}Buongiorno{% else %}Hello{% endif %}{% if recipientName is not empty %} {{ recipientName }}{% endif %},
+{{ "\n" -}}

@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}A contact request was assigned to you – {{ branding.siteName }}{% endblock %}
+{% block content %}A contact request from {{ fields.name }} was assigned to you.
+
+Subject: {{ fields.subject is not empty ? fields.subject : "(no subject)" }}
+
+Open the request: {{ fields.link }}
+
+This message was sent automatically.
+{% endblock %}

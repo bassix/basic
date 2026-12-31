@@ -1,0 +1,251 @@
+@let list = book();
+<section aria-labelledby="persons-title">
+  <div class="head">
+    <h2 id="persons-title" tabindex="-1" aria-live="polite">
+      {{ 'admin.people.contactPerson.title' | transloco }}
+      @if (list) {
+        ({{ list.total }})
+      }
+    </h2>
+    @if (editable() && list) {
+      <bx-button class="add" [disabled]="blocked() || list.total >= list.max" (click)="edit()">{{
+        'admin.people.contactPerson.add' | transloco
+      }}</bx-button>
+    }
+  </div>
+  @if (!open()) {
+    <ng-container [ngTemplateOutlet]="refusal" />
+  }
+  @if (list) {
+    @if (!current() && !directory.isLoading()) {
+      <bx-alert tone="error">{{ 'admin.people.conflict' | transloco }}</bx-alert>
+      <bx-button variant="secondary" (click)="reload.emit()">{{
+        'admin.people.addresses.reload' | transloco
+      }}</bx-button>
+    }
+    @if (list.total >= list.max) {
+      <p>{{ 'admin.people.contactPerson.limit' | transloco }}</p>
+    }
+    @if (list.total) {
+      <bx-table
+        [caption]="'admin.people.contactPerson.title' | transloco"
+        [columns]="columns()"
+        [rows]="rows()"
+        [wrap]="true"
+        [cards]="true"
+        cardBreakpoint="lg"
+        [cardSort]="false"
+        [cellTemplates]="{ name: detail, email: address, actions: menu }"
+      />
+    } @else {
+      <bx-empty-state [heading]="'admin.people.contactPerson.empty' | transloco" />
+    }
+  } @else if (!directory.error()) {
+    <bx-skeleton [lines]="2" />
+  }
+</section>
+<ng-template #detail let-row>
+  @let person = entry(row);
+  @if (active()) {
+    <bx-button
+      class="select"
+      [attr.data-person]="person.id"
+      variant="tertiary"
+      [disabled]="blocked()"
+      (click)="edit(person)"
+      >{{ name(person) }}</bx-button
+    >
+  } @else {
+    <span>{{ name(person) }}</span>
+  }
+  @if (person.main) {
+    <bx-badge>{{ 'admin.people.contactPerson.main' | transloco }}</bx-badge>
+  }
+</ng-template>
+<ng-template #address let-row>
+  <span class="address">{{ entry(row).email }}</span>
+</ng-template>
+<ng-template #menu let-row>
+  @let person = entry(row);
+  @if (readable()) {
+    <bx-menu-button
+      icon="more_vert"
+      [label]="'admin.people.contactPerson.action' | transloco: { name: name(person) }"
+      placement="auto"
+      align="end"
+    >
+      @if (editable() && person.actions.includes('edit')) {
+        <button
+          type="button"
+          role="menuitem"
+          tabindex="-1"
+          [disabled]="blocked()"
+          (click)="edit(person)"
+        >
+          {{ 'addresses.edit' | transloco }}
+        </button>
+      }
+      @if (editable() && person.actions.includes('main')) {
+        <button
+          type="button"
+          role="menuitem"
+          tabindex="-1"
+          [disabled]="blocked()"
+          (click)="promote(person)"
+        >
+          {{ 'admin.people.contactPerson.makeMain' | transloco }}
+        </button>
+      }
+      <button
+        type="button"
+        role="menuitem"
+        tabindex="-1"
+        [disabled]="!current()"
+        (click)="export(person)"
+      >
+        {{ 'admin.customers.export' | transloco }}
+      </button>
+      @if (canDelete(person)) {
+        <button
+          type="button"
+          role="menuitem"
+          tabindex="-1"
+          [disabled]="blocked()"
+          (click)="remove(person)"
+        >
+          {{ 'admin.people.contactPerson.remove' | transloco }}
+        </button>
+      }
+    </bx-menu-button>
+  }
+</ng-template>
+<bx-dialog
+  initialFocus="form input, form select"
+  [heading]="heading()"
+  [open]="open()"
+  [closeGuard]="guardClose"
+  [locked]="busy()"
+  (openChange)="$event || open.set(false)"
+>
+  @if (open()) {
+    @if (editable()) {
+      <form class="form" novalidate (submit)="save($event)">
+        <fieldset [bxBusyFields]="saving()">
+          <bx-form-field
+            [label]="'admin.people.field.firstName' | transloco"
+            [error]="fieldError('firstName')"
+            ><bx-input autocomplete="off" [formField]="draft.firstName"
+          /></bx-form-field>
+          <bx-form-field
+            [label]="'admin.people.field.lastName' | transloco"
+            [hint]="
+              !accepted() && !draft.email().required() && !fieldError('lastName')
+                ? ('admin.people.number.identify' | transloco)
+                : undefined
+            "
+            [error]="fieldError('lastName')"
+            ><bx-input autocomplete="off" [formField]="draft.lastName"
+          /></bx-form-field>
+          @if (accepted()) {
+            <p>{{ selected()?.email }}</p>
+            @if (accounts()) {
+              <p>{{ 'admin.people.contactPerson.hasAccount' | transloco }}</p>
+            }
+          } @else {
+            <bx-form-field
+              [label]="
+                (draft.email().required() ? 'admin.users.field.email' : 'admin.people.field.email')
+                  | transloco
+              "
+              [required]="draft.email().required()"
+              [hint]="
+                accounts() && selected()?.account
+                  ? ('admin.people.invitedAddress' | transloco)
+                  : undefined
+              "
+              [error]="fieldError('email')"
+              ><bx-input type="email" autocomplete="off" [formField]="draft.email"
+            /></bx-form-field>
+          }
+          <bx-form-field
+            [label]="'admin.people.field.function' | transloco"
+            [error]="fieldError('function')"
+            ><bx-input autocomplete="off" [formField]="draft.function"
+          /></bx-form-field>
+          <bx-form-field
+            [label]="
+              (selected() ? 'admin.users.field.locale' : 'admin.people.field.locale') | transloco
+            "
+            [error]="fieldError('locale')"
+            ><bx-select
+              [options]="language.options()"
+              [formField]="draft.locale"
+              [placeholder]="selected() ? '' : ('admin.users.invite.siteDefault' | transloco)"
+          /></bx-form-field>
+        </fieldset>
+        <ng-container [ngTemplateOutlet]="refusal" />
+        <div class="buttons">
+          <bx-button variant="secondary" [disabled]="busy()" (click)="cancel()">{{
+            'admin.users.cancel' | transloco
+          }}</bx-button>
+          <bx-button type="submit" [loading]="saving()" [disabled]="blocked()">{{
+            (selected() ? 'admin.customers.save' : 'admin.people.contactPerson.add') | transloco
+          }}</bx-button>
+        </div>
+      </form>
+    } @else if (selected(); as person) {
+      <ng-container [ngTemplateOutlet]="refusal" />
+      <p>{{ person.email }}</p>
+      <p>{{ person.function }}</p>
+      <p>{{ language.name(person.locale) }}</p>
+    }
+    @if (selected(); as person) {
+      <bx-person-contacts
+        [discard]="discard()"
+        [personal]="person"
+        [accounts]="accounts()"
+        [person]="customer()"
+        [editable]="editable()"
+        [locked]="saving() || locked() || outdated()"
+        (revised)="revised.emit($event)"
+        (reload)="reload.emit()"
+      />
+    }
+  }
+</bx-dialog>
+<bx-person-export [(open)]="exporting" [person]="target()" (turned)="exportTurned.emit()" />
+<bx-person-remove
+  [accounts]="accounts()"
+  [(open)]="removing"
+  [person]="target()"
+  (removed)="removed()"
+  (reloaded)="reload.emit()"
+/>
+<ng-template #refusal>
+  @if (directory.error()) {
+    <bx-alert tone="error">{{ 'admin.customers.loadTitle' | transloco }}</bx-alert>
+    <bx-button variant="secondary" (click)="directory.reload()">{{
+      'admin.users.retry' | transloco
+    }}</bx-button>
+  }
+  @if (retryAfter(); as seconds) {
+    <bx-rate-limit-notice [retryAfter]="seconds" />
+  }
+  @if (taken()?.text ?? failure(); as error) {
+    <bx-alert tone="error"
+      >{{ error | transloco }}
+      @if (taken()?.customer; as id) {
+        <a
+          [queryParams]="taken()?.legacy || accounts() ? {} : { owner: 'record' }"
+          [routerLink]="[taken()?.legacy ? '/customers/legacy' : '/customers', id]"
+          >{{ 'admin.customers.invite.open' | transloco }}</a
+        >
+      }
+    </bx-alert>
+    @if (outdated()) {
+      <bx-button variant="secondary" (click)="reload.emit()">{{
+        'admin.people.addresses.reload' | transloco
+      }}</bx-button>
+    }
+  }
+</ng-template>

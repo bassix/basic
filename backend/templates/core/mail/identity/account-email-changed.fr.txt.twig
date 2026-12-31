@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Votre adresse e-mail a été modifiée – {{ branding.siteName }}{% endblock %}
+{% block content %}L’adresse de connexion de votre compte sur {{ branding.siteName }} a été modifiée le {{ fields.date }}. Cette adresse ne permet plus de vous connecter.
+
+{% if fields.customerOnly|default('') == '1' %}Si vous n’êtes pas à l’origine de cette action, contactez immédiatement {{ branding.siteName }}.{% else %}Si vous n’êtes pas à l’origine de cette action, contactez immédiatement un administrateur de {{ branding.siteName }}.{% endif %}
+{% endblock %}

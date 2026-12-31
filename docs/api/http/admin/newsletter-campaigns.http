@@ -1,0 +1,426 @@
+# Newsletter campaigns of the admin (R-30-30 to R-30-37, newsletter package 4). Needs a signed-in Administrator (run auth/login.http first).
+# Synthetic drafts only: the file creates and changes two drafts named "QA HTTP campaign" and never schedules, sends or cancels a real campaign
+# (scheduling, sending, pause, resume, the consent check at send time and the aggregated outbox row are covered by the PHPUnit tests; here the
+# refusals of those actions are proven). Created drafts stay as drafts; delete them in the database of a throw-away target.
+# Subject/body unknown braces stay literal, including {{ "x"|raw }}. Salutations use {{name}} or {{name|dear reader}};
+# preview/test nameVariant is sample (Ada Lovelace, the default) or none; it never selects a subscriber.
+# An explicit internal test send uses {"locale":"en","recipients":["<internal catalog address>"],"nameVariant":"none"};
+# this collection never sends a successful test mail.
+
+### [write] The draft campaign is created
+POST {{base}}/api/admin/newsletter/campaigns
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"name": "QA HTTP campaign", "content": {"en": {"subject": "QA HTTP campaign", "preheader": "Synthetic", "body": "Synthetic **text** for the API collection.\n\n[Unsubscribe]({{unsubscribeUrl}})"}}}
+
+> {%
+    client.test("[write] The draft campaign is created", () => {
+        try {
+            client.assert(response.status === 201 && response.body.status === "draft" && response.body.content.en.subject === "QA HTTP campaign", String(response.status));
+            client.log("HTTP-CHECK PASS [write] The draft campaign is created");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The draft campaign is created");
+            throw error;
+        }
+    });
+    client.global.set("newsletter_campaign_id", response.body.id);
+    client.global.set("newsletter_campaign_version", response.body.version);
+%}
+
+### [write] GET proves the draft is stored
+GET {{base}}/api/admin/newsletter/campaigns/{{newsletter_campaign_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] the stored draft is read back", () => {
+        try {
+            client.assert(response.status === 200 && response.body.name === "QA HTTP campaign" && response.body.status === "draft", String(response.status));
+            client.log("HTTP-CHECK PASS [write] the stored draft is read back");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the stored draft is read back");
+            throw error;
+        }
+    });
+%}
+
+### [write] The draft is changed with its version
+PUT {{base}}/api/admin/newsletter/campaigns/{{newsletter_campaign_id}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version": {{newsletter_campaign_version}}, "name": "QA HTTP campaign", "content": {"en": {"subject": "QA HTTP campaign, second text", "preheader": "", "body": "Second **text**."}}}
+
+> {%
+    client.test("[write] the draft text is changed", () => {
+        try {
+            client.assert(response.status === 200 && response.body.content.en.subject === "QA HTTP campaign, second text" && response.body.version > Number(client.global.get("newsletter_campaign_version")), String(response.status));
+            client.log("HTTP-CHECK PASS [write] the draft text is changed");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the draft text is changed");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the changed text
+GET {{base}}/api/admin/newsletter/campaigns/{{newsletter_campaign_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] the changed text is read back", () => {
+        try {
+            client.assert(response.status === 200 && response.body.content.en.body === "Second **text**.", String(response.status));
+            client.log("HTTP-CHECK PASS [write] the changed text is read back");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the changed text is read back");
+            throw error;
+        }
+    });
+%}
+
+### [write] The campaign is duplicated
+POST {{base}}/api/admin/newsletter/campaigns/{{newsletter_campaign_id}}/duplicate
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] the copy is a new draft", () => {
+        try {
+            client.assert(response.status === 201 && response.body.status === "draft" && response.body.name === "QA HTTP campaign (copy)", String(response.status));
+            client.log("HTTP-CHECK PASS [write] the copy is a new draft");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the copy is a new draft");
+            throw error;
+        }
+    });
+    client.global.set("newsletter_campaign_copy_id", response.body.id);
+%}
+
+### [write] GET proves the copy
+GET {{base}}/api/admin/newsletter/campaigns/{{newsletter_campaign_copy_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] the copy is read back", () => {
+        try {
+            client.assert(response.status === 200 && response.body.name === "QA HTTP campaign (copy)", String(response.status));
+            client.log("HTTP-CHECK PASS [write] the copy is read back");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the copy is read back");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The campaign list
+GET {{base}}/api/admin/newsletter/campaigns?limit=5
+Accept: application/json
+
+> {%
+    client.test("[smoke] the list answers a page of campaigns", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.items) && response.body.items.every(item => typeof item.status === "string"), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the list answers a page of campaigns");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the list answers a page of campaigns");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The sample-name preview of one language
+POST {{base}}/api/admin/newsletter/campaigns/preview
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"locale": "en", "nameVariant": "sample", "subject": "Preview {{name}} {{7*7}}", "preheader": "Line", "body": "<script>alert(1)</script>\n\n[x](javascript:alert(2))\n\nHello {{name|dear reader}}, {{subscriber.firstName}} {{ \"x\"|raw }}\n\n[Unsubscribe]({{unsubscribeUrl}})"}
+
+> {%
+    client.test("[smoke] the preview neutralises a script and a javascript link", () => {
+        try {
+            client.assert(response.status === 200 && !response.body.html.includes("<script") && !response.body.html.includes("javascript:") && response.body.subject === "Preview Ada Lovelace {{7*7}}" && response.body.text.includes('{{ "x"|raw }}') && response.body.text.includes("{{subscriber.firstName}}") && response.body.text.includes("Hello Ada Lovelace,") && response.body.html.includes("Hello Ada Lovelace,"), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the preview neutralises a script and a javascript link");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the preview neutralises a script and a javascript link");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The no-name preview uses the fallback without a gap
+POST {{base}}/api/admin/newsletter/campaigns/preview
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"locale": "en", "nameVariant": "none", "subject": "Hello {{name}}, Hello {{name|dear reader}},", "preheader": "", "body": "Hello {{name}}, Hello {{name|dear reader}},\n\n[Unsubscribe]({{unsubscribeUrl}}) [Preferences]({{preferencesUrl}})"}
+
+> {%
+    client.test("[smoke] the no-name preview renders both salutation forms", () => {
+        try {
+            const greeting = "Hello, Hello dear reader,";
+            client.assert(response.status === 200 && response.body.subject === greeting && response.body.html.includes(greeting) && response.body.text.includes(greeting) && response.body.html.includes("/newsletter/unsubscribe/test") && response.body.text.includes("/en/newsletter/preferences/test"), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the no-name preview renders both salutation forms");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the no-name preview renders both salutation forms");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The test recipients
+GET {{base}}/api/admin/newsletter/campaigns/test-recipients
+Accept: application/json
+
+> {%
+    client.test("[smoke] the internal test addresses are listed", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.recipients) && response.body.max === 5, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the internal test addresses are listed");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the internal test addresses are listed");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The audience of the campaign
+GET {{base}}/api/admin/newsletter/campaigns/{{newsletter_campaign_id}}/audience
+Accept: application/json
+
+> {%
+    client.test("[smoke] the audience answers counts and the rate", () => {
+        try {
+            client.assert(response.status === 200 && Number.isInteger(response.body.recipients) && Number.isInteger(response.body.perHour), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the audience answers counts and the rate");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the audience answers counts and the rate");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A subject with a line break is refused
+POST {{base}}/api/admin/newsletter/campaigns
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"name": "QA HTTP canary", "content": {"en": {"subject": "Hello\r\nBcc: canary-header@example.org", "preheader": "", "body": "x"}}}
+
+> {%
+    client.test("[negative] a subject with CRLF is refused and not echoed", () => {
+        try {
+            client.assert(response.body.type === "about:blank" && response.status === 422 && response.body.code === "validation" && !JSON.stringify(response.body).includes("canary-header"), String(response.status));
+            client.log("HTTP-CHECK PASS [negative] a subject with CRLF is refused and not echoed");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] a subject with CRLF is refused and not echoed");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A stale version is refused
+PUT {{base}}/api/admin/newsletter/campaigns/{{newsletter_campaign_id}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version": 1, "name": "QA HTTP campaign", "content": {"en": {"subject": "Stale", "preheader": "", "body": "Stale"}}}
+
+> {%
+    client.test("[negative] a stale version is a conflict", () => {
+        try {
+            client.assert(response.body.type === "about:blank" && response.status === 409 && response.body.code === "version_conflict", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] a stale version is a conflict");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] a stale version is a conflict");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A test send to a subscriber address is refused
+POST {{base}}/api/admin/newsletter/campaigns/{{newsletter_campaign_id}}/test
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"locale": "en", "recipients": ["qa-subscriber@example.invalid"]}
+
+> {%
+    client.test("[negative] only internal addresses receive a test", () => {
+        try {
+            client.assert(response.body.type === "about:blank" && response.status === 422 && response.body.code === "validation", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] only internal addresses receive a test");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] only internal addresses receive a test");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A draft cannot be scheduled without a test
+POST {{base}}/api/admin/newsletter/campaigns/{{newsletter_campaign_id}}/schedule
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"scheduledAt": "2099-01-01T10:00:00Z", "expectedRecipients": 1}
+
+> {%
+    client.test("[negative] scheduling needs a test send of the current text", () => {
+        try {
+            client.assert(response.body.type === "about:blank" && response.status === 409 && response.body.violations[0].code === "test_required", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] scheduling needs a test send of the current text");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] scheduling needs a test send of the current text");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A draft cannot be paused
+POST {{base}}/api/admin/newsletter/campaigns/{{newsletter_campaign_id}}/pause
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] only a sending campaign pauses", () => {
+        try {
+            client.assert(response.body.type === "about:blank" && response.status === 409 && response.body.violations[0].code === "campaign_not_sending", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] only a sending campaign pauses");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] only a sending campaign pauses");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A draft cannot be resumed
+POST {{base}}/api/admin/newsletter/campaigns/{{newsletter_campaign_id}}/resume
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] only a paused campaign resumes", () => {
+        try {
+            client.assert(response.body.type === "about:blank" && response.status === 409, String(response.status));
+            client.log("HTTP-CHECK PASS [negative] only a paused campaign resumes");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] only a paused campaign resumes");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A draft cannot be cancelled
+POST {{base}}/api/admin/newsletter/campaigns/{{newsletter_campaign_id}}/cancel
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] a draft is edited, not cancelled", () => {
+        try {
+            client.assert(response.body.type === "about:blank" && response.status === 409 && response.body.violations[0].code === "campaign_not_cancellable", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] a draft is edited, not cancelled");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] a draft is edited, not cancelled");
+            throw error;
+        }
+    });
+%}
+
+### [negative] The retry of an unknown campaign
+POST {{base}}/api/admin/newsletter/campaigns/018f0000-0000-7000-8000-000000000000/retry
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{}
+
+> {%
+    client.test("[negative] The retry of an unknown campaign", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] The retry of an unknown campaign");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] The retry of an unknown campaign");
+            throw error;
+        }
+    });
+%}
+
+# Campaign inspection: page/limit (max 50), q (max 120), sending and report.
+# Campaign door requires send; full address/search/link require subscriber-read.
+# Outbox requires read+manage, independent of send; ordinary addresses stay visible.
+# The nullable name is current subscriber data, disclosed only with the address; never for internal/erased identities.
+# CSV Display Name uses that stored name, otherwise the address; q searches addresses only.
+# Internal/erased identities never match q; entry/withAddress cannot grant disclosure.
+# Responses are no-store; retryAvailable grants no mutation right.
+
+### [negative] newsletter-campaigns absent campaign inspection
+GET {{base}}/api/admin/newsletter/campaigns/018f0000-0000-7000-8000-000000000000/recipients?page=1&limit=25&sending=failed&report=any
+Accept: application/json
+
+> {%
+    client.test("[negative] newsletter-campaigns absent campaign inspection", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.assert(!Object.prototype.hasOwnProperty.call(response.body, "items") && !Object.prototype.hasOwnProperty.call(response.body, "total"), "Refusal must disclose no recipient context");
+            client.log("HTTP-CHECK PASS [negative] newsletter-campaigns absent campaign inspection");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] newsletter-campaigns absent campaign inspection");
+            throw error;
+        }
+    });
+%}
+
+### [negative] newsletter-campaigns campaign recipient bound
+GET {{base}}/api/admin/newsletter/campaigns/018f0000-0000-7000-8000-000000000000/recipients?limit=51
+Accept: application/json
+
+> {%
+    client.test("[negative] newsletter-campaigns campaign recipient bound", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.assert(!Object.prototype.hasOwnProperty.call(response.body, "items") && !Object.prototype.hasOwnProperty.call(response.body, "total"), "Refusal must disclose no recipient context");
+            client.log("HTTP-CHECK PASS [negative] newsletter-campaigns campaign recipient bound");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] newsletter-campaigns campaign recipient bound");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Missing campaign page cannot export private recipients
+GET {{base}}/api/admin/newsletter/campaigns/018f0000-0000-7000-8000-000000000000/recipients/export.csv?page=2&limit=50&sending=failed&report=none
+Accept: text/csv
+
+> {%
+    client.test("[negative] missing campaign export is refused", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] missing campaign export is refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] missing campaign export is refused");
+            throw error;
+        }
+    });
+%}

@@ -1,0 +1,33 @@
+<div
+  class="drop-zone"
+  [class.large]="size() === 'lg'"
+  [class.active]="active()"
+  [class.disabled]="disabled()"
+  (dragover)="over($event)"
+  (dragleave)="leave($event)"
+  (drop)="drop($event)"
+>
+  <input
+    #picker
+    type="file"
+    hidden
+    [accept]="accept()"
+    [multiple]="multiple()"
+    [disabled]="disabled()"
+    [attr.aria-label]="chooseLabel()"
+    (change)="pick($event)"
+  />
+  @if (!externalTrigger()) {
+    <bx-button
+      variant="secondary"
+      icon="attach_file"
+      [disabled]="disabled()"
+      [describedBy]="hintId"
+      [attr.data-drop-active]="active() || null"
+      (click)="choose()"
+      >{{ chooseLabel() }}</bx-button
+    >
+  }
+  <span class="drop-line">{{ active() ? dropActiveLabel() : dropLabel() }}</span>
+  <div class="hint" [id]="hintId"><ng-content /></div>
+</div>

@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Bevestig uw e-mailadres – {{ branding.siteName }}{% endblock %}
+{% block content %}U hebt een account bij {{ branding.siteName }} aangevraagd. Bevestig uw adres en kies uw wachtwoord via de onderstaande link; deze werkt één keer en verloopt op {{ fields.expiresAt }}.
+
+Bevestigen en wachtwoord kiezen: {{ fields.link }}
+
+Hebt u dit niet aangevraagd, negeer dit bericht dan; zonder de link wordt geen account bruikbaar.
+{% endblock %}

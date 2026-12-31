@@ -1,0 +1,17 @@
+# Build-out data, not container configuration. Availability and default of a starter module may be overridden;
+# an entry `project_<name>` declares a module of this project (R-42-13, docs/extension-points.md "Project modules").
+#
+# The profile also switches two starter modules off (#2111), the supported way (docs/extension-points.md): the starter's own
+# tests inside this build-out stay green (the test environment pins the starter modules), while dev and prod honour the file.
+modules:
+    newsletter: { available: false }
+    statistics: { default: false }
+    project_services:
+        context: Services
+        actions: ['project.services.read']
+        routes: ['/api/admin/project/services']
+        # Simulated support records. The example makes no external request.
+        privacy: fragment
+        personal_data: true
+        provider: [support.example.org]
+        retained_probe: App\Project\Services\ServiceRetention

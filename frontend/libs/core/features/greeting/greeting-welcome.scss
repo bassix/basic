@@ -1,0 +1,25 @@
+@reference "#basic.css";
+
+// The welcome section below the brand banner (R-21-41, R-21-42): left-aligned on the content grid, no minimum height.
+// The statements below carry their own top padding, so this section has only the gap below the banner (R-21-43).
+:host {
+  @apply block;
+
+  .welcome {
+    @apply flex flex-col items-start gap-6 pt-section-mobile md:pt-section;
+  }
+
+  // the size of the name; the single line and the shrinking of a long name are `.bx-welcome-*` in styles.scss
+  .heading {
+    @apply w-full max-w-full text-display-1-m font-heading text-heading md:text-display-1;
+  }
+
+  .subline {
+    @apply text-body-1 text-on-surface-variant;
+  }
+
+  // the polite announcement of a new name, for screen readers only
+  .live {
+    @apply sr-only;
+  }
+}

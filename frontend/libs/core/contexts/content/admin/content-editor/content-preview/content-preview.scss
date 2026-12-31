@@ -1,0 +1,9 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col items-start;
+
+  .preview-actions {
+    @apply sticky top-0 z-raised flex flex-wrap gap-2 bg-surface py-2;
+  }
+}

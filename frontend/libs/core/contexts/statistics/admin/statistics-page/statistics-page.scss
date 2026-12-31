@@ -1,0 +1,50 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-3 md:gap-4;
+
+  // the figures of the range before stay in place until the new ones arrive
+  .figures {
+    @apply @container flex flex-col gap-3 transition-opacity duration-150 motion-reduce:transition-none md:gap-4;
+
+    &[data-stale] {
+      @apply opacity-50;
+    }
+  }
+
+  .visits {
+    @apply flex flex-col gap-3;
+  }
+
+  .rankings {
+    @apply grid grid-cols-1 gap-3 md:gap-4;
+
+    // the container measures in rem: with enlarged text the lists stand below each other
+    @container (width >= 40rem) {
+      @apply grid-cols-3;
+    }
+
+    // lines of the three lists stay level when one heading needs two lines
+    bx-rank-list {
+      @apply h-full justify-end;
+    }
+  }
+
+  // The text of the button ends at the edge of the card, and its height does not change the height of the header.
+  .all {
+    @apply -my-3 -mr-3 md:-my-1.5;
+  }
+
+  // the short text on a phone and while three cards share a narrow page
+  .long {
+    @apply max-xl:hidden;
+  }
+
+  .short {
+    @apply xl:hidden;
+  }
+
+  .note {
+    @apply text-dense-label weight-regular text-on-surface-variant;
+  }
+}

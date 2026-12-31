@@ -1,0 +1,40 @@
+@if (figures(); as list) {
+  <dl class="figures">
+    @for (figure of list; track figure.key) {
+      <div class="figure">
+        <dt>{{ 'admin.statistics.' + figure.key | transloco }}</dt>
+        <dd class="number">{{ figure.value | bxNumber: figure.format }}</dd>
+        @if (figure.change; as change) {
+          <dd class="change" [attr.data-good]="change.good">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              @switch (change.direction) {
+                @case ('more') {
+                  <path fill="currentColor" d="M6 1.5 11 9.5H1Z" />
+                }
+                @case ('less') {
+                  <path fill="currentColor" d="M6 10.5 1 2.5H11Z" />
+                }
+                @default {
+                  <path stroke="currentColor" stroke-width="2" d="M1.5 6H10.5" />
+                }
+              }
+            </svg>
+            {{ figure.text }}
+          </dd>
+        } @else if (reserve()) {
+          <dd class="change" aria-hidden="true">&nbsp;</dd>
+        }
+      </div>
+    }
+  </dl>
+} @else {
+  <div class="figures" aria-hidden="true">
+    @for (key of keys(); track key) {
+      <div class="figure">
+        <span class="number shape bx-pulse">&nbsp;</span>
+        <span class="label shape bx-pulse">&nbsp;</span>
+        <span class="change shape bx-pulse">&nbsp;</span>
+      </div>
+    }
+  </div>
+}

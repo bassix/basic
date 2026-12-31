@@ -1,0 +1,63 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .hero {
+    @apply flex flex-col items-start gap-6 py-6 md:py-8;
+  }
+
+  // a long name breaks inside the word rather than leave the screen
+  // a `background` slot (a photo) fills the section behind the text; the scrim and the inverse text colour keep AA contrast
+  .backdrop {
+    @apply absolute inset-0 -z-10 overflow-hidden rounded-lg after:absolute after:inset-0 after:bg-inverse-surface/60 empty:hidden;
+  }
+
+  .hero:has(.backdrop:not(:empty)) {
+    @apply relative isolate min-h-72 justify-end px-6 text-inverse-on-surface md:min-h-112 md:px-12;
+
+    .heading,
+    .text,
+    .eyebrow,
+    .checklist,
+    .checklist bx-icon {
+      @apply text-inverse-on-surface;
+    }
+  }
+
+  .eyebrow {
+    @apply text-label text-on-surface-variant uppercase empty:hidden;
+  }
+
+  .badge {
+    @apply empty:hidden;
+  }
+
+  .checklist {
+    @apply flex flex-col gap-2 text-body-1 text-on-surface-variant;
+
+    li {
+      @apply flex items-start gap-2;
+    }
+
+    bx-icon {
+      @apply mt-0.5 size-5 shrink-0 text-primary;
+    }
+  }
+
+  .heading {
+    @apply w-full max-w-full text-headline-2 font-heading wrap-anywhere text-heading md:text-display-1;
+  }
+
+  .text {
+    @apply text-body-1 text-on-surface-variant empty:hidden;
+  }
+
+  .actions {
+    @apply flex flex-wrap items-center gap-4 empty:hidden;
+  }
+
+  .media {
+    @apply w-full empty:hidden;
+  }
+}

@@ -1,0 +1,64 @@
+# POST /api/admin/legal/preview: footer and legal notice from draft data, stored nowhere.
+# Needs a signed-in session: run auth/login.http first, the HTTP client keeps the cookie.
+
+### [smoke] Current data
+GET {{base}}/api/admin/operator
+Accept: application/json
+
+> {%
+    client.test("[smoke] the details answer", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the details answer");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the details answer");
+            throw error;
+        }
+    });
+    client.global.set("operator_body", JSON.stringify(response.body));
+%}
+
+### [smoke] Preview
+POST {{base}}/api/admin/legal/preview
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "locale": "de",
+  "operator": {{operator_body}}
+}
+
+> {%
+    client.test("[smoke] a preview is rendered", () => {
+        try {
+            client.assert(response.status === 200 && response.body.operator !== undefined && response.body.legalNotice !== undefined, String(response.status + ' ' + JSON.stringify(response.body).slice(0, 200)));
+            client.log("HTTP-CHECK PASS [smoke] a preview is rendered");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] a preview is rendered");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Without the wrapper
+POST {{base}}/api/admin/legal/preview
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "locale": "de"
+}
+
+> {%
+    client.test("[negative] a body without operator is refused", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "invalid_request", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] a body without operator is refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] a body without operator is refused");
+            throw error;
+        }
+    });
+%}

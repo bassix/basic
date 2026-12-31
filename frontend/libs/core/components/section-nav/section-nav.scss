@@ -1,0 +1,39 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0 lg:sticky lg:top-16 lg:w-56 lg:shrink-0 lg:self-start;
+
+  nav {
+    // Large text makes the list taller than the window: it scrolls in itself, so every entry can be reached.
+    @apply flex gap-1 overflow-x-auto lg:max-h-below-header lg:flex-col lg:overflow-y-auto;
+  }
+
+  div {
+    @apply flex shrink-0 gap-1 lg:flex-col;
+  }
+
+  a {
+    @apply flex min-h-11 shrink-0 items-center gap-2 rounded-md px-3 py-2 text-body-2 text-on-surface hover:bg-surface-container lg:justify-between lg:wrap-anywhere;
+  }
+
+  p {
+    @apply hidden px-3 pt-4 pb-1 text-dense-eyebrow text-on-surface-variant uppercase lg:block;
+  }
+
+  div:first-child p {
+    @apply pt-1;
+  }
+
+  // Inside the entry: the list scrolls and would cut an outer ring.
+  a:focus-visible {
+    @apply -outline-offset-2;
+  }
+
+  a[aria-current] {
+    @apply bg-surface-container-high weight-medium;
+  }
+
+  span {
+    @apply size-2 shrink-0 rounded-full bg-primary;
+  }
+}

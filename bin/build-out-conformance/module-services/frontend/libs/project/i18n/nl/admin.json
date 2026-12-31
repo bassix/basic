@@ -1,0 +1,36 @@
+{
+  "services": {
+    "name": "Diensten",
+    "title": "Diensten",
+    "purpose": "De diensten die het bureau beheert, gelezen uit een bestand van het project.",
+    "facts": {
+      "website": "Geen wijzigingen.",
+      "admin": "De pagina Diensten, voor elk account dat deze mag lezen.",
+      "mail": "Geen e-mails en geen geplande taken.",
+      "data": "E-mailadressen voor ondersteuningsverzoeken."
+    },
+    "filter": { "area": "Gebied", "status": "Status", "all": "Alle" },
+    "column": {
+      "name": "Dienst",
+      "area": "Gebied",
+      "purpose": "Doel",
+      "status": "Status",
+      "place": "Draait op",
+      "address": "Adres",
+      "documentation": "Documentatie",
+      "nextStep": "Volgende stap"
+    },
+    "count": {
+      "one": "{{count}} dienst",
+      "few": "{{count}} diensten",
+      "many": "{{count}} diensten",
+      "other": "{{count}} diensten"
+    },
+    "empty": "Geen dienst komt overeen met de filters",
+    "retry": "Opnieuw proberen",
+    "unavailable": {
+      "title": "De diensten konden niet worden geladen",
+      "text": "Probeert u het over een ogenblik opnieuw."
+    }
+  }
+}

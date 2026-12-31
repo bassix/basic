@@ -1,0 +1,22 @@
+<ng-template #reason>
+  @if (titled()) {
+    <p class="title">{{ 'admin.statistics.failed.title' | transloco }}</p>
+  }
+  <p>{{ 'admin.statistics.failed.text' | transloco }}</p>
+  @if (feed.problem(); as status) {
+    <p class="status">{{ 'errorState.status' | transloco }} {{ status }}</p>
+  }
+</ng-template>
+<div role="alert">
+  @if (feed.retrying()) {
+    <div aria-hidden="true"><ng-container [ngTemplateOutlet]="reason" /></div>
+  } @else {
+    <ng-container [ngTemplateOutlet]="reason" />
+  }
+</div>
+<div class="actions">
+  <bx-button variant="secondary" size="sm" [loading]="feed.retrying()" (click)="feed.reload()">
+    {{ 'admin.dashboard.retry' | transloco }}
+  </bx-button>
+  <ng-content />
+</div>

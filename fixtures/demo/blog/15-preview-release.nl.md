@@ -1,0 +1,4 @@
+---
+{"title":"Een duidelijkere grens tussen concept en publicatie","slug":"een-duidelijkere-grens-tussen-concept-en-publicatie","excerpt":"De nieuwste versie van onze fictieve studio maakt de redactionele volgorde helder: schrijven, opslaan, nakijken en daarna publiceren."}
+---
+De nieuwste versie van onze fictieve studio maakt de redactionele volgorde helder: schrijven, opslaan, nakijken en daarna publiceren. Een opgeslagen concept blijft privé totdat een redacteur voor publicatie kiest. In die pauze controleren we links, categorie en openingsalinea. Deze kleine grens maakt opslaan van werk in uitvoering rustiger: het voelt niet meer als een besluit over wat bezoekers mogen zien. Deze notities beschrijven de demonstratiewerkwijze. Elke beheerder kan gewoontes kiezen die bij het eigen team passen.

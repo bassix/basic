@@ -1,0 +1,21 @@
+<article class="card" [class.compact]="compact()">
+  @if (!compact()) {
+    <div class="image"><ng-content select="[image]" /></div>
+  }
+  <div class="content">
+    <div class="heading" role="heading" [attr.aria-level]="level()">
+      <a [routerLink]="href()">{{ heading() }}</a>
+      @if (compact()) {
+        <bx-icon name="chevron_right" />
+      }
+    </div>
+    @if (teaser()) {
+      <p>{{ teaser() }}</p>
+    }
+    @if (!compact()) {
+      <span class="more" aria-hidden="true">
+        {{ 'page.more' | transloco }} <bx-icon name="arrow_forward" />
+      </span>
+    }
+  </div>
+</article>

@@ -1,0 +1,4 @@
+{% extends 'mail/base.txt.twig' %}
+{% block salutation %}{% endblock %}
+{% block subject %}{{ fields.subject }}{% endblock %}
+{% block content %}{% include 'mail/_partials/contact-reply.txt.twig' %}{% endblock %}

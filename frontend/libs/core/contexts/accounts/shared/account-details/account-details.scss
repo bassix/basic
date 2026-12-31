@@ -1,0 +1,56 @@
+@reference "#basic.css";
+
+:host,
+.column,
+section,
+form,
+.subject,
+.pending {
+  @apply flex min-w-0 flex-col gap-4;
+}
+
+.column,
+#profile {
+  @apply gap-8;
+}
+
+.column {
+  @apply flex-1;
+}
+
+h2 {
+  @apply text-headline-5 text-heading wrap-anywhere scroll-mt-header-offset;
+}
+
+.hidden-title {
+  @apply sr-only;
+}
+
+.row,
+.actions {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.row span {
+  @apply min-w-0 flex-auto text-body-1 wrap-anywhere;
+}
+
+.note {
+  @apply text-body-2 text-on-surface-variant;
+}
+
+.outcome:empty {
+  @apply hidden;
+}
+
+:host(.staff) {
+  @apply lg:flex-row lg:items-start;
+
+  .column > section {
+    @apply rounded-md border border-outline-variant bg-admin-card p-4 md:p-6;
+  }
+
+  h2 {
+    @apply text-title;
+  }
+}

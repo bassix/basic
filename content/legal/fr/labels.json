@@ -1,0 +1,18 @@
+{
+  "empty": "non renseigné",
+  "legalForm": {
+    "sole_proprietor": "Entreprise individuelle",
+    "gbr": "Société de droit civil (GbR)",
+    "partg": "Société de partenariat (PartG)",
+    "ohg": "Société en nom collectif (OHG)",
+    "kg": "Société en commandite (KG)",
+    "gmbh": "GmbH",
+    "ug": "UG (responsabilité limitée)",
+    "gmbh_co_kg": "GmbH & Co. KG",
+    "ag": "Société anonyme (AG)",
+    "se": "Société européenne (SE)",
+    "eg": "Société coopérative enregistrée (eG)",
+    "ev": "Association inscrite (e. V.)",
+    "other": "Autre"
+  }
+}

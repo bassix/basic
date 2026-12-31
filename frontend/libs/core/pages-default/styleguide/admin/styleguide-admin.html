@@ -1,0 +1,370 @@
+@for (key of variants(); track key) {
+  <bx-styleguide-section
+    [anchor]="'admin-' + key"
+    [titleKey]="'styleguide.admin.' + key + '.title'"
+    [whenKey]="'styleguide.admin.' + key + '.when'"
+    [code]="variantCode[key]"
+  >
+    <!-- a table shows at the width it needs: its light and dark example one below the other (checklist item 12) -->
+    <ul
+      class="stages"
+      [class.stacked]="key === 'tableHeader' || key === 'sidebarEntry' || key === 'palette'"
+    >
+      @for (scheme of schemes; track scheme) {
+        @let label = 'styleguide.themes.' + scheme | transloco;
+        <li class="stage" [bxThemeStage]="theme()" [bxThemeScheme]="scheme">
+          <p class="scheme">{{ label }}</p>
+          @switch (key) {
+            @case ('visibility-period') {
+              <bx-visibility-period-demo />
+            }
+            @case ('hint') {
+              <bx-admin-hint-demo />
+              <bx-admin-hint-demo opened compact />
+            }
+            @case ('media-detail') {
+              <bx-admin-media-detail-demo />
+            }
+            @case ('tableHeader') {
+              <bx-table
+                link="href"
+                [caption]="
+                  ('styleguide.admin.tableHeader.caption' | transloco) + ' (' + label + ')'
+                "
+                [columns]="columns()"
+                [rows]="rows()"
+              />
+              <p class="cue">{{ 'styleguide.admin.tableHeader.cue' | transloco }}</p>
+            }
+            @case ('formRow') {
+              <div class="module-header">
+                <bx-badge tone="success">{{ entryTexts().moduleOn }}</bx-badge
+                >{{ entryTexts().requiresMail
+                }}<bx-button variant="secondary" icon="grid_view">{{
+                  entryTexts().manageModule
+                }}</bx-button>
+              </div>
+              <bx-section-nav
+                [label]="entryTexts().settings"
+                [sections]="[
+                  {
+                    id: 'demo-site-' + scheme,
+                    title: entryTexts().website,
+                    changes: changes(),
+                    group: entryTexts().settings,
+                  },
+                  {
+                    id: 'demo-legal-' + scheme,
+                    title: entryTexts().legal,
+                    changes: 0,
+                    group: entryTexts().settings,
+                  },
+                ]"
+              />
+              <div [id]="'demo-site-' + scheme" tabindex="-1">
+                <bx-form-field
+                  [label]="'styleguide.admin.formRow.name' | transloco"
+                  [hint]="'styleguide.admin.formRow.hint' | transloco"
+                  [required]="true"
+                >
+                  <bx-input
+                    [value]="'styleguide.admin.layout.brand' | transloco"
+                    (valueChange)="changes.set(1)"
+                  />
+                </bx-form-field>
+                <bx-section-footer
+                  [changes]="changes()"
+                  (save)="changes.set(0)"
+                  (discard)="changes.set(0)"
+                />
+              </div>
+              <div [id]="'demo-legal-' + scheme" tabindex="-1">
+                <bx-form-field
+                  [label]="'styleguide.admin.formRow.days' | transloco"
+                  [error]="'styleguide.admin.formRow.error' | transloco"
+                  [required]="true"
+                >
+                  <bx-input value="0" [invalid]="true" /> </bx-form-field
+                ><bx-section-footer [changes]="0" />
+              </div>
+            }
+            @case ('palette') {
+              <bx-command-palette [embedded]="true" [navigation]="navigationSpecimen()" />
+            }
+            @case ('sidebarEntry') {
+              <div class="nav-pair">
+                <div
+                  class="nav-full"
+                  tabindex="0"
+                  role="region"
+                  [attr.aria-label]="entryTexts().regionFull + ' (' + scheme + ')'"
+                >
+                  <bx-admin-nav
+                    [place]="'styleguide-' + scheme"
+                    [navigation]="navigationSpecimen()"
+                    [open]="specimenOpen"
+                  />
+                </div>
+                <div
+                  class="nav-rail"
+                  tabindex="0"
+                  role="region"
+                  [attr.aria-label]="entryTexts().regionRail + ' (' + scheme + ')'"
+                >
+                  <bx-admin-nav
+                    [rail]="true"
+                    [place]="'styleguide-rail-' + scheme"
+                    [navigation]="navigationSpecimen()"
+                  />
+                </div>
+              </div>
+            }
+            @case ('states') {
+              <ul class="states">
+                @for (state of states; track state.id) {
+                  <li>
+                    <bx-badge [tone]="state.tone">{{
+                      'styleguide.admin.states.' + state.id | transloco
+                    }}</bx-badge>
+                  </li>
+                }
+              </ul>
+            }
+            @case ('profiles') {
+              <fieldset class="profiles">
+                <legend>
+                  {{ 'styleguide.admin.profiles.legend' | transloco }}
+                  <span class="marker" aria-hidden="true">*</span>
+                </legend>
+                @for (profile of profiles; track profile) {
+                  <bx-form-field
+                    [hint]="
+                      profile === 'admin'
+                        ? ('styleguide.admin.profiles.warning' | transloco)
+                        : undefined
+                    "
+                  >
+                    <bx-checkbox [name]="profile" [checked]="profile === 'contact'">{{
+                      'styleguide.admin.profiles.' + profile | transloco
+                    }}</bx-checkbox>
+                  </bx-form-field>
+                }
+              </fieldset>
+            }
+            @case ('blocked') {
+              <div class="blocked">
+                <bx-button variant="danger" [disabled]="true">{{
+                  'styleguide.admin.blocked.action' | transloco
+                }}</bx-button>
+                <p class="reason">
+                  <bx-icon name="info" />{{ 'styleguide.admin.blocked.reason' | transloco }}
+                </p>
+              </div>
+            }
+            @case ('forbidden') {
+              <div class="forbidden">
+                <h3>{{ 'styleguide.admin.forbidden.heading' | transloco }}</h3>
+                <p>{{ 'styleguide.admin.forbidden.text' | transloco }}</p>
+                <bx-link [href]="anchors.href('admin-forbidden')">{{
+                  'styleguide.admin.forbidden.back' | transloco
+                }}</bx-link>
+              </div>
+            }
+          }
+        </li>
+      }
+    </ul>
+    <bx-styleguide-notes [keys]="['styleguide.admin.' + key + '.note']" />
+  </bx-styleguide-section>
+}
+@if (layout()) {
+  <bx-styleguide-section
+    anchor="admin-layout"
+    titleKey="styleguide.admin.layout.title"
+    whenKey="styleguide.admin.layout.when"
+    [code]="adminCode + '\n\n' + sidePanelCode"
+  >
+    <div class="part">
+      <h3>{{ 'styleguide.admin.example' | transloco }}</h3>
+      <bx-radio-group
+        [label]="'styleguide.admin.layout.modes.choose' | transloco"
+        [options]="modeOptions()"
+        [value]="mode()"
+        (valueChange)="choose($event)"
+      />
+      <ng-template #pageActions>
+        <bx-button size="sm">{{ 'styleguide.admin.layout.nav.contact' | transloco }}</bx-button>
+      </ng-template>
+      <bx-admin-layout
+        [pageActions]="pageActions"
+        embedded
+        data-testid="admin-layout"
+        [mode]="mode()"
+        [navigation]="navigation()"
+        [breadcrumbs]="crumbs()"
+        [heading]="heading()"
+      >
+        <span brand class="brand">{{ 'styleguide.admin.layout.brand' | transloco }}</span>
+        <bx-menu-button
+          actions
+          square
+          align="end"
+          icon="account_circle"
+          [label]="'styleguide.admin.layout.brand' | transloco"
+        >
+          <bx-avatar menu-trigger size="sm" [name]="'styleguide.admin.layout.brand' | transloco" />
+          <button type="button" role="menuitem" tabindex="-1" class="sign-out">
+            {{ 'styleguide.admin.layout.signOut' | transloco }}
+          </button>
+        </bx-menu-button>
+        <p class="text">{{ 'styleguide.admin.layout.text' | transloco }}</p>
+        <p class="ruler">{{ 'styleguide.admin.layout.modes.ruler' | transloco }}</p>
+      </bx-admin-layout>
+      <p class="theme">{{ 'styleguide.admin.layout.themes' | transloco }}</p>
+    </div>
+
+    <div class="part">
+      <h3>{{ 'styleguide.admin.layout.modes.title' | transloco }}</h3>
+      <div
+        class="scroll"
+        role="region"
+        tabindex="0"
+        [attr.aria-label]="'styleguide.admin.layout.modes.caption' | transloco"
+      >
+        <table data-testid="admin-modes">
+          <caption>
+            {{
+              'styleguide.admin.layout.modes.caption' | transloco
+            }}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'styleguide.admin.layout.modes.mode' | transloco }}</th>
+              <th scope="col">{{ 'styleguide.admin.layout.modes.width' | transloco }}</th>
+              <th scope="col">{{ 'styleguide.admin.layout.modes.pages' | transloco }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of modes; track item) {
+              <tr>
+                <th scope="row">{{ 'styleguide.admin.layout.modes.names.' + item | transloco }}</th>
+                <td>{{ 'styleguide.admin.layout.modes.widths.' + item | transloco }}</td>
+                <td>{{ 'styleguide.admin.layout.modes.uses.' + item | transloco }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="part side-panel-reference">
+      <h3>{{ 'styleguide.admin.sidePanel.title' | transloco }}</h3>
+      <p class="text">{{ 'styleguide.admin.sidePanel.when' | transloco }}</p>
+      <ul class="stages">
+        @for (scheme of schemes; track scheme) {
+          @for (example of panelExamples; track example) {
+            @let label = 'styleguide.admin.sidePanel.' + example | transloco;
+            <li class="stage" [bxThemeStage]="theme()" [bxThemeScheme]="scheme">
+              <p class="scheme">{{ 'styleguide.themes.' + scheme | transloco }}</p>
+              <h4>{{ label }}</h4>
+              <div
+                class="panel-frame"
+                [class.page-frame]="example === 'page'"
+                [class.dialog-frame]="example === 'dialog'"
+                [class.narrow-frame]="example === 'narrow'"
+                [attr.data-panel-example]="example"
+                role="region"
+                [attr.aria-label]="label + ' (' + ('styleguide.themes.' + scheme | transloco) + ')'"
+              >
+                @if (example === 'dialog') {
+                  <dialog
+                    open
+                    class="panel-dialog"
+                    [attr.aria-labelledby]="'panel-dialog-' + scheme"
+                  >
+                    <header>
+                      <h5 [id]="'panel-dialog-' + scheme">
+                        {{ 'styleguide.admin.sidePanel.structure' | transloco }}
+                      </h5>
+                    </header>
+                    <div class="dialog-body"><ng-container [ngTemplateOutlet]="workspace" /></div>
+                    <footer>
+                      <bx-button variant="secondary">{{
+                        'styleguide.admin.sidePanel.close' | transloco
+                      }}</bx-button>
+                    </footer>
+                  </dialog>
+                } @else {
+                  <ng-container [ngTemplateOutlet]="workspace" />
+                }
+                <ng-template #workspace>
+                  <div class="panel-workspace" [class.narrow-workspace]="example === 'narrow'">
+                    <ul
+                      class="panel-rows"
+                      [attr.aria-label]="'styleguide.admin.sidePanel.structure' | transloco"
+                    >
+                      @for (row of workspaceRows; track row.id) {
+                        <li
+                          class="panel-row"
+                          [attr.aria-current]="row.id === 'services' ? 'true' : null"
+                        >
+                          <span class="page-title">{{
+                            'styleguide.admin.sidePanel.' + row.id | transloco
+                          }}</span>
+                          <bx-badge [tone]="row.tone">{{
+                            'styleguide.admin.sidePanel.' + row.status | transloco
+                          }}</bx-badge>
+                        </li>
+                      }
+                    </ul>
+                    <aside
+                      class="panel-inspector"
+                      [attr.aria-label]="'styleguide.admin.sidePanel.details' | transloco"
+                    >
+                      <bx-card
+                        [heading]="'styleguide.admin.sidePanel.details' | transloco"
+                        [level]="5"
+                      >
+                        <dl class="page-details">
+                          <div>
+                            <dt>{{ 'styleguide.admin.sidePanel.name' | transloco }}</dt>
+                            <dd class="selected-page-title">
+                              {{ 'styleguide.admin.sidePanel.services' | transloco }}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>{{ 'styleguide.admin.sidePanel.address' | transloco }}</dt>
+                            <dd>{{ 'styleguide.admin.sidePanel.servicesPath' | transloco }}</dd>
+                          </div>
+                          <div>
+                            <dt>{{ 'styleguide.admin.sidePanel.status' | transloco }}</dt>
+                            <dd>
+                              <bx-badge tone="neutral">{{
+                                'styleguide.admin.sidePanel.draft' | transloco
+                              }}</bx-badge>
+                            </dd>
+                          </div>
+                        </dl>
+                        <bx-button actions variant="secondary" size="sm">{{
+                          'styleguide.admin.sidePanel.open' | transloco
+                        }}</bx-button>
+                        <bx-button actions size="sm">{{
+                          'styleguide.admin.sidePanel.edit' | transloco
+                        }}</bx-button>
+                      </bx-card>
+                    </aside>
+                  </div>
+                </ng-template>
+              </div>
+              @if (example === 'narrow') {
+                <p class="text">{{ 'styleguide.admin.sidePanel.narrowCaption' | transloco }}</p>
+              }
+            </li>
+          }
+        }
+      </ul>
+    </div>
+
+    <bx-styleguide-notes [keys]="layoutNotes" />
+  </bx-styleguide-section>
+}

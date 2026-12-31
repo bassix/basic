@@ -1,0 +1,22 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  .part {
+    @apply flex min-w-0 flex-col gap-2;
+
+    h3 {
+      @apply text-title text-on-surface;
+    }
+  }
+
+  // the template shown inside the page: its own padding is part of the example
+  .frame {
+    @apply min-w-0 rounded-lg border border-outline-variant px-6;
+  }
+
+  .placeholder {
+    @apply flex min-h-48 items-center justify-center rounded-lg bg-primary-container text-label text-on-primary-container;
+  }
+}

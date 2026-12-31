@@ -1,0 +1,35 @@
+@reference "#basic.css";
+
+:host {
+  @apply block print:hidden;
+
+  .switch {
+    @apply inline-flex max-w-full flex-wrap gap-1 rounded-full border border-outline p-1;
+  }
+
+  button {
+    @apply inline-flex size-10 cursor-pointer items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-variant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+
+    &[aria-pressed='true'] {
+      @apply bg-primary text-on-primary;
+    }
+  }
+
+  bx-icon {
+    @apply size-6;
+  }
+}
+
+:host([data-variant='separate']) {
+  .switch {
+    @apply gap-2 border-0 p-0;
+  }
+
+  button {
+    @apply size-11 border border-outline;
+
+    &[aria-pressed='true'] {
+      @apply border-on-surface bg-on-surface text-surface;
+    }
+  }
+}

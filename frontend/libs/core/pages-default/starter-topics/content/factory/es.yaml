@@ -1,0 +1,51 @@
+title: La fábrica de software con IA
+description: 'Así llega al sitio web algo que usted pide, comprobado paso a paso.'
+sections:
+  - heading: De la idea a la nueva versión
+    paragraphs:
+      - 'Veamos un ejemplo. Los visitantes llaman para preguntar si ha llegado el mensaje que enviaron con el formulario de contacto. Usted quiere que aparezca una respuesta clara justo después de enviarlo. Con esa sola frase la fábrica ya puede empezar.'
+      - 'De ahí sale una tarea con dos casos. En uno el mensaje llega y en el otro falla el envío. Un boceto muestra las dos respuestas, también en la pantalla pequeña de un teléfono. Después se construye, se comprueba y se publica.'
+    picture:
+      alt: 'A la izquierda está el formulario de contacto antes del cambio, sin respuesta tras el envío. Cinco pasos bajan de la tarea al boceto, la construcción, la comprobación y la nueva versión. Si la comprobación encuentra algo, se vuelve a la construcción. A la derecha está el formulario después del cambio. Indica si el mensaje ha llegado o no se ha enviado.'
+      caption: 'El ejemplo del texto. Tras el envío, el formulario indica si el mensaje ha llegado.'
+      labels:
+        before: Antes
+        nothing: sin respuesta
+        after: Después
+        sent: Ha llegado
+        failed: No enviado
+        task: [Tarea, el visitante sabe si llegó su mensaje]
+        draft: [Boceto, 'muestra la respuesta, también en el teléfono']
+        build: [Construcción, código y pruebas para los dos casos]
+        check: [Comprobación, 'revisión, pruebas, navegador']
+        publish: [Nueva versión, la respuesta forma parte de ella]
+        fix: corregir
+  - heading: Quién hace cada cosa
+    paragraphs:
+      - 'El cliente es usted. Decide qué se construye y mira el resultado. El product owner planifica el trabajo, lo reparte y lo da por bueno. De ese papel y del desarrollo se encargan agentes de IA. Cada agente recibe una tarea bien delimitada.'
+      - 'Nadie revisa su propio trabajo. La revisión pasa a otro agente, casi siempre con el modelo de IA de otro fabricante. Otro más recorre el sitio en el navegador como lo haría un visitante. Tras un error envía, por ejemplo, un segundo mensaje y mira cuál de los dos llega.'
+      - 'Usted prueba el resultado en el navegador y no necesita leer el código. Si algo no le gusta, dígalo con sus palabras y la fábrica lo corrige.'
+  - heading: Reglas, herramientas y comprobaciones
+    paragraphs:
+      - 'Todas las reglas están escritas en el proyecto. Las personas y la IA leen las mismas páginas. Allí ven qué elementos existen ya y cómo trata un formulario lo que alguien escribe. Las reglas dicen también cuándo una tarea está terminada.'
+      - 'Con cada cambio, las pruebas arrancan solas. Examinan el código y buscan contraseñas guardadas por descuido. Antes de cada versión nueva recorren también las páginas más importantes. Un cambio solo entra si la revisión lo aprueba y todas las pruebas salen bien.'
+  - heading: 'Ocho patrones, cada uno con una salvaguarda'
+    paragraphs:
+      - 'Para trabajar con agentes de IA hay patrones conocidos. La fábrica usa ocho y no se fía de ninguno por sí solo. Cada uno tiene una salvaguarda, que es un límite, una condición de parada o un juez independiente.'
+    items:
+      - 'Paso a paso. Una tarea pasa por estaciones fijas y cada una termina con una comprobación medible.'
+      - 'El puesto adecuado. Unas reglas fijan qué modelo construye y cuál revisa. Un intento fallido no se repite sin cambios.'
+      - 'En paralelo. Varios agentes construyen a la vez, en lo posible en áreas distintas. Cada uno tiene su propia copia de trabajo.'
+      - 'Pensar, actuar, mirar. El agente mide su avance con las pruebas. Un límite de tiempo corta el trabajo que solo da vueltas.'
+      - 'Primero planificar, luego construir. Tras cada parte se pregunta si el resto del plan sigue siendo válido.'
+      - 'Aprender de la crítica. El juicio llega siempre de fuera, porque a un modelo le cuesta ver sus propios errores.'
+      - 'Uno dirige. El product owner planifica y da el visto bueno. La ejecución corresponde a agentes con un encargo limitado.'
+      - 'La persona decide. Una lista corta dice qué espera su decisión. Nada más detiene el trabajo.'
+  - heading: Después de la publicación
+    paragraphs:
+      - 'Cada semana sale una nueva versión. Contiene lo que está terminado y comprobado hasta ese momento. Una lista cuenta con palabras qué ha cambiado y qué hay que tener en cuenta al actualizar. Puede leerla cuando quiera.'
+      - 'Si más tarde aparece un fallo, se convierte en la siguiente tarea y sigue el mismo camino que las demás. Dentro de un año, la tarea seguirá explicando qué se decidió y por qué.'
+  - heading: La fábrica en su proyecto
+    paragraphs:
+      - 'Su proyecto recibe las reglas y las comprobaciones al crearse. Su equipo puede trabajar con ellas o seguir desarrollando como acostumbra. Una guía sigue un ejemplo de principio a fin y muestra cómo entrega la fábrica su primer cambio.'
+      - 'El sitio web funciona sin IA. La fábrica interviene cuando usted quiere cambiar o añadir algo. No se ejecuta en el servidor de su sitio.'

@@ -1,0 +1,31 @@
+/* Embedded only for clients that honour <style>: the inline styles of the layout stand on their own (R-95-53). */
+body { -webkit-text-size-adjust: 100%; }
+:root { color-scheme: light dark; }
+a { color: {{ mail.colors.on_surface }} !important; text-decoration: underline !important; }
+.mail-button a { color: {{ mail.colors.on_primary }} !important; text-decoration: none !important; }
+{% for tag, type in {h1: 'headline-4', h2: 'headline-6', h3: 'title'} %}
+.mail-prose {{ tag }} { font-size: {{ mail.type[type].size }}px; line-height: {{ mail.type[type].lineHeight }}px; font-weight: {{ mail.type[type].weight }}; margin: {{ mail.space[6] }}px 0 {{ mail.space[2] }}px; }
+{% endfor %}
+.mail-prose > :first-child { margin-top: 0; }
+.mail-prose p, .mail-prose ul, .mail-prose ol { margin: 0 0 {{ mail.space[4] }}px; }
+.mail-prose img { max-width: 100%; height: auto; }
+@media (max-width: 620px) {
+  .mail-header, .mail-content, .mail-footer { padding-left: 16px !important; padding-right: 16px !important; }
+  .mail-header-logo { padding-left: 8px !important; }
+}
+@media (max-width: 679px) {
+  .footer-column { display: block !important; width: 100% !important; box-sizing: border-box; padding-right: 0 !important; }
+}
+{% for prefix in ['', '[data-ogsc] ', '[data-ogsb] '] %}
+{% if loop.first %}@media (prefers-color-scheme: dark) {
+{% endif %}
+{{ prefix }}.mail-background { background: {{ mail.colorsDark.background }} !important; }
+{{ prefix }}.mail-frame, {{ prefix }}.mail-header, {{ prefix }}.mail-content { background: {{ mail.colorsDark.surface_container_low }} !important; color: {{ mail.colorsDark.on_surface }} !important; border-color: {{ mail.colorsDark.outline_variant }} !important; }
+{{ prefix }}.mail-heading, {{ prefix }}.mail-header span, {{ prefix }}.mail-content a, {{ prefix }}.mail-footer a { color: {{ mail.colorsDark.on_surface }} !important; }
+{{ prefix }}.mail-footer { background: {{ mail.colorsDark.surface_container }} !important; color: {{ mail.colorsDark.on_surface_variant }} !important; }
+{{ prefix }}.mail-note, {{ prefix }}.mail-content [style*="color:{{ mail.colors.on_surface_variant }}"] { color: {{ mail.colorsDark.on_surface_variant }} !important; }
+{{ prefix }}.mail-content blockquote { background: {{ mail.colorsDark.surface_container }} !important; border-color: {{ mail.colorsDark.outline_variant }} !important; }
+{{ prefix }}.mail-content .mail-button a { color: {{ mail.colors.on_primary }} !important; }
+{% if loop.first %}}
+{% endif %}
+{% endfor %}

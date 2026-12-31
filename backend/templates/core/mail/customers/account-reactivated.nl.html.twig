@@ -1,0 +1,16 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Uw account bij {{ branding.siteName }} is weer actief. U kunt net als voorheen inloggen met uw
+    e-mailadres en uw wachtwoord.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Inloggen'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Weet u uw wachtwoord niet meer, vraag dan op de inlogpagina een nieuw wachtwoord aan. Wilt u het
+    account niet gebruiken, dan hoeft u niets te doen.
+  {%- endblock -%}
+  {%- endembed %}
+{% endblock %}

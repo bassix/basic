@@ -1,0 +1,73 @@
+{
+  "contacts": [
+    "title-canary@example.invalid",
+    "excerpt-canary@example.invalid",
+    "seo-canary@example.invalid",
+    "description-canary@example.invalid",
+    "+49 211 7654321",
+    "eyebrow-canary@example.invalid"
+  ],
+  "stored": {
+    "title": "Public title title-canary@example.invalid or +49 211 7654321",
+    "excerpt": "Public excerpt excerpt-canary@example.invalid or +49 211 7654321",
+    "seoTitle": "Public SEO seo-canary@example.invalid or +49 211 7654321",
+    "metaDescription": "Public description description-canary@example.invalid or +49 211 7654321",
+    "eyebrow": "Public eyebrow eyebrow-canary@example.invalid or +49 211 7654321"
+  },
+  "page": {
+    "id": "published-page",
+    "type": "page",
+    "locale": "en",
+    "path": "references",
+    "href": "/en/references",
+    "title": "Public title  or ",
+    "excerpt": "Public excerpt  or ",
+    "seo": {
+      "title": "Public SEO  or ",
+      "description": "Public description  or ",
+      "noindex": false,
+      "nofollow": false,
+      "canonicalPath": "/en/references",
+      "alternates": [
+        {
+          "locale": "de",
+          "path": "/de/referenzen"
+        },
+        {
+          "locale": "en",
+          "path": "/en/references"
+        }
+      ]
+    },
+    "breadcrumbs": [
+      {
+        "name": "Public title  or ",
+        "path": "/en"
+      },
+      {
+        "name": "Public title  or ",
+        "path": "/en/references"
+      }
+    ],
+    "teaserMedia": null,
+    "publishedAt": null,
+    "contents": [
+      {
+        "id": "shared-content",
+        "zone": "main",
+        "blocks": [
+          {
+            "id": "shared-block",
+            "type": "text",
+            "fields": {
+              "body": {
+                "html": "<p>Second shared content.</p>\n"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "eyebrow": "Public eyebrow  or "
+  }
+}

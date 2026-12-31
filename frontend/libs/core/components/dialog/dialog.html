@@ -1,0 +1,28 @@
+<dialog
+  #dialog
+  [attr.aria-labelledby]="label() ? null : uid + '-title'"
+  [attr.aria-label]="label() ?? null"
+  [attr.aria-describedby]="describedBy() ?? null"
+  [attr.data-placement]="placement()"
+  [attr.data-size]="size()"
+  [attr.closedby]="closeGuard() || locked() ? 'none' : null"
+  (close)="onClosed()"
+  (cancel)="onCancel($event)"
+>
+  <div class="panel">
+    <div #scrollRegion class="scroll-region" (scroll)="updateScrollCue()">
+      <header #header>
+        <ng-content select="[dialog-brand]" />
+        <h2 [id]="uid + '-title'">{{ heading() }}</h2>
+        <bx-icon-button
+          icon="close"
+          [label]="'dialog.close' | transloco"
+          [disabled]="locked()"
+          (click)="requestClose()"
+        />
+      </header>
+      <div #body class="body"><ng-content /></div>
+    </div>
+    <footer [class.content-below]="contentBelow()"><ng-content select="[dialog-actions]" /></footer>
+  </div>
+</dialog>

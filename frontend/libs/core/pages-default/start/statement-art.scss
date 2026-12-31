@@ -1,0 +1,108 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .art {
+    @apply h-auto w-full max-w-120;
+  }
+
+  // code
+  .frame {
+    @apply fill-surface-container stroke-outline stroke-2;
+  }
+
+  .bar-quiet {
+    @apply fill-surface-container-high;
+  }
+
+  .dot-a {
+    @apply fill-primary;
+  }
+
+  .dot-b {
+    @apply fill-secondary;
+  }
+
+  .dot-c {
+    @apply fill-tertiary;
+  }
+
+  .block-inner {
+    @apply fill-primary-container;
+  }
+
+  .block-deep {
+    @apply fill-surface stroke-primary stroke-2;
+  }
+
+  .bracket {
+    @apply fill-none stroke-primary stroke-12;
+  }
+
+  .slash {
+    @apply fill-none stroke-tertiary stroke-8;
+  }
+
+  .line-a {
+    @apply fill-on-primary-container;
+  }
+
+  .line-b {
+    @apply fill-secondary;
+  }
+
+  // languages
+  .disc-a {
+    @apply fill-primary-container stroke-outline stroke-2;
+  }
+
+  .disc-b {
+    @apply fill-secondary-container stroke-outline stroke-2;
+  }
+
+  .disc-c {
+    @apply fill-tertiary-container stroke-outline stroke-2;
+  }
+
+  .disc-d {
+    @apply fill-tertiary-container stroke-outline stroke-2;
+  }
+
+  .disc-e {
+    @apply fill-primary-container stroke-outline stroke-2;
+  }
+
+  .disc-f {
+    @apply fill-secondary-container stroke-outline stroke-2;
+  }
+
+  .spot {
+    @apply fill-primary;
+  }
+
+  // colors
+  .swatch-a {
+    @apply fill-primary;
+  }
+
+  .swatch-b {
+    @apply fill-primary-container;
+  }
+
+  .swatch-c {
+    @apply fill-secondary;
+  }
+
+  .swatch-d {
+    @apply fill-secondary-container;
+  }
+
+  .swatch-e {
+    @apply fill-tertiary;
+  }
+
+  .swatch-dot {
+    @apply fill-tertiary-container stroke-outline stroke-2;
+  }
+}

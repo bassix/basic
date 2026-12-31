@@ -1,0 +1,12 @@
+<p>{{ provider() }}</p>
+<p>{{ 'consent.placeholder' | transloco: { provider: provider() } }}</p>
+@if (interactive()) {
+  <div class="actions">
+    <bx-button variant="secondary" (click)="loadVideo.emit()">{{
+      'consent.load' | transloco
+    }}</bx-button>
+    <bx-button variant="secondary" (click)="always.emit()">{{
+      'consent.always' | transloco
+    }}</bx-button>
+  </div>
+}

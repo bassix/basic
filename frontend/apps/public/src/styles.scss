@@ -1,0 +1,228 @@
+// Global styles of the public app. The only place besides the generated Basics where plain declarations are allowed;
+// component stylesheets use `@apply` only (plan/90-reference/93-design-system.md R-93-10 to R-93-14).
+@use 'sass:meta';
+@layer theme, base, components, utilities;
+@import 'tailwindcss/preflight.css' layer(base);
+@import '../../../libs/project/basics-generated/base.css';
+
+// Angular Material system variables (`--mat-sys-*`) on html, all set to the generated `--bx-*` variables. Loaded as a
+// mixin call because a `@use` rule would have to precede the layer statement above (R-93-05).
+@include meta.load-css('../../../libs/project/basics-generated/material-theme');
+@include meta.load-css('../../../libs/core/basics/dialog');
+@include meta.load-css('../../../libs/core/basics/javascript');
+@include meta.load-css('../../../libs/core/basics/loading');
+@include meta.load-css('../../../libs/core/basics/page-head');
+@include meta.load-css('../../../libs/core/basics/save-snackbar');
+@include meta.load-css('../../../libs/core/basics/rich-text-code');
+@include meta.load-css('../../../libs/core/basics/rich-text-tables');
+@include meta.load-css('../../../libs/core/basics/surfaces');
+
+// The Jost faces (`Jost Variable` and the metric-adjusted `Jost Fallback`) are declared inline in index.html, so they are
+// known at first paint even when the stylesheet is loaded later (docs/fonts.md).
+
+// Latin and Latin Extended faces and unicode ranges from Fontsource wght.css (OFL-1.1).
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('/fonts/jetbrains-mono/files/jetbrains-mono-latin-ext-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html {
+  @apply bg-surface text-on-surface font-body text-body-1;
+}
+
+// The page texture (R-21-70): glows, grain and dot grid on a fixed layer of the viewport, behind all content and above
+// the background colour of <html>. Static and not interactive; the shell wrappers paint no background of their own.
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  @apply bg-texture;
+}
+
+// Headings use the heading colour of the theme (R-21-60); a component can still set its own.
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-heading;
+  }
+
+  // the target of a link lands below the sticky header, on every page (the single source is the header height token)
+  [id] {
+    @apply scroll-mt-header-offset;
+  }
+
+  // a long word of a heading in a text (Verbraucherstreitbeilegung) is hyphenated in the language of the page (`<html lang>`)
+  bx-rich-text h1,
+  bx-rich-text h2,
+  bx-rich-text h3,
+  bx-rich-text h4,
+  bx-rich-text h5,
+  bx-rich-text h6 {
+    @apply hyphens-auto;
+  }
+}
+
+code {
+  @apply font-mono wrap-anywhere;
+}
+
+// Every public heading and running text needs a fallback independent of the typeface and <html lang>.
+// In particular, an editorial h2 can contain a word that the page language cannot hyphenate.
+@media (width < 40rem) {
+  main,
+  bx-rich-text .body {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    [role='heading'],
+    p,
+    li,
+    figcaption,
+    blockquote,
+    address,
+    dt,
+    dd {
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+// Reset inherited prose wrapping and the global code rule at every width; table cells retain their own wrapping.
+bx-rich-text .body {
+  table,
+  pre,
+  code,
+  kbd {
+    overflow-wrap: normal;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    [role='heading'],
+    p,
+    li,
+    figcaption,
+    blockquote,
+    address,
+    dt,
+    dd {
+      overflow-wrap: inherit;
+    }
+  }
+}
+
+// Print (R-23-37): a legal page or a news post is read on paper. The header with navigation, language and theme switch,
+// the footer, the skip link and the toasts are hidden by their own `print:hidden` (their host rules would beat a rule
+// here); the legal layout uses the full width (`legal-layout.scss`). Here: a link shows its address. The role variables are set again on the body from the neutral palette,
+// which does not change with the theme, so a visitor of the dark theme prints dark ink on white as well (the variables
+// inherit, and a declaration on the body beats the theme rules whatever the order of the style sheets is).
+@media print {
+  html {
+    background: none;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  body {
+    --bx-surface: var(--bx-palette-neutral-100);
+    --bx-surface-container-low: var(--bx-palette-neutral-98);
+    --bx-surface-container-high: var(--bx-palette-neutral-92);
+    --bx-on-surface: var(--bx-palette-neutral-0);
+    --bx-on-surface-variant: var(--bx-palette-neutral-20);
+    --bx-outline: var(--bx-palette-neutral-40);
+    --bx-outline-variant: var(--bx-palette-neutral-80);
+    --bx-info-container: var(--bx-palette-neutral-92);
+    --bx-on-info-container: var(--bx-palette-neutral-0);
+    --bx-glass: var(--bx-palette-neutral-100);
+    --bx-primary: var(--bx-palette-neutral-0);
+    --bx-secondary: var(--bx-palette-neutral-0);
+    --bx-heading: var(--bx-palette-neutral-0);
+    --bx-link: var(--bx-palette-neutral-0);
+
+    @apply bg-surface text-on-surface;
+  }
+
+  bx-rich-text a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    word-break: break-all;
+  }
+}
+
+// Welcome section of the home page (R-21-41, bx-greeting-welcome). Declarations and keyframes live here because component
+// stylesheets allow only `@apply`: "Hello," and the name stand on one line and a long name shrinks until it fits, the
+// name appears letter by letter over 500 ms and then stands still. Reduced motion switches the animation off. Every gap
+// comes from `space.unit` (`calc(var(--bx-space-unit) * N)`, N from `space.scale`).
+// the container for the line: a line longer than the content width shrinks instead of wrapping
+.bx-welcome-fit {
+  display: block;
+  container-type: inline-size;
+}
+
+.bx-welcome-row {
+  display: flex;
+  gap: calc(var(--bx-space-unit) * 3);
+  align-items: center;
+}
+
+// --w is the estimated width of "Hello," and the name in em (nameWidth); 16 space units of the line are left for the
+// button beside it. 1em is the size of the heading (text-display-1), the largest size the line takes.
+.bx-welcome-line {
+  min-width: 0;
+  white-space: nowrap;
+  font-size: min(1em, calc((100cqw - var(--bx-space-unit) * 16) / var(--w, 1)));
+  letter-spacing: -0.02em;
+}
+
+.bx-welcome-letter {
+  display: inline-block;
+  animation: bx-welcome-letter 300ms ease-out backwards;
+  animation-delay: calc(var(--i, 0) * 200ms / var(--n, 1));
+}
+
+@keyframes bx-welcome-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-welcome-letter {
+    animation: none;
+  }
+}

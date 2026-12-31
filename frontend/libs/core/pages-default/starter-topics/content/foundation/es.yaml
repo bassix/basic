@@ -1,0 +1,46 @@
+title: La base del sitio web
+description: 'Lo que ven los visitantes, lo que gestiona su equipo y lo que trabaja por detrás.'
+sections:
+  - heading: Qué ven los visitantes
+    paragraphs:
+      - 'Los visitantes encuentran un sitio con página de inicio, menú, formulario de contacto y páginas legales. El servidor envía el texto completo en su primera respuesta. Así se puede leer mientras se carga lo demás, y los buscadores reciben el mismo texto. En el teléfono el menú ocupa toda la página. También se puede usar todo con el teclado.'
+      - 'Cada idioma tiene su propia dirección. Cambie el idioma en la parte superior de esta página y llegará a la traducción del mismo tema. Al lado se eligen un tema de color y la vista clara u oscura. El sitio recuerda la elección.'
+  - heading: Qué gestiona su equipo
+    paragraphs:
+      - 'En la administración, su equipo escribe páginas, sube imágenes y responde consultas. Una vista previa muestra el texto en un teléfono, una tableta y un ordenador. Un texto nuevo sigue siendo un borrador hasta que alguien lo publica.'
+      - 'Cada persona tiene su propia cuenta. La redacción escribe y gestiona las imágenes, y el servicio de contacto atiende las solicitudes de contacto. Las cuentas, los módulos y los ajustes quedan en manos de los administradores.'
+      - 'Todas las imágenes están en una biblioteca de medios. Una imagen se hace pública cuando alguien la autoriza. Para el trabajo diario hay un manual. Se abre en la administración con «Ayuda» y no exige conocimientos técnicos.'
+  - heading: Qué puede activar
+    paragraphs:
+      - 'El blog, los comentarios, el contacto, el boletín, los clientes y las estadísticas son módulos. Un administrador los activa y desactiva en una misma página. Allí se ve también qué módulo necesita otro. Si no quiere un boletín, por ejemplo, déjelo desactivado.'
+      - 'Las estadísticas cuentan las visitas sin cookies y sin reconocer a nadie. El boletín solo escribe a quien ha dado su consentimiento. Un comentario aparece cuando su equipo lo aprueba. Las cuentas para sus clientes están aún en desarrollo.'
+  - heading: Cómo trabaja todo junto
+    paragraphs:
+      - 'Ni el sitio ni la administración abren por sí mismos la base de datos. Entre ambos hay una interfaz, la API. En cada petición comprueba quién pregunta y qué puede ver esa persona. Por eso un borrador nunca sale del servidor hacia un visitante.'
+      - 'Las dos partes usan el mismo sistema de diseño. Cambie allí un color o la tipografía y todo lo demás cambia también, incluidos los correos.'
+    picture:
+      alt: 'Arriba están sus visitantes y su equipo. Los visitantes usan el sitio público y su equipo usa la administración. Ambos comparten un sistema de diseño y preguntan a la misma API, que comprueba qué puede ver cada persona. Debajo están los módulos. Páginas, medios y correo están siempre. Blog, comentarios, contacto, boletín, clientes y estadísticas son opcionales. Abajo del todo está la base de datos.'
+      caption: 'Los visitantes y su equipo usan la misma base. Cada petición pasa por la API.'
+      labels:
+        visitors: Visitantes
+        team: Su equipo
+        system: Un solo sistema de diseño
+        site: [Sitio público, 'leer, preguntar, suscribirse']
+        admin: [Administración, escribir y publicar contenidos]
+        api: [API, entrega solo lo que esa persona puede ver]
+        always: Siempre
+        pages: Páginas
+        media: Medios
+        mail: Correo
+        chosen: A elegir
+        blog: Blog
+        comments: Comentarios
+        contact: Contacto
+        newsletter: Boletín
+        accounts: Clientes
+        statistics: Estadísticas
+        data: [Base de datos, 'MariaDB, PostgreSQL o SQLite']
+  - heading: Dónde funciona su sitio
+    paragraphs:
+      - 'basic funciona en su propio servidor y no necesita ningún servicio en la nube. Los textos, las imágenes y las consultas se quedan con usted. Como base de datos, su equipo elige MariaDB, PostgreSQL o SQLite. Unas pocas órdenes lo ponen todo en marcha, y otra hace la copia de seguridad.'
+      - 'El formulario de contacto rechaza los envíos automáticos. Para el aviso legal y la política de privacidad hay plantillas que incorporan sus datos. Haga revisar los dos textos antes de publicar el sitio.'

@@ -1,0 +1,114 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  section {
+    @apply flex flex-col gap-4 rounded-lg bg-surface-variant p-6 text-on-surface md:p-8;
+  }
+
+  .intro {
+    @apply grid min-w-0 grid-cols-1 gap-4;
+  }
+
+  .intro-copy {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .illustrated {
+    @apply md:grid-cols-2;
+  }
+
+  .shape {
+    @apply fill-primary;
+  }
+
+  .marker {
+    @apply fill-tertiary;
+  }
+
+  svg {
+    @apply h-32 w-full;
+  }
+
+  .ticker {
+    @apply flex flex-wrap gap-4;
+  }
+
+  .ticker[data-motion-ticker] {
+    @apply w-max flex-nowrap whitespace-nowrap;
+  }
+
+  .category {
+    @apply self-start rounded-md px-2 py-1 text-label;
+  }
+
+  h2,
+  h3 {
+    @apply m-0 text-heading wrap-break-word;
+  }
+
+  h2 {
+    @apply text-title;
+  }
+
+  h3 {
+    @apply text-body-1;
+  }
+
+  .cards {
+    @apply m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  li {
+    @apply flex min-w-0 flex-col gap-2 rounded-md bg-surface p-4;
+  }
+
+  img {
+    @apply block h-auto w-full max-w-full rounded-md;
+  }
+
+  a {
+    @apply text-primary underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+}
+
+:host([data-variant='dark']) section {
+  @apply bg-primary text-on-primary;
+
+  h2,
+  h3 {
+    @apply text-on-primary;
+  }
+}
+
+// In the admin preview the width of the preview frame decides, not the width of the window (R-32-53).
+@container blocks-preview (min-width: 48rem) {
+  :host section {
+    @apply p-8;
+  }
+}
+
+@container blocks-preview (max-width: 47.99rem) {
+  :host section {
+    @apply p-6;
+  }
+}
+
+@container blocks-preview (min-width: 64rem) {
+  :host .cards {
+    @apply grid-cols-3;
+  }
+}
+
+@container blocks-preview (min-width: 40rem) and (max-width: 63.99rem) {
+  :host .cards {
+    @apply grid-cols-2;
+  }
+}
+
+@container blocks-preview (max-width: 39.99rem) {
+  :host .cards {
+    @apply grid-cols-1;
+  }
+}

@@ -1,0 +1,26 @@
+<label class="row" [class.multiline]="multiline()">
+  <input
+    #field
+    class="control"
+    type="checkbox"
+    [id]="binding.id"
+    [checked]="checked()"
+    [indeterminate]="indeterminate()"
+    [attr.name]="name() || null"
+    [disabled]="disabled()"
+    [required]="binding.required()"
+    [attr.aria-invalid]="binding.invalid() ? 'true' : null"
+    [attr.aria-describedby]="binding.describedBy()"
+    (change)="update($event)"
+    (blur)="touch.emit()"
+  />
+  <span class="text"
+    ><ng-content />
+    @if (multiline() && binding.required()) {
+      <span class="marker" aria-hidden="true">*</span>
+    }
+  </span>
+  @if (!multiline() && binding.required()) {
+    <span class="marker" aria-hidden="true">*</span>
+  }
+</label>

@@ -1,0 +1,237 @@
+@if (!optionExamples()) {
+  <bx-styleguide-section
+    anchor="site-header"
+    titleKey="styleguide.site.header.title"
+    whenKey="styleguide.site.header.when"
+    [code]="headerCode()"
+  >
+    <div class="part">
+      <h3>{{ 'styleguide.site.header.choose' | transloco }}</h3>
+      <div class="choices">
+        @for (choice of choices(); track choice.name) {
+          <bx-radio-group
+            [attr.data-testid]="'header-' + choice.name"
+            [label]="'styleguide.site.header.options.' + choice.name | transloco"
+            [options]="choice.items"
+            [value]="choice.value"
+            (valueChange)="choose(choice.name, $event)"
+          />
+        }
+      </div>
+    </div>
+
+    <div class="part" data-testid="header-focused-task-pages">
+      <h3>{{ 'styleguide.site.header.taskPages' | transloco }}</h3>
+      <bx-public-header
+        data-task-pages
+        preview="desktop"
+        [siteName]="siteName"
+        [locale]="locale()"
+        [items]="navItems"
+        [navigation]="false"
+        [account]="false"
+      />
+    </div>
+    <div class="part" data-testid="header-signed-in-account">
+      <h3>{{ 'styleguide.site.header.signedInAccount' | transloco }}</h3>
+      <bx-styleguide-account-entry />
+    </div>
+
+    @let header = options();
+    <ng-template #example let-preview>
+      <bx-public-header
+        [preview]="preview"
+        [editPreview]="true"
+        [siteName]="siteName"
+        [locale]="locale()"
+        [items]="navItems"
+        [align]="header.align"
+        [navigation]="header.navigation"
+        [account]="header.account"
+        [logo]="header.logo"
+      />
+    </ng-template>
+    <div class="part">
+      <h3>{{ 'styleguide.site.header.desktop' | transloco }}</h3>
+      <p class="hint">{{ 'styleguide.site.header.scroll' | transloco }}</p>
+      <div
+        class="frame desktop"
+        data-testid="header-desktop"
+        role="region"
+        tabindex="0"
+        [attr.aria-label]="'styleguide.site.header.desktop' | transloco"
+      >
+        <div class="bar-width">
+          <ng-container *ngTemplateOutlet="example; context: { $implicit: 'desktop' }" />
+        </div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>{{ 'styleguide.site.header.phone' | transloco }}</h3>
+      <div class="phones">
+        @for (preview of phonePreviews(); track preview) {
+          <div class="frame phone" [attr.data-testid]="'header-' + preview">
+            <ng-container *ngTemplateOutlet="example; context: { $implicit: preview }" />
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>{{ 'styleguide.site.header.table.title' | transloco }}</h3>
+      <div
+        class="scroll wide-table"
+        role="region"
+        tabindex="0"
+        [attr.aria-label]="'styleguide.site.header.table.caption' | transloco"
+      >
+        <table data-testid="header-options">
+          <caption>
+            {{
+              'styleguide.site.header.table.caption' | transloco
+            }}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'styleguide.site.header.table.name' | transloco }}</th>
+              <th scope="col">{{ 'styleguide.site.header.table.values' | transloco }}</th>
+              <th scope="col">{{ 'styleguide.site.header.table.default' | transloco }}</th>
+              <th scope="col">{{ 'styleguide.site.header.table.effect' | transloco }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of table; track row.name) {
+              <tr>
+                <th scope="row">
+                  <code>{{ row.name }}</code>
+                </th>
+                <td>
+                  <code>{{ row.values }}</code>
+                </td>
+                <td>
+                  <code>{{ row.default }}</code>
+                </td>
+                <td>{{ 'styleguide.site.header.effects.' + row.name | transloco }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <ul class="option-list" data-testid="header-option-list">
+        @for (row of table; track row.name) {
+          <li>
+            <code>{{ row.name }}</code
+            >: <code>{{ row.values }}</code> ({{
+              'styleguide.site.header.table.default' | transloco
+            }}
+            <code>{{ row.default }}</code
+            >). {{ 'styleguide.site.header.effects.' + row.name | transloco }}
+          </li>
+        }
+      </ul>
+    </div>
+    <bx-styleguide-notes [keys]="headerNotes" />
+  </bx-styleguide-section>
+
+  <bx-styleguide-section
+    anchor="site-footer"
+    titleKey="styleguide.site.footer.title"
+    whenKey="styleguide.site.footer.when"
+    [code]="footerCode"
+  >
+    <div class="frame" inert>
+      <bx-public-footer [siteName]="siteName" [locale]="locale()" [legalLinks]="legalLinks" />
+    </div>
+    <bx-styleguide-notes [keys]="footerNotes" />
+  </bx-styleguide-section>
+
+  <bx-styleguide-section
+    anchor="site-contact-card"
+    titleKey="styleguide.site.contactCard.title"
+    whenKey="styleguide.site.contactCard.when"
+    [code]="cardCode"
+  >
+    <div class="frame card">
+      <bx-operator-block />
+    </div>
+    <bx-styleguide-notes [keys]="cardNotes" />
+    @if (developer; as credit) {
+      <p class="hint">{{ 'styleguide.site.developer.when' | transloco }}</p>
+      <bx-developer-credit [developer]="credit" />
+      <bx-developer-imprint [developer]="credit" />
+    }
+  </bx-styleguide-section>
+} @else {
+  <bx-styleguide-section
+    anchor="site-header-phone"
+    titleKey="styleguide.site.phoneHeader.title"
+    whenKey="styleguide.site.phoneHeader.when"
+    [code]="phoneHeaderCode"
+  >
+    <div class="phones">
+      @for (example of compactHeaders; track example.index) {
+        <div class="frame phone" [attr.data-testid]="'compact-header-' + example.index">
+          <ng-container
+            [ngComponentOutlet]="headerComponent"
+            [ngComponentOutletInjector]="example.injector"
+            [ngComponentOutletInputs]="compactHeaderInputs()"
+          />
+        </div>
+      }
+    </div>
+  </bx-styleguide-section>
+
+  <bx-styleguide-section
+    anchor="site-footer-options"
+    titleKey="styleguide.site.footerOptions.title"
+    whenKey="styleguide.site.footerOptions.when"
+    [code]="footerOptionsCode"
+  >
+    @for (example of footerExamples; track example.key) {
+      <div
+        class="frame"
+        [class.whole]="example.key === 'brand-row'"
+        [attr.data-testid]="'footer-options-' + example.key"
+      >
+        <ng-container
+          [ngComponentOutlet]="footerComponent"
+          [ngComponentOutletInjector]="example.injector"
+          [ngComponentOutletInputs]="
+            example.key === 'brand-row' ? brandRowInputs() : footerInputs()
+          "
+        />
+      </div>
+    }
+  </bx-styleguide-section>
+
+  <bx-styleguide-section
+    anchor="site-header-compact-phone"
+    titleKey="styleguide.site.phoneHeader.title"
+    whenKey="styleguide.site.phoneHeader.when"
+    code="provideHeaderOptions({ phoneHeight: 'compact', cta: { labelKey: 'shell.contact', path: 'contact', replacesEntry: true } })"
+  >
+    <p class="rule">{{ 'styleguide.site.phoneHeader.room' | transloco }}</p>
+    <div class="phones">
+      @for (preview of compactPreviews; track preview) {
+        <div
+          class="frame"
+          [class.phone]="preview !== 'desktop'"
+          [class.desktop]="preview === 'desktop'"
+        >
+          <div [class.bar-width]="preview === 'desktop'">
+            <bx-public-header
+              [preview]="preview"
+              [editPreview]="true"
+              [siteName]="siteName"
+              [locale]="locale()"
+              [items]="navItems"
+              [cta]="{ labelKey: 'shell.contact', path: 'contact', replacesEntry: true }"
+              phoneHeight="compact"
+            />
+          </div>
+        </div>
+      }
+    </div>
+  </bx-styleguide-section>
+}

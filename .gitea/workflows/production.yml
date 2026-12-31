@@ -1,0 +1,178 @@
+# Production of a build-out (#2142, docs/cd.md "Production"). Pushing a project tag site-vX.Y.Z on main announces the release and
+# changes nothing. A person of DEPLOY_APPROVERS_PROD then starts this workflow by hand on that tag and types the tag name: that is
+# the approval. The job checks tag, provenance, approval and configuration with a dry run before any secret is written, then
+# deploys through the forced command of the production host (bin/deploy.sh prod): build on the host, backup, migration while the
+# previous release serves, switch, health check, rollback on failure. No demo data, no Gitea release, no push of anything.
+# The approval is an organisational gate: it does not hold against somebody who may push any branch (docs/security.md, R-95-91). The
+# protected tag pattern site-v*, the protected main and the checks on the host do.
+# No uses: actions. Production has its own secrets and variables (DEPLOY_*_PROD); nothing of dev and stage is read here.
+name: Production
+
+on:
+  push:
+    tags: ['site-v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Type the project tag to deploy, for example site-v1.2.0. It must be the tag this run was started on.'
+        required: true
+
+# One production environment: runs are queued one after the other, never cancelled.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # Fail closed (#1033): without DEPLOY_ENABLED_PROD=true both events end here, whoever caused them. The notice jobs run on the
+  # general label: they need no runner with deploy access.
+  production-disabled:
+    if: ${{ vars.DEPLOY_ENABLED_PROD != 'true' }}
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    container:
+      image: docker:29.9.0-cli
+    steps:
+      - name: Notice
+        shell: sh
+        run: |
+          echo "::notice::Production deploy is disabled for this repository: DEPLOY_ENABLED_PROD is not 'true'. Nothing was deployed or contacted. See docs/cd.md."
+  production-waiting:
+    if: ${{ vars.DEPLOY_ENABLED_PROD == 'true' && github.event_name == 'push' }}
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    container:
+      image: docker:29.9.0-cli
+    steps:
+      - name: Notice
+        shell: sh
+        run: |
+          echo "::notice::$GITHUB_REF_NAME waits for approval; nothing was deployed. An approver starts the workflow Production on this tag (Actions, Production, Run workflow, choose the tag) and types its name. See docs/cd.md."
+  production:
+    if: ${{ vars.DEPLOY_ENABLED_PROD == 'true' && github.event_name == 'workflow_dispatch' }}
+    # No Docker socket and no host mount (#2094): the job needs only ssh and git; the images are built on the production host.
+    runs-on: ${{ vars.DEPLOY_RUNS_ON || 'deploy' }}
+    timeout-minutes: 120
+    container:
+      image: docker:29.9.0-cli
+    env:
+      # The runner may reach Gitea over a LAN http URL; the host check needs the public HTTPS URL (#775).
+      DEPLOY_REPOSITORY_URL: ${{ vars.DEPLOY_REPOSITORY_URL || format('{0}/{1}.git', github.server_url, github.repository) }}
+      GITEA_TOKEN: ${{ github.token }}
+      DEPLOY_APPROVERS_PROD: ${{ vars.DEPLOY_APPROVERS_PROD }}
+      DEPLOY_CONFIRM_TAG: ${{ inputs.tag }}
+      # "Re-run" keeps the approver's name whoever presses it: bin/deploy.sh accepts the first attempt only.
+      DEPLOY_RUN_ATTEMPT: ${{ github.run_attempt }}
+      DEPLOY_HOST_PROD: ${{ vars.DEPLOY_HOST_PROD }}
+      DEPLOY_PORT_PROD: ${{ vars.DEPLOY_PORT_PROD }}
+      DEPLOY_USER_PROD: ${{ vars.DEPLOY_USER_PROD }}
+      DEPLOY_PATH_PROD: ${{ vars.DEPLOY_PATH_PROD }}
+      DEPLOY_URL_PROD: ${{ vars.DEPLOY_URL_PROD }}
+      DEPLOY_KEEP_PROD: ${{ vars.DEPLOY_KEEP_PROD }}
+      DEPLOY_ENABLED_PROD: ${{ vars.DEPLOY_ENABLED_PROD }}
+      DEPLOY_STACK_PROD: ${{ vars.DEPLOY_STACK_PROD }}
+      DEPLOY_NGINX_PORT_PROD: ${{ vars.DEPLOY_NGINX_PORT_PROD }}
+      DEPLOY_CADDY_PORT_PROD: ${{ vars.DEPLOY_CADDY_PORT_PROD }}
+    steps:
+      - name: Tools
+        shell: sh
+        run: |
+          set -eu
+          attempt=1
+          until apk add --no-cache bash openssh-client git >/dev/null; do
+            [ "$attempt" -lt 6 ] || exit 1
+            attempt=$((attempt + 1))
+            sleep 5
+          done
+      - name: Checkout (run token through a credential helper, main and tags)
+        run: |
+          set +x
+          set -eu
+          REPO_URL="${GITHUB_SERVER_URL%/}/${GITHUB_REPOSITORY}.git"
+          git config --global credential.helper '!f() { echo username=x-access-token; echo "password=${GITEA_TOKEN}"; }; f'
+          # The provenance check walks main and the tags, so the job fetches exactly those and the run commit, like release.yml.
+          fetch_commit() {
+            git -c http.maxRequests=1 fetch --quiet origin '+refs/heads/main:refs/remotes/origin/main' '+refs/tags/*:refs/tags/*' "${GITHUB_SHA}"
+          }
+          # Kept identical in ci.yml, cd.yml and release.yml; repository scripts are unavailable before checkout.
+          fetch_with_retry() {
+            for attempt in 1 2 3 4 5 6; do
+              if fetch_error=$(GIT_TERMINAL_PROMPT=0 fetch_commit 2>&1); then
+                fetch_ok=1
+              else
+                fetch_ok=0
+              fi
+              # Redact literal token values before printing diagnostics, including URLs echoed by git.
+              for token in "$@"; do
+                [ -n "$token" ] || continue
+                redacted=
+                while :; do
+                  case "$fetch_error" in
+                    *"$token"*)
+                      redacted="$redacted${fetch_error%%"$token"*}[REDACTED]"
+                      fetch_error=${fetch_error#*"$token"}
+                      ;;
+                    *) break ;;
+                  esac
+                done
+                fetch_error="$redacted$fetch_error"
+              done
+              [ -z "$fetch_error" ] || printf '%s\n' "$fetch_error" >&2
+              [ "$fetch_ok" -ne 1 ] || return 0
+              if printf '%s\n' "$fetch_error" | grep -Eiq 'returned error: (401|403)([^0-9]|$)|HTTP(/[0-9.]+)?[ :]+(401|403)([^0-9]|$)|Authentication failed|could not read Username|terminal prompts disabled'; then
+                echo "Checkout refused by Gitea: the job token is no longer valid (cancelled or expired run)" >&2
+                return 1
+              fi
+              if [ "$attempt" -lt 6 ]; then
+                # Longer than a linear 5 s and never in step with the other jobs of the run: a slow Git host must not get all
+                # its retries in the same second (#1883). 10 s per attempt plus 0 to 9 s of random jitter.
+                jitter=$(od -An -N1 -tu1 /dev/urandom 2>/dev/null | tr -d ' \n')
+                pause=$((10 * attempt + ${jitter:-0} % 10))
+                echo "Checkout attempt $attempt failed; retrying in $pause seconds" >&2
+                sleep "$pause"
+              fi
+            done
+            echo "Checkout failed after 6 attempts for ${GITHUB_SHA}" >&2
+            return 1
+          }
+          git init --quiet .
+          git remote add origin "$REPO_URL"
+          fetch_with_retry "$GITEA_TOKEN"
+          git checkout --quiet --detach "${GITHUB_SHA}"
+          git log -1 --format='checkout: %h %s'
+      - name: Check tag, provenance, approval and configuration
+        run: |
+          set -eu
+          # Refuses everything that must not reach production, before a secret exists in this job (bin/deploy.sh, target prod).
+          bin/deploy.sh prod "$(git rev-parse HEAD)" --dry-run
+      - name: SSH files
+        env:
+          DEPLOY_SSH_PRIVATE_KEY_PROD: ${{ secrets.DEPLOY_SSH_PRIVATE_KEY_PROD }}
+          DEPLOY_KNOWN_HOSTS_PROD: ${{ secrets.DEPLOY_KNOWN_HOSTS_PROD }}
+        run: |
+          set +x
+          set -eu
+          umask 077
+          dir="${RUNNER_TEMP:-/tmp}/basic-production"
+          mkdir -p "$dir"
+          printf '%s\n' "$DEPLOY_SSH_PRIVATE_KEY_PROD" > "$dir/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS_PROD" > "$dir/known_hosts"
+          chmod 600 "$dir/key" "$dir/known_hosts"
+      - name: Deploy to production
+        run: |
+          set +x
+          set -eu
+          dir="${RUNNER_TEMP:-/tmp}/basic-production"
+          export DEPLOY_SSH_KEY_FILE="$dir/key" DEPLOY_SSH_KNOWN_HOSTS_FILE="$dir/known_hosts"
+          bin/deploy.sh prod "$(git rev-parse HEAD)"
+      - name: Remove SSH files and credential helper
+        if: always()
+        shell: sh
+        run: |
+          set +x
+          git config --global --unset credential.helper || true
+          # Last, because its result is the one of the step: a key that stays on the runner turns the job red.
+          rm -rf "${RUNNER_TEMP:-/tmp}/basic-production"

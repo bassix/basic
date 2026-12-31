@@ -1,0 +1,116 @@
+@reference "#basic.css";
+
+:host {
+  @apply grid h-full min-w-0 @container;
+
+  .placeholder.reserved {
+    @apply relative;
+
+    bx-skeleton {
+      @apply absolute inset-0 overflow-hidden;
+    }
+  }
+
+  .measure,
+  .measure-note {
+    @apply invisible;
+  }
+
+  .measure .link {
+    @apply max-md:min-h-admin-control-small pointer-coarse:min-h-admin-control-small;
+  }
+
+  .state-slot {
+    @apply inline-grid items-center;
+
+    bx-badge {
+      @apply col-start-1 row-start-1 justify-self-start;
+    }
+
+    .alternative {
+      @apply invisible;
+    }
+  }
+
+  .groups,
+  .measure {
+    @apply grid gap-x-6 gap-y-3;
+  }
+
+  .group {
+    @apply flex min-w-0 flex-col gap-1;
+  }
+
+  .group-label {
+    @apply text-label text-on-surface-variant;
+  }
+
+  .stats {
+    @apply flex flex-wrap gap-3;
+
+    // Gaps keep the state summary at two items per row at most.
+    &.states .stat {
+      @apply basis-1/3;
+    }
+
+    &.unlinked {
+      @apply flex-col flex-nowrap;
+
+      .stat {
+        @apply min-w-0 flex-none;
+      }
+    }
+  }
+
+  .stat {
+    // Keep the existing three-column limit while allowing whole words to need more room, up to the width of the tile:
+    // with enlarged text a longer word breaks instead of making the page wider.
+    @apply flex max-w-full min-w-auto flex-1 basis-1/4 flex-col-reverse justify-end gap-1;
+  }
+
+  .label {
+    @apply wrap-break-word text-body-2 text-on-surface-variant;
+  }
+
+  .value {
+    @apply text-on-surface;
+  }
+
+  // The number and warning badge share a slot even before the count arrives.
+  .alert-slot {
+    @apply flex min-h-8 w-fit min-w-16 items-center;
+  }
+
+  .number {
+    // Prefer a break before the unit. Split a count only if it cannot fit on a line by itself.
+    @apply min-w-0 text-headline-5 tabular-nums wrap-break-word;
+  }
+
+  .link {
+    @apply inline-flex max-w-full items-center rounded-sm text-on-surface no-underline;
+
+    &:hover .number {
+      @apply text-link underline underline-offset-4;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .measure-note,
+  .note {
+    @apply mt-3 text-dense-small text-on-surface-variant;
+  }
+}
+
+:host-context(.admin-large-text) .stats.states .stat {
+  @apply basis-full;
+}
+
+@container (width >= 40rem) {
+  :host .groups,
+  :host .measure {
+    @apply auto-cols-fr grid-flow-col;
+  }
+}

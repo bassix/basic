@@ -1,0 +1,186 @@
+{#
+  The page of the no-JS adapter after a refusal (R-31-11): the form again with the visitor's values (autoescaped, R-95-53),
+  for 422 the refused fields marked, for 429 the wait in minutes, for 503 that it did not work; the honeypot empty, a fresh token with the same ts0 and the stateless CSRF field.
+#}
+{% extends 'contact/_layout.html.twig' %}
+{% import 'contact/texts.' ~ locale ~ '.html.twig' as texts %}
+{% block title %}{{ texts.t('title') }}{% endblock %}
+{% block main %}
+  <h1>{{ texts.t('title') }}</h1>
+  <div class="notice" role="alert">
+    {% if notice -%}
+      <strong>{{ texts.t(notice ~ '.title') }}</strong>
+      {{ texts.t(notice ~ '.text', {'{{minutes}}': minutes}) -}}
+    {%- else -%}
+      {{- texts.t('check') -}}
+    {%- endif %}
+  </div>
+  <form
+    method="post"
+    action="/contact"
+    aria-describedby="contact-privacy-notice"
+    {% if not requireAcknowledgement %}
+      novalidate
+    {% endif %}
+  >
+    <input type="hidden" name="_token" value="{{ csrf }}">
+    <input type="hidden" name="locale" value="{{ locale }}">
+    <input type="hidden" name="ts0" value="{{ token.ts0 }}">
+    <input type="hidden" name="ts" value="{{ token.ts }}">
+    <input type="hidden" name="nonce" value="{{ token.nonce }}">
+    <input type="hidden" name="sig" value="{{ token.sig }}">
+    <div class="hp" aria-hidden="true"
+      ><input type="text" name="hp" tabindex="-1" autocomplete="off" value=""
+    ></div>
+    {% for field, type in {name: 'text', email: 'email', subject: 'text', message: 'textarea'} %}
+      {% set invalid = errors[field] is defined %}
+      <label for="{{ field }}">{{ texts.t('form.' ~ field) }}</label>
+      {% if 'textarea' == type %}
+        <textarea
+          id="{{ field }}"
+          name="{{ field }}"
+          rows="6"
+          {% if invalid %}
+            aria-invalid="true" aria-describedby="{{ field }}-error"
+          {% endif -%}
+        >{{ values[field]|default('') }}</textarea>
+      {% else %}
+        <input
+          type="{{ type }}"
+          id="{{ field }}"
+          name="{{ field }}"
+          value="{{ values[field]|default('') }}"
+          {% if invalid %}
+            aria-invalid="true" aria-describedby="{{ field }}-error"
+          {% endif %}
+        >
+      {% endif %}
+      {% if invalid -%}
+        <p class="error" id="{{ field }}-error">
+          {{- texts.t(errors[field].key, errors[field].args) -}}
+        </p>
+      {%- endif %}
+    {% endfor %}
+    {% for name, field in declared %}
+      {% set invalid = errors['extra.' ~ name] is defined %}
+      {% set value = extra[name]|default('') %}
+      {% if 'radio' == field.type.value %}
+        <fieldset
+          ><legend>{{ field.label(locale) }}</legend>
+          {% for option in field.options|keys %}
+            <label class="choice"
+              ><input
+                type="radio"
+                name="extra[{{ name }}]"
+                value="{{ option }}"
+                {% if value is same as(option ~ '') %}
+                  checked
+                {% endif -%}
+                {% if invalid %}
+                  aria-invalid="true" aria-describedby="extra-{{ name }}-error"
+                {% endif %}
+              >
+              {{ field.optionLabel(option ~ '', locale) -}}
+            </label>
+          {% endfor %}
+        </fieldset>
+      {% else %}
+        <label for="extra-{{ name }}">{{ field.label(locale) }}</label>
+        {% if 'select' == field.type.value %}
+          <select
+            id="extra-{{ name }}"
+            name="extra[{{ name }}]"
+            {% if invalid %}
+              aria-invalid="true" aria-describedby="extra-{{ name }}-error"
+            {% endif %}
+          >
+            <option value=""></option>
+            {% for option in field.options|keys %}
+              <option
+                value="{{ option }}"
+                {% if value is same as(option ~ '') %}
+                  selected
+                {% endif %}
+              >
+                {{- field.optionLabel(option ~ '', locale) -}}
+              </option>
+            {% endfor %}
+          </select>
+        {% elseif 'textarea' == field.type.value %}
+          <textarea
+            id="extra-{{ name }}"
+            name="extra[{{ name }}]"
+            rows="4"
+            {% if invalid %}
+              aria-invalid="true" aria-describedby="extra-{{ name }}-error"
+            {% endif -%}
+          >{{ value }}</textarea>
+        {% else %}
+          <input
+            type="{{ field.type.value }}"
+            id="extra-{{ name }}"
+            name="extra[{{ name }}]"
+            value="{{ value }}"
+            {% if invalid %}
+              aria-invalid="true" aria-describedby="extra-{{ name }}-error"
+            {% endif %}
+          >
+        {% endif %}
+      {% endif %}
+      {% if invalid -%}
+        <p class="error" id="extra-{{ name }}-error">
+          {{- texts.t(errors['extra.' ~ name].key, errors['extra.' ~ name].args) -}}
+        </p>
+      {%- endif %}
+    {% endfor %}
+    {% for name, value in extra|filter((v, n) => declared[n] is not defined) %}
+      {% set invalid = errors['extra.' ~ name] is defined %}
+      <label for="extra-{{ name }}">{{ name }}</label>
+      <input
+        type="text"
+        id="extra-{{ name }}"
+        name="extra[{{ name }}]"
+        value="{{ value }}"
+        {% if invalid %}
+          aria-invalid="true" aria-describedby="extra-{{ name }}-error"
+        {% endif %}
+      >
+      {% if invalid -%}
+        <p class="error" id="extra-{{ name }}-error">
+          {{- texts.t(errors['extra.' ~ name].key, errors['extra.' ~ name].args) -}}
+        </p>
+      {%- endif %}
+    {% endfor %}
+    {% if requireAcknowledgement %}
+      <label class="consent"
+        ><input
+          type="checkbox"
+          name="consent"
+          value="on"
+          required
+          {% if consent %}
+            checked
+          {% endif -%}
+          {% if errors.consent is defined %}
+            aria-invalid="true" aria-describedby="consent-error"
+          {% endif %}
+        >
+        <span>
+          {{- texts.t('form.consent') }}
+        </span></label
+      >
+      {% if errors.consent is defined -%}
+        <p class="error" id="consent-error">
+          {{- texts.t(errors.consent.key, errors.consent.args) -}}
+        </p>
+      {%- endif %}
+    {% endif %}
+    <p id="contact-privacy-notice">
+      {{ texts.t('form.privacyNotice') }}
+      <a href="/{{ locale }}/{{ {'en': 'privacy', 'de': 'datenschutz', 'fr': 'confidentialite', 'es': 'privacidad', 'it': 'informativa-privacy', 'nl': 'privacyverklaring', 'pl': 'polityka-prywatnosci'}[locale] }}">
+        {{- texts.t('form.privacy') -}}
+      </a>
+    </p>
+    <button type="submit">{{ texts.t('form.submit') }}</button>
+  </form>
+{% endblock %}

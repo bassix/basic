@@ -1,0 +1,1031 @@
+# Architecture rules (plan 92, R-11-06, issue #507): Presentation -> Application -> Domain, Infrastructure -> Application/Domain.
+# Layers are matched by class name, so empty folders are fine. Three policies are enforced; a dependency that no rule
+# names is a violation, not a silent pass:
+#
+#  1. Vendors. Every vendor namespace belongs to exactly one Vendor* layer (Uid, Framework = Symfony, Persistence =
+#     Doctrine, Http = ApiPlatform and Twig, Utility = Psr, Monolog, League). Domain layers may use no vendor. Application
+#     may use Framework, Uid and Utility; Infrastructure also Persistence and Http; Presentation also Http. An unknown
+#     vendor namespace falls into VendorUnclassified, which no Core layer may use: classify it here first. PHP
+#     built-ins (global and the namespaced Pdo, Random, Dom, Uri) stay outside the gate on purpose (failing on all
+#     uncovered edges would flag them too).
+#  2. Contexts. Contexts talk through application ports. Where another context uses an Application layer, that layer is split
+#     into <Context>Contract (the published contract classes, exact class names) and <Context>Application (the internal rest,
+#     which no other context may use). A cross-context rule names only a Contract layer (marked "edge:"); these are the
+#     edges that exist today. Published contract classes:
+#       Content: Block, BlockField, BlockFieldKind, BlockStore, BlockValidator, PublicBlocks, BlockMediaReferences,
+#             BlockCatalog, BlockLanguages, BlockType, AbstractBlockType, BlockAdminView, BlockMarkdown and BlockVisibility.
+#       Identity: AccountComments for Comment, AccountRecords and AccountScope for optional account data (#2484),
+#                 StaffLabel, StaffMembers and StaffNotices for staff lookup and mail (#2485),
+#                 CustomerAccountRecords for Customers retention and erasure (#2491).
+#                 Credential ports for the customer area (plan 31, section 11 and R-31-77; #2508): PasswordHasher with
+#                 PlainPassword and InvalidPassword, LoginBudgets, and PrincipalActions (what a principal without a
+#                 staff profile may do). Approved by the Product Owner on 2026-12-23 with the layers CustomerAccount*.
+#       Shared: ModuleGate publishes module availability, runtime activation and action filtering (#1487).
+#       Site: PageContent + PageContentLifecycle publish the editorial Pages boundary (#914).
+#             OperatorMailRouting, OperatorMailFooter (#524: public footer snapshot read port), and the read contracts
+#             of #554 (P10): MailRoutingReader, SiteBrand + SiteBrandReader, MailLimits + MailLimitsReader. SiteRepository,
+#             the entities Settings and Operator and the concrete use cases (GetOperatorMailRouting and the rest) are
+#             internal to Site (#559, P11): no other context may use them
+#             NavigationCategoryTargets (#774) publishes only category link metadata for the navigation consumer.
+#             PageTargets (#1310) publishes whether a Page id exists and the public address and name of a Page, for the
+#             `page` field kind of blocks.
+#       Mail: MailAdmission (shared fence and owning transaction, #1968), MailDispatcher, MailHistory,
+#             ModuleMailRecords (retained mail disclosure and deletion by mail kind, #2461),
+#             MailSuppressionLookup (read-only: the newsletter sign-up never mails a suppressed address, #1247)
+#       Media: PublicMediaUses (release inventory evidence, #2483),
+#              MediaUsageProvider (module usage extension), MediaReferences (public projection), MediaWriteLock (reference writes, #765),
+#              DocumentCheck + DocumentRejected + DocumentTooLarge (the content check of documents, built for reuse by #938; used by the
+#              attachments of contact requests, #1027)
+#     Remove an edge when its code is gone, never add one or publish another class without the Product Owner.
+#  3. Core never uses App\Project; App\Project may use everything.
+#
+# Deliberate exceptions (the only places a rule is wider than the principle), each with its reason:
+#  E1  MailDomain -> VendorUid: Mail\Domain\MailIntentId derives the intent ID with Uuid::v5 (R-31-01). The derivation
+#      must stay byte-identical, and a second UUID implementation in Shared\Domain would risk a divergence.
+#  E2  SharedPresentation -> VendorPersistence: Shared\Presentation\Api\HealthProvider pings the database through
+#      Doctrine\DBAL\Connection; the health endpoint has no context of its own.
+#  E3  Fixtures still writes through Site, Blog, Media, Identity, Content and Mail.
+#      Newsletter, Comment and Contact own their sections (#2429, #2459, #2458). Fixtures uses Shared contracts and never Project classes.
+# The negative and positive fixtures that prove these rules live in backend/tests/Architecture/DeptracGateTest.php.
+deptrac:
+  paths:
+    - ./src
+  layers:
+    - name: CustomersApplication
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Customers\\Application\\(?!Person\\(ClosedProfile|ConfirmedMailbox|InvitedPerson|OwnAddresses|OwnContacts|OwnExport|OwnProfile|OwnProfileView|CustomerRecords|LedgerIds|PersonFacts|Viewer|CustomerAccess|InvitationDeliveries|SetAccounts|CustomerId|PersonId)$)#'
+    # What a customer reads and changes about themselves (plan 31, R-31-70), published for the customer area, which
+    # signs the customer in (approval asked for with #2510), what a confirmed registration does to them (#2512), and what
+    # an invitation to an account does to them (InvitedPerson, R-31-44 and R-31-73; approved with #2513 on 2026-12-25).
+    - name: CustomersSelfContract
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Customers\\Application\\Person\\(ClosedProfile|ConfirmedMailbox|InvitedPerson|OwnAddresses|OwnContacts|OwnExport|OwnProfile|OwnProfileView)$#'
+    # The ports through which Customers asks other contexts about one customer without knowing them; the name says records
+    # because it began with them. `CustomerRecords`: what every context keeps under a customer id, its part of the data
+    # export (for a `Viewer`) and of the erasure (R-31-81; approved with #2511). `CustomerAccess`: ends what a customer
+    # signs in with, for the trash and a corrected address (R-31-103, R-31-04). `InvitationDeliveries`: what became of an
+    # invitation (both approved with #2513). All approved by the Product Owner on 2026-12-25. `LedgerIds` belongs to
+    # `CustomerRecords`: which ids of its own a context has in the erasure ledger (round 3 of the review of #2511).
+    # `PersonFacts` does too: what of its section may go into the file of one contact person (#3050, #3060).
+    # `SetAccounts`: the accounts and registrations a content set brings (#2868, approved by the Product Owner on
+    # 2026-12-26).
+    - name: CustomersRecordsContract
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Customers\\Application\\Person\\(CustomerRecords|LedgerIds|PersonFacts|Viewer|CustomerAccess|InvitationDeliveries|SetAccounts)$#'
+    # The id of a customer and the id of a person (#2860), a type each and nothing else, so that whoever stores or passes one
+    # cannot take it for the other (R-31-118, R-31-124).
+    - name: CustomersIdContract
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Customers\\Application\\Person\\(CustomerId|PersonId)$#'
+    - name: CustomersDomain
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Customers\\Domain\\#'
+    - name: CustomersInfrastructure
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Customers\\Infrastructure\\#'
+    - name: CustomersPresentation
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Customers\\Presentation\\#'
+    - name: CustomerAccountApplication
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\CustomerAccount\\Application\\#'
+    - name: CustomerAccountInfrastructure
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\CustomerAccount\\Infrastructure\\#'
+    - name: CustomerAccountPresentation
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\CustomerAccount\\Presentation\\#'
+    - name: CommentDomain
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Comment\\Domain\\#'
+    - name: CommentApplication
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Comment\\Application\\#'
+    - name: CommentInfrastructure
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Comment\\Infrastructure\\#'
+    - name: CommentPresentation
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Comment\\Presentation\\#'
+    - name: ContentDomain
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Content\\Domain\\(?!(Block|BlockField|BlockFieldKind)$)#'
+    - name: ContentContract
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Content\\Application\\(ContentDashboard|PageEditor|EditorTaxonomy|PageStructure|PublicationRules|TaxonomyPages|BaseContentSeed|TrustedPageWriter|HomeAddresses|HomeTarget|CommentPosts|CommentPost)$#'
+    - name: ContentLoaderContract
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Content\\Application\\(ContentStore|PageStore|PagePaths)$#'
+    - name: ContentApplication
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Content\\Application\\(?!Blocks\\(BlockStore|BlockValidator|PublicBlocks|BlockMediaReferences|BlockCatalog|BlockLanguages|BlockType|AbstractBlockType|BlockAdminView|BlockMarkdown|BlockVisibility)$|(ContentDashboard|PageEditor|EditorTaxonomy|PageStructure|PublicationRules|TaxonomyPages|BaseContentSeed|TrustedPageWriter|HomeAddresses|HomeTarget|ContentStore|PageStore|PagePaths|CommentPosts|CommentPost)$)#'
+    # Console loaders reuse exactly the editor's two input/read helpers.
+    - name: ContentLoaderHelpers
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Content\\Infrastructure\\Persistence\\(EditorReads|EditorInput)$#'
+    - name: ContentInfrastructure
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Content\\Infrastructure\\(?!(Persistence\\(EditorReads|EditorInput))$)#'
+    - name: ContentPresentation
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Content\\Presentation\\#'
+    # N1 reuses the block contract and projection without importing editorial Blog services.
+    - name: ContentBlockContract
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Content\\(Domain\\(Block|BlockField|BlockFieldKind)|Application\\Blocks\\(BlockStore|BlockValidator|PublicBlocks|BlockMediaReferences|BlockCatalog|BlockLanguages|BlockType|AbstractBlockType|BlockAdminView|BlockMarkdown|BlockVisibility))$#'
+    # Shared consumes providers only. No Shared layer can import a context's Module namespace.
+    - name: ContextModule
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\(?!(Shared|Newsletter|Customers)\\)[^\\]+\\Module\\#'
+    - name: CustomersModule
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Customers\\Module\\#'
+    - name: NewsletterModule
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Newsletter\\Module\\#'
+    - name: SharedDomain
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Shared\\Domain\\#'
+    - name: SharedApplication
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Shared\\(Application|Module)\\#'
+    - name: SharedInfrastructure
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Shared\\Infrastructure\\#'
+    - name: SharedPresentation
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Shared\\Presentation\\#'
+    - name: SiteDomain
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Site\\Domain\\#'
+    # SiteContract: the published contract classes of Site; SiteApplication is the internal rest.
+    - name: SiteContract
+      collectors:
+        - type: classNameRegex
+          value: &site_contract >-
+            #^App\\Core\\Site\\Application\\(
+            OperatorMailRouting|OperatorMailFooter|MailRoutingReader|SiteBrand|SiteBrandReader|CommentRules|
+            CommentRulesReader|MailLimits|MailLimitsReader|NavigationCategoryTargets|PublicCategoryNavigationUsage|
+            ShareImages|ShareImageSetting|PageContent|PageContentLifecycle|PageDiscovery|BlogAddress|PageTargets|ReferencedPageTargets|
+            StructureEntries|SitemapEntries|ProjectSitemapReader
+            )$#x
+    - name: SiteApplication
+      collectors:
+        - type: bool
+          must:
+            - type: classNameRegex
+              value: '#^App\\Core\\Site\\Application\\#'
+          must_not:
+            - type: classNameRegex
+              value: *site_contract
+    - name: SiteInfrastructure
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Site\\Infrastructure\\#'
+    - name: SitePresentation
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Site\\Presentation\\#'
+    - name: IdentityDomain
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Identity\\Domain\\(?!(PlainPassword|InvalidPassword)$)#'
+    # The credential ports the customer area uses (plan 31, section 11): hashing with its input type, the sign-in
+    # budgets, and the actions of a principal without a staff profile.
+    - name: IdentityPasswordContract
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Identity\\Domain\\(PlainPassword|InvalidPassword)$#'
+    - name: IdentityCredentialContract
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Identity\\Application\\(PasswordHasher|LoginBudgets|PrincipalActions)$#'
+    - name: IdentityAccountContract
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Identity\\Application\\(AccountRecords|AccountScope|StaffLabel|StaffMembers|StaffNotices|CustomerAccountRecords)$#'
+    # What Identity publishes to an area with its own accounts (plan 31, section 11, R-31-77; approval asked for with
+    # #2509): devices, e-mail change links, account mails and the rules of a new password. The wiring binds each to the
+    # entry of the area, so the customer area names no table and no mechanism of Identity.
+    - name: IdentityAreaContract
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Identity\\Application\\Area\\#'
+    - name: IdentityCommentContract
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Identity\\Application\\AccountComments$#'
+    - name: IdentityApplication
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Identity\\Application\\(?!(AccountComments|AccountRecords|AccountScope|StaffLabel|StaffMembers|StaffNotices|CustomerAccountRecords|PasswordHasher|LoginBudgets|PrincipalActions)$|Area\\)#'
+    - name: IdentityInfrastructure
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Identity\\Infrastructure\\#'
+    - name: IdentityPresentation
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Identity\\Presentation\\#'
+    - name: MediaDomain
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Media\\Domain\\#'
+    - name: MediaContract
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Media\\Application\\(MediaPublication|PublicMediaUses|MediaUsageProvider|MediaReferences|MediaPreviews|MediaWriteLock|MediaStorageBusy|DocumentCheck|DocumentRejected|DocumentTooLarge)$#'
+    - name: MediaApplication
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Media\\Application\\(?!(MediaPublication|PublicMediaUses|MediaUsageProvider|MediaReferences|MediaPreviews|MediaWriteLock|MediaStorageBusy|DocumentCheck|DocumentRejected|DocumentTooLarge)$)#'
+    - name: MediaInfrastructure
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Media\\Infrastructure\\#'
+    - name: MediaPresentation
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Media\\Presentation\\#'
+    - name: BlogDomain
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Blog\\Domain\\#'
+    - name: BlogApplication
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Blog\\Application\\#'
+    - name: BlogInfrastructure
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Blog\\Infrastructure\\#'
+    - name: BlogPresentation
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Blog\\Presentation\\#'
+    - name: ContactDomain
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Contact\\Domain\\#'
+    - name: ContactContract
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Contact\\Application\\(ContactStaff|ContactStaffDirectory|ContactAssignmentNotice)$#'
+    - name: ContactApplication
+      collectors:
+        - type: bool
+          must:
+            - type: classNameRegex
+              value: '#^App\\Core\\Contact\\Application\\#'
+          must_not:
+            - type: classNameRegex
+              value: '#^App\\Core\\Contact\\Application\\(ContactStaff|ContactStaffDirectory|ContactAssignmentNotice)$#'
+    - name: ContactInfrastructure
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Contact\\Infrastructure\\#'
+    - name: ContactPresentation
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Contact\\Presentation\\#'
+    - name: InsightsDomain
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Insights\\Domain\\#'
+    - name: InsightsApplication
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Insights\\Application\\#'
+    - name: InsightsInfrastructure
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Insights\\Infrastructure\\#'
+    - name: InsightsPresentation
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Insights\\Presentation\\#'
+    - name: MailDomain
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Mail\\Domain\\#'
+    # Keep module retention separate so Newsletter persistence cannot import delivery ports such as BulkMailHolds.
+    - name: MailContract
+      collectors:
+        - type: classNameRegex
+          value: &mail_contract '#^App\\Core\\Mail\\Application\\ModuleMailRecords$#'
+    - name: MailOperationsContract
+      collectors:
+        - type: classNameRegex
+          value: &mail_operations_contract >-
+            #^App\\Core\\Mail\\Application\\(
+            MailAdmission|NotificationCapacity|MailDispatcher|MailHistory|MailContentRenderer|ForgetMailRecords|MailLeftovers|SweepLeftovers|HeldAddresses|MailResendSource|
+            MailResendReference|MailSourceLinks|MailSourceVersionConflict|VerifiedInbox|InboundBatch|
+            InboundMessage|AcceptedMailReferenceLookup|AcceptedMailReference|MailSuppressionLookup|BulkMailContent|BulkMailHolds|BulkMailPolicy|
+            AggregateOutboxRows|MailDeliveryTally|MailSendingGate|MailTestRecipientCatalog
+            )$#x
+    - name: MailApplication
+      collectors:
+        - type: bool
+          must:
+            - type: classNameRegex
+              value: '#^App\\Core\\Mail\\Application\\#'
+          must_not:
+            - type: classNameRegex
+              value: *mail_contract
+            - type: classNameRegex
+              value: *mail_operations_contract
+    - name: MailInfrastructure
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Mail\\Infrastructure\\#'
+    - name: MailPresentation
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Mail\\Presentation\\#'
+    - name: NewsletterDomain
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Newsletter\\Domain\\#'
+    - name: NewsletterApplication
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Newsletter\\Application\\#'
+    - name: NewsletterInfrastructure
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Newsletter\\Infrastructure\\#'
+    - name: NewsletterPresentation
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Newsletter\\Presentation\\#'
+    # A root factory must never bypass the module boundary. Kernel is the composition root.
+    - name: AppRoot
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\(?!Kernel$)[^\\]+$#'
+    - name: ContentSetDispatch
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Fixtures\\(ContentSet.*|SetHistory)$#'
+    - name: Fixtures
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Core\\Fixtures\\(?!(ContentSet.*|SetHistory)$)#'
+    - name: Project
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Project\\#'
+    - name: VendorUid
+      collectors:
+        - type: classNameRegex
+          value: '#^Symfony\\Component\\Uid\\#'
+    - name: VendorFramework
+      collectors:
+        - type: classNameRegex
+          value: '#^Symfony\\(?!Component\\Uid\\)#'
+    - name: VendorPersistence
+      collectors:
+        - type: classNameRegex
+          value: '#^Doctrine\\#'
+    - name: VendorHttp
+      collectors:
+        - type: classNameRegex
+          value: '#^(ApiPlatform|Twig)\\#'
+    - name: VendorUtility
+      collectors:
+        - type: classNameRegex
+          value: '#^(Psr|Monolog|League|Ddeboer|IMAP)\\#'
+    - name: VendorUnclassified
+      collectors:
+        - type: classNameRegex
+          value: '#^(?!(App|Symfony|Doctrine|ApiPlatform|Twig|Psr|Monolog|League|Ddeboer|IMAP|Pdo|Random|Dom|Uri)\\)\w+\\#'
+  ruleset:
+    # First-party declarations reference their settings, jobs, erasers and default profiles.
+    ContextModule:
+      - VendorFramework
+      - SharedApplication
+      - IdentityDomain
+      - IdentityInfrastructure
+      - BlogApplication
+      - BlogInfrastructure
+      - CommentApplication
+      - CommentInfrastructure
+      - ContactApplication
+      - ContactInfrastructure
+      - ContentInfrastructure
+      - CustomerAccountApplication # its queue message, as Contact and Mail name theirs (#2513)
+      - CustomerAccountInfrastructure # its daily task (#2512)
+      - InsightsApplication
+      - InsightsInfrastructure
+      - MailApplication
+      - MailInfrastructure
+      - MediaApplication
+    NewsletterModule:
+      - VendorFramework
+      - SharedApplication
+      - IdentityDomain
+      - NewsletterInfrastructure
+    CustomersModule:
+      - VendorFramework
+      - SharedApplication
+      - IdentityDomain
+      - IdentityAccountContract
+      - CustomersApplication
+      - CustomersInfrastructure
+    CustomersDomain: []
+    # edge: address operations use Identity account scope and contribute account records. IdentityAreaContract is for four
+    # things of the person model and no other: the erasure ledger and the mails of an erased customer (AreaErasures), the
+    # port of the replay after a restore (ErasesOnReplay) and the window of the data export (AccountExports). Approved by
+    # the Product Owner with #2511 on 2026-12-25.
+    CustomersIdContract: []
+    CustomersApplication: [IdentityAccountContract, IdentityAreaContract, CustomersIdContract, CustomersRecordsContract, CustomersDomain, SharedDomain, SharedApplication, VendorFramework, VendorUid, VendorUtility]
+    # edge: a changed address of a customer leaves its block behind without naming it, through ForgetMailRecords (#2827).
+    # edge: the section of a content set hands the accounts and registrations of its file to the customer area, through
+    # SetAccounts in CustomersRecordsContract (#2868, approved by the Product Owner on 2026-12-26).
+    CustomersInfrastructure: [SharedApplication, SharedInfrastructure, IdentityAccountContract, MailOperationsContract, CustomersApplication, CustomersIdContract, CustomersRecordsContract, CustomersDomain, VendorPersistence, VendorFramework]
+    CustomersPresentation: [CustomersApplication, CustomersIdContract, CustomersRecordsContract, SharedApplication, VendorFramework, VendorHttp]
+    CustomersRecordsContract: [CustomersIdContract, CustomersDomain]
+    CustomersSelfContract: [CustomersApplication, CustomersIdContract, CustomersRecordsContract, CustomersDomain, SharedDomain, SharedApplication, VendorFramework, VendorUid, VendorUtility]
+    # edge: the customer area signs in through Identity's credential ports and answers the action voter (R-31-77); its
+    # devices, links and mails are Identity's (IdentityAreaContract), the customer's own details are Customers'. It ends
+    # the access of a customer whom staff move to the trash (CustomersRecordsContract, R-31-103). Its part of
+    # the data export and of the erasure follows CustomersRecordsContract. IdentityCommentContract is today's port for a
+    # comment under an account; #2516 moves it when today's path goes (approved with #2511 on 2026-12-25).
+    CustomerAccountApplication: [IdentityPasswordContract, IdentityCredentialContract, IdentityAreaContract, IdentityCommentContract, CustomersIdContract, CustomersSelfContract, CustomersRecordsContract, SharedDomain, SharedApplication, VendorFramework, VendorUid, VendorUtility]
+    # edge: a block names the address of a registration as long as the registration is there, through HeldAddresses (#2827).
+    CustomerAccountInfrastructure: [CustomerAccountApplication, CustomersIdContract, SharedApplication, SharedInfrastructure, MailOperationsContract, VendorPersistence, VendorFramework, VendorUid]
+    CustomerAccountPresentation: [CustomerAccountApplication, IdentityCredentialContract, IdentityAreaContract, CustomersIdContract, CustomersSelfContract, SharedApplication, VendorFramework, VendorHttp, VendorUtility]
+    CommentDomain:
+      - SharedDomain
+    CommentApplication:
+      - SharedDomain
+      - SharedApplication
+      - CommentDomain
+      - MailOperationsContract # edge: guest storage and optional mail share MailAdmission through commit.
+      - SiteContract # edge: current comment settings through CommentRulesReader.
+      # edge: comment reads consume only Content's published post snapshot.
+      - ContentContract
+      - VendorFramework
+      - VendorUid
+      - VendorUtility
+    CommentInfrastructure:
+      - IdentityCommentContract # edge: implements Identity's own-comment export and deletion port.
+      - CustomersIdContract # edge: the key of that port, the id of a person (#2860).
+      - CustomersRecordsContract # edge: the comments of a person in the data export and the erasure (R-31-130).
+      - SharedDomain
+      - SharedApplication
+      - SharedInfrastructure
+      - CommentDomain
+      - CommentApplication
+      - MailOperationsContract # edge: optional notification through MailDispatcher and NotificationCapacity.
+      # edge: admin moderation resolves only the published post and site branding ports.
+      - ContentContract
+      - SiteContract
+      - VendorUid
+      - VendorFramework
+      - VendorPersistence
+      - VendorUtility
+      - VendorHttp
+    CommentPresentation:
+      - SharedApplication
+      - CommentApplication
+      - VendorFramework
+      - VendorHttp
+    ContentDomain:
+      - SharedDomain
+      - ContentBlockContract
+    ContentContract:
+      - ContentDomain
+      - SharedApplication
+    ContentLoaderContract:
+      - ContentApplication
+      - ContentDomain
+      - SharedApplication
+    ContentApplication:
+      - ContentBlockContract
+      - ContentDomain
+      - SharedDomain
+      - SharedApplication
+      - VendorFramework
+      - SiteContract
+    ContentLoaderHelpers:
+      - ContentInfrastructure
+      - ContentLoaderContract
+      - ContentContract
+      - MediaContract
+      - ContentDomain
+      - ContentApplication
+      - ContentBlockContract
+      - SharedDomain
+      - SharedApplication
+      - SharedInfrastructure
+      - SiteContract
+      - VendorFramework
+      - VendorPersistence
+      - VendorUid
+    ContentInfrastructure:
+      - ContentLoaderHelpers
+      - ContentLoaderContract
+      - ContentContract
+      - MediaContract
+      - ContentDomain
+      - ContentApplication
+      - ContentBlockContract
+      - SharedDomain
+      - SharedApplication
+      - SharedInfrastructure
+      - SiteContract
+      - VendorFramework
+      - VendorPersistence
+      - VendorUid
+      - VendorUtility
+    ContentPresentation:
+      - ContentContract
+      - SharedApplication
+      - ContentApplication
+      - VendorFramework
+      - VendorHttp
+    ContentBlockContract:
+      - ContentDomain
+      - VendorFramework
+      - SharedDomain
+      - SharedApplication
+      - SiteContract
+      - MediaContract
+      - VendorUid
+    SharedDomain: []
+    SharedApplication:
+      - SharedDomain
+      - VendorFramework
+      - VendorUid
+      - VendorUtility
+    SharedInfrastructure:
+      - SharedDomain
+      - SharedApplication
+      - VendorFramework
+      - VendorUid
+      - VendorPersistence
+      - VendorHttp
+      - VendorUtility
+    SharedPresentation:
+      - SharedApplication
+      - VendorFramework
+      - VendorUid
+      - VendorHttp
+      - VendorUtility
+      # exception E2, see the list at the top
+      - VendorPersistence
+    SiteDomain:
+      - SharedDomain
+    SiteApplication:
+      - ContentContract
+      - SiteContract
+      - SharedDomain
+      - SharedApplication
+      - SiteDomain
+      - VendorFramework
+      - VendorUid
+      - VendorUtility
+    SiteContract:
+      - SharedDomain
+      - SharedApplication
+      - SiteDomain
+      - VendorFramework
+      - VendorUid
+      - VendorUtility
+    SiteInfrastructure:
+      - ContentContract
+      - SharedDomain
+      - SharedApplication
+      - SiteDomain
+      - SiteApplication
+      - SiteContract
+      - SharedInfrastructure
+      - VendorFramework
+      - VendorUid
+      - VendorPersistence
+      - VendorHttp
+      - VendorUtility
+    SitePresentation:
+      - ContentContract
+      - SharedApplication
+      - SiteApplication
+      - SiteContract
+      - VendorFramework
+      - VendorUid
+      - VendorHttp
+      - VendorUtility
+    IdentityDomain:
+      - SharedDomain
+      - IdentityPasswordContract
+    IdentityAccountContract: []
+    IdentityPasswordContract: []
+    IdentityCredentialContract:
+      - IdentityPasswordContract
+      - SharedDomain
+      - SharedApplication
+      - VendorFramework
+      - VendorUtility
+    IdentityCommentContract:
+      - SharedApplication
+    # The published face of Identity for another area may use Identity's inside; nothing outside Identity, the customer
+    # area and the person model of Customers (four things, see CustomersApplication) depends on it.
+    IdentityAreaContract:
+      - IdentityApplication
+      - IdentityDomain
+      - IdentityPasswordContract
+      - IdentityCredentialContract
+      - SharedDomain
+      - SharedApplication
+      - VendorFramework
+      - VendorUid
+      - VendorUtility
+    IdentityApplication:
+      - IdentityAccountContract
+      - IdentityPasswordContract
+      - IdentityCredentialContract
+      - IdentityAreaContract # edge: the mail guard judges a link of the other area by its row.
+      - IdentityCommentContract
+      - SharedDomain
+      - SharedApplication
+      - IdentityDomain
+      # edge: account mail uses MailAdmission and MailDispatcher; StaffDirectory reads MailHistory.
+      - MailOperationsContract
+      # edge: CreateAdmin, StaffInvitations, StaffMails: SiteBrandReader; StaffMails: MailRoutingReader, OperatorMailRouting, OperatorMailFooter
+      - SiteContract
+      - VendorFramework
+      - VendorUid
+      - VendorUtility
+    IdentityInfrastructure:
+      - IdentityAccountContract
+      - IdentityPasswordContract
+      - IdentityCredentialContract
+      - IdentityAreaContract # edge: the link store of the other area implements its port.
+      - MailOperationsContract # edge: assignment notifications keep their account-lock -> MailAdmission order.
+      - SharedDomain
+      - SharedApplication
+      - IdentityDomain
+      - IdentityApplication
+      - SharedInfrastructure
+      - VendorFramework
+      - VendorUid
+      - VendorPersistence
+      - VendorHttp
+      - VendorUtility
+    IdentityPresentation:
+      - IdentityAccountContract
+      - IdentityPasswordContract
+      - IdentityCredentialContract
+      - IdentityAreaContract # edge: the session device of the other area implements its port.
+      - SharedApplication
+      - IdentityApplication
+      - VendorFramework
+      - VendorUid
+      - VendorHttp
+      - VendorUtility
+    MediaDomain:
+      - SharedDomain
+    MediaContract:
+      # DocumentCheck reads the document profile (the type list) of its own context.
+      - MediaDomain
+      # edge: MediaWriteLock checks the storage folders with StoragePath, the one check of every storage user (R-95-44).
+      - SharedApplication
+      - VendorFramework
+    MediaApplication:
+      - SharedDomain
+      - SharedApplication
+      - MediaDomain
+      - VendorFramework
+      - VendorUid
+      - VendorUtility
+    MediaInfrastructure:
+      - SiteContract
+      - MediaContract
+      - SharedDomain
+      - SharedApplication
+      - MediaDomain
+      - MediaApplication
+      - SharedInfrastructure
+      - VendorFramework
+      - VendorUid
+      - VendorPersistence
+      - VendorHttp
+      - VendorUtility
+    MediaPresentation:
+      - SharedApplication
+      - MediaApplication
+      - MediaContract
+      - VendorFramework
+      - VendorUid
+      - VendorHttp
+      - VendorUtility
+    BlogDomain:
+      - ContentBlockContract
+      - SharedDomain
+    BlogApplication:
+      - ContentBlockContract
+      # edge: TaxonomyRootRemoval reads the authorized public-menu reference aggregate.
+      - SiteContract
+      - MediaContract
+      - SharedDomain
+      - SharedApplication
+      - BlogDomain
+      - VendorFramework
+      - VendorUid
+      - VendorUtility
+    BlogInfrastructure:
+      - ContentContract
+      - ContentBlockContract
+      - SiteContract
+      - MediaContract
+      - SharedDomain
+      - SharedApplication
+      - BlogDomain
+      - BlogApplication
+      - SharedInfrastructure
+      - VendorFramework
+      - VendorUid
+      - VendorPersistence
+      - VendorHttp
+      - VendorUtility
+    BlogPresentation:
+      - ContentContract
+      - ContentBlockContract
+      - SiteContract # edge: central Pages sitemap/feed routes (#914)
+      - SharedApplication
+      - BlogApplication
+      - VendorFramework
+      - VendorUid
+      - VendorHttp
+      - VendorUtility
+    ContactDomain:
+      - SharedDomain
+    ContactContract:
+      - ContactDomain
+      - ContactApplication
+    ContactApplication:
+      - ContactContract
+      - SharedDomain
+      - SharedApplication
+      - ContactDomain
+      # edge: PlanContactMails: MailDispatcher, MailHistory
+      - MailOperationsContract
+      # edge: ReceiveContactAttachment, ContactAttachmentPolicy: DocumentCheck, DocumentRejected, DocumentTooLarge (#1027)
+      - MediaContract
+      # edge: PlanContactMails: SiteBrandReader, MailRoutingReader, OperatorMailRouting, OperatorMailFooter; SubmitContactRequest: SiteBrandReader
+      - SiteContract
+      - VendorFramework
+      - VendorUid
+      - VendorUtility
+    ContactInfrastructure:
+      - IdentityAccountContract # edge: staff eligibility, attribution and assignment notices.
+      - ContactContract
+      # edge: DoctrineContactReplies retention -> ForgetMailRecords
+      - MailOperationsContract
+      # edge: ContactMailResendSource reads current public brand, contact policy and mail routing/footer ports.
+      - SiteContract
+      - SharedDomain
+      - SharedApplication
+      - ContactDomain
+      - ContactApplication
+      - SharedInfrastructure
+      - VendorFramework
+      - VendorUid
+      - VendorPersistence
+      - VendorHttp
+      - VendorUtility
+    ContactPresentation:
+      - ContactContract
+      - SharedApplication
+      - ContactApplication
+      # edge: ContactFormController: SiteBrandReader
+      - SiteContract
+      - VendorFramework
+      - VendorUid
+      - VendorHttp
+      - VendorUtility
+    InsightsDomain:
+      - SharedDomain
+    InsightsApplication:
+      - SharedDomain
+      - SharedApplication
+      - InsightsDomain
+      - VendorFramework
+      - VendorUtility
+    InsightsInfrastructure:
+      - SharedDomain
+      - SharedApplication
+      - InsightsDomain
+      - InsightsApplication
+      - SharedInfrastructure
+      - VendorFramework
+      - VendorPersistence
+      - VendorUtility
+    InsightsPresentation:
+      - SharedApplication
+      - InsightsApplication
+      - VendorFramework
+      - VendorHttp
+      - VendorUtility
+    MailDomain:
+      - SharedDomain
+      # exception E1, see the list at the top
+      - VendorUid
+    MailApplication:
+      - MailOperationsContract
+      - SharedDomain
+      - SharedApplication
+      - MailDomain
+      - VendorFramework
+      - VendorUid
+      - VendorUtility
+    MailContract: &mail_contract_rules
+      - SharedDomain
+      - SharedApplication
+      - MailDomain
+      - VendorFramework
+      - VendorUid
+      - VendorUtility
+    MailOperationsContract: *mail_contract_rules
+    MailInfrastructure:
+      - SharedDomain
+      - SharedApplication
+      - MailDomain
+      - MailApplication
+      - MailContract
+      - MailOperationsContract
+      - SharedInfrastructure
+      # edge: MailBudget: MailLimitsReader; DoctrineMailDispatcher: MailRoutingReader, OperatorMailRouting
+      - SiteContract
+      - VendorFramework
+      - VendorUid
+      - VendorPersistence
+      - VendorHttp
+      - VendorUtility
+    MailPresentation:
+      - SharedApplication
+      - MailApplication
+      - MailOperationsContract
+      - VendorFramework
+      - VendorUid
+      - VendorHttp
+      - VendorUtility
+    NewsletterDomain:
+      - SharedDomain
+    NewsletterApplication:
+      - SharedDomain
+      - SharedApplication
+      - NewsletterDomain
+      # edge: SubscribeToNewsletter: MailDispatcher, MailSuppressionLookup; EraseSubscriber: ForgetMailRecords
+      - MailOperationsContract
+      # edge: SubscribeToNewsletter: SiteBrandReader, SiteBrand, OperatorMailFooter
+      - SiteContract
+      # edge: CampaignRenderer, CampaignImages: MediaReferences (images of a campaign body come from released renditions, R-30-31, #1326)
+      - MediaContract
+      - VendorFramework
+      - VendorUid
+      - VendorUtility
+    NewsletterInfrastructure:
+      - MailContract # edge: retained mail disclosure and erasure through ModuleMailRecords.
+      - SharedDomain
+      - SharedApplication
+      - NewsletterDomain
+      - NewsletterApplication
+      - SharedInfrastructure
+      - VendorFramework
+      - VendorUid
+      - VendorPersistence
+      - VendorUtility
+    NewsletterPresentation:
+      # NewsletterSettingsController uses its own definition's SETTINGS_READ.
+      - NewsletterModule
+      - SharedApplication
+      - NewsletterApplication
+      # edge: NewsletterUnsubscribeController: SiteBrandReader
+      - SiteContract
+      - VendorFramework
+      - VendorUid
+      - VendorHttp
+      - VendorUtility
+    AppRoot: []
+    ContentSetDispatch: [SharedApplication, Fixtures, VendorFramework, VendorPersistence]
+    Fixtures:
+      - ContentSetDispatch
+      - ContentLoaderContract
+      - ContentLoaderHelpers
+      - ContentContract
+      - ContentDomain
+      - ContentBlockContract
+      - SharedDomain
+      - SharedApplication
+      - SharedInfrastructure
+      - SharedPresentation
+      - SiteDomain
+      - SiteApplication
+      - SiteContract
+      - SiteInfrastructure
+      - SitePresentation
+      - IdentityDomain
+      - IdentityPasswordContract
+      - IdentityCredentialContract
+      - IdentityApplication
+      - IdentityInfrastructure
+      - IdentityPresentation
+      - MediaDomain
+      - MediaApplication
+      - MediaInfrastructure
+      - MediaPresentation
+      - MediaContract
+      - BlogDomain
+      - BlogApplication
+      - BlogInfrastructure
+      - BlogPresentation
+      - MailDomain
+      - MailApplication
+      - MailOperationsContract
+      - MailInfrastructure
+      - MailPresentation
+      - VendorUid
+      - VendorFramework
+      - VendorPersistence
+      - VendorHttp
+      - VendorUtility
+      - VendorUnclassified
+
+    Project:
+      - ContentBlockContract
+      - ContactContract
+      - SharedDomain
+      - SharedApplication
+      - SharedInfrastructure
+      - SharedPresentation
+      - SiteDomain
+      - SiteApplication
+      - SiteContract
+      - SiteInfrastructure
+      - SitePresentation
+      - IdentityDomain
+      - IdentityPasswordContract
+      - IdentityCredentialContract
+      - IdentityApplication
+      - IdentityInfrastructure
+      - IdentityPresentation
+      - MediaDomain
+      - MediaApplication
+      - MediaInfrastructure
+      - MediaPresentation
+      - MediaContract
+      - BlogDomain
+      - BlogApplication
+      - BlogInfrastructure
+      - BlogPresentation
+      - ContactDomain
+      - ContactApplication
+      - ContactInfrastructure
+      - ContactPresentation
+      - MailDomain
+      - MailApplication
+      - MailContract
+      - MailOperationsContract
+      - MailInfrastructure
+      - MailPresentation
+      - NewsletterDomain
+      - NewsletterApplication
+      - NewsletterInfrastructure
+      - NewsletterPresentation
+      - VendorUid
+      - VendorFramework
+      - VendorPersistence
+      - VendorHttp
+      - VendorUtility
+      - VendorUnclassified

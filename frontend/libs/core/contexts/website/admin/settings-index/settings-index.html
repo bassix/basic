@@ -1,0 +1,60 @@
+<p>{{ 'admin.settings.intro' | transloco }}</p>
+<h2>{{ 'admin.settings.platform' | transloco }}</h2>
+<div class="tiles">
+  @for (tile of tiles(); track tile.id) {
+    <a [routerLink]="['/settings', tile.id === 'protection' ? 'form-protection' : tile.id]">
+      <bx-icon [name]="tile.icon" />
+      <div>
+        <h3>{{ 'admin.settings.area.' + tile.id | transloco }}</h3>
+        <p>{{ tile.state }}</p>
+        @if (tile.review) {
+          <bx-badge tone="warning" icon="warning">{{
+            'admin.settings.review' | transloco: { count: tile.review }
+          }}</bx-badge>
+        }
+      </div>
+      <bx-icon name="chevron_right" />
+    </a>
+  }
+</div>
+@if (session.can('modules.read') || rows().length) {
+  <h2 aria-hidden="true">{{ 'admin.settings.modules' | transloco }}</h2>
+  @if (modules.error()) {
+    <p role="alert">{{ 'admin.settings.loadFailed' | transloco }}</p>
+    <bx-button (click)="modules.reload()">{{ 'admin.settings.retry' | transloco }}</bx-button>
+  }
+  <bx-table
+    [cards]="true"
+    [wrap]="true"
+    [scrollRegion]="false"
+    [columns]="columns()"
+    [rows]="rows()"
+    [caption]="'admin.settings.modules' | transloco"
+    [cellTemplates]="{ name: moduleName, path: destination, action: open }"
+  />
+  <ng-template #moduleName let-row
+    ><span class="module"><bx-icon [name]="row.icon" />{{ row.name }}</span></ng-template
+  >
+  <ng-template #destination let-row>
+    @if (row.on && row.allowed) {
+      <span class="destination">
+        <a [routerLink]="row.url" [fragment]="row.fragment || undefined">{{ row.path }}</a>
+        @if (row.delivery && mail?.()?.smtp?.verified === false) {
+          <bx-badge tone="warning">{{ 'admin.communication.notVerified' | transloco }}</bx-badge>
+        }
+      </span>
+    } @else {
+      {{ row.path }}
+    }
+  </ng-template>
+  <ng-template #open let-row>
+    @if (row.allowed) {
+      <bx-button
+        [routerLink]="row.url"
+        [fragment]="row.fragment || undefined"
+        [variant]="row.on ? 'secondary' : 'tertiary'"
+        >{{ row.action }}</bx-button
+      >
+    }
+  </ng-template>
+}

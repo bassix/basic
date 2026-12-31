@@ -1,0 +1,11 @@
+@if (offered()) {
+  <section [id]="sectionId()" [attr.aria-labelledby]="sectionId() + '-title'">
+    <div class="inner">
+      <div class="intro">
+        <h2 [id]="sectionId() + '-title'">{{ 'newsletter.section.title' | transloco }}</h2>
+        <p>{{ 'newsletter.section.text' | transloco }}</p>
+      </div>
+      <bx-newsletter-signup buttonVariant="secondary" [listCount]="lists()" />
+    </div>
+  </section>
+}

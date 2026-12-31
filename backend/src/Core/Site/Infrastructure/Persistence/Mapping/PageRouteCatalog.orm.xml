@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+    <entity name="App\Core\Site\Domain\PageRouteCatalog" table="managed_page_catalog" read-only="true">
+        <id name="id" type="integer"/>
+        <field name="revision" type="integer"/>
+    </entity>
+</doctrine-mapping>

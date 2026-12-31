@@ -1,0 +1,35 @@
+@for (group of groups(); track group.state) {
+  <span
+    class="group"
+    role="group"
+    [attr.aria-label]="
+      'admin.list.stateGroup'
+        | transloco
+          : { state: key(group.state) | transloco, languages: languageNames(group.locales) }
+    "
+  >
+    <bx-badge [tone]="tones[group.state]" wrap>{{ key(group.state) | transloco }}</bx-badge>
+    @for (locale of group.locales; track locale) {
+      <abbr [title]="name(locale)">{{ locale.toUpperCase() }}</abbr>
+    }
+  </span>
+}
+@if (overdue(); as locales) {
+  <span
+    class="group"
+    role="group"
+    [attr.aria-label]="
+      'admin.list.stateGroup'
+        | transloco
+          : {
+              state: 'admin.languageStrip.overdue' | transloco,
+              languages: languageNames(locales),
+            }
+    "
+  >
+    <bx-badge tone="warning" wrap>{{ 'admin.languageStrip.overdue' | transloco }}</bx-badge>
+    @for (locale of locales; track locale) {
+      <abbr [title]="name(locale)">{{ locale.toUpperCase() }}</abbr>
+    }
+  </span>
+}

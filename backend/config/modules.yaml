@@ -1,0 +1,14 @@
+# Installation choices for the first-party registry.
+modules:
+    website: { available: true, default: true }
+    admin: { available: true, default: true }
+    email: { available: true, default: true }
+    customers: { available: true, default: false }
+    contact: { available: true, default: true }
+    pages: { available: true, default: true }
+    blog: { available: true, default: true }
+    comments: { available: false, default: false }
+    media: { available: true, default: true }
+    newsletter: { available: true, default: true }
+    statistics: { available: true, default: true }
+    customer_account: { available: false, default: false }

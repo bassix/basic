@@ -1,0 +1,47 @@
+@reference "#basic.css";
+
+:host {
+  @apply block print:hidden;
+
+  section {
+    @apply flex min-w-0 flex-col gap-2 border border-outline-variant bg-surface p-4 lg:gap-4 lg:p-6;
+    @apply text-body-2 wrap-anywhere text-on-surface shadow-medium lg:rounded-lg;
+  }
+
+  h2 {
+    @apply text-title;
+  }
+
+  h3 {
+    @apply text-label;
+  }
+
+  a {
+    @apply text-primary underline;
+  }
+
+  .actions {
+    @apply flex flex-wrap gap-2;
+  }
+
+  // Reserve the enhanced controls' size before hydration; they stay hidden and inert without JavaScript.
+  .pending {
+    @apply invisible;
+  }
+
+  bx-button {
+    @apply min-h-11 min-w-0;
+  }
+
+  .actions bx-button {
+    @apply grid min-w-0 flex-1 basis-40 lg:basis-0;
+
+    &:last-child {
+      @apply basis-full lg:basis-0;
+    }
+  }
+
+  .categories {
+    @apply flex flex-col items-start gap-2 lg:gap-4;
+  }
+}

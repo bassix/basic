@@ -1,0 +1,16 @@
+<bx-styleguide-section
+  anchor="basics-spacing"
+  titleKey="styleguide.sections.spacing.title"
+  whenKey="styleguide.sections.spacing.when"
+  [code]="spacingCode"
+>
+  <ul class="spacing">
+    @for (step of steps; track step) {
+      <li>
+        <code>{{ number(step) }}</code>
+        <span class="size">{{ number(step * unit) }} px</span>
+        <span class="bar" [attr.data-step]="step"></span>
+      </li>
+    }
+  </ul>
+</bx-styleguide-section>

@@ -1,0 +1,4 @@
+---
+{"title":"Eine hilfreiche Frage zum Schluss","slug":"eine-hilfreiche-frage-zum-schluss","excerpt":"Unser erfundenes Team schließt die redaktionelle Prüfung mit einer Frage: Was können Leser nach diesem Artikel tun oder verstehen, das vorher nicht möglich war?"}
+---
+Unser erfundenes Team schließt die redaktionelle Prüfung mit einer Frage: Was können Leser nach diesem Artikel tun oder verstehen, das vorher nicht möglich war? Eine konkrete Antwort verbessert meist den letzten Absatz. Bleibt sie vage, braucht der Entwurf vielleicht ein engeres Thema statt mehr Wörter. Die Frage steht bei unserer Veröffentlichungscheckliste, weil sie für Meldungen und Anleitungen funktioniert. Sie bietet auch einen sinnvollen Schluss: Ein vollständiger, hilfreicher Artikel darf erscheinen, ohne jede verwandte Idee aufzunehmen.

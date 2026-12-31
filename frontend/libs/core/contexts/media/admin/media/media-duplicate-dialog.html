@@ -1,0 +1,46 @@
+<bx-dialog
+  initialFocus=".duplicate-skip button"
+  [heading]="text('heading') | transloco"
+  [(open)]="open"
+  (closed)="closed.emit()"
+>
+  @if (item(); as item) {
+    @if (item.duplicate; as duplicate) {
+      <div class="duplicate-copy">
+        <p>
+          {{
+            'media.duplicate.match'
+              | transloco: { incoming: item.file.name, existing: duplicate.filename }
+          }}
+        </p>
+        @if (duplicate.trashed) {
+          <p>{{ text('inTrash') | transloco }}</p>
+        } @else {
+          <p>{{ text('skipHelp') | transloco }}</p>
+          <p>{{ 'media.duplicate.keepBothHelp' | transloco }}</p>
+          @if (duplicate.canReplace) {
+            <p>{{ 'media.duplicate.replaceHelp' | transloco }}</p>
+          }
+          <bx-checkbox [(checked)]="applyBatch" [multiline]="true">{{
+            'media.duplicate.batch' | transloco
+          }}</bx-checkbox>
+        }
+      </div>
+      <div dialog-actions>
+        @if (!duplicate.trashed && duplicate.canReplace) {
+          <bx-button variant="secondary" (click)="chosen.emit('replace')">{{
+            'media.duplicate.replace' | transloco
+          }}</bx-button>
+        }
+        <bx-button class="duplicate-skip" (click)="chosen.emit('skip')">{{
+          'media.duplicate.skip' | transloco
+        }}</bx-button>
+        @if (!duplicate.trashed) {
+          <bx-button variant="secondary" (click)="chosen.emit('keep_both')">{{
+            'media.duplicate.keepBoth' | transloco
+          }}</bx-button>
+        }
+      </div>
+    }
+  }
+</bx-dialog>

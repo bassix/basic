@@ -1,0 +1,92 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  .detail {
+    @apply flex flex-col gap-4 bg-surface p-4;
+  }
+
+  .back {
+    @apply sticky top-0 z-header bg-surface py-2 sm:static sm:z-auto sm:py-0;
+  }
+
+  h2 {
+    @apply text-headline-5 wrap-break-word;
+  }
+
+  form {
+    @apply flex flex-col gap-4;
+  }
+
+  img {
+    @apply max-h-64 w-full object-contain;
+  }
+
+  dl {
+    // the label column is as wide as the longest label (max-content), the values take the rest
+    @apply grid grid-cols-label-value gap-x-3 gap-y-1 text-body-2;
+  }
+
+  dd {
+    @apply min-w-0 wrap-break-word;
+  }
+
+  dt,
+  p {
+    @apply text-on-surface-variant;
+  }
+
+  .preview-access {
+    @apply flex flex-col items-start gap-3 rounded-md bg-surface-container-low p-4;
+  }
+
+  .summary {
+    @apply m-0 flex list-none flex-wrap items-center gap-2 p-0;
+  }
+
+  .summary li {
+    @apply min-w-0 max-w-full;
+  }
+
+  .sr-only {
+    @apply sr-only;
+  }
+
+  .asset-key {
+    @apply text-dense-mono text-on-surface-variant wrap-break-word;
+  }
+
+  .address-preview {
+    @apply flex flex-col gap-1 text-body-2;
+
+    // an address has no word boundaries: it may break anywhere instead of widening the drawer at 390 px
+    code {
+      @apply text-dense-mono text-on-surface break-all;
+    }
+  }
+
+  // a name of 80 characters may have no hyphen: it breaks anywhere instead of widening the drawer at 390 px
+  .release-name,
+  .name-state,
+  .alt-state {
+    @apply m-0 max-w-full min-w-0 text-body-2 wrap-anywhere;
+  }
+
+  .name-state,
+  .alt-state {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .head {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .actions {
+    @apply flex flex-wrap gap-2;
+  }
+
+  a {
+    @apply text-link underline focus-visible:outline-2 focus-visible:outline-focus-ring;
+  }
+}

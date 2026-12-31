@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Confermi l'iscrizione alla newsletter – {{ branding.siteName }}{% endblock %}
+{% block content %}Qualcuno, probabilmente Lei, ha richiesto la newsletter di {{ branding.siteName }} per questo indirizzo. Confermi con il pulsante qui sotto entro 7 giorni; la newsletter inizia solo dopo e il link funziona una sola volta.
+
+Confermare l'iscrizione: {{ fields.link }}
+
+Se non ha richiesto l'iscrizione, ignori questo messaggio: non succede nulla e questo indirizzo non viene iscritto.
+
+Questo messaggio è stato inviato automaticamente.
+{% endblock %}

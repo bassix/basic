@@ -1,0 +1,61 @@
+<div class="bar" data-sticky-offset>
+  <button
+    #trigger
+    type="button"
+    class="toggle"
+    aria-controls="styleguide-toc-panel"
+    [attr.aria-expanded]="open()"
+    (click)="toggle()"
+  >
+    {{ contentsLabel() ?? ('styleguide.toc.button' | transloco) }}
+  </button>
+</div>
+
+<ng-template #entry let-page>
+  <a
+    class="page"
+    [routerLink]="link(page)"
+    [attr.aria-current]="page.key === current() ? 'page' : null"
+    (click)="close()"
+    >{{ pageTitle()?.(page.key) ?? ('styleguide.pages.' + page.key + '.title' | transloco) }}</a
+  >
+  @if (page.key === current() && page.sections.length > 0) {
+    <ul class="sections">
+      @for (item of page.sections; track item.anchor) {
+        <li>
+          <a
+            [href]="anchors.href(item.anchor)"
+            [attr.aria-current]="section() === item.anchor ? 'location' : null"
+            (click)="choose(item.anchor)"
+            >{{ item.titleKey | transloco }}</a
+          >
+        </li>
+      }
+    </ul>
+  }
+</ng-template>
+
+<nav
+  #panel
+  id="styleguide-toc-panel"
+  class="panel"
+  [class.open]="open()"
+  [attr.aria-label]="contentsLabel() ?? ('styleguide.toc.label' | transloco)"
+>
+  <ng-content />
+  <ul>
+    @for (page of top(); track page.key) {
+      <li>
+        <ng-container *ngTemplateOutlet="entry; context: { $implicit: page }" />
+        @let groups = children(page);
+        @if (groups.length > 0) {
+          <ul class="groups">
+            @for (group of groups; track group.key) {
+              <li><ng-container *ngTemplateOutlet="entry; context: { $implicit: group }" /></li>
+            }
+          </ul>
+        }
+      </li>
+    }
+  </ul>
+</nav>

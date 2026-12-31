@@ -1,0 +1,78 @@
+# Plan "basic" · Starter for Headless Websites
+
+Entry point of the plan: what is built, the release table that MCR reads, and an index of the plan documents. Rule number one: **product first, process only as much as the product currently needs** ([`00-way-of-working.md`](00-way-of-working.md)). The domain knowledge lives in the step documents, the backlog in Gitea.
+
+## What is being built
+
+A headless website as a starter: Angular 22 SSR frontend with a design system, Symfony 8.1 JSON API with an admin area (Website, Accounts, Content, Media, E-mail and [optional modules](90-reference/94-product-glossary.md#modules)), Docker Compose with three equivalent databases, and a way to derive client projects ("build-outs") and keep them updated ([`40-starter/41-build-out.md`](40-starter/41-build-out.md)). Website, admin and e-mail templates are available in seven languages: English (default), German, Polish, French, Spanish, Dutch, Italian. Product description: [`90-reference/91-product.md`](90-reference/91-product.md).
+
+## Releases
+
+Release train, backlog and milestones: [`00-way-of-working.md`](00-way-of-working.md#weekly-release-train-1554); procedure: [`docs/release.md`](../docs/release.md). The release coordination issue holds queue and status.
+
+| Release | Goal | Milestone | Status |
+|---|---|---|---|
+| v0.1.0 | Visible website: stack, design system, home page, legal pages, masked contact data | v0.1.0 | released |
+| v0.2.0 | Contact form with anti-spam, admin login, users with invitations, operator data, contact requests | v0.2.0 | released |
+| v0.3.0 | Mail accounts, sent copy and outbox; cookieless visitor counts and client errors; build-out of a customer project | v0.3.0 | released |
+| v0.4.0 | Review release: every admin setting takes effect, lists and forms work on phone and large screens, legal texts, team management, minimum backup and restore | v0.4.0 | released |
+| v0.5.0 | Build-out: generate a customer project from the starter and apply two updates | v0.5.0 | released |
+| v1.0.0 | Stable starter with the release chores R-14-23 (v1.0.1 followed on 2026-11-07) | v1.0.0 | released |
+| v2.0.0 | Unified Pages (breaking, no legacy upgrade path), media library, structure/content separation, CI pipeline rebuild; release issue #760 (released 2026-11-12). Patches v2.0.1 to v2.0.3 (2026-11-12/13) ship the build-out readiness of v2.1.0 for the first customer project | v2.0.0 | released |
+| v2.1.0 | Build-out readiness for the first customer project (#1029): header, footer, hero, page head, contact and token options (#1162 to #1165), content blocks package 1 with the project block extension point (#936), more attachment types (#1160), visit statistics off by default (#973), readable originals (#937), conformance gate and smoke for build-outs (#1146, #1171), dev admin default (#1193), outer TLS proxy (#1201); release issue #1191 (released 2026-11-13). Patches v2.0.1 to v2.0.12 shipped the urgent gaps from main | v2.1.0 | released |
+| v2.2.0 | Content model phase 1 completed (#936 packages 2 and 6, after package 1 in v2.1.0: per-language states #1178/#1180, upgrade command `app:content:upgrade` #1238), whole-tile links (#1198), media layout (#1192), build-out shell options (#1226), media upload layout shift (#1202), follow-ups (#1243, #1232, #1233, #1234, #1186, #1175); release issue #1271 (released 2026-11-14) | v2.2.0 | released |
+| v2.3.0 | Build-out frame and structured blocks for managed Pages (gaps found by a build-out): page-frame options with a dark head, eyebrow, breadcrumb, closing band and tiles under the head (#1267), blocks spanning the frame (#1269), content sets carrying structured blocks (#1268) with set-wide consistency checks (#1276); release issue #1290 (released 2026-11-14) | v2.3.0 | released |
+| v3.0.0 | Newsletter module in the starter: sign-up, management, campaigns, no open-tracking pixel (#1018, plan 30); built before the block editor (stakeholder decision 2026-11-13); click measurement is not included (#1250); release issue #1336 (released 2026-11-15) | v3.0.0 | released |
+| v3.1.0 | Block editor and the remaining block types (#936 package 3, plan 32), strict CSP with nonce (#982), admin items (#589, #591), block visibility periods (#1364), newsletter admin and sign-up sections (#1365, #1361), mail layout (#1366), contact requests and outbox (#1462); release issue #1483 (released 2026-11-19); content model packages 4 and 5 stay unscheduled | v3.1.0 | released |
+| v3.2.0 | Module gates and newsletter defaults, seven-language demo content, public topics, publishing with images, media upload and replacement, Markdown reference, contact and outbox improvements, formal copy and reflow fixes; release issue #1560 (released 2026-11-22) | v3.2.0 | released |
+| v3.3.0 | Admin consistency and acceptance from the stakeholder review of 2026-11-22 (#1630): shared list, pagination, toolbar and hint composition; QA volume data; three persona mailboxes with real mail-account acceptance; media folder handle and menu consistency; sticky structure preview; paging in Contact, Mail and Newsletter; one recipient and failure inspection dialog; tooling #1632; added during the release: a reversible trash with bulk actions for every comparable kind of object (content, media, users, contact requests, tags and categories), recursive folder deletion, former addresses of moved pages, the image carousel and viewer, and staying signed in with a device list and a password prompt before irreversible actions; release issue #1875 (released 2026-11-27) | v3.3.0 | released |
+| v3.4.0 | Reversible newsletter subscriber trash and expired sign-up retention (#1927), spam contact requests to trash (#1928), proven media lock exclusion (#1693), encoded addresses, stack refresh, per-item mail admission (#1940), newsletter link token protection (#1938), set settings (#1544), build-out E2E with required CI_E2E_CONTENT_SET (#1625), and dialog reflow and folder deletion fixes; content model v4 and customer account slice 1 (#1925) ship off by default; release issue #1954 (released 2026-12-01) | v3.4.0 | released |
+| v3.5.0 | Build-out modules and Settings › Modules (#1965), continuous motion, one-language build-outs, a categorical palette, cookieless visits and readable dark-head dates (#1958), deferred early clicks (#1982), cookie notice and video consent (#1964), usage statistics switch (#1367), and customer account slices 2 and 3, off by default (#1945, #1953); early cut for a build-out, release issue #1986 (2026-12-02) | v3.5.0 | released |
+| v3.5.1 | Hotfix: the CI test job installs its tools on the stock image (#1991) | v3.5.1 | released |
+| v3.5.2 | Hotfix: a bot review route for verified starter updates (#1995), token tests no longer pin starter defaults against a build-out's tokens (#2003), the merge driver no longer drops build-out changes silently (#2006) | v3.5.2 | released |
+| v3.5.3 | Hotfix: the colour specs pass when a build-out declares the categorical group (#2023) | v3.5.3 | released |
+| v3.6.0 | What the build-outs needed, cut from `develop`: customer account slice 4 (#1966), comments on blog posts (#1968), a build-out's own header and footer (#1978), the style guide page Build-outs and the demo (#1996), design depth and the post date on a dark head (#1977, #2007), components and content (#1979), dark picture variant and listing SEO (#2009), one motion pause control per page (#2011), contact link style (#2015), closing band padding (#2018), typography (#2019), complete operator records in content sets (#2002), migrations and mapping in sync (#2008), the update review route (#2010), project blocks in the v4 editor (#2004), open-source readiness (#1997), the build-out guide (#1999, #2000), the contact list (#1992); release issue #2021 | v3.6.0 | released |
+| v3.7.0 | The new admin area: one sidebar home per module, page header and account menu, new addresses, module dependencies, per-module and platform settings, the Modules screen, search with Ctrl K, data deletion per module, the Help area with the handbook in seven languages and module dashboard tiles (#2070 to #2074, #2077 to #2079, #2083 to #2087, #2408, #2489). For derived projects: account area with a customer address book (#2065, #2066), kept translations of switched-off languages (#2274), a start page that explains the project (#1998) and published module contracts for build-out imports; release issue #2566 | v3.7.0 | released |
+| v3.8.0 | The new content model can do everything the old one can: posts, filters, bulk publishing, menu entries that point at existing pages (#2421, #2577 to #2581, #2541); public images and documents with a speaking file name (#2596); the account area at `/account` (#2597); one toolbar row on every admin list, contact requests under their own name, a Settings entry for E-mail, the website usage built anew, answers by e-mail that never get lost (#2612, #2614 to #2618); smaller start bundles (#2593); a mailbox with STARTTLS says that it does not work (#2663, #2699); illustrated version posts on a fresh starter (#2677); the tables for customers as persons, without a change of a workflow (first part of #2506); the project description (#2335); a full run in about 40 minutes and a release in about one hour (#1955, #2611) | v3.8.0 | released |
+| v3.9.0 | Going live: a production target with its own release tag, the host verifies the commit, migration before the new code answers, an encrypted copy of the backup (#2142, #2095, #2602, #2626); records of a live site can be exported for v4.0.0 (#2600); documents linked by id (#2598); listings, menus and search of the new content model know what the old one knew (#2647); module-aware browser tests (#2116) | v3.9.0 | released |
+| v3.10.0 | Customer accounts, off by default: a customer is a person or a company with contact details, addresses and accounts (#2860), own sign-in, registration, invitation, export and closing (#2506 to #2513, #2517). Split off from v3.9.0 on 2026-12-24 (#1556) | v3.10.0 | released |
+| v3.10.1 | Security repairs for visitor statistics, restored sessions, image releases and scheduled posts, and a delivery check for queued newsletters (#2996) | v3.10.1 | released |
+| v3.11.0 | Customer database: staff keep private persons and companies without users and sign-in, with up to 50 postal addresses, 100 contact details and 50 contact persons per company and a customer number (#2905); no invitation whose link the website cannot open (#2906). Put before v4.0.0 on 2026-12-26 | v3.11.0 | released |
+| v3.11.1 | A request that fails in the browser no longer takes a delivered page out of the search engines, and projects that begin with another language than English can adopt the release (#3056) | v3.11.1 | released |
+| v3.11.2 | The text font has all its weights in Safari, on iPhone and iPad; the build stops at a project font with the same fault (#3065) | v3.11.2 | released |
+| v3.12.0 | Repairs and guidance before v4.0.0: backup and restore are more reliable (#2978), a handbook with a quick start and use cases (#3030), the start page of the demo agency (#3007), what the acceptance of v3.11.0 found (#3041), mail and contact (#3057, #3012), one address for every page (#3036). Put before v4.0.0 on 2026-12-30 | v3.12.0 | released |
+| v3.12.1 | IMAP works on hosting whose web server has no `pcntl` and whose `posix` is a loadable module (#3124) | v3.12.1 | released |
+| v4.0.0 | One rebuild for content and customer accounts: one content model (#1923), separate areas for staff and customers (#2515, #2516, #2518, #1945), a mailbox in the admin (#2613), modules and themes as packages (#2433), records of a live site carried over (#2600). From v3.12.0 came newsletter consent (#1957) and returned mails (#3011). Plan and order: #1556 | v4.0.0 | active |
+| v5.0.0 | AI functions, not needed before: help with writing and translating in the editor (#1916, #1368), and with them own services for modules (#2117) | v5.0.0 | planned |
+
+Exactly one release row is `active`: the release currently being prepared or the latest cut. The control room (MCR) requires this active row and reads this table for the goal and status, taking progress, dates and issue counts from Gitea. Add a release row in this format when its branch is cut (`bin/release.sh` check (g)). Update the row, milestone and release issue together.
+
+## Themes and desired timing
+
+**Non-binding practice (#1554):** keep an informal shadow release plan in a pinned Gitea issue, updated at planning and after each release. It is an overview of possible upcoming work, not a rule or a commitment to release scope; binding scope is determined at the cut.
+
+These are desired windows from the stakeholder review of 2026-11-22 in #1630 and epic #1455, not a release sequence or a commitment to release scope. Those issues are the source of current priorities and timing; open issues remain in `backlog`.
+
+| Theme | Grouping | Desired timing |
+|---|---|---|
+| v3.3.0: admin consistency and acceptance, as detailed in the release goal above | #1630, stakeholder review 2026-11-22; tooling #1632 | Development started 2026-11-24 |
+| v3.4.0: newsletter subscriber and spam contact request trash; media lock exclusion, encoded addresses, refresh, mail admission, newsletter link tokens, set settings and build-out E2E; opt-in content model v4 and customer account slice 1, both off by default | #1954, #1927, #1928, #1693, #1940, #1938, #1544, #1625, #1925 | released 2026-12-01 |
+| v3.5.0: recipient actions, list-member workspace and diagnostic language, only the undelivered remainder of P13 to P15; carried-over work remains in backlog | #1630, packages #1955 (tests and pipeline) and #1956 (admin and forms), clean code #1934 | released 2026-12-02 |
+| v3.6.0: what the build-outs needed, see the release row above | #2021 | released 2026-12-16 |
+| v3.7.0 to v3.10.0: the new admin area (v3.7.0), the complete new content model (v3.8.0), going live (v3.9.0), then customer accounts (v3.10.0), see the release rows above | #1556, milestones v3.7.0 to v3.10.0 | after v3.6.0 |
+| Module foundation and AI provider comparison: [module contract](40-starter/42-modules.md), build-out content sets, performance and pilot gaps, breaking removals announced; defaults unchanged | #1455 | Not scheduled before v3.4.0 |
+| Modular starter (breaking): modules off by default for newsletter, statistics and AI, Modules admin area, AI editor assist, one content model, SEO/social head, audit-ready deployment | #1455, #1368, #1374, #1039 | Not scheduled before v3.4.0 |
+
+## Documents
+
+| Path | Content |
+|---|---|
+| `00-way-of-working.md` | Roles, Git Flow, definition of done, review and merge (binding) |
+| `01-lessons.md` | Lessons table (read by MCR) |
+| `10-foundation/` | Requirement ids cited by scripts: tooling (10), backend (11) |
+| `30-features/` | Open work: Newsletter (30), Identity (31), Communication, Insights, Media, Blog, admin extension, assistant, setup wizard (33 to 39), content model (32, v2.2.0) |
+| `40-starter/` | Build-out and update contract (41), module contract (42) |
+| `50-control-room/` | MCR boundary; the specification is `mcr/README.md` and `mcr/DATA-CATALOG.md` |
+| `90-reference/` | Product, architecture, design system, [product glossary](90-reference/94-product-glossary.md), stack conventions (91 to 94, 97) |
+
+Operation and setup: `docs/` (security rules in [`docs/security.md`](../docs/security.md), pipeline in [`docs/ci.md`](../docs/ci.md), operations in [`docs/operations.md`](../docs/operations.md)). Skills: `.agents/skills/`. Release test definitions: `docs/qa/`. Guard rails G1 to G10 and the v4 decisions: #1455.

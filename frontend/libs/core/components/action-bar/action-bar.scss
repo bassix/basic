@@ -1,0 +1,42 @@
+@reference "#basic.css";
+
+:host {
+  // the room the filters need in one line before the status line and the actions go below them; a list with more than
+  // one or two of them sets its own
+  --bx-bar-filters: --spacing(54);
+
+  @apply flex min-w-0 flex-wrap items-end gap-x-4 gap-y-3;
+
+  // a phone gets one control per row, from `sm` on the controls share lines; the actions wrap below before the filters
+  // drop under their basis, and a bar narrower than it (a side column at 200 % text) still holds them (issue 1796);
+  // on a phone the filters take a line of their own, or the status line beside them squeezes each control at 200 % text
+  .filters {
+    @apply grid min-w-0 flex-1 basis-full grid-cols-1 items-end gap-3 sm:flex sm:basis-(--bx-bar-filters) sm:flex-wrap;
+  }
+
+  // the status line comes last: beside the actions when there is room, else on a line of its own
+  .status {
+    @apply order-last min-h-10 min-w-0 items-center text-body-2 text-on-surface-variant empty:hidden sm:flex;
+  }
+
+  .actions {
+    @apply ml-auto flex min-w-0 flex-wrap items-end gap-3 empty:hidden max-sm:w-full;
+  }
+
+  .summary {
+    @apply order-last flex w-full min-w-0 basis-full flex-wrap items-center gap-2 empty:hidden;
+  }
+}
+
+:host(.grouped),
+:host(.stacked) {
+  @apply gap-3;
+
+  .filters {
+    @apply flex max-w-full flex-none flex-wrap sm:min-w-54;
+  }
+}
+
+:host(.stacked) {
+  @apply flex-col items-start;
+}

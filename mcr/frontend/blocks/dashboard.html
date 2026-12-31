@@ -1,0 +1,120 @@
+<section class="view" hidden="" id="view-dashboard">
+  <!-- Block: dashboard | owner: dashboard.js | live data: KPI tiles and daily series (K-08) from ai-log and Gitea -->
+  <div class="kpi-grid">
+    <article class="panel kpi kpi-sprint">
+      <div class="kpi-ring" id="db-sprint-ring"></div>
+      <div>
+        <div class="metric-label">Active release</div>
+        <strong id="db-sprint">–</strong>
+        <div class="metric-foot clamp" id="db-sprint-foot">–</div>
+        <div class="kpi-source" id="db-kpi-sprint-source">–</div>
+      </div>
+    </article>
+    <article class="panel kpi">
+      <div class="metric-label">Open pull requests</div>
+      <strong id="db-open">–</strong>
+      <div class="metric-foot" id="db-open-foot">–</div>
+      <div class="kpi-source" id="db-kpi-open-source">–</div>
+    </article>
+    <article class="panel kpi">
+      <div class="metric-label">Merged (project history)</div>
+      <strong id="db-merged">–</strong>
+      <div class="kpi-trend" id="db-merged-trend"></div>
+      <div class="metric-foot" id="db-merged-foot">–</div>
+      <div class="kpi-source" id="db-kpi-merged-source">–</div>
+    </article>
+    <article class="panel kpi">
+      <div class="metric-label" id="db-ci-label">CI pass rate (project history)</div>
+      <strong id="db-ci">–</strong>
+      <div class="metric-foot" id="db-ci-foot">–</div>
+      <div class="kpi-source" id="db-kpi-ci-source">–</div>
+    </article>
+    <article class="panel kpi">
+      <div class="metric-label">PR lead time</div>
+      <strong id="db-lead">–</strong>
+      <div class="metric-foot" id="db-lead-foot">–</div>
+      <div class="kpi-source" id="db-kpi-lead-source">–</div>
+    </article>
+    <article class="panel kpi">
+      <div class="metric-label" id="db-tokens-label">Tokens (14 days)</div>
+      <strong id="db-tokens">–</strong>
+      <div class="kpi-trend" id="db-tokens-trend"></div>
+      <div class="metric-foot" id="db-tokens-foot">–</div>
+      <div class="kpi-source" id="db-kpi-tokens-explain"></div>
+      <div class="kpi-source" id="db-kpi-tokens-source">–</div>
+    </article>
+  </div>
+  <div class="chart-grid">
+    <article class="panel chart-panel" aria-labelledby="db-merges-title">
+      <div class="section-top">
+        <div>
+          <h2 id="db-merges-title">Merged pull requests per day</h2>
+          <p class="chart-source" id="db-merges-source">Gitea · merged: true with merge SHA</p>
+        </div>
+      </div>
+      <figure class="chart-figure" id="db-merges"></figure>
+    </article>
+    <article class="panel chart-panel" aria-labelledby="db-tokens-title">
+      <div class="section-top">
+        <div>
+          <h2 id="db-tokens-title">Tokens per day, last 14 days</h2>
+          <p class="chart-source" id="db-tokens-source">ai-log · uncached input + output + cache creation</p>
+          <p class="chart-total" id="db-tokens-total">Total unavailable</p>
+          <p class="chart-source" id="db-tokens-explain"></p>
+          <div class="chart-source" id="db-tokens-coverage" hidden=""></div>
+        </div>
+        <button class="text-button" data-go="tokens" type="button">Tokens &amp; costs ↗</button>
+      </div>
+      <figure class="chart-figure" id="db-tokens-chart"></figure>
+    </article>
+    <article class="panel chart-panel" aria-labelledby="db-prompts-title">
+      <div class="section-top">
+        <div>
+          <h2 id="db-prompts-title">Client prompts per day</h2>
+          <p class="chart-source" id="db-prompts-source">ai-log · prompts of the human, without delegations between agents</p>
+          <div class="chart-source" id="db-prompts-coverage" hidden=""></div>
+        </div>
+      </div>
+      <button class="text-button" data-go="activity" type="button">View agent requests and responses ↗</button>
+      <figure class="chart-figure" id="db-prompts"></figure>
+    </article>
+    <article class="panel chart-panel" aria-labelledby="db-ci-title">
+      <div class="section-top">
+        <div>
+          <h2 id="db-ci-title">CI runs per day</h2>
+          <p class="chart-source" id="db-ci-source">Gitea Actions · completed runs by result</p>
+        </div>
+      </div>
+      <figure class="chart-figure" id="db-ci-chart"></figure>
+    </article>
+    <article class="panel chart-panel" aria-labelledby="db-issues-title">
+      <div class="section-top">
+        <div>
+          <h2 id="db-issues-title">Issues opened and closed per day</h2>
+          <p class="chart-source" id="db-issues-source">Gitea · created_at and closed_at</p>
+        </div>
+      </div>
+      <figure class="chart-figure" id="db-issues"></figure>
+    </article>
+    <article class="panel chart-panel" aria-labelledby="db-guideline-title">
+      <div class="section-top">
+        <div>
+          <h2 id="db-guideline-title">Work packages against the guideline</h2>
+          <p class="chart-source">Historical comparison: former 300-line and two-hour guideline; not the current project PR limit (#576).</p>
+        </div>
+        <button class="text-button" data-go="guardrails">Details ↗</button>
+      </div>
+      <dl class="guideline-summary" id="db-guideline"></dl>
+    </article>
+  </div>
+  <article class="panel" aria-labelledby="db-attention-title">
+    <div class="section-top">
+      <div>
+        <h2 id="db-attention-title">Needs attention</h2>
+        <p>Changes requested or red checks at an open PR head, waiting decisions, stale or unavailable sources.</p>
+      </div>
+      <button class="text-button" data-go="focus">Overview ↗</button>
+    </div>
+    <ul class="notice-list" id="db-attention"></ul>
+  </article>
+</section>

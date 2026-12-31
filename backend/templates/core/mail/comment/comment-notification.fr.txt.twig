@@ -1,0 +1,12 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Nouveau commentaire – {{ branding.siteName }}{% endblock %}
+{% block content %}
+Un nouveau commentaire attend une modération.
+
+Article: {{ fields.post }}
+Nom: {{ fields.name }}
+Commentaire:
+{{ fields.message }}
+
+Vérifier le commentaire: {{ publicOrigin }}{{ fields.path }}
+{% endblock %}

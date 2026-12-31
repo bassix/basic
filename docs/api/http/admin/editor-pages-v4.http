@@ -1,0 +1,1035 @@
+# Opt-in v4 only. Requires app.content_model=v4, a disposable migrated test database and signed-in Editorial/Admin.
+# Uses a fresh disposable v4 fixture (N3 adds the live placement index); existing pre-live v4 fixtures must be recreated.
+# Deletes only its owned synthetic Page after the lifecycle walk; the independently owned content stays.
+
+### [smoke] Read opt-in Structure and authenticated model
+GET {{base}}/api/admin/structure
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read opt-in Structure and authenticated model", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.pages), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read opt-in Structure and authenticated model");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read opt-in Structure and authenticated model");
+            throw error;
+        }
+    });
+    client.global.set("editor_slug", "qa-http-editor-" + Date.now());
+%}
+
+### [smoke] Read neutral block catalogue and Page choices
+GET {{base}}/api/admin/block-types
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read neutral block catalogue and Page choices", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.types) && !("pages" in response.body), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read neutral block catalogue and Page choices");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read neutral block catalogue and Page choices");
+            throw error;
+        }
+    });
+%}
+
+### [write] Create one private Page and its content atomically
+POST {{base}}/api/admin/pages
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"type":"page","entry":{"root":"nav:main","parentId":null,"beforeId":null},"translations":[{"locale":"en","title":"{{editor_slug}}","slugAutomatic":true}],"contents":[{"new":{"name":"QA HTTP private section","type":"section","blocks":[{"type":"text","version":1,"shared":{},"translations":{"en":{"body":"QA HTTP working content"}},"omittedIn":[]}]}}]}
+
+> {%
+    client.test("[write] Create one private Page and its content atomically", () => {
+        try {
+            client.assert(response.status === 201 && response.body.contents.length === 1 && response.body.contents[0].version === 1, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Create one private Page and its content atomically");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Create one private Page and its content atomically");
+            throw error;
+        }
+    });
+    client.global.set("editor_page", response.body.id); client.global.set("editor_content", response.body.contents[0].contentId); client.global.set("editor_version", response.body.version);
+%}
+
+### [smoke] Read the saved private Page
+GET {{base}}/api/admin/pages/{{editor_page}}?copyParent=top
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read the saved private Page", () => {
+        try {
+            client.assert(response.status === 200 && response.body.id === client.global.get("editor_page") && response.body.translations[0].slug === client.global.get("editor_slug") && response.body.translations[0].copyPath.endsWith("-copy"), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read the saved private Page");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the saved private Page");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Refuse a page copy with a stale sharing confirmation
+POST {{base}}/api/admin/pages/{{editor_page}}/copy
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"entry":{"root":"nav:main"},"version":{{editor_version}},"sharedIds":["{{editor_content}}"]}
+
+> {%
+    client.test("[negative] Refuse a page copy with a stale sharing confirmation", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank" && response.body.code === "version_conflict" && response.body.conflicts[0].scope === "page" && response.body.conflicts[0].currentVersion === Number(client.global.get("editor_version")), String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Refuse a page copy with a stale sharing confirmation");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Refuse a page copy with a stale sharing confirmation");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Resolve the public edit affordance to its v4 page editor
+GET {{base}}/api/admin/page-edit/page/{{editor_page}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Resolve the public edit affordance to its v4 page editor", () => {
+        try {
+            client.assert(response.status === 200 && response.body.allowed === true && typeof response.body.entryId === "string" && response.body.root === "nav:main", String(response.status));
+            client.assert(!("translations" in response.body) && !("contents" in response.body), "No working fields in the edit probe");
+            client.log("HTTP-CHECK PASS [smoke] Resolve the public edit affordance to its v4 page editor");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Resolve the public edit affordance to its v4 page editor");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Read private content with the established block contract
+GET {{base}}/api/admin/contents/{{editor_content}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read private content with the established block contract", () => {
+        try {
+            client.assert(response.status === 200 && response.body.id === client.global.get("editor_content") && response.body.blocks[0].translations.en.body === "QA HTTP working content" && response.body.usedOnCount === 1, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read private content with the established block contract");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read private content with the established block contract");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Search the paginated reusable-content picker
+GET {{base}}/api/admin/contents?search=QA%20HTTP%20working%20content&usage=used&page=1&pageSize=25
+Accept: application/json
+
+> {%
+    client.test("[smoke] Search the paginated reusable-content picker", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.id === client.global.get("editor_content")) && response.body.page === 1, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Search the paginated reusable-content picker");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Search the paginated reusable-content picker");
+            throw error;
+        }
+    });
+%}
+
+### [write] Save the Page and retain its existing shared content
+PUT {{base}}/api/admin/pages/{{editor_page}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":{{editor_version}},"translations":[{"locale":"en","title":"QA HTTP renamed working Page","slug":"{{editor_slug}}","slugAutomatic":false}],"contents":[{"contentId":"{{editor_content}}"}]}
+
+> {%
+    client.test("[write] Save the Page and retain its existing shared content", () => {
+        try {
+            client.assert(response.status === 200 && response.body.version === 2 && response.body.contents[0].contentId === client.global.get("editor_content"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Save the Page and retain its existing shared content");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Save the Page and retain its existing shared content");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Read back the changed working Page
+GET {{base}}/api/admin/pages/{{editor_page}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read back the changed working Page", () => {
+        try {
+            client.assert(response.status === 200 && response.body.version === 2 && response.body.translations[0].title === "QA HTTP renamed working Page", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read back the changed working Page");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read back the changed working Page");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Reject a stale Page version without writing
+PUT {{base}}/api/admin/pages/{{editor_page}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":1,"translations":[{"locale":"en","title":"Must not save","slug":"{{editor_slug}}","slugAutomatic":false}],"contents":[{"contentId":"{{editor_content}}"}]}
+
+> {%
+    client.test("[negative] Reject a stale Page version without writing", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank" && response.body.code === "version_conflict" && response.body.conflicts[0].scope === "page" && response.body.conflicts[0].currentVersion === 2, String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Reject a stale Page version without writing");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Reject a stale Page version without writing");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Verify conflict left the working Page intact
+GET {{base}}/api/admin/pages/{{editor_page}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Verify conflict left the working Page intact", () => {
+        try {
+            client.assert(response.status === 200 && response.body.version === 2 && response.body.translations[0].title === "QA HTTP renamed working Page", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Verify conflict left the working Page intact");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Verify conflict left the working Page intact");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Preview all working contents without publishing
+# Shared Pages/Contents preview needs content.read and either page.write or content.write.
+POST {{base}}/api/admin/pages/preview
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"locale":"en","contents":[{"contentId":"{{editor_content}}"}]}
+
+> {%
+    client.test("[smoke] Preview all working contents without publishing", () => {
+        try {
+            client.assert(response.status === 200 && response.body.contents.length === 1 && response.body.contents[0].blocks[0].fields.body.html.includes("QA HTTP working content"), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Preview all working contents without publishing");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Preview all working contents without publishing");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Keep the saved draft out of the public API
+GET {{base}}/api/pages/en/{{editor_slug}}
+Accept: application/json
+
+> {%
+    client.test("[negative] Keep the saved draft out of the public API", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Keep the saved draft out of the public API");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Keep the saved draft out of the public API");
+            throw error;
+        }
+    });
+%}
+
+
+### [smoke] Read bounded Page choices
+GET {{base}}/api/admin/pages/choices?page=1&pageSize=25
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read bounded Page choices", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.length <= 25 && response.body.page === 1, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read bounded Page choices");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read bounded Page choices"); throw error;
+        }
+    });
+%}
+
+### [smoke] Read Page language states
+GET {{base}}/api/admin/pages/{{editor_page}}/languages
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read Page language states", () => {
+        try {
+            const en = response.body.languages.find(row => row.locale === "en");
+            client.assert(response.status === 200 && en.state === "draft" && en.hasTranslation && en.blocked.length === 0, String(response.status));
+            client.global.set("editor_language_revision", en.version);
+            client.log("HTTP-CHECK PASS [smoke] Read Page language states");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read Page language states"); throw error;
+        }
+    });
+%}
+
+### [smoke] Check all Page contents before publishing
+GET {{base}}/api/admin/pages/{{editor_page}}/publication-check?locale=en
+Accept: application/json
+
+> {%
+    client.test("[smoke] Check all Page contents before publishing", () => {
+        try {
+            client.assert(response.status === 200 && response.body.blocked.length === 0 && response.body.references.length === 0 && response.body.contentVersions.length === 1 && /^[a-f0-9]{64}$/.test(response.body.checkRevisions.en), String(response.status));
+            client.global.set("editor_check_revision", response.body.checkRevisions.en);
+            client.log("HTTP-CHECK PASS [smoke] Check all Page contents before publishing");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Check all Page contents before publishing"); throw error;
+        }
+    });
+%}
+
+### [smoke] Check a selection for publication
+POST {{base}}/api/admin/pages/bulk/publication-check
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"locale":"en","ids":["{{editor_page}}"]}
+
+> {%
+    client.test("[smoke] Check a selection for publication", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.length === 1 && response.body.items[0].check.checkRevisions.en === client.global.get("editor_check_revision"), String(response.status));
+            client.global.set("editor_checked_version", response.body.items[0].check.pageVersion);
+            client.global.set("editor_checked_language", response.body.items[0].language.version);
+            client.log("HTTP-CHECK PASS [smoke] Check a selection for publication");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Check a selection for publication"); throw error;
+        }
+    });
+%}
+
+# To publish the same draft in a selection instead, use POST /api/admin/pages/bulk.
+# Take version, revision and checkRevision from check.pageVersion, language.version and check.checkRevisions.en above.
+# {"action":"publish","items":[{"id":"{{editor_page}}","version":{{editor_checked_version}},"locale":"en","revision":{{editor_checked_language}},"checkRevision":"{{editor_check_revision}}"}]}
+
+### [write] Publish one Page language atomically
+POST {{base}}/api/admin/pages/{{editor_page}}/languages/en/state
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"to":"published","revision":{{editor_language_revision}},"checkRevision":"{{editor_check_revision}}"}
+
+> {%
+    client.test("[write] Publish one Page language atomically", () => {
+        try {
+            const en = response.body.languages.find(row => row.locale === "en");
+            client.assert(response.status === 200 && en.state === "published" && !en.unpublishedChanges, String(response.status));
+            client.global.set("editor_language_revision", en.version);
+            client.log("HTTP-CHECK PASS [write] Publish one Page language atomically");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Publish one Page language atomically"); throw error;
+        }
+    });
+%}
+
+### [smoke] Read published Page contents
+GET {{base}}/api/pages/en/{{editor_slug}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read published Page contents", () => {
+        try {
+            client.assert(response.status === 200 && response.body.contents.length === 1 && response.body.contents[0].blocks.length === 1, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read published Page contents");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read published Page contents"); throw error;
+        }
+    });
+%}
+
+### [write] Move the published Page address and retain its former address
+PUT {{base}}/api/admin/pages/{{editor_page}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":2,"translations":[{"locale":"en","title":"QA HTTP renamed working Page","slug":"{{editor_slug}}-moved","slugAutomatic":false}],"contents":[{"contentId":"{{editor_content}}"}],"confirmPaths":true}
+
+> {%
+    client.test("[write] Move the published Page address and retain its former address", () => {
+        try {
+            client.assert(response.status === 200 && response.body.translations[0].formerPaths.includes("/en/" + client.global.get("editor_slug")), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Move the published Page address and retain its former address");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Move the published Page address and retain its former address"); throw error;
+        }
+    });
+%}
+
+### [smoke] Former Page address points directly to its current address
+GET {{base}}/api/pages/en/{{editor_slug}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Former Page address points directly to its current address", () => {
+        try {
+            client.assert(response.status === 200 && response.body.redirectTo === "/en/" + client.global.get("editor_slug") + "-moved" && response.body.contents.length === 0, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Former Page address points directly to its current address");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Former Page address points directly to its current address"); throw error;
+        }
+    });
+%}
+
+### [write] Withdraw Page publication
+POST {{base}}/api/admin/pages/{{editor_page}}/languages/en/state
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"to":"draft","revision":{{editor_language_revision}}}
+
+> {%
+    client.test("[write] Withdraw Page publication", () => {
+        try {
+            client.assert(response.status === 200 && response.body.languages.find(row => row.locale === "en").state === "draft", String(response.status));
+            client.log("HTTP-CHECK PASS [write] Withdraw Page publication");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Withdraw Page publication"); throw error;
+        }
+    });
+%}
+
+### [smoke] Withdrawn Page has no public address
+GET {{base}}/api/pages/en/{{editor_slug}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Withdrawn Page has no public address", () => {
+        try {
+            client.assert(response.status === 404, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Withdrawn Page has no public address");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Withdrawn Page has no public address"); throw error;
+        }
+    });
+%}
+
+### [smoke] Read the Pages list and its counts
+GET {{base}}/api/admin/pages?search=QA%20HTTP%20renamed%20working%20Page&locale=en
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read the Pages list and its counts", () => {
+        try {
+            client.assert(response.status === 200 && Number.isInteger(response.body.total) && Number.isInteger(response.body.trashTotal) && response.body.items.some(row => row.id === client.global.get("editor_page")), String(response.status));
+            const row = response.body.items.find(row => row.id === client.global.get("editor_page")); client.global.set("editor_version", row.version);
+            client.global.set("editor_publication_revision", row.publicationRevision);
+            client.log("HTTP-CHECK PASS [smoke] Read the Pages list and its counts");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the Pages list and its counts"); throw error;
+        }
+    });
+%}
+
+### [write] Trash only the owned Page
+POST {{base}}/api/admin/pages/{{editor_page}}/trash
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":{{editor_version}},"publicationRevision":"{{editor_publication_revision}}"}
+
+> {%
+    client.test("[write] Trash only the owned Page", () => {
+        try {
+            client.assert(response.status === 200 && response.body.changed === true, String(response.status));
+
+            client.log("HTTP-CHECK PASS [write] Trash only the owned Page");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Trash only the owned Page"); throw error;
+        }
+    });
+%}
+
+### [smoke] Read back the trashed Page
+GET {{base}}/api/admin/pages/{{editor_page}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read back the trashed Page", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true, String(response.status));
+            client.global.set("editor_version", response.body.version);
+            client.global.set("editor_publication_revision", response.body.publicationRevision);
+            client.log("HTTP-CHECK PASS [smoke] Read back the trashed Page");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read back the trashed Page"); throw error;
+        }
+    });
+%}
+
+### [smoke] Search the Pages trash by Type
+GET {{base}}/api/admin/pages?status=trash&search=QA%20HTTP%20renamed%20working%20Page&type=page&locale=en
+Accept: application/json
+
+> {%
+    client.test("[smoke] Search the Pages trash by Type", () => {
+        try {
+            client.assert(response.status === 200 && response.body.total === 1 && response.body.items[0].id === client.global.get("editor_page") && response.body.items[0].type === "page", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Search the Pages trash by Type");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Search the Pages trash by Type"); throw error;
+        }
+    });
+%}
+
+### [write] Restore the owned Page as drafts
+POST {{base}}/api/admin/pages/{{editor_page}}/restore
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":{{editor_version}},"publicationRevision":"{{editor_publication_revision}}"}
+
+> {%
+    client.test("[write] Restore the owned Page as drafts", () => {
+        try {
+            client.assert(response.status === 200 && response.body.changed === true, String(response.status));
+
+            client.log("HTTP-CHECK PASS [write] Restore the owned Page as drafts");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Restore the owned Page as drafts"); throw error;
+        }
+    });
+%}
+
+### [smoke] Read back every restored language
+GET {{base}}/api/admin/pages/{{editor_page}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read back every restored language", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === false && response.body.languages.every(row => row.state === "draft"), String(response.status));
+            client.global.set("editor_version", response.body.version);
+            client.global.set("editor_publication_revision", response.body.publicationRevision);
+            client.log("HTTP-CHECK PASS [smoke] Read back every restored language");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read back every restored language"); throw error;
+        }
+    });
+%}
+
+### [write] Bulk trash only the owned Page
+POST {{base}}/api/admin/pages/bulk
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"action":"trash","items":[{"id":"{{editor_page}}","version":{{editor_version}},"publicationRevision":"{{editor_publication_revision}}"}]}
+
+> {%
+    client.test("[write] Bulk trash only the owned Page", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.length === 1 && response.body.items[0].changed === true, String(response.status));
+
+            client.log("HTTP-CHECK PASS [write] Bulk trash only the owned Page");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Bulk trash only the owned Page"); throw error;
+        }
+    });
+%}
+
+### [smoke] Read back the bulk trash result
+GET {{base}}/api/admin/pages/{{editor_page}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read back the bulk trash result", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true, String(response.status));
+            client.global.set("editor_version", response.body.version);
+            client.global.set("editor_publication_revision", response.body.publicationRevision);
+            client.log("HTTP-CHECK PASS [smoke] Read back the bulk trash result");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read back the bulk trash result"); throw error;
+        }
+    });
+%}
+
+### [write] Delete permanently only the owned trashed Page
+DELETE {{base}}/api/admin/pages/{{editor_page}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":{{editor_version}},"publicationRevision":"{{editor_publication_revision}}"}
+
+> {%
+    client.test("[write] Delete permanently only the owned trashed Page", () => {
+        try {
+            client.assert(response.status === 200 && response.body.changed === true, String(response.status));
+
+            client.log("HTTP-CHECK PASS [write] Delete permanently only the owned trashed Page");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Delete permanently only the owned trashed Page"); throw error;
+        }
+    });
+%}
+
+### [smoke] Read back the permanently deleted Page
+GET {{base}}/api/admin/pages/{{editor_page}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read back the permanently deleted Page", () => {
+        try {
+            client.assert(response.status === 404, String(response.status));
+
+            client.log("HTTP-CHECK PASS [smoke] Read back the permanently deleted Page");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read back the permanently deleted Page"); throw error;
+        }
+    });
+%}
+
+### [smoke] The deleted Pages content stays in Contents
+GET {{base}}/api/admin/contents/{{editor_content}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] The deleted Pages content stays in Contents", () => {
+        try {
+            client.assert(response.status === 200 && response.body.usedOnCount === 0, String(response.status));
+
+            client.log("HTTP-CHECK PASS [smoke] The deleted Pages content stays in Contents");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The deleted Pages content stays in Contents"); throw error;
+        }
+    });
+%}
+
+### [write] Create a standalone content on no page
+POST {{base}}/api/admin/contents
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"name":"QA HTTP standalone","type":"section","blocks":[{"type":"text","version":1,"shared":{},"translations":{"en":{"body":"Standalone search needle"}},"omittedIn":[]}]}
+
+> {%
+    client.test("[write] Create a standalone content on no page", () => {
+        try {
+            client.assert(response.status === 201 && response.body.version === 1, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Create a standalone content on no page");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Create a standalone content on no page");
+            throw error;
+        }
+    });
+    client.global.set("standalone_content", response.body.id);
+%}
+
+### [smoke] Read the standalone content detail
+GET {{base}}/api/admin/contents/{{standalone_content}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read the standalone content detail", () => {
+        try {
+            client.assert(response.status === 200 && response.body.usedOnCount === 0 && response.body.blocks.length === 1, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read the standalone content detail");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the standalone content detail");
+            throw error;
+        }
+    });
+    client.global.set("standalone_blocks", JSON.stringify(response.body.blocks));
+%}
+
+### [write] Change only the content working copy
+PUT {{base}}/api/admin/contents/{{standalone_content}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":1,"name":"QA HTTP standalone changed","blocks":{{standalone_blocks}}}
+
+> {%
+    client.test("[write] Change only the content working copy", () => {
+        try {
+            client.assert(response.status === 200 && response.body.version === 2, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Change only the content working copy");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Change only the content working copy");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Search the shared picker and contents list
+GET {{base}}/api/admin/contents?search=standalone%20search%20needle&usage=unused&state=draft&language=en&sort=name&direction=asc&page=1&pageSize=25
+Accept: application/json
+
+> {%
+    client.test("[smoke] Search the shared picker and contents list", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.id === client.global.get("standalone_content")) && Number.isInteger(response.body.trashTotal), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Search the shared picker and contents list");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Search the shared picker and contents list");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A stale standalone save reports the current content version
+PUT {{base}}/api/admin/contents/{{standalone_content}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":1,"name":"HTTP stale standalone","blocks":[]}
+
+> {%
+    client.test("[negative] A stale standalone save reports the current content version", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank" && response.body.code === "version_conflict" && response.body.conflicts.some(item => item.scope === "content" && item.contentId === client.global.get("standalone_content") && item.currentVersion === 2), String(response.status));
+            client.log("HTTP-CHECK PASS [negative] A stale standalone save reports the current content version");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] A stale standalone save reports the current content version");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Standalone content validation uses its own field path
+PUT {{base}}/api/admin/contents/{{standalone_content}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":2,"name":"HTTP invalid standalone","blocks":[{"type":"text","version":1,"shared":{},"translations":{"de":{"body":123}},"omittedIn":[]}]}
+
+> {%
+    client.test("[negative] Standalone content validation uses its own field path", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.violations.some(item => item.field === "blocks.0.translations.de.body" && item.propertyPath === item.field), String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Standalone content validation uses its own field path");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Standalone content validation uses its own field path");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] A refused standalone save leaves its version and name intact
+GET {{base}}/api/admin/contents/{{standalone_content}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] A refused standalone save leaves its version and name intact", () => {
+        try {
+            client.assert(response.status === 200 && response.body.version === 2 && response.body.name !== "HTTP invalid standalone", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] A refused standalone save leaves its version and name intact");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] A refused standalone save leaves its version and name intact");
+            throw error;
+        }
+    });
+%}
+
+### [write] Copy a content with new blocks and no placements
+POST {{base}}/api/admin/contents/{{standalone_content}}/copy
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] Copy a content with new blocks and no placements", () => {
+        try {
+            client.assert(response.status === 201 && response.body.version === 1, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Copy a content with new blocks and no placements");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Copy a content with new blocks and no placements");
+            throw error;
+        }
+    });
+    client.global.set("standalone_copy", response.body.id);
+%}
+
+### [write] Read back the owned content copy
+GET {{base}}/api/admin/contents/{{standalone_copy}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the owned content copy", () => {
+        try {
+            client.assert(response.status === 200 && response.body.usedOnCount === 0 && response.body.version === 1, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the owned content copy");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the owned content copy");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Read affected pages before the trash confirmation
+GET {{base}}/api/admin/contents/{{standalone_content}}/trash-check
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read affected pages before the trash confirmation", () => {
+        try {
+            client.assert(response.status === 200 && response.body.usedOnCount === 0 && response.body.usedOn.length === 0 && response.body.version === 2, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read affected pages before the trash confirmation");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read affected pages before the trash confirmation");
+            throw error;
+        }
+    });
+%}
+
+### [write] Trash the owned content copy through bulk
+POST {{base}}/api/admin/contents/bulk
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"action":"trash","items":[{"id":"{{standalone_copy}}","version":1}]}
+
+> {%
+    client.test("[write] Trash the owned content copy through bulk", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.length === 1 && response.body.items[0].changed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Trash the owned content copy through bulk");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Trash the owned content copy through bulk");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the owned trashed copy
+GET {{base}}/api/admin/contents/{{standalone_copy}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the owned trashed copy", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true && response.body.version === 2, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the owned trashed copy");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the owned trashed copy");
+            throw error;
+        }
+    });
+%}
+
+### [write] Permanently delete only the owned copy through bulk
+POST {{base}}/api/admin/contents/bulk
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"action":"delete","items":[{"id":"{{standalone_copy}}","version":2}]}
+
+> {%
+    client.test("[write] Permanently delete only the owned copy through bulk", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.length === 1 && response.body.items[0].changed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Permanently delete only the owned copy through bulk");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Permanently delete only the owned copy through bulk");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the permanently deleted copy
+GET {{base}}/api/admin/contents/{{standalone_copy}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the permanently deleted copy", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the permanently deleted copy");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the permanently deleted copy");
+            throw error;
+        }
+    });
+%}
+
+### [write] Trash the owned standalone content
+POST {{base}}/api/admin/contents/{{standalone_content}}/trash
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":2}
+
+> {%
+    client.test("[write] Trash the owned standalone content", () => {
+        try {
+            client.assert(response.status === 200 && response.body.changed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Trash the owned standalone content");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Trash the owned standalone content");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the trashed standalone content
+GET {{base}}/api/admin/contents/{{standalone_content}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the trashed standalone content", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true && response.body.version === 3, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the trashed standalone content");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the trashed standalone content");
+            throw error;
+        }
+    });
+%}
+
+### [write] Restore the owned content as a draft
+POST {{base}}/api/admin/contents/{{standalone_content}}/restore
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":3}
+
+> {%
+    client.test("[write] Restore the owned content as a draft", () => {
+        try {
+            client.assert(response.status === 200 && response.body.changed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Restore the owned content as a draft");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Restore the owned content as a draft");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the restored standalone draft
+GET {{base}}/api/admin/contents/{{standalone_content}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the restored standalone draft", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === false && response.body.version === 4 && response.body.languages.find(row => row.locale === "en").state === "draft", String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the restored standalone draft");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the restored standalone draft");
+            throw error;
+        }
+    });
+%}
+
+### [write] Trash the owned content before permanent deletion
+POST {{base}}/api/admin/contents/{{standalone_content}}/trash
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":4}
+
+> {%
+    client.test("[write] Trash the owned content before permanent deletion", () => {
+        try {
+            client.assert(response.status === 200 && response.body.changed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Trash the owned content before permanent deletion");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Trash the owned content before permanent deletion");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the standalone content before deletion
+GET {{base}}/api/admin/contents/{{standalone_content}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the standalone content before deletion", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true && response.body.version === 5, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the standalone content before deletion");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the standalone content before deletion");
+            throw error;
+        }
+    });
+%}
+
+### [write] Delete only the owned trashed content permanently
+DELETE {{base}}/api/admin/contents/{{standalone_content}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":5}
+
+> {%
+    client.test("[write] Delete only the owned trashed content permanently", () => {
+        try {
+            client.assert(response.status === 200 && response.body.changed === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Delete only the owned trashed content permanently");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Delete only the owned trashed content permanently");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the permanently deleted standalone content
+GET {{base}}/api/admin/contents/{{standalone_content}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the permanently deleted standalone content", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the permanently deleted standalone content");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the permanently deleted standalone content");
+            throw error;
+        }
+    });
+%}
+
+### Posts default to publication instant descending, then ID descending, with missing dates last
+GET {{base}}/api/admin/pages?type=post&sort=publication&direction=desc
+Accept: application/json
+
+### Explicit modification ordering survives the Posts default
+GET {{base}}/api/admin/pages?type=post&sort=changed&direction=asc
+Accept: application/json
+
+### Combine category and tag on v4 posts using the IDs of two terms
+GET {{base}}/api/admin/pages?type=post&category=11111111-2222-5333-8444-555555555555&tag=11111111-2222-5333-8444-555555555556
+Accept: application/json

@@ -1,0 +1,5 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+<p style="margin:0 0 16px">Von {{ fields.name }}: {{ fields.subject }}</p>
+<p style="margin:0">{{ fields.message|nl2br }}</p>
+{% endblock %}

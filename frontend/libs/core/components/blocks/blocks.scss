@@ -1,0 +1,70 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-8 md:gap-12;
+}
+
+.item {
+  @apply min-w-0;
+}
+
+// In the admin preview the width of the preview frame decides, not the width of the window (R-32-53).
+@container blocks-preview (min-width: 48rem) {
+  :host {
+    @apply gap-12;
+  }
+}
+
+@container blocks-preview (max-width: 47.99rem) {
+  :host {
+    @apply gap-8;
+  }
+}
+
+// blocks that span the page frame (opt-in, `framed`): the host takes the full width, each type sits in the reading
+// column, the wide column or a band whose content stays on the wide content column
+:host([data-framed]) {
+  @apply gap-0;
+
+  .item {
+    @apply py-4 md:py-6;
+
+    &[data-span='column'] {
+      @apply frame-page-column;
+    }
+
+    &[data-span='wide'] {
+      @apply frame-page-wide;
+    }
+
+    &[data-span='band'] {
+      @apply py-12 md:py-20;
+    }
+
+    &[data-tone='muted'] {
+      @apply bg-band-muted text-on-band-muted;
+    }
+
+    &[data-tone='dark'] {
+      @apply bg-band-dark text-on-band-dark;
+    }
+  }
+
+  .item[data-span='band'] > .inner {
+    @apply frame-page-wide;
+  }
+}
+
+// the reading column of the core blocks on the wide content edge (the page option `bodyAlign: content`)
+:host([data-framed][data-edge='content']) .item[data-span='column'] {
+  @apply frame-page-wide;
+
+  > * {
+    @apply max-w-page-column;
+  }
+}
+
+// the padding of the bands from the sectionGap tokens (the page option `bandSpacing: section`)
+:host([data-framed][data-spacing='section']) .item[data-span='band'] {
+  @apply py-section-mobile md:py-section-md lg:py-section;
+}

@@ -1,0 +1,37 @@
+{#
+  The no-JS pages of the contact form (R-31-11, decision 31-1): semantic HTML, one nonce-bound style with the basic
+  theme's surface, heading and link values from design/tokens.json, system fonts, light and dark by the visitor's
+  preference, no script, no Angular. A project template of the same name under templates/project/ replaces it.
+#}
+<!doctype html>
+<html lang="{{ locale }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{% block title %}{% endblock %} · {{ siteName }}</title>
+    <style nonce="{{ nonce }}">
+      :root{color-scheme:light dark;--bx-surface:#FAF8F5;--bx-on-surface:#1C1B1A;--bx-heading:#0B2A3C;--bx-accent:#005f8f;--bx-on-accent:#FFFFFF;--bx-error:#B3261E;--bx-outline:#857469;--bx-radius:8px;--bx-space:1rem}
+      @media (prefers-color-scheme:dark){:root{--bx-surface:#15171B;--bx-on-surface:#E6E1DC;--bx-heading:#F2F4F7;--bx-accent:#8ccfff;--bx-on-accent:#0B2A3C;--bx-error:#FFB4AB;--bx-outline:#9F8D81}}
+      body{margin:0;background:var(--bx-surface);color:var(--bx-on-surface);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+      main{max-width:40rem;margin:0 auto;padding:calc(var(--bx-space)*2) var(--bx-space)}
+      h1{color:var(--bx-heading);font-size:2rem;line-height:1.2;margin:0 0 var(--bx-space)}
+      a{color:var(--bx-accent)}
+      label{display:block;margin-top:var(--bx-space);font-weight:600}
+      input[type=text],input[type=email],input[type=tel],select,textarea{display:block;width:100%;box-sizing:border-box;margin-top:.25rem;padding:.6rem .75rem;border:1px solid var(--bx-outline);border-radius:var(--bx-radius);background:transparent;color:inherit;font:inherit}
+      [aria-invalid=true]{border-color:var(--bx-error)}
+      .choice{display:flex;gap:.5rem;font-weight:400;margin-top:.25rem}
+      fieldset{border:0;margin:var(--bx-space) 0 0;padding:0}legend{font-weight:600}
+      .error{color:var(--bx-error);margin:.25rem 0 0}
+      .notice{border:1px solid var(--bx-outline);border-left:4px solid var(--bx-error);border-radius:var(--bx-radius);padding:var(--bx-space);margin:var(--bx-space) 0}
+      .consent{display:flex;gap:.5rem;align-items:flex-start;font-weight:400}
+      .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+      button{margin-top:calc(var(--bx-space)*1.5);padding:.75rem 1.5rem;border:0;border-radius:var(--bx-radius);background:var(--bx-accent);color:var(--bx-on-accent);font:inherit;font-weight:600;cursor:pointer}
+    </style>
+  </head>
+  <body>
+    <main>
+      {% block main %}{% endblock %}
+    </main>
+  </body>
+</html>

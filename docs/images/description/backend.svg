@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 768 299" width="768" height="299" role="img">
+<title>One area of the backend with four layers. Presentation leads to application, application leads to domain. Infrastructure leads to application and domain. Another area reaches only the application layer, through its published contracts.</title>
+<style>text{font-family:Arial, Helvetica, 'Liberation Sans', sans-serif}.page{fill:#faf8f5}.group{fill:none;stroke:#7a7a77}.band{fill:#cce5ff;fill-opacity:.6;stroke:#007dbd;stroke-width:2}.own{fill:#ffdbc9;fill-opacity:.6;stroke:#e06900;stroke-width:2}path{fill:none;stroke:#007dbd;stroke-width:2}path.accent{stroke:#e06900}path.head{fill:#007dbd;stroke:none}path.head.accent{fill:#e06900}.box{fill:#ffffff;stroke:#007dbd;stroke-width:2}.box.accent{stroke:#e06900}.box.own{fill:#ffdbc9;stroke:#e06900}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#7a7a77;stroke:none}.box.field{stroke:#7a7a77;stroke-width:1}.box.button{fill:#007dbd;stroke:none}text{fill:#0b2a3c;font-weight:700}text.text{fill:#4f4539;font-weight:400}text.digit{fill:#ffffff}
+@media (prefers-color-scheme:dark){.page{fill:#15171b}.group{fill:none;stroke:#a7a8ad}.band{fill:#004b73;fill-opacity:.6;stroke:#2b98dd;stroke-width:2}.own{fill:#753400;fill-opacity:.6;stroke:#fc7800;stroke-width:2}path{fill:none;stroke:#2b98dd;stroke-width:2}path.accent{stroke:#fc7800}path.head{fill:#2b98dd;stroke:none}path.head.accent{fill:#fc7800}.box{fill:#0f1115;stroke:#2b98dd;stroke-width:2}.box.accent{stroke:#fc7800}.box.own{fill:#753400;stroke:#fc7800}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#a7a8ad;stroke:none}.box.field{stroke:#a7a8ad;stroke-width:1}.box.button{fill:#2b98dd;stroke:none}text{fill:#f2f4f7;font-weight:700}text.text{fill:#d3c4b4;font-weight:400}text.digit{fill:#ffffff}}</style>
+<rect class="page" x="-16" y="-16" width="768" height="299" rx="12"/>
+<rect class="band" x="2" y="2" width="530" height="262.7" rx="14"/>
+<path class="starter" d="M362 88.7V106.7"/>
+<path class="head starter" d="M362 115.7l-6 -11h12z"/>
+<path class="starter" d="M362 170.7V188.7"/>
+<path class="head starter" d="M362 197.7l-6 -11h12z"/>
+<path class="starter" d="M164 143.7H194"/>
+<path class="head starter" d="M203 143.7l-11 -6v12z"/>
+<path class="starter" d="M164 225.7H194"/>
+<path class="head starter" d="M203 225.7l-11 -6v12z"/>
+<path class="accent" d="M574 143.7H530"/>
+<path class="head accent" d="M521 143.7l11 -6v12z"/>
+<rect class="box starter" x="204" y="34.7" width="316" height="54" rx="10"/>
+<rect class="box starter" x="204" y="116.7" width="316" height="54" rx="10"/>
+<rect class="box starter" x="204" y="198.7" width="316" height="54" rx="10"/>
+<rect class="box starter" x="14" y="116.7" width="150" height="136" rx="10"/>
+<rect class="box accent" x="574" y="108.69999999999999" width="160" height="70" rx="10"/>
+<text class="title" transform="translate(267 25.8)" font-size="15.3" text-anchor="middle">One area, for example Contact</text>
+<text class="title" transform="translate(362 58.7)" font-size="15.3" text-anchor="middle">Presentation</text>
+<text class="text" transform="translate(362 75.8)" font-size="12.6" text-anchor="middle">takes requests, checks permissions</text>
+<text class="title" transform="translate(362 140.7)" font-size="15.3" text-anchor="middle">Application</text>
+<text class="text" transform="translate(362 157.8)" font-size="12.6" text-anchor="middle">use cases and published contracts</text>
+<text class="title" transform="translate(362 222.7)" font-size="15.3" text-anchor="middle">Domain</text>
+<text class="text" transform="translate(362 239.8)" font-size="12.6" text-anchor="middle">the rules, free of framework and database</text>
+<text class="title" transform="translate(89 181.7)" font-size="15.3" text-anchor="middle">Infrastructure</text>
+<text class="text" transform="translate(89 198.8)" font-size="12.6" text-anchor="middle">database, e-mail, files</text>
+<text class="title" transform="translate(654 132.7)" font-size="15.3" text-anchor="middle">Another area</text>
+<text class="text" transform="translate(654 149.8)" font-size="12.6" text-anchor="middle">sees only the published</text>
+<text class="text" transform="translate(654 166.6)" font-size="12.6" text-anchor="middle">contracts</text>
+</svg>

@@ -1,0 +1,83 @@
+@use '../../../templates/admin-layout/editor-shell';
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-4;
+
+  .workspace {
+    @apply lg:grid-cols-5 2xl:flex;
+  }
+
+  .editor-column {
+    @apply flex min-w-0 flex-col gap-6 lg:col-span-3 2xl:w-full 2xl:max-w-admin-form;
+  }
+
+  .inline-preview {
+    @apply hidden lg:col-span-2 lg:flex lg:side-panel 2xl:max-w-190 2xl:flex-1;
+  }
+
+  .phone-preview {
+    @apply lg:hidden;
+  }
+
+  .preview-size {
+    @apply hidden md:block;
+  }
+
+  .preview-bar {
+    @apply sticky top-0 z-raised flex flex-wrap items-center justify-between gap-3 bg-surface pb-3;
+  }
+
+  .full-preview {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .content-panel {
+    @apply md:p-6;
+  }
+
+  .form,
+  .translation,
+  .body-editor,
+  .language-rows,
+  .dialog-stack,
+  .facts {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .language-row {
+    @apply flex min-w-0 flex-col gap-2 border-b border-outline-variant pb-3;
+  }
+
+  .target-options {
+    @apply flex min-w-0 max-h-44 flex-col gap-2 overflow-y-auto;
+  }
+
+  .preview-retry {
+    @apply mt-2;
+  }
+
+  .counters {
+    @apply grid min-w-0 grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6;
+  }
+
+  dt {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  dd {
+    @apply m-0 break-words text-body-1;
+  }
+
+  .counters dd {
+    @apply text-title;
+  }
+
+  .link {
+    @apply min-w-0 break-words text-primary underline underline-offset-4;
+
+    &:focus-visible {
+      @apply rounded-sm outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+}

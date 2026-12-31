@@ -1,0 +1,23 @@
+<bx-menu-button
+  [disabled]="!!disabledHint()"
+  [describedBy]="disabledHint()"
+  icon="language"
+  [align]="align()"
+  [submenu]="submenu()"
+  [placement]="submenu() ? 'auto' : placement()"
+  [touch]="touch()"
+  [label]="'language.label' | transloco"
+  [text]="language.locale().toUpperCase()"
+>
+  @for (locale of locales; track locale) {
+    <button
+      type="button"
+      bxMenuRadio
+      [checked]="locale === language.locale()"
+      [attr.lang]="locale"
+      (click)="choose(locale)"
+    >
+      {{ names[locale] }}
+    </button>
+  }
+</bx-menu-button>

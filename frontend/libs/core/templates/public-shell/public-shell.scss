@@ -1,0 +1,15 @@
+@reference "#basic.css";
+
+:host {
+  // `page-box` is neutral unless the token file sets `layout.frame` (a centred box with a shadow, issue 1165)
+  @apply flex min-h-screen flex-col page-box;
+
+  main {
+    @apply w-full flex-1;
+
+    // the skip link moves focus here; the area is not interactive, so no ring around the whole page
+    &:focus-visible {
+      @apply outline-none;
+    }
+  }
+}

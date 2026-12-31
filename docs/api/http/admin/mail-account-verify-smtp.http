@@ -1,0 +1,41 @@
+# Verification refuses stale versions before any SMTP connection. Administrator session only.
+
+### [negative] stale SMTP verification is refused
+POST {{base}}/api/admin/mail-account/verify-smtp
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version": -1}
+
+> {%
+    client.test("[negative] stale SMTP verification is refused", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] stale SMTP verification is refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] stale SMTP verification is refused");
+            throw error;
+        }
+    });
+%}
+
+### [negative] stale IMAP verification is refused before authentication
+POST {{base}}/api/admin/mail-account/verify-imap
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version": -1}
+
+> {%
+    client.test("[negative] stale IMAP verification is refused", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] stale IMAP verification is refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] stale IMAP verification is refused");
+            throw error;
+        }
+    });
+%}

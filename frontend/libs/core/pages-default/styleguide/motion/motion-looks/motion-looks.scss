@@ -1,0 +1,82 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-4;
+
+  h4 {
+    @apply text-title;
+  }
+
+  .stage {
+    @apply grid min-w-0 gap-4 rounded-lg bg-surface p-4 text-on-surface sm:grid-cols-3;
+  }
+
+  figure {
+    @apply m-0 min-w-0;
+  }
+
+  figcaption {
+    @apply mt-2 text-body-2 text-on-surface-variant;
+  }
+
+  .ground {
+    @apply relative h-32 overflow-hidden rounded-md border border-outline-variant;
+  }
+
+  .colour {
+    @apply bg-primary;
+  }
+
+  .ground > svg {
+    @apply absolute inset-0 size-full;
+  }
+
+  // The measures and colours of `motion-sign.scss` and of the secondary icon button it uses for the framed look.
+  .sign {
+    @apply absolute end-0 bottom-0 flex items-center justify-center;
+  }
+
+  .quiet {
+    @apply size-11;
+
+    svg {
+      @apply size-6 overflow-visible;
+    }
+
+    .glyph {
+      @apply fill-on-surface-variant;
+    }
+  }
+
+  .boxed {
+    @apply size-button-lg rounded-md border border-outline bg-surface;
+
+    svg {
+      @apply size-5;
+    }
+
+    .glyph {
+      @apply fill-primary;
+    }
+  }
+
+  .halo {
+    @apply fill-surface stroke-surface stroke-100;
+  }
+
+  .sky {
+    @apply fill-secondary-container;
+  }
+
+  .sun {
+    @apply fill-tertiary;
+  }
+
+  .hill {
+    @apply fill-on-surface;
+  }
+
+  .snow {
+    @apply fill-surface;
+  }
+}

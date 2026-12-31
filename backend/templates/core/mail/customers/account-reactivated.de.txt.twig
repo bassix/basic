@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Ihr Konto ist wieder aktiv – {{ branding.siteName }}{% endblock %}
+{% block content %}Ihr Konto bei {{ branding.siteName }} ist wieder aktiv. Sie können sich wie bisher mit Ihrer E-Mail-Adresse und Ihrem Passwort anmelden.
+
+Anmelden: {{ fields.link }}
+
+Wenn Sie Ihr Passwort nicht mehr wissen, fordern Sie auf der Anmeldeseite ein neues an. Wenn Sie das Konto nicht nutzen möchten, müssen Sie nichts tun.
+{% endblock %}

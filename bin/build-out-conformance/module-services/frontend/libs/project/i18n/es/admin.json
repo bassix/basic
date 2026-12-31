@@ -1,0 +1,36 @@
+{
+  "services": {
+    "name": "Servicios",
+    "title": "Servicios",
+    "purpose": "Los servicios que gestiona la agencia, leídos de un archivo del proyecto.",
+    "facts": {
+      "website": "Nada.",
+      "admin": "La página Servicios, para cada cuenta con permiso de lectura.",
+      "mail": "Sin correos electrónicos ni tareas programadas.",
+      "data": "Direcciones de correo electrónico para solicitudes de asistencia."
+    },
+    "filter": { "area": "Área", "status": "Estado", "all": "Todos" },
+    "column": {
+      "name": "Servicio",
+      "area": "Área",
+      "purpose": "Finalidad",
+      "status": "Estado",
+      "place": "Se ejecuta en",
+      "address": "Dirección",
+      "documentation": "Documentación",
+      "nextStep": "Siguiente paso"
+    },
+    "count": {
+      "one": "{{count}} servicio",
+      "few": "{{count}} servicios",
+      "many": "{{count}} servicios",
+      "other": "{{count}} servicios"
+    },
+    "empty": "Ningún servicio coincide con los filtros",
+    "retry": "Reintentar",
+    "unavailable": {
+      "title": "No se han podido cargar los servicios",
+      "text": "Vuelva a intentarlo en unos instantes."
+    }
+  }
+}

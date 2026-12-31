@@ -1,0 +1,80 @@
+<bx-styleguide-layout page="buildOuts">
+  <a class="doc" href="https://github.com/bassix/basic/blob/main/plan/40-starter/41-build-out.md">{{
+    'styleguide.buildOuts.guide' | transloco
+  }}</a>
+  <noscript>{{ 'styleguide.buildOuts.noScript' | transloco }}</noscript>
+  @for (section of sections; track section.id) {
+    <bx-styleguide-section
+      [anchor]="section.anchor"
+      [titleKey]="'styleguide.buildOuts.' + section.id + '.title'"
+      [whenKey]="'styleguide.buildOuts.' + section.id + '.when'"
+      [code]="code[section.id]"
+    >
+      @if (section.id === 'motion') {
+        <bx-motion-pause />
+        <bx-motion-examples control="none" />
+      } @else {
+        @if (section.id !== 'palette') {
+          <p>{{ 'styleguide.buildOuts.fixture' | transloco }}</p>
+        }
+        @for (scheme of schemes; track scheme) {
+          <section
+            class="stage"
+            role="group"
+            bxThemeStage="basic"
+            [bxThemeScheme]="scheme"
+            [attr.aria-label]="'styleguide.themes.' + scheme | transloco"
+          >
+            <h3 class="scheme">{{ 'styleguide.themes.' + scheme | transloco }}</h3>
+            @switch (section.id) {
+              @case ('palette') {
+                <bx-build-out-palette-demo [scheme]="scheme" />
+              }
+              @case ('module') {
+                <bx-build-out-module-demo />
+              }
+              @case ('consent') {
+                <bx-build-out-consent-demo />
+              }
+              @case ('deferred') {
+                @defer (on idle; hydrate on interaction) {
+                  <bx-build-out-deferred-demo />
+                }
+              }
+              @case ('language') {
+                <bx-build-out-language-demo />
+              }
+            }
+          </section>
+        }
+      }
+      @switch (section.id) {
+        @case ('palette') {
+          <p>{{ 'styleguide.buildOuts.palette.note' | transloco }}</p>
+        }
+        @case ('deferred') {
+          <p>{{ 'styleguide.buildOuts.deferred.rule' | transloco }}</p>
+        }
+        @case ('language') {
+          <p>{{ 'styleguide.buildOuts.language.public' | transloco }}</p>
+          <ul class="results">
+            @for (result of ['switcher', 'alternates', 'admin']; track result) {
+              <li>{{ 'styleguide.buildOuts.language.' + result | transloco }}</li>
+            }
+          </ul>
+          <p>{{ 'styleguide.buildOuts.language.note' | transloco }}</p>
+        }
+      }
+      <div section-docs class="documentation">
+        <a class="doc" [href]="docs + section.doc">{{
+          'styleguide.buildOuts.' + section.id + '.doc' | transloco
+        }}</a>
+        @if (section.id === 'language') {
+          <a class="doc" [href]="docs + 'legal-texts-and-the-api-contract'">{{
+            'styleguide.buildOuts.language.legalDoc' | transloco
+          }}</a>
+        }
+      </div>
+    </bx-styleguide-section>
+  }
+</bx-styleguide-layout>

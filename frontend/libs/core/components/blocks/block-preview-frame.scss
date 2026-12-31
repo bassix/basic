@@ -1,0 +1,39 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  // a frame wider than the window scrolls inside the stage instead of shrinking to the window
+  .stage {
+    @apply overflow-x-auto;
+  }
+
+  .frame {
+    @apply mx-auto min-w-0 shrink-0 @container/blocks-preview;
+  }
+
+  .canvas {
+    @apply min-w-0 rounded-md border border-outline-variant p-4;
+  }
+}
+
+:host([data-width='available']) {
+  @apply h-auto w-full;
+
+  .stage,
+  .frame {
+    @apply block h-auto w-full;
+  }
+}
+
+:host([data-width='390']) .frame {
+  @apply w-97.5;
+}
+
+:host([data-width='1024']) .frame {
+  @apply w-256;
+}
+
+:host([data-width='1440']) .frame {
+  @apply w-360;
+}

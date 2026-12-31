@@ -1,0 +1,35 @@
+@if (multilingual) {
+  <nav [attr.aria-label]="label() ?? ('language.label' | transloco)">
+    <ul
+      [class.nowrap]="nowrap()"
+      [class.plain]="plain()"
+      [class.inline]="inline()"
+      [class.inverse]="inverse()"
+      [class.band-dark]="bandDark()"
+    >
+      @for (locale of locales(); track locale) {
+        <li>
+          <a
+            [routerLink]="disabledHint() ? null : links.targets()[locale]"
+            [attr.tabindex]="disabledHint() ? 0 : null"
+            [attr.role]="disabledHint() ? 'link' : null"
+            [attr.aria-disabled]="disabledHint() ? 'true' : null"
+            [attr.aria-describedby]="disabledHint()"
+            [attr.lang]="locale"
+            [attr.hreflang]="locale"
+            [attr.aria-current]="locale === active() ? 'true' : null"
+            [class.active]="locale === active()"
+            (click)="disabledHint() ? $event.stopPropagation() : remember(locale)"
+          >
+            @if (inline()) {
+              <span aria-hidden="true">{{ locale.toUpperCase() }}</span>
+              <span class="name">{{ names[locale] }}</span>
+            } @else {
+              {{ names[locale] }}
+            }
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+}

@@ -1,0 +1,35 @@
+### [smoke] Root sitemap (published public pages in all public languages)
+# @no-redirect
+GET {{base}}/sitemap.xml
+Accept: application/xml
+
+> {%
+    client.test("[smoke] root sitemap is XML without a language redirect", () => {
+        try {
+            client.assert(response.status === 200, "expected root sitemap 200");
+            client.assert(response.contentType.mimeType === "application/xml", "expected XML");
+            client.log("HTTP-CHECK PASS [smoke] root sitemap is XML without a language redirect");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] root sitemap is XML without a language redirect");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Root robots policy (configured origin, environment noindex)
+# @no-redirect
+GET {{base}}/robots.txt
+Accept: text/plain
+
+> {%
+    client.test("[smoke] root robots policy is plain text", () => {
+        try {
+            client.assert(response.status === 200, "expected root robots 200");
+            client.assert(response.contentType.mimeType === "text/plain", "expected plain text");
+            client.log("HTTP-CHECK PASS [smoke] root robots policy is plain text");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] root robots policy is plain text");
+            throw error;
+        }
+    });
+%}

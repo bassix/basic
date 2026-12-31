@@ -1,0 +1,189 @@
+@if (opening()) {
+  <bx-skeleton [lines]="1" />
+} @else if (error()) {
+  <bx-alert tone="error"
+    >{{ error() | transloco }}
+    <bx-button variant="secondary" (click)="show(root(), parent(), pinned(), sourceEntry())">{{
+      'admin.legal.retry' | transloco
+    }}</bx-button></bx-alert
+  >
+}
+<bx-dialog
+  data-create-page
+  [locked]="busy()"
+  [(open)]="open"
+  [heading]="
+    (pinned()
+      ? 'admin.page.list.create.duplicate'
+      : fixedPost() && type() === 'post'
+        ? 'admin.pages.area.newPost'
+        : 'admin.page.list.create.title'
+    ) | transloco
+  "
+>
+  <div class="fields" [attr.inert]="busy() ? '' : null">
+    @if (pinned()) {
+      <p class="hint">{{ 'admin.page.list.create.copyHint' | transloco }}</p>
+    } @else if (!fixedPost() || type() !== 'post') {
+      <bx-form-field
+        [label]="'admin.pages.area.type' | transloco"
+        [hint]="'admin.page.list.create.' + type() + 'Hint' | transloco"
+        ><bx-select [value]="type()" [options]="types()" (valueChange)="changeType($event)"
+      /></bx-form-field>
+    }
+    @if (type() === 'copy') {
+      @if (!canCopy()) {
+        <bx-alert tone="error">{{ 'admin.forbidden.text' | transloco }}</bx-alert>
+      } @else {
+        @if (!pinned()) {
+          <bx-form-field [label]="'admin.page.list.search' | transloco">
+            <bx-search-field
+              [label]="'admin.page.list.search' | transloco"
+              [(value)]="search"
+              [maxlength]="120"
+              (submitted)="findPages($event)"
+            />
+          </bx-form-field>
+          @if (candidates.isLoading()) {
+            <bx-skeleton [lines]="2" />
+          } @else if (candidates.error()) {
+            <bx-alert tone="error"
+              >{{ readError(candidates.error()) | transloco }}
+              <bx-button variant="secondary" (click)="candidates.reload()">{{
+                'admin.legal.retry' | transloco
+              }}</bx-button>
+            </bx-alert>
+          } @else if (candidates.hasValue()) {
+            @if (options().length) {
+              <bx-form-field
+                [label]="'admin.page.list.create.source' | transloco"
+                [required]="true"
+              >
+                <bx-select
+                  [options]="options()"
+                  [value]="sourceId()"
+                  [placeholder]="'admin.page.list.create.choosePage' | transloco"
+                  (valueChange)="selectSource($event)"
+                />
+              </bx-form-field>
+            } @else {
+              <p role="status" class="hint">{{ 'admin.page.list.noMatches' | transloco }}</p>
+            }
+            @if (candidates.value().pages > 1) {
+              <bx-pagination
+                mode="local"
+                layout="stacked"
+                [label]="
+                  'table.pagination'
+                    | transloco: { caption: 'admin.page.list.create.source' | transloco }
+                "
+                [page]="query().page"
+                [size]="25"
+                [showSizeControl]="false"
+                [pages]="candidates.value().pages"
+                [total]="candidates.value().total"
+                (paginationChange)="findPages(query().search, $event.page)"
+              />
+            }
+          }
+        }
+        @if (source.isLoading()) {
+          <bx-skeleton [lines]="2" />
+        } @else if (failure()) {
+          <bx-alert tone="error"
+            >{{ failure() | transloco }}
+            @if (
+              failure() !== 'admin.page.list.create.unknown' && failure() !== 'admin.forbidden.text'
+            ) {
+              <bx-button variant="secondary" (click)="refresh()">{{
+                'admin.content.section.conflict.reload' | transloco
+              }}</bx-button>
+            }
+          </bx-alert>
+        } @else if (source.error() || (source.hasValue() && !original())) {
+          <bx-alert tone="error"
+            >{{ readError(source.error()) | transloco }}
+            <bx-button variant="secondary" (click)="source.reload()">{{
+              'admin.legal.retry' | transloco
+            }}</bx-button>
+          </bx-alert>
+        } @else if (original(); as page) {
+          <div class="summary" aria-live="polite">
+            <strong>{{ title() }}</strong>
+            @for (row of page.contents; track row.contentId) {
+              <p class="hint">
+                {{
+                  (row.usedOnCount > 1
+                    ? 'admin.page.list.create.shared'
+                    : 'admin.page.list.create.own'
+                  ) | transloco: { name: row.name }
+                }}
+              </p>
+            }
+          </div>
+          @if (needsWrite()) {
+            <bx-alert tone="error">{{ 'admin.forbidden.text' | transloco }}</bx-alert>
+          }
+        }
+      }
+    }
+    @if (type() === 'listing') {
+      <bx-form-field [label]="'admin.pages.listingType' | transloco"
+        ><bx-select
+          [value]="listingType()"
+          [options]="listingTypes()"
+          (valueChange)="listingType.set($event)"
+      /></bx-form-field>
+    }
+    <bx-form-field
+      [label]="'admin.pages.area.root' | transloco"
+      [hint]="'admin.page.list.create.rootHint' | transloco"
+      ><bx-select [value]="root()" [options]="rootOptions()" (valueChange)="setRoot($event)"
+    /></bx-form-field>
+    @if (target.isLoading() || roots.isLoading()) {
+      <bx-skeleton [lines]="2" />
+    } @else if (target.error() || roots.error()) {
+      <bx-alert tone="error"
+        >{{ readError(target.error() || roots.error()) | transloco }}
+        <bx-button variant="secondary" (click)="target.reload(); roots.reload()">{{
+          'admin.legal.retry' | transloco
+        }}</bx-button></bx-alert
+      >
+    } @else if (fixedPost() && type() === 'post' && parents().length === 0) {
+      <p class="hint">{{ 'admin.page.list.noListing' | transloco }}</p>
+      @if (offerListing()) {
+        <bx-button variant="secondary" (click)="createListing()">{{
+          'admin.page.list.newListing' | transloco
+        }}</bx-button>
+      }
+    } @else {
+      <bx-form-field
+        [label]="
+          (fixedPost() && type() === 'post' ? 'admin.page.type.listing' : 'admin.pages.area.parent')
+            | transloco
+        "
+        [hint]="
+          (fixedPost() && type() === 'post'
+            ? 'admin.page.list.create.postHint'
+            : 'admin.pages.area.parentHint'
+          ) | transloco
+        "
+        ><bx-select [value]="parent()" [options]="parents()" (valueChange)="setParent($event)"
+      /></bx-form-field>
+      <bx-form-field
+        [label]="'admin.pages.area.position' | transloco"
+        [hint]="'admin.pages.area.positionHint' | transloco"
+        ><bx-select [value]="before()" [options]="positions()" (valueChange)="before.set($event)"
+      /></bx-form-field>
+      <p class="hint">{{ 'admin.pages.area.addressPreview' | transloco }}</p>
+      <p class="hint">{{ 'admin.pages.area.addressHint' | transloco }}</p>
+      <code>{{ preview() }}</code>
+    }
+  </div>
+  <bx-button dialog-actions variant="secondary" [disabled]="busy()" (click)="open.set(false)">{{
+    'admin.legal.confirm.cancel' | transloco
+  }}</bx-button>
+  <bx-button dialog-actions [loading]="busy()" [disabled]="!canCreate()" (click)="create()">{{
+    'admin.page.list.create.submit' | transloco
+  }}</bx-button>
+</bx-dialog>

@@ -1,0 +1,48 @@
+<bx-styleguide-section
+  anchor="basics-type-scale"
+  titleKey="styleguide.sections.typeScale.title"
+  whenKey="styleguide.sections.typeScale.when"
+  [code]="typeCode"
+>
+  <ul class="types">
+    @for (type of types; track type.name) {
+      <li>
+        <p class="spec">
+          <code>text-{{ type.name }}</code>
+          {{ 'styleguide.type.size' | transloco }} {{ css(type.size) }},
+          {{ 'styleguide.type.lineHeight' | transloco }} {{ css(type.lineHeight) }},
+          {{ 'styleguide.type.weight' | transloco }} {{ type.weight }}
+        </p>
+        <p class="sample" [attr.data-style]="type.name" [bxTypeSpecimen]="type">
+          {{ 'styleguide.type.sample' | transloco }}
+        </p>
+        <p class="spec">
+          <code>text-{{ type.name }}-m</code>
+          {{ 'styleguide.type.mobile' | transloco }}: {{ 'styleguide.type.size' | transloco }}
+          {{ css(type.mobileSize) }}
+        </p>
+        <p
+          class="sample mobile"
+          [attr.data-style]="type.name"
+          [bxTypeSpecimen]="type"
+          [bxTypeSpecimenMobile]="true"
+        >
+          {{ 'styleguide.type.sample' | transloco }}
+        </p>
+      </li>
+    }
+  </ul>
+  <h3 class="dense-title">{{ 'styleguide.type.dense' | transloco }}</h3>
+  <ul class="dense">
+    @for (name of dense; track name) {
+      <li>
+        <p class="spec">
+          <code>text-dense-{{ name }}</code>
+        </p>
+        <p class="sample" [attr.data-style]="'dense-' + name">
+          {{ 'styleguide.type.sample' | transloco }}
+        </p>
+      </li>
+    }
+  </ul>
+</bx-styleguide-section>

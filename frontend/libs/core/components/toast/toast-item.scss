@@ -1,0 +1,59 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex w-full items-start gap-3 rounded-md px-4 py-3 shadow-medium;
+
+  bx-icon {
+    @apply size-6 shrink-0;
+  }
+
+  p {
+    @apply flex-1 text-body-2;
+
+    strong {
+      @apply mr-1 text-label;
+    }
+  }
+
+  // the dismiss button takes the text color of the toast, so it keeps the checked contrast of its container; it takes
+  // clicks also inside the toast region, which lets every other click through (toast-region.scss)
+  .action {
+    @apply pointer-events-auto min-h-11 cursor-pointer rounded-md px-3 text-label text-current;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .dismiss {
+    @apply pointer-events-auto -mr-2 -mt-1 inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md text-current;
+
+    &:hover {
+      @apply bg-current/8;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    bx-icon {
+      @apply size-5;
+    }
+  }
+}
+
+:host([data-kind='info']) {
+  @apply bg-info-container text-on-info-container;
+}
+
+:host([data-kind='success']) {
+  @apply bg-success-container text-on-success-container;
+}
+
+:host([data-kind='warning']) {
+  @apply bg-warning-container text-on-warning-container;
+}
+
+:host([data-kind='error']) {
+  @apply bg-error-container text-on-error-container;
+}

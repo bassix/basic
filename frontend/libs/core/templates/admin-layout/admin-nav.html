@@ -1,0 +1,134 @@
+<ng-template #entry let-link let-pill="pill">
+  <a
+    class="entry"
+    [routerLink]="link.href"
+    [queryParams]="link.query"
+    [attr.aria-current]="link.current ? 'page' : null"
+    [attr.aria-label]="link.accessibleName ? link.label + ', ' + link.accessibleName : null"
+    [attr.aria-describedby]="link.badge ? badgeId(link.href + link.label) : null"
+    (click)="linkChosen()"
+  >
+    <span class="label">{{ link.label }}</span>
+    @if (link.badge; as badge) {
+      @if (pill) {
+        <span
+          class="count"
+          [attr.data-tone]="badge.tone"
+          [attr.title]="badge.text"
+          aria-hidden="true"
+          >{{ badgeText(badge.count) }}</span
+        >
+      }
+    }
+  </a>
+  @if (link.badge; as badge) {
+    <span class="sr-only" [id]="badgeId(link.href + link.label)">{{ badge.text }}</span>
+  }
+</ng-template>
+
+<ng-template #homeList let-slot>
+  <ul class="homes" [attr.data-slot]="slot">
+    @for (home of homesOf(slot); track home.id) {
+      @let isOpen = !rail() && open().has(home.id);
+      @let rolled = rolledUp(home);
+      <li
+        class="home"
+        [attr.data-open]="isOpen ? '' : null"
+        [attr.data-active]="home.active ? '' : null"
+      >
+        @if (home.link; as link) {
+          <a
+            class="home-head"
+            [routerLink]="link.href"
+            [queryParams]="link.query"
+            [attr.aria-current]="link.current ? 'page' : null"
+            (mouseenter)="showTip(home, $event)"
+            (mouseleave)="hideTip()"
+            (focus)="showTip(home, $event)"
+            (blur)="hideTip(true)"
+          >
+            <bx-icon [name]="home.icon" />
+            <span class="label">{{ home.label }}</span>
+          </a>
+        } @else {
+          <button
+            type="button"
+            class="home-head"
+            [attr.aria-expanded]="rail() ? flyoutFor(home) : isOpen"
+            [attr.aria-current]="rail() && home.active ? 'true' : null"
+            [attr.aria-controls]="rail() || !isOpen ? null : listId(home)"
+            [attr.aria-describedby]="rolled && !isOpen ? badgeId(home.id) : null"
+            (click)="activate(home, $event)"
+            (mouseenter)="showTip(home, $event)"
+            (mouseleave)="hideTip()"
+            (focus)="showTip(home, $event)"
+            (blur)="hideTip(true)"
+          >
+            <bx-icon [name]="home.icon" />
+            <span class="label">{{ home.label }}</span>
+            @if (rolled && !isOpen) {
+              <span
+                class="count"
+                [attr.data-tone]="rolled.tone"
+                [attr.title]="rolled.text"
+                aria-hidden="true"
+                >{{ badgeText(rolled.count) }}</span
+              >
+            }
+            <bx-icon class="chevron" name="keyboard_arrow_down" />
+          </button>
+          @if (rolled && !isOpen) {
+            <span class="sr-only" [id]="badgeId(home.id)">{{ home.label }}, {{ rolled.text }}</span>
+          }
+          @if (isOpen) {
+            <ul class="entries" [id]="listId(home)">
+              @for (link of home.links; track link.href + link.label) {
+                <li>
+                  <ng-container
+                    *ngTemplateOutlet="entry; context: { $implicit: link, pill: true }"
+                  />
+                </li>
+              }
+            </ul>
+          }
+        }
+      </li>
+    }
+  </ul>
+</ng-template>
+
+<nav class="nav" [attr.aria-label]="'adminLayout.navLabel' | transloco">
+  <div class="work">
+    <ng-container *ngTemplateOutlet="homeList; context: { $implicit: 'work' }" />
+  </div>
+  <div class="foot">
+    <ng-container *ngTemplateOutlet="homeList; context: { $implicit: 'foot' }" />
+  </div>
+</nav>
+
+<ng-template #popup>
+  @if (pop(); as p) {
+    @if (p.kind === 'tip') {
+      <p class="tip" aria-hidden="true" (mouseenter)="keepTip()" (mouseleave)="hideTip()">
+        {{ tipText(p.home) }}
+      </p>
+    } @else {
+      <div
+        class="flyout"
+        role="group"
+        [attr.aria-label]="p.home.label"
+        (focusout)="flyoutFocusOut($event)"
+        (keydown)="flyoutKeydown($event)"
+      >
+        <p class="flyout-title">{{ p.home.label }}</p>
+        <ul>
+          @for (link of p.home.links; track link.href + link.label) {
+            <li>
+              <ng-container *ngTemplateOutlet="entry; context: { $implicit: link, pill: true }" />
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  }
+</ng-template>

@@ -1,0 +1,88 @@
+<bx-styleguide-section
+  anchor="templates"
+  titleKey="styleguide.templates.hero.title"
+  whenKey="styleguide.templates.hero.when"
+  [code]="heroCode"
+>
+  @for (item of names; track item.name) {
+    <div class="part">
+      <h3>{{ 'styleguide.templates.hero.' + item.key | transloco }}</h3>
+      <div class="frame">
+        <bx-hero-section [level]="3">
+          <span heading>{{ item.name }}</span>
+          <span text>{{ 'styleguide.templates.hero.text' | transloco }}</span>
+          <bx-button actions>{{ 'styleguide.templates.hero.action' | transloco }}</bx-button>
+        </bx-hero-section>
+      </div>
+    </div>
+  }
+  <bx-styleguide-notes [keys]="heroNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="templates-content"
+  titleKey="styleguide.templates.content.title"
+  whenKey="styleguide.templates.content.when"
+  [code]="contentCode"
+>
+  @for (side of sides; track side) {
+    <div class="part">
+      <h3>{{ 'styleguide.templates.content.' + side | transloco }}</h3>
+      <div class="frame">
+        <bx-content-section [textSide]="side" [level]="4">
+          <span heading>{{ 'styleguide.templates.content.heading' | transloco }}</span>
+          <span text>{{ 'styleguide.templates.content.text' | transloco }}</span>
+          <div media class="placeholder">
+            {{ 'styleguide.templates.content.media' | transloco }}
+          </div>
+        </bx-content-section>
+      </div>
+    </div>
+  }
+  <bx-styleguide-notes [keys]="contentNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="templates-tiles"
+  titleKey="styleguide.templates.tiles.title"
+  whenKey="styleguide.templates.tiles.when"
+  [code]="tileCode"
+>
+  <div class="frame">
+    <bx-tile-grid>
+      @for (tile of tiles; track tile.id) {
+        <bx-tile
+          [icon]="tile.icon"
+          [heading]="'styleguide.templates.tiles.' + tile.id | transloco"
+          [level]="3"
+          [href]="tile.id === 'contact' ? undefined : page()"
+          preserveQuery
+          [linkLabel]="'styleguide.templates.tiles.link' | transloco"
+        >
+          {{ 'styleguide.templates.tiles.' + tile.id + 'Text' | transloco }}
+        </bx-tile>
+      }
+    </bx-tile-grid>
+  </div>
+  <bx-styleguide-notes [keys]="tileNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="account-layout"
+  titleKey="account.area.title"
+  whenKey="account.area.styleguideWhen"
+  [code]="accountCode"
+>
+  <bx-account-layout
+    [heading]="'account.area.nav.security' | transloco"
+    [level]="2"
+    [navigation]="[
+      { label: 'account.area.nav.profile' | transloco, href: page() },
+      { label: 'account.area.nav.security' | transloco, href: page(), current: true },
+      { label: 'account.area.nav.privacy' | transloco, href: page() },
+      { label: 'account.area.nav.addresses' | transloco, href: page() },
+    ]"
+  >
+    <p>{{ 'auth.devices.title' | transloco }}</p>
+  </bx-account-layout>
+</bx-styleguide-section>

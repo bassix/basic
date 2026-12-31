@@ -1,0 +1,68 @@
+#!/bin/bash
+# codex stub for shell tests of bin/ai-codex.sh. Controlled via $STUB_CODEX_DIR:
+#   events.jsonl  printed to stdout (JSONL stream of `codex exec --json`)
+#   answer.txt    written to -o
+#   rollouts/     copied to $CODEX_HOME/sessions/2026/10/24/ (rollout files of the run)
+#   sleep         seconds of waiting before the end (time limit test)
+#   hooks         present: calls bin/ai-log.sh codex prompt|answer like a firing hook
+# Logs arguments to argv.log and the prompt (last argument) to prompt.txt.
+set -u
+dir=${STUB_CODEX_DIR:?STUB_CODEX_DIR missing}
+if [ "${1:-}" = --version ]; then
+	# Simulate slow preflight before lock acquisition without delaying the model run.
+	[ "${STUB_CODEX_VERSION_DELAY:-0}" = 0 ] || sleep "$STUB_CODEX_VERSION_DELAY"
+	echo "codex-cli 0.0.0-stub"
+	exit 0
+fi
+printf '%s\n' "$*" >>"$dir/argv.log"
+out='' cwd=''
+prompt=''
+while [ $# -gt 0 ]; do
+	case "$1" in
+	-o | --output-last-message)
+		out=$2
+		shift
+		;;
+	-C | --cd)
+		cwd=$2
+		shift
+		;;
+	--sandbox | --output-schema | -c | -m | --model)
+		shift
+		;;
+	exec | --json) ;;
+	*) prompt=$1 ;;
+	esac
+	shift
+done
+printf '%s' "$prompt" >"$dir/prompt.txt"
+printf '%s' "$cwd" >"$dir/cwd.txt"
+# develop tests: GITEA_* variables in the environment, the lock at run time, a file written into the worktree
+env | sed -n -E 's/^((MCR_)?GITEA_[A-Za-z0-9_]*|[A-Za-z0-9_]*(TOKEN|SECRET|PASSWORD)[A-Za-z0-9_]*)=.*/\1/p' >"$dir/env.txt"
+[ -d "${STUB_LOCK:-/nonexistent}" ] && cp "${STUB_LOCK}/owner" "$dir/lock-owner.txt"
+printf '%s' "$$" >"$dir/pid.txt"
+[ -f "$dir/ignore-term" ] && trap '' TERM
+[ -f "$dir/child" ] && { sleep 100 </dev/null >/dev/null 2>&1 & printf '%s' "$!" >"$dir/child.txt"; }
+[ -f "$dir/write" ] && printf 'changed\n' >"$cwd/$(cat "$dir/write")"
+if [ -d "$dir/rollouts" ]; then
+	mkdir -p "$CODEX_HOME/sessions/2026/10/24"
+	for rollout in "$dir"/rollouts/*.jsonl; do
+		[ -f "$rollout" ] || continue
+		cp "$rollout" "$CODEX_HOME/sessions/2026/10/24/"
+	done
+fi
+if [ -f "$dir/hooks" ]; then
+	root=$(cd "$(dirname "$0")/../../.." && pwd)
+	# hooks-noenv simulates hooks that do not inherit the wrapper marker
+	[ -f "$dir/hooks-noenv" ] && unset AI_LOG_CODEX_WRAPPER
+	thread=$(jq -r 'select(.type == "thread.started") | .thread_id' "$dir/events.jsonl" | head -n 1)
+	jq -n --arg s "$thread" --arg p "$prompt" '{session_id: $s, turn_id: "turn-1", prompt: $p, model: "gpt-test"}' |
+		"$root/bin/ai-log.sh" codex prompt
+	jq -n --arg s "$thread" --arg m "$(cat "$dir/answer.txt")" \
+		'{session_id: $s, turn_id: "turn-1", last_assistant_message: $m, model: "gpt-test"}' |
+		"$root/bin/ai-log.sh" codex answer
+fi
+cat "$dir/events.jsonl"
+[ -f "$dir/sleep" ] && sleep "$(cat "$dir/sleep")"
+[ -n "$out" ] && cp "$dir/answer.txt" "$out"
+exit "${STUB_CODEX_EXIT:-0}"

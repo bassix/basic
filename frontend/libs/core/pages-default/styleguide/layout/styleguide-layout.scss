@@ -1,0 +1,27 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  // from lg on the sidebar (16 rem, in `bx-styleguide-toc`) sits left of the content column; below lg the bar of the
+  // table of contents comes first and the content is the whole width
+  .layout {
+    @apply lg:flex lg:gap-10;
+  }
+
+  .content {
+    @apply flex min-w-0 flex-1 flex-col gap-10 pb-16;
+  }
+
+  .intro {
+    @apply flex flex-col gap-6 pt-8;
+
+    h1 {
+      @apply text-headline-1 text-heading;
+    }
+
+    .lead {
+      @apply text-headline-6 text-on-surface;
+    }
+  }
+}

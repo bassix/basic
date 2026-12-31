@@ -1,0 +1,57 @@
+# Production-ready defaults of the nginx service; development extras live in docker-compose.nginx.dev.yml.
+services:
+  nginx:
+    image: ${IMAGE_REPOSITORY:-basic}/nginx:${IMAGE_TAG:-dev}
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+      additional_contexts:
+        php-image: service:php
+        node-image: service:node
+      args:
+        NGINX_ADMIN_MODE: ${NGINX_ADMIN_MODE:-static}
+        NGINX_PUBLIC_MODE: ${NGINX_PUBLIC_MODE:-ssr}
+    container_name: ${APP_NAME:?required}_nginx
+    restart: unless-stopped
+    depends_on:
+      php:
+        condition: service_healthy
+      node:
+        condition: service_healthy
+    ports:
+      - ${NGINX_BIND:-127.0.0.1}:${NGINX_PORT:-10200}:8088
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NGINX_HTTP_REDIRECT: ${NGINX_HTTP_REDIRECT:-auto}
+      APP_PUBLIC_BASE_URL: ${APP_PUBLIC_BASE_URL:?required}
+      # Rendered into /tmp/edge-trust.inc by the image's template step (docker/nginx/edge-trust.inc.template): the only
+      # peer allowed to set the visitor's address. The root file system is read-only, so Compose inline configs cannot be used.
+      EDGE_CADDY_ADDR: ${EDGE_CADDY_ADDR:-172.30.250.2}
+      # frame-src of the nonce policy that nginx sends in the static public mode (docker/nginx/entrypoint-public-csp.sh)
+      CSP_FRAME_SRC: ${CSP_FRAME_SRC:-}
+    networks:
+      internal:
+      external:
+      edge:
+        ipv4_address: ${EDGE_NGINX_ADDR:-172.30.250.3}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/nginx-health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 576m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

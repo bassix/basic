@@ -1,0 +1,40 @@
+<ng-template #fields><ng-content /></ng-template>
+<ng-template #sort><ng-content select="[filter-sort]" /></ng-template>
+<div class="bar">
+  <div class="search"><ng-content select="[filter-search]" /></div>
+  <div class="tools">
+    <bx-button
+      class="opener"
+      variant="secondary"
+      icon="tune"
+      [expanded]="folds() && !phone() ? open() : undefined"
+      (click)="open.set(!open())"
+      >{{
+        (count() ? 'admin.list.filters.set' : 'admin.list.filters.title')
+          | transloco: { count: count() }
+      }}</bx-button
+    >
+    @if (!phone()) {
+      <ng-container [ngTemplateOutlet]="sort" />
+    }
+    <ng-content select="[filter-tools]" />
+  </div>
+</div>
+@if (phone()) {
+  <bx-dialog [heading]="'admin.list.filters.title' | transloco" [(open)]="open">
+    <div class="choices">
+      <ng-container [ngTemplateOutlet]="fields" />
+      <ng-container [ngTemplateOutlet]="sort" />
+    </div>
+    <div dialog-actions>
+      @if (count()) {
+        <bx-button variant="tertiary" (click)="cleared.emit()">{{
+          'admin.pages.area.reset' | transloco
+        }}</bx-button>
+      }
+      <bx-button (click)="open.set(false)">{{ 'admin.list.filters.show' | transloco }}</bx-button>
+    </div>
+  </bx-dialog>
+} @else {
+  <div class="fields" [class.unfolded]="open()"><ng-container [ngTemplateOutlet]="fields" /></div>
+}

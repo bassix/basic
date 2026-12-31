@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "blog-3",
+  "prompt": "two people sitting across a table in a friendly meeting with coffee cups and an open blank notebook with a pen: a German woman of Central European appearance in her thirties with styled light brown wavy hair and natural make-up facing the camera and smiling confidently, and a well-groomed man in his forties with short brown hair seen from the side, no writing visible, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 2142869883,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Das erste Projektgespräch",
+      "en": "The first project meeting",
+      "fr": "Le premier rendez-vous de projet",
+      "es": "La primera reunión del proyecto",
+      "it": "Il primo incontro di progetto",
+      "nl": "Het eerste projectgesprek",
+      "pl": "Pierwsze spotkanie projektowe"
+    },
+    "alt": {
+      "de": "Zwei Personen sitzen mit Kaffeetassen und einem offenen Notizbuch an einem Tisch.",
+      "en": "Two people sit at a table with coffee cups and an open notebook.",
+      "fr": "Deux personnes sont assises à une table avec des tasses de café et un carnet ouvert.",
+      "es": "Dos personas están sentadas a una mesa con tazas de café y un cuaderno abierto.",
+      "it": "Due persone sono sedute a un tavolo con tazze di caffè e un taccuino aperto.",
+      "nl": "Twee mensen zitten aan een tafel met kopjes koffie en een open notitieboek.",
+      "pl": "Dwie osoby siedzą przy stole z filiżankami kawy i otwartym notatnikiem."
+    },
+    "caption": {
+      "de": "Ein fiktives Erstgespräch über einen Webauftritt.",
+      "en": "A fictional first meeting about a website.",
+      "fr": "Un premier rendez-vous fictif autour d’un site web.",
+      "es": "Una primera reunión ficticia sobre un sitio web.",
+      "it": "Un primo incontro immaginario per parlare di un sito web.",
+      "nl": "Een fictief eerste gesprek over een website.",
+      "pl": "Fikcyjne pierwsze spotkanie poświęcone stronie internetowej."
+    }
+  }
+}

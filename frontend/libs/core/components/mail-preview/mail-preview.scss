@@ -1,0 +1,68 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  &[data-width='narrow'] {
+    @apply mx-auto w-full max-w-97.5;
+  }
+
+  &[data-width='wide'] {
+    @apply mx-auto w-full max-w-97.5 md:max-w-190;
+  }
+
+  &[data-layout='stack'] .previews,
+  &[data-width] .previews {
+    @apply grid-cols-1;
+  }
+
+  .inbox {
+    @apply mb-4 min-w-0;
+  }
+
+  .inbox-label {
+    @apply mb-2 text-label text-on-surface-variant;
+  }
+
+  // Documented ellipsis: the line shows how a mail client cuts subject and preview text in one inbox row, so it ends in an
+  // ellipsis on purpose (the full subject and preview text are shown complete in the previews below).
+  .inbox-line {
+    @apply truncate rounded-md border border-outline-variant bg-surface px-3 py-2 text-body-2;
+
+    strong {
+      @apply text-on-surface;
+    }
+
+    span {
+      @apply text-on-surface-variant;
+    }
+  }
+
+  .previews {
+    @apply grid min-w-0 gap-6 xl:grid-cols-2;
+
+    &:has(> :only-child) {
+      @apply grid-cols-1;
+    }
+  }
+
+  .preview-panel {
+    @apply flex min-w-0 flex-col gap-2;
+
+    h4 {
+      @apply text-label text-on-surface;
+    }
+  }
+
+  .plain-text {
+    @apply h-full min-w-0 overflow-x-auto rounded-md border border-outline-variant bg-surface-container-low p-4 font-mono text-body-2 break-words whitespace-pre-wrap text-on-surface;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  iframe {
+    @apply w-full rounded-md border border-outline-variant bg-surface-container-lowest;
+  }
+}

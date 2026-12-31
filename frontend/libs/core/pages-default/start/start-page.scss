@@ -1,0 +1,28 @@
+@reference "#basic.css";
+
+:host {
+  // the page passes the columns of the page frame on to its sections: each sits on the content edge, the banner spans
+  // the full width
+  @apply frame-full frame-subgrid;
+
+  > * {
+    @apply frame-content;
+  }
+
+  // the banner opens the page, space.unit x 6 below the header (R-21-40); the welcome section carries the gap below it
+  > .banner {
+    @apply mt-6 frame-full;
+  }
+
+  > .closing-band {
+    @apply frame-full;
+  }
+
+  bx-newsletter-section {
+    @apply mb-section-mobile md:mb-section-md lg:mb-section;
+  }
+
+  .statement-heading {
+    @apply block text-display-1-m wrap-anywhere md:text-display-1;
+  }
+}

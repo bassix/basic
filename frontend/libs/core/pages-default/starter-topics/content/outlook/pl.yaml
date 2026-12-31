@@ -1,0 +1,42 @@
+title: Co dalej
+description: 'Jakie obszary są planowane i z czego można korzystać już dziś.'
+sections:
+  - heading: Co jest już dziś
+    paragraphs:
+      - 'Z witryny, panelu administracyjnego i modułów można korzystać już teraz. Logowanie, uprawnienia, media, e-mail i wygląd istnieją tylko raz i służą wszystkim częściom. Na tej samej platformie mają się oprzeć także następne obszary. Sklep znalazłby tu na przykład dużą część tego, czego potrzebuje. Witryna sama wysyła już e-maile.'
+      - 'Planowane są sklep, portal klienta i oprogramowanie dla firm. Terminu jeszcze nie ma. Każda część pozostaje opcjonalna. Kto chce mieć tylko witrynę, także później będzie miał tylko witrynę.'
+      - 'Nowe części mają pojawić się jako moduły. Będą na tej samej liście co blog i dostaną własny przełącznik. W Państwa obecnej witrynie nic się nie zmieni, dopóki go Państwo nie użyją.'
+    picture:
+      alt: 'Po lewej stronie jest to, co istnieje dziś, czyli witryna, panel administracyjny i moduły. Po prawej stronie liniami przerywanymi zaznaczono sklep, portal klienta i oprogramowanie dla firm. Są planowane i do wyboru. Obie strony opierają się na wspólnej platformie z logowaniem, uprawnieniami, mediami, e-mailem i wyglądem.'
+      caption: 'Linie ciągłe pokazują to, co istnieje. Linie przerywane pokazują to, co jest planowane.'
+      labels:
+        today: Dziś
+        site: [Witryna, 'publiczna, do siedmiu języków']
+        admin: [Panel administracyjny, 'strony, media, konta']
+        modules: [Moduły, 'na przykład blog, kontakt, newsletter']
+        planned: 'Planowane, każda część do wyboru'
+        shop: [Sklep, 'katalog, koszyk, zamówienie']
+        portal: [Portal klienta, 'zamówienia, dokumenty, wiadomości']
+        business: [Oprogramowanie dla firm, codzienna praca zespołu]
+        platform: Wspólna platforma
+        signin: Logowanie
+        rights: Uprawnienia
+        media: Media
+        mail: E-mail
+        design: Wygląd
+  - heading: Sklep
+    planned: true
+    paragraphs:
+      - 'W sklepie klienci mają znaleźć produkty w katalogu i włożyć je do koszyka. Potem złożą zamówienie. Sklep jest przeznaczony dla projektów, które chcą sprzedawać przez witrynę. Jakie będą w nim formy płatności, jeszcze nie postanowiono.'
+      - 'Do tego czasu produkty przedstawia się na zwykłych stronach, z tekstem i obrazami. Kto chce coś kupić, pisze przez formularz kontaktowy. Przy małej liczbie zamówień często to wystarcza. Przy okazji widać też, o co ludzie najczęściej pytają przed zakupem.'
+  - heading: Portal klienta
+    planned: true
+    paragraphs:
+      - 'W portalu klienci mają znaleźć wszystko, co ich dotyczy, czyli zamówienia, dokumenty i wiadomości. Pytanie o dostawę będzie można zadać bezpośrednio przy zamówieniu.'
+      - 'Pierwsza część jest w budowie. Dzięki kontom klientów odwiedzający będą się logować i sami aktualizować swoje dane. To Państwo zdecydują, czy zarejestrować będzie się mógł każdy, czy tylko osoby zaproszone. Konto klienta nigdy nie otwiera panelu administracyjnego. Ten sam podział ma obowiązywać także w portalu. Do tego czasu klienci piszą do Państwa przez formularz kontaktowy.'
+  - heading: Oprogramowanie dla firm
+    planned: true
+    paragraphs:
+      - 'Za każdym zamówieniem stoi praca. Ktoś pakuje paczkę i wystawia fakturę, a koleżanka odpowiada na pytania. Takie zadania mają później znaleźć miejsce na tej samej platformie, z tymi samymi kontami i uprawnieniami.'
+      - 'Od czego się zacznie, jeszcze nie wiadomo. Na zapytania kontaktowe jest już wspólna lista. Zespół przydziela w niej każde zapytanie konkretnej osobie, odpowiada e-mailem i oznacza sprawę jako załatwioną. Notatki dla współpracowników pozostają wewnętrzne.'
+      - 'Jeśli chcą się Państwo przygotować, warto prześledzić jedno zwykłe zapytanie od nadejścia do zakończenia. Proszę zanotować, kto się nim zajmuje i w którym miejscu najdłużej czeka. Z taką listą łatwiej będzie później ocenić, czy któraś z planowanych części oszczędzi pracy. Być może na koniec wystarczy jaśniejsze zdanie w witrynie.'

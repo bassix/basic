@@ -1,0 +1,71 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .row {
+    @apply relative grid min-w-0 grid-cols-1 gap-3 p-4 text-body-2 text-on-surface md:flex md:items-start;
+  }
+
+  .symbol {
+    @apply absolute top-4 left-4 flex size-10 items-center justify-center rounded-md bg-surface-variant md:static md:shrink-0;
+  }
+
+  .about {
+    @apply flex min-w-0 flex-1 flex-col gap-1 pl-14 wrap-anywhere md:pl-0;
+  }
+
+  [role='heading'] {
+    @apply text-title;
+  }
+
+  dl,
+  .relations,
+  dl div,
+  .actions,
+  .controls {
+    @apply flex flex-wrap items-center gap-x-2 gap-y-1;
+  }
+
+  dl,
+  .relations {
+    @apply text-dense-label;
+  }
+
+  dl {
+    @apply mt-1 gap-x-5;
+  }
+
+  dt,
+  .relations span {
+    @apply text-on-surface-variant;
+  }
+
+  .controls {
+    @apply flex-row-reverse justify-between md:max-w-64 md:flex-col md:items-end;
+  }
+
+  &[id='m-customers'] .controls {
+    @apply xl:max-w-96;
+  }
+
+  .actions {
+    @apply md:justify-end;
+  }
+
+  .state {
+    @apply text-label;
+  }
+
+  a {
+    @apply inline-flex min-h-11 items-center gap-1 rounded-sm px-2 text-link underline focus-visible:outline-2 focus-visible:outline-focus-ring;
+  }
+
+  .relations a {
+    @apply min-w-11 justify-center md:min-h-6 md:border md:border-admin-line;
+  }
+
+  .settings-link {
+    @apply text-label text-primary no-underline;
+  }
+}

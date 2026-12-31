@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+    <entity name="App\Core\Blog\Domain\PostCategory" table="blog_post_category" read-only="true">
+        <indexes>
+            <index name="idx_blog_category" columns="term_id"/>
+        </indexes>
+        <id name="postId" type="string" column="post_id" length="36"/>
+        <id name="termId" type="string" column="term_id" length="36"/>
+    </entity>
+</doctrine-mapping>

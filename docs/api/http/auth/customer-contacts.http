@@ -1,0 +1,81 @@
+# The contact details of the signed-in person and of their customer (module `customer_account`). The module is not
+# available in the stock starter, so every path answers 404 before a session is read. Where it is on: at most 20 for a
+# customer; `of` is `person` or `customer`; every write names the `version` of the list and is 409 when it is stale.
+
+### [negative] GET own contact details stays hidden or absent
+GET {{base}}/api/customer/contacts
+Accept: application/json
+
+> {%
+    // No contact detail exists where the area is absent; the next requests name a placeholder.
+    client.global.set("customerContactId", "00000000-0000-7000-8000-000000000069");
+    client.test("[negative] GET own contact details stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] GET own contact details stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] GET own contact details stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST own contact detail stays hidden or absent
+POST {{base}}/api/customer/contacts
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1,"of":"person","kind":"phone","value":"+49 2133 1234"}
+
+> {%
+    client.test("[negative] POST own contact detail stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST own contact detail stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST own contact detail stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] PATCH own contact detail stays hidden or absent
+PATCH {{base}}/api/customer/contacts/{{customerContactId}}
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1,"label":"Desk"}
+
+> {%
+    client.test("[negative] PATCH own contact detail stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] PATCH own contact detail stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] PATCH own contact detail stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] DELETE own contact detail stays hidden or absent
+DELETE {{base}}/api/customer/contacts/{{customerContactId}}
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1}
+
+> {%
+    client.test("[negative] DELETE own contact detail stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] DELETE own contact detail stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] DELETE own contact detail stays hidden or absent");
+            throw error;
+        }
+    });
+%}

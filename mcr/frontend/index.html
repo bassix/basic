@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="dark light" name="color-scheme" />
+    <title>MCR · Cockpit &amp; Agent Workbench</title>
+    <script src="scripts/app.js" type="module"></script>
+    <link href="styles/index.css" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main"> Skip to content </a>
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard">
+        <span class="brand-mark">
+          m
+          <span> c </span>
+          r
+          <span class="brand-dot"> . </span>
+        </span>
+        <span> MAIN CONTROL ROOM </span>
+      </a>
+      <div class="workspace">
+        <span class="workspace-icon"> B </span>
+        <div>
+          <strong> basic </strong>
+          <small> Local development lab </small>
+        </div>
+        <span class="muted"> ⌄ </span>
+      </div>
+      <nav aria-label="Main navigation">
+        <div class="nav-group" role="group" aria-labelledby="nav-group-0">
+          <p class="nav-label" id="nav-group-0">OVERVIEW</p>
+          <button class="nav-item" data-view="dashboard">
+            <span aria-hidden="true"> ◔ </span>
+            Dashboard
+          </button>
+        </div>
+        <div class="nav-group" role="group" aria-labelledby="nav-group-1">
+          <p class="nav-label" id="nav-group-1">PLAN · WHAT, WHY</p>
+          <button class="nav-item" data-view="releases">
+            <span aria-hidden="true"> ▤ </span>
+            Releases &amp; roadmap
+          </button>
+          <button class="nav-item" data-view="backlog">
+            <span aria-hidden="true"> ☰ </span>
+            Backlog
+          </button>
+        </div>
+        <div class="nav-group" role="group" aria-labelledby="nav-group-2">
+          <p class="nav-label" id="nav-group-2">DELIVERY · DO, PROVE</p>
+          <button class="nav-item" data-view="focus">
+            <span aria-hidden="true"> ◫ </span>
+            Focus
+          </button>
+          <button class="nav-item" data-view="activity">
+            <span aria-hidden="true"> ◷ </span>
+            Activity
+          </button>
+          <button class="nav-item" data-view="evidence">
+            <span aria-hidden="true"> ▧ </span>
+            Evidence
+          </button>
+        </div>
+        <div class="nav-group" role="group" aria-labelledby="nav-group-3">
+          <p class="nav-label" id="nav-group-3">RESOURCES · COST, PLACE</p>
+          <button class="nav-item" data-view="tokens">
+            <span aria-hidden="true"> ◈ </span>
+            Tokens &amp; costs
+          </button>
+          <button class="nav-item" data-view="machine">
+            <span aria-hidden="true"> ▥ </span>
+            Machine
+          </button>
+          <button class="nav-item" data-view="services">
+            <span aria-hidden="true"> ⬡ </span>
+            Environments &amp; services
+          </button>
+        </div>
+        <div class="nav-group" role="group" aria-labelledby="nav-group-4">
+          <p class="nav-label" id="nav-group-4">WORKBENCH · DELEGATE, IMPROVE</p>
+          <button class="nav-item" data-view="guardrails">
+            <span aria-hidden="true"> ⊣ </span>
+            Guardrails
+          </button>
+          <button class="nav-item" data-view="workbench">
+            <span aria-hidden="true"> ⌘ </span>
+            Agent Workbench
+          </button>
+          <button class="nav-item" data-view="tasks">
+            <span aria-hidden="true"> ↳ </span>
+            Tasks &amp; revisions
+          </button>
+          <button class="nav-item" data-view="learning">
+            <span aria-hidden="true"> ◎ </span>
+            Learning loops
+          </button>
+        </div>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="lab-note">
+          <span class="status-dot mint"> </span>
+          <strong> Local control room </strong>
+          <p>
+            One overview.
+            <br />
+            Every status with evidence.
+          </p>
+        </div>
+        <div class="version">
+          INTERNAL
+          <span> v0.3 </span>
+        </div>
+      </div>
+    </aside>
+    <div class="shell">
+      <header class="topbar">
+        <div class="breadcrumb">
+          Workspace
+          <span> / </span>
+          <strong id="crumb"> Overview </strong>
+        </div>
+        <div class="top-actions">
+          <button aria-pressed="false" class="button theme-toggle" id="theme">
+            ◐
+            <span> Light theme </span>
+          </button>
+          <span class="demo-badge"> INTERNAL MCR · LIVE DATA </span>
+          <span class="local-label"> NO LOGIN </span>
+          <span class="avatar"> OP </span>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <p class="load-error" hidden="" id="load-error" role="alert"></p>
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">PROJECT CONTROL ROOM</p>
+            <h1 id="page-title">The project at a glance.</h1>
+            <p id="page-subtitle">Key figures and trends from Gitea and ai-log.</p>
+          </div>
+        </section>
+        <section class="freshness panel" aria-label="Data status">
+          <p class="freshness-summary" id="fresh-summary" role="status">Loading data …</p>
+          <details class="source-details" id="source-details" open>
+            <summary id="source-summary">Sources</summary>
+            <ul class="freshness-sources" id="fresh-sources" aria-label="Sources"></ul>
+          </details>
+          <button class="button" id="refresh-data" type="button">Refresh</button>
+        </section>
+        <div class="demo-note">Every view carries its classification: live data from the project sources or static description. Unknown values are shown as unknown, never as zero.</div>
+        <div id="cockpit-area"></div>
+        <div class="agent-workspace" id="workbench-area">
+        </div>
+        <div id="dialog-area"></div>
+        <footer class="footer">
+          <span>
+            <span class="status-dot"> </span>
+            Live data labeled per view · the workbench starts agents
+          </span>
+          <span>
+            MCR / MAIN CONTROL ROOM
+            <span class="muted"> · </span>
+            Concept 01
+          </span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

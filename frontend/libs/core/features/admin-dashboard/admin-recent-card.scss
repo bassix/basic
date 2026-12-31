@@ -1,0 +1,48 @@
+@use '../admin-layout/entry-links';
+@reference "#basic.css";
+
+:host {
+  @apply col-span-full grid min-w-0 3xl:col-span-2;
+
+  .lists {
+    @apply grid gap-x-6 gap-y-4 md:auto-cols-fr md:grid-flow-col 3xl:grid-flow-row;
+  }
+
+  .list {
+    @apply flex min-w-0 flex-col gap-1;
+  }
+
+  .list-label {
+    @apply text-label text-on-surface-variant;
+  }
+
+  .empty {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  @include entry-links.entry-links;
+
+  .name {
+    @apply min-w-0 truncate text-label text-on-surface;
+  }
+
+  .foot {
+    @apply text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+
+  .meta {
+    @apply text-dense-small text-on-surface-variant;
+
+    &:has(.topic) {
+      @apply flex min-w-0 gap-1;
+    }
+
+    .topic {
+      @apply min-w-0 truncate;
+    }
+
+    time {
+      @apply shrink-0 whitespace-nowrap;
+    }
+  }
+}

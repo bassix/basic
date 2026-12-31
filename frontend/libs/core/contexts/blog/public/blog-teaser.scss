@@ -1,0 +1,54 @@
+@reference "#basic.css";
+
+:host {
+  @apply block overflow-hidden;
+
+  picture {
+    @apply block;
+  }
+
+  // The cap of a stacked head picture arrives as inherited properties of bx-page-head (page-head.scss); without them
+  // the picture keeps its own ratio and crop. The fit is set by basics/_page-head.scss (a plain rule).
+  --teaser-ratio: var(--bx-head-media-ratio, 16 / 9);
+
+  img {
+    @apply block aspect-(--teaser-ratio) h-auto max-h-(--bx-head-media-max-height) w-full object-cover;
+
+    // `auto` alone discards the ratio supplied by the HTML dimensions until the bytes arrive.
+    // A second ratio reserves the natural box while retaining the loaded image's intrinsic ratio.
+    --teaser-natural-ratio: auto var(--bx-image-ratio);
+  }
+
+  .image-placeholder {
+    @apply flex aspect-16/9 items-center justify-center bg-surface-container-high text-on-surface-variant;
+  }
+
+  bx-icon {
+    @apply size-8;
+  }
+}
+
+// the 6/5 shape of the page picture (page frame option head.mediaRatio)
+:host([data-ratio='6/5']) {
+  --teaser-ratio: var(--bx-head-media-ratio, 6 / 5);
+
+  .image-placeholder {
+    @apply aspect-6/5;
+  }
+}
+
+// Deprecated inputs stackedHeight and besideBreakpoint, outside a head and as in 3.0.5: only stacked head pictures are
+// capped; each beside breakpoint restores the existing ratio. Inside a head the component sets neither attribute (the head's own cap applies), so these rules never match there.
+:host([data-stacked-height='compact']) {
+  &:not([data-beside-breakpoint]) img {
+    @apply aspect-(--teaser-natural-ratio) max-h-page-head-stacked object-contain;
+  }
+
+  &[data-beside-breakpoint='md'] img {
+    @apply max-md:aspect-(--teaser-natural-ratio) max-md:max-h-page-head-stacked max-md:object-contain;
+  }
+
+  &[data-beside-breakpoint='lg'] img {
+    @apply max-lg:aspect-(--teaser-natural-ratio) max-lg:max-h-page-head-stacked max-lg:object-contain;
+  }
+}

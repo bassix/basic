@@ -1,0 +1,110 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-4;
+
+  .content-actions {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  // a basis, not a minimum: a minimum of 12 rem is wider than a narrow column at 200 % text (issue 1801)
+  .grow {
+    @apply max-w-full min-w-0 basis-48 sm:basis-72;
+  }
+
+  // on a phone the button of the search stands before the button of the filters
+  .submit {
+    @apply max-md:order-first;
+  }
+
+  .type-choices {
+    @apply flex flex-col gap-6;
+  }
+
+  .menu-action {
+    @apply min-h-10 rounded-sm px-3 py-2 text-start text-label;
+
+    &:hover,
+    &:focus-visible {
+      @apply bg-surface-variant outline-2 outline-focus-ring;
+    }
+  }
+
+  .not-placed {
+    @apply flex min-h-10 items-center;
+  }
+
+  .chips {
+    @apply m-0 flex min-w-0 list-none flex-wrap gap-2 p-0;
+  }
+
+  .live {
+    @apply min-h-5 text-body-2 text-on-surface-variant;
+  }
+
+  .table-wrap {
+    @apply min-w-0;
+  }
+
+  .title {
+    @apply block min-w-0 break-words text-title text-primary underline underline-offset-4;
+
+    &:focus-visible {
+      @apply rounded-sm outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .quick {
+    @apply mt-1 flex flex-wrap gap-x-3 gap-y-1 text-body-2;
+  }
+
+  .quick-link {
+    @apply text-primary underline underline-offset-4;
+
+    &:focus-visible {
+      @apply rounded-sm outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .publication-status {
+    @apply flex flex-col items-start gap-2;
+  }
+
+  .languages {
+    @apply gap-1;
+  }
+
+  .chip-button {
+    @apply inline-flex cursor-pointer rounded-full;
+
+    bx-chip {
+      @apply pointer-events-none;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .period {
+    @apply m-0 mt-2 min-w-0 basis-full break-words text-body-2 text-on-surface-variant;
+  }
+
+  .place {
+    @apply m-0 break-words text-body-2;
+
+    &.none {
+      @apply italic text-on-surface-variant;
+    }
+  }
+
+  .hint {
+    @apply m-0 mt-1 text-body-2 text-on-surface-variant;
+  }
+
+  @media not (min-width: 64rem) {
+    .publication-status {
+      @apply flex-row flex-wrap items-center gap-2;
+    }
+  }
+}

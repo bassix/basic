@@ -1,0 +1,7 @@
+<bx-customer-auth-page [heading]="staff ? 'account.closed.staffTitle' : 'account.closed.title'">
+  <p>{{ (staff ? 'account.closed.staffText' : 'account.closed.text') | transloco }}</p>
+  <a bx-action-bar-link variant="secondary" [href]="policy.path('contact')">{{
+    'account.closed.contact' | transloco
+  }}</a>
+  <a links [href]="'/' + policy.locale()">{{ 'account.closed.home' | transloco }}</a>
+</bx-customer-auth-page>

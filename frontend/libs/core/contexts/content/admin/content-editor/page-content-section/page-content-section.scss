@@ -1,0 +1,62 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  section {
+    @apply flex min-w-0 flex-col gap-4 rounded-md border border-outline-variant bg-surface p-4;
+  }
+
+  section:has(> .body) {
+    @apply max-sm:p-2;
+  }
+
+  header {
+    @apply flex min-w-0 flex-col gap-4 md:flex-row md:items-start md:justify-between;
+  }
+
+  .title {
+    @apply min-w-0 flex-1;
+  }
+
+  h3 {
+    @apply text-title text-heading wrap-anywhere;
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant wrap-anywhere;
+  }
+
+  .badges {
+    @apply my-2 flex min-w-0 flex-wrap items-center gap-2;
+  }
+
+  .controls {
+    @apply flex shrink-0 flex-wrap items-center gap-2 max-sm:min-w-0 max-sm:max-w-full;
+  }
+
+  .move-up {
+    @apply -rotate-90;
+  }
+
+  .move-down {
+    @apply rotate-90;
+  }
+
+  .body {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .conflict:focus-visible,
+  h3:focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
+
+  bx-alert p {
+    @apply text-body-2 wrap-anywhere;
+  }
+
+  button[role='menuitem'].danger {
+    @apply text-error;
+  }
+}

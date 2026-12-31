@@ -1,0 +1,8 @@
+@if (route(); as target) {
+  <a class="link" [routerLink]="target">{{ text() }}</a>
+} @else {
+  <a class="link" target="_blank" rel="noopener" [href]="href()">
+    {{ text() }}
+    <span class="sr-only">{{ 'link.external' | transloco }}</span>
+  </a>
+}

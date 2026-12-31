@@ -1,0 +1,213 @@
+@reference "#basic.css";
+
+:host {
+  @apply block border-t border-outline-variant bg-surface-container-low text-body-2 text-on-surface print:hidden;
+
+  // one landmark: the columns and, with the dark bar, the bar band below them (issue 1373)
+  .main {
+    @apply @container/public-footer flex flex-col gap-10 py-footer-mobile md:py-footer;
+  }
+
+  // the footer navigation is one row above the columns: its links start on the edge of the column headings
+  bx-navigation {
+    @apply -ms-3 w-auto;
+  }
+
+  .legal-column {
+    @apply min-w-0 md:col-span-2 xl:col-span-5;
+  }
+
+  // the column headings: one style for operator, contact and legal
+  h2 {
+    @apply mb-4 min-w-0 type-mark-title wrap-anywhere text-heading;
+  }
+
+  .legal-links {
+    @apply flex flex-col gap-1;
+  }
+
+  .legal-link {
+    @apply inline-flex min-h-10 min-w-0 max-w-full items-center rounded-sm text-body-2 wrap-anywhere text-on-surface-variant underline-offset-4;
+
+    &:hover {
+      @apply text-link underline;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    &[aria-current='page'] {
+      @apply text-link underline;
+    }
+  }
+
+  // a footer column order (issue 1252): the projected columns take part in the equal-width row of the operator block
+  bx-operator-block[data-count] .legal-column {
+    @apply md:col-span-1;
+  }
+
+  .base {
+    @apply flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-outline-variant pt-6;
+  }
+
+  .credits,
+  .settings {
+    @apply flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2;
+  }
+
+  .brand-row {
+    @apply flex min-w-0 flex-col items-start gap-4 md:flex-row md:items-center md:gap-8;
+
+    &:not(:has(bx-logo, bx-language-switch), .claim-end) {
+      @apply block;
+    }
+
+    &.claim-end .claim {
+      @apply md:ms-auto md:text-end;
+    }
+
+    bx-logo {
+      @apply shrink-0;
+    }
+  }
+
+  .claim {
+    @apply w-full min-w-0 flex-1 break-words text-body-1 text-on-surface md:w-auto;
+  }
+
+  .brand-row bx-language-switch {
+    @apply min-w-0 max-w-full;
+  }
+
+  .brand-row.with-languages {
+    @apply md:flex-wrap;
+
+    .claim {
+      @apply md:flex-auto;
+    }
+  }
+
+  .copyright,
+  .bottom {
+    @apply min-w-0 text-body-2 wrap-break-word;
+  }
+}
+
+@container (width < 48rem) {
+  :host .legal-column {
+    @apply col-span-1;
+  }
+}
+
+// the dark bottom bar (issue 1252): a full-width inverse band at the end of the footer landmark, outside the page frame
+:host([data-bar='dark']),
+:host([data-bar='band-dark']) {
+  .bar-band {
+    @apply bg-inverse-surface text-inverse-on-surface;
+
+    .base {
+      @apply border-t-0 py-6;
+    }
+  }
+}
+
+:host([data-bar='band-dark']) .bar-band {
+  @apply bg-band-dark text-on-band-dark;
+}
+
+:host(.compact) {
+  .main {
+    @apply gap-8;
+  }
+
+  h2 {
+    @apply mb-3;
+  }
+
+  .legal-links {
+    @apply gap-0 pointer-coarse:gap-1;
+  }
+
+  .legal-link {
+    @apply min-h-8 pointer-coarse:min-h-10;
+  }
+
+  .base {
+    @apply pt-4;
+  }
+
+  .bar-band .base {
+    @apply py-3;
+  }
+}
+
+:host([data-footer-surface='surface']) {
+  @apply bg-surface;
+}
+
+:host([data-footer-surface='band-dark']) {
+  @apply bg-band-dark;
+}
+
+:host(.compact-bar) {
+  .base,
+  .bar-band .base {
+    @apply gap-y-2 py-3;
+  }
+}
+
+// footer linkStyle muted: smaller column headings (the contact links follow in the operator block)
+:host([data-link-style='muted']) h2 {
+  @apply type-mark-muted;
+}
+
+// brand in the row (brand: 'row', with columns: 'row'): the logo, the columns and the claim share one row from a footer width
+// of 72rem. A container query cannot read a custom property, so the threshold is a literal like its siblings 40rem and 56rem
+// in operator-block.scss. Narrower, the wrapper stays a column, exactly the layout of brand: 'above'.
+.brand-grid {
+  @apply flex min-w-0 flex-col gap-10;
+}
+
+.columns-region {
+  @apply flex min-w-0 flex-col gap-10;
+}
+
+@container (width >= 72rem) {
+  .brand-grid {
+    // the logo row is as tall as the logo; the language switch under it takes the rest beside the columns
+    --footer-brand-rows: auto 1fr;
+
+    @apply grid grid-cols-(--footer-brand-cols) grid-rows-(--footer-brand-rows) items-start justify-between gap-x-10 gap-y-4;
+
+    .brand-row {
+      @apply contents;
+    }
+
+    bx-logo {
+      @apply col-start-1 row-start-1;
+    }
+
+    bx-language-switch.brand-languages {
+      @apply col-start-1;
+    }
+
+    .claim {
+      @apply col-start-(--footer-brand-claim) row-span-2 row-start-1 ms-0 w-auto;
+    }
+
+    .columns-region {
+      @apply col-start-(--footer-brand-region) row-span-2 row-start-1;
+    }
+  }
+}
+
+:host(.compact) .columns-region {
+  @apply gap-8;
+}
+
+@container (width < 72rem) {
+  :host(.compact) .brand-grid {
+    @apply gap-8;
+  }
+}

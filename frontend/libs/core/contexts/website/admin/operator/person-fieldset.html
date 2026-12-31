@@ -1,0 +1,33 @@
+<fieldset class="person">
+  <legend class="legend">{{ legend() }}</legend>
+  @if (owner() !== undefined) {
+    <bx-checkbox
+      [checked]="sameAs()"
+      [disabled]="person().sameAsOwner().readonly()"
+      (checkedChange)="setSameAs($event)"
+      >{{ 'admin.operator.sameAsOwner' | transloco }}</bx-checkbox
+    >
+  }
+  <div class="fields">
+    @for (key of details; track key) {
+      @if (sameAs()) {
+        <bx-form-field [label]="'admin.operator.person.' + key | transloco">
+          <bx-input [value]="ownerValue(key)" [disabled]="true" />
+        </bx-form-field>
+      } @else {
+        @let state = person()[key];
+        <bx-form-field
+          [label]="'admin.operator.person.' + key | transloco"
+          [required]="state().required()"
+          [error]="error(state())"
+        >
+          <bx-input
+            [formField]="state"
+            [type]="key === 'email' ? 'email' : key === 'phone' ? 'tel' : 'text'"
+          />
+        </bx-form-field>
+      }
+    }
+  </div>
+  <ng-content />
+</fieldset>

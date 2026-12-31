@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "bash -c 'exec \"$(git rev-parse --show-toplevel)/bin/ai-log.sh\" codex prompt'" }] },
+      { "hooks": [{ "type": "command", "command": "bash -c 'w=\"$(git rev-parse --show-toplevel 2>/dev/null)/bin/graphify.sh\"; [ -x \"$w\" ] || exit 0; \"$w\" ensure --quiet --hook || exit 1'" }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "bash -c 'exec \"$(git rev-parse --show-toplevel)/bin/ai-log.sh\" codex answer'" }] }
+    ],
+    "SubagentStop": [
+      { "hooks": [{ "type": "command", "command": "bash -c 'exec \"$(git rev-parse --show-toplevel)/bin/ai-log.sh\" codex subagent-answer'" }] }
+    ]
+  }
+}

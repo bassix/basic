@@ -1,0 +1,38 @@
+{#
+  German texts of the no-JS contact pages (R-31-11): the same wording as frontend/libs/core/i18n/de/core.json. A key that is
+  missing here fails the render in tests (strict variables), so every page is covered in every language.
+#}
+{% macro t(key, args = {}) %}
+{%-
+  set texts = {
+      'title': 'Kontakt',
+      'check': 'Bitte prüfen Sie die markierten Felder und senden Sie Ihre Nachricht erneut.',
+      'expired.title': 'Das Formular ist abgelaufen.',
+      'expired.text': 'Ihre Eingaben sind erhalten; bitte senden Sie Ihre Nachricht erneut.',
+      'limited.title': 'Zu viele Anfragen',
+      'limited.text': 'Bitte warten Sie etwa {{minutes}} Minuten und senden Sie Ihre Nachricht dann erneut.',
+      'forbidden.title': 'Das Formular konnte nicht angenommen werden',
+      'forbidden.text': 'Die Anfrage kam nicht von der Kontaktseite dieser Website. Bitte öffnen Sie das Kontaktformular und senden Sie Ihre Nachricht erneut.',
+      'unsupported.title': 'Die Anfrage konnte nicht verarbeitet werden',
+      'unsupported.text': 'Bitte öffnen Sie das Kontaktformular und senden Sie Ihre Nachricht erneut.',
+      'failed.title': 'Die Nachricht konnte nicht gesendet werden',
+      'failed.text': 'Die Zustellung konnte nicht bestätigt werden. Bitte versuchen Sie es gleich noch einmal.',
+      'back': 'Zurück zum Kontaktformular',
+      'form.name': 'Name',
+      'form.email': 'E-Mail-Adresse',
+      'form.subject': 'Betreff (optional)',
+      'form.message': 'Nachricht',
+      'form.consent': 'Ich habe die Datenschutzhinweise zur Kenntnis genommen.',
+      'form.privacyNotice': 'Ihre Angaben werden verwendet, um Ihre Anfrage zu beantworten. Einzelheiten:',
+      'form.privacy': 'Datenschutzerklärung',
+      'form.submit': 'Nachricht senden',
+      'error.required': 'Bitte füllen Sie dieses Feld aus.',
+      'error.too_short': 'Bitte geben Sie mindestens {{min}} Zeichen ein.',
+      'error.too_long': 'Bitte verwenden Sie höchstens {{max}} Zeichen.',
+      'error.invalid': 'Bitte prüfen Sie dieses Feld.',
+      'error.email': 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+      'error.consent': 'Bitte bestätigen Sie die Datenschutzhinweise vor dem Senden.',
+  }
+-%}
+{{- texts[key]|replace(args) -}}
+{% endmacro %}

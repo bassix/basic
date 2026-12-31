@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Il Suo indirizzo e-mail è stato modificato – {{ branding.siteName }}{% endblock %}
+{% block content %}L’indirizzo di accesso del Suo account su {{ branding.siteName }} è stato modificato il {{ fields.date }}. Questo indirizzo non può più essere utilizzato per accedere.
+
+{% if fields.customerOnly|default('') == '1' %}Se non ha effettuato Lei questa operazione, contatti subito {{ branding.siteName }}.{% else %}Se non ha effettuato Lei questa operazione, contatti subito un amministratore di {{ branding.siteName }}.{% endif %}
+{% endblock %}

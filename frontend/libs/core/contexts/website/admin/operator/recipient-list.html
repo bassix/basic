@@ -1,0 +1,29 @@
+<fieldset class="list">
+  <legend class="legend">{{ label() }}</legend>
+  @for (row of list(); track $index; let index = $index; let count = $count) {
+    <div class="row">
+      <bx-form-field
+        class="field"
+        [label]="'admin.operator.recipient' | transloco: { number: index + 1 }"
+        [required]="row().required()"
+        [error]="error(index)"
+      >
+        <bx-input type="email" [formField]="row" />
+      </bx-form-field>
+      @if (!locked()) {
+        <bx-icon-button
+          class="remove"
+          icon="delete"
+          [label]="'admin.operator.removeRecipient' | transloco: { number: index + 1 }"
+          [disabled]="count === 1"
+          (click)="remove(index)"
+        />
+      }
+    </div>
+  }
+  @if (!locked()) {
+    <bx-button class="add" variant="secondary" icon="add" (click)="add()">{{
+      'admin.operator.addRecipient' | transloco
+    }}</bx-button>
+  }
+</fieldset>

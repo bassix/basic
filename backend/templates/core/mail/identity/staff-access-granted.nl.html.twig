@@ -1,0 +1,15 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Een beheerder heeft uw account bij {{ branding.siteName }} toegang tot het beheer gegeven.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Beheer openen'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Log opnieuw in op uw apparaten. Als u dit niet verwachtte, neemt u meteen contact op met
+    {{ branding.siteName }}.
+  {%- endblock -%}
+  {%- endembed %}
+{% endblock %}

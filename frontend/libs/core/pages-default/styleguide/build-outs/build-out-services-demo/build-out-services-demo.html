@@ -1,0 +1,37 @@
+<bx-action-bar>
+  <bx-list-filters [count]="activeFilters().length" (cleared)="clear('')">
+    <bx-form-field [label]="'styleguide.buildOuts.services.filter.area' | transloco"
+      ><bx-select [options]="areas()" [(value)]="area"
+    /></bx-form-field>
+    <bx-form-field [label]="'styleguide.buildOuts.services.filter.status' | transloco"
+      ><bx-select [options]="statuses()" [(value)]="status"
+    /></bx-form-field>
+  </bx-list-filters>
+  @if (services.hasValue()) {
+    <p bar-status role="status">{{ count() }}</p>
+  }
+</bx-action-bar>
+<bx-active-filters [filters]="activeFilters()" (removed)="clear($event)" (cleared)="clear('')" />
+@if (services.isLoading()) {
+  <div role="status"><bx-skeleton [lines]="6" /></div>
+} @else if (services.error()) {
+  <bx-error-state [problem]="problem()" [level]="3"
+    ><bx-button actions variant="secondary" (click)="services.reload()">{{
+      'styleguide.buildOuts.services.retry' | transloco
+    }}</bx-button></bx-error-state
+  >
+} @else if (rows().length === 0) {
+  <bx-empty-state
+    icon="view_list"
+    [heading]="'styleguide.buildOuts.services.empty' | transloco"
+    [level]="3"
+  />
+} @else {
+  <bx-table
+    [caption]="'styleguide.buildOuts.module.name' | transloco"
+    [columns]="columns()"
+    [rows]="rows()"
+    [cards]="true"
+    [wrap]="true"
+  />
+}

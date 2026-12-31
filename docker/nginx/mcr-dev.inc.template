@@ -1,0 +1,55 @@
+# Development only: the original MCR frontend and API share the existing Node service.
+location = /mcr {
+    include /etc/nginx/conf.d/security-headers.inc;
+    absolute_redirect off;
+    return 301 /mcr/;
+}
+
+location /mcr/api/ {
+    include /etc/nginx/conf.d/security-headers.inc;
+    # Node owns the exact configured Host allowlist. Forward the page hostname
+    # with the backend port, preserving that boundary for loopback and trusted LAN.
+    # Translate only the exact page origin; every other mutation origin stays empty and fails Node's check.
+    set $mcr_proxy_host $http_host;
+    if ($http_host ~ "^(.+):[0-9]+$") {
+        set $mcr_proxy_host $1;
+    }
+    set $mcr_origin "";
+    set $mcr_expected_origin "$forwarded_proto://$http_host";
+    if ($http_origin = $mcr_expected_origin) {
+        set $mcr_origin "http://$host:${EDGE_MCR_PORT}";
+    }
+    proxy_pass http://${EDGE_MCR_UPSTREAM}/api/;
+    proxy_http_version 1.1;
+    proxy_set_header Host "$mcr_proxy_host:${EDGE_MCR_PORT}";
+    proxy_set_header Origin $mcr_origin;
+    proxy_set_header X-Request-Id $request_id;
+    proxy_set_header X-Forwarded-For $client_addr;
+    proxy_set_header X-Forwarded-Proto $forwarded_proto;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Port $forwarded_port;
+    proxy_set_header X-Forwarded-Prefix "";
+    proxy_set_header Forwarded "";
+}
+
+location /mcr/ {
+    include /etc/nginx/conf.d/security-headers.inc;
+    set $mcr_proxy_host $http_host;
+    if ($http_host ~ "^(.+):[0-9]+$") {
+        set $mcr_proxy_host $1;
+    }
+    # Native ES modules fan out many static requests concurrently over HTTP/2. This location-level dev zone replaces
+    # the server's per_ip 20 only for MCR assets; per_ip_dev is isolated from the API's inherited per_ip budget.
+    limit_conn per_ip_dev 1000;
+    # The trailing slash strips /mcr/ before the backend's static-file jail.
+    proxy_pass http://${EDGE_MCR_UPSTREAM}/;
+    proxy_http_version 1.1;
+    proxy_set_header Host "$mcr_proxy_host:${EDGE_MCR_PORT}";
+    proxy_set_header X-Request-Id $request_id;
+    proxy_set_header X-Forwarded-For $client_addr;
+    proxy_set_header X-Forwarded-Proto $forwarded_proto;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Port $forwarded_port;
+    proxy_set_header X-Forwarded-Prefix "";
+    proxy_set_header Forwarded "";
+}

@@ -1,0 +1,51 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  details {
+    @apply rounded-md border border-outline-variant;
+  }
+
+  summary {
+    @apply flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-md px-4 py-2 text-title text-on-surface;
+
+    &::-webkit-details-marker {
+      @apply hidden;
+    }
+
+    &:hover {
+      @apply bg-surface-variant text-on-surface-variant;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  // a long heading without spaces breaks, the icon keeps its place
+  summary span {
+    @apply min-w-0 wrap-anywhere;
+  }
+
+  bx-icon {
+    @apply shrink-0 transition-transform duration-150 ease-standard motion-reduce:transition-none;
+  }
+
+  details[open] bx-icon {
+    @apply rotate-180;
+  }
+
+  .panel {
+    @apply px-4 pb-4 text-body-1 text-on-surface;
+  }
+}
+
+// states for the style guide, the same look as the real ones
+:host([data-state='hover']) summary {
+  @apply bg-surface-variant text-on-surface-variant;
+}
+
+:host([data-state='focus']) summary {
+  @apply outline-2 outline-offset-2 outline-focus-ring;
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "type": "textImage",
+    "shared": {
+      "media": "{{media:news-7}}",
+      "variant": "right"
+    },
+    "translations": {
+      "de": {
+        "body": "## Design, das sich anpasst\n\nEine Website muss heute auf jedem Endgerät funktionieren. Wir setzen auf einen konsequenten Responsive-Ansatz. Das bedeutet nicht nur, dass Inhalte auf einem Smartphone schrumpfen, sondern dass sich das Layout intelligent an die jeweilige Bildschirmgröße anpasst. Wir stellen sicher, dass Ihre Inhalte auf allen Geräten – vom kleinen Smartphone bis zum großen Desktop-Monitor – optimal lesbar und intuitiv bedienbar sind. Wir testen die Darstellung auf verschiedenen Browsern und Gerätetypen, um sicherzustellen, dass die Navigation jederzeit klar bleibt. Dies verhindert Frustrationen bei den Nutzern und sorgt für eine professionelle Wirkung Ihrer Marke.",
+        "alt": "Sechs Kolleginnen und Kollegen sitzen an einem Tisch mit bunten Notizzetteln und Karten."
+      },
+      "en": {
+        "body": "## Responsive Design for Every Screen\n\nA website should look as good on a smartphone as it does on a 27-inch monitor. We don't just \"shrink\" your desktop site; we build fluid layouts that adapt to different screen sizes, orientations, and connection speeds. Our approach ensures that your content remains legible and your navigation stays intuitive, regardless of how your customers choose to browse. We focus on mobile-first principles to ensure that the core functionality of your site is never compromised on smaller screens.",
+        "alt": "Six colleagues sit at a table covered with colourful sticky notes and cards."
+      },
+      "pl": {
+        "body": "## Projekt na każdy ekran\n\nStrona powinna działać równie dobrze na telefonie, tablecie i komputerze. Projektujemy elastyczne układy, które dopasowują treść i nawigację do ekranu. Zaczynamy od urządzeń mobilnych, dbając o czytelność i prostą obsługę.",
+        "alt": "Sześć osób z zespołu siedzi przy stole pokrytym kolorowymi karteczkami samoprzylepnymi i kartami."
+      },
+      "fr": {
+        "body": "## Une expérience fluide sur tous les écrans\nLe web est aujourd’hui omniprésent. Votre site doit fonctionner parfaitement, que votre client le consulte sur un smartphone, une tablette ou un ordinateur de bureau. Notre approche \"mobile-first\" garantit que la navigation reste fluide et intuitive, peu importe la taille de l’écran. Nous ne nous contentons pas de réduire la taille des éléments ; nous repensons l’expérience utilisateur pour chaque support afin de préserver une ergonomie impeccable.",
+        "alt": "Six collègues sont assis à une table couverte de notes adhésives colorées et de fiches."
+      },
+      "es": {
+        "body": "## Diseño para cada pantalla\n\nUn sitio debe funcionar igual de bien en un teléfono, una tableta y un ordenador. Creamos estructuras fluidas que adaptan contenido y navegación a cada pantalla. Empezamos por el móvil y cuidamos la legibilidad.",
+        "alt": "Seis compañeros están sentados a una mesa cubierta de notas adhesivas de colores y tarjetas."
+      },
+      "nl": {
+        "body": "## Ontwerp voor elk scherm\n\nEen website moet op een telefoon, tablet en computer even goed werken. We maken vloeiende indelingen die inhoud en navigatie aan het scherm aanpassen. We beginnen bij mobiel en letten op leesbaarheid.",
+        "alt": "Zes collega’s zitten aan een tafel vol kleurrijke plakbriefjes en kaarten."
+      },
+      "it": {
+        "body": "## Design per ogni schermo\n\nUn sito deve funzionare bene su telefono, tablet e computer. Creiamo strutture fluide che adattano contenuti e navigazione allo schermo. Partiamo dai dispositivi mobili e curiamo la leggibilità.",
+        "alt": "Sei colleghi sono seduti a un tavolo coperto di foglietti adesivi colorati e cartoncini."
+      }
+    }
+  },
+  {
+    "type": "text",
+    "translations": {
+      "de": {
+        "body": "## Barrierefrei für jeden Nutzer\n\nEin gutes Design ist inklusiv. Wir entwickeln Websites, die für Menschen mit und ohne Behinderungen zugänglich sind. Dies umfasst klare Kontraste, eine logische Navigationsstruktur und die vollständige Unterstützung für Screenreader. Barrierefreiheit ist für uns kein optionales Extra, sondern ein Standard, der Ihre Reichweite erhöht und die Nutzererfahrung für alle verbessert. Wir arbeiten mit den WCAG-Richtlinien, um sicherzustellen, dass Ihre Inhalte für alle zugänglich sind, unabhängig von körperlichen Einschränkungen. Dies verbessert die allgemeine Usability und erreicht ein breiteres Publikum.\n\n## Skalierbare Design-Systeme\n\nFür wachsende Projekte entwickeln wir Design-Systeme statt isolierter Seiten. Wir definieren wiederverwendbare Komponenten wie Buttons, Eingabefelder und Typografie-Regeln, die konsistent über Ihre gesamte Plattform funktionieren. Dies spart nicht nur Zeit bei der technischen Umsetzung, sondern sorgt auch für ein einheitliches Erscheinungsbild, egal wie groß Ihr Projekt über die Zeit wird. Durch die Verwendung von Design-Tokens und Komponenten-Bibliotheken stellen wir sicher, dass neue Features schnell und ohne Design-Abweichungen integriert werden können.\n\n## Zeitrahmen und Ablauf\n\nWir glauben an klare Kommunikation und realistische Zeitpläne. Ein typisches Webdesign-Projekt bei uns dauert je nach Umfang und Komplexität zwischen 4 und 8 Wochen. Dieser Zeitraum umfasst die initiale Konzeption, das UI-Design sowie die Erstellung der Design-Files für die Entwicklung. Wir arbeiten mit klaren Meilensteinen, von der ersten Skizze bis zum fertigen Design-Prototyp. So behalten Sie jederzeit den Überblick über den Fortschritt und wissen genau, wann die Übergabe an die Entwicklung stattfindet.\n\nSchreiben Sie uns gerne für ein unverbindliches Gespräch über unser [Kontaktformular](/de/kontakt)."
+      },
+      "en": {
+        "body": "## Inclusive Accessibility\n\nWeb design should be for everyone. We prioritize accessibility (a11y) from the initial wireframe stage, not as an afterthought. This means ensuring high color contrast, full keyboard navigability, and screen-reader compatibility. By making your site accessible, you don't just comply with standards—you reach a wider audience and provide a better, more inclusive experience for all users, including those with visual, motor, or cognitive impairments. This inclusive approach not only improves user experience but also helps with SEO and ensures your brand remains reachable to everyone.\n\n## Scalable Design Systems\n\nFor growing brands, consistency is the foundation of trust. We help you build design systems—a structured library of reusable components, typography styles, and UI elements. This approach ensures that every new page or feature feels like part of the same family. It allows your team to scale your digital presence efficiently without losing the unique character of your brand. This reduces technical debt and ensures that any future updates can be implemented without breaking the existing visual harmony.\n\n## Project Timeline\n\nHow long does it take to build a professional site? While every project is unique, a typical custom web design project takes between 4 and 12 weeks. This timeline allows for a thorough discovery phase, detailed wireframing, polished visual design, and rigorous testing. We believe in getting the details right the first time to ensure a smooth launch.\n\nReady to start your project? Contact us through our [contact form](/en/contact)."
+      },
+      "pl": {
+        "body": "## Dostępność od początku\n\nUwzględniamy kontrast, obsługę klawiaturą i logiczną strukturę dla czytników ekranu. Dostępność jest częścią projektu od pierwszych szkiców.\n\n## Systemy projektowe\n\nTworzymy biblioteki spójnych komponentów, typografii i zasad. Kolejne strony zachowują charakter marki, a rozwój i utrzymanie są łatwiejsze.\n\n## Etapy projektu\n\nUzgadniamy zakres i realistyczny harmonogram. Badania, szkice, projekt wizualny i testy prowadzą do gotowego rozwiązania. Porozmawiajmy o Państwa stronie przez nasz [formularz kontaktowy](/pl/kontakt)."
+      },
+      "fr": {
+        "body": "## L’accessibilité au cœur de la conception\nUn beau design ne sert à rien s’il n’est pas accessible à tous. Nous concevons des interfaces inclusives qui respectent les standards d’accessibilité numérique. Cela signifie des contrastes de couleurs optimaux, une navigation clavier fluide et une structure de contenu claire pour les lecteurs d’écran. Créer pour tous, c’est non seulement une question d’éthique, mais aussi une opportunité d’élargir votre audience en rendant votre contenu disponible pour chacun.\n\n## Des systèmes de design pour une croissance durable\nPour les projets ambitieux, nous développons des systèmes de design (Design Systems). Plutôt que de créer des pages isolées, nous bâtissons une bibliothèque de composants réutilisables et cohérents. Cette méthode permet une maintenance simplifiée, une identité visuelle forte et une rapidité d’exécution remarquable pour vos futures mises à jour. C’est la méthode idéale pour garantir la scalabilité de votre produit numérique.\n\n## Délais et étapes de projet\nLa durée d’un projet varie selon sa complexité, mais un design web complet prend généralement entre 4 et 8 semaines. Notre processus se divise en trois phases clés : la recherche stratégique, la conception visuelle (UI/UX) et la préparation technique pour le développement. Nous privilégions la transparence et une communication régulière pour garantir que le résultat final correspond parfaitement à vos objectifs commerciaux.\n\nEnvie d’en savoir plus ? Contactez-nous directement via notre [formulaire de contact](/fr/contact)."
+      },
+      "es": {
+        "body": "## Accesibilidad desde el inicio\n\nConsideramos el contraste, la navegación con teclado y una estructura clara para lectores de pantalla. La accesibilidad forma parte del proyecto desde los primeros bocetos.\n\n## Sistemas de diseño\n\nConstruimos bibliotecas coherentes de componentes, tipografía y reglas. Las nuevas páginas conservan la identidad de la marca y son más fáciles de mantener.\n\n## Etapas del proyecto\n\nAcordamos el alcance y un calendario realista. Investigación, bocetos, diseño visual y pruebas conducen al resultado final. Hablemos de su sitio a través de nuestro [formulario de contacto](/es/contacto)."
+      },
+      "nl": {
+        "body": "## Toegankelijk vanaf het begin\n\nWe houden rekening met contrast, toetsenbordbediening en een duidelijke structuur voor schermlezers. Toegankelijkheid is vanaf de eerste schets onderdeel van het ontwerp.\n\n## Ontwerpsystemen\n\nWe bouwen samenhangende bibliotheken van componenten, typografie en regels. Nieuwe pagina’s behouden de identiteit van het merk en zijn gemakkelijker te onderhouden.\n\n## De stappen van het project\n\nWe spreken de omvang en een realistische planning af. Onderzoek, schetsen, visueel ontwerp en tests leiden naar het eindresultaat. Laten we over uw website praten via ons [contactformulier](/nl/contact)."
+      },
+      "it": {
+        "body": "## Accessibilità fin dall’inizio\n\nConsideriamo contrasto, navigazione da tastiera e una struttura chiara per i lettori di schermo. L’accessibilità fa parte del progetto dai primi schizzi.\n\n## Sistemi di design\n\nCostruiamo librerie coerenti di componenti, tipografia e regole. Le nuove pagine mantengono l’identità del marchio e sono più facili da gestire.\n\n## Le fasi del progetto\n\nConcordiamo l’ambito del lavoro e un calendario realistico. Ricerca, bozze, design visivo e test portano al risultato finale. Parliamo del Suo sito tramite il nostro [modulo di contatto](/it/contatti)."
+      }
+    }
+  }
+]

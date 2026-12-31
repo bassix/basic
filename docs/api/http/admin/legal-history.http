@@ -1,0 +1,35 @@
+# GET /api/admin/legal/{kind}/{locale}/revisions: the revisions of one document, newest first, without bodies. Run legal-documents.http first.
+# Needs a signed-in session of a profile with legal.read (Editorial or Admin): run auth/login.http first, the HTTP client keeps the cookie.
+
+### [smoke] History
+GET {{base}}/api/admin/legal/{{legal_kind}}/{{legal_locale}}/revisions
+Accept: application/json
+
+> {%
+    client.test("[smoke] the history answers", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.items), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the history answers");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the history answers");
+            throw error;
+        }
+    });
+    client.global.set("legal_revision_id", response.body.items.length > 0 ? response.body.items[0].id : "none");
+%}
+
+### [negative] Unknown kind
+GET {{base}}/api/admin/legal/cookies/en/revisions
+Accept: application/json
+
+> {%
+    client.test("[negative] an unknown kind is not found", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown kind is not found");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown kind is not found");
+            throw error;
+        }
+    });
+%}

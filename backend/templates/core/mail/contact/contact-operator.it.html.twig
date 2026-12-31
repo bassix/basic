@@ -1,0 +1,7 @@
+{% extends 'mail/base.html.twig' %}
+{% block preheader -%}
+  {%- include 'mail/_partials/preheader.html.twig' with {text: 'È arrivata una nuova richiesta tramite il modulo di contatto.'} -%}
+{%- endblock %}
+{% block content -%}
+  {%- include 'mail/_partials/contact-operator.html.twig' with {labels: {intro: 'È arrivata una nuova richiesta tramite il modulo di contatto.', name: 'Nome', email: 'E-mail', subject: 'Oggetto', message: 'Messaggio', noSubject: '(senza oggetto)', attachments: 'Allegati', reply: 'Risponda a questa e-mail per scrivere direttamente al mittente.'}} -%}
+{%- endblock %}

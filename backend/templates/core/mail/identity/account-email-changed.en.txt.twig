@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Your e-mail address was changed – {{ branding.siteName }}{% endblock %}
+{% block content %}The sign-in address of your account at {{ branding.siteName }} was changed on {{ fields.date }}. This address can no longer be used to sign in.
+
+{% if fields.customerOnly|default('') == '1' %}If this was not you, contact {{ branding.siteName }} straight away.{% else %}If this was not you, contact an administrator of {{ branding.siteName }} straight away.{% endif %}
+{% endblock %}

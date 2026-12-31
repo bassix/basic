@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Mają Państwo teraz dostęp do administracji – {{ branding.siteName }}{% endblock %}
+{% block content %}Administrator nadał Państwa kontu w {{ branding.siteName }} dostęp do administracji.
+
+Otwórz administrację: {{ fields.link }}
+
+Proszę ponownie zalogować się na swoich urządzeniach. Jeśli nie oczekiwali Państwo tej zmiany, proszę natychmiast skontaktować się z {{ branding.siteName }}.
+{% endblock %}

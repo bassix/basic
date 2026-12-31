@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Confirme su dirección de correo electrónico – {{ branding.siteName }}{% endblock %}
+{% block content %}Ha solicitado crear una cuenta en {{ branding.siteName }}. Confirme su dirección y elija su contraseña con el siguiente enlace; funciona una sola vez y caduca el {{ fields.expiresAt }}.
+
+Confirmar y elegir contraseña: {{ fields.link }}
+
+Si no lo ha solicitado, ignore este mensaje; ninguna cuenta se puede usar sin el enlace.
+{% endblock %}

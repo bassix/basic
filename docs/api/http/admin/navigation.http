@@ -1,0 +1,398 @@
+# Run auth/login.http with an Admin session first. Only one captured synthetic, hidden entry is changed.
+# Run the normal migration/seed flow before this file; an uninitialized menu is refused.
+# Existing labels, visibility and sibling order must match the initial snapshot after cleanup.
+
+### [smoke] Read the private menu and capture its revision
+GET {{base}}/api/admin/navigation
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read the private menu and capture its revision", () => {
+        try {
+            client.assert(response.status === 200 && Number.isInteger(response.body.revision) && response.body.revision > 0 && Array.isArray(response.body.items), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read the private menu and capture its revision");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the private menu and capture its revision");
+            throw error;
+        }
+    });
+    client.global.set("navigation_revision", response.body.revision);
+    client.global.set("navigation_original", JSON.stringify(response.body.items));
+    client.global.set("navigation_parent", JSON.stringify(response.body.items.find(item => item.parentId === null)?.id ?? null));
+%}
+
+### [write] Create only a hidden synthetic navigation entry
+< {%
+    client.global.set("navigation_name", "QA HTTP navigation " + Date.now() + "-" + Math.floor(Math.random() * 1000000));
+%}
+POST {{base}}/api/admin/navigation
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "revision": {{navigation_revision}},
+  "parentId": null,
+  "labels": { "en": "{{navigation_name}}" },
+  "target": { "type": "link", "value": "https://example.invalid/http-navigation" },
+  "visible": false,
+  "newTab": true
+}
+
+> {%
+    client.test("[write] Create only a hidden synthetic navigation entry", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.labels.en === client.global.get("navigation_name") && item.visible === false && item.newTab === true), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Create only a hidden synthetic navigation entry");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Create only a hidden synthetic navigation entry");
+            throw error;
+        }
+    });
+    client.global.set("navigation_fixture_id", response.body.items.find(item => item.labels.en === client.global.get("navigation_name")).id);
+%}
+
+### [write] GET proves the hidden entry is stored
+GET {{base}}/api/admin/navigation
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the hidden entry is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.find(item => item.id === client.global.get("navigation_fixture_id"))?.visible === false && response.body.items.find(item => item.id === client.global.get("navigation_fixture_id"))?.newTab === true, String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the hidden entry is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the hidden entry is stored");
+            throw error;
+        }
+    });
+    client.global.set("navigation_revision", response.body.revision);
+%}
+
+### [write] Revise only the captured fixture
+PUT {{base}}/api/admin/navigation/{{navigation_fixture_id}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "revision": {{navigation_revision}},
+  "parentId": null,
+  "labels": { "en": "{{navigation_name}} revised" },
+  "target": { "type": "link", "value": "https://example.invalid/http-navigation" },
+  "visible": false,
+  "newTab": false
+}
+
+> {%
+    client.test("[write] Revise only the captured fixture", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.find(item => item.id === client.global.get("navigation_fixture_id"))?.labels.en === client.global.get("navigation_name") + " revised" && response.body.items.find(item => item.id === client.global.get("navigation_fixture_id"))?.newTab === false, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Revise only the captured fixture");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Revise only the captured fixture");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the fixture revision is stored
+GET {{base}}/api/admin/navigation
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the fixture revision is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.find(item => item.id === client.global.get("navigation_fixture_id"))?.labels.en === client.global.get("navigation_name") + " revised" && response.body.items.find(item => item.id === client.global.get("navigation_fixture_id"))?.newTab === false, String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the fixture revision is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the fixture revision is stored");
+            throw error;
+        }
+    });
+    client.global.set("navigation_revision", response.body.revision);
+%}
+
+### [write] Move the hidden fixture using the current revision
+POST {{base}}/api/admin/navigation/{{navigation_fixture_id}}/move
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "revision": {{navigation_revision}},
+  "parentId": {{navigation_parent}},
+  "beforeId": null
+}
+
+> {%
+    client.test("[write] Move the hidden fixture using the current revision", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.find(item => item.id === client.global.get("navigation_fixture_id"))?.parentId === JSON.parse(client.global.get("navigation_parent")), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Move the hidden fixture using the current revision");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Move the hidden fixture using the current revision");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the parent is stored
+GET {{base}}/api/admin/navigation
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the parent is stored", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.find(item => item.id === client.global.get("navigation_fixture_id"))?.parentId === JSON.parse(client.global.get("navigation_parent")), String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the parent is stored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the parent is stored");
+            throw error;
+        }
+    });
+    client.global.set("navigation_revision", response.body.revision);
+%}
+
+### [smoke] The public projection excludes the hidden fixture
+GET {{base}}/api/navigation
+Accept: application/json
+
+> {%
+    client.test("[smoke] The public projection excludes the hidden fixture", () => {
+        try {
+            client.assert(response.status === 200 && typeof response.body.initialized === "boolean" && Array.isArray(response.body.items) && !JSON.stringify(response.body).includes(client.global.get("navigation_name")) && !JSON.stringify(response.body).includes(client.global.get("navigation_fixture_id")), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The public projection excludes the hidden fixture");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The public projection excludes the hidden fixture");
+            throw error;
+        }
+    });
+%}
+
+### [write] Confirm removal of only the captured fixture
+DELETE {{base}}/api/admin/navigation/{{navigation_fixture_id}}?revision={{navigation_revision}}&confirm=true&confirmMembershipRemoval=true
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[write] Confirm removal of only the captured fixture", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Confirm removal of only the captured fixture");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Confirm removal of only the captured fixture");
+            throw error;
+        }
+    });
+%}
+
+### [write] GET proves the original menu is restored
+GET {{base}}/api/admin/navigation
+Accept: application/json
+
+> {%
+    client.test("[write] GET proves the original menu is restored", () => {
+        try {
+            client.assert(response.status === 200 && JSON.stringify(response.body.items) === client.global.get("navigation_original"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the original menu is restored");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the original menu is restored");
+            throw error;
+        }
+    });
+%}
+
+# Typed root fixture chain: creates and removes only its own captured unbound root.
+
+### [write] Read current Navigation root catalog
+GET {{base}}/api/admin/navigation/roots
+Accept: application/json
+
+> {%
+    client.test("[write] Read current Navigation root catalog", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.global.set("nav_roots_revision",response.body.revision);
+            client.global.set("nav_roots_keys",JSON.stringify(response.body.items.map(item=>item.key)));
+            client.global.set("nav_roots_before",JSON.stringify(response.body.items.map(item=>item.key)));
+            client.log("HTTP-CHECK PASS [write] Read current Navigation root catalog");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read current Navigation root catalog");
+            throw error;
+        }
+    });
+%}
+
+### [write] Create a private unbound Navigation root
+POST {{base}}/api/admin/navigation/roots
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"revision":{{nav_roots_revision}},"labels":{"en":"HTTP synthetic Navigation root"}}
+
+> {%
+    client.test("[write] Create a private unbound Navigation root", () => {
+        try {
+            client.assert(response.status === 201, String(response.status));
+            const before=JSON.parse(client.global.get("nav_roots_before"));
+            const added=response.body.items.filter(item=>!before.includes(item.key));
+            client.assert(added.length===1,"One synthetic root");
+            client.global.set("nav_root_key",added[0].key);
+            client.log("HTTP-CHECK PASS [write] Create a private unbound Navigation root");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Create a private unbound Navigation root");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the private root
+GET {{base}}/api/admin/navigation/roots
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the private root", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item=>item.key===client.global.get("nav_root_key")), String(response.status));
+            client.global.set("nav_roots_revision",response.body.revision);
+            client.global.set("nav_roots_keys",JSON.stringify(response.body.items.map(item=>item.key)));
+            client.log("HTTP-CHECK PASS [write] Read back the private root");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the private root");
+            throw error;
+        }
+    });
+%}
+
+### [write] Rename only the captured Navigation root
+PUT {{base}}/api/admin/navigation/roots/{{nav_root_key}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"revision":{{nav_roots_revision}},"labels":{"en":"HTTP renamed Navigation root"}}
+
+> {%
+    client.test("[write] Rename only the captured Navigation root", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Rename only the captured Navigation root");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Rename only the captured Navigation root");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back its changed display label
+GET {{base}}/api/admin/navigation/roots
+Accept: application/json
+
+> {%
+    client.test("[write] Read back its changed display label", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item=>item.key===client.global.get("nav_root_key") && item.labels.en==="HTTP renamed Navigation root"), String(response.status));
+            client.global.set("nav_roots_revision",response.body.revision);
+            client.global.set("nav_roots_keys",JSON.stringify(response.body.items.map(item=>item.key)));
+            client.log("HTTP-CHECK PASS [write] Read back its changed display label");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back its changed display label");
+            throw error;
+        }
+    });
+%}
+
+### [write] Confirm current Navigation root order with CAS
+POST {{base}}/api/admin/navigation/roots/reorder
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"revision":{{nav_roots_revision}},"keys":{{nav_roots_keys}}}
+
+> {%
+    client.test("[write] Confirm current Navigation root order with CAS", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Confirm current Navigation root order with CAS");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Confirm current Navigation root order with CAS");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the preserved root order
+GET {{base}}/api/admin/navigation/roots
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the preserved root order", () => {
+        try {
+            client.assert(response.status === 200 && JSON.stringify(response.body.items.map(item=>item.key))===client.global.get("nav_roots_keys"), String(response.status));
+            client.global.set("nav_roots_revision",response.body.revision);
+            client.global.set("nav_roots_keys",JSON.stringify(response.body.items.map(item=>item.key)));
+            client.log("HTTP-CHECK PASS [write] Read back the preserved root order");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the preserved root order");
+            throw error;
+        }
+    });
+%}
+
+### [write] Preview removal of only the synthetic empty root
+GET {{base}}/api/admin/navigation/roots/{{nav_root_key}}/removal
+Accept: application/json
+
+> {%
+    client.test("[write] Preview removal of only the synthetic empty root", () => {
+        try {
+            client.assert(response.status === 200 && response.body.removal.entryCount===0 && response.body.removal.bound===false, String(response.status));
+            const p=response.body.removal;
+            client.global.set("nav_root_confirmation",JSON.stringify({revision:p.revision,treeRevision:p.treeRevision,usageRevision:p.usageRevision,confirm:true}));
+            client.log("HTTP-CHECK PASS [write] Preview removal of only the synthetic empty root");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Preview removal of only the synthetic empty root");
+            throw error;
+        }
+    });
+%}
+
+### [write] Remove only the captured unbound root
+POST {{base}}/api/admin/navigation/roots/{{nav_root_key}}/remove
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{{nav_root_confirmation}}
+
+> {%
+    client.test("[write] Remove only the captured unbound root", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Remove only the captured unbound root");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Remove only the captured unbound root");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back removal without changing other roots
+GET {{base}}/api/admin/navigation/roots
+Accept: application/json
+
+> {%
+    client.test("[write] Read back removal without changing other roots", () => {
+        try {
+            client.assert(response.status === 200 && JSON.stringify(response.body.items.map(item=>item.key))===client.global.get("nav_roots_before"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back removal without changing other roots");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back removal without changing other roots");
+            throw error;
+        }
+    });
+%}

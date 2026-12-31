@@ -1,0 +1,54 @@
+@reference "#basic.css";
+
+:host {
+  @apply inline;
+
+  .link {
+    @apply rounded-sm text-link underline decoration-1 underline-offset-4;
+
+    &:visited {
+      @apply text-secondary;
+    }
+
+    &:hover {
+      @apply decoration-2;
+    }
+
+    &:active {
+      @apply bg-primary-container text-on-primary-container;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    &[aria-current='page'] {
+      @apply bg-primary-container px-1 text-on-primary-container no-underline;
+    }
+  }
+
+  bx-icon {
+    @apply ml-1 size-4 align-text-bottom;
+  }
+
+  .visually-hidden {
+    @apply sr-only;
+  }
+}
+
+// states for the style guide, the same look as the real ones
+:host([data-state='visited']) .link {
+  @apply text-secondary;
+}
+
+:host([data-state='hover']) .link {
+  @apply decoration-2;
+}
+
+:host([data-state='active']) .link {
+  @apply bg-primary-container text-on-primary-container;
+}
+
+:host([data-state='focus']) .link {
+  @apply outline-2 outline-offset-2 outline-focus-ring;
+}

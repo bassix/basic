@@ -1,0 +1,929 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+
+imports:
+    - { resource: topic-paths.yaml }
+
+# Starter services. Build-out overrides belong in config/project/*.yaml (loaded last by the Kernel).
+parameters:
+    app.starter_presentation: false
+    app.contact.require_acknowledgement: false
+    # Shared with v3 ListingTags; discovery and archive robots use one threshold.
+    app.listing_tag_indexable_posts: !php/const App\Core\Site\Application\ListingTags::INDEXABLE_POSTS
+    # Build-time selection; project configuration overrides it before the container is compiled.
+    app.content_model: v3
+    # Unknown/native environments remain unindexable; Docker derives this existing policy by mode.
+    env(ROBOTS_NOINDEX): '0'
+    # First segments claimed by frontend project routes; build-outs override this list in config/project/services.yaml.
+    app.pages.reserved_paths: []
+    app.sitemap.public_project_routes: []
+    # The newsletter erasure ledger lives on the mail volume, which the php and worker containers can write and the backup covers.
+    app.newsletter.ledger_dir: '%kernel.project_dir%/var/mail'
+    app.identity.ledger_dir: '%kernel.project_dir%/var/mail'
+    app.backup_app: basic
+    app.backup_dir: '%kernel.project_dir%/var/data/backups'
+    # The storage folders of media and mail. The tests give every parallel worker folders of its own (config/pins/test.yaml).
+    app.media_dir: '%kernel.project_dir%/var/media'
+    app.mail_dir: '%kernel.project_dir%/var/mail'
+    env(QA_FIXTURES_TARGET): ''
+    app.lock_fallback: '%env(DATABASE_URL)%'
+    app.mail_sink_dsn: 'smtp://mailer:1025'
+    app.mail_seed_sink_dsn: '%env(default:app.mail_sink_dsn:MAIL_SINK_DSN)%'
+    app.mail_runtime_default: 'prod'
+    app.mail_test_imap_unconfigured: ''
+    app.mail_fixture_unconfigured: ''
+    app.mail_persona_fixture:
+        MAIL_TEST_SMTP_HOST: '%env(default:app.mail_fixture_unconfigured:MAIL_TEST_SMTP_HOST)%'
+        MAIL_TEST_SMTP_PORT: '%env(default:app.mail_fixture_unconfigured:MAIL_TEST_SMTP_PORT)%'
+        MAIL_TEST_SMTP_ENCRYPTION: '%env(default:app.mail_fixture_unconfigured:MAIL_TEST_SMTP_ENCRYPTION)%'
+        MAIL_TEST_SMTP_USERS: '%env(default:app.mail_fixture_unconfigured:MAIL_TEST_SMTP_USERS)%'
+        # The Admin persona's IMAP login of the sink account (#1668); empty keeps the account without IMAP.
+        MAIL_TEST_IMAP_HOST: '%env(default:app.mail_test_imap_unconfigured:MAIL_TEST_IMAP_HOST)%'
+        MAIL_TEST_IMAP_PORT: '%env(default:app.mail_test_imap_unconfigured:MAIL_TEST_IMAP_PORT)%'
+        MAIL_TEST_IMAP_ENCRYPTION: '%env(default:app.mail_test_imap_unconfigured:MAIL_TEST_IMAP_ENCRYPTION)%'
+        MAIL_TEST_IMAP_USERS: '%env(default:app.mail_fixture_unconfigured:MAIL_TEST_IMAP_USERS)%'
+    app.mail_logo_version: 1
+    # Seconds after which the Doctrine transport hands a claimed message to another worker (messenger.yaml). MAIL_CLAIM_TIMEOUT
+    # must stay below it, otherwise Messenger redelivers while a MailIntent claim is still valid (R-95-51, MailConfiguration).
+    app.messenger_redeliver_timeout: 3600
+    app.media_queue_name: media
+    app.media_redeliver_timeout: 180
+    # Repository-root `content/` (legal templates); APP_CONTENT_DIR overrides it, e.g. where the repository is mounted elsewhere.
+    env(APP_CONTENT_DIR): '%kernel.project_dir%/../content'
+    app.content_dir: '%env(resolve:APP_CONTENT_DIR)%'
+    # Build-out templates, searched before templates/core (twig.yaml); tests point it at their fixtures.
+    app.templates_project_dir: '%kernel.project_dir%/templates/project'
+    # Languages the public API, sitemaps, alternates and the seeded settings offer (SiteLanguages, SettingsSeeder); a
+    # build-out overrides both in config/project/services.yaml and keeps them equal to SITE_LOCALES in frontend/libs/project/site.ts.
+    app.default_locale: 'en'
+    # DKIM selector the operator's mail server signs with; only the diagnostics look it up (R-33-35).
+    env(MAIL_DKIM_SELECTOR): 'default'
+    # APP_LOCALES (JSON list) only lets tests switch the set; a build-out overrides the parameter itself.
+    env(APP_LOCALES): '["en","de","pl","fr","es","nl","it"]'
+    app.locales: '%env(json:APP_LOCALES)%'
+    # Optional attachments of a contact request (#1027, docs/extension-points.md). The starter ships them off; a build-out
+    # sets enabled: true in config/project/services.yaml and keeps CONTACT_ATTACHMENTS of the frontend equal. `types` are
+    # file extensions from the starter allowlist ContactAttachmentTypes (pdf, xlsx, docx, dwg, dxf), each with its own
+    # content check; any other entry fails the container build. The limits are clamped to ContactAttachmentPolicy's ceilings.
+    app.contact.attachments:
+        enabled: false
+        max_files: 3
+        max_bytes: 10485760
+        types: ['pdf']
+    # Site name of a fresh installation (SettingsSeeder, #1094); an existing row keeps its name, which is changed in the admin settings (identity).
+    app.site_name: 'Basic Demo'
+    # Newsletter sending (R-30-34): mails per hour a campaign queues (a build-out lowers it for a warm-up), and whether a
+    # test send of the current text is needed before a campaign can be scheduled (R-30-32).
+    app.newsletter.secret: '%env(default:kernel.secret:NEWSLETTER_SECRET)%'
+    app.newsletter.rate_per_hour: 600
+    app.newsletter.require_test: true
+    # Mails per hour kept free of campaigns inside the site-wide mail limit, for contact, reset and invitation mail (at most half the limit).
+    app.newsletter.reserve_per_hour: 10
+    # Sign-up rows nobody could be mailed yet (the share of the hour was used up); more are answered like any sign-up but not stored.
+    app.newsletter.signup_waiting_max: 300
+    # Days a preference-centre link of a mail stays valid (a forwarded mail stops working); the unsubscribe link never expires. Every mail carries a fresh link.
+    app.newsletter.preference_ttl_days: 90
+
+services:
+    App\Core\Site\Application\ShareImages: '@App\Core\Media\Infrastructure\SiteShareImages'
+    App\Core\Site\Application\ShareImageSetting: '@App\Core\Site\Infrastructure\Persistence\SettingsShareImage'
+    App\Core\Shared\Application\CustomerNumbers: '@App\Core\Customers\Infrastructure\Persistence\Person\DbalCustomerNumbers'
+    App\Core\Identity\Application\CustomerAccountRecords: '@App\Core\Identity\Infrastructure\Persistence\DoctrineCustomerAccountRecords'
+    App\Core\Identity\Application\AccountComments: '@App\Core\Comment\Infrastructure\Persistence\CommentAccountData'
+    App\Core\Content\Application\HomeAddresses: '@App\Core\Content\Infrastructure\Persistence\PublishedHomeAddresses'
+    app.content.base_seed:
+        class: App\Core\Content\Infrastructure\Persistence\BaseContentSeeder
+        autoconfigure: false
+    App\Core\Content\Application\TrustedPageWriter: '@App\Core\Content\Infrastructure\Persistence\DbalTrustedPageWriter'
+    App\Core\Content\Application\Blocks\BlockMarkdown: '@App\Core\Blog\Application\BlogBody'
+    App\Core\Content\Application\Blocks\BlockVisibility: '@App\Core\Blog\Application\ContentModel'
+    App\Core\Content\Application\Blocks\BlockMediaReferences: '@App\Core\Content\Infrastructure\StoredBlockMediaReferences'
+    App\Core\Content\Application\ContentAdministration: '@App\Core\Content\Infrastructure\Persistence\DbalContentAdministration'
+    App\Core\Content\Application\PageAdministration: '@App\Core\Content\Infrastructure\Persistence\DbalPageAdministration'
+    App\Core\Content\Application\PageStructure: '@App\Core\Content\Infrastructure\Persistence\DbalPageStructure'
+    App\Core\Content\Application\EditorTaxonomy: '@App\Core\Blog\Infrastructure\ContentEditorTaxonomy'
+    App\Core\Content\Application\PagePublication: '@App\Core\Content\Infrastructure\Persistence\DbalPagePublication'
+    App\Core\Content\Application\PublicationRules: '@App\Core\Blog\Infrastructure\ContentPublicationRules'
+    App\Core\Content\Application\ContentDashboard: '@App\Core\Content\Infrastructure\Persistence\DashboardSummary'
+    App\Core\Content\Application\PageEditor: '@App\Core\Content\Infrastructure\Persistence\DbalPageEditor'
+    App\Core\Site\Application\StructureEntries: '@App\Core\Site\Infrastructure\StructureEntryPaths'
+    App\Core\Content\Application\PageStore: '@App\Core\Content\Infrastructure\Persistence\DbalPageStore'
+    App\Core\Content\Application\ContentStore: '@App\Core\Content\Infrastructure\Persistence\DbalContentStore'
+    App\Core\Content\Application\PagePaths: '@App\Core\Content\Infrastructure\Persistence\DbalPagePaths'
+    App\Core\Content\Application\PageReader: '@App\Core\Content\Infrastructure\Persistence\DbalPageReader'
+    App\Core\Content\Application\PostDiscovery: '@App\Core\Content\Infrastructure\Persistence\PublishedPageDiscovery'
+    App\Core\Content\Application\ContentReader: '@App\Core\Content\Infrastructure\Persistence\DbalContentReader'
+    App\Core\Content\Application\PageTargets: '@App\Core\Content\Infrastructure\Persistence\DbalPageTargets'
+    App\Core\Content\Application\DevelopmentPages: '@App\Core\Content\Infrastructure\Persistence\DevelopmentFixture'
+    app.content.fixture_site: '@App\Core\Site\Infrastructure\Persistence\SettingsSeeder'
+    App\Core\Content\Application\Blocks\PublicBlocks:
+        arguments:
+            $pageModel: '%app.content_model%'
+    app.content.public_blocks:
+        class: App\Core\Content\Application\Blocks\PublicBlocks
+        autowire: true
+        arguments:
+            $model: null
+            $pageModel: '%app.content_model%'
+            $pages: '@App\Core\Content\Infrastructure\Persistence\DbalPageTargets'
+    app.content.block_validator:
+        class: App\Core\Content\Application\Blocks\BlockValidator
+        autowire: true
+        arguments:
+            $pages: '@App\Core\Content\Infrastructure\Persistence\DbalPageTargets'
+    App\Core\Shared\Application\AddressHistory: '@App\Core\Shared\Infrastructure\Persistence\DbalAddressHistory'
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            # HMAC key of the form tokens (R-95-11); FormTokens refuses a key shorter than 16 characters.
+            string $secret: '%kernel.secret%'
+
+    _instanceof:
+        App\Core\Identity\Application\AccountRecords:
+            tags: ['app.account_records']
+        App\Core\Shared\Application\Seeder:
+            tags: ['app.seeder']
+        App\Core\Site\Application\SitemapEntries:
+            tags: ['app.sitemap_entries']
+        # Contact form extensions of the build-out (R-31-04): extra fields, their validation and their OpenAPI schema.
+        App\Core\Contact\Application\ContactFormExtensionInterface:
+            tags: ['app.contact_form_extension']
+        # Block types of the catalog; a build-out registers its own (`x-` names) by adding a class in src/Project (R-32-04).
+        App\Core\Content\Application\Blocks\BlockType:
+            tags: ['app.block_type']
+        # Checks of the requesting context right before a mail is sent (R-32-31 step 4).
+        App\Core\Shared\Application\NotificationGuard:
+            tags: ['app.notification_guard']
+        App\Core\Shared\Application\NotificationErasureGuard:
+            tags: ['app.notification_erasure_guard']
+        # Areas with records of their own under ids of the erasure ledger (plan 31, R-31-99).
+        App\Core\Identity\Application\Area\ErasesOnReplay:
+            tags: ['app.erases_on_replay']
+        # Records of other contexts that go with a customer (plan 31, R-31-81).
+        App\Core\Customers\Application\Person\CustomerRecords:
+            tags: ['app.customer_records']
+        # Waits the requesting context asks of the worker before it claims a mail (a paused campaign).
+        App\Core\Shared\Application\NotificationDeferral:
+            tags: ['app.notification_deferral']
+        # Mails that still name a person who is gone: a daily task each, and the erasure replay calls all (#2827).
+        App\Core\Mail\Application\MailLeftovers:
+            tags: ['app.mail_leftovers']
+        # Who has an e-mail address: a blocked address is named only as long as somebody has it or a mail went to it (#2827).
+        App\Core\Mail\Application\HeldAddresses:
+            tags: ['app.held_addresses']
+        App\Core\Shared\Application\RetainedModuleData:
+            tags: ['app.retained_module_data']
+        App\Core\Shared\Application\ModuleDataEraser:
+            tags: ['app.module_data_eraser']
+        # Records that survive a rebuild (#2600, docs/records-carry-over.md).
+        App\Core\Shared\Application\Records\CarriedRecords:
+            tags: ['app.carried_records']
+        App\Core\Shared\Application\Records\AddressSource:
+            tags: ['app.record_addresses']
+
+    # Register the fallback before discovery so a module can replace it with #[AsAlias].
+    App\Core\Media\Application\PublicMediaUses: '@App\Core\Media\Infrastructure\NoPublicMediaUses'
+
+    App\Core\:
+        resource: '../src/Core/'
+        exclude:
+            - '../src/Core/*/Domain/'
+            - '../src/Core/Blog/Application/Blocks/'
+            - '../src/Core/*/Presentation/Api/Resource/'
+            - '../src/Core/*/Presentation/Api/Health.php'
+            - '../src/Core/Media/Infrastructure/convert.php'
+
+    App\Core\Shared\Infrastructure\Retention\FinishRestore:
+        arguments:
+            $journals:
+                deletions.jsonl: '@App\Core\Contact\Application\ReplayContactDeletions'
+                newsletter-erasures.jsonl: '@App\Core\Newsletter\Application\ReplayNewsletterErasures'
+                account-erasures.jsonl: '@App\Core\Identity\Application\ReplayAccountErasures'
+
+    # Kernel::boot bridges the compiled iterator to pre-container and static callers.
+    App\Core\Shared\Module\ModuleCollection:
+        public: true
+
+    App\Core\Shared\Application\ModuleServiceRegistry: '@App\Core\Shared\Infrastructure\Config\EnvironmentModuleServices'
+    App\Core\Shared\Infrastructure\Config\EnvironmentModuleServices:
+        arguments:
+            $definitions: '%app.modules%'
+
+    App\Core\Shared\Application\ModuleGate:
+        arguments:
+            $definitions: '%app.modules%'
+            $contentModel: '%app.content_model%'
+
+    # Durable suppression identities follow the existing stable newsletter/erasure key, not rotating form limits.
+    app.mail.suppression_keys:
+        class: App\Core\Shared\Application\AntiSpam\ClientKey
+        arguments:
+            $secret: '%app.newsletter.secret%'
+
+    App\Core\Mail\Infrastructure\Persistence\DoctrineMailSuppressions:
+        arguments:
+            $keys: '@app.mail.suppression_keys'
+
+    App\Core\Mail\Infrastructure\Persistence\DoctrineForgetMailRecords:
+        arguments:
+            $keys: '@app.mail.suppression_keys'
+
+    App\Core\Shared\Application\Clock: '@App\Core\Shared\Infrastructure\SystemClock'
+    # Seeding writes defaults before the application clock is first used.
+    app.settings_seed_clock:
+        class: App\Core\Shared\Infrastructure\SystemClock
+
+    App\Core\Shared\Application\ModuleConfirmations: '@App\Core\Shared\Infrastructure\Persistence\DoctrineModuleStates'
+    App\Core\Shared\Application\ModuleStates: '@App\Core\Shared\Infrastructure\Persistence\DoctrineModuleStates'
+
+    App\Core\Shared\Application\ModuleDeletionActor: '@App\Core\Identity\Presentation\Security\StaffModuleDeletionActor'
+    App\Core\Shared\Application\ActingStaff: '@App\Core\Identity\Presentation\Security\LiveActingStaff'
+    App\Core\Shared\Application\UsagePrivacyText: '@App\Core\Insights\Infrastructure\Persistence\FilesystemUsagePrivacy'
+    App\Core\Shared\Application\CustomerRegistrationMode: '@App\Core\Customers\Application\CustomerSettings'
+    App\Core\Customers\Application\RegistrationMode: '@App\Core\Customers\Infrastructure\Persistence\SettingsCustomerRegistration'
+    App\Core\Shared\Application\ModulePrivacy: '@App\Core\Site\Application\FirstPartyModulePrivacy'
+    app.modules.legal_templates:
+        class: App\Core\Site\Infrastructure\Persistence\FilesystemLegalContent
+        arguments:
+            $contentDir: '%kernel.project_dir%/../content'
+            $projectOverrides: false
+    App\Core\Site\Application\FirstPartyModulePrivacy:
+        arguments:
+            $templates: '@app.modules.legal_templates'
+
+    App\Core\Site\Application\CommentRulesReader: '@App\Core\Comment\Infrastructure\GetCommentRules'
+    App\Core\Comment\Application\CommentNotification: '@App\Core\Comment\Infrastructure\PlanCommentNotification'
+    App\Core\Mail\Application\NotificationCapacity: '@App\Core\Mail\Infrastructure\Budget\OperatorNotificationCapacity'
+    App\Core\Comment\Application\Comments: '@App\Core\Comment\Infrastructure\Persistence\DoctrineComments'
+    App\Core\Comment\Application\CommentBudgets:
+        arguments:
+            $storage: '@App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage'
+    App\Core\Comment\Application\CommentAdministration: '@App\Core\Comment\Infrastructure\Persistence\DbalCommentAdministration'
+    App\Core\Shared\Application\AccountNames: '@App\Core\Identity\Infrastructure\IdentityAccountNames'
+
+    App\Core\Identity\Application\PermissionCatalog: '@App\Core\Identity\Application\CorePermissionCatalog'
+
+    App\Core\Identity\Infrastructure\ProjectPermissionCatalog:
+        arguments:
+            $projectProfiles: '%app.project_permissions%'
+
+    App\Core\Identity\Application\ProfilesAllowed:
+        arguments:
+            $whileModulesOn: '@App\Core\Identity\Infrastructure\ModulePermissionCatalog.inner'
+
+    # Both arguments are the one pool insights.dedupe; the pruned pools are it and the limiter pool of the telemetry limits.
+    App\Core\Insights\Infrastructure\CacheDailyVisitors:
+        arguments:
+            $cache: '@insights.dedupe'
+            $items: '@insights.dedupe'
+            $pools: ['@insights.dedupe', '@cache.rate_limiter']
+
+    App\Core\Shared\Application\UsagePolicy: '@App\Core\Insights\Infrastructure\SettingsUsagePolicy'
+
+    App\Core\Media\Infrastructure\YamlMediaKeys:
+        arguments:
+            $files: ['%kernel.project_dir%/config/media-keys.yaml', '%kernel.project_dir%/config/project/media-keys.yaml']
+
+    App\Core\Media\Presentation\Api\MediaRefProvider:
+        arguments:
+            $locales: '%app.locales%'
+            $defaultLocale: '%app.default_locale%'
+
+    App\Core\Media\Presentation\Api\MediaFileRefProvider:
+        arguments:
+            $locales: '%app.locales%'
+            $defaultLocale: '%app.default_locale%'
+
+    App\Core\Fixtures\DemoBackup: '@App\Core\Fixtures\RuntimeDemoBackup'
+
+    # Host/runtime imports share the media volume; flock has no expiring lease.
+    app.qa_volume_lock_store:
+        class: Symfony\Component\Lock\Store\FlockStore
+        lazy: true
+        arguments: ['%app.media_dir%']
+
+    app.qa_volume_lock_factory:
+        class: Symfony\Component\Lock\LockFactory
+        arguments: ['@app.qa_volume_lock_store']
+
+    App\Core\Fixtures\QaVolumeAdmission:
+        arguments:
+            $declaredTarget: '%env(QA_FIXTURES_TARGET)%'
+
+    App\Project\:
+        resource: '../src/Project/'
+        # The demo loader moved to App\Core\Fixtures (#1024); a stale src/Project/Demo of a build-out is not registered.
+        exclude:
+            - ../src/Project/Demo/
+
+    App\Core\Media\Application\ImportImage: '@App\Core\Media\Infrastructure\MediaPipeline'
+    App\Core\Media\Application\ImportDocument: '@App\Core\Media\Infrastructure\DocumentImport'
+    App\Core\Media\Application\MediaAdmin: '@App\Core\Media\Infrastructure\DoctrineMediaAdmin'
+
+    App\Core\Media\Application\MediaUploads: '@App\Core\Media\Infrastructure\UploadImages'
+
+    App\Core\Shared\Application\TreeRootStore: '@App\Core\Shared\Infrastructure\Persistence\DbalTreeRootStore'
+
+    App\Core\Shared\Application\TreeStore: '@App\Core\Shared\Infrastructure\Persistence\DbalTreeStore'
+
+    App\Core\Site\Application\PublicCategoryNavigationUsage: '@App\Core\Site\Infrastructure\Persistence\DoctrinePublicCategoryNavigationUsage'
+
+    App\Core\Site\Application\NavigationStore: '@App\Core\Site\Infrastructure\Persistence\DoctrineNavigationStore'
+    App\Core\Site\Application\NavigationCategoryTargets: '@App\Core\Blog\Infrastructure\CategoryNavigationTargets'
+
+    App\Core\Blog\Application\ReadBlog:
+        arguments:
+            $publicBaseUrl: '%env(APP_PUBLIC_BASE_URL)%'
+
+    App\Core\Site\Application\GetSite:
+        arguments:
+            $publicBaseUrl: '%env(APP_PUBLIC_BASE_URL)%'
+
+    App\Core\Blog\Application\LanguageStateStore: '@App\Core\Blog\Infrastructure\Persistence\DbalLanguageStateStore'
+    App\Core\Blog\Application\ContentModel: '@App\Core\Blog\Infrastructure\Persistence\DbalContentModel'
+    App\Core\Blog\Application\Upgrade\UpgradeLedger: '@App\Core\Blog\Infrastructure\Persistence\DbalUpgradeLedger'
+    App\Core\Blog\Application\Upgrade\BackupEvidence: '@App\Core\Blog\Infrastructure\ArchiveBackupEvidence'
+    App\Core\Blog\Infrastructure\ArchiveBackupEvidence:
+        arguments:
+            $directory: '%env(default:app.backup_dir:BACKUP_DIR)%'
+            $appName: '%env(default:app.backup_app:APP_NAME)%'
+    App\Core\Blog\Application\CurrentActor: '@App\Core\Blog\Infrastructure\TokenCurrentActor'
+
+    App\Core\Blog\Application\TaxonomyRepository: '@App\Core\Blog\Infrastructure\Persistence\DoctrineTaxonomies'
+
+    # The legal pages read a published runtime revision first and the file templates otherwise (SR-07).
+    App\Core\Site\Application\LegalContent: '@App\Core\Site\Infrastructure\Persistence\RevisionLegalContent'
+
+    App\Core\Site\Application\GetOperatorMailFooter:
+        arguments:
+            $publicBaseUrl: '%env(APP_PUBLIC_BASE_URL)%'
+
+    App\Core\Mail\Infrastructure\Mime\MailMessageBuilder:
+        arguments:
+            $publicBaseUrl: '%env(APP_PUBLIC_BASE_URL)%'
+            $emailTokensFile: '%kernel.project_dir%/../design/tokens.email.json'
+            $logoVersion: '%app.mail_logo_version%'
+
+    # Validation matrix of the operator (92 "Data contract Site", R-32-21): one file for the admin check, the public release and the admin form.
+    App\Core\Site\Application\OperatorRules:
+        factory: ['App\Core\Site\Application\OperatorRules', 'fromFile']
+        arguments: ['%kernel.project_dir%/config/operator-rules.yaml']
+
+    # Database lock store (table lock_keys) for the rate limiters: multi-host safe, independent of LOCK_DSN.
+    app.limiter_lock_store:
+        class: Symfony\Component\Lock\Store\DoctrineDbalStore
+        arguments: ['@doctrine.dbal.default_connection']
+
+    app.limiter_lock_factory:
+        class: Symfony\Component\Lock\LockFactory
+        arguments: ['@app.limiter_lock_store']
+
+    App\Core\Site\Application\AdministerSettings:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    # Sign-in limits (R-95-12): the account budget is stored next to the limiter states, under the same lock store.
+    App\Core\Identity\Application\LoginBudgets:
+        arguments:
+            $storage: '@App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage'
+            $locks: '@app.limiter_lock_factory'
+            $budgets: '%app.login.budgets%'
+
+    app.account_login.budgets:
+        class: App\Core\Identity\Application\LoginBudgets
+        arguments:
+            $storage: '@App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage'
+            $locks: '@app.limiter_lock_factory'
+            $budgets: '%app.account_login.budgets%'
+            $namespace: 'account_login'
+
+    # The customer sign-in spends the same windows until #2515 (plan 31, R-31-48) and logs its refusals as its own.
+    app.customer_login.budgets:
+        class: App\Core\Identity\Application\LoginBudgets
+        arguments:
+            $storage: '@App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage'
+            $locks: '@app.limiter_lock_factory'
+            $budgets: '%app.account_login.budgets%'
+            $namespace: 'account_login'
+            $area: 'customer'
+
+    # Password changes and resets take the account lock `user-<id>` on the database lock store (multi-host safe, R-32-30).
+    App\Core\Identity\Application\ChangeOwnPassword:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Identity\Application\SubmitOwnComment:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Identity\Application\CloseOwnAccount:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Identity\Application\ExportOwnAccount:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Identity\Application\SignIn:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Identity\Presentation\Security\LoginAuthenticator:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    # Address writes must serialize with account erasure even when the default lock store is flock.
+    App\Core\Identity\Presentation\Security\AddressAccess:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Customers\Application\AddressBook:
+        arguments:
+            $pageSize: !php/const App\Core\Identity\Application\SignedInDevices::PAGE_SIZE
+
+    # The locks of the person model live in the database lock store (multi-host safe), one factory for both writers.
+    App\Core\Customers\Application\Person\ManagePeople:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Customers\Application\Person\CustomerAddresses:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Customers\Application\Person\ManageContacts:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Identity\Application\UpdateOwnAccount:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Identity\Application\ResetPassword:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    # Reset links are built from the public base URL only, never from the request (R-95-36).
+    App\Core\Identity\Application\RequestPasswordReset:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+            $publicBaseUrl: '%env(APP_PUBLIC_BASE_URL)%'
+
+    App\Core\Identity\Application\RegisterAccount:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+            $publicBaseUrl: '%env(APP_PUBLIC_BASE_URL)%'
+
+    App\Core\Identity\Application\RegistrationBudgets:
+        arguments:
+            $storage: '@App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage'
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Identity\Application\AccountExportBudget:
+        arguments:
+            $storage: '@App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage'
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Identity\Application\RequestEmailChange:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+            $publicBaseUrl: '%env(APP_PUBLIC_BASE_URL)%'
+            $changes: '@app.email_change.budget'
+
+    App\Core\Identity\Application\ConfirmEmailChange:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+            $checks: '@app.link.check_budget'
+
+    app.email_change.budget:
+        class: App\Core\Identity\Application\LinkRedemptionBudget
+        arguments:
+            $storage: '@App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage'
+            $locks: '@app.limiter_lock_factory'
+            $budgets: { email_change: { limit: 3, interval: 3600 } }
+            $scope: email_change_account
+
+    App\Core\Identity\Infrastructure\Scheduler\TrashPendingRegistrationsTask:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    # Mail producers share one admission fence through the owning transaction (R-95-18).
+    App\Core\Mail\Application\MailAdmission:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Identity\Application\MailAdmission:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    # Invitations take the account lock and build their links from the public base URL only (R-32-31, R-95-36).
+    App\Core\Identity\Application\StaffInvitations:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+            $publicBaseUrl: '%env(APP_PUBLIC_BASE_URL)%'
+
+    # Profile changes and deactivations take the global last-admin lock, then the account lock (R-32-35, R-32-31).
+    App\Core\Identity\Application\StaffAccess:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Identity\Application\AccountNotices:
+        arguments:
+            $publicBaseUrl: '%env(APP_PUBLIC_BASE_URL)%'
+
+    App\Core\Identity\Application\AccountErasureLock:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Identity\Application\ForgotBudgets:
+        arguments:
+            $storage: '@App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage'
+            $locks: '@app.limiter_lock_factory'
+            $budgets: '%app.password.forgot_budgets%'
+
+    # Newsletter sign-up limits (R-30-12) and tokens (R-30-13, R-30-15).
+    App\Core\Newsletter\Application\NewsletterBudgets:
+        arguments:
+            $storage: '@App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage'
+            $locks: '@app.limiter_lock_factory'
+            $budgets: '%app.newsletter.budgets%'
+
+    # Own key of the newsletter links (NEWSLETTER_SECRET, at least 16 characters; empty = APP_SECRET): rotating APP_SECRET then
+    # does not kill the unsubscribe links already mailed. docs/newsletter.md names the effect of a rotation.
+    App\Core\Newsletter\Application\NewsletterTokens:
+        arguments:
+            $secret: '%app.newsletter.secret%'
+            $publicBaseUrl: '%env(APP_PUBLIC_BASE_URL)%'
+            $preferenceTtlDays: '%app.newsletter.preference_ttl_days%'
+
+    App\Core\Newsletter\Application\PlanCampaignSending:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    App\Core\Newsletter\Application\CampaignRate:
+        arguments:
+            $ratePerHour: '%app.newsletter.rate_per_hour%'
+            $reservePerHour: '%app.newsletter.reserve_per_hour%'
+
+    App\Core\Newsletter\Application\CampaignViews:
+        arguments:
+            $requireTest: '%app.newsletter.require_test%'
+
+    App\Core\Newsletter\Application\RunCampaign:
+        arguments:
+            $requireTest: '%app.newsletter.require_test%'
+
+    App\Core\Newsletter\Application\CampaignRenderer:
+        arguments:
+            $publicBaseUrl: '%env(APP_PUBLIC_BASE_URL)%'
+
+    # Redemption attempts of invitation and reset links per client (R-95-35), stored like the sign-in budgets.
+    App\Core\Identity\Application\LinkRedemptionBudget:
+        arguments:
+            $storage: '@App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage'
+            $locks: '@app.limiter_lock_factory'
+            $budgets: '%app.link.redemption_budgets%'
+
+    # The read-only link checks have a budget of their own (R-95-35a2): same class, own numbers and key scope.
+    app.link.check_budget:
+        class: App\Core\Identity\Application\LinkRedemptionBudget
+        arguments:
+            $storage: '@App\Core\Shared\Infrastructure\RateLimit\DbalLimiterStorage'
+            $locks: '@app.limiter_lock_factory'
+            $budgets: '%app.link.check_budgets%'
+            $scope: link_check
+
+    App\Core\Identity\Application\CheckInvitation:
+        arguments:
+            $budget: '@app.link.check_budget'
+
+    App\Core\Identity\Application\CheckPasswordReset:
+        arguments:
+            $budget: '@app.link.check_budget'
+
+    # The account lock `user-<id>` of acceptance, revocation, reissue, profile change and deactivation (R-32-31 step 7).
+    App\Core\Identity\Application\AcceptInvitation:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    # Staff sessions in the table app_session (migration per engine) on Doctrine's own PDO connection, so test
+    # transactions cover them too; 12 h after the last request (R-95-30).
+    app.session_pdo:
+        class: PDO
+        factory: ['@doctrine.dbal.default_connection', 'getNativeConnection']
+
+    App\Core\Identity\Infrastructure\Session\StaffSessionHandler:
+        arguments: ['@app.session_pdo', 43200]
+
+    # Customer sessions in the table customer_session, on the same connection and with the same lifetime (plan 31,
+    # section 5.2). The storage factory of the framework chooses between the two by the path alone (R-31-15).
+    App\Core\CustomerAccount\Infrastructure\Session\CustomerSessionHandler:
+        arguments: ['@app.session_pdo', 43200]
+
+    app.customer_session.storage_factory:
+        class: Symfony\Component\HttpFoundation\Session\Storage\NativeSessionStorageFactory
+        factory: ['App\Core\CustomerAccount\Infrastructure\Session\CustomerSessionStorage', 'factory']
+        arguments:
+            - '%session.storage.options%'
+            - '%app.customer_session.cookie%'
+            - '@App\Core\CustomerAccount\Infrastructure\Session\CustomerSessionHandler'
+            - '@app.customer_session.metadata_bag'
+
+    # A service of its own, not an inline one: this file is also read as plain YAML (ScaffoldPackagesTest).
+    app.customer_session.metadata_bag:
+        class: Symfony\Component\HttpFoundation\Session\Storage\MetadataBag
+        arguments: ['%session.metadata.storage_key%', '%session.metadata.update_threshold%', '%session.metadata.cookie_lifetime%']
+
+    App\Core\Shared\Infrastructure\Session\AreaSessionStorageFactory:
+        arguments:
+            $staff: '@session.storage.factory.native'
+            $customer: '@app.customer_session.storage_factory'
+
+    # Devices, "stay signed in" and links of the customer area (plan 31, sections 4.1 and 11; R-31-20, R-31-21): Identity's
+    # mechanics on Identity's tables, bound to the entry `account` and to the account table of the customer area. The
+    # staff services keep their names; with two device stores the port needs its alias.
+    App\Core\Identity\Application\SignedInDevices: '@App\Core\Identity\Infrastructure\Persistence\DoctrineSignedInDevices'
+
+    App\Core\Identity\Infrastructure\Persistence\DbalAreaDevices:
+        arguments:
+            $entry: account
+            $accountTable: customer_account
+
+    app.customer_devices: '@App\Core\Identity\Infrastructure\Persistence\DbalAreaDevices'
+
+    App\Core\Identity\Infrastructure\Persistence\DbalAreaLinks:
+        arguments:
+            $entry: account
+            $accountTable: customer_account
+
+    App\Core\Identity\Infrastructure\Persistence\DbalAreaResets:
+        arguments:
+            $entry: account
+            $accountTable: customer_account
+
+    App\Core\Identity\Application\Area\AccountDevices:
+        arguments:
+            $devices: '@app.customer_devices'
+
+    # A neutral notice of the area remembers its owner with the entry, so the orphan check looks in `customer_account`.
+    App\Core\Identity\Application\Area\AccountMails:
+        arguments:
+            $entry: account
+
+    # The windows of today's e-mail change, in the namespace `account` (R-31-48): three requests an hour per account,
+    # 60 checks and 10 redemptions an hour per client.
+    App\Core\Identity\Application\Area\EmailChangeLinks:
+        arguments:
+            $requests: '@app.email_change.budget'
+            $redemptions: '@App\Core\Identity\Application\LinkRedemptionBudget'
+            $checks: '@app.link.check_budget'
+            $entry: account
+
+    # Confirmation links of a registration (#2512): the windows of today's registration, 60 checks and 10 redemptions an
+    # hour per client in the namespace `account` (R-31-48).
+    App\Core\Identity\Application\Area\RegistrationLinks:
+        arguments:
+            $redemptions: '@App\Core\Identity\Application\LinkRedemptionBudget'
+            $checks: '@app.link.check_budget'
+            $entry: account
+
+    # Invitation and password reset links of the customer area (#2513): the windows of today's links and of "forgot
+    # password" in the namespace `account` (R-31-48).
+    App\Core\Identity\Application\Area\InvitationLinks:
+        arguments:
+            $redemptions: '@App\Core\Identity\Application\LinkRedemptionBudget'
+            $checks: '@app.link.check_budget'
+            $entry: account
+
+    App\Core\Identity\Application\Area\PasswordResetLinks:
+        arguments:
+            $redemptions: '@App\Core\Identity\Application\LinkRedemptionBudget'
+            $checks: '@app.link.check_budget'
+            $entry: account
+
+    App\Core\Identity\Presentation\Security\AreaSessionDevice:
+        arguments:
+            $devices: '@app.customer_devices'
+            $entry: account
+
+    app.customer_remember_tokens:
+        class: App\Core\Identity\Presentation\Security\RememberTokens
+        arguments:
+            $devices: '@app.customer_devices'
+            $secret: '%kernel.secret%'
+
+    app.customer_remember_me:
+        class: App\Core\Identity\Presentation\Security\StaffRememberMe
+        arguments:
+            $tokens: '@app.customer_remember_tokens'
+            $users: '@App\Core\CustomerAccount\Presentation\Security\CustomerUserProvider'
+            $devices: '@app.customer_devices'
+            $cookie: '__Host-bx_customer_remember%app.cookie_suffix%'
+            $logoutPath: /api/customer/logout
+
+    App\Core\Identity\Presentation\Security\StaffRememberMe:
+        arguments:
+            $cookie: '__Host-bx_remember%app.cookie_suffix%'
+            $users: '@App\Core\Identity\Presentation\Security\StaffUserProvider'
+
+    # The customer sign-in compares under the customer lock that staff changes take (multi-host safe).
+    App\Core\CustomerAccount\Application\CustomerSignIn:
+        arguments:
+            $locks: '@app.limiter_lock_factory'
+
+    # app_session belongs to the migrations. The Doctrine bridge's listener would add it to every ORM schema and probe the
+    # database with a CREATE TABLE first (an implicit commit on MariaDB); this replacement without tags switches it off.
+    doctrine.orm.listeners.pdo_session_handler_schema_listener:
+        class: Symfony\Bridge\Doctrine\SchemaListener\PdoSessionHandlerSchemaListener
+        arguments: ['@app.session_null_handler']
+
+    app.session_null_handler:
+        class: Symfony\Component\HttpFoundation\Session\Storage\Handler\NullSessionHandler
+
+    # Anti-spam ports owned by the contact context (R-31-02): accepted rows, the double-POST window and the field rules.
+    # QueueBacklog is the Mail context's DoctrineMailIntents (autowired).
+    App\Core\Shared\Application\AntiSpam\IntakeCounter: '@App\Core\Contact\Infrastructure\Persistence\DoctrineContactRequests'
+    App\Core\Shared\Application\AntiSpam\DuplicateGuard: '@App\Core\Contact\Infrastructure\Persistence\DoctrineContactRequests'
+    App\Core\Shared\Application\AntiSpam\SubmissionValidator: '@App\Core\Contact\Application\ContactSubmissionValidator'
+
+    # Scheduler checkpoints (ScheduleProvider) live below var/share: in the Compose stack the volume `share`, which php
+    # and worker mount together, never the tmpfs var/cache.
+    app.cache.scheduler:
+        class: Symfony\Component\Cache\Adapter\FilesystemAdapter
+        arguments: ['scheduler', 0, '%kernel.project_dir%/var/share/cache']
+
+    # Seals secret mail fields (invitation links) in queued payloads (R-95-35); prod refuses an empty SECRETS_KEY.
+    App\Core\Shared\Infrastructure\Crypto\SodiumFieldSealer:
+        arguments:
+            $secretsKey: '%env(default::SECRETS_KEY)%'
+            $appSecret: '%env(default::APP_SECRET)%'
+            $environment: '%kernel.environment%'
+
+    App\Core\Mail\Infrastructure\Crypto\SodiumMailCredentialVault:
+        arguments:
+            $secretsKey: '%env(default::SECRETS_KEY)%'
+            $appSecret: '%env(default::APP_SECRET)%'
+            $environment: '%kernel.environment%'
+
+    App\Core\Mail\Infrastructure\Imap\ImapConnection:
+        arguments:
+            $testHost: '%env(default:app.mail_test_imap_unconfigured:MAIL_TEST_IMAP_HOST)%'
+            $testPort: '%env(default:app.mail_test_imap_unconfigured:MAIL_TEST_IMAP_PORT)%'
+            $testEncryption: '%env(default:app.mail_test_imap_unconfigured:MAIL_TEST_IMAP_ENCRYPTION)%'
+            $testUsername: '%env(default:app.mail_test_imap_unconfigured:MAIL_TEST_IMAP_USER)%'
+            $testUsernames: '%env(default:app.mail_fixture_unconfigured:MAIL_TEST_IMAP_USERS)%'
+            $nativeSinkHost: '%env(default::DEV_NATIVE_MAILER_HOST)%'
+
+    App\Core\Mail\Infrastructure\Transport\DsnMailTransportFactory:
+        arguments:
+            $sinkDsn: '%env(default:app.mail_sink_dsn:MAIL_SINK_DSN)%'
+
+    App\Core\Mail\Infrastructure\Transport\AccountMailTransportFactory:
+        arguments: []
+    App\Core\Mail\Application\MailOutbox: '@App\Core\Mail\Infrastructure\Persistence\DoctrineMailOutbox'
+    App\Core\Mail\Application\MailInternalRecipients: '@App\Core\Mail\Infrastructure\Transport\OperatorMailTestRecipients'
+    App\Core\Mail\Application\MailSourceLinks: '@App\Core\Contact\Infrastructure\Resend\ContactMailSourceLinks'
+    App\Core\Mail\Application\MailResendSource: '@App\Core\Contact\Infrastructure\Resend\ContactMailResendSource'
+    App\Core\Mail\Application\IncomingMailbox: '@App\Core\Mail\Infrastructure\Imap\DdeboerIncomingMailbox'
+    App\Core\Mail\Application\VerifiedInbox: '@App\Core\Mail\Application\ReadVerifiedInbox'
+    App\Core\Mail\Application\AcceptedMailReferenceLookup: '@App\Core\Mail\Infrastructure\Persistence\DoctrineAcceptedMailReferenceLookup'
+    App\Core\Contact\Application\ContactImportCursors: '@App\Core\Contact\Infrastructure\Persistence\DoctrineContactImportCursors'
+    App\Core\Contact\Application\ContactDeletionLedger: '@App\Core\Contact\Infrastructure\Retention\FilesystemContactDeletionLedger'
+    App\Core\Mail\Application\SentMailbox: '@App\Core\Mail\Infrastructure\Imap\DdeboerSentMailbox'
+    App\Core\Mail\Application\MailServerState: '@App\Core\Mail\Infrastructure\Imap\SharedMailServerState'
+    App\Core\Shared\Application\MailboxRequirements: '@App\Core\Mail\Infrastructure\Imap\ImapRequirements'
+    App\Core\Mail\Application\MailResendDispatcher: '@App\Core\Mail\Infrastructure\Messenger\DoctrineMailDispatcher'
+    App\Core\Mail\Application\MailSnapshotStore: '@App\Core\Mail\Infrastructure\Persistence\LockedMailSnapshotStore'
+    App\Core\Mail\Application\MailContentErasures: '@App\Core\Mail\Infrastructure\Persistence\DoctrineMailContentErasures'
+    App\Core\Mail\Application\MailArchives: '@App\Core\Mail\Infrastructure\Persistence\DoctrineMailArchives'
+    App\Core\Contact\Application\ContactActivities: '@App\Core\Contact\Infrastructure\Persistence\DoctrineContactActivities'
+    App\Core\Contact\Application\ContactAttachments: '@App\Core\Contact\Infrastructure\Persistence\DoctrineContactAttachments'
+    App\Core\Contact\Application\ContactAttachmentFiles: '@App\Core\Contact\Infrastructure\Storage\LocalContactAttachmentFiles'
+    App\Core\Contact\Application\ContactStaffDirectory: '@App\Core\Contact\Infrastructure\IdentityContactStaffDirectory'
+    App\Core\Contact\Application\ContactAssignmentNotice: '@App\Core\Contact\Infrastructure\IdentityContactAssignmentNotice'
+    App\Core\Contact\Infrastructure\IdentityContactAssignmentNotice:
+        arguments:
+            $publicBaseUrl: '%env(APP_PUBLIC_BASE_URL)%'
+    App\Core\Mail\Application\MailTransportFactory: '@App\Core\Mail\Infrastructure\Transport\AccountMailTransportFactory'
+
+    # Mail transport and address roles from the environment (R-95-54); the operator's own addresses win over them in
+    # OperatorMailRouting. Invalid values throw when the configuration is first used; app:mail:check reports them.
+    App\Core\Shared\Application\InitialMailRecipients:
+        arguments:
+            $contact: '%env(default::MAIL_INITIAL_CONTACT_RECIPIENT)%'
+            $system: '%env(default::MAIL_INITIAL_SYSTEM_RECIPIENT)%'
+
+    App\Core\Shared\Application\MailConfiguration:
+        factory: ['App\Core\Shared\Application\MailConfiguration', 'fromEnvironment']
+        arguments:
+            $env:
+                MAILER_DSN: '%env(default::MAILER_DSN)%'
+                MAIL_FROM_ADDRESS: '%env(default::MAIL_FROM_ADDRESS)%'
+                MAIL_BOUNCE_ADDRESS: '%env(default::MAIL_BOUNCE_ADDRESS)%'
+                MAIL_PUBLIC_REPLY_ADDRESS: '%env(default::MAIL_PUBLIC_REPLY_ADDRESS)%'
+                MAIL_CLAIM_TIMEOUT: '%env(default::MAIL_CLAIM_TIMEOUT)%'
+            $environment: '%kernel.environment%'
+            $redeliverTimeout: '%app.messenger_redeliver_timeout%'
+
+    # Consumer facades configure this existing metadata-operation helper explicitly.
+    App\Core\Shared\Application\RootCatalog: { autowire: false, autoconfigure: false, abstract: true }
+    # A failed optional sink save can close the entity manager; required seeders must finish first.
+    App\Core\Mail\Application\SeedSinkMailAccount:
+        arguments:
+            $fixture: '%app.mail_persona_fixture%'
+        tags:
+            - { name: app.seeder, priority: -100 }
+
+    App\Core\Fixtures\PersonaMailFixtureCommand:
+        arguments:
+            $fixture: '%app.mail_persona_fixture%'
+
+    App\Core\Mail\Application\MailRoutePolicy:
+        factory: ['App\Core\Mail\Application\MailRoutePolicy', 'fromEnvironment']
+        arguments:
+            $env:
+                DOCKER_MODE: '%env(default:app.mail_runtime_default:DOCKER_MODE)%'
+                MAIL_LIVE_TEST: '%env(default::MAIL_LIVE_TEST)%'
+                MAIL_LIVE_ALLOWLIST: '%env(default::MAIL_LIVE_ALLOWLIST)%'
+                MAIL_SINK_DSN: '%env(default:app.mail_sink_dsn:MAIL_SINK_DSN)%'
+                MAIL_TEST_SMTP_HOST: '%env(default:app.mail_fixture_unconfigured:MAIL_TEST_SMTP_HOST)%'
+                MAIL_TEST_SMTP_PORT: '%env(default:app.mail_fixture_unconfigured:MAIL_TEST_SMTP_PORT)%'
+                MAIL_TEST_SMTP_ENCRYPTION: '%env(default:app.mail_fixture_unconfigured:MAIL_TEST_SMTP_ENCRYPTION)%'
+                MAIL_TEST_SMTP_USERS: '%env(default:app.mail_fixture_unconfigured:MAIL_TEST_SMTP_USERS)%'
+                DEV_NATIVE_MAILER_HOST: '%env(default::DEV_NATIVE_MAILER_HOST)%'
+
+    App\Core\Site\Application\PageStore: '@App\Core\Site\Infrastructure\Persistence\DoctrinePageStore'
+    App\Core\Site\Application\PageContent: '@App\Core\Blog\Infrastructure\EditorialPageContent'
+
+    App\Core\Site\Application\PageContentLifecycle: '@App\Core\Site\Application\DetachPageContent'
+
+    App\Core\Site\Application\PageDiscovery: '@App\Core\Site\Application\ReadPages'
+    App\Core\Site\Application\BlogAddress: '@App\Core\Site\Infrastructure\Persistence\ManagedBlogAddress'
+    App\Core\Shared\Application\StarterSitemap: '@App\Core\Site\Application\SystemSitemap'
+    App\Core\Site\Application\ProjectSitemapReader: '@App\Core\Site\Application\ProjectSitemap'
+    App\Core\Site\Application\PageTargets: '@App\Core\Site\Infrastructure\RoutedPageTargets'
+
+    App\Core\Identity\Presentation\Security\RememberTokens:
+        arguments:
+            $secret: '%kernel.secret%'
+
+when@test:
+    parameters:
+        # Exercise the fallback logo assertions with a non-default version. Project overrides still win.
+        app.mail_logo_version: 42
+        # Unit tests script sink provisioning; kernel and fixture tests never contact a real sink.
+        app.mail_seed_sink_dsn: ''
+        app.content_dir: '%kernel.project_dir%/tests/Fixtures/content'
+        # app.contact.attachments for the tests is pinned in config/pins/test.yaml, which wins over config/project/*.
+        app.templates_project_dir: '%kernel.project_dir%/tests/Fixtures/templates/project'
+
+    services:
+        App\Tests\Support\GallerySubscriber:
+            public: true
+            tags:
+                - { name: messenger.message_handler, bus: event.bus, from_transport: async }
+
+        # HiddenDeadlockTest runs messenger:consume on a message whose handler loses its transaction (#3082).
+        App\Tests\Support\DeadlockProbeHandler:
+            arguments: ['@doctrine.dbal.default_connection']
+            tags:
+                - { name: messenger.message_handler, bus: messenger.bus.default }
+
+        App\Tests\Support\BlogPermissions:
+            decorates: App\Core\Identity\Application\PermissionCatalog
+            public: true
+            arguments: ['@App\Tests\Support\BlogPermissions.inner']
+
+        # First-site inserts precede tests that replace the application clock.
+        app.settings_seed_clock:
+            class: App\Tests\Support\FixedClock
+
+        # date.year is fixed in tests
+        App\Core\Shared\Application\Clock:
+            class: App\Tests\Support\FixedClock
+
+        # Worker tests that run messenger:consume script the SMTP server through this public switch in front of the
+        # configured transport factory.
+        App\Core\Mail\Application\MailTransportFactory: '@App\Tests\Support\SwitchableTransportFactory'
+        App\Tests\Support\LeakedPasswordStub: ~
+
+        # Loader kernels attach this logger to DBAL to inject write failures at real transaction boundaries.
+        App\Tests\Support\SetLoadFailure:
+            public: true
+
+        # A second build-out block type (R-32-04) for the block tests; `x-demo` is the real example in src/Project.
+        App\Tests\Support\PageBlockType:
+            tags: ['app.block_type']
+
+        App\Tests\Support\SetProjectBlockType:
+            tags: ['app.block_type']
+
+        App\Tests\Support\ExternalLinkBlockType:
+            tags: ['app.block_type']
+
+        # A build-out's typed contact fields (R-31-12) for the mail and form tests; declares nothing unless a test enables it.
+        App\Tests\Support\ProjectRequestFields:
+            tags: ['app.contact_form_extension']
+
+        App\Tests\Support\SwitchableTransportFactory:
+            public: true
+            arguments: ['@App\Core\Mail\Infrastructure\Transport\AccountMailTransportFactory']

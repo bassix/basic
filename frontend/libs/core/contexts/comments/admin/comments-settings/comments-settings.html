@@ -1,0 +1,37 @@
+@if (manifest.error()) {
+  <bx-alert tone="error" [heading]="'admin.settings.loadFailed' | transloco">
+    <bx-button variant="secondary" (click)="manifest.reload()">{{
+      'admin.settings.retry' | transloco
+    }}</bx-button>
+  </bx-alert>
+}
+@if (available()) {
+  <section class="section" aria-labelledby="comments-preferences-title">
+    <h2 tabindex="-1" id="comments-preferences-title">{{ 'admin.comments.title' | transloco }}</h2>
+    <p class="note">{{ 'admin.commentsSettings.privacy' | transloco }}</p>
+    <bx-switch
+      [checked]="preferences().defaultOpen"
+      [disabled]="readonly()"
+      (checkedChange)="change('defaultOpen', $event)"
+    >
+      {{ 'admin.commentsSettings.defaultOpen' | transloco }}
+    </bx-switch>
+    <bx-form-field [label]="'admin.commentsSettings.audience' | transloco" [hint]="audienceHint()">
+      <bx-select
+        [options]="audiences()"
+        [value]="
+          modules.active('customers') && preferences().customersOnly ? 'customers' : 'everyone'
+        "
+        [disabled]="readonly()"
+        (valueChange)="change('customersOnly', $event === 'customers')"
+      />
+    </bx-form-field>
+    <bx-switch
+      [checked]="preferences().notifyOperator"
+      [disabled]="readonly()"
+      (checkedChange)="change('notifyOperator', $event)"
+    >
+      {{ 'admin.commentsSettings.notify' | transloco }}
+    </bx-switch>
+  </section>
+}

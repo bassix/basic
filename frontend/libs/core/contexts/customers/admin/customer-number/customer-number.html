@@ -1,0 +1,50 @@
+<bx-button variant="secondary" [disabled]="disabled()" (click)="start()">{{
+  'admin.people.number.change' | transloco
+}}</bx-button>
+<bx-dialog
+  describedBy="customer-number-warning"
+  initialFocus="form input, form select"
+  [heading]="'admin.people.number.title' | transloco"
+  [open]="opened()"
+  [locked]="busy()"
+  [closeGuard]="guard"
+  (openChange)="opened.set($event)"
+>
+  @if (opened()) {
+    <form novalidate (submit)="save($event)">
+      <p id="customer-number-warning">{{ 'admin.people.number.warning' | transloco }}</p>
+      <fieldset [bxBusyFields]="busy()">
+        <bx-form-field
+          [label]="'admin.people.number.label' | transloco"
+          [required]="true"
+          [error]="
+            !stale() && draft.number().touched() && draft.number().invalid()
+              ? ('admin.people.number.invalid' | transloco)
+              : undefined
+          "
+        >
+          <bx-input
+            autocomplete="off"
+            [formField]="draft.number"
+            (valueChange)="!stale() && failure.set('')"
+          />
+        </bx-form-field>
+      </fieldset>
+      @if (failure(); as error) {
+        <bx-alert tone="error">{{ error | transloco }}</bx-alert>
+      }
+      <div class="buttons">
+        <bx-button variant="secondary" [disabled]="busy()" (click)="cancel()">{{
+          'admin.users.cancel' | transloco
+        }}</bx-button>
+        @if (stale()) {
+          <bx-button (click)="reload()">{{ 'account.area.details.reload' | transloco }}</bx-button>
+        } @else {
+          <bx-button type="submit" [loading]="busy()">{{
+            'admin.customers.save' | transloco
+          }}</bx-button>
+        }
+      </div>
+    </form>
+  }
+</bx-dialog>

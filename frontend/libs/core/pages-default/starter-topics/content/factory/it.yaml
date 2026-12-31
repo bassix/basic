@@ -1,0 +1,51 @@
+title: La fabbrica di software con IA
+description: 'Come una sua richiesta arriva sul sito, controllata passo dopo passo.'
+sections:
+  - heading: Dall’idea alla nuova versione
+    paragraphs:
+      - 'Facciamo un esempio. I visitatori telefonano per sapere se il messaggio inviato dal modulo di contatto è arrivato. Lei vorrebbe che subito dopo l’invio comparisse una risposta chiara. Con questa sola frase la fabbrica può già cominciare.'
+      - 'Ne nasce un’attività con due casi. In uno il messaggio arriva, nell’altro l’invio non riesce. Una bozza mostra entrambe le risposte, anche sul piccolo schermo di un telefono. Poi si realizza, si controlla e si pubblica.'
+    picture:
+      alt: 'A sinistra c’è il modulo di contatto prima della modifica, senza risposta dopo l’invio. Cinque passi scendono dall’attività alla bozza, alla realizzazione, al controllo e alla nuova versione. Se il controllo trova qualcosa, si torna alla realizzazione. A destra c’è il modulo dopo la modifica. Dice se il messaggio è arrivato o non è stato inviato.'
+      caption: 'L’esempio del testo. Dopo l’invio il modulo dice se il messaggio è arrivato.'
+      labels:
+        before: Prima
+        nothing: nessuna risposta
+        after: Dopo
+        sent: Arrivato
+        failed: Non inviato
+        task: [Attività, chi scrive sa se il messaggio è arrivato]
+        draft: [Bozza, 'mostra la risposta, anche sul telefono']
+        build: [Realizzazione, codice e test per i due casi]
+        check: [Controllo, 'revisione, test, prova nel browser']
+        publish: [Nuova versione, contiene la risposta]
+        fix: correggere
+  - heading: Chi fa che cosa
+    paragraphs:
+      - 'Il committente è lei. Decide che cosa si realizza e guarda il risultato. Il product owner pianifica il lavoro, lo distribuisce e lo approva. Di questo ruolo e dello sviluppo si occupano agenti di IA. Ogni agente riceve un compito ben delimitato.'
+      - 'Nessuno rivede il proprio lavoro. La revisione passa a un altro agente, di solito con il modello di IA di un altro produttore. Un altro ancora percorre il sito nel browser come un visitatore. Dopo un errore, per esempio, manda un secondo messaggio e guarda quale dei due arriva.'
+      - 'Il risultato si prova di persona nel browser, e non serve leggere il codice che c’è dietro. Se qualcosa non le piace, lo dica con parole sue e la fabbrica lo corregge.'
+  - heading: Regole, strumenti e controlli
+    paragraphs:
+      - 'Tutte le regole sono scritte nel progetto. Persone e IA leggono le stesse pagine. Lì vedono quali elementi esistono già e come un modulo tratta ciò che si scrive. Le regole dicono anche quando un’attività è finita.'
+      - 'A ogni modifica i test partono da soli. Esaminano il codice e cercano password salvate per sbaglio. Prima di ogni nuova versione percorrono anche le pagine più importanti. Una modifica entra solo se la revisione la approva e tutti i test riescono.'
+  - heading: 'Otto schemi, ognuno con una protezione'
+    paragraphs:
+      - 'Per lavorare con agenti di IA esistono schemi noti. La fabbrica ne usa otto e non si affida a nessuno da solo. Ognuno ha una protezione, cioè un limite, una condizione di arresto o un giudice indipendente.'
+    items:
+      - 'Passo dopo passo. Un compito attraversa tappe fisse e ognuna finisce con un controllo misurabile.'
+      - 'Il posto giusto. Le regole stabiliscono quale modello costruisce e quale controlla. Un tentativo fallito non si ripete identico.'
+      - 'Fianco a fianco. Più agenti costruiscono insieme, se possibile in aree diverse. Ognuno ha la propria copia di lavoro.'
+      - 'Pensare, agire, guardare. L’agente misura i suoi progressi con i test. Un limite di tempo ferma il lavoro che gira a vuoto.'
+      - 'Prima pianificare, poi costruire. Dopo ogni parte ci si chiede se il resto del piano regge ancora.'
+      - 'Imparare dalle critiche. Il giudizio arriva sempre da fuori, perché un modello fatica a vedere i propri errori.'
+      - 'Uno guida. Il product owner pianifica e approva. L’esecuzione spetta ad agenti con un incarico limitato.'
+      - 'Decide la persona. Un breve elenco indica che cosa aspetta la sua decisione. Nient’altro ferma il lavoro.'
+  - heading: Dopo la pubblicazione
+    paragraphs:
+      - 'Ogni settimana esce una nuova versione. Contiene ciò che a quel punto è finito e controllato. Un elenco racconta a parole che cosa è cambiato e a che cosa fare attenzione durante l’aggiornamento. Si può leggere in qualsiasi momento.'
+      - 'Se più tardi emerge un difetto, diventa la prossima attività e segue la stessa strada delle altre. Anche tra un anno l’attività dirà che cosa si era deciso e perché.'
+  - heading: La fabbrica nel suo progetto
+    paragraphs:
+      - 'Il suo progetto riceve regole e controlli già alla creazione. Il suo team può usarli oppure continuare a sviluppare come è abituato. Una guida segue un esempio dall’inizio alla fine e mostra come la fabbrica consegna la prima modifica.'
+      - 'Il sito funziona senza IA. La fabbrica entra in gioco quando si vuole cambiare o aggiungere qualcosa. Non gira sul server del suo sito.'

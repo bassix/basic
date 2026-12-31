@@ -1,0 +1,18 @@
+<bx-styleguide-layout page="overview">
+  <bx-styleguide-cards [pages]="layers" [label]="'styleguide.overview.layers' | transloco" />
+
+  <section class="direction" aria-labelledby="overview-direction">
+    <h2 id="overview-direction">{{ 'styleguide.overview.direction.title' | transloco }}</h2>
+    <p>{{ 'styleguide.overview.direction.text' | transloco }}</p>
+    <ol class="flow">
+      @for (key of direction; track key) {
+        <li>
+          <span class="layer">{{ 'styleguide.pages.' + key + '.title' | transloco }}</span>
+          @if (!$last) {
+            <span class="arrow" aria-hidden="true">→</span>
+          }
+        </li>
+      }
+    </ol>
+  </section>
+</bx-styleguide-layout>

@@ -1,0 +1,29 @@
+@reference "#basic.css";
+
+:host {
+  @apply relative flex min-w-0 flex-col gap-3 text-body-2;
+
+  bx-search-field {
+    @apply w-full max-w-80 md:w-64;
+  }
+
+  bx-tab {
+    @apply min-w-0 basis-full border-t border-admin-line;
+  }
+
+  header {
+    @apply my-3 flex flex-wrap items-baseline gap-2 text-dense-label;
+  }
+
+  h2 {
+    @apply text-title text-heading;
+  }
+
+  .modules {
+    @apply divide-y divide-admin-line rounded-lg border border-admin-line bg-admin-card;
+  }
+
+  .note {
+    @apply text-on-surface-variant;
+  }
+}

@@ -1,0 +1,98 @@
+# GET previews requires the same signed-in admin.access session as the style guide.
+# Run auth/login.http first. These GETs never send, queue or persist mail.
+
+### [smoke] Catalogue
+GET {{base}}/api/admin/mail-previews
+Accept: application/json
+
+> {%
+    client.test("[smoke] Catalogue", () => {
+        try {
+            client.assert(response.status === 200 && response.headers.valueOf("Cache-Control").includes("no-store") && response.body.templates.length === 12 && response.body.locales.length === 7, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Catalogue");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Catalogue");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Rendered HTML and text
+GET {{base}}/api/admin/mail-previews/invitation/de
+Accept: application/json
+
+> {%
+    client.test("[smoke] Rendered HTML and text", () => {
+        try {
+            client.assert(response.status === 200 && response.body.html.includes('<html lang="de">') && response.body.text.includes('https://example.invalid/admin/invitation?token=synthetic-preview'), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Rendered HTML and text");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Rendered HTML and text");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Confirmation without links
+GET {{base}}/api/admin/mail-previews/contact-confirmation/en
+Accept: application/json
+
+> {%
+    client.test("[smoke] Confirmation without links", () => {
+        try {
+            client.assert(response.status === 200 && !/<(?:a|[^>]+\shref)\b/i.test(response.body.html.split('class="mail-content"')[1].split(/<\/td><\/tr\s*>/)[0]), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Confirmation without links");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Confirmation without links");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Newsletter formats
+GET {{base}}/api/admin/mail-previews/newsletter/en
+Accept: application/json
+
+> {%
+    client.test("[smoke] Newsletter formats", () => {
+        try {
+            client.assert(response.status === 200 && response.body.html.includes('class="mail-prose"') && response.body.text.includes('Unsubscribe: https://example.invalid/'), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Newsletter formats");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Newsletter formats");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Unknown template
+GET {{base}}/api/admin/mail-previews/unknown/en
+Accept: application/json
+
+> {%
+    client.test("[negative] Unknown template", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Unknown template");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Unknown template");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Unknown locale
+GET {{base}}/api/admin/mail-previews/invitation/xx
+Accept: application/json
+
+> {%
+    client.test("[negative] Unknown locale", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Unknown locale");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Unknown locale");
+            throw error;
+        }
+    });
+%}

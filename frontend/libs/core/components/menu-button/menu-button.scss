@@ -1,0 +1,72 @@
+@reference "#basic.css";
+
+:host {
+  @apply relative inline-block text-on-surface-variant;
+
+  .trigger {
+    @apply inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center gap-1 rounded-md px-2 text-label text-inherit;
+  }
+
+  &.submenu {
+    @apply block w-full;
+  }
+
+  .trigger.submenu {
+    @apply min-h-admin-control w-full justify-between px-3 text-start text-on-surface;
+  }
+
+  .trigger.square {
+    @apply h-11 w-11 shrink-0 p-0;
+  }
+
+  // the accessible name of the button; the visible part is the icon and the short text
+  .label {
+    @apply sr-only;
+  }
+
+  // a long text (a person's name) is cut visually; the accessible name keeps it whole
+  .text {
+    @apply max-w-32 truncate;
+  }
+
+  &.compact .text {
+    @apply max-lg:sr-only;
+  }
+
+  &.touch .trigger {
+    @apply max-lg:min-h-11 max-lg:min-w-11;
+  }
+
+  .list {
+    @apply absolute left-0 top-full z-dropdown mt-1 flex min-w-56 flex-col gap-1 rounded-md border border-outline bg-surface p-1 text-on-surface shadow-medium;
+
+    &.end {
+      @apply left-auto right-0;
+    }
+
+    &.auto {
+      @apply fixed top-header-offset bottom-auto left-gutter right-auto m-0 min-w-0 w-56 overflow-y-auto;
+    }
+
+    &.above {
+      @apply top-auto bottom-full mt-0 mb-1;
+    }
+  }
+}
+
+// Style-guide states share the real controls' styles.
+:host .trigger:hover,
+:host .trigger[aria-expanded='true'],
+:host([data-state='hover']) .trigger {
+  @apply bg-surface-variant text-on-surface;
+}
+
+:host .trigger:focus-visible,
+:host([data-state='focus']) .trigger {
+  @apply outline-2 outline-offset-2 outline-focus-ring;
+}
+
+// Rows own their state foreground; the trigger inherits it and the list keeps its surface foreground.
+:host-context([data-row-state]) {
+  @apply text-inherit;
+}

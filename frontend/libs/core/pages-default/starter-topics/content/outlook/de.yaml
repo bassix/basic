@@ -1,0 +1,42 @@
+title: Wie es weitergeht
+description: 'Welche Bereiche geplant sind und was Sie heute schon nutzen können.'
+sections:
+  - heading: Was heute da ist
+    paragraphs:
+      - 'Website, Verwaltung und Module können Sie heute schon nutzen. Anmeldung, Rechte, Medien, E-Mail und Design gibt es dabei nur einmal, für alle Teile gemeinsam. Auf dieser Plattform sollen auch die nächsten Bereiche aufbauen. Vieles, was etwa ein Shop braucht, ist damit schon vorhanden. E-Mails verschickt die Website schon selbst.'
+      - 'Geplant sind ein Shop, ein Kundenportal und Unternehmenssoftware. Einen Termin dafür gibt es noch nicht. Jeder Teil bleibt optional. Wer nur eine Website möchte, behält auch später nur eine Website.'
+      - 'Die neuen Teile sollen als Module kommen. Sie stehen dann in derselben Liste wie der Blog und haben ihren eigenen Schalter. An Ihrer Website ändert sich nichts, solange Sie ihn nicht umlegen.'
+    picture:
+      alt: 'Links steht, was es heute gibt, nämlich Website, Verwaltung und Module. Rechts stehen mit gestrichelten Rahmen die geplanten Teile Shop, Kundenportal und Unternehmenssoftware, jeder nach Wahl. Beide Seiten ruhen auf einer gemeinsamen Plattform mit Anmeldung, Rechten, Medien, E-Mail und Design.'
+      caption: 'Durchgezogene Linien zeigen, was es gibt. Gestrichelte Linien zeigen, was geplant ist.'
+      labels:
+        today: Heute
+        site: [Website, 'öffentlich, in bis zu sieben Sprachen']
+        admin: [Verwaltung, 'Seiten, Medien, Zugänge']
+        modules: [Module, 'zum Beispiel Blog, Kontakt, Newsletter']
+        planned: 'Geplant, jeder Teil nach Wahl'
+        shop: [Shop, 'Katalog, Warenkorb, Kasse']
+        portal: [Kundenportal, 'Bestellungen, Dokumente, Nachrichten']
+        business: [Unternehmenssoftware, tägliche Abläufe im Team]
+        platform: Eine gemeinsame Plattform
+        signin: Anmeldung
+        rights: Rechte
+        media: Medien
+        mail: E-Mail
+        design: Design
+  - heading: Shop
+    planned: true
+    paragraphs:
+      - 'Im Shop sollen Kunden Ihre Produkte in einem Katalog finden, in den Warenkorb legen und an der Kasse bestellen. Er richtet sich an Projekte, die über ihre Website verkaufen möchten. Welche Zahlungsarten er kennen wird, ist noch nicht entschieden.'
+      - 'Bis dahin stellen Sie Produkte auf normalen Seiten vor, mit Text und Bildern. Wer etwas kaufen möchte, schreibt Ihnen über das Kontaktformular. Für kleine Mengen genügt das oft. Nebenbei sehen Sie, welche Fragen Käufer vor einer Bestellung stellen.'
+  - heading: Kundenportal
+    planned: true
+    paragraphs:
+      - 'Im Portal sollen Kunden alles finden, was zu ihnen gehört. Dazu zählen Bestellungen, Dokumente und Nachrichten. Wer eine Frage zu einer Lieferung hat, soll sie direkt bei der Bestellung stellen können.'
+      - 'Der erste Teil entsteht gerade. Mit Kundenkonten sollen sich Besucher anmelden und ihre Angaben selbst pflegen. Sie legen dann fest, ob sich jeder registrieren darf oder nur, wer von Ihnen eingeladen wird. In die Verwaltung führt ein Kundenkonto nie. Diese Trennung soll auch für das Portal gelten. Nachrichten schreiben Ihnen Kunden bis dahin über das Kontaktformular.'
+  - heading: Unternehmenssoftware
+    planned: true
+    paragraphs:
+      - 'Hinter jeder Bestellung steckt Arbeit. Jemand packt das Paket und schreibt die Rechnung, eine Kollegin beantwortet Rückfragen. Solche Abläufe sollen später auf derselben Plattform Platz finden, mit denselben Zugängen und Rechten.'
+      - 'Welche Abläufe den Anfang machen, ist noch offen. Für Kontaktanfragen gibt es bereits eine gemeinsame Liste. Ihr Team weist sie dort einer Person zu, antwortet per E-Mail und hakt sie ab. Notizen für Kollegen bleiben intern.'
+      - 'Möchten Sie sich vorbereiten, dann verfolgen Sie eine gewöhnliche Anfrage vom Eingang bis zum Abschluss. Notieren Sie, wer sie in die Hand nimmt und wo sie liegen bleibt. Mit dieser Liste können Sie später entscheiden, ob Ihnen einer der geplanten Teile Arbeit abnimmt. Vielleicht reicht am Ende auch ein klarerer Satz auf der Website.'

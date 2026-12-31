@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 768 502" width="768" height="502" role="img">
+<title>At the top are your visitors and your team. Visitors use the public website, your team uses the admin area. Both share one design system and ask the same API, which checks what a person may see. Below are the modules. Pages, media and e-mail are always there. Blog, comments, contact, newsletter, customers and statistics are optional. At the bottom is the database.</title>
+<style>text{font-family:Arial, Helvetica, 'Liberation Sans', sans-serif}.page{fill:#faf8f5}.group{fill:none;stroke:#7a7a77}.band{fill:#cce5ff;fill-opacity:.6;stroke:#007dbd;stroke-width:2}.own{fill:#ffdbc9;fill-opacity:.6;stroke:#e06900;stroke-width:2}path{fill:none;stroke:#007dbd;stroke-width:2}path.accent{stroke:#e06900}path.head{fill:#007dbd;stroke:none}path.head.accent{fill:#e06900}.box{fill:#ffffff;stroke:#007dbd;stroke-width:2}.box.accent{stroke:#e06900}.box.own{fill:#ffdbc9;stroke:#e06900}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#7a7a77;stroke:none}.box.field{stroke:#7a7a77;stroke-width:1}.box.button{fill:#007dbd;stroke:none}text{fill:#0b2a3c;font-weight:700}text.text{fill:#4f4539;font-weight:400}text.digit{fill:#ffffff}
+@media (prefers-color-scheme:dark){.page{fill:#15171b}.group{fill:none;stroke:#a7a8ad}.band{fill:#004b73;fill-opacity:.6;stroke:#2b98dd;stroke-width:2}.own{fill:#753400;fill-opacity:.6;stroke:#fc7800;stroke-width:2}path{fill:none;stroke:#2b98dd;stroke-width:2}path.accent{stroke:#fc7800}path.head{fill:#2b98dd;stroke:none}path.head.accent{fill:#fc7800}.box{fill:#0f1115;stroke:#2b98dd;stroke-width:2}.box.accent{stroke:#fc7800}.box.own{fill:#753400;stroke:#fc7800}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#a7a8ad;stroke:none}.box.field{stroke:#a7a8ad;stroke-width:1}.box.button{fill:#2b98dd;stroke:none}text{fill:#f2f4f7;font-weight:700}text.text{fill:#d3c4b4;font-weight:400}text.digit{fill:#ffffff}}</style>
+<rect class="page" x="-16" y="-16" width="768" height="502" rx="12"/>
+<rect class="band" x="2" y="62" width="732" height="98.69999999999999" rx="14"/>
+<rect class="group" x="256" y="266.7" width="478" height="120.69999999999999" rx="14" stroke-dasharray="7 5"/>
+<rect class="group" x="2" y="266.7" width="242" height="120.69999999999999" rx="14" stroke-dasharray="7 5"/>
+<path class="accent" d="M188 36V52"/>
+<path class="head accent" d="M188 61l-6 -11h12z"/>
+<path class="starter" d="M188 160.7V176.7"/>
+<path class="head starter" d="M188 185.7l-6 -11h12z"/>
+<path class="accent" d="M548 36V52"/>
+<path class="head accent" d="M548 61l-6 -11h12z"/>
+<path class="starter" d="M548 160.7V176.7"/>
+<path class="head starter" d="M548 185.7l-6 -11h12z"/>
+<path class="starter" d="M123 240.7V256.7"/>
+<path class="head starter" d="M123 265.7l-6 -11h12z"/>
+<path class="starter" d="M123 387.4V403.4"/>
+<path class="head starter" d="M123 412.4l-6 -11h12z"/>
+<path class="starter" d="M495 240.7V256.7"/>
+<path class="head starter" d="M495 265.7l-6 -11h12z"/>
+<path class="starter" d="M495 387.4V403.4"/>
+<path class="head starter" d="M495 412.4l-6 -11h12z"/>
+<rect class="box own" x="14" y="2" width="348" height="34" rx="10"/>
+<rect class="box own" x="374" y="2" width="348" height="34" rx="10"/>
+<rect class="box starter" x="14" y="94.7" width="348" height="54" rx="10"/>
+<rect class="box starter" x="374" y="94.7" width="348" height="54" rx="10"/>
+<rect class="box starter" x="2" y="186.7" width="732" height="54" rx="10"/>
+<rect class="box starter" x="268" y="299.4" width="143.33333333333334" height="34" rx="10"/>
+<rect class="box starter" x="423.33333333333337" y="299.4" width="143.33333333333334" height="34" rx="10"/>
+<rect class="box starter" x="578.6666666666667" y="299.4" width="143.33333333333334" height="34" rx="10"/>
+<rect class="box starter" x="268" y="341.4" width="143.33333333333334" height="34" rx="10"/>
+<rect class="box starter" x="423.33333333333337" y="341.4" width="143.33333333333334" height="34" rx="10"/>
+<rect class="box starter" x="578.6666666666667" y="341.4" width="143.33333333333334" height="34" rx="10"/>
+<rect class="box starter" x="14" y="299.4" width="103" height="34" rx="10"/>
+<rect class="box starter" x="129" y="299.4" width="103" height="34" rx="10"/>
+<rect class="box starter" x="14" y="341.4" width="218" height="34" rx="10"/>
+<rect class="box starter" x="2" y="413.4" width="732" height="54" rx="10"/>
+<text class="title" transform="translate(188 24.2)" font-size="13.46" text-anchor="middle">Visitors</text>
+<text class="title" transform="translate(548 24.2)" font-size="13.46" text-anchor="middle">Your team</text>
+<text class="title" transform="translate(368 85.8)" font-size="15.3" text-anchor="middle">One design system</text>
+<text class="title" transform="translate(188 118.7)" font-size="15.3" text-anchor="middle">Public website</text>
+<text class="text" transform="translate(188 135.8)" font-size="12.6" text-anchor="middle">read, ask, subscribe</text>
+<text class="title" transform="translate(548 118.7)" font-size="15.3" text-anchor="middle">Admin area</text>
+<text class="text" transform="translate(548 135.8)" font-size="12.6" text-anchor="middle">write and publish content</text>
+<text class="title" transform="translate(368 210.7)" font-size="15.3" text-anchor="middle">API</text>
+<text class="text" transform="translate(368 227.8)" font-size="12.6" text-anchor="middle">hands out what this person may see</text>
+<text class="title" transform="translate(270 290.5)" font-size="15.3" text-anchor="start">Your choice</text>
+<text class="title" transform="translate(339.7 321.6)" font-size="13.46" text-anchor="middle">Blog</text>
+<text class="title" transform="translate(495 321.6)" font-size="13.46" text-anchor="middle">Comments</text>
+<text class="title" transform="translate(650.3 321.6)" font-size="13.46" text-anchor="middle">Contact</text>
+<text class="title" transform="translate(339.7 363.6)" font-size="13.46" text-anchor="middle">Newsletter</text>
+<text class="title" transform="translate(495 363.6)" font-size="13.46" text-anchor="middle">Customers</text>
+<text class="title" transform="translate(650.3 363.6)" font-size="13.46" text-anchor="middle">Statistics</text>
+<text class="title" transform="translate(16 290.5)" font-size="15.3" text-anchor="start">Always there</text>
+<text class="title" transform="translate(65.5 321.6)" font-size="13.46" text-anchor="middle">Pages</text>
+<text class="title" transform="translate(180.5 321.6)" font-size="13.46" text-anchor="middle">Media</text>
+<text class="title" transform="translate(123 363.6)" font-size="13.46" text-anchor="middle">E-mail</text>
+<text class="title" transform="translate(368 437.4)" font-size="15.3" text-anchor="middle">Database</text>
+<text class="text" transform="translate(368 454.5)" font-size="12.6" text-anchor="middle">MariaDB, PostgreSQL or SQLite</text>
+</svg>

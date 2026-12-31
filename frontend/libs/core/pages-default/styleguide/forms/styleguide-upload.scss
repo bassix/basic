@@ -1,0 +1,17 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .part {
+    @apply flex flex-col gap-2;
+  }
+
+  .cell {
+    @apply flex flex-col gap-1;
+  }
+
+  .state {
+    @apply text-body-2 text-on-surface-variant;
+  }
+}

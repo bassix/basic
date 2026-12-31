@@ -1,0 +1,13 @@
+bin/ai-codex.sh
+bin/lib/independent-review.py
+bin/review-independent.sh
+bin/review-dispatch.sh
+bin/ai-claude-review.sh
+bin/ai-agy-review.sh
+bin/local-agent-dispatch.sh
+bin/lib/local-pr-review.py
+bin/ai-ollama.sh
+bin/lib/ollama_client.py
+bin/ai-crew.py
+bin/ai-images
+bin/supervisor-wake.sh

@@ -1,0 +1,145 @@
+# CD for the development host: serialized deployments, the job container and SSH key handling.
+# Builds run over SSH in the archived release on the configured host; no registry or uses: actions.
+name: CD dev
+
+on:
+  push:
+    branches: [develop]
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # Fail closed (#1033): a repository deploys only to the dev target it configured itself (repository variable
+  # DEPLOY_ENABLED_DEV=true, docs/cd.md). Without it this job is skipped and nothing is contacted.
+  # The notice runs on the general label (#1059): it needs no runner with deploy access.
+  deploy-dev-disabled:
+    if: ${{ vars.DEPLOY_ENABLED_DEV != 'true' }}
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    container:
+      image: docker:29.9.0-cli
+    steps:
+      - name: Notice
+        shell: sh
+        run: |
+          echo "::notice::CD dev is disabled for this repository: DEPLOY_ENABLED_DEV is not 'true'. Nothing was deployed or contacted. See docs/cd.md."
+  deploy-dev:
+    if: ${{ vars.DEPLOY_ENABLED_DEV == 'true' }}
+    # No Docker socket and no host mount (#2094): the job needs only ssh, git and curl; the images are built on the target
+    # host over SSH. DEPLOY_RUNS_ON lets a build-out route to its own socket-free, repository-scoped runner.
+    runs-on: ${{ vars.DEPLOY_RUNS_ON || 'deploy' }}
+    timeout-minutes: 60
+    container:
+      image: docker:29.9.0-cli
+    env:
+      # The runner may reach Gitea over a LAN http URL; the host check needs the public HTTPS URL (#775).
+      DEPLOY_REPOSITORY_URL: ${{ vars.DEPLOY_REPOSITORY_URL || format('{0}/{1}.git', github.server_url, github.repository) }}
+      DEPLOY_BASSLAB_HOST: ${{ vars.DEPLOY_BASSLAB_HOST }}
+      DEPLOY_BASSLAB_PORT: ${{ vars.DEPLOY_BASSLAB_PORT }}
+      DEPLOY_BASSLAB_USER: ${{ vars.DEPLOY_BASSLAB_USER }}
+      DEPLOY_BASSLAB_PATH_DEV: ${{ vars.DEPLOY_BASSLAB_PATH_DEV }}
+      DEPLOY_BASSLAB_URL_DEV: ${{ vars.DEPLOY_BASSLAB_URL_DEV }}
+      DEPLOY_BASSLAB_KEEP: ${{ vars.DEPLOY_BASSLAB_KEEP }}
+      DEPLOY_ENABLED_DEV: ${{ vars.DEPLOY_ENABLED_DEV }}
+      DEPLOY_STACK_DEV: ${{ vars.DEPLOY_STACK_DEV }}
+      DEPLOY_NGINX_PORT_DEV: ${{ vars.DEPLOY_NGINX_PORT_DEV }}
+      DEPLOY_CADDY_PORT_DEV: ${{ vars.DEPLOY_CADDY_PORT_DEV }}
+      DEPLOY_REQUIRE_FORCED_COMMAND: ${{ vars.DEPLOY_REQUIRE_FORCED_COMMAND }}
+    steps:
+      - name: Tools
+        shell: sh
+        run: |
+          set -eu
+          attempt=1
+          until apk add --no-cache bash openssh-client git curl >/dev/null; do
+            [ "$attempt" -lt 6 ] || exit 1
+            attempt=$((attempt + 1))
+            sleep 5
+          done
+      - name: Checkout (run token through a credential helper)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +x
+          set -eu
+          REPO_URL="${GITHUB_SERVER_URL%/}/${GITHUB_REPOSITORY}.git"
+          git config --global credential.helper '!f() { echo username=x-access-token; echo "password=${GITHUB_TOKEN}"; }; f'
+          fetch_commit() {
+            git -c http.maxRequests=1 fetch --quiet --no-tags --depth 1 origin "${GITHUB_SHA}"
+          }
+          # Kept identical in ci.yml, cd.yml and release.yml; repository scripts are unavailable before checkout.
+          fetch_with_retry() {
+            for attempt in 1 2 3 4 5 6; do
+              if fetch_error=$(GIT_TERMINAL_PROMPT=0 fetch_commit 2>&1); then
+                fetch_ok=1
+              else
+                fetch_ok=0
+              fi
+              # Redact literal token values before printing diagnostics, including URLs echoed by git.
+              for token in "$@"; do
+                [ -n "$token" ] || continue
+                redacted=
+                while :; do
+                  case "$fetch_error" in
+                    *"$token"*)
+                      redacted="$redacted${fetch_error%%"$token"*}[REDACTED]"
+                      fetch_error=${fetch_error#*"$token"}
+                      ;;
+                    *) break ;;
+                  esac
+                done
+                fetch_error="$redacted$fetch_error"
+              done
+              [ -z "$fetch_error" ] || printf '%s\n' "$fetch_error" >&2
+              [ "$fetch_ok" -ne 1 ] || return 0
+              if printf '%s\n' "$fetch_error" | grep -Eiq 'returned error: (401|403)([^0-9]|$)|HTTP(/[0-9.]+)?[ :]+(401|403)([^0-9]|$)|Authentication failed|could not read Username|terminal prompts disabled'; then
+                echo "Checkout refused by Gitea: the job token is no longer valid (cancelled or expired run)" >&2
+                return 1
+              fi
+              if [ "$attempt" -lt 6 ]; then
+                # Longer than a linear 5 s and never in step with the other jobs of the run: a slow Git host must not get all
+                # its retries in the same second (#1883). 10 s per attempt plus 0 to 9 s of random jitter.
+                jitter=$(od -An -N1 -tu1 /dev/urandom 2>/dev/null | tr -d ' \n')
+                pause=$((10 * attempt + ${jitter:-0} % 10))
+                echo "Checkout attempt $attempt failed; retrying in $pause seconds" >&2
+                sleep "$pause"
+              fi
+            done
+            echo "Checkout failed after 6 attempts for ${GITHUB_SHA}" >&2
+            return 1
+          }
+          git init --quiet .
+          git remote add origin "$REPO_URL"
+          fetch_with_retry "$GITHUB_TOKEN"
+          git checkout --quiet --detach FETCH_HEAD
+          git log -1 --format='checkout: %h %s'
+      - name: Build and deploy committed release
+        env:
+          DEPLOY_SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_PRIVATE_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set +x
+          set -eu
+          umask 077
+          ssh_dir="${RUNNER_TEMP:-/tmp}/basic-cd-ssh"
+          mkdir -p "$ssh_dir"
+          printf '%s\n' "$DEPLOY_SSH_PRIVATE_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          chmod 600 "$ssh_dir/key" "$ssh_dir/known_hosts"
+          unset DEPLOY_SSH_PRIVATE_KEY DEPLOY_KNOWN_HOSTS
+          export DEPLOY_SSH_KEY_FILE="$ssh_dir/key" DEPLOY_SSH_KNOWN_HOSTS_FILE="$ssh_dir/known_hosts"
+          bin/deploy.sh dev "$GITHUB_SHA"
+      - name: Remove SSH files and credential helper
+        if: always()
+        shell: sh
+        run: |
+          set +x
+          git config --global --unset credential.helper || true
+          # Last, because its result is the one of the step: a key that stays on the runner turns the job red.
+          rm -rf "${RUNNER_TEMP:-/tmp}/basic-cd-ssh"

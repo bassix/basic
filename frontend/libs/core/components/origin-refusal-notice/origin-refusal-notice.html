@@ -1,0 +1,10 @@
+@if (example() || refusal.refused()) {
+  <bx-alert tone="warning" [heading]="'originRefusal.title' | transloco">
+    @if (address(); as origin) {
+      {{ 'originRefusal.text' | transloco }}
+      <bx-link [href]="origin + path()">{{ origin }}</bx-link>
+    } @else {
+      {{ 'originRefusal.textNoAddress' | transloco }}
+    }
+  </bx-alert>
+}

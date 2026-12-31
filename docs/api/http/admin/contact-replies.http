@@ -1,0 +1,55 @@
+# Protected reply endpoint. Needs a signed-in Contact/Admin session (auth/login.http).
+# Use a stored request ID for the real workflow; this safe collection checks an unknown parent.
+
+### [negative] Unknown parent reveals no reply or recipient
+GET {{base}}/api/admin/contact-requests/01890000-0000-7000-8000-000000000404/replies
+Accept: application/json
+
+> {%
+    client.test("[negative] an unknown parent is 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown parent is 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown parent is 404");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A reply cannot enqueue against an unknown parent
+POST {{base}}/api/admin/contact-requests/01890000-0000-7000-8000-000000000404/replies
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"id":"01890000-0000-7000-8000-000000000593","message":"An edited plain-text answer."}
+
+> {%
+    client.test("[negative] an unknown reply parent is 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown reply parent is 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown reply parent is 404");
+            throw error;
+        }
+    });
+%}
+
+
+### [negative] Unknown parent reveals no conversation
+GET {{base}}/api/admin/contact-requests/01890000-0000-7000-8000-000000000404/conversation?page=1&limit=20
+Accept: application/json
+
+> {%
+    client.test("[negative] an unknown conversation parent is 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown conversation parent is 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown conversation parent is 404");
+            throw error;
+        }
+    });
+%}

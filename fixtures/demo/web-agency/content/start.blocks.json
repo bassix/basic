@@ -1,0 +1,640 @@
+[
+  {
+    "type": "text",
+    "translations": {
+      "en": {
+        "body": "Is your website showing its age, or do you not have one yet? Let’s look at it together. We’ll tell you plainly what is worth doing and what you can leave out.\n\n[Arrange a chat](/en/contact \"button\")"
+      },
+      "de": {
+        "body": "Ihre Website ist in die Jahre gekommen oder es gibt noch keine? Wir sehen uns das gemeinsam an und sagen Ihnen offen, was sich lohnt und was Sie sich sparen können.\n\n[Gespräch vereinbaren](/de/kontakt \"button\")"
+      },
+      "pl": {
+        "body": "Strona ma już swoje lata albo jeszcze jej nie ma? Obejrzymy to razem i powiemy otwarcie, co warto zrobić, a z czego można zrezygnować.\n\n[Umów rozmowę](/pl/kontakt \"button\")"
+      },
+      "fr": {
+        "body": "Votre site a vieilli, ou vous n’en avez pas encore ? Regardons cela ensemble. Nous vous dirons franchement ce qui en vaut la peine et ce dont vous pouvez vous passer.\n\n[Prendre rendez-vous](/fr/contact \"button\")"
+      },
+      "es": {
+        "body": "¿Su sitio web se ha quedado antiguo o todavía no tiene uno? Lo vemos juntos y le decimos con franqueza qué merece la pena y qué puede ahorrarse.\n\n[Concertar una cita](/es/contacto \"button\")"
+      },
+      "nl": {
+        "body": "Is uw website verouderd of hebt u er nog geen? We bekijken het samen en zeggen eerlijk wat de moeite waard is en wat u kunt overslaan.\n\n[Gesprek plannen](/nl/contact \"button\")"
+      },
+      "it": {
+        "body": "Il Suo sito è ormai datato o non ne ha ancora uno? Lo guardiamo insieme e Le diciamo con franchezza che cosa vale la pena fare e che cosa può risparmiarsi.\n\n[Fissare un incontro](/it/contatti \"button\")"
+      }
+    }
+  },
+  {
+    "type": "text",
+    "shared": {
+      "width": "wide"
+    },
+    "translations": {
+      "en": {
+        "body": "## What we do for you\n\nThese three jobs fill most of our days. You’ll find the rest under [Services](/en/services)."
+      },
+      "de": {
+        "body": "## Was wir für Sie tun\n\nUm diese drei Dinge kümmern wir uns jeden Tag. Alles Weitere steht unter [Leistungen](/de/leistungen)."
+      },
+      "pl": {
+        "body": "## Co dla Państwa robimy\n\nTymi trzema sprawami zajmujemy się na co dzień. Resztę opisujemy na stronie [Usługi](/pl/uslugi)."
+      },
+      "fr": {
+        "body": "## Ce que nous faisons pour vous\n\nCes trois métiers font notre quotidien. Le reste se trouve dans nos [prestations](/fr/prestations)."
+      },
+      "es": {
+        "body": "## Qué hacemos por usted\n\nEstas tres tareas ocupan casi todos nuestros días. El resto está en [Servicios](/es/servicios)."
+      },
+      "nl": {
+        "body": "## Wat we voor u doen\n\nMet deze drie dingen zijn we elke dag bezig. De rest vindt u onder [Diensten](/nl/diensten)."
+      },
+      "it": {
+        "body": "## Che cosa facciamo per Lei\n\nQuesti tre lavori riempiono le nostre giornate. Tutto il resto è alla pagina [Servizi](/it/servizi)."
+      }
+    }
+  },
+  {
+    "type": "textImage",
+    "shared": {
+      "media": "{{media:webdesign}}",
+      "variant": "right",
+      "width": "wide"
+    },
+    "translations": {
+      "en": {
+        "body": "### Web design\n\nVisitors see at once what you offer and how to reach you, whether they’re on a phone or at a desk.\n\n[More about web design](/en/services/web-design)",
+        "alt": "A designer sits at a monitor displaying colourful layout blocks."
+      },
+      "de": {
+        "body": "### Webdesign\n\nIhre Kundschaft sieht sofort, was Sie anbieten und wie man Sie erreicht, auf dem Handy genauso wie am großen Bildschirm.\n\n[Mehr zum Webdesign](/de/leistungen/webdesign)",
+        "alt": "Eine Designerin sitzt vor einem Monitor mit farbigen Layoutflächen."
+      },
+      "pl": {
+        "body": "### Projektowanie stron\n\nKlienci od razu widzą, co Państwo oferują i jak się skontaktować, tak samo na telefonie, jak i na dużym ekranie.\n\n[Więcej o projektowaniu](/pl/uslugi/projektowanie-stron)",
+        "alt": "Projektantka siedzi przed monitorem wyświetlającym kolorowe bloki układu strony."
+      },
+      "fr": {
+        "body": "### Conception web\n\nOn comprend tout de suite ce que vous proposez et comment vous joindre, sur un téléphone comme sur un grand écran.\n\n[En savoir plus sur la conception](/fr/prestations/web-design)",
+        "alt": "Une designer est assise devant un écran affichant des blocs de mise en page colorés."
+      },
+      "es": {
+        "body": "### Diseño web\n\nQuien entra ve enseguida qué ofrece usted y cómo contactarle, tanto en el móvil como en una pantalla grande.\n\n[Más sobre diseño web](/es/servicios/diseno-web)",
+        "alt": "Una diseñadora está sentada ante un monitor que muestra bloques de diseño de colores."
+      },
+      "nl": {
+        "body": "### Webontwerp\n\nBezoekers zien meteen wat u aanbiedt en hoe ze u bereiken, op de telefoon net zo goed als op een groot scherm.\n\n[Meer over webontwerp](/nl/diensten/webdesign)",
+        "alt": "Een ontwerpster zit voor een monitor met kleurrijke lay-outblokken."
+      },
+      "it": {
+        "body": "### Progettazione web\n\nChi arriva sul sito capisce subito che cosa Lei offre e come contattarLa, dal telefono come dal computer.\n\n[Di più sulla progettazione](/it/servizi/web-design)",
+        "alt": "Una designer è seduta davanti a un monitor che mostra blocchi di impaginazione colorati."
+      }
+    }
+  },
+  {
+    "type": "textImage",
+    "shared": {
+      "media": "{{media:hosting}}",
+      "variant": "left",
+      "width": "wide"
+    },
+    "translations": {
+      "en": {
+        "body": "### Hosting and upkeep\n\nWe keep your site online, back it up and install the updates, so you can get on with your own work.\n\n[More about hosting](/en/services/hosting)",
+        "alt": "An aisle between black server racks with blue and green status lights."
+      },
+      "de": {
+        "body": "### Hosting und Pflege\n\nWir halten Ihre Website erreichbar, sichern sie regelmäßig und spielen Updates ein. Sie haben den Kopf frei für Ihren Betrieb.\n\n[Mehr zum Hosting](/de/leistungen/hosting)",
+        "alt": "Ein Gang zwischen schwarzen Serverschränken mit blauen und grünen Anzeigen."
+      },
+      "pl": {
+        "body": "### Hosting i opieka\n\nDbamy o to, by strona działała, robimy kopie zapasowe i instalujemy aktualizacje. Państwo zajmują się swoją firmą.\n\n[Więcej o hostingu](/pl/uslugi/hosting-z-opieka)",
+        "alt": "Przejście między czarnymi szafami serwerowymi z niebieskimi i zielonymi kontrolkami stanu."
+      },
+      "fr": {
+        "body": "### Hébergement et entretien\n\nNous maintenons votre site en ligne, faisons les sauvegardes et installons les mises à jour. Vous gardez l’esprit libre pour votre activité.\n\n[En savoir plus sur l’hébergement](/fr/prestations/hebergement-gere)",
+        "alt": "Une allée entre des baies de serveurs noires aux voyants bleus et verts."
+      },
+      "es": {
+        "body": "### Alojamiento y mantenimiento\n\nMantenemos su sitio en línea, hacemos copias de seguridad e instalamos las actualizaciones. Usted se dedica a su negocio.\n\n[Más sobre alojamiento](/es/servicios/alojamiento-gestionado)",
+        "alt": "Un pasillo entre bastidores de servidores negros con indicadores luminosos azules y verdes."
+      },
+      "nl": {
+        "body": "### Hosting en onderhoud\n\nWij houden uw website bereikbaar, maken back-ups en installeren updates. U houdt tijd over voor uw eigen werk.\n\n[Meer over hosting](/nl/diensten/beheerde-hosting)",
+        "alt": "Een gangpad tussen zwarte serverkasten met blauwe en groene statuslampjes."
+      },
+      "it": {
+        "body": "### Hosting e manutenzione\n\nTeniamo il sito online, facciamo i backup e installiamo gli aggiornamenti. Lei può pensare alla Sua attività.\n\n[Di più sull’hosting](/it/servizi/hosting-gestito)",
+        "alt": "Un corridoio tra armadi server neri con spie di stato blu e verdi."
+      }
+    }
+  },
+  {
+    "type": "textImage",
+    "shared": {
+      "media": "{{media:seo}}",
+      "variant": "right",
+      "width": "wide"
+    },
+    "translations": {
+      "en": {
+        "body": "### Getting found\n\nWhen someone nearby searches for what you do, your name should come up. We sort out the wording and the technical side so that it does.\n\n[More about search optimisation](/en/services/seo)",
+        "alt": "A woman stands at a desk with two monitors showing charts."
+      },
+      "de": {
+        "body": "### Gefunden werden\n\nWer in Ihrer Nähe sucht, was Sie anbieten, soll bei Ihnen landen. Dafür bringen wir Texte und Technik in Ordnung.\n\n[Mehr zur Suchmaschinenoptimierung](/de/leistungen/seo)",
+        "alt": "Eine Frau steht an einem Schreibtisch mit zwei Monitoren und Diagrammen."
+      },
+      "pl": {
+        "body": "### Widoczność w wyszukiwarce\n\nKto szuka w okolicy tego, co Państwo robią, powinien trafić właśnie do Państwa. Dlatego dbamy o teksty i sprawy techniczne.\n\n[Więcej o pozycjonowaniu](/pl/uslugi/lokalne-seo)",
+        "alt": "Kobieta stoi przy biurku z dwoma monitorami wyświetlającymi wykresy."
+      },
+      "fr": {
+        "body": "### Être trouvé\n\nQuand quelqu’un cherche près de chez vous ce que vous proposez, il doit tomber sur vous. Pour cela, nous soignons les textes et la technique.\n\n[En savoir plus sur le référencement](/fr/prestations/referencement-local)",
+        "alt": "Une femme se tient debout à un bureau équipé de deux écrans affichant des graphiques."
+      },
+      "es": {
+        "body": "### Que le encuentren\n\nSi alguien de la zona busca lo que usted hace, debería dar con su negocio. Para eso ponemos en orden los textos y la parte técnica.\n\n[Más sobre posicionamiento](/es/servicios/seo-local)",
+        "alt": "Una mujer está de pie ante un escritorio con dos monitores que muestran gráficos."
+      },
+      "nl": {
+        "body": "### Gevonden worden\n\nWie in de buurt zoekt wat u doet, moet bij u uitkomen. Daarvoor brengen wij teksten en techniek op orde.\n\n[Meer over vindbaarheid](/nl/diensten/lokale-seo)",
+        "alt": "Een vrouw staat aan een bureau met twee monitoren waarop grafieken te zien zijn."
+      },
+      "it": {
+        "body": "### Farsi trovare\n\nChi cerca in zona quello che Lei offre dovrebbe arrivare da Lei. Per questo curiamo i testi e la parte tecnica.\n\n[Di più sul posizionamento](/it/servizi/seo-locale)",
+        "alt": "Una donna è in piedi a una scrivania con due monitor che mostrano grafici."
+      }
+    }
+  },
+  {
+    "type": "text",
+    "shared": {
+      "width": "wide"
+    },
+    "translations": {
+      "en": {
+        "body": "## Out on site\n\nWe visit before we design anything. Seeing the workshop changes the website we build.\n\n[See more projects](/en/about-us/insights)"
+      },
+      "de": {
+        "body": "## Vor Ort bei unseren Kunden\n\nBevor wir etwas entwerfen, kommen wir vorbei. Wer die Werkstatt gesehen hat, baut eine andere Website.\n\n[Mehr Einblicke](/de/ueber-uns/einblicke)"
+      },
+      "pl": {
+        "body": "## Z wizytą u klientów\n\nZanim cokolwiek zaprojektujemy, przyjeżdżamy na miejsce. Kto widział warsztat, zrobi inną stronę.\n\n[Więcej projektów](/pl/o-nas/nasze-projekty)"
+      },
+      "fr": {
+        "body": "## Sur le terrain\n\nAvant de dessiner quoi que ce soit, nous venons vous voir. Une visite à l’atelier change le site que nous réalisons.\n\n[Voir d’autres projets](/fr/a-propos/apercu-de-nos-projets)"
+      },
+      "es": {
+        "body": "## A pie de taller\n\nAntes de diseñar nada, vamos a verle. Conocer el taller cambia el sitio web que hacemos.\n\n[Ver más proyectos](/es/nosotros/nuestros-proyectos)"
+      },
+      "nl": {
+        "body": "## Bij klanten op de vloer\n\nVoordat we iets ontwerpen, komen we langs. Wie de werkplaats heeft gezien, bouwt een andere website.\n\n[Meer projecten](/nl/over-ons/onze-projecten)"
+      },
+      "it": {
+        "body": "## Sul posto\n\nPrima di disegnare qualcosa veniamo a trovarLa. Vedere il laboratorio cambia il sito che costruiamo.\n\n[Altri progetti](/it/chi-siamo/i-nostri-progetti)"
+      }
+    }
+  },
+  {
+    "type": "gallery",
+    "shared": {
+      "variant": "grid",
+      "width": "wide",
+      "images": [
+        {
+          "media": "{{media:einblicke-1}}"
+        },
+        {
+          "media": "{{media:einblicke-2}}"
+        },
+        {
+          "media": "{{media:einblicke-6}}"
+        },
+        {
+          "media": "{{media:einblicke-5}}"
+        },
+        {
+          "media": "{{media:einblicke-7}}"
+        },
+        {
+          "media": "{{media:einblicke-8}}"
+        }
+      ]
+    },
+    "translations": {
+      "en": {
+        "images": [
+          {
+            "alt": "A joiner in an apron sands a tabletop in his bright workshop.",
+            "caption": "Joinery"
+          },
+          {
+            "alt": "A doctor wearing a stethoscope smiles in a bright medical practice.",
+            "caption": "Medical practice"
+          },
+          {
+            "alt": "A shop owner arranges flowers and ceramics on wooden shelves.",
+            "caption": "Flowers and ceramics"
+          },
+          {
+            "alt": "A photographer adjusts a camera on a tripod between studio lights.",
+            "caption": "Photo studio"
+          },
+          {
+            "alt": "A worker wearing a high-visibility vest holds a tablet between shelves of boxes.",
+            "caption": "Warehouse and shipping"
+          },
+          {
+            "alt": "A fashion designer adjusts a garment on a mannequin.",
+            "caption": "Fashion studio"
+          }
+        ]
+      },
+      "de": {
+        "images": [
+          {
+            "alt": "Ein Tischler mit Schürze schleift eine Tischplatte in seiner hellen Werkstatt.",
+            "caption": "Tischlerei"
+          },
+          {
+            "alt": "Eine Ärztin mit Stethoskop lächelt in einer hellen Praxis.",
+            "caption": "Arztpraxis"
+          },
+          {
+            "alt": "Eine Ladenbesitzerin arrangiert Blumen und Keramik auf Holzregalen.",
+            "caption": "Blumen und Keramik"
+          },
+          {
+            "alt": "Ein Fotograf richtet eine Kamera auf einem Stativ zwischen Studioleuchten aus.",
+            "caption": "Fotostudio"
+          },
+          {
+            "alt": "Eine Mitarbeiterin mit Warnweste hält ein Tablet zwischen Regalen voller Kartons.",
+            "caption": "Lager und Versand"
+          },
+          {
+            "alt": "Eine Modedesignerin rückt ein Kleidungsstück an einer Schneiderpuppe zurecht.",
+            "caption": "Modeatelier"
+          }
+        ]
+      },
+      "pl": {
+        "images": [
+          {
+            "alt": "Stolarz w fartuchu szlifuje blat stołu w swoim jasnym warsztacie.",
+            "caption": "Stolarnia"
+          },
+          {
+            "alt": "Lekarka ze stetoskopem uśmiecha się w jasnym gabinecie.",
+            "caption": "Gabinet lekarski"
+          },
+          {
+            "alt": "Właścicielka sklepu układa kwiaty i ceramikę na drewnianych półkach.",
+            "caption": "Kwiaty i ceramika"
+          },
+          {
+            "alt": "Fotograf ustawia aparat na statywie między lampami studyjnymi.",
+            "caption": "Studio fotograficzne"
+          },
+          {
+            "alt": "Pracownica w kamizelce odblaskowej trzyma tablet między regałami pełnymi pudeł.",
+            "caption": "Magazyn i wysyłka"
+          },
+          {
+            "alt": "Projektantka mody poprawia ubranie na manekinie.",
+            "caption": "Pracownia mody"
+          }
+        ]
+      },
+      "fr": {
+        "images": [
+          {
+            "alt": "Un menuisier en tablier ponce un plateau de table dans son atelier lumineux.",
+            "caption": "Menuiserie"
+          },
+          {
+            "alt": "Une médecin portant un stéthoscope sourit dans un cabinet médical lumineux.",
+            "caption": "Cabinet médical"
+          },
+          {
+            "alt": "Une commerçante dispose des fleurs et des céramiques sur des étagères en bois.",
+            "caption": "Fleurs et céramique"
+          },
+          {
+            "alt": "Un photographe règle un appareil sur un trépied entre des éclairages de studio.",
+            "caption": "Studio photo"
+          },
+          {
+            "alt": "Une employée portant un gilet haute visibilité tient une tablette entre des rayonnages de cartons.",
+            "caption": "Entrepôt et expédition"
+          },
+          {
+            "alt": "Une styliste ajuste un vêtement sur un mannequin de couture.",
+            "caption": "Atelier de mode"
+          }
+        ]
+      },
+      "es": {
+        "images": [
+          {
+            "alt": "Un carpintero con delantal lija un tablero de mesa en su luminoso taller.",
+            "caption": "Carpintería"
+          },
+          {
+            "alt": "Una médica con un estetoscopio sonríe en una consulta luminosa.",
+            "caption": "Consulta médica"
+          },
+          {
+            "alt": "La dueña de una tienda coloca flores y piezas de cerámica en estanterías de madera.",
+            "caption": "Flores y cerámica"
+          },
+          {
+            "alt": "Un fotógrafo ajusta una cámara sobre un trípode entre los focos del estudio.",
+            "caption": "Estudio de fotografía"
+          },
+          {
+            "alt": "Una trabajadora con un chaleco de alta visibilidad sostiene una tableta entre estanterías llenas de cajas.",
+            "caption": "Almacén y envíos"
+          },
+          {
+            "alt": "Una diseñadora de moda ajusta una prenda sobre un maniquí.",
+            "caption": "Taller de moda"
+          }
+        ]
+      },
+      "nl": {
+        "images": [
+          {
+            "alt": "Een meubelmaker met een schort schuurt een tafelblad in zijn lichte werkplaats.",
+            "caption": "Meubelmakerij"
+          },
+          {
+            "alt": "Een arts met een stethoscoop glimlacht in een lichte medische praktijk.",
+            "caption": "Artsenpraktijk"
+          },
+          {
+            "alt": "Een winkeleigenaresse schikt bloemen en keramiek op houten planken.",
+            "caption": "Bloemen en keramiek"
+          },
+          {
+            "alt": "Een fotograaf stelt een camera op een statief af tussen studiolampen.",
+            "caption": "Fotostudio"
+          },
+          {
+            "alt": "Een medewerkster met een reflecterend hesje houdt een tablet vast tussen stellingen vol dozen.",
+            "caption": "Magazijn en verzending"
+          },
+          {
+            "alt": "Een modeontwerpster past een kledingstuk aan op een paspop.",
+            "caption": "Modeatelier"
+          }
+        ]
+      },
+      "it": {
+        "images": [
+          {
+            "alt": "Un falegname con un grembiule leviga il piano di un tavolo nel suo luminoso laboratorio.",
+            "caption": "Falegnameria"
+          },
+          {
+            "alt": "Una dottoressa con uno stetoscopio sorride in uno studio medico luminoso.",
+            "caption": "Studio medico"
+          },
+          {
+            "alt": "La titolare di un negozio dispone fiori e ceramiche su scaffali di legno.",
+            "caption": "Fiori e ceramica"
+          },
+          {
+            "alt": "Un fotografo regola una macchina fotografica su un treppiede tra le luci dello studio.",
+            "caption": "Studio fotografico"
+          },
+          {
+            "alt": "Una lavoratrice con un gilet ad alta visibilità tiene un tablet tra scaffali pieni di scatole.",
+            "caption": "Magazzino e spedizioni"
+          },
+          {
+            "alt": "Una stilista sistema un capo su un manichino.",
+            "caption": "Atelier di moda"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "quote",
+    "translations": {
+      "en": {
+        "quote": "They spent the first hour just standing in our workshop, watching. After that there was very little left to explain.",
+        "author": "Henrik Varenkamp, joiner (fictional customer of this demo)"
+      },
+      "de": {
+        "quote": "Sie standen erst einmal eine Stunde bei uns in der Werkstatt und haben zugesehen. Danach mussten wir kaum noch etwas erklären.",
+        "author": "Henrik Varenkamp, Tischler (Beispielkunde dieser Demo)"
+      },
+      "pl": {
+        "quote": "Przez pierwszą godzinę po prostu stali w naszym warsztacie i patrzyli. Potem prawie nic nie trzeba było tłumaczyć.",
+        "author": "Henrik Varenkamp, stolarz (fikcyjny klient tej wersji demo)"
+      },
+      "fr": {
+        "quote": "Ils ont passé la première heure debout dans notre atelier, à nous regarder travailler. Ensuite, il ne restait presque rien à expliquer.",
+        "author": "Henrik Varenkamp, menuisier (client fictif de cette démo)"
+      },
+      "es": {
+        "quote": "La primera hora la pasaron de pie en nuestro taller, mirando cómo trabajábamos. Después casi no hizo falta explicar nada.",
+        "author": "Henrik Varenkamp, carpintero (cliente ficticio de esta demo)"
+      },
+      "nl": {
+        "quote": "Het eerste uur stonden ze gewoon in onze werkplaats te kijken. Daarna hoefden we bijna niets meer uit te leggen.",
+        "author": "Henrik Varenkamp, meubelmaker (fictieve klant van deze demo)"
+      },
+      "it": {
+        "quote": "Per la prima ora sono rimasti in piedi nel nostro laboratorio a guardarci lavorare. Dopo c’era ben poco da spiegare.",
+        "author": "Henrik Varenkamp, falegname (cliente di fantasia di questa demo)"
+      }
+    }
+  },
+  {
+    "type": "text",
+    "translations": {
+      "en": {
+        "body": "## How a project runs\n\n<ol class=\"bx-content-steps\">\n<li><strong>Getting to know you</strong><br>You tell us what you have in mind. We send a quote written in everyday language.</li>\n<li><strong>Design</strong><br>You see early on what the pages will look like. If something isn’t right, this is the time to change it.</li>\n<li><strong>Build</strong><br>We build the site, add your text and photos and test everything on phones and computers.</li>\n<li><strong>Launch and support</strong><br>Your site goes live. When something changes in your business, we’re still here.</li>\n</ol>\n\nA short note through our [contact form](/en/contact) is all it takes to begin."
+      },
+      "de": {
+        "body": "## So läuft ein Projekt ab\n\n<ol class=\"bx-content-steps\">\n<li><strong>Kennenlernen</strong><br>Sie erzählen uns, was Sie vorhaben. Danach bekommen Sie ein Angebot, das ohne Fachwörter auskommt.</li>\n<li><strong>Entwurf</strong><br>Sie sehen früh, wie die Seiten aussehen werden. Was Ihnen nicht gefällt, ändern wir jetzt und nicht erst am Ende.</li>\n<li><strong>Umsetzung</strong><br>Wir bauen die Website, setzen Ihre Texte und Bilder ein und testen alles auf Handy und Computer.</li>\n<li><strong>Start und Betreuung</strong><br>Ihre Website geht online. Wir bleiben erreichbar, wenn sich bei Ihnen etwas ändert.</li>\n</ol>\n\nFür den ersten Schritt genügt eine kurze Nachricht über unser [Kontaktformular](/de/kontakt)."
+      },
+      "pl": {
+        "body": "## Jak przebiega projekt\n\n<ol class=\"bx-content-steps\">\n<li><strong>Rozmowa</strong><br>Opowiadają nam Państwo o swoich planach. Potem przesyłamy ofertę napisaną zwykłym językiem.</li>\n<li><strong>Projekt graficzny</strong><br>Szybko widać, jak będą wyglądały strony. Jeśli coś się nie podoba, zmieniamy to właśnie teraz.</li>\n<li><strong>Wykonanie</strong><br>Budujemy stronę, wstawiamy teksty i zdjęcia, a potem sprawdzamy wszystko na telefonie i komputerze.</li>\n<li><strong>Start i opieka</strong><br>Strona trafia do sieci. Gdy w firmie coś się zmieni, nadal jesteśmy pod ręką.</li>\n</ol>\n\nNa początek wystarczy krótka wiadomość przez [formularz kontaktowy](/pl/kontakt)."
+      },
+      "fr": {
+        "body": "## Le déroulement d’un projet\n\n<ol class=\"bx-content-steps\">\n<li><strong>Rencontre</strong><br>Vous nous racontez votre projet. Vous recevez ensuite un devis clair, sans jargon.</li>\n<li><strong>Maquette</strong><br>Vous voyez très tôt à quoi ressembleront les pages. Si quelque chose ne vous plaît pas, c’est le moment de le changer.</li>\n<li><strong>Réalisation</strong><br>Nous construisons le site, y plaçons vos textes et vos photos, puis vérifions tout sur téléphone et ordinateur.</li>\n<li><strong>Mise en ligne et suivi</strong><br>Votre site est en ligne. Nous restons joignables quand votre activité évolue.</li>\n</ol>\n\nPour commencer, un petit message suffit, via notre [formulaire de contact](/fr/contact)."
+      },
+      "es": {
+        "body": "## Cómo avanza un proyecto\n\n<ol class=\"bx-content-steps\">\n<li><strong>Primera charla</strong><br>Usted nos cuenta qué tiene en mente. Después recibe un presupuesto que se entiende sin saber de informática.</li>\n<li><strong>Diseño</strong><br>Verá pronto cómo serán las páginas. Si algo no le gusta, este es el momento de cambiarlo.</li>\n<li><strong>Desarrollo</strong><br>Creamos el sitio, colocamos sus textos y fotos y lo probamos todo en móviles y ordenadores.</li>\n<li><strong>Publicación y seguimiento</strong><br>Su sitio ya está en línea. Si algo cambia en su negocio, seguimos a su lado.</li>\n</ol>\n\nPara dar el primer paso basta un mensaje breve en nuestro [formulario de contacto](/es/contacto)."
+      },
+      "nl": {
+        "body": "## Zo verloopt een project\n\n<ol class=\"bx-content-steps\">\n<li><strong>Kennismaken</strong><br>U vertelt wat u van plan bent. Daarna krijgt u een offerte in gewone taal.</li>\n<li><strong>Ontwerp</strong><br>U ziet al vroeg hoe de pagina’s eruit komen te zien. Bevalt iets niet, dan passen we het nu aan.</li>\n<li><strong>Bouwen</strong><br>We bouwen de website, plaatsen uw teksten en foto’s en testen alles op telefoon en computer.</li>\n<li><strong>Lancering en beheer</strong><br>Uw website staat online. Verandert er iets in uw bedrijf, dan zijn we er nog steeds.</li>\n</ol>\n\nEen kort bericht via ons [contactformulier](/nl/contact) is genoeg om te beginnen."
+      },
+      "it": {
+        "body": "## Come si svolge un progetto\n\n<ol class=\"bx-content-steps\">\n<li><strong>Primo incontro</strong><br>Ci racconta che cosa ha in mente. Poi riceve un preventivo scritto in parole semplici.</li>\n<li><strong>Bozza</strong><br>Vede presto come saranno le pagine. Se qualcosa non La convince, lo cambiamo adesso.</li>\n<li><strong>Realizzazione</strong><br>Costruiamo il sito, inseriamo i Suoi testi e le Sue foto e proviamo tutto su telefono e computer.</li>\n<li><strong>Pubblicazione e assistenza</strong><br>Il sito va online. Quando nella Sua attività cambia qualcosa, noi ci siamo.</li>\n</ol>\n\nPer cominciare basta un breve messaggio dal nostro [modulo di contatto](/it/contatti)."
+      }
+    }
+  },
+  {
+    "type": "x-demo",
+    "shared": {
+      "variant": "light",
+      "width": "wide"
+    },
+    "translations": {
+      "en": {
+        "heading": "From our blog",
+        "intro": "We write down the answers to questions we hear a lot. [All articles](/en/insights)",
+        "cards": [
+          {
+            "title": "Accessibility Checklist for Small Businesses",
+            "href": "/en/insights/accessibility-checklist-for-small-businesses",
+            "photo": "{{media:blog-4}}"
+          },
+          {
+            "title": "Why Accessibility Matters: The European Accessibility Act",
+            "href": "/en/insights/why-accessibility-matters-the-european-accessibility-act",
+            "photo": "{{media:blog-1}}"
+          },
+          {
+            "title": "Relaunch Your Site Without Losing SEO Rankings",
+            "href": "/en/insights/relaunch-your-site-without-losing-seo-rankings",
+            "photo": "{{media:blog-5}}"
+          }
+        ]
+      },
+      "de": {
+        "heading": "Aus unserem Blog",
+        "intro": "Was wir im Alltag oft gefragt werden, schreiben wir auf. [Alle Beiträge](/de/wissen)",
+        "cards": [
+          {
+            "title": "Barrierefreie Website: 10 einfache Checks für KMU",
+            "href": "/de/wissen/barrierefreie-website-10-einfache-checks-fuer-kmu",
+            "photo": "{{media:blog-4}}"
+          },
+          {
+            "title": "Barrierefreies Webdesign: Der EAA einfach erklärt",
+            "href": "/de/wissen/barrierefreies-webdesign-der-eaa-einfach-erklaert",
+            "photo": "{{media:blog-1}}"
+          },
+          {
+            "title": "Relaunch ohne Rankingverlust: Der Leitfaden",
+            "href": "/de/wissen/relaunch-ohne-rankingverlust-der-leitfaden",
+            "photo": "{{media:blog-5}}"
+          }
+        ]
+      },
+      "pl": {
+        "heading": "Z naszego bloga",
+        "intro": "Odpowiadamy tu na pytania, które często słyszymy. [Wszystkie artykuły](/pl/porady)",
+        "cards": [
+          {
+            "title": "Lista kontroli dostępności dla małych firm",
+            "href": "/pl/porady/lista-kontroli-dostepnosci-malych-firm",
+            "photo": "{{media:blog-4}}"
+          },
+          {
+            "title": "Dlaczego dostępność ma znaczenie",
+            "href": "/pl/porady/dlaczego-dostepnosc-ma-znaczenie-europejski-akt",
+            "photo": "{{media:blog-1}}"
+          },
+          {
+            "title": "Nowa odsłona strony bez utraty pozycji SEO",
+            "href": "/pl/porady/nowa-odslona-strony-bez-utraty-pozycji-seo",
+            "photo": "{{media:blog-5}}"
+          }
+        ]
+      },
+      "fr": {
+        "heading": "Sur notre blog",
+        "intro": "Nous y répondons aux questions que l’on nous pose souvent. [Tous les articles](/fr/conseils)",
+        "cards": [
+          {
+            "title": "Accessibilité : la liste de contrôle",
+            "href": "/fr/conseils/accessibilite-liste-controle-petites-entreprises",
+            "photo": "{{media:blog-4}}"
+          },
+          {
+            "title": "Pourquoi l’accessibilité compte",
+            "href": "/fr/conseils/pourquoi-accessibilite-compte-acte-legislatif-europeen",
+            "photo": "{{media:blog-1}}"
+          },
+          {
+            "title": "Refondre votre site sans perdre son référencement",
+            "href": "/fr/conseils/refondre-site-sans-perdre-referencement",
+            "photo": "{{media:blog-5}}"
+          }
+        ]
+      },
+      "es": {
+        "heading": "De nuestro blog",
+        "intro": "Aquí respondemos a lo que más nos preguntan. [Todos los artículos](/es/consejos)",
+        "cards": [
+          {
+            "title": "Lista de accesibilidad para pequeñas empresas",
+            "href": "/es/consejos/lista-accesibilidad-pequenas-empresas",
+            "photo": "{{media:blog-4}}"
+          },
+          {
+            "title": "Por qué importa la accesibilidad",
+            "href": "/es/consejos/por-que-importa-accesibilidad-acta-europea",
+            "photo": "{{media:blog-1}}"
+          },
+          {
+            "title": "Renueve su sitio sin perder posiciones SEO",
+            "href": "/es/consejos/renueve-sitio-sin-perder-posiciones-seo",
+            "photo": "{{media:blog-5}}"
+          }
+        ]
+      },
+      "nl": {
+        "heading": "Uit ons blog",
+        "intro": "Vragen die we vaak krijgen, beantwoorden we hier. [Alle artikelen](/nl/kennis)",
+        "cards": [
+          {
+            "title": "Toegankelijkheidschecklist voor kleine bedrijven",
+            "href": "/nl/kennis/toegankelijkheidschecklist-kleine-bedrijven",
+            "photo": "{{media:blog-4}}"
+          },
+          {
+            "title": "Waarom toegankelijkheid telt",
+            "href": "/nl/kennis/waarom-toegankelijkheid-telt-europese-toegankelijkheidswet",
+            "photo": "{{media:blog-1}}"
+          },
+          {
+            "title": "Uw website vernieuwen zonder SEO-posities te verliezen",
+            "href": "/nl/kennis/website-vernieuwen-zonder-seo-posities-verliezen",
+            "photo": "{{media:blog-5}}"
+          }
+        ]
+      },
+      "it": {
+        "heading": "Dal nostro blog",
+        "intro": "Qui rispondiamo alle domande che ci fanno più spesso. [Tutti gli articoli](/it/consigli)",
+        "cards": [
+          {
+            "title": "Accessibilità: lista di controllo per piccole imprese",
+            "href": "/it/consigli/accessibilita-lista-controllo-piccole-imprese",
+            "photo": "{{media:blog-4}}"
+          },
+          {
+            "title": "Perché l’accessibilità conta",
+            "href": "/it/consigli/perche-accessibilita-conta-atto-europeo",
+            "photo": "{{media:blog-1}}"
+          },
+          {
+            "title": "Rinnovare il sito senza perdere posizioni SEO",
+            "href": "/it/consigli/rinnovare-sito-senza-perdere-posizioni-seo",
+            "photo": "{{media:blog-5}}"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,23 @@
+# basic PHPStan: level 8 with strict, Doctrine, Symfony and deprecation rules.
+# phpstan/extension-installer registers extensions and rules without duplicate includes.
+# Run through composer analyse; the test kernel supplies the container XML and object manager.
+parameters:
+    level: 8
+    phpVersion: 80500
+    tmpDir: var/cache/phpstan
+    paths:
+        - src
+        - tests
+        - migrations
+    treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: true
+    checkUninitializedProperties: true
+    # PHPUnit initializes each test's dependencies through this lifecycle method.
+    additionalConstructors:
+        - PHPUnit\Framework\TestCase::setUp
+    symfony:
+        # Generated when objectManagerLoader boots the test kernel with APP_DEBUG=1.
+        containerXmlPath: var/cache/test/App_KernelTestDebugContainer.xml
+    doctrine:
+        objectManagerLoader: tests/object-manager.php
+    ignoreErrors: []

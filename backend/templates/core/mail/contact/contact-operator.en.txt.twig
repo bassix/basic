@@ -1,0 +1,3 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}New contact request – {{ branding.siteName }}{% endblock %}
+{% block content %}{% include 'mail/_partials/contact-operator.txt.twig' with {labels: {intro: "A new request arrived through the contact form.", name: "Name", email: "E-mail", subject: "Subject", message: "Message", noSubject: "(no subject)", attachments: "Attachments", reply: "Reply to this e-mail to write to the sender directly."}} %}{% endblock %}

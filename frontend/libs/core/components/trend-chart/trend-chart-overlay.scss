@@ -1,0 +1,51 @@
+@reference "#basic.css";
+
+// What stands above the drawing. The places come from the drawing as custom properties of the host.
+:host {
+  .since {
+    @apply absolute top-(--bx-trend-since-top) left-(--bx-trend-since-left) flex w-(--bx-trend-since-width) -translate-y-1/2 justify-center px-2 text-center text-dense-table;
+
+    span {
+      @apply bg-admin-card px-1;
+    }
+  }
+
+  .layer {
+    @apply @container pointer-events-none absolute inset-x-0 top-2 z-raised flex;
+
+    &.mirrored {
+      @apply flex-row-reverse;
+    }
+  }
+
+  // the room beside the marked day gives way before the values would leave the chart
+  .room {
+    @apply shrink basis-(--bx-trend-room);
+  }
+
+  .values {
+    // as wide as its text, but never wider than the chart: with enlarged text the lines break instead
+    @apply max-w-full shrink-0 rounded-md border border-outline bg-glass px-3 py-2 shadow-medium;
+
+    // the same width on every day where there is room for it
+    @container (width >= 12rem) {
+      @apply min-w-44;
+    }
+
+    .title {
+      @apply mb-1;
+    }
+
+    div {
+      @apply flex items-center justify-between gap-4;
+    }
+
+    dt {
+      @apply flex min-w-0 items-center gap-2 hyphens-auto wrap-anywhere;
+    }
+
+    dd {
+      @apply text-dense-section tabular-nums text-on-surface;
+    }
+  }
+}

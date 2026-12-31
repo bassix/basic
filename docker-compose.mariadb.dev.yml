@@ -1,0 +1,9 @@
+# Development overlay for the mariadb service: extras on top of docker-compose.mariadb.yml.
+services:
+  mariadb:
+    ports:
+      - 127.0.0.1:${DB_PORT:-10260}:3306
+    volumes:
+      - ./docker-data/mariadb/data:/var/lib/mysql
+      - ./docker-data/mariadb/log:/var/log/mysql
+      - ./docker/mariadb/init:/docker-entrypoint-initdb.d:ro

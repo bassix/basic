@@ -1,0 +1,53 @@
+<bx-dialog
+  [open]="open()"
+  [locked]="busy()"
+  (openChange)="open.set($event)"
+  (closed)="reset()"
+  [heading]="'admin.people.invitation.title' | transloco: { name: name(person()) }"
+  initialFocus="[data-safe] button"
+>
+  <p>
+    {{ 'admin.people.invitation.text' | transloco: { email: person().mainPerson?.email ?? '' } }}
+  </p>
+  @if (hidden().length || hiddenContacts().length) {
+    <p>{{ 'admin.people.invitation.entered' | transloco }}</p>
+    <dl>
+      @for (fact of hidden(); track $index) {
+        <div class="fact">
+          <dt>{{ fact.label | transloco }}</dt>
+          <dd>{{ fact.value }}</dd>
+        </div>
+      }
+    </dl>
+    <ul>
+      @for (contact of hiddenContacts(); track contact.id) {
+        <li>{{ contact.line }}</li>
+      }
+    </ul>
+    <bx-form-field [hint]="'admin.people.invitation.shareHint' | transloco"
+      ><bx-checkbox [disabled]="busy()" [(checked)]="share">{{
+        'admin.people.invitation.share' | transloco
+      }}</bx-checkbox></bx-form-field
+    >
+  }
+  @if (unread()) {
+    <bx-alert tone="error">{{ 'admin.people.contacts.loadFailed' | transloco }}</bx-alert>
+  }
+  @if (error(); as error) {
+    <bx-alert tone="error">{{ error | transloco }}</bx-alert>
+  }
+  <ng-container dialog-actions>
+    <bx-button data-safe variant="secondary" [disabled]="busy()" (click)="open.set(false)">{{
+      'admin.users.cancel' | transloco
+    }}</bx-button>
+    @if (outdated()) {
+      <bx-button [disabled]="busy()" (click)="reload()">{{
+        'account.area.details.reload' | transloco
+      }}</bx-button>
+    } @else {
+      <bx-button [loading]="busy() || reading()" [disabled]="unread()" (click)="run()">{{
+        'admin.customers.invite.send' | transloco
+      }}</bx-button>
+    }
+  </ng-container>
+</bx-dialog>

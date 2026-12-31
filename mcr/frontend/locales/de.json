@@ -1,0 +1,48 @@
+{
+  "title": "Steuerzentrale",
+  "nav": { "start": "Start" },
+  "start": { "heading": "Steuerzentrale" },
+  "dashboard": {
+    "tokens": {
+      "fresh": "frisch",
+      "processed": "verarbeitet (mit Cache)",
+      "explanation": "Frisch: ungecachte Eingabe + Ausgabe + Cache-Schreiben. Verarbeitet (mit Cache): frisch + gelesener Eingabe-Cache."
+    }
+  },
+  "services": {
+    "loading": "Dienste werden geprüft …",
+    "error": "Die Diensteliste konnte nicht geladen werden. Läuft der Steuerzentrale-Server?",
+    "open": "Öffnen",
+    "groups": {
+      "stack": "Stack",
+      "repository": "Repository",
+      "models": "Modelle",
+      "controlRoom": "Steuerzentrale",
+      "project": "Projekt"
+    },
+    "health": { "up": "Erreichbar", "down": "Nicht erreichbar", "unknown": "Nicht geprüft" },
+    "labels": {
+      "website": "Webseite",
+      "admin": "Verwaltung",
+      "styleGuide": "Style-Guide",
+      "mail": "Mail-Fänger",
+      "adminer": "Adminer",
+      "phpmyadmin": "phpMyAdmin",
+      "dozzle": "Dozzle",
+      "giteaRepository": "Repository",
+      "giteaIssues": "Issues",
+      "giteaPulls": "Pull Requests",
+      "giteaActions": "Aktionen",
+      "giteaMilestones": "Meilensteine",
+      "releaseIssue": "Aktuelles Release",
+      "openWebui": "Open WebUI",
+      "ollama": "Ollama",
+      "mcrApi": "Steuerzentrale-API",
+      "mcrLegacy": "Steuerzentrale (klassische Ansichten)",
+      "plan": "Plan",
+      "docs": "Dokumentation",
+      "snapshot": "Momentaufnahme",
+      "releaseLadder": "Release-Leiter"
+    }
+  }
+}

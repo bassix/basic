@@ -1,0 +1,46 @@
+<section
+  [attr.role]="example() ? null : 'region'"
+  [attr.aria-label]="example() ? null : ('consent.title' | transloco)"
+>
+  <h2>{{ 'consent.title' | transloco }}</h2>
+  <p>
+    {{ text() || ('consent.text' | transloco) }}
+    <a [href]="privacy()">{{ 'shell.privacy' | transloco }}</a>
+  </p>
+  <div
+    class="actions"
+    [class.pending]="!interactive()"
+    [attr.inert]="interactive() ? null : ''"
+    [attr.aria-hidden]="interactive() ? null : 'true'"
+  >
+    <bx-button variant="secondary" (click)="choice.emit(false)">{{
+      'consent.necessaryOnly' | transloco
+    }}</bx-button>
+    <bx-button variant="secondary" (click)="choice.emit(true)">{{
+      'consent.acceptAll' | transloco
+    }}</bx-button>
+    <bx-button variant="secondary" (click)="choosing.set(true)">{{
+      'consent.choose' | transloco
+    }}</bx-button>
+  </div>
+  @if (interactive() && choosing()) {
+    @defer (on immediate) {
+      <div class="categories">
+        <h3>{{ 'consent.necessary' | transloco }}</h3>
+        <p>{{ 'consent.necessaryText' | transloco }}</p>
+        <bx-switch [(checked)]="external">{{ 'consent.external' | transloco }}</bx-switch>
+        <p>{{ 'consent.externalText' | transloco }}</p>
+        <bx-button variant="secondary" (click)="choice.emit(external())">{{
+          'consent.save' | transloco
+        }}</bx-button>
+      </div>
+    } @loading (after 300ms) {
+      <span role="status">{{ 'spinner.loading' | transloco }}</span>
+    } @error {
+      <p role="alert">{{ 'loadFailure.message' | transloco }}</p>
+      <bx-button variant="secondary" (click)="reload()">{{
+        'loadFailure.reload' | transloco
+      }}</bx-button>
+    }
+  }
+</section>

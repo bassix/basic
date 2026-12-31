@@ -1,0 +1,12 @@
+<div class="layout">
+  <bx-styleguide-toc [pages]="pages()" [current]="page()" />
+
+  <div class="content">
+    <header class="intro">
+      <h1>{{ 'styleguide.pages.' + page() + '.title' | transloco }}</h1>
+      <p class="lead">{{ 'styleguide.pages.' + page() + '.lead' | transloco }}</p>
+    </header>
+
+    <ng-content />
+  </div>
+</div>

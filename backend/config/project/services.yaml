@@ -1,0 +1,3 @@
+# starter-init replaces this file, leaving the server switch off in derived projects.
+parameters:
+    app.starter_presentation: true

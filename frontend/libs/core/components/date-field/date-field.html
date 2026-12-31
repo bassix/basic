@@ -1,0 +1,31 @@
+<div class="editor">
+  <input
+    #field
+    class="control"
+    [id]="binding.id"
+    [matDatepicker]="calendar"
+    [value]="date()"
+    [placeholder]="'dateField.placeholder' | transloco"
+    [min]="minimum()"
+    [max]="maximum()"
+    [disabled]="disabled()"
+    [required]="binding.required()"
+    [attr.aria-invalid]="binding.invalid() || !valid() ? 'true' : null"
+    [attr.aria-describedby]="describedBy()"
+    (input)="update(adapter.parse(field.value, null))"
+    (dateInput)="update($event.value)"
+  />
+  <mat-datepicker-toggle
+    [for]="calendar"
+    [aria-label]="'dateField.openCalendarLabel' | transloco"
+  />
+  <mat-datepicker #calendar />
+</div>
+<span class="sr-only" [id]="binding.id + '-format'">{{
+  'dateField.format' | transloco: { format: ('dateField.placeholder' | transloco) }
+}}</span>
+<div aria-live="polite">
+  @if (error(); as key) {
+    <p class="error" [id]="binding.id + '-date-error'">{{ key | transloco }}</p>
+  }
+</div>

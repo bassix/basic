@@ -1,0 +1,21 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-6;
+
+  .form {
+    @apply flex min-w-0 flex-col gap-6;
+  }
+
+  .intro {
+    @apply text-on-surface-variant wrap-anywhere;
+  }
+
+  .address {
+    @apply text-title wrap-anywhere;
+  }
+
+  .outcome [role] {
+    @apply scroll-mt-header-offset;
+  }
+}

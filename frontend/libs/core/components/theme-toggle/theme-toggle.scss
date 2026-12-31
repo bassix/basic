@@ -1,0 +1,30 @@
+@reference "#basic.css";
+
+:host {
+  @apply inline-block;
+
+  button {
+    @apply inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-md border border-outline px-3 py-1 text-label text-on-surface-variant;
+
+    // header bar: below the xl breakpoint the pressed colour alone shows the state, so the bar fits in one row
+    .state.compact {
+      @apply max-xl:hidden;
+    }
+
+    &:hover {
+      @apply bg-surface-variant text-on-surface;
+    }
+
+    &[aria-pressed='true'] {
+      @apply bg-primary-container text-on-primary-container;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  &.touch button {
+    @apply max-lg:min-h-11;
+  }
+}

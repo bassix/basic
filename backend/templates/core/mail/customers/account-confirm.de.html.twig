@@ -1,0 +1,6 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Sie haben ein Konto bei ' ~ branding.siteName ~ ' angefordert. Bestätigen Sie Ihre Adresse und wählen Sie Ihr Passwort über den folgenden Link; er funktioniert einmal und läuft am ' ~ fields.expiresAt ~ ' ab.'} %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Bestätigen und Passwort wählen'} %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Wenn Sie dies nicht angefordert haben, ignorieren Sie diese Nachricht; ohne den Link wird kein Konto nutzbar.'} %}
+{% endblock %}

@@ -1,0 +1,171 @@
+@reference "#basic.css";
+
+// Measure the header's available space in root-font units. Unlike a viewport media query, this also collapses
+// at 200% root text and when a build-out puts the header in a narrower frame. Previews keep their explicit mode.
+@container (width >= 64rem) {
+  :host([data-bar='responsive']) .wide {
+    @apply flex;
+  }
+
+  :host([data-bar='responsive']:not([data-crowded])) .menu-button {
+    @apply hidden;
+  }
+
+  :host([data-nav='center'][data-bar='responsive']:not([data-crowded])) .bar {
+    @apply grid grid-cols-header-center;
+  }
+}
+
+// Without scripting the drawer cannot open. Give the same links a row below the tools (issue 2055).
+@media (scripting: none) {
+  :host([data-bar='responsive'][data-layout='single']:not([data-nav='none'])) {
+    header {
+      @apply h-auto;
+    }
+
+    .bar {
+      @apply min-h-header;
+    }
+
+    @container (width < 64rem) {
+      .bar {
+        @apply flex-wrap gap-y-0;
+      }
+
+      .nav {
+        @apply order-last flex basis-full;
+      }
+
+      // A call to action can replace a root link. Keep native links available without opening a menu.
+      .tools {
+        @apply max-w-full flex-wrap;
+      }
+
+      .tools bx-language-switch,
+      .tools div.wide {
+        @apply flex max-w-full;
+      }
+
+      .tools bx-language-switch {
+        @apply overflow-x-auto;
+      }
+
+      .cta {
+        @apply whitespace-normal wrap-anywhere;
+      }
+
+      .menu-button {
+        @apply hidden;
+      }
+    }
+  }
+}
+
+@container (width >= 48rem) {
+  :host .claim {
+    @apply block;
+  }
+}
+
+// the focused variant has no navigation and no menu button: the two menus stay in the bar at every width
+:host([data-bar='desktop']) .wide,
+:host([data-nav='none']) .wide {
+  @apply flex;
+}
+
+:host([data-bar='desktop']:not([data-crowded])) .menu-button {
+  @apply hidden;
+}
+
+// less room than the shortest form of the navigation needs: it waits behind the menu button, the tools stay in the bar
+:host([data-bar][data-crowded]) {
+  .nav,
+  .row,
+  .band {
+    @apply hidden;
+  }
+}
+
+// two rows: logo, claim and actions keep the bar height; the navigation gets a full-width row below, from 1024 px
+:host([data-layout='two-row']) {
+  header {
+    @apply h-auto;
+  }
+
+  .bar {
+    @apply h-header;
+  }
+
+  .row {
+    @apply min-h-12 items-center border-t border-outline-variant;
+  }
+}
+
+// row 2 centred: the navigation takes the room of its entries and the row centres it
+:host([data-row-align='center']) {
+  .row {
+    @apply justify-center;
+  }
+
+  .nav {
+    @apply max-w-full flex-none;
+  }
+}
+
+// row 2 on a full-width muted band: the band is outside the page frame, the line moves from the row to the band
+:host([data-row-band='muted']) .band {
+  @apply border-t border-outline-variant bg-surface-container-low;
+
+  .row {
+    @apply flex min-h-12 items-center border-t-0;
+  }
+}
+
+// navigation beside the logo (default, SR-10)
+:host([data-nav='start']) .nav {
+  @apply ml-4;
+}
+
+// navigation in the middle: three equal columns of the desktop bar (justify-self has no effect in the flex phone bar);
+// tools wider than a third take their width from the other two, never from the box of the navigation
+:host([data-nav='center'][data-bar='desktop']:not([data-crowded])) .bar {
+  @apply grid grid-cols-header-center;
+}
+
+// the middle column is the room of the navigation; its entries are centred in it
+:host([data-nav='center']) {
+  .nav {
+    @apply w-full min-w-0;
+  }
+
+  .tools {
+    @apply justify-self-end;
+  }
+}
+
+// Previews do not stick and use their pictured viewport, independently of the real page's compact phone height.
+:host(:not([data-bar='responsive'])) header {
+  @apply static h-header-default;
+}
+
+:host([data-layout='two-row']:not([data-bar='responsive'])) .bar {
+  @apply h-header-default;
+}
+
+:host([data-bar='phone'][data-phone-height='compact']),
+:host([data-bar='menu'][data-phone-height='compact']) {
+  header {
+    @apply h-header-phone-compact;
+  }
+}
+
+:host([data-layout='two-row'][data-bar='phone'][data-phone-height='compact']),
+:host([data-layout='two-row'][data-bar='menu'][data-phone-height='compact']) {
+  .bar {
+    @apply h-header-phone-compact;
+  }
+}
+
+:host([data-layout='two-row']:not([data-bar='responsive'])) header {
+  @apply h-auto;
+}

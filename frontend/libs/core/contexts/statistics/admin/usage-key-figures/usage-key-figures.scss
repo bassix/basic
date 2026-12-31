@@ -1,0 +1,71 @@
+@reference "#basic.css";
+
+:host {
+  @apply block @container;
+
+  // As many beside each other as have room; the container measures in rem, so enlarged text gets fewer columns.
+  .figures {
+    @apply grid gap-x-3 gap-y-3.5 md:gap-4;
+
+    @container (width >= 14rem) {
+      @apply grid-cols-2;
+    }
+
+    @container (width >= 36rem) {
+      @apply grid-cols-4;
+    }
+  }
+
+  .figure {
+    @apply flex min-w-0 flex-col wrap-anywhere;
+  }
+
+  .number {
+    @apply text-dense-figure text-on-surface;
+  }
+
+  // the number stands first on the screen, its name first in the source
+  dt,
+  .label {
+    @apply order-1 mt-0.5 text-dense-table text-on-surface-variant;
+  }
+
+  .change {
+    @apply order-2 mt-1 flex items-center gap-1 text-dense-label weight-regular text-on-surface-variant;
+
+    svg {
+      @apply size-3 shrink-0;
+    }
+
+    &[data-good='true'] svg {
+      @apply text-success;
+    }
+
+    &[data-good='false'] svg {
+      @apply text-warning;
+    }
+  }
+
+  .shape {
+    @apply w-4/5 rounded-sm bg-surface-container-highest;
+
+    &.number {
+      @apply w-3/5;
+    }
+
+    &.change {
+      @apply w-7/10;
+    }
+  }
+}
+
+:host([data-layout='tile']) {
+  .figures {
+    @apply gap-3 md:flex md:h-full md:flex-col md:justify-between md:gap-4;
+  }
+
+  // the third figure is on the page Statistics; a phone shows two beside each other
+  .figure:nth-child(3) {
+    @apply max-md:hidden;
+  }
+}

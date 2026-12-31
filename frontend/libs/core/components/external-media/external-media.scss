@@ -1,0 +1,21 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex h-full min-w-0 flex-col items-center justify-center-safe gap-4 overflow-y-auto;
+  @apply rounded-lg bg-surface-variant p-4 text-center text-body-2 wrap-anywhere text-on-surface-variant;
+
+  // A focused action scrolls to a whole pixel; the padding keeps its edge inside the clipped box.
+  @apply scroll-py-4;
+
+  > * {
+    @apply shrink-0;
+  }
+
+  .actions {
+    @apply flex w-full min-w-0 flex-wrap justify-center gap-2;
+  }
+
+  bx-button {
+    @apply grid min-h-11 min-w-0 max-w-full flex-1 basis-40;
+  }
+}

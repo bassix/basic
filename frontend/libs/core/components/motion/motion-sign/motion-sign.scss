@@ -1,0 +1,45 @@
+@reference "#basic.css";
+
+:host {
+  @apply pointer-events-auto inline-flex print:hidden;
+
+  bx-icon-button {
+    @apply rounded-md bg-surface;
+  }
+
+  // The shared pressed state removes its border; keep the control boundary visible.
+  &.paused bx-icon-button {
+    @apply outline-1 outline-outline;
+  }
+
+  // The whole target is 44 px; at rest only the sign itself is drawn.
+  .sign {
+    @apply inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-transparent bg-transparent p-0 transition-colors duration-150 ease-standard motion-reduce:transition-none;
+
+    &:hover,
+    &:focus-visible {
+      @apply border-outline bg-surface;
+
+      .glyph {
+        @apply fill-on-surface;
+      }
+    }
+
+    // inside the disc, whose colour the ring is checked against
+    &:focus-visible {
+      @apply outline-2 -outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  svg {
+    @apply size-6 overflow-visible;
+  }
+
+  .halo {
+    @apply fill-surface stroke-surface stroke-100;
+  }
+
+  .glyph {
+    @apply fill-on-surface-variant;
+  }
+}

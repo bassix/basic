@@ -1,0 +1,45 @@
+{
+ "backend": "sd.cpp vulkan",
+ "format": "jpeg",
+ "height": 896,
+ "max_bytes": 2000000,
+ "model": "Z-Image-Turbo (z_image_turbo-Q8_0.gguf), text encoder Qwen3-4B-Instruct-2507-Q8_0",
+ "name": "version-3-12",
+ "prompt": "A light wooden letter rack on a clean white desk, filled with a neat row of blank cream envelopes standing upright, a single orange envelope among them. Seen from slightly above, the rack in the left third, empty desk to the right. Soft daylight from the side, a calm bright modern office out of focus behind it. Photorealistic editorial photograph, natural colours, sharp focus on the envelopes, shallow depth of field. All envelopes are completely blank, no stamps, no writing, no letters, no labels, no logo, no brand, no people, no hands.",
+ "quality": 90,
+ "quantize": 8,
+ "seed": 26123102,
+ "steps": 9,
+ "tool": "stable-diffusion.cpp",
+ "tool_version": "not recorded: neither the manifest of the order nor the notes in the delivered file name the container image",
+ "width": 1600,
+ "metadata": {
+  "title": {
+   "de": "Briefständer aus Holz mit Umschlägen",
+   "en": "Wooden letter rack with envelopes",
+   "pl": "Drewniany stojak z kopertami",
+   "fr": "Porte-lettres en bois avec des enveloppes",
+   "es": "Organizador de cartas de madera con sobres",
+   "nl": "Houten brievenstandaard met enveloppen",
+   "it": "Portacorrispondenza di legno con buste"
+  },
+  "alt": {
+   "de": "Ein Briefständer aus hellem Holz auf einem weißen Schreibtisch, gefüllt mit unbeschriebenen cremefarbenen Umschlägen. Zwischen ihnen steht ein einzelner orangefarbener Umschlag.",
+   "en": "A light wooden letter rack on a white desk holds a row of blank cream envelopes. A single orange envelope stands among them.",
+   "pl": "Na białym biurku stoi stojak na listy z jasnego drewna, pełen czystych kremowych kopert. Między nimi tkwi jedna pomarańczowa koperta.",
+   "fr": "Un porte-lettres en bois clair, posé sur un bureau blanc, contient une rangée d’enveloppes crème vierges. Une seule enveloppe orange se trouve parmi elles.",
+   "es": "Un organizador de cartas de madera clara, sobre un escritorio blanco, guarda una fila de sobres color crema en blanco. Entre ellos hay un solo sobre naranja.",
+   "nl": "Een brievenstandaard van licht hout op een wit bureau staat vol onbeschreven crèmekleurige enveloppen. Daartussen staat één oranje envelop.",
+   "it": "Un portacorrispondenza di legno chiaro su una scrivania bianca contiene una fila di buste color crema senza scritte. Tra queste c’è una sola busta arancione."
+  },
+  "caption": {
+   "de": "Seit Version 3.12 bleiben Anhänge bei ihrer Anfrage und Eingaben im Formular.",
+   "en": "Since version 3.12, attachments stay with their request and typed text stays in the form.",
+   "pl": "Od wersji 3.12 załączniki pozostają przy zapytaniu, a wpisany tekst w formularzu.",
+   "fr": "Depuis la version 3.12, les pièces jointes restent avec leur demande et le texte saisi reste dans le formulaire.",
+   "es": "Desde la versión 3.12, los adjuntos siguen junto a su consulta y el texto escrito permanece en el formulario.",
+   "nl": "Sinds versie 3.12 blijven bijlagen bij hun aanvraag en blijft ingevulde tekst in het formulier staan.",
+   "it": "Dalla versione 3.12 gli allegati restano con la loro richiesta e il testo inserito resta nel modulo."
+  }
+ }
+}

@@ -1,0 +1,19 @@
+# 39 · Setup wizard
+
+This file states the requirements for the first-run setup wizard that replaces `app:admin:create` and the customer-data seed on a fresh installation.
+
+## Requirements
+
+- **R-39-01** `SetupState` is the single source of truth: while `completed_at` is empty, `GET /api/setup/status` answers `{ required: true }`, website and admin redirect to `/admin/setup`, and all other admin endpoints answer 409 `setup_required`. Afterwards the status answers 200 `{ required: false }` and `POST /api/setup` answers 410.
+- **R-39-02** `make setup` generates `SETUP_TOKEN` (32 bytes, in `.env`, printed in the console); `/admin/setup` asks for it first and `POST /api/setup` requires it in `X-Setup-Token` (constant-time comparison, 5 failed attempts per IP per hour then 429). After completion the token has no effect.
+- **R-39-03** Steps: 1 language and site name; 2 admin account (exactly one personal administrator with own login address and password, status `active`, profile `ROLE_ADMIN`; the login address is not copied into public operator data; no demo or default accounts; further staff by invitation, R-32-31); 3 operator data (four field groups; required fields by `legalForm`, `countryCode`, `offering` from `config/operator-rules.yaml`; internal recipients and mail transport marked internal; "same as owner" as `sameAs`); 4 design foundations (seeds, font, live preview light/dark, site default among the four themes as `Settings.theme.default`); 5 Communication (optional and skippable, R-33-23); 6 options (comments, receipt confirmation, terms page, template notice, "load demo content" default off); 7 summary.
+- **R-39-04** `POST /api/setup` checks the token before any expensive work, acquires the lock `setup` (`symfony/lock`, DBAL store from `LOCK_DSN`, TTL 60 s, explicit `$lock->refresh()` between sub-steps of at most 15 s, `isAcquired()` checked immediately before commit, otherwise rollback and 409), checks `completed_at` in a transaction, creates admin, operator, settings and greeting names, sets `completed_at`, releases the lock and, if the checkbox is set, triggers `app:fixtures demo` as a Messenger message (fixtures never create users). Parallel calls answer 409; after an error (including a HIBP outage, 422 `password_check_unavailable`) the operation is repeatable without partial data; the password follows the security docs. The token never appears in logs, URLs or error responses.
+- **R-39-05** The wizard reuses the forms of operator and settings; it is accessible, multilingual and designed like the rest.
+- **R-39-06** Tests: status, token (401/429), transaction (success, 422 per legal form, repetition, 410, two independent processes with exactly one success, lease loss with TTL 2 s and a 5 s sub-step aborting without partial data, stubbed HIBP outage), canary matrix (internal recipients nowhere public) in all three engines; Jest for step navigation; Playwright against the empty database: token, wizard, home page with operator name in the footer, optional demo post, login with the new account, unauthorized call rejected.
+- **R-39-07** [Go-live runbook](../../docs/go-live.md) (R-91-99) and `docs/privacy-operations.md` (R-91-97) are required deliverables; `UPGRADING.md` names the supported starter versions (current minor with patches, predecessor for 3 months).
+
+## Acceptance
+
+- **AK-39-01** `make setup && make up` on an empty database leads, with the printed token and no further console command, to the finished website, with demo content when checked, in three engines.
+- **AK-39-02** Overall acceptance `AK-91-01` to `AK-91-08` is fulfilled (mail evidence with smtp4dev in `staging` mode) and documented in `docs/acceptance.md`.
+- **AK-39-03** README, `CHANGELOG.md` and `UPGRADING.md` are complete; the starter’s release tag comes only from `bin/release.sh` on the merge commit of its release branch. Build-outs follow R-41-40.

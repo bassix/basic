@@ -1,0 +1,33 @@
+{
+  "po_login": "claude-bot",
+  "develop_branch": "develop",
+  "window_hours": 72,
+  "interval_seconds": 120,
+  "handoff_markers": ["Ready for review:", "Question:", "PO action:", "Blocked:", "Delta submitted"],
+  "markers_answered_by_merge": ["Delta submitted", "PO action:", "Ready for review:"],
+  "deploy_workflows": ["cd.yml"],
+  "probes": {
+    "local-site": "https://host.docker.internal:10210/en",
+    "dev": "https://dev.example.invalid:10210/api/health"
+  },
+  "probes_verify_tls": false,
+  "session_transcripts": "/session/*.jsonl",
+  "waker_required": true,
+  "limits": {
+    "handoff_minutes": 10,
+    "merge_minutes": 10,
+    "red_minutes": 15,
+    "max_pipelines": 1,
+    "gitea_seconds": 2.0,
+    "env_failures": 3,
+    "waker_minutes": 5,
+    "waker_beat_seconds": 120,
+    "remind_minutes": 30,
+    "wake_minutes": 13,
+    "wake_attempts": 3,
+    "notify_minutes": 28,
+    "notify_attempts": 6,
+    "notify_backoff_minutes": 2
+  },
+  "notify_message": "Supervisor: the steering session does not react. Owed: {keys}. Details: the status files of the supervisor."
+}

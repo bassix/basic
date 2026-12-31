@@ -1,0 +1,26 @@
+@reference "#basic.css";
+
+// the sections and the save bar of the settings forms (settings-form.scss), so every admin form reads the same
+:host {
+  @apply flex flex-col gap-6;
+
+  .identity {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  .who {
+    @apply flex min-w-0 flex-col gap-1;
+  }
+
+  .name {
+    @apply text-title wrap-anywhere text-heading;
+  }
+
+  .roles {
+    @apply flex flex-wrap gap-2;
+
+    li {
+      @apply min-w-0 max-w-full;
+    }
+  }
+}

@@ -1,0 +1,278 @@
+<ng-template #darkVariant let-draft let-index="index">
+  @if (canWrite() && permissions().includes('media.read')) {
+    <div
+      class="dark-variant"
+      role="group"
+      [attr.aria-label]="'admin.blocks.field.darkMedia' | transloco"
+    >
+      <p class="note">{{ 'admin.blocks.field.darkMedia' | transloco }}</p>
+      <p class="note">{{ 'admin.blocks.hints.darkMedia' | transloco }}</p>
+      @if (draft.darkId) {
+        <p class="note">{{ darkName(draft) }}</p>
+      }
+      <div class="tools">
+        <bx-button variant="secondary" [disabled]="!canChoose()" (click)="chooseDark(index)">
+          {{ (draft.darkId ? 'admin.blocks.changeMedia' : 'admin.blocks.chooseMedia') | transloco }}
+        </bx-button>
+        @if (draft.darkId) {
+          <bx-button variant="secondary" [disabled]="!canChoose()" (click)="removeDark(index)">
+            {{ 'admin.blocks.removeMedia' | transloco }}
+          </bx-button>
+        }
+      </div>
+    </div>
+  }
+</ng-template>
+<div class="tools">
+  @if (canWrite() && permissions().includes('media.read')) {
+    <bx-button variant="secondary" [disabled]="!canChoose()" (click)="chooseImage()">
+      {{ 'admin.blog.bodyEditor.chooseImage' | transloco }}
+    </bx-button>
+    <bx-button variant="secondary" [disabled]="!canChoose()" (click)="chooseImage(true)">
+      {{ 'admin.blog.bodyEditor.chooseGallery' | transloco }}
+    </bx-button>
+    @if (documentLinks()) {
+      <bx-button variant="secondary" [disabled]="!canChoose()" (click)="chooseDocument()">
+        {{ 'admin.blog.bodyEditor.linkDocument' | transloco }}
+      </bx-button>
+    }
+  }
+  @if (canPreview()) {
+    <bx-button
+      variant="secondary"
+      [disabled]="!writable()"
+      [loading]="rendering()"
+      (click)="render()"
+    >
+      {{ 'admin.blog.bodyEditor.preview' | transloco }}
+    </bx-button>
+  }
+</div>
+@if (canChoose() && galleries().length) {
+  <div class="tools" [attr.aria-label]="'admin.blog.bodyEditor.galleries' | transloco">
+    @for (block of galleries(); track block.start; let index = $index) {
+      <bx-button variant="secondary" [disabled]="loadingGallery()" (click)="editGallery(block)">
+        {{
+          'admin.blog.bodyEditor.editGallery'
+            | transloco: { number: index + 1, count: block.items.length }
+        }}
+      </bx-button>
+    }
+  </div>
+}
+<bx-markdown-editor
+  [rows]="rows()"
+  [attr.lang]="locale()"
+  [value]="value()"
+  (valueChange)="setSource($event)"
+  [disabled]="disabled()"
+  [readonly]="readonly() || !canWrite()"
+  [invalid]="invalid()"
+  [required]="required()"
+  (focusout)="rememberCaret($event)"
+  (touch)="touch.emit()"
+/>
+@if (error()) {
+  <bx-alert tone="error">{{ error() | transloco }}</bx-alert>
+}
+@if (rendered() !== null && preview() === null) {
+  <p class="note" role="status">{{ 'admin.blog.bodyEditor.stalePreview' | transloco }}</p>
+}
+<bx-dialog
+  [heading]="'admin.blog.bodyEditor.preview' | transloco"
+  placement="fullscreen"
+  [(open)]="previewOpen"
+  (closed)="rendered.set(null)"
+>
+  @if (preview(); as result) {
+    <div class="preview-bar">
+      <bx-button variant="primary" (click)="previewOpen.set(false)">
+        {{ 'admin.blog.bodyEditor.backToEditing' | transloco }}
+      </bx-button>
+      <bx-button-group [label]="'admin.blog.bodyEditor.previewWidth' | transloco">
+        @for (size of previewWidths; track size) {
+          <bx-button
+            variant="secondary"
+            [pressed]="previewWidth() === size"
+            (click)="previewWidth.set(size)"
+            >{{ size }}</bx-button
+          >
+        }
+      </bx-button-group>
+    </div>
+    <section
+      class="preview"
+      [attr.data-width]="previewWidth()"
+      [attr.aria-label]="'admin.blog.bodyEditor.preview' | transloco"
+      [attr.lang]="result.locale"
+    >
+      @if (result.html) {
+        <bx-rich-text [html]="result.html" [responsiveMedia]="true" />
+      } @else {
+        <p class="note">{{ 'admin.blog.bodyEditor.emptyPreview' | transloco }}</p>
+      }
+    </section>
+  }
+</bx-dialog>
+@if (canWrite() && permissions().includes('media.read')) {
+  <bx-media-picker
+    [(open)]="choosing"
+    [permissions]="permissions()"
+    [userId]="userId()"
+    [multiple]="galleryMode() && darkTarget() === null"
+    [max]="pickerMax()"
+    (selected)="selectedImage($event)"
+    (selectedMany)="selectedImages($event)"
+  />
+  @if (documentLinks()) {
+    <bx-media-picker
+      kind="document"
+      [(open)]="linking"
+      [permissions]="permissions()"
+      [userId]="userId()"
+      (selected)="selectedDocument($event)"
+    />
+  }
+}
+<bx-dialog
+  [heading]="
+    (galleryMode() ? 'admin.blog.bodyEditor.galleryOptions' : 'admin.blog.bodyEditor.imageOptions')
+      | transloco
+  "
+  [(open)]="options"
+  (closed)="restoreCaret()"
+>
+  <div class="options">
+    @if (galleryMode()) {
+      @if (loadingGallery()) {
+        <p class="note" role="status">{{ 'admin.blog.bodyEditor.galleryLoading' | transloco }}</p>
+      } @else {
+        <bx-button
+          variant="secondary"
+          [disabled]="!canChoose() || gallery().length >= galleryMax"
+          (click)="addGalleryImages()"
+        >
+          {{ 'admin.blog.bodyEditor.galleryAdd' | transloco }}
+        </bx-button>
+        @if (!gallery().length) {
+          <p class="note" role="status">{{ 'admin.blog.bodyEditor.galleryEmpty' | transloco }}</p>
+        }
+        @for (draft of gallery(); track $index; let index = $index) {
+          <fieldset class="gallery-item">
+            <legend>
+              {{ 'admin.blog.bodyEditor.galleryItem' | transloco: { number: index + 1 }
+              }}{{ draft.title ? ': ' + draft.title : '' }}
+            </legend>
+            @if (draft.unavailable || draft.darkUnavailable) {
+              <p class="note">
+                {{
+                  (draft.trashed || draft.darkTrashed
+                    ? 'media.trash.reference'
+                    : 'admin.blog.bodyEditor.galleryUnavailable'
+                  ) | transloco
+                }}
+              </p>
+            }
+            <div class="tools">
+              <bx-button
+                variant="secondary"
+                [disabled]="!canChoose() || index === 0"
+                (click)="moveGallery(index, -1)"
+                >{{ 'admin.blog.bodyEditor.galleryEarlier' | transloco }}</bx-button
+              >
+              <bx-button
+                variant="secondary"
+                [disabled]="!canChoose() || index === gallery().length - 1"
+                (click)="moveGallery(index, 1)"
+                >{{ 'admin.blog.bodyEditor.galleryLater' | transloco }}</bx-button
+              >
+              <bx-button
+                variant="secondary"
+                [disabled]="!canChoose()"
+                (click)="removeGallery(index)"
+                >{{ 'admin.blog.bodyEditor.galleryRemove' | transloco }}</bx-button
+              >
+            </div>
+            <ng-container
+              [ngTemplateOutlet]="darkVariant"
+              [ngTemplateOutletContext]="{ $implicit: draft, index: index }"
+            />
+            <bx-form-field
+              [label]="'admin.blog.bodyEditor.alt' | transloco"
+              [hint]="'admin.blog.bodyEditor.altHint' | transloco"
+            >
+              <bx-input
+                [attr.lang]="locale()"
+                [value]="draft.alt"
+                (valueChange)="updateGallery(index, 'alt', $event)"
+                [disabled]="!canChoose()"
+              />
+            </bx-form-field>
+            <bx-form-field [label]="'admin.blog.bodyEditor.caption' | transloco">
+              <bx-input
+                [attr.lang]="locale()"
+                [value]="draft.caption"
+                (valueChange)="updateGallery(index, 'caption', $event)"
+                [disabled]="!canChoose()"
+              />
+            </bx-form-field>
+            <bx-form-field
+              [label]="'admin.blog.bodyEditor.link' | transloco"
+              [hint]="'admin.blog.bodyEditor.linkHint' | transloco"
+            >
+              <bx-input
+                type="url"
+                [value]="draft.link"
+                (valueChange)="updateGallery(index, 'link', $event)"
+                [disabled]="!canChoose()"
+              />
+            </bx-form-field>
+          </fieldset>
+        }
+      }
+    } @else {
+      <ng-container
+        [ngTemplateOutlet]="darkVariant"
+        [ngTemplateOutletContext]="{ $implicit: image(), index: null }"
+      />
+      <bx-form-field
+        [label]="'admin.blog.bodyEditor.alt' | transloco"
+        [hint]="'admin.blog.bodyEditor.altHint' | transloco"
+      >
+        <bx-input [attr.lang]="locale()" [formField]="imageForm.alt" />
+      </bx-form-field>
+      <bx-form-field [label]="'admin.blog.bodyEditor.caption' | transloco">
+        <bx-input [attr.lang]="locale()" [formField]="imageForm.caption" />
+      </bx-form-field>
+      <bx-form-field [label]="'admin.blog.bodyEditor.alignment' | transloco">
+        <bx-select
+          [options]="alignments()"
+          [value]="image().align"
+          (valueChange)="alignment($event)"
+        />
+      </bx-form-field>
+      <bx-form-field
+        [label]="'admin.blog.bodyEditor.link' | transloco"
+        [hint]="'admin.blog.bodyEditor.linkHint' | transloco"
+      >
+        <bx-input type="url" [formField]="imageForm.link" />
+      </bx-form-field>
+    }
+    @if (imageError()) {
+      <bx-alert tone="error">{{ imageError() | transloco }}</bx-alert>
+    }
+  </div>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="options.set(false)">{{
+      'admin.legal.confirm.cancel' | transloco
+    }}</bx-button>
+    <bx-button
+      [disabled]="!canChoose() || loadingGallery() || (galleryMode() && !gallery().length)"
+      (click)="insert()"
+      >{{
+        (editingGallery() ? 'admin.blog.bodyEditor.gallerySave' : 'admin.blog.bodyEditor.insert')
+          | transloco
+      }}</bx-button
+    >
+  </ng-container>
+</bx-dialog>

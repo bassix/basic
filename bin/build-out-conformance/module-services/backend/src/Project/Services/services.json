@@ -1,0 +1,33 @@
+[
+  {
+    "name": "Website",
+    "area": "Web",
+    "purpose": "The public website with its admin area.",
+    "status": "live",
+    "place": "Production server",
+    "address": "https://www.example.org",
+    "documentation": "docs/project/website.md",
+    "nextStep": "Adopt the next starter release.",
+    "internalNote": "canary-internal-note: never published"
+  },
+  {
+    "name": "Newsletter",
+    "area": "Web",
+    "purpose": "The monthly newsletter of the agency.",
+    "status": "planned",
+    "place": "Production server",
+    "address": "https://www.example.org/en/newsletter",
+    "documentation": "docs/project/newsletter.md",
+    "nextStep": "Write the first issue."
+  },
+  {
+    "name": "Backups",
+    "area": "Operations",
+    "purpose": "Nightly backups of database and media.",
+    "status": "live",
+    "place": "Backup server",
+    "address": "backup.example.org",
+    "documentation": "docs/project/backups.md",
+    "nextStep": "Test a restore."
+  }
+]

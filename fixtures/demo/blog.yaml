@@ -1,0 +1,33 @@
+categories:
+  news: ["News","Meldungen","Aktualności","Actualités","Noticias","Nieuws","Notizie"]
+  release-notes: ["Release notes","Versionshinweise","Informacje o wydaniach","Notes de version","Notas de versión","Versienotities","Note di rilascio"]
+  guides: ["Guides","Anleitungen","Poradniki","Guides","Guías","Handleidingen","Guide"]
+  events: ["Events","Veranstaltungen","Wydarzenia","Événements","Eventos","Evenementen","Eventi"]
+  behind-the-scenes: ["Behind the scenes","Werkstattblicke","Kulisy","Coulisses","Entre bastidores","Achter de schermen","Dietro le quinte"]
+posts:
+  01-open-notebook: {"daysAgo":270,"categories":["news"],"image":"demo-blog-news"}
+  02-first-pages: {"daysAgo":258,"categories":["behind-the-scenes"]}
+  03-small-release: {"daysAgo":246,"categories":["release-notes"],"image":"demo-blog-release-notes"}
+  04-editorial-checklist: {"daysAgo":235,"categories":["guides","behind-the-scenes"],"image":"demo-blog-guides"}
+  05-reading-hour: {"daysAgo":224,"categories":["events"],"image":"demo-blog-events"}
+  06-photo-choice: {"daysAgo":212,"categories":["behind-the-scenes"]}
+  07-translation-notes: {"daysAgo":201,"categories":["guides"],"image":"demo-blog-guides"}
+  08-navigation-update: {"daysAgo":190,"categories":["release-notes"],"image":"demo-blog-release-notes"}
+  09-workshop-notes: {"daysAgo":179,"categories":["events"],"image":"demo-blog-events"}
+  10-accessible-links: {"daysAgo":168,"categories":["guides"]}
+  11-lighter-pages: {"daysAgo":156,"categories":["news"],"image":"demo-blog-news"}
+  12-content-table: {"daysAgo":145,"categories":["guides"],"image":"demo-blog-guides"}
+  13-editing-pairs: {"daysAgo":134,"categories":["behind-the-scenes"],"image":"demo-blog-behind-the-scenes"}
+  14-calendar-review: {"daysAgo":123,"categories":["events"],"image":"demo-blog-events"}
+  15-preview-release: {"daysAgo":112,"categories":["release-notes"],"image":"demo-blog-release-notes"}
+  16-markdown-tip: {"daysAgo":101,"categories":["guides"],"image":"demo-blog-guides"}
+  17-listening-round: {"daysAgo":89,"categories":["news"],"image":"demo-blog-news"}
+  18-quiet-layout: {"daysAgo":78,"categories":["behind-the-scenes"]}
+  19-phone-review: {"daysAgo":65,"categories":["guides"],"image":"demo-blog-guides"}
+  20-studio-tour: {"daysAgo":51,"categories":["events"],"image":"demo-blog-events"}
+  21-category-cleanup: {"daysAgo":38,"categories":["release-notes","news"],"image":"demo-blog-release-notes"}
+  22-fresh-start: {"daysAgo":21,"categories":["news"],"image":"demo-blog-news"}
+  23-review-habit: {"daysAgo":9,"categories":["behind-the-scenes"]}
+  24-next-chapter: {"daysAgo":2,"categories":["news"],"image":"demo-blog-news"}
+  25-scheduled-note: {"daysAgo":-14,"categories":["release-notes"],"image":"demo-blog-release-notes"}
+  26-unfinished-guide: {"daysAgo":0,"categories":["guides"],"status":"draft"}

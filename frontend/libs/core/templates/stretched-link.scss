@@ -1,0 +1,17 @@
+@reference "#basic.css";
+
+@mixin stretched-link($rounded: false, $focus: false) {
+  @apply after:absolute after:inset-0;
+
+  @if $rounded {
+    @apply after:rounded-lg;
+  }
+
+  @if $focus {
+    @apply focus-visible:outline-0;
+
+    &:focus-visible::after {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+}

@@ -1,0 +1,33 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  .credit {
+    @apply min-w-0 text-body-2 wrap-anywhere;
+  }
+
+  a {
+    @apply inline-block max-w-full rounded-sm py-1 pointer-coarse:min-h-10;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    .name {
+      @apply underline decoration-1 underline-offset-4;
+    }
+
+    &:hover .name {
+      @apply decoration-2;
+    }
+  }
+}
+
+:host([data-bar='dark']) a:focus-visible {
+  @apply outline-inverse-on-surface;
+}
+
+:host([data-bar='band-dark']) a:focus-visible {
+  @apply outline-on-band-dark;
+}

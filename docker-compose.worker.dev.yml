@@ -1,0 +1,50 @@
+# Development overlay for the worker service: extras on top of docker-compose.worker.yml.
+services:
+  worker:
+    image: ${IMAGE_REPOSITORY:-basic}/php:${IMAGE_TAG:-dev}-dev
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: dev
+      APP_DEBUG: "1"
+      # Linux-volume locks shared by every writer and the backup bridge (#1693).
+      MEDIA_LOCK_DIR: /var/www/html/backend/var/media-locks
+      MAILER_DSN: smtp://mailer:1025
+    volumes:
+      - type: bind
+        source: ./backend
+        target: /var/www/html/backend
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./content
+        target: /var/www/html/content
+        read_only: true
+        bind:
+          create_host_path: false
+      - media_locks:/var/www/html/backend/var/media-locks
+      - php_vendor:/var/www/html/backend/vendor
+      - type: bind
+        source: ./fixtures
+        target: /var/www/html/fixtures
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./design/tokens.email.json
+        target: /var/www/html/design/tokens.email.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./frontend/libs/core/contexts/customers/countries.json
+        target: /var/www/html/frontend/libs/core/contexts/customers/countries.json
+        read_only: true
+        bind:
+          create_host_path: false
+
+volumes:
+  php_vendor:

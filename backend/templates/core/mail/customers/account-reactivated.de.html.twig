@@ -1,0 +1,16 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Ihr Konto bei {{ branding.siteName }} ist wieder aktiv. Sie können sich wie bisher mit Ihrer
+    E-Mail-Adresse und Ihrem Passwort anmelden.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Anmelden'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Wenn Sie Ihr Passwort nicht mehr wissen, fordern Sie auf der Anmeldeseite ein neues an. Wenn Sie
+    das Konto nicht nutzen möchten, müssen Sie nichts tun.
+  {%- endblock -%}
+  {%- endembed %}
+{% endblock %}

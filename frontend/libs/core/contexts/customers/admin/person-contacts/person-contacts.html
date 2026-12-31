@@ -1,0 +1,182 @@
+@let list = book();
+<section [attr.aria-labelledby]="headingId()">
+  <div class="head">
+    <h2 [id]="headingId()">{{ title() }}</h2>
+    @if (editable() && list) {
+      <bx-button class="add" [disabled]="blocked() || list.total >= list.max" (click)="open()">{{
+        'admin.people.contacts.add' | transloco
+      }}</bx-button>
+    }
+  </div>
+  @if (editing() === null && !removing()) {
+    <ng-container [ngTemplateOutlet]="refusal" />
+  }
+  @if (loadFailed()) {
+    <bx-alert tone="error">{{ 'admin.people.contacts.loadFailed' | transloco }}</bx-alert>
+    <bx-button variant="secondary" (click)="load()">{{
+      'admin.users.retry' | transloco
+    }}</bx-button>
+  } @else if (list) {
+    @if (editable() && list.total >= list.max) {
+      <p>{{ 'admin.people.contacts.limit' | transloco: { max: list.max } }}</p>
+    }
+    @if (rows().length) {
+      <bx-table
+        [caption]="title()"
+        [columns]="columns()"
+        [rows]="rows()"
+        [cards]="true"
+        cardBreakpoint="lg"
+        [cardSort]="false"
+        [cellTemplates]="{ value: detail, visible: visibility, actions: menu }"
+      />
+    } @else {
+      <bx-empty-state [heading]="'admin.people.contacts.empty' | transloco" />
+    }
+  } @else {
+    <div
+      role="status"
+      aria-busy="true"
+      [attr.aria-label]="'admin.people.contacts.loading' | transloco"
+    >
+      <bx-skeleton [lines]="2" />
+    </div>
+  }
+</section>
+<ng-template #detail let-row>
+  @let contact = entry(row);
+  <span class="detail">
+    <span>{{ contact.value }}</span>
+    @if (contact.label) {
+      <span class="label">{{ contact.label }}</span>
+    }
+  </span>
+</ng-template>
+<ng-template #visibility let-row>
+  @let contact = entry(row);
+  @if (contact.source === 'staff' && !contact.sharedAt) {
+    <bx-badge tone="warning">{{ 'admin.people.contacts.no' | transloco }}</bx-badge>
+  } @else {
+    {{ 'admin.people.contacts.yes' | transloco }}
+  }
+</ng-template>
+<ng-template #menu let-row>
+  @let contact = entry(row);
+  @if (editable()) {
+    <bx-menu-button
+      [attr.data-contact]="contact.id"
+      icon="more_vert"
+      [label]="'admin.people.contacts.actionsFor' | transloco: facts(contact)"
+      placement="auto"
+      align="end"
+    >
+      <button
+        type="button"
+        role="menuitem"
+        tabindex="-1"
+        [disabled]="blocked()"
+        (click)="open(contact)"
+      >
+        {{ 'addresses.edit' | transloco }}
+      </button>
+      <button
+        type="button"
+        role="menuitem"
+        tabindex="-1"
+        [disabled]="blocked()"
+        (click)="confirmRemoval(contact)"
+      >
+        {{ 'addresses.remove' | transloco }}
+      </button>
+    </bx-menu-button>
+  }
+</ng-template>
+<bx-dialog
+  initialFocus="form input, form select"
+  [heading]="
+    (editing() ? 'admin.people.contacts.editTitle' : 'admin.people.contacts.add') | transloco
+  "
+  [open]="editing() !== null"
+  [closeGuard]="guardClose"
+  [locked]="busy()"
+  (openChange)="$event || close()"
+>
+  @if (editing() !== null) {
+    <form class="form" novalidate (submit)="save($event)">
+      @if (accounts()) {
+        <p>{{ 'admin.people.contacts.editNote' | transloco }}</p>
+      }
+      <fieldset [bxBusyFields]="busy()">
+        <bx-form-field [label]="'admin.people.contacts.kind.label' | transloco"
+          ><bx-select [options]="kinds()" [formField]="draft.kind"
+        /></bx-form-field>
+        <bx-form-field
+          [label]="labels[draft.kind().value()] | transloco"
+          [required]="true"
+          [error]="fieldError('value')"
+          ><bx-input
+            [type]="draft.kind().value() === 'email' ? 'email' : 'tel'"
+            autocomplete="off"
+            [formField]="draft.value"
+        /></bx-form-field>
+        <bx-form-field
+          [label]="'admin.people.contacts.labelField' | transloco"
+          [error]="fieldError('label')"
+          ><bx-input autocomplete="off" [formField]="draft.label"
+        /></bx-form-field>
+        @if (!editing() && owned()) {
+          <bx-form-field [label]="'admin.people.contacts.owner.label' | transloco"
+            ><bx-select [options]="owners()" [formField]="draft.owner"
+          /></bx-form-field>
+        }
+      </fieldset>
+      <ng-container [ngTemplateOutlet]="refusal" />
+      <div class="buttons">
+        <bx-button variant="secondary" [disabled]="busy()" (click)="cancel()">{{
+          'admin.users.cancel' | transloco
+        }}</bx-button
+        ><bx-button type="submit" [loading]="busy()" [disabled]="outdated() || locked()">{{
+          'admin.people.contacts.save' | transloco
+        }}</bx-button>
+      </div>
+    </form>
+  }
+</bx-dialog>
+<bx-dialog
+  [heading]="'admin.people.contacts.confirm' | transloco"
+  initialFocus=".safe button"
+  [open]="!!removing()"
+  [locked]="busy()"
+  (openChange)="$event || close()"
+>
+  @if (removing(); as contact) {
+    <p class="label">{{ labels[contact.kind] | transloco }}: {{ contact.value }}</p>
+    <ng-container [ngTemplateOutlet]="refusal" />
+  }
+  <ng-container dialog-actions>
+    <bx-button class="safe" variant="secondary" [disabled]="busy()" (click)="close()">{{
+      'admin.users.cancel' | transloco
+    }}</bx-button>
+    <bx-button
+      variant="danger"
+      [loading]="busy()"
+      [disabled]="outdated() || locked()"
+      (click)="remove(removing()!)"
+      >{{ 'addresses.remove' | transloco }}</bx-button
+    >
+  </ng-container>
+</bx-dialog>
+<ng-template #refusal>
+  @if (error() || outdated()) {
+    <div class="refusal">
+      <bx-alert tone="error">{{
+        error() ?? 'admin.people.addresses.conflict' | transloco: { max: book()?.max }
+      }}</bx-alert>
+      @if (outdated()) {
+        <bx-button class="reload" variant="secondary" (click)="readAgain()">{{
+          'admin.people.addresses.reload' | transloco
+        }}</bx-button>
+      }
+    </div>
+  }
+</ng-template>

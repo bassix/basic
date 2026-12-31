@@ -1,0 +1,2247 @@
+# basic · CI for Gitea Actions (issue #25).
+# Reference: plan/10-foundation/14-pipeline.md (R-14-02, R-14-03, R-14-09).
+# Triggers: pull requests to develop/main (release and hotfix branches reach main through a PR), a nightly full run
+# and manual runs. No push trigger: green CI is a precondition of the merge, and branch
+# protection requires the PR branch to be up to date with its base (block_on_outdated_branch), so the merged
+# state was tested. The merge push to develop starts CD only (#136).
+# PR pipeline under five minutes (#1056). Work runs in parallel; the Frontend Tests aggregate waits for all Jest shards
+# and the two support jobs, the E2E report waits for the three E2E jobs, and the budget guard runs last (PRs to develop).
+# An unlabeled PR to develop does not run E2E admin, E2E site, E2E layout, the E2E
+# report (job-level `if`: their contexts are "skipped") or the complete Visual job; the parts of Visual library run the component
+# and style guide library spec there, and only when the diff touches components, style guide, tokens or visual specs (#1260).
+# Full suites run on PRs labeled ci:full or to main (the release gate), nightly and on workflow_dispatch. Each work job
+# starts with .gitea/scripts/ci-scope.sh, which decides from the diff `origin/<base>...HEAD` whether its area is affected;
+# the later steps carry `if: steps.scope.outputs.run != 'false'`, so an unaffected job ends green in seconds and still
+# reports its required context. Tooling · Tests, in ten parts and their result (#2740), runs the critical shell self-tests (bin/tests/critical.txt) plus the ones the diff can affect (CI_SCRIPT_TESTS).
+# Secrets · Scan, AI log · Quality and Docs · Quality always run (under 1.5 minutes). PRs to main, the nightly run and
+# manual runs and PRs labeled ci:full run everything. One exception (#2611, #3068): a pull request from release/vX.Y.Z or hotfix/* into main that names a
+# green full run of the same code runs those three, Tooling · Tests, Licenses and Audit; every other job ends green and its scope step names that run. A PR that changes .gitea/, bin/check/, bin/lib/, docker/, a lockfile
+# or a package manifest also runs every area's steps. Backend · Tests on SQLite runs by tier (#1057):
+# an ordinary PR to develop runs the PHPUnit group `critical` plus the tests of the changed modules (backend-tests-scope.sh),
+# the full suite when a shared path changed; full runs run every test. Every run on every engine uses ParaTest workers (one
+# database each) and then the group `serial` in one process. SQLite runs in two parts, whose
+# result is the required context; full runs also test MariaDB and PostgreSQL, each in two parts and their result (#2869). "Audit" is a separate lean block (composer audit and yarn npm audit, nothing compiled or
+# installed), is not a required status check and is scoped like Licenses. The job names are the
+# status contexts (docs/ci.md).
+# Check steps run bin/check/<job>.sh, bin/starter-check.sh, or the audit commands used by make check-audit.
+# Setup lives in .gitea/scripts/; PHP 8.5, Node 24 and Corepack's lockfile-pinned Yarn 4.
+# Lychee's checksum-pinned archive stores its binary in lychee-$arch-unknown-linux-musl/.
+# No secrets; optional repository variables are CI_E2E_RUNS_ON, CI_VISUAL_RUNS_ON, CI_EXCLUSIVE_RUNS_ON, CI_HEAVY_RUNS_ON, CI_CLOSING_RUNS_ON, CI_E2E_SMOKE, CI_E2E_SMOKE_SCOPE, CI_E2E_CONTENT_SET, CI_BUDGET_FAIL, CI_SCOPE_API, CI_JOB_IMAGE and STARTER_UPSTREAM_URL. Internal git clone uses the run token via a
+# credential helper, never in an argument. Checkout makes up to six attempts and fetches exactly the commit of the run (depth 1, #1741).
+# A job that needs history gets it from .gitea/scripts/fetch-base.sh (the PR range of secret-scan, the diff of ci-scope.sh when the
+# Gitea API cannot list the changed paths: changed-files.sh answers first, without a fetch, #1883; budget in docs/ci.md and bin/tests/ci-git-budget.test.sh);
+# schedule and manual runs fetch the whole history for the secrets scan.
+# Checkout is anchored once in the first job, with step aliases below. Anchors must be defined before use;
+# YAML merge keys (<<:) are not supported by this Gitea.
+# Job image (#1067): with the repository variable CI_JOB_IMAGE=true jobs use the configured registry image <hash of
+# docker/ci/ and the setup scripts> (git, PHP extensions, Composer, Node, Yarn, jq, gitleaks, Lychee, test tools prebuilt, no
+# apt or setup before the checkout); otherwise they use the stock images below. The setup steps are idempotent on both. docs/ci.md.
+# Images: official PHP/Node, FT's gitleaks and MariaDB; PostgreSQL added for basic's DB matrix.
+# PHP/Node digests verified against Docker Hub on 2026-11-04; other images as recorded in docs/versions.md.
+# Allowed actions: actions/cache v4.3.0 plus actions/upload-artifact v3.2.1 and actions/download-artifact v3.0.2
+# for E2E reports only (PO decision #754). All use full commit SHAs and absolute github.com URLs.
+# Artifact v4 rejects this Gitea through its GHES check (CI run 2287, #754); v3 retention is seven days.
+# Caches cover Composer, Yarn and the compiled PHP extensions (#397: /usr/local/lib/php/extensions and /usr/local/etc/php/conf.d,
+# key = runner OS + short digest of the php:8.5-cli image + hash of setup-php.sh; no secrets in these paths; setup-php.sh
+# compiles only what `php -m` lacks, so a cold run fills the cache and a warm run skips the compilation; every PHP job
+# installs Node before the cache step because hashFiles needs it). Cache-service failures are non-fatal; failing to fetch the action itself (github.com
+# unreachable) fails the job, and installation remains blocking.
+# Everything that is downloaded or rebuilt is cached with the same pinned action (table in docs/ci.md): PHP extensions, apt
+# archives, backend/vendor and frontend/node_modules (exact key plus restore-keys; install-backend.sh and
+# install-frontend.sh still run afterwards, so a stale restore is verified), the Playwright browsers, the pinned tool
+# binaries, and rolling tool caches (key <tool>-<sha>, restore-keys <tool>-) for PHPStan, PHP-CS-Fixer, Rector, ESLint,
+# Stylelint and Jest (the esbuild Angular build takes seconds and keeps no cache in CI). No secret or .env lives in a cached path.
+# Cache restore/save log confirmation on general-runner remains runner acceptance by the sprint lead.
+# Jobs default to ubuntu-latest on general-runner, containers on gitea-actions, no Docker socket.
+# Frontend Tests use CI_HEAVY_RUNS_ON; Visual prefers CI_VISUAL_RUNS_ON, then CI_HEAVY_RUNS_ON; Visual library uses CI_RUNS_ON.
+# Server-database tests and build-out conformance use CI_EXCLUSIVE_RUNS_ON for a host's heavy slot alone.
+# The ten jobs that close a run (the results of split jobs, the E2E report, proof, budget, notification) take seconds. CI_CLOSING_RUNS_ON
+# keeps them out of the queue of the other pipelines (#3068).
+# The three E2E jobs run their own native SQLite/PHP/Angular stack without Docker; their runner label is CI_E2E_RUNS_ON
+# (docs/ci.md#e2e-capacity); image-scan/release follow separately.
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  schedule:
+    # Default branch: develop; the nightly full run (all jobs, E2E, Visual, all three engines, all self-tests), not a
+    # post-merge run. Not on the hour; the runners are quiet at this time.
+    # A project has a minute of its own (bin/starter-init.sh); this line is the only one of this file it may change (#3037).
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+# pull-requests: read (#1883): changed-files.sh reads GET pulls/<n>/files with the job token, so the scope steps and the changelog check
+# need not fetch the base branch. Without it a private repository answers 404. actions: read (#2611): release-cover.sh reads the full run
+# that a release pull request names. Read only; no job below that sets its own block calls either of them.
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+
+concurrency:
+  # The event is part of the group: a manual full run on a PR branch must neither cancel nor be cancelled by the PR run.
+  # A manual run on develop has a group per commit (#2317): the run after a wave of merges and the run for a release cut must not cancel
+  # each other.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/develop' && github.sha || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CI: 'true'
+  # Pass a boolean, never label text, to shell scope selectors. Job-level conditions cannot use env.
+  CI_SCOPE_FULL: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+  # The pull request and the switch of changed-files.sh (#1883): the scope steps read the changed paths from the Gitea API instead of
+  # fetching the base branch in every job. CI_SCOPE_API=false (repository variable) turns that off without a commit.
+  CI_PR_NUMBER: ${{ github.event.pull_request.number }}
+  CI_SCOPE_API: ${{ vars.CI_SCOPE_API }}
+  # The description of a pull request into main, empty everywhere else: it may name the full run that has tested the code already (#2611).
+  CI_PR_BODY: ${{ github.base_ref == 'main' && github.event.pull_request.body || '' }}
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+  COMPOSER_ALLOW_SUPERUSER: '1'
+  COMPOSER_CACHE_DIR: /var/cache/composer
+  YARN_CACHE_FOLDER: /var/cache/yarn
+  YARN_ENABLE_GLOBAL_CACHE: 'false'
+
+jobs:
+  # ===== Quality ==============================================================================================
+  secret-scan:
+    name: Secrets · Scan
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    container:
+      image: zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+    steps:
+      - &checkout
+        name: Checkout (one commit, internal; token through a credential helper)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +x
+          set -eu
+          REPO_URL="${GITHUB_SERVER_URL%/}/${GITHUB_REPOSITORY}.git"
+          git config --global credential.helper '!f() { echo username=x-access-token; echo "password=${GITHUB_TOKEN}"; }; f'
+          fetch_commit() {
+            git -c http.maxRequests=1 fetch --quiet --no-tags --depth 1 origin "${GITHUB_SHA}"
+          }
+          # Kept identical in ci.yml, cd.yml and release.yml; repository scripts are unavailable before checkout.
+          fetch_with_retry() {
+            for attempt in 1 2 3 4 5 6; do
+              if fetch_error=$(GIT_TERMINAL_PROMPT=0 fetch_commit 2>&1); then
+                fetch_ok=1
+              else
+                fetch_ok=0
+              fi
+              # Redact literal token values before printing diagnostics, including URLs echoed by git.
+              for token in "$@"; do
+                [ -n "$token" ] || continue
+                redacted=
+                while :; do
+                  case "$fetch_error" in
+                    *"$token"*)
+                      redacted="$redacted${fetch_error%%"$token"*}[REDACTED]"
+                      fetch_error=${fetch_error#*"$token"}
+                      ;;
+                    *) break ;;
+                  esac
+                done
+                fetch_error="$redacted$fetch_error"
+              done
+              [ -z "$fetch_error" ] || printf '%s\n' "$fetch_error" >&2
+              [ "$fetch_ok" -ne 1 ] || return 0
+              if printf '%s\n' "$fetch_error" | grep -Eiq 'returned error: (401|403)([^0-9]|$)|HTTP(/[0-9.]+)?[ :]+(401|403)([^0-9]|$)|Authentication failed|could not read Username|terminal prompts disabled'; then
+                echo "Checkout refused by Gitea: the job token is no longer valid (cancelled or expired run)" >&2
+                return 1
+              fi
+              if [ "$attempt" -lt 6 ]; then
+                # Longer than a linear 5 s and never in step with the other jobs of the run: a slow Git host must not get all
+                # its retries in the same second (#1883). 10 s per attempt plus 0 to 9 s of random jitter.
+                jitter=$(od -An -N1 -tu1 /dev/urandom 2>/dev/null | tr -d ' \n')
+                pause=$((10 * attempt + ${jitter:-0} % 10))
+                echo "Checkout attempt $attempt failed; retrying in $pause seconds" >&2
+                sleep "$pause"
+              fi
+            done
+            echo "Checkout failed after 6 attempts for ${GITHUB_SHA}" >&2
+            return 1
+          }
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+          git init --quiet .
+          git remote add origin "$REPO_URL"
+          fetch_with_retry "$GITHUB_TOKEN"
+          git checkout --quiet --detach FETCH_HEAD
+          git log -1 --format='checkout: %h %s'
+      - name: Resolve scan range
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_BASE: ${{ github.base_ref }}
+        run: |
+          set -eu
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            # the checkout is one commit (#1741): fetch the base tip and deepen until the whole range origin/<base>..HEAD is
+            # present without a shallow boundary inside it, so the range is the one of the full history; fails loudly otherwise
+            sh .gitea/scripts/fetch-base.sh "$PR_BASE"
+            range="origin/$PR_BASE..HEAD"
+            # the private-file check reads all branches and tags: commits and trees only, into a separate repository, so the
+            # shallow checkout stays untouched and the check is as wide as with the former full clone
+            history="${RUNNER_TEMP:-/tmp}/secret-scan-history.git"
+            sh .gitea/scripts/fetch-base.sh --history "$history" "$PR_BASE"
+            echo "SECRET_SCAN_HISTORY_DIR=$history" >> "$GITHUB_ENV"
+          else
+            # schedule and workflow_dispatch: the whole history reachable from HEAD, so the whole history is fetched
+            sh .gitea/scripts/fetch-base.sh --full
+            range=HEAD
+          fi
+          echo "SECRET_SCAN_RANGE=$range" >> "$GITHUB_ENV"
+      - name: Check
+        run: bin/check/secret-scan.sh
+
+  ai-log:
+    name: AI log · Quality
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    container:
+      image: >-
+        ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY &&
+          format('{0}/bassix/basic-ci:634764e4b8c0', vars.CI_IMAGE_REGISTRY)
+          || 'node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413' }}
+    steps:
+      - *checkout
+      - name: Check
+        run: bin/check/ai-log.sh
+
+  docs-lint:
+    name: Docs · Quality
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    container:
+      image: >-
+        ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY &&
+          format('{0}/bassix/basic-ci:634764e4b8c0', vars.CI_IMAGE_REGISTRY)
+          || 'node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413' }}
+    steps:
+      - *checkout
+      - name: Cache pinned tool binaries
+        if: vars.CI_JOB_IMAGE != 'true'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /usr/local/bin/lychee
+          key: ${{ runner.os }}-tool-bins-lychee-e7add2a4-${{ hashFiles('.gitea/scripts/setup-docs.sh') }}
+      - name: Documentation tools
+        run: .gitea/scripts/setup-docs.sh
+      - name: Check documentation and release indexes
+        env:
+          GITHUB_HEAD_REF: ${{ github.head_ref || github.ref_name }}
+        run: bin/check/docs-lint.sh
+      - name: Generated index guard, handbook translations and changelog fragment warnings
+        env:
+          HANDBOOK_CHECK: ${{ github.event_name == 'pull_request' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+          GITHUB_HEAD_REF: ${{ github.head_ref }}
+        # A description with review source can exceed the limit for one environment variable.
+        run: HANDBOOK_EVENT_PATH="$GITHUB_EVENT_PATH" bin/check/changelog-fragment.sh
+
+  backend-quality:
+    name: Backend · Quality
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    container:
+      image: >-
+        ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY &&
+          format('{0}/bassix/basic-ci:634764e4b8c0', vars.CI_IMAGE_REGISTRY)
+          || 'php:8.5-cli@sha256:9236fd373d3bcda0659cf94838a744bd79791419292958963f8c6b34a0071554' }}
+    steps:
+      - name: Tools (git for checkout)
+        run: |
+          set -eu
+          # the prebuilt job image has git and jq (docker/ci/, #1067); the stock image installs them for the checkout
+          if ! command -v git >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1; then
+            # bounded (#1067): one run lost 8.7 minutes to a stalled mirror in this step. Every attempt has a deadline and the third
+            # uses another Debian mirror. The prebuilt job image has git and jq, so none of this runs there.
+            ok=0
+            for attempt in 1 2 3 4; do
+              if [ "$attempt" -ge 3 ]; then
+                sed -i -E 's#^(URIs: https?://)deb.debian.org/debian$#\1ftp.de.debian.org/debian#' /etc/apt/sources.list.d/debian.sources 2>/dev/null || true
+              fi
+              if timeout 150 sh -c 'apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update -qq &&
+                apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y -qq --no-install-recommends git jq >/dev/null'; then
+                ok=1
+                break
+              fi
+              echo "apt attempt $attempt failed or timed out" >&2
+            done
+            [ "$ok" = 1 ]
+          fi
+      - *checkout
+      - name: Scope (changed areas, ci-scope.sh)
+        id: scope
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+        run: .gitea/scripts/ci-scope.sh backend
+      - name: Node 24 (cache action runtime)
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/setup-node.sh
+      - name: Cache PHP extensions
+        if: steps.scope.outputs.run != 'false' && vars.CI_JOB_IMAGE != 'true'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            /usr/local/lib/php/extensions
+            /usr/local/etc/php/conf.d
+          key: ${{ runner.os }}-php-ext-9236fd37-${{ hashFiles('.gitea/scripts/setup-php.sh') }}
+      - name: Cache apt packages
+        if: steps.scope.outputs.run != 'false' && vars.CI_JOB_IMAGE != 'true'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/apt/archives
+          key: ${{ runner.os }}-apt-php-9236fd37-${{ hashFiles('.gitea/scripts/setup-php.sh') }}
+      - name: PHP extensions and Composer
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/setup-php.sh
+      - name: Cache Composer
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/composer
+          key: ${{ runner.os }}-composer-${{ hashFiles('backend/composer.lock') }}
+      - name: Cache backend vendor
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: backend/vendor
+          key: ${{ runner.os }}-vendor-9236fd37-${{ hashFiles('backend/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-vendor-9236fd37-
+      - name: Install backend dependencies
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/install-backend.sh
+      - name: Cache backend tool results (PHP-CS-Fixer, PHPStan, Rector)
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            backend/var/.php-cs-fixer.cache
+            backend/var/cache/phpstan
+            backend/var/cache/rector
+          key: ${{ runner.os }}-backend-tools-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-backend-tools-
+      - name: Check
+        if: steps.scope.outputs.run != 'false'
+        run: bin/check/backend-quality.sh
+
+  frontend-quality:
+    name: Frontend · Quality
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    container:
+      image: >-
+        ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY &&
+          format('{0}/bassix/basic-ci:634764e4b8c0', vars.CI_IMAGE_REGISTRY)
+          || 'node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413' }}
+    steps:
+      - *checkout
+      - name: Scope (changed areas, ci-scope.sh)
+        id: scope
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+        run: .gitea/scripts/ci-scope.sh frontend
+      - name: Cache Yarn
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/yarn
+          key: ${{ runner.os }}-yarn-${{ hashFiles('frontend/yarn.lock') }}
+      - name: Cache frontend node_modules
+        if: steps.scope.outputs.run != 'false'
+        continue-on-error: true
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: frontend/node_modules
+          key: ${{ runner.os }}-node-modules-24-${{ hashFiles('frontend/yarn.lock', 'frontend/.yarnrc.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-node-modules-24-
+      - name: Install frontend dependencies
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/install-frontend.sh
+      - name: Cache lint results (ESLint, Stylelint)
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .cache/frontend
+          key: ${{ runner.os }}-frontend-lint-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-frontend-lint-
+      - name: Check
+        if: steps.scope.outputs.run != 'false'
+        run: bin/check/frontend-quality.sh
+
+  # ===== Tests and Licenses (work jobs run in parallel with quality; Frontend Tests aggregates its dependencies) ====
+  # Gitea hands the jobs out in the order of this file. The longest jobs of the heavy runners come first (#1955): a long job that starts
+  # last keeps a full run open while the other runners are idle. Behind them stand those that turn red most often, so that a red one
+  # shows early (#3068). A new long job goes to its place here (docs/ci.md, "Triggers and stages").
+
+  # Build-out conformance (#1146): the starter's own suites in a customised build-out (bin/build-out-conformance.sh, docs/ci.md).
+  # Full runs: PRs labeled ci:full or to main, the nightly run and manual runs. Optional for now (#1632).
+  build-out-conformance:
+    name: Build-out · Conformance (${{ matrix.profile }})
+    if: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    runs-on: ${{ vars.CI_EXCLUSIVE_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    strategy:
+      # Both profiles run at the same time (#2317, #1955): each has its own job container with its own files, ports and caches, and no
+      # shared service. The customer stack of the starter runs in Build-out · Profile.
+      fail-fast: false
+      matrix:
+        profile: [german-legal]
+    container: &conformance-container
+      image: >-
+        ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY &&
+          format('{0}/bassix/basic-ci:634764e4b8c0', vars.CI_IMAGE_REGISTRY)
+          || 'php:8.5-cli@sha256:9236fd373d3bcda0659cf94838a744bd79791419292958963f8c6b34a0071554' }}
+      options: --init
+    env:
+      CONFORMANCE_ARGS: --profile ${{ matrix.profile }}
+    steps: &conformance-steps
+      - name: Tools (git, jq and the shell self-test tools)
+        run: |
+          set -eu
+          # the prebuilt job image has these tools (docker/ci/, #1067); the stock image installs them once, bounded
+          if ! command -v git >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1 || ! command -v python3 >/dev/null 2>&1 || ! command -v make >/dev/null 2>&1 || ! command -v openssl >/dev/null 2>&1 || [ ! -e /usr/share/zoneinfo/UTC ]; then
+            ok=0
+            for attempt in 1 2 3 4; do
+              if [ "$attempt" -ge 3 ]; then
+                sed -i -E 's#^(URIs: https?://)deb.debian.org/debian$#\1ftp.de.debian.org/debian#' /etc/apt/sources.list.d/debian.sources 2>/dev/null || true
+              fi
+              if timeout 150 sh -c 'apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update -qq &&
+                apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y -qq --no-install-recommends git jq python3 make openssl tzdata >/dev/null'; then
+                ok=1
+                break
+              fi
+              echo "apt attempt $attempt failed or timed out" >&2
+            done
+            [ "$ok" = 1 ]
+          fi
+      - *checkout
+      - name: Starter or build-out (the conformance run is starter-only, #1146)
+        id: kind
+        run: |
+          # an initialised build-out (.starter.lock) ships this workflow too; the profile would patch its own seeded files
+          if [ -f .starter.lock ]; then echo 'starter=false' >>"$GITHUB_OUTPUT"; echo 'Skipped: this is a build-out (.starter.lock exists).'; else echo 'starter=true' >>"$GITHUB_OUTPUT"; fi
+      - name: Scope (changed areas, ci-scope.sh)
+        if: steps.kind.outputs.starter != 'false'
+        id: scope
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+        run: .gitea/scripts/ci-scope.sh conformance
+      - name: Node 24 (cache action runtime)
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        run: .gitea/scripts/setup-node.sh
+      - name: Cache PHP extensions
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false' && vars.CI_JOB_IMAGE != 'true'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            /usr/local/lib/php/extensions
+            /usr/local/etc/php/conf.d
+          key: ${{ runner.os }}-php-ext-9236fd37-${{ hashFiles('.gitea/scripts/setup-php.sh') }}
+      - name: Cache apt packages
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false' && vars.CI_JOB_IMAGE != 'true'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/apt/archives
+          key: ${{ runner.os }}-apt-php-9236fd37-${{ hashFiles('.gitea/scripts/setup-php.sh') }}
+      - name: PHP extensions and Composer
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        run: .gitea/scripts/setup-php.sh
+      - name: Cache Composer
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/composer
+          key: ${{ runner.os }}-composer-${{ hashFiles('backend/composer.lock') }}
+      - name: Cache backend vendor
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: backend/vendor
+          key: ${{ runner.os }}-vendor-9236fd37-${{ hashFiles('backend/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-vendor-9236fd37-
+      - name: Install backend dependencies
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        run: .gitea/scripts/install-backend.sh
+      - name: Cache Yarn
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/yarn
+          key: ${{ runner.os }}-yarn-${{ hashFiles('frontend/yarn.lock') }}
+      - name: Cache frontend node_modules
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        continue-on-error: true
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: frontend/node_modules
+          key: ${{ runner.os }}-node-modules-24-${{ hashFiles('frontend/yarn.lock', 'frontend/.yarnrc.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-node-modules-24-
+      - name: Install frontend dependencies
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        run: .gitea/scripts/install-frontend.sh
+      - name: Scanner for the shell self-tests
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        run: |
+          .gitea/scripts/setup-gitleaks.sh
+          .gitea/scripts/setup-jq.sh
+      - name: Conformance (create and customise the build-out; a full run then runs the starter suites in it)
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        run: bin/build-out-conformance.sh $CONFORMANCE_ARGS
+      # Issue 2899. The starter checkout stays separate from the customised copy.
+      - name: Playwright version
+        if: steps.scope.outputs.customers != 'false' && env.CUSTOMER_STACK == 'true' && steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        id: playwright-version
+        run: |
+          echo "version=$(sed -n '/^"@playwright\/test@/,/^$/s/^  version: //p' frontend/yarn.lock | head -n 1)" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        if: steps.scope.outputs.customers != 'false' && env.CUSTOMER_STACK == 'true' && steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        id: playwright-cache
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}-chromium
+      - name: Install Chromium
+        if: steps.scope.outputs.customers != 'false' && env.CUSTOMER_STACK == 'true' && steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        env:
+          PLAYWRIGHT_CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
+          CI_JOB_IMAGE: ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY && 'true' || '' }}
+        run: &install-chromium |
+          cd frontend
+          # Job image (#1241): the Chromium system libraries are in the image, so only the browser itself is downloaded (on a
+          # cache miss). Without it every run installs them over apt, bounded: a stalled mirror ends the step after two
+          # attempts (150 s each with the browsers cached, 240 s each when the browser is downloaded too) and a 10 s pause,
+          # with a clear message instead of using up the job budget.
+          if [ "$CI_JOB_IMAGE" = true ]; then
+            if [ "$PLAYWRIGHT_CACHE_HIT" != true ]; then
+              PIPELINE_NET_RETRIES=2 PIPELINE_NET_STEP_TIMEOUT=240 ../.gitea/scripts/net-retry.sh corepack yarn playwright install chromium
+            fi
+          elif [ "$PLAYWRIGHT_CACHE_HIT" = true ]; then
+            # browsers restored from the cache: only the system libraries are installed
+            PIPELINE_NET_RETRIES=2 PIPELINE_NET_STEP_TIMEOUT=150 ../.gitea/scripts/net-retry.sh corepack yarn playwright install-deps chromium ||
+              { echo "::error::Chromium system libraries (apt) not installed within the step deadline. Set CI_JOB_IMAGE=true to use the prebuilt job image (docs/ci.md)." >&2; exit 1; }
+          else
+            PIPELINE_NET_RETRIES=2 PIPELINE_NET_STEP_TIMEOUT=240 ../.gitea/scripts/net-retry.sh corepack yarn playwright install --with-deps chromium ||
+              { echo "::error::Chromium and its system libraries not installed within the step deadline. Set CI_JOB_IMAGE=true to use the prebuilt job image (docs/ci.md)." >&2; exit 1; }
+          fi
+      - name: Select the customer stack mail sink
+        if: steps.scope.outputs.customers != 'false' && env.CUSTOMER_STACK == 'true' && steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        env:
+          MAILER_EXPECTED_HOSTNAME: e2e-${{ github.run_id }}-${{ github.run_attempt }}-customers
+        run: .gitea/scripts/select-mailer-service.sh
+      - name: Customer area on the starter
+        if: steps.scope.outputs.customers != 'false' && env.CUSTOMER_STACK == 'true' && steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        env:
+          APP_MODULES_AVAILABLE: customer_account
+          E2E_CUSTOMER_AREA: '1'
+          E2E_GROUP: admin
+          E2E_NATIVE_MAIL: '1'
+          MAILER_EXPECTED_HOSTNAME: e2e-${{ github.run_id }}-${{ github.run_attempt }}-customers
+          MAIL_PERSONAS: '1'
+          PHP_CLI_SERVER_WORKERS: '4'
+          LEAKED_PASSWORDS_URL: http://127.0.0.1:10244/_hibp/
+        run: |
+          set -eu
+          start=$(date +%s)
+          trap 'echo "Customer stack elapsed $(( $(date +%s) - start )) seconds"' EXIT
+          bin/dev-native.sh --e2e --detach
+          E2E_BASE_URL=http://localhost:10252 E2E_REQUIRE_STACK=1 bin/check/e2e.sh
+      - name: Stop the customer stack and show failure logs
+        if: always() && steps.scope.outputs.customers != 'false' && env.CUSTOMER_STACK == 'true' && steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          stop_rc=0
+          bin/dev-native-stop.sh || stop_rc=$?
+          if [ "$JOB_STATUS" != success ] || [ "$stop_rc" -ne 0 ]; then
+            .gitea/scripts/e2e-failure-logs.sh
+          fi
+          exit "$stop_rc"
+
+  build-out-conformance-acme:
+    name: Build-out · Conformance (${{ matrix.profile }})
+    if: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    runs-on: ${{ vars.CI_EXCLUSIVE_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [acme-shop]
+    container: *conformance-container
+    env:
+      CONFORMANCE_ARGS: --profile ${{ matrix.profile }}
+    steps: *conformance-steps
+
+  # The cheap first part of the conformance on an ordinary PR to develop (#2317): a build-out is created, customised and builds its tokens
+  # and brand without running the build-out suites. The German profile covers all Acme customisation steps.
+  # It also hosts the seven journeys of the customer area in the starter checkout, on every kind of run (#3021): inside the conformance
+  # of the German profile they were cut off at its limit. 20 minutes, because Chromium and the native stack run there.
+  build-out-profile:
+    name: Build-out · Profile
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    container:
+      image: >-
+        ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY &&
+          format('{0}/bassix/basic-ci:634764e4b8c0', vars.CI_IMAGE_REGISTRY)
+          || 'php:8.5-cli@sha256:9236fd373d3bcda0659cf94838a744bd79791419292958963f8c6b34a0071554' }}
+      options: --init
+    services: &customer-mailer
+      mailer:
+        image: rnwood/smtp4dev:3.15.0@sha256:25c434c1900a9c5b61e17ead0a774d9e81b80554d05cf64719d69e5ea8c66537
+        # #1987: bound mail-sink load beside the job on shared runners.
+        options: --cpus 0.5 --memory 512m
+        env:
+          SERVEROPTIONS__URLS: http://*:8025
+          ServerOptions__Port: '10251'
+          ServerOptions__ImapPort: '1143'
+          ServerOptions__Pop3Port: ''
+          ServerOptions__Database: ''
+          # Persona mailboxes (#1668): authentication is required from the start (fail closed); bin/dev-native.sh gives this
+          # job's three synthetic logins to the sink's settings API once select-mailer-service.sh matched its host name.
+          ServerOptions__AuthenticationRequired: 'true'
+          ServerOptions__SmtpAllowAnyCredentials: 'false'
+          ServerOptions__DeliverMessagesToUsersDefaultMailbox: 'false'
+          ServerOptions__HostName: e2e-${{ github.run_id }}-${{ github.run_attempt }}-customers
+    env:
+      CUSTOMER_STACK: 'true'
+      PLAYWRIGHT_BROWSERS_PATH: /var/cache/ms-playwright
+      CONFORMANCE_ARGS: --profile german-legal --only profile
+    steps: *conformance-steps
+
+  e2e-admin:
+    name: Frontend · E2E admin
+    # Full runs: PRs labeled ci:full or to main, the nightly run and manual runs (#1632).
+    if: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    # Three jobs by project group (frontend/tools/e2e-groups.mjs, #1838): admin (the serial real-backend journeys), site (website,
+    # contact, admin layout) and layout (public layout measurement). Each group runs whole projects on its own stack, so no
+    # case runs twice (`--shard` would run the dependency projects in full in every shard). Infrastructure manages the
+    # runner slots (#719), two workers per job (docs/ci.md#e2e-capacity). Waiting jobs queue in runner slots; a job concurrency group would cancel intermediate runs on this Gitea.
+    runs-on: ${{ vars.CI_E2E_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    # The limit stays 40 minutes: the longest group job took 19.2 minutes on run 4823 (48 % of the limit; docs/ci.md).
+    timeout-minutes: 40
+    container: &e2e-container
+      image: >-
+        ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY &&
+          format('{0}/bassix/basic-ci:634764e4b8c0', vars.CI_IMAGE_REGISTRY)
+          || 'php:8.5-cli@sha256:9236fd373d3bcda0659cf94838a744bd79791419292958963f8c6b34a0071554' }}
+      options: --init
+    env:
+      E2E_GROUP: admin
+      E2E_CONTENT_SET: ${{ vars.CI_E2E_CONTENT_SET }}
+      E2E_BLOB_ARTIFACT: e2e-blob-admin
+      # Playwright browsers live in a fixed folder so that the CI cache can hold them (docs/ci.md)
+      PLAYWRIGHT_BROWSERS_PATH: /var/cache/ms-playwright
+      # Each job runs the dependencies inside its group on its own stack (docs/ci.md#mail-in-the-e2e-job).
+      E2E_NATIVE_MAIL: '1'
+      MAILER_EXPECTED_HOSTNAME: e2e-${{ github.run_id }}-${{ github.run_attempt }}-admin
+      # Authenticated persona mailboxes; per-job synthetic passwords stay in var/, never GITHUB_ENV or an artifact (#1668).
+      MAIL_PERSONAS: '1'
+      # php -S serves one request at a time unless it forks workers; contact-ops posts from ten clients in parallel.
+      PHP_CLI_SERVER_WORKERS: '4'
+      # The leaked-password check asks the stub of the admin e2e server, which the admin-abuse project can switch to an
+      # outage (frontend/e2e/server/admin-static.ts); no request leaves the job for api.pwnedpasswords.com.
+      LEAKED_PASSWORDS_URL: http://127.0.0.1:10244/_hibp/
+    # The mail sink: image and digest of docker-compose.mailer.yml. SMTP listens on the native default 10251, the web API
+    # on 8025; the run-unique host name lets select-mailer-service.sh tell this job's sink from those of other runs.
+    services:
+      mailer:
+        image: rnwood/smtp4dev:3.15.0@sha256:25c434c1900a9c5b61e17ead0a774d9e81b80554d05cf64719d69e5ea8c66537
+        # #1987: bound mail-sink load beside the job on shared runners.
+        options: --cpus 0.5 --memory 512m
+        env:
+          SERVEROPTIONS__URLS: http://*:8025
+          ServerOptions__Port: '10251'
+          ServerOptions__ImapPort: '1143'
+          ServerOptions__Pop3Port: ''
+          ServerOptions__Database: ''
+          # Persona mailboxes (#1668): authentication is required from the start (fail closed); bin/dev-native.sh gives this
+          # job's three synthetic logins to the sink's settings API once select-mailer-service.sh matched its host name.
+          ServerOptions__AuthenticationRequired: 'true'
+          ServerOptions__SmtpAllowAnyCredentials: 'false'
+          ServerOptions__DeliverMessagesToUsersDefaultMailbox: 'false'
+          ServerOptions__HostName: e2e-${{ github.run_id }}-${{ github.run_attempt }}-admin
+    steps: &e2e-steps
+      - name: Tools (git for checkout)
+        run: |
+          set -eu
+          # python3 runs the persona mailbox readiness check of bin/dev-native.sh (#1668); the job image has all three.
+          if ! command -v git >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1 || ! command -v python3 >/dev/null 2>&1; then
+            # bounded (#1067): one run lost 8.7 minutes to a stalled mirror in this step. Every attempt has a deadline and the third
+            # uses another Debian mirror. The prebuilt job image has git and jq, so none of this runs there.
+            ok=0
+            for attempt in 1 2 3 4; do
+              if [ "$attempt" -ge 3 ]; then
+                sed -i -E 's#^(URIs: https?://)deb.debian.org/debian$#\1ftp.de.debian.org/debian#' /etc/apt/sources.list.d/debian.sources 2>/dev/null || true
+              fi
+              if timeout 150 sh -c 'apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update -qq &&
+                apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y -qq --no-install-recommends git jq python3 >/dev/null'; then
+                ok=1
+                break
+              fi
+              echo "apt attempt $attempt failed or timed out" >&2
+            done
+            [ "$ok" = 1 ]
+          fi
+      - *checkout
+      - name: Starter or build-out (the German build-out run is starter-only, #2565)
+        if: env.E2E_GERMAN == 'true'
+        id: kind
+        run: |
+          # an initialised build-out (.starter.lock) ships this workflow too; the profile would patch its own seeded files
+          if [ -f .starter.lock ]; then echo 'starter=false' >>"$GITHUB_OUTPUT"; echo 'Skipped: this is a build-out (.starter.lock exists).'; else echo 'starter=true' >>"$GITHUB_OUTPUT"; fi
+      - name: Scope (changed areas, ci-scope.sh)
+        if: steps.kind.outputs.starter != 'false'
+        id: scope
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+        run: .gitea/scripts/ci-scope.sh e2e
+      - name: Validate E2E settings (CI_E2E_SMOKE_SCOPE, CI_E2E_CONTENT_SET)
+        if: env.E2E_GROUP != 'content-v4' && steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        run: .gitea/scripts/e2e-smoke-settings.sh validate
+      - name: Node 24 (cache action runtime)
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        run: .gitea/scripts/setup-node.sh
+      - name: Cache PHP extensions
+        if: steps.scope.outputs.run != 'false' && vars.CI_JOB_IMAGE != 'true' && steps.kind.outputs.starter != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            /usr/local/lib/php/extensions
+            /usr/local/etc/php/conf.d
+          key: ${{ runner.os }}-php-ext-9236fd37-${{ hashFiles('.gitea/scripts/setup-php.sh') }}
+      - name: Cache apt packages
+        if: steps.scope.outputs.run != 'false' && vars.CI_JOB_IMAGE != 'true' && steps.kind.outputs.starter != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/apt/archives
+          key: ${{ runner.os }}-apt-php-9236fd37-${{ hashFiles('.gitea/scripts/setup-php.sh') }}
+      - name: PHP extensions and Composer
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        run: .gitea/scripts/setup-php.sh
+      - name: Select this job's mail sink
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        run: .gitea/scripts/select-mailer-service.sh
+      - name: Cache Composer
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/composer
+          key: ${{ runner.os }}-composer-${{ hashFiles('backend/composer.lock') }}
+      - name: Cache backend vendor
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: backend/vendor
+          key: ${{ runner.os }}-vendor-9236fd37-${{ hashFiles('backend/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-vendor-9236fd37-
+      - name: Install backend dependencies
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        run: .gitea/scripts/install-backend.sh
+      - name: Cache Yarn
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/yarn
+          key: ${{ runner.os }}-yarn-${{ hashFiles('frontend/yarn.lock') }}
+      - name: Cache frontend node_modules
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        continue-on-error: true
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: frontend/node_modules
+          key: ${{ runner.os }}-node-modules-24-${{ hashFiles('frontend/yarn.lock', 'frontend/.yarnrc.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-node-modules-24-
+      - name: Install frontend dependencies
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        run: .gitea/scripts/install-frontend.sh
+      - name: Playwright version
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        id: playwright-version
+        run: |
+          echo "version=$(sed -n '/^"@playwright\/test@/,/^$/s/^  version: //p' frontend/yarn.lock | head -n 1)" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        id: playwright-cache
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}-chromium
+      - name: Install Chromium
+        if: steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        env:
+          PLAYWRIGHT_CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
+          CI_JOB_IMAGE: ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY && 'true' || '' }}
+        run: *install-chromium
+      - name: Reserve a fresh database for serial restoration in this job container
+        if: env.E2E_GERMAN != 'true' && steps.scope.outputs.run != 'false' && (env.E2E_GROUP == 'admin' || env.E2E_GROUP == 'content-v4' || env.E2E_SMOKE == '1')
+        run: |
+          mkdir -p backend/var/data
+          (umask 077; set -C; : > backend/var/data/basic.sqlite) || exit 1
+          echo "E2E_SNAPSHOT_DB=$(stat -c '%d:%i' backend/var/data/basic.sqlite)" >> "$GITHUB_ENV"
+      - name: Prepare the v4 stack (content-v4 job only)
+        # app.content_model is a build-time parameter (docs/content-model-v4.md): the switch, the migrations and the development
+        # fixture come before the launcher, which then starts on v4 and finds /en for its health check. A switch under a running
+        # dev server answers from the old container for a while (#1889).
+        if: env.E2E_GROUP == 'content-v4' && steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/e2e-content-v4.sh prepare
+      - name: Start native SQLite stack
+        if: env.E2E_GERMAN != 'true' && steps.scope.outputs.run != 'false'
+        run: bin/dev-native.sh --e2e --detach
+      - name: Load the build-out content set (CI_E2E_CONTENT_SET)
+        if: env.E2E_CONTENT_SET != '' && env.E2E_GERMAN != 'true' && steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/e2e-smoke-settings.sh load
+      - name: Check
+        if: env.E2E_GERMAN != 'true' && steps.scope.outputs.run != 'false'
+        run: E2E_BASE_URL=http://localhost:10252 E2E_REQUIRE_STACK=1 bin/check/e2e.sh $E2E_ARGS
+      - name: Synthetic QA account browser regression
+        # Standalone MCR fixture server, independent of the job split: once is sufficient (in the site job).
+        if: env.E2E_GROUP == 'site' && env.E2E_GERMAN != 'true' && steps.scope.outputs.run != 'false'
+        run: MCR_PLAYWRIGHT_PACKAGE="$PWD/frontend/node_modules/@playwright/test/package.json" node mcr/tools/qa-accounts-browser.mjs
+      - name: Stop native stack and show failure logs
+        if: always() && env.E2E_GERMAN != 'true' && steps.scope.outputs.run != 'false'
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          stop_rc=0
+          bin/dev-native-stop.sh || stop_rc=$?
+          if [ "$JOB_STATUS" != success ] || [ "$stop_rc" -ne 0 ]; then
+            .gitea/scripts/e2e-failure-logs.sh
+          fi
+          exit "$stop_rc"
+      - name: Upload blob report
+        if: always() && env.E2E_GERMAN != 'true' && steps.scope.outputs.run != 'false'
+        continue-on-error: true
+        uses: https://github.com/actions/upload-artifact@ff15f0306b3f739f7b6fd43fb5d26cd321bd4de5 # v3.2.1
+        with:
+          name: ${{ env.E2E_BLOB_ARTIFACT }}
+          path: frontend/tmp/e2e/blob-report
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Run the group in the German-only build-out
+        id: german
+        if: ${{ env.E2E_GERMAN == 'true' && steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false' }}
+        run: |
+          set -eu
+          # The admin journeys meet English behind German in every complete run (#3051) and German alone at night as well (#3053).
+          case $E2E_GROUP in
+            admin) export CONFORMANCE_SECOND_LOCALE=en ;;
+            admin-german) export E2E_GROUP=admin ;;
+          esac
+          bin/build-out-conformance.sh --profile german-legal --only upgrade-path --keep
+          cd .cache/build-out-conformance/acme-shop
+          # Project 07 uses the CI ports for smtp4dev, Playwright and trusted origins (#2550).
+          sed -i -E '/^(SYMFONY|ADMIN_E2E|NATIVE_[A-Z_]+)_PORT=107[0-9]{2}$/s/=107/=102/' .env
+          echo "prepared=true" >> "$GITHUB_OUTPUT"
+          export E2E_CONTENT_SET=acme-shop
+          if [ "$E2E_GROUP" = admin ]; then
+            mkdir -p backend/var/data
+            (umask 077; set -C; : > backend/var/data/basic.sqlite) || exit 1
+            E2E_SNAPSHOT_DB=$(stat -c '%d:%i' backend/var/data/basic.sqlite)
+            export E2E_SNAPSHOT_DB
+          fi
+          bin/dev-native.sh --e2e --detach
+          .gitea/scripts/e2e-smoke-settings.sh load
+          E2E_BASE_URL=http://localhost:10252 E2E_REQUIRE_STACK=1 bin/check/e2e.sh
+      - name: Stop German stack and show failure logs
+        # A step of its own, like the starter's: a run cut off by the job limit still shows why.
+        if: always() && env.E2E_GERMAN == 'true' && steps.scope.outputs.run != 'false' && steps.kind.outputs.starter != 'false'
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          cd .cache/build-out-conformance/acme-shop 2>/dev/null || exit 0
+          stop_rc=0
+          bin/dev-native-stop.sh || stop_rc=$?
+          if [ "$JOB_STATUS" != success ] || [ "$stop_rc" -ne 0 ]; then
+            .gitea/scripts/e2e-failure-logs.sh
+          fi
+          exit "$stop_rc"
+      - name: Upload German blob report
+        if: always() && steps.german.outputs.prepared == 'true' && steps.kind.outputs.starter != 'false'
+        continue-on-error: true
+        uses: https://github.com/actions/upload-artifact@ff15f0306b3f739f7b6fd43fb5d26cd321bd4de5 # v3.2.1
+        with:
+          name: e2e-blob-german-${{ env.E2E_GROUP }}
+          path: .cache/build-out-conformance/acme-shop/frontend/tmp/e2e/blob-report
+          retention-days: 7
+          if-no-files-found: warn
+
+  e2e-site:
+    name: Frontend · E2E site
+    if: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    runs-on: ${{ vars.CI_E2E_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    # Build-out project tests took site to 38m48s even without 27 layout cases. Revisit in v3.8.0 (#1955).
+    timeout-minutes: 60
+    container: *e2e-container
+    env:
+      E2E_GROUP: site
+      E2E_CONTENT_SET: ${{ vars.CI_E2E_CONTENT_SET }}
+      E2E_BLOB_ARTIFACT: e2e-blob-site
+      PLAYWRIGHT_BROWSERS_PATH: /var/cache/ms-playwright
+      E2E_NATIVE_MAIL: '1'
+      MAILER_EXPECTED_HOSTNAME: e2e-${{ github.run_id }}-${{ github.run_attempt }}-site
+      # Authenticated persona mailboxes; per-job synthetic passwords stay in var/, never GITHUB_ENV or an artifact (#1668).
+      MAIL_PERSONAS: '1'
+      PHP_CLI_SERVER_WORKERS: '4'
+      LEAKED_PASSWORDS_URL: http://127.0.0.1:10244/_hibp/
+    services:
+      mailer:
+        image: rnwood/smtp4dev:3.15.0@sha256:25c434c1900a9c5b61e17ead0a774d9e81b80554d05cf64719d69e5ea8c66537
+        # #1987: bound mail-sink load beside the job on shared runners.
+        options: --cpus 0.5 --memory 512m
+        env:
+          SERVEROPTIONS__URLS: http://*:8025
+          ServerOptions__Port: '10251'
+          ServerOptions__ImapPort: '1143'
+          ServerOptions__Pop3Port: ''
+          ServerOptions__Database: ''
+          # Persona mailboxes (#1668): authentication is required from the start (fail closed); bin/dev-native.sh gives this
+          # job's three synthetic logins to the sink's settings API once select-mailer-service.sh matched its host name.
+          ServerOptions__AuthenticationRequired: 'true'
+          ServerOptions__SmtpAllowAnyCredentials: 'false'
+          ServerOptions__DeliverMessagesToUsersDefaultMailbox: 'false'
+          ServerOptions__HostName: e2e-${{ github.run_id }}-${{ github.run_attempt }}-site
+    steps: *e2e-steps
+
+  # MariaDB and PostgreSQL in two parts each (#2869): the suite Functional, and the suite Integration with the schema check; each part runs the
+  # serial tests of its suite. Full runs only (#389, #1632): PRs labeled ci:full or to main, the nightly run and manual runs. A job per part and a
+  # matrix of one leg each: a result job asks each part by name (below), and the services take their engine and password from `matrix`.
+  # SQLite follows below.
+  backend-test-postgres-other:
+    name: Backend · Tests ${{ matrix.db }} ${{ matrix.part }}
+    if: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    runs-on: ${{ vars.CI_EXCLUSIVE_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    container: &backend-test-container
+      image: >-
+        ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY &&
+          format('{0}/bassix/basic-ci:634764e4b8c0', vars.CI_IMAGE_REGISTRY)
+          || 'php:8.5-cli@sha256:9236fd373d3bcda0659cf94838a744bd79791419292958963f8c6b34a0071554' }}
+    strategy:
+      matrix:
+        db: [postgres]
+        part: [other]
+    env: &server-engine-env
+      DB: ${{ matrix.db }}
+      DATABASE_URL: ${{ matrix.db == 'mariadb' && format('mysql://basic:test-{0}-{1}-{2}-{3}@db:3306/basic_test?serverVersion=11.4.0-MariaDB&charset=utf8mb4', github.run_id, github.run_attempt, matrix.db, matrix.part) || format('postgresql://basic:test-{0}-{1}-{2}-{3}@db:5432/basic_test?serverVersion=17&charset=utf8', github.run_id, github.run_attempt, matrix.db, matrix.part) }}
+      BACKEND_TEST_SUITES: ${{ matrix.part == 'functional' && 'Functional' || 'Integration' }}
+    # One service `db`, whose image the matrix chooses.
+    # Throwaway credentials identify this run/attempt/part even when shared service aliases collide: shared-network aliases can resolve to
+    # services from other jobs/runs, and select-db-service.sh finds this job's service by login and replaces the alias with its IPv4 address.
+    services: &server-engine-services
+      db:
+        image: ${{ matrix.db == 'mariadb' && 'mariadb:11.4@sha256:250e1609e93c0e6aecf64bfbab2d84d5e89d2481540fe77447ff6c855c3b1873' || 'postgres:17@sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe' }}
+        env:
+          MARIADB_DATABASE: basic_test
+          MARIADB_USER: basic
+          MARIADB_PASSWORD: test-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.db }}-${{ matrix.part }}
+          # as unique as the other password; a step below uses it to prepare this server (#1955)
+          MARIADB_ROOT_PASSWORD: test-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.db }}-${{ matrix.part }}
+          POSTGRES_DB: basic_test
+          POSTGRES_USER: basic
+          POSTGRES_PASSWORD: test-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.db }}-${{ matrix.part }}
+          # This server lives for one job, so it does not wait for the disk: after a crash nobody reads it (#1955). MariaDB, which
+          # takes no such setting from the environment, gets it in a step below.
+          POSTGRES_INITDB_ARGS: -c fsync=off -c synchronous_commit=off -c full_page_writes=off
+        # #1987: bound database load beside the job on shared runners.
+        options: --cpus 1 --memory 1g ${{ matrix.db == 'mariadb' && '--health-cmd "healthcheck.sh --connect --innodb_initialized" --health-interval 10s --health-timeout 5s --health-retries 10' || '--health-cmd "pg_isready -U basic -d basic_test" --health-interval 10s --health-timeout 5s --health-retries 10' }}
+    steps: &backend-test-steps
+      - name: Tools (git for checkout)
+        run: |
+          set -eu
+          # the prebuilt job image has git and jq (docker/ci/, #1067); the stock image installs them for the checkout
+          if ! command -v git >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1; then
+            # bounded (#1067): one run lost 8.7 minutes to a stalled mirror in this step. Every attempt has a deadline and the third
+            # uses another Debian mirror. The prebuilt job image has git and jq, so none of this runs there.
+            ok=0
+            for attempt in 1 2 3 4; do
+              if [ "$attempt" -ge 3 ]; then
+                sed -i -E 's#^(URIs: https?://)deb.debian.org/debian$#\1ftp.de.debian.org/debian#' /etc/apt/sources.list.d/debian.sources 2>/dev/null || true
+              fi
+              if timeout 150 sh -c 'apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update -qq &&
+                apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y -qq --no-install-recommends git jq >/dev/null'; then
+                ok=1
+                break
+              fi
+              echo "apt attempt $attempt failed or timed out" >&2
+            done
+            [ "$ok" = 1 ]
+          fi
+      - *checkout
+      - name: Scope (changed areas, ci-scope.sh)
+        id: scope
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+        run: .gitea/scripts/ci-scope.sh backend
+      - name: Node 24 (cache action runtime)
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/setup-node.sh
+      - name: Cache PHP extensions
+        if: steps.scope.outputs.run != 'false' && vars.CI_JOB_IMAGE != 'true'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            /usr/local/lib/php/extensions
+            /usr/local/etc/php/conf.d
+          key: ${{ runner.os }}-php-ext-9236fd37-${{ hashFiles('.gitea/scripts/setup-php.sh') }}
+      - name: Cache apt packages
+        if: steps.scope.outputs.run != 'false' && vars.CI_JOB_IMAGE != 'true'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/apt/archives
+          key: ${{ runner.os }}-apt-php-9236fd37-${{ hashFiles('.gitea/scripts/setup-php.sh') }}
+      - name: PHP extensions and Composer
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/setup-php.sh
+      - name: Select this job's database service
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/select-db-service.sh
+      - name: This job's MariaDB (databases of the workers, no wait for the disk)
+        # Only this job's own service: it has just accepted the password of this run. bin/backend-test-databases.php then creates the
+        # databases with the ordinary account.
+        if: steps.scope.outputs.run != 'false' && env.DB == 'mariadb'
+        run: |
+          php -r '
+            $url = parse_url(getenv("DATABASE_URL"));
+            $db = new PDO("mysql:host={$url["host"]};port={$url["port"]}", "root", rawurldecode($url["pass"]), [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+            $db->exec("GRANT ALL PRIVILEGES ON `basic\\_test\\_%`.* TO `basic`@`%`");
+            $db->exec("SET GLOBAL innodb_flush_log_at_trx_commit = 0");
+            $db->exec("SET GLOBAL sync_binlog = 0");
+          '
+      - name: Cache Composer
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/composer
+          key: ${{ runner.os }}-composer-${{ hashFiles('backend/composer.lock') }}
+      - name: Cache backend vendor
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: backend/vendor
+          key: ${{ runner.os }}-vendor-9236fd37-${{ hashFiles('backend/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-vendor-9236fd37-
+      - name: Install backend dependencies
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/install-backend.sh
+      - name: Rehearse the backup upgrade with Doctrine
+        if: steps.scope.outputs.run != 'false' && matrix.suites == 'other'
+        run: bash bin/tests/backup-upgrade.test.sh
+      - name: Test tier (critical or full, backend-tests-scope.sh)
+        id: tier
+        if: steps.scope.outputs.run != 'false'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+        run: .gitea/scripts/backend-tests-scope.sh
+      - name: Check
+        if: steps.scope.outputs.run != 'false'
+        env:
+          BACKEND_TEST_TIER: ${{ steps.tier.outputs.tier }}
+          BACKEND_TEST_MODULES: ${{ steps.tier.outputs.modules }}
+          BACKEND_CRITICAL_REPORT: ${{ github.event_name == 'schedule' && '1' || '' }}
+          BACKEND_TEST_PARALLEL: auto
+        run: bin/check/backend-test.sh
+      - name: Migrated schema matches mapping
+        if: steps.scope.outputs.run != 'false' && matrix.part != 'functional'
+        # Reuse this engine job's migrated test database, including SQLite's serial-test database. On a server engine the part with the suite
+        # Integration checks it (#2869): its serial tests fill the database of DATABASE_URL.
+        run: bin/check/backend-schema.sh
+
+  # The v4 content model's cases (#1889): a native stack switched to app.content_model=v4 with the development fixture, one
+  # project (content-v4) in a job of its own. Not a required context. docs/ci.md "E2E content-v4". A proof of the starter's own
+  # model (#2136): it runs in every repository alike only with the repository variable CI_E2E_CONTENT_V4=true (the starter sets it).
+  e2e-content-v4:
+    name: Frontend · E2E content-v4
+    if: ${{ (github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full')) && vars.CI_E2E_CONTENT_V4 == 'true' }}
+    runs-on: ${{ vars.CI_E2E_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    container: *e2e-container
+    env:
+      E2E_GROUP: content-v4
+      APP_CONTENT_MODEL: v4
+      # The project content-v4 exists only with this switch (frontend/e2e/playwright.config.ts); the stack is switched in the shared steps.
+      E2E_CONTENT_MODEL: v4
+      E2E_BLOB_ARTIFACT: e2e-blob-content-v4
+      PLAYWRIGHT_BROWSERS_PATH: /var/cache/ms-playwright
+      E2E_NATIVE_MAIL: '1'
+      MAILER_EXPECTED_HOSTNAME: e2e-${{ github.run_id }}-${{ github.run_attempt }}-content-v4
+      # Authenticated persona mailboxes; per-job synthetic passwords stay in var/, never GITHUB_ENV or an artifact (#1668).
+      MAIL_PERSONAS: '1'
+      PHP_CLI_SERVER_WORKERS: '4'
+      LEAKED_PASSWORDS_URL: http://127.0.0.1:10244/_hibp/
+    services:
+      mailer:
+        image: rnwood/smtp4dev:3.15.0@sha256:25c434c1900a9c5b61e17ead0a774d9e81b80554d05cf64719d69e5ea8c66537
+        # #1987: bound mail-sink load beside the job on shared runners.
+        options: --cpus 0.5 --memory 512m
+        env:
+          SERVEROPTIONS__URLS: http://*:8025
+          ServerOptions__Port: '10251'
+          ServerOptions__ImapPort: '1143'
+          ServerOptions__Pop3Port: ''
+          ServerOptions__Database: ''
+          # Persona mailboxes (#1668): authentication is required from the start (fail closed); bin/dev-native.sh gives this
+          # job's three synthetic logins to the sink's settings API once select-mailer-service.sh matched its host name.
+          ServerOptions__AuthenticationRequired: 'true'
+          ServerOptions__SmtpAllowAnyCredentials: 'false'
+          ServerOptions__DeliverMessagesToUsersDefaultMailbox: 'false'
+          ServerOptions__HostName: e2e-${{ github.run_id }}-${{ github.run_attempt }}-content-v4
+    steps: *e2e-steps
+
+  backend-test-mariadb-other:
+    name: Backend · Tests ${{ matrix.db }} ${{ matrix.part }}
+    if: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    runs-on: ${{ vars.CI_EXCLUSIVE_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    container: *backend-test-container
+    strategy:
+      matrix:
+        db: [mariadb]
+        part: [other]
+    env: *server-engine-env
+    services: *server-engine-services
+    steps: *backend-test-steps
+
+  # Component screenshots of the style guide (#391): the same pinned Playwright image as `make e2e-visual`
+  # (bin/e2e-visual.sh, docs/versions.md); the job container is that image, so the script runs without `docker run`.
+  visual:
+    name: Frontend · Visual
+    # Every visual spec: PRs labeled ci:full or to main, the nightly run and manual runs. The library spec of an ordinary PR to develop
+    # runs in visual-library below.
+    if: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    runs-on: ${{ vars.CI_VISUAL_RUNS_ON || vars.CI_HEAVY_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: &visual-container
+      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      options: --init --ipc=host
+    steps: &visual-steps
+      - *checkout
+      - name: Scope (changed areas, ci-scope.sh)
+        id: scope
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+        run: .gitea/scripts/ci-scope.sh visual
+      - name: Cache Yarn
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/yarn
+          key: ${{ runner.os }}-yarn-${{ hashFiles('frontend/yarn.lock') }}
+      - name: Cache frontend node_modules
+        if: steps.scope.outputs.run != 'false'
+        continue-on-error: true
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: frontend/node_modules
+          key: ${{ runner.os }}-node-modules-playwright-${{ hashFiles('frontend/yarn.lock', 'frontend/.yarnrc.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-node-modules-playwright-
+      - name: Check
+        if: steps.scope.outputs.run != 'false'
+        run: |
+          specs=()
+          if [ -n "${VISUAL_LIBRARY_PART:-}" ]; then
+            # Two cores for each worker, as the complete job has them on four: a general slot has two cores, and with two workers
+            # there the slowest case (15 of its 30 seconds on four cores) could reach its limit (#1955).
+            workers=$(($(bash bin/lib/cpu-count.sh --cap 4) / 2))
+            [ "$workers" -ge 1 ] || workers=1
+            specs=(e2e/visual/components.spec.ts "--shard=$VISUAL_LIBRARY_PART" "--workers=$workers")
+          fi
+          E2E_VISUAL_INSIDE=1 bash bin/e2e-visual.sh ${specs[@]+"${specs[@]}"}
+
+  # The component and style guide library spec on an ordinary PR to develop, only when the diff touches what the visual specs render
+  # (#1260). It stood behind the E2E jobs of a full run for up to 27 minutes and then ran for ten to fourteen (#1955), so it runs in four
+  # parts on the general runners and never takes a heavy one. Playwright deals the cases of the one spec file out to the parts, and every
+  # case runs in exactly one of them.
+  visual-library-part1:
+    name: Frontend · Visual library ${{ matrix.part }}/4
+    if: ${{ github.event_name == 'pull_request' && github.base_ref == 'develop' && !contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1]
+    env:
+      VISUAL_LIBRARY_PART: ${{ matrix.part }}/4
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: *visual-container
+    steps: *visual-steps
+
+  visual-library-part2:
+    name: Frontend · Visual library ${{ matrix.part }}/4
+    if: ${{ github.event_name == 'pull_request' && github.base_ref == 'develop' && !contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [2]
+    env:
+      VISUAL_LIBRARY_PART: ${{ matrix.part }}/4
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: *visual-container
+    steps: *visual-steps
+
+  visual-library-part3:
+    name: Frontend · Visual library ${{ matrix.part }}/4
+    if: ${{ github.event_name == 'pull_request' && github.base_ref == 'develop' && !contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [3]
+    env:
+      VISUAL_LIBRARY_PART: ${{ matrix.part }}/4
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: *visual-container
+    steps: *visual-steps
+
+  visual-library-part4:
+    name: Frontend · Visual library ${{ matrix.part }}/4
+    if: ${{ github.event_name == 'pull_request' && github.base_ref == 'develop' && !contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [4]
+    env:
+      VISUAL_LIBRARY_PART: ${{ matrix.part }}/4
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: *visual-container
+    steps: *visual-steps
+
+  # One context for the four parts. It is no required context, but a red one makes the CI verdict of the review "failed"
+  # (bin/ai-codex.sh) and stops the merge. The parts are not listed as optional either: a red or running part counts before this job exists.
+  visual-library-result:
+    name: Frontend · Visual library
+    runs-on: ${{ vars.CI_CLOSING_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    needs: [visual-library-part1, visual-library-part2, visual-library-part3, visual-library-part4]
+    if: ${{ always() && github.event_name == 'pull_request' && github.base_ref == 'develop' && !contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    timeout-minutes: 1
+    container:
+      image: node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413
+    steps:
+      - name: Require all four parts
+        env:
+          RESULTS: >-
+            1=${{ needs.visual-library-part1.result }}
+            2=${{ needs.visual-library-part2.result }}
+            3=${{ needs.visual-library-part3.result }}
+            4=${{ needs.visual-library-part4.result }}
+        run: |
+          printf 'Parts: %s\n' "$RESULTS"
+          [ "$RESULTS" = '1=success 2=success 3=success 4=success' ]
+
+  backend-test-mariadb-functional:
+    name: Backend · Tests ${{ matrix.db }} ${{ matrix.part }}
+    if: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    runs-on: ${{ vars.CI_EXCLUSIVE_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    container: *backend-test-container
+    strategy:
+      matrix:
+        db: [mariadb]
+        part: [functional]
+    env: *server-engine-env
+    services: *server-engine-services
+    steps: *backend-test-steps
+
+  e2e-layout:
+    name: Frontend · E2E layout
+    if: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    runs-on: ${{ vars.CI_E2E_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    container: *e2e-container
+    env:
+      E2E_GROUP: layout
+      E2E_CONTENT_SET: ${{ vars.CI_E2E_CONTENT_SET }}
+      E2E_BLOB_ARTIFACT: e2e-blob-layout
+      PLAYWRIGHT_BROWSERS_PATH: /var/cache/ms-playwright
+      E2E_NATIVE_MAIL: '1'
+      MAILER_EXPECTED_HOSTNAME: e2e-${{ github.run_id }}-${{ github.run_attempt }}-layout
+      # Authenticated persona mailboxes; per-job synthetic passwords stay in var/, never GITHUB_ENV or an artifact (#1668).
+      MAIL_PERSONAS: '1'
+      PHP_CLI_SERVER_WORKERS: '4'
+      LEAKED_PASSWORDS_URL: http://127.0.0.1:10244/_hibp/
+    services:
+      mailer:
+        image: rnwood/smtp4dev:3.15.0@sha256:25c434c1900a9c5b61e17ead0a774d9e81b80554d05cf64719d69e5ea8c66537
+        # #1987: bound mail-sink load beside the job on shared runners.
+        options: --cpus 0.5 --memory 512m
+        env:
+          SERVEROPTIONS__URLS: http://*:8025
+          ServerOptions__Port: '10251'
+          ServerOptions__ImapPort: '1143'
+          ServerOptions__Pop3Port: ''
+          ServerOptions__Database: ''
+          # Persona mailboxes (#1668): authentication is required from the start (fail closed); bin/dev-native.sh gives this
+          # job's three synthetic logins to the sink's settings API once select-mailer-service.sh matched its host name.
+          ServerOptions__AuthenticationRequired: 'true'
+          ServerOptions__SmtpAllowAnyCredentials: 'false'
+          ServerOptions__DeliverMessagesToUsersDefaultMailbox: 'false'
+          ServerOptions__HostName: e2e-${{ github.run_id }}-${{ github.run_attempt }}-layout
+    steps: *e2e-steps
+
+  # The required context of the engine (#2869): green only when both of its parts report success, each by its own name. It is skipped where
+  # the parts are, on an ordinary pull request.
+  backend-test-mariadb:
+    name: Backend · Tests (mariadb)
+    runs-on: ${{ vars.CI_CLOSING_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    needs: [backend-test-mariadb-functional, backend-test-mariadb-other]
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
+    timeout-minutes: 1
+    container:
+      image: node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413
+    steps:
+      - name: Require both parts
+        env:
+          FUNCTIONAL_RESULT: ${{ needs.backend-test-mariadb-functional.result }}
+          OTHER_RESULT: ${{ needs.backend-test-mariadb-other.result }}
+        run: |
+          printf 'mariadb parts: functional %s, other %s\n' "$FUNCTIONAL_RESULT" "$OTHER_RESULT"
+          [ "$FUNCTIONAL_RESULT" = success ] && [ "$OTHER_RESULT" = success ]
+
+  # The required context of the engine (#2869): green only when both of its parts report success, each by its own name. It is skipped where
+  # the parts are, on an ordinary pull request.
+  backend-test-postgres:
+    name: Backend · Tests (postgres)
+    runs-on: ${{ vars.CI_CLOSING_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    needs: [backend-test-postgres-functional, backend-test-postgres-other]
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
+    timeout-minutes: 1
+    container:
+      image: node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413
+    steps:
+      - name: Require both parts
+        env:
+          FUNCTIONAL_RESULT: ${{ needs.backend-test-postgres-functional.result }}
+          OTHER_RESULT: ${{ needs.backend-test-postgres-other.result }}
+        run: |
+          printf 'postgres parts: functional %s, other %s\n' "$FUNCTIONAL_RESULT" "$OTHER_RESULT"
+          [ "$FUNCTIONAL_RESULT" = success ] && [ "$OTHER_RESULT" = success ]
+
+  # SQLite on every pull request that touches the backend, in two parts of about the same length (#1955). Together they hold every suite
+  # of backend/phpunit.dist.xml once (bin/tests/e2e-capacity.test.sh compares the lists). No database service.
+  backend-test-sqlite-functional:
+    name: Backend · Tests SQLite ${{ matrix.suites }}
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    container: *backend-test-container
+    strategy:
+      fail-fast: false
+      matrix:
+        suites: [functional]
+    env:
+      DB: sqlite
+      DATABASE_URL: sqlite:///%kernel.project_dir%/var/test.db
+      BACKEND_TEST_SUITES: ${{ matrix.suites == 'functional' && 'Functional' || 'Unit,Integration,Architecture,Project' }}
+    steps: *backend-test-steps
+
+  backend-test-sqlite-other:
+    name: Backend · Tests SQLite ${{ matrix.suites }}
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    container: *backend-test-container
+    strategy:
+      fail-fast: false
+      matrix:
+        suites: [other]
+    env:
+      DB: sqlite
+      DATABASE_URL: sqlite:///%kernel.project_dir%/var/test.db
+      BACKEND_TEST_SUITES: ${{ matrix.suites == 'functional' && 'Functional' || 'Unit,Integration,Architecture,Project' }}
+    steps: *backend-test-steps
+
+  # Keep the protected context unchanged; only two green parts may pass it.
+  backend-test-sqlite-result:
+    name: Backend · Tests (sqlite)
+    runs-on: ${{ vars.CI_CLOSING_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    needs: [backend-test-sqlite-functional, backend-test-sqlite-other]
+    if: ${{ always() }}
+    timeout-minutes: 1
+    container:
+      image: node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413
+    steps:
+      - name: Require both parts
+        env:
+          FUNCTIONAL_RESULT: ${{ needs.backend-test-sqlite-functional.result }}
+          OTHER_RESULT: ${{ needs.backend-test-sqlite-other.result }}
+        run: |
+          printf 'sqlite parts: functional %s, other %s\n' "$FUNCTIONAL_RESULT" "$OTHER_RESULT"
+          [ "$FUNCTIONAL_RESULT" = success ] && [ "$OTHER_RESULT" = success ]
+
+  frontend-test-shard1:
+    name: Frontend · Tests ${{ matrix.shard }}/4
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1]
+    env:
+      FRONTEND_TEST_SHARD: ${{ matrix.shard }}/4
+    runs-on: ${{ vars.CI_HEAVY_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    container: &jest-container
+      image: >-
+        ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY &&
+          format('{0}/bassix/basic-ci:634764e4b8c0', vars.CI_IMAGE_REGISTRY)
+          || 'node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413' }}
+    steps: &jest-steps
+      - name: Start clock (setup time, #1725)
+        run: echo "CI_JOB_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
+      - *checkout
+      - name: Scope (changed areas, ci-scope.sh)
+        id: scope
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+        run: .gitea/scripts/ci-scope.sh frontend
+      - name: Cache Yarn
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/yarn
+          key: ${{ runner.os }}-yarn-${{ hashFiles('frontend/yarn.lock') }}
+      - name: Cache frontend node_modules
+        if: steps.scope.outputs.run != 'false'
+        continue-on-error: true
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: frontend/node_modules
+          key: ${{ runner.os }}-node-modules-24-${{ hashFiles('frontend/yarn.lock', 'frontend/.yarnrc.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-node-modules-24-
+      - name: Install frontend dependencies
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/install-frontend.sh
+      - name: Cache Jest transform results
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .cache/frontend/jest
+          key: ${{ runner.os }}-frontend-jest-${{ matrix.shard }}-of-4-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-frontend-jest-${{ matrix.shard }}-of-4-
+      - name: Check
+        if: steps.scope.outputs.run != 'false'
+        run: bin/check/frontend-test.sh --shard "$FRONTEND_TEST_SHARD"
+
+  frontend-test-shard2:
+    name: Frontend · Tests ${{ matrix.shard }}/4
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [2]
+    env:
+      FRONTEND_TEST_SHARD: ${{ matrix.shard }}/4
+    runs-on: ${{ vars.CI_HEAVY_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    container: *jest-container
+    steps: *jest-steps
+
+  frontend-test-shard3:
+    name: Frontend · Tests ${{ matrix.shard }}/4
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [3]
+    env:
+      FRONTEND_TEST_SHARD: ${{ matrix.shard }}/4
+    runs-on: ${{ vars.CI_HEAVY_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    container: *jest-container
+    steps: *jest-steps
+
+  frontend-test-shard4:
+    name: Frontend · Tests ${{ matrix.shard }}/4
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [4]
+    env:
+      FRONTEND_TEST_SHARD: ${{ matrix.shard }}/4
+    runs-on: ${{ vars.CI_HEAVY_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    container: *jest-container
+    steps: *jest-steps
+
+  # Everything besides Jest runs once, in parallel with the shards, in two halves of about two minutes each (#1725): tool tests and
+  # SSR locales here, production builds, delivery check and SSR smoke test in the next job.
+  frontend-test-tools:
+    name: Frontend · Test tools
+    env:
+      FRONTEND_SUPPORT_PART: tools
+    runs-on: ${{ vars.CI_HEAVY_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    container: &frontend-support-container
+      image: >-
+        ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY &&
+          format('{0}/bassix/basic-ci:634764e4b8c0', vars.CI_IMAGE_REGISTRY)
+          || 'node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413' }}
+    steps: &frontend-support-steps
+      - name: Start clock (setup time, #1725)
+        run: echo "CI_JOB_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
+      - name: Tools (git, jq and python3 for frontend tools)
+        run: |
+          set -eu
+          # The prebuilt image has these tools; stock Node needs jq for the German legal profile test (#1991).
+          if ! command -v git >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1 || ! command -v python3 >/dev/null 2>&1; then
+            ok=0
+            for attempt in 1 2 3 4; do
+              if [ "$attempt" -ge 3 ]; then
+                sed -i -E 's#^(URIs: https?://)deb.debian.org/debian$#\1ftp.de.debian.org/debian#' /etc/apt/sources.list.d/debian.sources 2>/dev/null || true
+              fi
+              if timeout 150 sh -c 'apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update -qq &&
+                apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y -qq --no-install-recommends git jq python3 >/dev/null'; then
+                ok=1
+                break
+              fi
+              echo "apt attempt $attempt failed or timed out" >&2
+            done
+            [ "$ok" = 1 ]
+          fi
+      - *checkout
+      - name: Scope (changed areas, ci-scope.sh)
+        id: scope
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+        run: .gitea/scripts/ci-scope.sh frontend
+      - name: Cache Yarn
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/yarn
+          key: ${{ runner.os }}-yarn-${{ hashFiles('frontend/yarn.lock') }}
+      - name: Cache frontend node_modules
+        if: steps.scope.outputs.run != 'false'
+        continue-on-error: true
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: frontend/node_modules
+          key: ${{ runner.os }}-node-modules-24-${{ hashFiles('frontend/yarn.lock', 'frontend/.yarnrc.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-node-modules-24-
+      - name: Install frontend dependencies
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/install-frontend.sh
+      - name: Check
+        if: steps.scope.outputs.run != 'false'
+        run: bin/check/frontend-test.sh --support "$FRONTEND_SUPPORT_PART"
+
+  frontend-test-builds:
+    name: Frontend · Test builds
+    env:
+      FRONTEND_SUPPORT_PART: builds
+    runs-on: ${{ vars.CI_HEAVY_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    container: *frontend-support-container
+    steps: *frontend-support-steps
+
+  # Keep the protected context unchanged; only successful dependencies may pass it.
+  frontend-test:
+    name: Frontend · Tests
+    runs-on: ${{ vars.CI_CLOSING_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    needs: [frontend-test-shard1, frontend-test-shard2, frontend-test-shard3, frontend-test-shard4, frontend-test-tools, frontend-test-builds]
+    if: ${{ always() }}
+    timeout-minutes: 1
+    container:
+      image: node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413
+    steps:
+      - name: Require every shard and support check
+        env:
+          RESULTS: >-
+            1=${{ needs.frontend-test-shard1.result }}
+            2=${{ needs.frontend-test-shard2.result }}
+            3=${{ needs.frontend-test-shard3.result }}
+            4=${{ needs.frontend-test-shard4.result }}
+            tools=${{ needs.frontend-test-tools.result }}
+            builds=${{ needs.frontend-test-builds.result }}
+        run: |
+          printf 'Parts: %s\n' "$RESULTS"
+          [ "$RESULTS" = '1=success 2=success 3=success 4=success tools=success builds=success' ]
+
+  # The shell self-tests in ten parts of about the same length (#2740, #2793). bin/tests/parts.sh deals out the files, so a new one needs no
+  # entry here. Ten jobs instead of a matrix: `needs` knows only the common result of a matrix, and Gitea reports a success for nine green
+  # parts and a skipped one. The steps that need to run once belong to part 1. bin/tests/parts.test.sh compares the jobs, the split and
+  # the list of the result job.
+  # A part is stopped after 30 minutes: the limit only ends one that hangs (#3068). parts.test.sh watches how long they take.
+  scripts-part1:
+    name: Tooling · Tests 1/10
+    env:
+      CI_SCRIPT_PART: '1/10'
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: &scripts-container
+      image: >-
+        ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY &&
+          format('{0}/bassix/basic-ci:634764e4b8c0', vars.CI_IMAGE_REGISTRY)
+          || 'node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413' }}
+      # The runner starts the container with `sleep` as PID 1, which never reaps orphans. The process-group
+      # self-tests of bin/dev-native.sh need an init that does.
+      options: --init
+    steps: &scripts-steps
+      - *checkout
+      - name: Scope (changed areas, ci-scope.sh)
+        id: scope
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+        run: .gitea/scripts/ci-scope.sh tooling
+      - name: Cache apt packages
+        if: steps.scope.outputs.run != 'false' && vars.CI_JOB_IMAGE != 'true'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/apt/archives
+          key: ${{ runner.os }}-apt-scripts-e7add2a4-${{ hashFiles('.gitea/workflows/ci.yml') }}
+      - name: Tools (shell self-tests)
+        if: steps.scope.outputs.run != 'false'
+        run: |
+          set -eu
+          # the prebuilt job image has these tools (docker/ci/, #1067)
+          if command -v php >/dev/null 2>&1 && php -r 'exit(class_exists("DOMDocument") && class_exists("SQLite3") ? 0 : 1);' &&
+            command -v python3 >/dev/null 2>&1 && command -v make >/dev/null 2>&1 &&
+            command -v openssl >/dev/null 2>&1 && [ -e /usr/share/zoneinfo/UTC ]; then
+            echo 'shell self-test tools present (prebuilt image): no apt'
+            exit 0
+          fi
+          # keep the downloaded packages for the apt cache above
+          rm -f /etc/apt/apt.conf.d/docker-clean
+          echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' >/etc/apt/apt.conf.d/keep-downloaded-packages
+          apt-get -o Acquire::Retries=6 update -qq
+          apt-get -o Acquire::Retries=6 install -y -qq --no-install-recommends php-cli php-xml php-sqlite3 python3 make openssl tzdata >/dev/null
+      - name: Cache pinned tool binaries
+        if: steps.scope.outputs.run != 'false' && vars.CI_JOB_IMAGE != 'true'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            /usr/local/bin/lychee
+            /usr/local/bin/jq
+            /usr/local/bin/gitleaks
+          key: ${{ runner.os }}-tool-bins-e7add2a4-${{ hashFiles('.gitea/scripts/setup-docs.sh', '.gitea/scripts/setup-jq.sh', '.gitea/scripts/setup-gitleaks.sh') }}
+      - name: Scanner and jq for shell self-tests
+        if: steps.scope.outputs.run != 'false'
+        run: |
+          .gitea/scripts/setup-gitleaks.sh
+          .gitea/scripts/setup-jq.sh
+      - name: Starter history (build-outs only, issue 1741)
+        if: steps.scope.outputs.run != 'false' && github.event_name == 'pull_request' && startsWith(env.CI_SCRIPT_PART, '1/')
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: '[ ! -f .starter.lock ] || sh .gitea/scripts/fetch-base.sh --full'
+      - name: Old starter tag (starter only; starter-update-project-exports test, issue 1741)
+        if: steps.scope.outputs.run != 'false'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          # only the part with that test fetches; without the tag the test fails, it never skips
+          case " $(bin/tests/parts.sh "$CI_SCRIPT_PART" | tr '\n' ' ')" in *' starter-update-project-exports '*) ;; *) exit 0 ;; esac
+          [ -f .starter.lock ] || git fetch --quiet --no-tags --depth 1 origin +refs/tags/v2.1.2:refs/tags/v2.1.2
+      - name: Starter guard
+        if: steps.scope.outputs.run != 'false' && github.event_name == 'pull_request' && startsWith(env.CI_SCRIPT_PART, '1/')
+        env:
+          STARTER_UPSTREAM_URL: ${{ vars.STARTER_UPSTREAM_URL }}
+        run: bin/starter-check.sh
+      - name: Documentation tools
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/setup-docs.sh
+      - name: Check
+        if: steps.scope.outputs.run != 'false'
+        env:
+          # The shell self-tests of a PR to develop that its diff can affect, or `all` (ci-scope.sh).
+          CI_SCRIPT_TESTS: ${{ steps.scope.outputs.tests }}
+          # Suites run in parallel, up to the CPU count (bin/tests/run.sh); bin/tests/serial.txt lists the exceptions.
+          TEST_JOBS: auto
+        run: bin/check/scripts.sh
+      - name: MCR sprint contracts and log ingestion (standalone Node tests)
+        if: steps.scope.outputs.run != 'false' && startsWith(env.CI_SCRIPT_PART, '1/')
+        run: |
+          node mcr/tools/test.mjs mcr/server/test/sprint-mapping.test.mjs mcr/server/test/ailog.test.mjs mcr/server/test/project-metrics.test.mjs mcr/server/test/plan-retro.test.mjs mcr/server/test/token-sources.test.mjs
+          node mcr/tools/test.mjs mcr/server/test/config.test.mjs mcr/server/test/source-loss.test.mjs mcr/server/test/observed-redactor.test.mjs mcr/server/test/log-reader.test.mjs
+          node mcr/tools/test.mjs mcr/server/test/api-path.test.mjs mcr/server/test/services.test.mjs mcr/server/test/environment-services.test.mjs mcr/server/test/environment-route.test.mjs
+          node mcr/tools/test.mjs mcr/server/test/qa-accounts.test.mjs mcr/server/test/qa-accounts-http.test.mjs mcr/server/test/qa-registry.test.mjs
+          node mcr/tools/test.mjs mcr/server/test/sqlite.test.mjs mcr/server/test/storage-secrets.test.mjs mcr/server/test/storage-policy.test.mjs mcr/server/test/task-store.test.mjs mcr/server/test/task-migration.test.mjs mcr/server/test/task-result.test.mjs mcr/server/test/task-credentials.test.mjs mcr/server/test/workbench-view.test.mjs mcr/server/test/test-entry.test.mjs
+          node mcr/tools/check-design.mjs
+          node --test mcr/tools/check-design.test.mjs
+
+  scripts-part2:
+    name: Tooling · Tests 2/10
+    env:
+      CI_SCRIPT_PART: '2/10'
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: *scripts-container
+    steps: *scripts-steps
+
+  scripts-part3:
+    name: Tooling · Tests 3/10
+    env:
+      CI_SCRIPT_PART: '3/10'
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: *scripts-container
+    steps: *scripts-steps
+
+  scripts-part4:
+    name: Tooling · Tests 4/10
+    env:
+      CI_SCRIPT_PART: '4/10'
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: *scripts-container
+    steps: *scripts-steps
+
+  scripts-part5:
+    name: Tooling · Tests 5/10
+    env:
+      CI_SCRIPT_PART: '5/10'
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: *scripts-container
+    steps: *scripts-steps
+
+  scripts-part6:
+    name: Tooling · Tests 6/10
+    env:
+      CI_SCRIPT_PART: '6/10'
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: *scripts-container
+    steps: *scripts-steps
+
+  scripts-part7:
+    name: Tooling · Tests 7/10
+    env:
+      CI_SCRIPT_PART: '7/10'
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: *scripts-container
+    steps: *scripts-steps
+
+  scripts-part8:
+    name: Tooling · Tests 8/10
+    env:
+      CI_SCRIPT_PART: '8/10'
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: *scripts-container
+    steps: *scripts-steps
+
+  scripts-part9:
+    name: Tooling · Tests 9/10
+    env:
+      CI_SCRIPT_PART: '9/10'
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: *scripts-container
+    steps: *scripts-steps
+
+  scripts-part10:
+    name: Tooling · Tests 10/10
+    env:
+      CI_SCRIPT_PART: '10/10'
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    container: *scripts-container
+    steps: *scripts-steps
+
+  # Keep the protected context unchanged. Every part has to be green by its own name; a skipped, cancelled or missing one is red.
+  scripts:
+    name: Tooling · Tests
+    runs-on: ${{ vars.CI_CLOSING_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    needs: [scripts-part1, scripts-part2, scripts-part3, scripts-part4, scripts-part5, scripts-part6, scripts-part7, scripts-part8, scripts-part9, scripts-part10]
+    if: ${{ always() }}
+    timeout-minutes: 1
+    container:
+      image: node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413
+    steps:
+      - name: Require every part
+        env:
+          RESULTS: >-
+            1=${{ needs.scripts-part1.result }}
+            2=${{ needs.scripts-part2.result }}
+            3=${{ needs.scripts-part3.result }}
+            4=${{ needs.scripts-part4.result }}
+            5=${{ needs.scripts-part5.result }}
+            6=${{ needs.scripts-part6.result }}
+            7=${{ needs.scripts-part7.result }}
+            8=${{ needs.scripts-part8.result }}
+            9=${{ needs.scripts-part9.result }}
+            10=${{ needs.scripts-part10.result }}
+        run: |
+          printf 'Tooling parts: %s\n' "$RESULTS"
+          [ "$RESULTS" = '1=success 2=success 3=success 4=success 5=success 6=success 7=success 8=success 9=success 10=success' ]
+
+  # Independent advisories: never a test dependency; Licenses is required, Audit is not.
+
+  license-check:
+    name: Licenses
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    container:
+      image: >-
+        ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY &&
+          format('{0}/bassix/basic-ci:634764e4b8c0', vars.CI_IMAGE_REGISTRY)
+          || 'php:8.5-cli@sha256:9236fd373d3bcda0659cf94838a744bd79791419292958963f8c6b34a0071554' }}
+    steps:
+      - name: Tools (git for checkout)
+        run: |
+          set -eu
+          # the prebuilt job image has git and jq (docker/ci/, #1067); the stock image installs them for the checkout
+          if ! command -v git >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1; then
+            # bounded (#1067): one run lost 8.7 minutes to a stalled mirror in this step. Every attempt has a deadline and the third
+            # uses another Debian mirror. The prebuilt job image has git and jq, so none of this runs there.
+            ok=0
+            for attempt in 1 2 3 4; do
+              if [ "$attempt" -ge 3 ]; then
+                sed -i -E 's#^(URIs: https?://)deb.debian.org/debian$#\1ftp.de.debian.org/debian#' /etc/apt/sources.list.d/debian.sources 2>/dev/null || true
+              fi
+              if timeout 150 sh -c 'apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update -qq &&
+                apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y -qq --no-install-recommends git jq >/dev/null'; then
+                ok=1
+                break
+              fi
+              echo "apt attempt $attempt failed or timed out" >&2
+            done
+            [ "$ok" = 1 ]
+          fi
+      - *checkout
+      - name: Scope (changed areas, ci-scope.sh)
+        id: scope
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+        run: .gitea/scripts/ci-scope.sh deps
+      - name: Node 24 (cache action runtime)
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/setup-node.sh
+      - name: Cache PHP extensions
+        if: steps.scope.outputs.run != 'false' && vars.CI_JOB_IMAGE != 'true'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            /usr/local/lib/php/extensions
+            /usr/local/etc/php/conf.d
+          key: ${{ runner.os }}-php-ext-9236fd37-${{ hashFiles('.gitea/scripts/setup-php.sh') }}
+      - name: Cache apt packages
+        if: steps.scope.outputs.run != 'false' && vars.CI_JOB_IMAGE != 'true'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/apt/archives
+          key: ${{ runner.os }}-apt-php-9236fd37-${{ hashFiles('.gitea/scripts/setup-php.sh') }}
+      - name: PHP extensions and Composer
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/setup-php.sh
+      - name: Cache Composer
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/composer
+          key: ${{ runner.os }}-composer-${{ hashFiles('backend/composer.lock') }}
+      - name: Cache backend vendor
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: backend/vendor
+          key: ${{ runner.os }}-vendor-9236fd37-${{ hashFiles('backend/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-vendor-9236fd37-
+      - name: Install backend dependencies
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/install-backend.sh
+      - name: Cache Yarn
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/yarn
+          key: ${{ runner.os }}-yarn-${{ hashFiles('frontend/yarn.lock') }}
+      - name: Cache frontend node_modules
+        if: steps.scope.outputs.run != 'false'
+        continue-on-error: true
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: frontend/node_modules
+          key: ${{ runner.os }}-node-modules-24-${{ hashFiles('frontend/yarn.lock', 'frontend/.yarnrc.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-node-modules-24-
+      - name: Install frontend dependencies
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/install-frontend.sh
+      - name: Check
+        if: steps.scope.outputs.run != 'false'
+        run: bin/check/license-check.sh
+
+  # ===== Audit (no needs; advisories only, never a required status check) ================================
+  # Lean on purpose: Composer's audit needs the lockfile and the Composer binary, Yarn's the lockfile and Corepack. No PHP
+  # extensions, no vendor/, no node_modules, and not make check-audit (which repeats the license check).
+  audit:
+    name: Audit
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    container:
+      image: >-
+        ${{ vars.CI_JOB_IMAGE == 'true' && vars.CI_IMAGE_REGISTRY &&
+          format('{0}/bassix/basic-ci:634764e4b8c0', vars.CI_IMAGE_REGISTRY)
+          || 'php:8.5-cli@sha256:9236fd373d3bcda0659cf94838a744bd79791419292958963f8c6b34a0071554' }}
+    steps:
+      - name: Tools (git for checkout)
+        run: |
+          set -eu
+          # the prebuilt job image has git (docker/ci/, #1067); the stock image installs it for the checkout
+          if ! command -v git >/dev/null 2>&1; then
+            # bounded (#1067): one run lost 8.7 minutes to a stalled mirror in this step. Every attempt has a deadline and the third
+            # uses another Debian mirror. The prebuilt job image has git, so none of this runs there.
+            ok=0
+            for attempt in 1 2 3 4; do
+              if [ "$attempt" -ge 3 ]; then
+                sed -i -E 's#^(URIs: https?://)deb.debian.org/debian$#\1ftp.de.debian.org/debian#' /etc/apt/sources.list.d/debian.sources 2>/dev/null || true
+              fi
+              if timeout 150 sh -c 'apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update -qq &&
+                apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y -qq --no-install-recommends git >/dev/null'; then
+                ok=1
+                break
+              fi
+              echo "apt attempt $attempt failed or timed out" >&2
+            done
+            [ "$ok" = 1 ]
+          fi
+      - *checkout
+      - name: Scope (changed areas, ci-scope.sh)
+        id: scope
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+        run: .gitea/scripts/ci-scope.sh deps
+      - name: Node 24 (Corepack and cache action runtime)
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/setup-node.sh
+      - name: Composer
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/setup-composer.sh
+      - name: Cache Yarn
+        if: steps.scope.outputs.run != 'false'
+        uses: https://github.com/actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /var/cache/yarn
+          key: ${{ runner.os }}-yarn-${{ hashFiles('frontend/yarn.lock') }}
+      - name: Composer audit
+        if: steps.scope.outputs.run != 'false'
+        run: cd backend && composer audit --locked --no-interaction
+      - name: Yarn audit (production dependencies)
+        if: steps.scope.outputs.run != 'false'
+        run: |
+          cd frontend
+          corepack enable
+          corepack yarn npm audit --environment production
+
+  # ===== Proof of a complete run (#2611) ======================================================================
+  # The only evidence that a run tested everything: the merge of a release, its preparation and the jobs of a release pull request ask for
+  # this job and for nothing else (bin/lib/release-run.sh). It starts in every run that can be complete: nightly, manual, a pull request with
+  # the label ci:full, and one into main unless it names a full run. A new job belongs into `needs`, or with a reason into the
+  # exceptions of bin/tests/release-cover.test.sh. A job that a repository variable or only the night switches on is named in SWITCHED_OFF
+  # while it is off.
+  release-proof:
+    name: Release · Proof
+    runs-on: ${{ vars.CI_CLOSING_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    needs: [secret-scan, ai-log, docs-lint, backend-quality, frontend-quality, backend-test-mariadb-functional, backend-test-mariadb-other, backend-test-postgres-functional, backend-test-postgres-other, backend-test-mariadb, backend-test-postgres, backend-test-sqlite-functional, backend-test-sqlite-other, backend-test-sqlite-result, frontend-test-shard1, frontend-test-shard2, frontend-test-shard3, frontend-test-shard4, frontend-test-tools, frontend-test-builds, frontend-test, visual, e2e-admin, e2e-site, e2e-layout, e2e-content-v4, e2e-german, e2e-german-only, e2e-report, scripts-part1, scripts-part2, scripts-part3, scripts-part4, scripts-part5, scripts-part6, scripts-part7, scripts-part8, scripts-part9, scripts-part10, scripts, build-out-conformance, build-out-conformance-acme, build-out-profile, license-check, audit]
+    if: ${{ always() && (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:full') || (github.base_ref == 'main' && !contains(github.event.pull_request.body, 'Full-Run:'))) }}
+    timeout-minutes: 5
+    container:
+      image: node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413
+    steps:
+      - *checkout
+      - name: Every job of a complete run succeeded
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          SWITCHED_OFF: ${{ vars.CI_E2E_CONTENT_V4 != 'true' && 'e2e-content-v4' || '' }} ${{ github.event_name != 'schedule' && 'e2e-german-only' || '' }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+        run: .gitea/scripts/release-proof.sh
+
+  # The admin group belongs to every complete run (#3051): a project whose first language is not English could not update to v3.11.0,
+  # and no release saw it. The groups layout and site stay in the night.
+  e2e-german:
+    name: Frontend · German build-out (${{ matrix.group }})
+    if: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    runs-on: ${{ vars.CI_E2E_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [admin]
+    container: *e2e-container
+    env: &german-env
+      E2E_GERMAN: 'true'
+      E2E_GROUP: ${{ matrix.group }}
+      PLAYWRIGHT_BROWSERS_PATH: /var/cache/ms-playwright
+      E2E_NATIVE_MAIL: '1'
+      MAILER_EXPECTED_HOSTNAME: e2e-${{ github.run_id }}-${{ github.run_attempt }}-german-${{ matrix.group }}
+      # Authenticated persona mailboxes; per-job synthetic passwords stay in var/, never GITHUB_ENV or an artifact (#1668).
+      MAIL_PERSONAS: '1'
+      PHP_CLI_SERVER_WORKERS: '4'
+      LEAKED_PASSWORDS_URL: http://127.0.0.1:10244/_hibp/
+    services: &german-services
+      mailer:
+        image: rnwood/smtp4dev:3.15.0@sha256:25c434c1900a9c5b61e17ead0a774d9e81b80554d05cf64719d69e5ea8c66537
+        # #1987: bound mail-sink load beside the job on shared runners.
+        options: --cpus 0.5 --memory 512m
+        env:
+          SERVEROPTIONS__URLS: http://*:8025
+          ServerOptions__Port: '10251'
+          ServerOptions__ImapPort: '1143'
+          ServerOptions__Pop3Port: ''
+          ServerOptions__Database: ''
+          # Persona mailboxes (#1668): authentication is required from the start (fail closed); bin/dev-native.sh gives this
+          # job's three synthetic logins to the sink's settings API once select-mailer-service.sh matched its host name.
+          ServerOptions__AuthenticationRequired: 'true'
+          ServerOptions__SmtpAllowAnyCredentials: 'false'
+          ServerOptions__DeliverMessagesToUsersDefaultMailbox: 'false'
+          ServerOptions__HostName: e2e-${{ github.run_id }}-${{ github.run_attempt }}-german-${{ matrix.group }}
+    steps: *e2e-steps
+
+  backend-test-postgres-functional:
+    name: Backend · Tests ${{ matrix.db }} ${{ matrix.part }}
+    if: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    runs-on: ${{ vars.CI_EXCLUSIVE_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    container: *backend-test-container
+    strategy:
+      matrix:
+        db: [postgres]
+        part: [functional]
+    env: *server-engine-env
+    services: *server-engine-services
+    steps: *backend-test-steps
+
+  # The same journeys with German alone (#3053). The group has a name of its own, so the mail sink and the report have one too.
+  e2e-german-only:
+    name: Frontend · German build-out (${{ matrix.group }})
+    if: ${{ github.event_name == 'schedule' }}
+    runs-on: ${{ vars.CI_E2E_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [admin-german]
+    container: *e2e-container
+    env: *german-env
+    services: *german-services
+    steps: *e2e-steps
+
+  e2e-german-layout:
+    name: Frontend · German build-out (${{ matrix.group }})
+    if: ${{ github.event_name == 'schedule' }}
+    runs-on: ${{ vars.CI_E2E_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [layout]
+    container: *e2e-container
+    env: *german-env
+    services: *german-services
+    steps: *e2e-steps
+
+  # The group `site` has the limit of the starter's site job (#2641). A job of its own holds it as a plain number: no workflow here has an
+  # expression in timeout-minutes yet, and one that the runner does not evaluate would leave the job without a limit.
+  e2e-german-site:
+    name: Frontend · German build-out (${{ matrix.group }})
+    if: ${{ github.event_name == 'schedule' }}
+    runs-on: ${{ vars.CI_E2E_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [site]
+    container: *e2e-container
+    env: *german-env
+    services: *german-services
+    steps: *e2e-steps
+
+  # The PR smoke subset of the E2E journeys (#1057): the tests tagged @smoke (home, contact, admin sign-in, publish a Page,
+  # media upload) on one native stack, only for a PR to develop that changes backend or frontend (ci-scope.sh e2e). Opt-in
+  # through the repository variable CI_E2E_SMOKE=true until its wall clock is proven under the five minute budget
+  # (docs/ci.md "E2E smoke"). Full runs use the three group jobs and skip this subset (#1632).
+  e2e-smoke:
+    name: Frontend · E2E smoke
+    if: ${{ github.event_name == 'pull_request' && github.base_ref == 'develop' && !contains(github.event.pull_request.labels.*.name, 'ci:full') && vars.CI_E2E_SMOKE == 'true' }}
+    runs-on: ${{ vars.CI_E2E_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    container: *e2e-container
+    env:
+      # One worker: contact and admin share mail budgets and a Messenger worker, so they must not overlap.
+      # CI_E2E_SMOKE_SCOPE=project (#1171): only the project Playwright project (frontend/libs/project/e2e), not the starter journeys.
+      E2E_ARGS: --grep @smoke --workers=1 ${{ vars.CI_E2E_SMOKE_SCOPE == 'project' && '--project=project' || '' }}
+      E2E_SMOKE: '1'
+      E2E_SMOKE_SCOPE: ${{ vars.CI_E2E_SMOKE_SCOPE }}
+      # CI_E2E_CONTENT_SET (#1171): a set under fixtures/project/ or fixtures/demo/ loaded after app:seed.
+      E2E_CONTENT_SET: ${{ vars.CI_E2E_CONTENT_SET }}
+      E2E_BLOB_ARTIFACT: e2e-blob-smoke
+      PLAYWRIGHT_BROWSERS_PATH: /var/cache/ms-playwright
+      E2E_NATIVE_MAIL: '1'
+      MAILER_EXPECTED_HOSTNAME: e2e-${{ github.run_id }}-${{ github.run_attempt }}-smoke
+      # Authenticated persona mailboxes; per-job synthetic passwords stay in var/, never GITHUB_ENV or an artifact (#1668).
+      MAIL_PERSONAS: '1'
+      PHP_CLI_SERVER_WORKERS: '4'
+      LEAKED_PASSWORDS_URL: http://127.0.0.1:10244/_hibp/
+    services:
+      mailer:
+        image: rnwood/smtp4dev:3.15.0@sha256:25c434c1900a9c5b61e17ead0a774d9e81b80554d05cf64719d69e5ea8c66537
+        # #1987: bound mail-sink load beside the job on shared runners.
+        options: --cpus 0.5 --memory 512m
+        env:
+          SERVEROPTIONS__URLS: http://*:8025
+          ServerOptions__Port: '10251'
+          ServerOptions__ImapPort: '1143'
+          ServerOptions__Pop3Port: ''
+          ServerOptions__Database: ''
+          # Persona mailboxes (#1668): authentication is required from the start (fail closed); bin/dev-native.sh gives this
+          # job's three synthetic logins to the sink's settings API once select-mailer-service.sh matched its host name.
+          ServerOptions__AuthenticationRequired: 'true'
+          ServerOptions__SmtpAllowAnyCredentials: 'false'
+          ServerOptions__DeliverMessagesToUsersDefaultMailbox: 'false'
+          ServerOptions__HostName: e2e-${{ github.run_id }}-${{ github.run_attempt }}-smoke
+    steps: *e2e-steps
+
+  # Merge the blob artifacts of the three jobs even after test failures; this report is not a required context (#754).
+  e2e-report:
+    name: Frontend · E2E report
+    runs-on: ${{ vars.CI_CLOSING_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    needs: [e2e-admin, e2e-site, e2e-layout, e2e-content-v4]
+    # `!cancelled()`: a cancelled run starts no new job. Same scope as the E2E jobs.
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
+    timeout-minutes: 10
+    env:
+      # A skipped content-v4 job (derived project, #2136) uploaded no blob: it counts as not run, never as green proof.
+      E2E_CONTENT_V4_RAN: ${{ needs.e2e-content-v4.result != 'skipped' }}
+    container:
+      image: node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413
+    steps:
+      - *checkout
+      - name: Scope (changed areas, ci-scope.sh)
+        # A release pull request whose code a full run has tested runs no browser suite, so there is no report to merge (#2611).
+        id: scope
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SCOPE_BASE: ${{ github.base_ref }}
+        run: .gitea/scripts/ci-scope.sh e2e
+      - name: Install frontend dependencies
+        if: steps.scope.outputs.run != 'false'
+        run: .gitea/scripts/install-frontend.sh
+      - name: Download admin blob report
+        if: ${{ !cancelled() && steps.scope.outputs.run != 'false' }}
+        uses: https://github.com/actions/download-artifact@9bc31d5ccc31df68ecc42ccf4149144866c47d8a # v3.0.2
+        with:
+          name: e2e-blob-admin
+          path: frontend/tmp/e2e/blob-report
+      - name: Download site blob report
+        if: ${{ !cancelled() && steps.scope.outputs.run != 'false' }}
+        uses: https://github.com/actions/download-artifact@9bc31d5ccc31df68ecc42ccf4149144866c47d8a # v3.0.2
+        with:
+          name: e2e-blob-site
+          path: frontend/tmp/e2e/blob-report
+      - name: Download layout blob report
+        if: ${{ !cancelled() && steps.scope.outputs.run != 'false' }}
+        uses: https://github.com/actions/download-artifact@9bc31d5ccc31df68ecc42ccf4149144866c47d8a # v3.0.2
+        with:
+          name: e2e-blob-layout
+          path: frontend/tmp/e2e/blob-report
+      - name: Download content-v4 blob report
+        if: ${{ !cancelled() && steps.scope.outputs.run != 'false' && needs.e2e-content-v4.result != 'skipped' }}
+        uses: https://github.com/actions/download-artifact@9bc31d5ccc31df68ecc42ccf4149144866c47d8a # v3.0.2
+        with:
+          name: e2e-blob-content-v4
+          path: frontend/tmp/e2e/blob-report
+      - name: Merge blob reports
+        if: ${{ !cancelled() && steps.scope.outputs.run != 'false' }}
+        run: |
+          cd frontend
+          PLAYWRIGHT_HTML_OUTPUT_DIR=tmp/e2e/playwright-report npx --no-install playwright merge-reports --reporter html tmp/e2e/blob-report
+      - name: Check that the merged report holds every case of the suite
+        # Three jobs upload into one folder; a missing or overwritten blob report must not stay green (#1838).
+        if: ${{ !cancelled() && steps.scope.outputs.run != 'false' }}
+        run: |
+          cd frontend
+          corepack yarn tokens:build
+          PLAYWRIGHT_JSON_OUTPUT_NAME=tmp/e2e/merged.json npx --no-install playwright merge-reports --reporter json tmp/e2e/blob-report
+          node tools/e2e-report-check.mjs tmp/e2e/merged.json
+      - name: Upload HTML report
+        if: ${{ !cancelled() && steps.scope.outputs.run != 'false' }}
+        continue-on-error: true
+        uses: https://github.com/actions/upload-artifact@ff15f0306b3f739f7b6fd43fb5d26cd321bd4de5 # v3.2.1
+        with:
+          name: e2e-report
+          path: frontend/tmp/e2e/playwright-report
+          retention-days: 7
+          if-no-files-found: warn
+
+  # Budget guard (#1057): a PR to develop should finish within five minutes of wall clock (#1056). This job runs last and
+  # reports the elapsed time as a warning annotation; it fails the run only with the repository variable CI_BUDGET_FAIL=true
+  # (queue time on shared runners makes a failure unreliable). Not a required context, and no merge waits for it (gitea_commit_status, #3068). docs/ci.md "Budget guard".
+  budget:
+    name: Pipeline · Budget
+    runs-on: ${{ vars.CI_CLOSING_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    needs: [secret-scan, ai-log, docs-lint, backend-quality, frontend-quality, backend-test-mariadb-functional, backend-test-mariadb-other, backend-test-postgres-functional, backend-test-postgres-other, backend-test-mariadb, backend-test-postgres, backend-test-sqlite-functional, backend-test-sqlite-other, backend-test-sqlite-result, frontend-test-shard1, frontend-test-shard2, frontend-test-shard3, frontend-test-shard4, frontend-test-tools, frontend-test-builds, frontend-test, scripts-part1, scripts-part2, scripts-part3, scripts-part4, scripts-part5, scripts-part6, scripts-part7, scripts-part8, scripts-part9, scripts-part10, scripts, build-out-profile, license-check, audit, visual, visual-library-part1, visual-library-part2, visual-library-part3, visual-library-part4, visual-library-result, e2e-smoke]
+    # `!cancelled()`: it also runs when a job failed or was skipped, never in a cancelled run.
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.base_ref == 'develop' }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    container:
+      image: node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413
+    steps:
+      - *checkout
+      - name: Wall clock of this run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_BUDGET_SECONDS: ${{ contains(github.event.pull_request.labels.*.name, 'ci:full') && '3600' || '300' }}
+          CI_BUDGET_FAIL: ${{ vars.CI_BUDGET_FAIL }}
+        run: .gitea/scripts/ci-budget.sh
+
+  # The reader of the nightly full run (#1297): the schedule trigger is the only run nobody watches, so this job keeps one
+  # standing issue "Nightly CI red" (comment with run URL and failed jobs when red, closed when green again). Never on PRs,
+  # pushes or manual runs. Token: the run token with the job permission `issues: write`; the optional repository secret
+  # CI_NOTIFY_TOKEN replaces it if this Gitea denies that. docs/ci.md "Nightly notification".
+  nightly-notify:
+    name: Nightly · Notify
+    runs-on: ${{ vars.CI_CLOSING_RUNS_ON || vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    needs: [secret-scan, ai-log, docs-lint, backend-quality, frontend-quality, backend-test-mariadb-functional, backend-test-mariadb-other, backend-test-postgres-functional, backend-test-postgres-other, backend-test-mariadb, backend-test-postgres, backend-test-sqlite-functional, backend-test-sqlite-other, backend-test-sqlite-result, frontend-test-shard1, frontend-test-shard2, frontend-test-shard3, frontend-test-shard4, frontend-test-tools, frontend-test-builds, frontend-test, visual, visual-library-part1, visual-library-part2, visual-library-part3, visual-library-part4, visual-library-result, e2e-admin, e2e-site, e2e-layout, e2e-german, e2e-german-only, e2e-german-layout, e2e-german-site, e2e-content-v4, e2e-smoke, e2e-report, budget, scripts-part1, scripts-part2, scripts-part3, scripts-part4, scripts-part5, scripts-part6, scripts-part7, scripts-part8, scripts-part9, scripts-part10, scripts, build-out-profile, build-out-conformance, build-out-conformance-acme, license-check, audit, release-proof]
+    # `always()`: the notifier also runs after a failed or skipped job.
+    if: ${{ always() && github.event_name == 'schedule' }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    container:
+      image: node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413
+    steps:
+      - *checkout
+      - name: Report the nightly result
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_NOTIFY_TOKEN: ${{ secrets.CI_NOTIFY_TOKEN }}
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: .gitea/scripts/ci-nightly-notify.sh

@@ -1,0 +1,19 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    Die Anmeldeadresse Ihres Kontos bei {{ branding.siteName }} wurde am {{ fields.date }} geändert.
+    Mit dieser Adresse können Sie sich nicht mehr anmelden.
+  {%- endblock %}
+  {% endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    {%- if fields.customerOnly|default('') == '1' -%}
+      Wenn Sie dies nicht waren, wenden Sie sich bitte umgehend an {{ branding.siteName }}.
+    {%- else -%}
+      Wenn Sie dies nicht waren, wenden Sie sich bitte umgehend an eine Administratorin oder einen
+      Administrator von {{ branding.siteName }}.
+    {%- endif -%}
+  {%- endblock %}
+  {% endembed %}
+{% endblock %}

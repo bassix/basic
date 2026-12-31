@@ -1,0 +1,38 @@
+{#
+  Spanish texts of the no-JS contact pages (R-31-11): the same wording as frontend/libs/core/i18n/es/core.json. A key that is
+  missing here fails the render in tests (strict variables), so every page is covered in every language.
+#}
+{% macro t(key, args = {}) %}
+{%-
+  set texts = {
+      'title': 'Contacto',
+      'check': 'Revise los campos marcados y envíe su mensaje de nuevo.',
+      'expired.title': 'El formulario ha caducado.',
+      'expired.text': 'Sus datos se han conservado; envíe su mensaje de nuevo.',
+      'limited.title': 'Demasiadas solicitudes',
+      'limited.text': 'Espere unos {{minutes}} minutos y envíe su mensaje de nuevo.',
+      'forbidden.title': 'No se pudo aceptar el formulario',
+      'forbidden.text': 'La solicitud no procede de la página de contacto de este sitio. Abra el formulario de contacto y envíe su mensaje de nuevo.',
+      'unsupported.title': 'No se pudo procesar la solicitud',
+      'unsupported.text': 'Abra el formulario de contacto y envíe su mensaje de nuevo.',
+      'failed.title': 'No se pudo enviar el mensaje',
+      'failed.text': 'No se pudo confirmar la entrega. Inténtelo de nuevo en un momento.',
+      'back': 'Volver al formulario de contacto',
+      'form.name': 'Nombre',
+      'form.email': 'Dirección de correo electrónico',
+      'form.subject': 'Asunto (opcional)',
+      'form.message': 'Mensaje',
+      'form.consent': 'Confirmo que he leído el aviso de privacidad.',
+      'form.privacyNotice': 'Sus datos se utilizan para responder a su consulta. Más información:',
+      'form.privacy': 'Política de privacidad',
+      'form.submit': 'Enviar mensaje',
+      'error.required': 'Rellene este campo.',
+      'error.too_short': 'Introduzca al menos {{min}} caracteres.',
+      'error.too_long': 'Use como máximo {{max}} caracteres.',
+      'error.invalid': 'Revise este campo.',
+      'error.email': 'Introduzca una dirección de correo electrónico válida.',
+      'error.consent': 'Confirme que ha leído el aviso de privacidad antes de enviar.',
+  }
+-%}
+{{- texts[key]|replace(args) -}}
+{% endmacro %}

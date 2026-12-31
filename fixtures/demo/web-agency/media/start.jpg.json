@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "start",
+  "prompt": "wide shot of a bright open-plan web agency studio in a Rhineland town, four German colleagues of Central European appearance at a long wooden table: a woman in her thirties with styled wavy blonde hair and natural make-up smiling at the camera, a man in his forties with short brown hair and a tidy beard working on a laptop, a man in his twenties with light brown hair smiling toward the camera, and a woman in her fifties with a stylish grey bob and elegant glasses; all well-groomed, stylish modern business-casual office wear, friendly and confident; large windows, plants, warm flattering afternoon light, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 3438094534,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Im Agenturstudio",
+      "en": "Agency studio",
+      "fr": "Le studio de l’agence",
+      "es": "El estudio de la agencia",
+      "it": "Lo studio dell’agenzia",
+      "nl": "De studio van het bureau",
+      "pl": "Studio agencji"
+    },
+    "alt": {
+      "de": "Vier Kollegen arbeiten an einem Holztisch im hellen Büro.",
+      "en": "Four colleagues work at a wooden table in a bright office.",
+      "fr": "Quatre collègues travaillent à une table en bois dans un bureau lumineux.",
+      "es": "Cuatro compañeros trabajan en una mesa de madera en una oficina luminosa.",
+      "it": "Quattro colleghi lavorano a un tavolo di legno in un ufficio luminoso.",
+      "nl": "Vier collega’s werken aan een houten tafel in een licht kantoor.",
+      "pl": "Cztery osoby z zespołu pracują przy drewnianym stole w jasnym biurze."
+    },
+    "caption": {
+      "de": "Arbeitsalltag im fiktiven Webstudio in Dormagen.",
+      "en": "A working day at the fictional web studio in Dormagen.",
+      "fr": "Une journée de travail au studio web fictif de Dormagen.",
+      "es": "Una jornada de trabajo en el estudio web ficticio de Dormagen.",
+      "it": "Una giornata di lavoro nello studio web immaginario di Dormagen.",
+      "nl": "Een werkdag in de fictieve webstudio in Dormagen.",
+      "pl": "Dzień pracy w fikcyjnym studiu internetowym w Dormagen."
+    }
+  }
+}

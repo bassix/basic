@@ -1,0 +1,44 @@
+title: Uw eigen project in stappen
+description: 'Van de eerste zin via uw inhoud tot de volgende versie van de starter.'
+sections:
+  - heading: Begin met één taak
+    paragraphs:
+      - 'Schrijf op wat bezoekers op uw website moeten kunnen doen. Een pottenbakkerij wil bijvoorbeeld dat iemand een cursus vindt en naar een vrije plek vraagt. Uit die zin blijkt welke pagina’s en modules u nodig hebt.'
+      - 'Voor de pottenbakkerij zijn een pagina over de cursussen en het contactformulier om te beginnen genoeg. Een blog of nieuwsbrief kan later volgen.'
+  - heading: Maak het project aan
+    paragraphs:
+      - 'Uw ontwikkelteam maakt het project met één opdracht aan. Die neemt een uitgebrachte versie van de starter, zet uw naam erin en bewaart alles in uw eigen repository. De introductie die u nu leest, hoort er dan niet meer bij.'
+      - 'Het project onthoudt met welke versie het is begonnen. Alle latere updates bouwen daarop voort. Daarna start uw team de website op de eigen computer. Een tweede opdracht maakt daar het eerste account voor de beheeromgeving aan.'
+    picture:
+      alt: 'Twee wegen liggen boven elkaar. Boven volgen versie 1, 2 en 3 van de starter elkaar op. Onder loopt uw project van aanmaken via opbouwen naar bijwerken. Versie 1 is uw beginpunt. Versie 2 kunt u overslaan, versie 3 controleert u en neemt u over. Geen nieuwe versie overschrijft wat u aan kleuren, pagina’s en teksten hebt veranderd.'
+      caption: 'U begint met één versie en beslist later welke nieuwe versies u overneemt.'
+      labels:
+        starter: De starter
+        first: [Versie 1, uw beginpunt]
+        second: [Versie 2, kunt u overslaan]
+        third: [Versie 3, 'nieuwe functies, correcties']
+        own: Uw project
+        create: [Aanmaken, 'naam, talen, uiterlijk']
+        grow: [Opbouwen, 'inhoud, modules, pagina’s']
+        update: [Bijwerken, 'controleren en overnemen']
+        keep:
+          [
+            Dit blijft van u,
+            'Geen nieuwe versie overschrijft wat u aan kleuren, pagina’s en teksten hebt veranderd.',
+          ]
+  - heading: Bepaal uiterlijk en talen
+    paragraphs:
+      - 'Kleuren, lettertype en afstanden staan in één bestand. Uw team verandert daar de waarden, en website, beheeromgeving en e-mails gaan mee. Daarbij wordt het contrast gemeten, zodat tekst leesbaar blijft. De stijlgids laat elk onderdeel vooraf in uw kleuren zien.'
+      - 'Begin met de talen die u ook kunt bijhouden. Uw ontwikkelteam kan er later meer toevoegen.'
+  - heading: Voer uw inhoud in
+    paragraphs:
+      - 'Nu schrijft uw team in de beheeromgeving de eerste pagina’s en plaatst het afbeeldingen. Elke afbeelding krijgt een beschrijving voor mensen die de afbeelding niet kunnen zien. In het voorbeeld leest u een pagina voordat die openbaar is.'
+      - 'Schakel de modules in die u nodig hebt. Stuur daarna zelf een vraag via het contactformulier. Kijk of die bij de juiste persoon aankomt.'
+  - heading: Controleer en publiceer
+    paragraphs:
+      - 'Vul in wie de website beheert. Uw gegevens komen in de sjablonen voor de juridische kennisgeving en de privacyverklaring. Laat beide teksten controleren voordat de website online gaat.'
+      - 'Loop zelf één keer de route van uw bezoekers, eerst op een telefoon en dan alleen met het toetsenbord. Vraag hetzelfde aan iemand die de website nog niet kent. Waar die persoon aarzelt, ontbreekt vaak een zin.'
+  - heading: Neem nieuwe versies over
+    paragraphs:
+      - 'De starter ontwikkelt zich verder. U bepaalt wanneer u een nieuwe versie overneemt, en u mag er ook een overslaan. Eén opdracht haalt die in uw project. Hebben u en de starter dezelfde plek veranderd, dan stopt de opdracht en noemt die plek.'
+      - 'Probeer de nieuwe versie eerst los van de website die in gebruik is. Open uw belangrijkste pagina’s en stuur nog een keer een vraag. Komt die aan, dan kan de nieuwe versie online.'

@@ -1,0 +1,17 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  section {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .preview[hidden] {
+    @apply hidden;
+  }
+}

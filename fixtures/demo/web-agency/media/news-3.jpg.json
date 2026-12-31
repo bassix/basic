@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "news-3",
+  "prompt": "a team summer party on an office rooftop terrace in a Rhineland town at sunset, string lights, German colleagues of Central European appearance in their twenties to fifties laughing around a long table with food, women and men well-groomed in stylish summer business-casual clothes, several people facing the camera, flattering golden light, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 623744647,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Sommerabend auf der Dachterrasse",
+      "en": "Summer evening on the roof",
+      "fr": "Soirée d’été sur le toit-terrasse",
+      "es": "Tarde de verano en la azotea",
+      "it": "Serata estiva sulla terrazza sul tetto",
+      "nl": "Zomeravond op het dakterras",
+      "pl": "Letni wieczór na tarasie na dachu"
+    },
+    "alt": {
+      "de": "Kollegen sitzen bei Sonnenuntergang an einer gedeckten Tafel auf einer Dachterrasse.",
+      "en": "Colleagues gather around a table of food on a rooftop terrace at sunset.",
+      "fr": "Des collègues se réunissent autour d’une table garnie de plats sur un toit-terrasse au coucher du soleil.",
+      "es": "Varios compañeros se reúnen alrededor de una mesa con comida en una azotea al atardecer.",
+      "it": "Alcuni colleghi si riuniscono attorno a una tavola imbandita su una terrazza sul tetto al tramonto.",
+      "nl": "Collega’s komen bij zonsondergang samen rond een tafel met eten op een dakterras.",
+      "pl": "Osoby z zespołu gromadzą się wokół stołu z jedzeniem na tarasie na dachu o zachodzie słońca."
+    },
+    "caption": {
+      "de": "Sommerfest des fiktiven Agenturteams.",
+      "en": "The fictional agency team's summer party.",
+      "fr": "La fête d’été de l’équipe de l’agence fictive.",
+      "es": "La fiesta de verano del equipo de la agencia ficticia.",
+      "it": "La festa estiva del team dell’agenzia immaginaria.",
+      "nl": "Het zomerfeest van het team van het fictieve bureau.",
+      "pl": "Letnia impreza zespołu fikcyjnej agencji."
+    }
+  }
+}

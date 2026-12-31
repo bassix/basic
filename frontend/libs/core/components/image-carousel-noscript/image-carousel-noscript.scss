@@ -1,0 +1,6 @@
+@reference "#basic.css";
+
+/* No box of its own: the host must not become a flex item of the carousel and add a row gap. */
+:host {
+  @apply contents;
+}

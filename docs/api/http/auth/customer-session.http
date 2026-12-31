@@ -1,0 +1,63 @@
+# The customer area `/api/customer/**` (module `customer_account`) is not available in the stock starter, so every path
+# answers 404 before a password is checked or a session is read. Where a host makes the module available and it is on,
+# sign-in follows auth/login.http with the form token of `GET /api/forms/token?form=account-login`.
+#
+# The requests below send no session, no form token and nobody's password, so they are safe on any target and pass on
+# both kinds of stack (as public/telemetry.http does for the statistics): 404 problem JSON where the area is absent;
+# where it is served, "nobody signed in", the refusal of the missing token and a sign-out that ends nothing.
+
+### [smoke] GET customer session is absent or names nobody
+GET {{base}}/api/customer/session
+Accept: application/json
+
+> {%
+    client.test("[smoke] GET customer session is absent or names nobody", () => {
+        try {
+            client.assert((response.status === 404 && response.body.type === "about:blank") || (response.status === 200 && response.body.authenticated === false));
+            client.log("HTTP-CHECK PASS [smoke] GET customer session is absent or names nobody");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] GET customer session is absent or names nobody");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] POST customer sign-in without a form token is absent or refused
+POST {{base}}/api/customer/login
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"email":"nobody@example.invalid","password":"not-a-real-password","hp":""}
+
+> {%
+    client.test("[smoke] POST customer sign-in without a form token is absent or refused", () => {
+        try {
+            client.assert((response.status === 404 && response.body.type === "about:blank") || (response.status === 422 && response.body.code === "token_invalid"));
+            client.log("HTTP-CHECK PASS [smoke] POST customer sign-in without a form token is absent or refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] POST customer sign-in without a form token is absent or refused");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] POST customer sign-out without a session is absent or ends nothing
+POST {{base}}/api/customer/logout
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[smoke] POST customer sign-out without a session is absent or ends nothing", () => {
+        try {
+            client.assert((response.status === 404 && response.body.type === "about:blank") || response.status === 204);
+            client.log("HTTP-CHECK PASS [smoke] POST customer sign-out without a session is absent or ends nothing");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] POST customer sign-out without a session is absent or ends nothing");
+            throw error;
+        }
+    });
+%}

@@ -1,0 +1,4 @@
+---
+{"title":"Entwurf und Veröffentlichung klar trennen","slug":"entwurf-und-veroffentlichung-klar-trennen","excerpt":"Die jüngste Version unseres erfundenen Studios verdeutlicht die redaktionelle Abfolge: schreiben, speichern, prüfen und erst dann veröffentlichen."}
+---
+Die jüngste Version unseres erfundenen Studios verdeutlicht die redaktionelle Abfolge: schreiben, speichern, prüfen und erst dann veröffentlichen. Ein gespeicherter Entwurf bleibt privat, bis jemand die Veröffentlichung ausdrücklich auswählt. Die Pause nutzen wir für Links, Kategorie und ersten Absatz. Diese kleine Grenze hat einen nützlichen Effekt: Arbeit zwischenzuspeichern fühlt sich nicht mehr wie eine Entscheidung darüber an, was Besucher sehen sollen. Die Hinweise beschreiben den Beispielablauf. Betreiber können die redaktionellen Gewohnheiten wählen, die zu ihrem Team passen.

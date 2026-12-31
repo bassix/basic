@@ -1,0 +1,8 @@
+@if (first()) {
+  <bx-skeleton [lines]="lines()" />
+} @else {
+  @if (loading()) {
+    <span class="sign bx-pulse" aria-hidden="true"></span>
+  }
+  <ng-content />
+}

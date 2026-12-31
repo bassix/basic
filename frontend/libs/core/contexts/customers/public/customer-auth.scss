@@ -1,0 +1,31 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .form,
+  .done {
+    @apply flex min-w-0 flex-col gap-6;
+  }
+
+  .intro,
+  .note {
+    @apply text-on-surface-variant wrap-anywhere;
+  }
+
+  .note {
+    @apply text-body-2;
+  }
+
+  .link {
+    @apply text-primary underline underline-offset-4;
+
+    &:focus-visible {
+      @apply rounded-sm outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .outcome [role] {
+    @apply scroll-mt-header-offset outline-none;
+  }
+}

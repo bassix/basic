@@ -1,0 +1,34 @@
+<bx-page-head
+  align="content"
+  [heading]="heading()"
+  [level]="level()"
+  [lead]="lead()"
+  [focusable]="true"
+  [breadcrumbs]="breadcrumbs()"
+  [breadcrumbLabel]="'shell.breadcrumb' | transloco"
+/>
+<div class="layout">
+  @if (navigation().length > 0) {
+    <aside class="aside"><ng-container [ngTemplateOutlet]="entries" /></aside>
+  }
+  <div class="content">
+    @if (navigation().length > 0) {
+      <div class="disclosure">
+        <bx-accordion-item [(open)]="expanded" [heading]="'account.area.navigation' | transloco">
+          <ng-container [ngTemplateOutlet]="entries" />
+        </bx-accordion-item>
+      </div>
+    }
+    <ng-content />
+  </div>
+</div>
+<ng-template #entries>
+  <bx-navigation
+    orientation="side"
+    [label]="'account.area.navigation' | transloco"
+    [items]="navigation()"
+  />
+  <bx-button data-navigation-row variant="tertiary" (click)="signOut.emit()">{{
+    'shell.account.signOut' | transloco
+  }}</bx-button>
+</ng-template>

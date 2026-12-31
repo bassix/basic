@@ -1,0 +1,45 @@
+@use '../../../components/public-contacts/contact-layout' as contacts;
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col items-start wrap-anywhere;
+  @include contacts.chat;
+
+  .card {
+    @apply flex min-w-0 max-w-full flex-col items-start gap-1 not-italic;
+
+    p {
+      // Bound flex items before resolving percentage widths in nested contact links.
+      @apply min-w-0 max-w-full wrap-anywhere;
+    }
+  }
+
+  .name {
+    @apply text-on-surface;
+  }
+
+  .link {
+    @apply min-w-0 max-w-full rounded-sm wrap-anywhere text-link underline decoration-1 underline-offset-4;
+
+    &:hover {
+      @apply decoration-2;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .contacts {
+    @apply mt-2 flex w-full min-w-0 max-w-full flex-col items-start gap-2;
+
+    li {
+      @apply min-w-0 max-w-full;
+    }
+
+    // a contact link is empty until the browser has decoded it: no empty row in the meantime
+    li:has(> bx-contact-link:empty) {
+      @apply hidden;
+    }
+  }
+}

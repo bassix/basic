@@ -1,0 +1,7 @@
+<details [attr.name]="name() ?? null" [open]="open()" (toggle)="sync($event)">
+  <summary>
+    <span>{{ heading() }}</span>
+    <bx-icon name="keyboard_arrow_down" />
+  </summary>
+  <div class="panel"><ng-content /></div>
+</details>

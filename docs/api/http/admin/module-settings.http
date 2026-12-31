@@ -1,0 +1,92 @@
+# Requires active Contact and a fresh admin session. Replay the current preferences unchanged.
+
+### [write] Capture Contact settings
+GET {{base}}/api/admin/modules/contact/settings
+Accept: application/json
+
+> {%
+    client.test("[write] Contact settings are readable", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.global.set("module_contact", JSON.stringify(response.body));
+            client.log("HTTP-CHECK PASS [write] Contact settings are readable");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Contact settings are readable");
+            throw error;
+        }
+    });
+%}
+
+### [write] Replace only Contact
+PUT {{base}}/api/admin/modules/contact/settings
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{{module_contact}}
+
+> {%
+    client.test("[write] Contact settings round trip", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(response.body) === client.global.get("module_contact"), "preferences changed");
+            client.log("HTTP-CHECK PASS [write] Contact settings round trip");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Contact settings round trip");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back Contact settings
+GET {{base}}/api/admin/modules/contact/settings
+Accept: application/json
+
+> {%
+    client.test("[write] Contact settings persisted", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(JSON.stringify(response.body) === client.global.get("module_contact"), "preferences changed");
+            client.log("HTTP-CHECK PASS [write] Contact settings persisted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Contact settings persisted");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Read retained Contact counts
+GET {{base}}/api/admin/modules/contact/data
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read retained Contact counts", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read retained Contact counts");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read retained Contact counts");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Refuse deletion without confirmation
+POST {{base}}/api/admin/modules/contact/data
+Accept: application/json
+Origin: {{base}}
+Content-Type: application/json
+
+{}
+
+> {%
+    client.test("[negative] Refuse deletion without confirmation", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Refuse deletion without confirmation");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Refuse deletion without confirmation");
+            throw error;
+        }
+    });
+%}

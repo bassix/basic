@@ -1,0 +1,34 @@
+<section class="view" hidden="" id="view-activity">
+  <!-- Block: activity | owner: views/activity.js, views/log-message.js | live data from ai-log: paged list (/api/log), message on click (/api/log/<id>) -->
+  <div class="panel">
+    <div class="section-top">
+      <div>
+        <h2>Log from ai-log</h2>
+        <p id="log-meta" role="status">Loading data …</p>
+        <div id="log-coverage" hidden=""></div>
+      </div>
+    </div>
+    <div class="log-toolbar">
+      <label for="log-scope">Log scope</label>
+      <select id="log-scope">
+        <option value="conversations">Agent conversations</option>
+        <option value="recent">Recent messages</option>
+        <option value="history">Recorded metadata history</option>
+      </select>
+      <div class="chips" id="log-filter" role="group" aria-label="Filter by agent">
+        <button aria-pressed="true" class="chip selected" data-agent="all">All</button>
+        <button aria-pressed="false" class="chip" data-agent="human">Human</button>
+        <button aria-pressed="false" class="chip" data-agent="claude">Claude</button>
+        <button aria-pressed="false" class="chip" data-agent="codex">Codex</button>
+        <button aria-pressed="false" class="chip" data-agent="agy">agy (Gemini)</button>
+        <button aria-pressed="false" class="chip" data-agent="ollama">Local AI</button>
+      </div>
+      <label class="sr-only" for="log-issue">Filter by issue</label>
+      <select id="log-issue">
+        <option value="all">All issues</option>
+      </select>
+    </div>
+    <ol class="log-list" id="log-list" aria-label="Log events, newest first"></ol>
+    <div class="log-pagination" id="log-paging-fields"></div>
+  </div>
+</section>

@@ -1,0 +1,144 @@
+@reference "#basic.css";
+
+// the closing band of the project option: full width, content on the wide content column, a darkened picture behind
+.closing {
+  @apply relative isolate overflow-hidden bg-primary-container px-gutter py-10 text-on-primary-container md:py-14;
+
+  &[data-padding='none'] {
+    @apply py-0;
+  }
+
+  .picture {
+    @apply absolute inset-0 -z-10 size-full object-cover opacity-30;
+  }
+
+  .inner {
+    @apply mx-auto flex w-full max-w-page-wide min-w-0 flex-col gap-6 md:flex-row md:items-center md:justify-between;
+  }
+
+  .inner.project-body {
+    @apply block;
+  }
+
+  .statement {
+    @apply flex min-w-0 flex-1 flex-col gap-2;
+  }
+
+  h2 {
+    @apply type-band-heading-m text-on-primary-container text-balance wrap-anywhere md:type-band-heading;
+  }
+
+  p {
+    @apply text-body-1;
+  }
+
+  .second {
+    @apply text-body-2;
+  }
+
+  .action {
+    @apply inline-flex min-h-11 shrink-0 gap-2 items-center justify-center self-start rounded-md bg-on-primary-container px-6 text-label text-primary-container no-underline hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring md:self-auto;
+  }
+}
+
+:host([data-closing='dark']) .closing,
+:host([data-closing='dark-gradient']) .closing {
+  @apply bg-band-dark text-on-band-dark;
+
+  h2,
+  p {
+    @apply text-on-band-dark;
+  }
+
+  .action {
+    @apply bg-on-band-dark text-band-dark focus-visible:outline-on-band-dark;
+  }
+}
+
+:host .closing {
+  .inner.stacked {
+    @apply flex-col items-start gap-6;
+  }
+
+  .inner.with-accent:not(.stacked) {
+    @apply md:grid md:grid-cols-2 lg:flex lg:gap-8;
+
+    .accent {
+      @apply md:col-span-2;
+    }
+
+    .action {
+      @apply md:justify-self-end;
+    }
+  }
+
+  .inner.stacked.with-accent {
+    @apply lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-12 lg:gap-y-6;
+
+    .action {
+      @apply lg:justify-self-start;
+    }
+
+    .accent {
+      @apply lg:col-start-2 lg:row-start-1 lg:row-span-2;
+    }
+  }
+
+  .accent {
+    @apply min-w-0 flex-1 text-headline-3-m text-balance wrap-anywhere md:text-headline-3 lg:text-end;
+
+    span {
+      @apply font-accent;
+    }
+  }
+
+  .tilted {
+    @apply my-3 -rotate-6;
+  }
+}
+
+// the small lead (option closing.leadSize): the lead in the body-2 style, like the plain second line
+:host .closing[data-lead='small'] .statement p {
+  @apply text-body-2;
+}
+
+// the share of the claim (option closing.secondLineSpan): from lg its column takes 3 or 4 of 12 parts of the band, the
+// statement takes the rest; below lg the claim keeps its full row
+:host .closing .inner[data-claim-span='3']:not(.stacked) .accent {
+  @apply lg:flex-none lg:basis-1/4;
+}
+
+:host .closing .inner[data-claim-span='4']:not(.stacked) .accent {
+  @apply lg:flex-none lg:basis-1/3;
+}
+
+:host .closing .inner.stacked[data-claim-span='3'] {
+  @apply lg:grid-cols-12;
+
+  .statement,
+  .action {
+    @apply lg:col-span-9;
+  }
+
+  .accent {
+    @apply lg:col-span-3 lg:col-start-10;
+  }
+}
+
+:host .closing .inner.stacked[data-claim-span='4'] {
+  @apply lg:grid-cols-12;
+
+  .statement,
+  .action {
+    @apply lg:col-span-8;
+  }
+
+  .accent {
+    @apply lg:col-span-4 lg:col-start-9;
+  }
+}
+
+// the tilted claim of a narrow column swings its corners sideways; keep them inside the band
+:host .closing .inner[data-claim-span] .tilted {
+  @apply lg:me-2;
+}

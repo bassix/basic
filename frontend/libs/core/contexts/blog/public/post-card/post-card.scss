@@ -1,0 +1,88 @@
+@use '../../../../templates/stretched-link' as link;
+@reference "#basic.css";
+
+@mixin grid-layout {
+  @apply flex flex-col;
+
+  .card-content {
+    @apply md:col-span-1;
+  }
+}
+
+@mixin list-layout {
+  @apply grid grid-cols-1 md:grid-cols-3;
+
+  .card-content {
+    @apply md:col-span-2;
+  }
+}
+
+:host {
+  @apply relative h-full min-w-0 overflow-hidden rounded-lg border border-outline-variant has-focus-visible:overflow-visible;
+  @include grid-layout;
+
+  .card-content {
+    @apply flex min-w-0 flex-1 flex-col gap-3 p-4;
+  }
+
+  h2 {
+    @apply text-headline-5 font-heading;
+  }
+
+  h2 a {
+    @include link.stretched-link($rounded: true, $focus: true);
+    @apply rounded-sm text-heading no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+
+  time {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .topic-chips {
+    @apply mt-auto flex min-w-0 flex-wrap gap-2 p-0 pt-3 list-none;
+
+    li {
+      @apply min-w-0 max-w-full;
+    }
+
+    bx-chip {
+      @apply relative z-10;
+    }
+  }
+
+  .more-topics {
+    @apply self-center text-label text-on-surface-variant;
+  }
+
+  .sr-only {
+    @apply sr-only;
+  }
+}
+
+:host([data-view='list']) {
+  @include list-layout;
+}
+
+:host-context(:root[data-listing='list']) {
+  @include list-layout;
+}
+
+:host-context(:root[data-listing='grid']) {
+  @include grid-layout;
+}
+
+:host([data-surface='filled']) {
+  @apply bg-surface-container-low;
+}
+
+:host([data-padding='spacious']) .card-content {
+  @apply p-6;
+}
+
+:host([data-excerpt='secondary']) p {
+  @apply text-on-surface-variant;
+}
+
+:host([data-date-style='mono-accent']) time {
+  @apply font-mono text-primary;
+}

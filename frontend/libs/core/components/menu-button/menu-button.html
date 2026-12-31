@@ -1,0 +1,46 @@
+<button
+  #trigger
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+  type="button"
+  class="trigger"
+  [class.square]="square()"
+  aria-haspopup="menu"
+  [attr.aria-describedby]="describedBy()"
+  [attr.role]="submenu() ? 'menuitem' : null"
+  [class.submenu]="submenu()"
+  [tabIndex]="submenu() ? -1 : triggerTabIndex()"
+  [id]="uid + '-button'"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="uid + '-menu'"
+  (click)="toggle()"
+  (keydown)="triggerKey($event)"
+>
+  @if (submenu()) {
+    {{ label() }} <bx-icon name="chevron_right" />
+  } @else {
+    <ng-content select="[menu-trigger]"><bx-icon [name]="icon()" /></ng-content>
+    <span class="label"
+      ><ng-content select="[menu-label]">{{ label() }}</ng-content></span
+    >
+    @if (text(); as caption) {
+      <span class="text" [attr.aria-hidden]="label().startsWith(caption) ? 'true' : null">{{
+        caption
+      }}</span>
+    }
+  }
+</button>
+<bx-menu-entries
+  #list
+  role="menu"
+  [attr.aria-busy]="open() && busy() ? 'true' : null"
+  class="list"
+  [class.end]="align() === 'end'"
+  [class.auto]="placement() === 'auto'"
+  [attr.popover]="placement() === 'auto' ? 'manual' : null"
+  [class.above]="placement() === 'above'"
+  [id]="uid + '-menu'"
+  [attr.aria-labelledby]="uid + '-button'"
+  [hidden]="!open()"
+>
+  <ng-content />
+</bx-menu-entries>

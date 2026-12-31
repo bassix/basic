@@ -1,0 +1,58 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  section {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  h2 {
+    @apply text-headline-5;
+  }
+
+  .head {
+    @apply flex flex-wrap items-center justify-between gap-3;
+  }
+
+  .buttons {
+    @apply flex flex-wrap justify-end gap-3;
+  }
+
+  ul {
+    @apply flex flex-col gap-4;
+  }
+
+  .badges {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .form,
+  .choices {
+    @apply flex flex-col gap-4;
+  }
+
+  .refusal {
+    @apply flex flex-col items-start gap-3;
+  }
+
+  .refusal bx-alert {
+    @apply self-stretch;
+  }
+
+  .choices {
+    @apply pt-6;
+  }
+
+  .group {
+    @apply flex min-w-0 flex-col items-start gap-2;
+  }
+
+  h3 {
+    @apply text-body-1 weight-semibold;
+  }
+
+  bx-checkbox {
+    @apply wrap-anywhere;
+  }
+}

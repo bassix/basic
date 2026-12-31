@@ -1,0 +1,32 @@
+{# The one call to action of a mail (`url` must be https or a link of the site's own origin `publicOrigin`, which a development stack serves on http; `label` is plaintext); visitor mails carry none (R-95-19). #}
+{% if url starts with 'https://' or (publicOrigin and url starts with publicOrigin ~ '/') %}
+  <table
+    role="presentation"
+    width="100%"
+    border="0"
+    cellpadding="0"
+    cellspacing="0"
+    style="margin:0"
+    ><tr
+      ><td style="padding:8px 0 24px">
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0"
+          ><tr>
+            <td
+              class="mail-button"
+              bgcolor="{{ branding.primary }}"
+              style="background:{{ branding.primary }};border-radius:{{ mail.radius }}px"
+            >
+              <a
+                href="{{ url }}"
+                style="display:inline-block;padding:12px 24px;background:{{ branding.primary }};border:1px solid {{ branding.primary }};border-radius:{{ mail.radius }}px;font-family:{{ mail.fontFamily }};font-size:16px;line-height:26px;font-weight:600;color:{{ mail.colors.on_primary }};text-decoration:none;text-align:center"
+              >
+                {{- label -}}
+              </a>
+            </td></tr
+          ></table
+        >
+      </td></tr
+    ></table
+  >
+  {% include 'mail/_partials/link-fallback.html.twig' %}
+{% endif %}

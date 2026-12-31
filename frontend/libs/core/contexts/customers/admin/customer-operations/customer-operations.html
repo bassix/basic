@@ -1,0 +1,16 @@
+<bx-account-confirm
+  [dismissable]="action() === 'delete'"
+  [(open)]="open"
+  [action]="action()"
+  [scope]="showAccounts() ? 'customers' : 'people.database'"
+  [outdated]="error() === 'admin.people.conflict'"
+  [name]="firstName()"
+  [email]="first()?.email ?? ''"
+  [count]="accounts().length"
+  [bulk]="bulk()"
+  [busy]="busy()"
+  [error]="error()"
+  (confirmed)="run($event)"
+  (reloadRequested)="reload()"
+  (closed)="reset()"
+/>

@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Uw e-mailadres is gewijzigd – {{ branding.siteName }}{% endblock %}
+{% block content %}Het inlogadres van uw account bij {{ branding.siteName }} is gewijzigd op {{ fields.date }}. Met dit adres kunt u niet meer inloggen.
+
+{% if fields.customerOnly|default('') == '1' %}Als u dit niet was, neem dan direct contact op met {{ branding.siteName }}.{% else %}Als u dit niet was, neem dan direct contact op met een beheerder van {{ branding.siteName }}.{% endif %}
+{% endblock %}

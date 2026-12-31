@@ -1,0 +1,10 @@
+# Media keys the starter knows (R-35-08). Only keys declared here or in config/project/media-keys.yaml are served by
+# GET /api/media/by-key/{key}, and only when the medium is ready and released. A build-out adds its own keys in
+# config/project/media-keys.yaml with the same shape. A key of `kind: document` (an ordinary document such as a PDF
+# catalogue) is served by GET /api/media/files/by-key/{key} when the document is ready and released.
+keys:
+  - { key: logo, kind: image, required: false, description: 'Brand logo' }
+  - { key: logo-dark, kind: image, required: false, description: 'Brand logo for the dark scheme' }
+  - { key: favicon, kind: image, required: false, description: 'Favicon source' }
+  - { key: og-default, kind: image, required: false, description: 'Default social sharing image' }
+  - { key: catalogue, kind: document, required: false, description: 'Product catalogue or brochure (PDF)' }

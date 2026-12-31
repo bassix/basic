@@ -1,0 +1,70 @@
+{
+  "home": {
+    "title": "Bienvenue sur basic",
+    "hero": {
+      "hello": "Bonjour,",
+      "subline": "Votre base pour sites headless. Prête en quelques minutes.",
+      "another": "Afficher un autre nom"
+    },
+    "statements": {
+      "code": {
+        "title": "Les pages sont du code",
+        "text": "Chaque page est un composant de votre dépôt. Vous la modifiez, la relisez et la publiez comme tout autre code. Aucun éditeur de pages ne s'interpose."
+      },
+      "languages": {
+        "title": "Sept langues, un clic",
+        "text": "L’anglais, l’allemand, le polonais, le français, l’espagnol, le néerlandais et l’italien sont inclus. Les visiteurs changent de langue en un clic, et leur choix est mémorisé."
+      },
+      "colors": {
+        "title": "Vos couleurs, partout",
+        "text": "Choisissez une couleur de marque. Thèmes clair et sombre, contrastes et chaque composant en découlent."
+      }
+    },
+    "tiles": {
+      "label": "Plus sur ce site",
+      "news": {
+        "title": "Blog",
+        "text": "Récits, actualités et guides. Parcourez les derniers articles ou explorez une catégorie.",
+        "link": "Lire le blog"
+      },
+      "contact": {
+        "title": "Contact",
+        "text": "Écrivez-nous. Le formulaire envoie votre message par e-mail à l'exploitant.",
+        "link": "Aller au formulaire de contact"
+      },
+      "admin": {
+        "title": "Admin",
+        "text": "Un espace privé pour gérer votre site. Connectez-vous pour y accéder.",
+        "link": "Aller à la connexion"
+      }
+    }
+  },
+  "seo": {
+    "start": {
+      "description": "Lancez votre site headless en quelques minutes : pages rendues côté serveur en sept langues, thèmes clair et sombre, un seul fichier de tokens pour le design."
+    },
+    "styleguide": {
+      "title": "Guide de style",
+      "description": "Toutes les bases du design en clair et en sombre : couleurs, typographie, espacements et composants, avec les valeurs de contraste qui prouvent le niveau AA.",
+      "pages": {
+        "principles": "Principes · Guide de style",
+        "basics": "Bases · Guide de style",
+        "components": "Composants · Guide de style",
+        "actions": "Actions · Guide de style",
+        "forms": "Formulaires · Guide de style",
+        "navigation": "Navigation · Guide de style",
+        "feedback": "Retours · Guide de style",
+        "overlays": "Superpositions · Guide de style",
+        "data": "Données · Guide de style",
+        "templates": "Modèles · Guide de style",
+        "features": "Fonctionnalités · Guide de style",
+        "applications": "Applications · Guide de style",
+        "email": "E-mail",
+        "cms": "Composants CMS",
+        "formatting": "Mise en forme du contenu (Markdown)",
+        "media": "Médias",
+        "buildOuts": "Build-outs"
+      }
+    }
+  }
+}

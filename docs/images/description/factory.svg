@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 768 1051" width="768" height="1051" role="img">
+<title>The path of a change in six steps. The client decides what gets built. The product owner plans, hands out tasks and accepts the work. Development with AI works on backend, frontend, design and documentation. The result is a change proposal. Review, tests, security and a QA walk check it, and what does not fit goes back. The merge rule takes in what is approved, and a release comes out every week. It extends the website foundation that your project stands on.</title>
+<style>text{font-family:Arial, Helvetica, 'Liberation Sans', sans-serif}.page{fill:#faf8f5}.group{fill:none;stroke:#7a7a77}.band{fill:#cce5ff;fill-opacity:.6;stroke:#007dbd;stroke-width:2}.own{fill:#ffdbc9;fill-opacity:.6;stroke:#e06900;stroke-width:2}path{fill:none;stroke:#007dbd;stroke-width:2}path.accent{stroke:#e06900}path.head{fill:#007dbd;stroke:none}path.head.accent{fill:#e06900}.box{fill:#ffffff;stroke:#007dbd;stroke-width:2}.box.accent{stroke:#e06900}.box.own{fill:#ffdbc9;stroke:#e06900}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#7a7a77;stroke:none}.box.field{stroke:#7a7a77;stroke-width:1}.box.button{fill:#007dbd;stroke:none}text{fill:#0b2a3c;font-weight:700}text.text{fill:#4f4539;font-weight:400}text.digit{fill:#ffffff}
+@media (prefers-color-scheme:dark){.page{fill:#15171b}.group{fill:none;stroke:#a7a8ad}.band{fill:#004b73;fill-opacity:.6;stroke:#2b98dd;stroke-width:2}.own{fill:#753400;fill-opacity:.6;stroke:#fc7800;stroke-width:2}path{fill:none;stroke:#2b98dd;stroke-width:2}path.accent{stroke:#fc7800}path.head{fill:#2b98dd;stroke:none}path.head.accent{fill:#fc7800}.box{fill:#0f1115;stroke:#2b98dd;stroke-width:2}.box.accent{stroke:#fc7800}.box.own{fill:#753400;stroke:#fc7800}.box.planned{fill:none}.box.step{fill:#007bb9;stroke:none}.box.bar{fill:#a7a8ad;stroke:none}.box.field{stroke:#a7a8ad;stroke-width:1}.box.button{fill:#2b98dd;stroke:none}text{fill:#f2f4f7;font-weight:700}text.text{fill:#d3c4b4;font-weight:400}text.digit{fill:#ffffff}}</style>
+<rect class="page" x="-16" y="-16" width="768" height="1051" rx="12"/>
+<rect class="group" x="153" y="182" width="430" height="160.7" rx="14" stroke-dasharray="7 5"/>
+<rect class="group" x="153" y="468.7" width="430" height="160.7" rx="14" stroke-dasharray="7 5"/>
+<rect class="band" x="2" y="838.4" width="732" height="86.70000000000005" rx="14"/>
+<path class="starter" d="M368 56V62.1M368 85.9V92"/>
+<path class="starter" d="M368 146V152.1M368 175.9V182"/>
+<path class="starter" d="M368 342.7V348.8M368 372.6V378.7"/>
+<path class="starter" d="M368 432.7V438.8M368 462.6V468.7"/>
+<path class="starter" d="M368 629.4V635.5M368 659.3V665.4"/>
+<path class="starter" d="M368 719.4V725.5M368 749.3V755.4"/>
+<path class="starter" d="M228 29H192q-14 0 -14 14V105q0 14 14 14H218" stroke-dasharray="7 5"/>
+<path class="head starter" d="M227 119l-11 -6v12z"/>
+<path class="accent" d="M153 549.1H143q-14 0 -14 -14V276.4q0 -14 14 -14H143"/>
+<path class="head accent" d="M152 262.4l-11 -6v12z"/>
+<path class="starter" d="M508 782.4H593q14 0 14 -14V133q0 -14 -14 -14H518"/>
+<path class="head starter" d="M509 119l11 -6v12z"/>
+<path class="starter" d="M368 809.4V828.4"/>
+<path class="head starter" d="M368 837.4l-6 -11h12z"/>
+<path class="accent" d="M368 925.1V944.1"/>
+<path class="head accent" d="M368 953.1l-6 -11h12z"/>
+<rect class="box starter" x="228" y="2" width="280" height="54" rx="10"/>
+<rect class="box starter" x="228" y="92" width="280" height="54" rx="10"/>
+<rect class="box starter" x="165" y="214.7" width="197" height="54" rx="10"/>
+<rect class="box starter" x="374" y="214.7" width="197" height="54" rx="10"/>
+<rect class="box starter" x="165" y="276.7" width="197" height="54" rx="10"/>
+<rect class="box starter" x="374" y="276.7" width="197" height="54" rx="10"/>
+<rect class="box starter" x="228" y="378.7" width="280" height="54" rx="10"/>
+<rect class="box starter" x="165" y="501.4" width="197" height="54" rx="10"/>
+<rect class="box starter" x="374" y="501.4" width="197" height="54" rx="10"/>
+<rect class="box starter" x="165" y="563.4" width="197" height="54" rx="10"/>
+<rect class="box starter" x="374" y="563.4" width="197" height="54" rx="10"/>
+<rect class="box accent" x="228" y="665.4" width="280" height="54" rx="10"/>
+<rect class="box starter" x="228" y="755.4" width="280" height="54" rx="10"/>
+<rect class="box step" x="356.1" y="62.1" width="23.799999999999997" height="23.799999999999997" rx="11.899999999999999"/>
+<rect class="box step" x="356.1" y="152.1" width="23.799999999999997" height="23.799999999999997" rx="11.899999999999999"/>
+<rect class="box step" x="356.1" y="348.8" width="23.799999999999997" height="23.799999999999997" rx="11.899999999999999"/>
+<rect class="box step" x="356.1" y="438.8" width="23.799999999999997" height="23.799999999999997" rx="11.899999999999999"/>
+<rect class="box step" x="356.1" y="635.5" width="23.799999999999997" height="23.799999999999997" rx="11.899999999999999"/>
+<rect class="box step" x="356.1" y="725.5" width="23.799999999999997" height="23.799999999999997" rx="11.899999999999999"/>
+<rect class="box starter" x="14" y="871.1" width="132" height="42" rx="10"/>
+<rect class="box starter" x="158" y="871.1" width="132" height="42" rx="10"/>
+<rect class="box starter" x="302" y="871.1" width="132" height="42" rx="10"/>
+<rect class="box starter" x="446" y="871.1" width="132" height="42" rx="10"/>
+<rect class="box starter" x="590" y="871.1" width="132" height="42" rx="10"/>
+<rect class="box own" x="2" y="954.1" width="732" height="62" rx="10"/>
+<text class="title" transform="translate(368 26)" font-size="15.3" text-anchor="middle">Client</text>
+<text class="text" transform="translate(368 43.1)" font-size="12.6" text-anchor="middle">decides what gets built</text>
+<text class="title" transform="translate(368 116)" font-size="15.3" text-anchor="middle">Product owner</text>
+<text class="text" transform="translate(368 133.1)" font-size="12.6" text-anchor="middle">plans, hands out tasks, accepts</text>
+<text class="title" transform="translate(167 205.8)" font-size="15.3" text-anchor="start">Development with AI</text>
+<text class="title" transform="translate(263.5 238.7)" font-size="15.3" text-anchor="middle">Backend</text>
+<text class="text" transform="translate(263.5 255.8)" font-size="12.6" text-anchor="middle">data and processes</text>
+<text class="title" transform="translate(472.5 238.7)" font-size="15.3" text-anchor="middle">Frontend</text>
+<text class="text" transform="translate(472.5 255.8)" font-size="12.6" text-anchor="middle">pages and forms</text>
+<text class="title" transform="translate(263.5 300.7)" font-size="15.3" text-anchor="middle">Design</text>
+<text class="text" transform="translate(263.5 317.8)" font-size="12.6" text-anchor="middle">drafts</text>
+<text class="title" transform="translate(472.5 300.7)" font-size="15.3" text-anchor="middle">Documentation</text>
+<text class="text" transform="translate(472.5 317.8)" font-size="12.6" text-anchor="middle">guides</text>
+<text class="title" transform="translate(368 402.7)" font-size="15.3" text-anchor="middle">Change proposal</text>
+<text class="text" transform="translate(368 419.8)" font-size="12.6" text-anchor="middle">a pull request with evidence</text>
+<text class="title" transform="translate(167 492.5)" font-size="15.3" text-anchor="start">Checks</text>
+<text class="title" transform="translate(263.5 525.4)" font-size="15.3" text-anchor="middle">Review</text>
+<text class="text" transform="translate(263.5 542.5)" font-size="12.6" text-anchor="middle">never by the author</text>
+<text class="title" transform="translate(472.5 525.4)" font-size="15.3" text-anchor="middle">Tests</text>
+<text class="text" transform="translate(472.5 542.5)" font-size="12.6" text-anchor="middle">run automatically</text>
+<text class="title" transform="translate(263.5 587.4)" font-size="15.3" text-anchor="middle">Security</text>
+<text class="text" transform="translate(263.5 604.5)" font-size="12.6" text-anchor="middle">no passwords in the code</text>
+<text class="title" transform="translate(472.5 587.4)" font-size="15.3" text-anchor="middle">QA walk</text>
+<text class="text" transform="translate(472.5 604.5)" font-size="12.6" text-anchor="middle">in the browser, as a visitor</text>
+<text class="title" transform="translate(368 689.4)" font-size="15.3" text-anchor="middle">Merge rule</text>
+<text class="text" transform="translate(368 706.5)" font-size="12.6" text-anchor="middle">approved, and all tests green</text>
+<text class="title" transform="translate(368 779.4)" font-size="15.3" text-anchor="middle">Release</text>
+<text class="text" transform="translate(368 796.5)" font-size="12.6" text-anchor="middle">a new version every week</text>
+<text class="digit" transform="translate(368 79.4)" font-size="13.77" text-anchor="middle">1</text>
+<text class="digit" transform="translate(368 169.4)" font-size="13.77" text-anchor="middle">2</text>
+<text class="digit" transform="translate(368 366.1)" font-size="13.77" text-anchor="middle">3</text>
+<text class="digit" transform="translate(368 456.1)" font-size="13.77" text-anchor="middle">4</text>
+<text class="digit" transform="translate(368 652.8)" font-size="13.77" text-anchor="middle">5</text>
+<text class="digit" transform="translate(368 742.8)" font-size="13.77" text-anchor="middle">6</text>
+<text class="note" transform="translate(166 78.8)" font-size="13.01" text-anchor="end">approvals</text>
+<text class="note" transform="translate(117 410.5)" font-size="13.01" text-anchor="end">fix</text>
+<text class="note" transform="translate(619 410.5)" font-size="13.01" text-anchor="start">status</text>
+<text class="title" transform="translate(368 862.2)" font-size="15.3" text-anchor="middle">Website foundation</text>
+<text class="title" transform="translate(80 897.3)" font-size="13.46" text-anchor="middle">Public website</text>
+<text class="title" transform="translate(224 897.3)" font-size="13.46" text-anchor="middle">Admin area</text>
+<text class="title" transform="translate(368 897.3)" font-size="13.46" text-anchor="middle">API</text>
+<text class="title" transform="translate(512 897.3)" font-size="13.46" text-anchor="middle">Modules</text>
+<text class="title" transform="translate(656 897.3)" font-size="13.46" text-anchor="middle">Design system</text>
+<text class="title" transform="translate(368 982.1)" font-size="15.3" text-anchor="middle">Your project</text>
+<text class="text" transform="translate(368 999.2)" font-size="12.6" text-anchor="middle">your content, your look</text>
+</svg>

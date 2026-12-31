@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "einblicke-6",
+  "prompt": "a Central European shop owner, an attractive woman in her thirties with a short auburn bob and a linen apron, arranging flowers and ceramics in her small independent boutique, smiling at a customer unseen, warm shop interior with wooden shelves, welcoming and cheerful, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 3517031644,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Zu Besuch im Laden",
+      "en": "Visiting the shop",
+      "fr": "Visite à la boutique",
+      "es": "Visita a la tienda",
+      "it": "Visita in negozio",
+      "nl": "Op bezoek in de winkel",
+      "pl": "Wizyta w sklepie"
+    },
+    "alt": {
+      "de": "Eine Ladenbesitzerin arrangiert Blumen und Keramik auf Holzregalen.",
+      "en": "A shop owner arranges flowers and ceramics on wooden shelves.",
+      "fr": "Une commerçante dispose des fleurs et des céramiques sur des étagères en bois.",
+      "es": "La dueña de una tienda coloca flores y piezas de cerámica en estanterías de madera.",
+      "it": "La titolare di un negozio dispone fiori e ceramiche su scaffali di legno.",
+      "nl": "Een winkeleigenaresse schikt bloemen en keramiek op houten planken.",
+      "pl": "Właścicielka sklepu układa kwiaty i ceramikę na drewnianych półkach."
+    },
+    "caption": {
+      "de": "Fiktiver Kundenbesuch der Webagentur in einer Boutique.",
+      "en": "A fictional agency client visit to a boutique.",
+      "fr": "Une visite fictive de l’agence chez un client dans une boutique.",
+      "es": "Una visita ficticia de la agencia a un cliente en una boutique.",
+      "it": "Una visita immaginaria dell’agenzia a un cliente in una boutique.",
+      "nl": "Een fictief klantbezoek van het bureau aan een boetiek.",
+      "pl": "Fikcyjna wizyta agencji u klienta w butiku."
+    }
+  }
+}

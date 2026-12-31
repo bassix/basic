@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Eine Kontaktanfrage wurde Ihnen zugewiesen – {{ branding.siteName }}{% endblock %}
+{% block content %}Eine Kontaktanfrage von {{ fields.name }} wurde Ihnen zugewiesen.
+
+Betreff: {{ fields.subject is not empty ? fields.subject : "(kein Betreff)" }}
+
+Anfrage öffnen: {{ fields.link }}
+
+Diese Nachricht wurde automatisch versendet.
+{% endblock %}

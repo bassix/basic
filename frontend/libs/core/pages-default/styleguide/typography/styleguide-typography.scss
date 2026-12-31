@@ -1,0 +1,114 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .specimen {
+    @apply flex flex-col gap-4 text-body-1 text-on-surface;
+
+    h1 {
+      @apply text-headline-1;
+    }
+
+    h2 {
+      @apply text-headline-2;
+    }
+
+    h3 {
+      @apply text-headline-3;
+    }
+
+    h4 {
+      @apply text-headline-4;
+    }
+
+    h5 {
+      @apply text-headline-5;
+    }
+
+    h6 {
+      @apply text-headline-6;
+    }
+
+    .lead {
+      @apply text-headline-5;
+    }
+
+    small {
+      @apply text-body-2;
+    }
+
+    blockquote {
+      @apply border-l-4 border-outline pl-4 italic;
+
+      cite {
+        @apply text-body-2 not-italic text-on-surface-variant;
+      }
+    }
+
+    hr {
+      @apply border-outline-variant;
+    }
+
+    a {
+      @apply rounded-sm text-link underline underline-offset-4;
+
+      &:hover,
+      &.hover {
+        @apply bg-primary-container text-on-primary-container;
+      }
+
+      &:focus-visible,
+      &.focus {
+        @apply outline-2 outline-offset-2 outline-focus-ring;
+      }
+
+      &:active,
+      &.active {
+        @apply bg-primary-container text-on-primary-container decoration-2;
+      }
+
+      &:visited,
+      &.visited {
+        @apply text-on-surface-variant;
+      }
+    }
+
+    .links {
+      @apply flex flex-wrap gap-6;
+    }
+
+    code,
+    kbd {
+      @apply rounded-sm bg-surface-container px-1 text-body-2;
+    }
+
+    kbd {
+      @apply border border-outline font-mono;
+    }
+
+    mark {
+      @apply bg-tertiary-container text-on-tertiary-container;
+    }
+
+    abbr {
+      @apply underline decoration-dotted underline-offset-4;
+    }
+
+    ins {
+      @apply underline;
+    }
+
+    del {
+      @apply line-through;
+    }
+
+    .elements {
+      @apply grid grid-cols-4 gap-x-6 gap-y-2;
+
+      dd {
+        @apply col-span-3 m-0 flex flex-wrap gap-2;
+      }
+    }
+  }
+}

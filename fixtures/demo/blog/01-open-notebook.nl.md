@@ -1,0 +1,4 @@
+---
+{"title":"We openen ons werkplaatsboek","slug":"we-openen-ons-werkplaatsboek","excerpt":"Demo Studio opent een openbaar werkplaatsboek over het bouwen van een bruikbare website."}
+---
+Demo Studio opent een openbaar werkplaatsboek over het bouwen van een bruikbare website. We zijn een fictieve redactie; alle verhalen zijn demonstratiemateriaal. We beginnen met een paar begrijpelijke pagina’s: een duidelijke kennismaking, een toegankelijk contactformulier en een prettig leesbare blog. Een mooie startpagina helpt weinig als de volgende stap onduidelijk blijft. In dit boek leggen we keuzes uit, beschrijven we versies en delen we ervaringen met gewone apparaten. Korte berichten staan naast praktische handleidingen. De categorieën helpen lezers hun eigen route te kiezen. De beheerder kan alle voorbeelden vervangen door eigen verhalen of volledig verwijderen.

@@ -1,0 +1,68 @@
+<bx-dialog
+  [heading]="'admin.users.invite.title' | transloco"
+  [open]="open()"
+  (openChange)="$event || close()"
+  [locked]="busy()"
+>
+  <form
+    class="form"
+    novalidate
+    [attr.aria-busy]="busy() ? 'true' : null"
+    (submit)="onSubmit($event)"
+  >
+    <fieldset [bxBusyFields]="busy()">
+      <bx-form-field
+        [label]="'admin.users.field.email' | transloco"
+        [required]="true"
+        [error]="error(form.email())"
+      >
+        <bx-input type="email" autocomplete="off" [formField]="form.email" />
+      </bx-form-field>
+      <bx-form-field
+        [label]="'admin.users.field.displayName' | transloco"
+        [error]="error(form.displayName())"
+      >
+        <bx-input autocomplete="off" [formField]="form.displayName" />
+      </bx-form-field>
+      <bx-form-field
+        [label]="'admin.users.field.locale' | transloco"
+        [hint]="'admin.users.invite.localeHint' | transloco"
+        [error]="error(form.locale())"
+      >
+        <bx-select
+          [placeholder]="'admin.users.invite.siteDefault' | transloco"
+          [options]="languages"
+          [formField]="form.locale"
+        />
+      </bx-form-field>
+      <bx-admin-profile-choice
+        [error]="error(form.profiles(), true)"
+        [selected]="form.profiles().value()"
+        (selectedChange)="form.profiles().value.set($event); form.profiles().markAsDirty()"
+        (touch)="form.profiles().markAsTouched()"
+      />
+    </fieldset>
+    @if (failed()) {
+      <bx-alert tone="error" [heading]="'admin.users.failed' | transloco">{{
+        'admin.users.retryLater' | transloco
+      }}</bx-alert>
+    }
+    <div class="buttons">
+      @if (existing() && session.can('users.profiles')) {
+        <bx-alert tone="info"
+          >{{ 'admin.customers.accountExists' | transloco }}
+          <bx-button variant="secondary" (click)="assign()">{{
+            'admin.customers.assignStaff' | transloco
+          }}</bx-button>
+        </bx-alert>
+      }
+      <bx-button variant="secondary" [disabled]="busy()" (click)="close()">{{
+        'admin.users.cancel' | transloco
+      }}</bx-button>
+      <bx-button type="submit" icon="send" [loading]="busy()">{{
+        'admin.users.invite.submit' | transloco
+      }}</bx-button>
+    </div>
+    <bx-admin-save-recovery [failure]="saveFailure" />
+  </form>
+</bx-dialog>

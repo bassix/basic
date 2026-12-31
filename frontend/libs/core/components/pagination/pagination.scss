@@ -1,0 +1,161 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0 max-w-full;
+
+  ul {
+    @apply flex flex-wrap items-center gap-1;
+  }
+
+  a,
+  button,
+  .page-status,
+  .gap {
+    @apply inline-flex min-h-10 min-w-10 items-center justify-center gap-1 rounded-md px-3 text-label;
+  }
+
+  a,
+  button {
+    @apply text-primary;
+
+    &:hover {
+      @apply bg-surface-variant text-on-surface-variant;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    &[aria-current='page'] {
+      @apply bg-primary-container text-on-primary-container;
+    }
+
+    &[aria-disabled='true'],
+    &:disabled {
+      @apply cursor-not-allowed text-on-surface-variant opacity-50;
+
+      &:hover {
+        @apply bg-transparent;
+      }
+    }
+  }
+
+  .gap {
+    @apply text-on-surface-variant;
+  }
+
+  .footer {
+    @apply mt-6 flex min-w-0 max-w-full flex-wrap items-center gap-2;
+
+    nav {
+      @apply min-w-0 max-w-full shrink-0;
+    }
+
+    ul {
+      @apply flex-nowrap;
+    }
+
+    li {
+      @apply shrink-0;
+    }
+
+    a,
+    button,
+    .gap {
+      @apply px-2;
+    }
+  }
+
+  .page-size {
+    @apply inline-flex min-w-0 max-w-full shrink-0 items-center gap-2 text-label text-on-surface;
+
+    span {
+      @apply min-w-0 wrap-anywhere;
+    }
+  }
+
+  bx-select {
+    @apply w-20 shrink-0;
+  }
+
+  .range {
+    @apply min-h-10 min-w-0 max-w-full flex shrink-0 items-center wrap-anywhere text-body-2 text-on-surface-variant;
+  }
+
+  .compact-status {
+    @apply hidden;
+  }
+
+  .fallback {
+    @apply sr-only focus:not-sr-only;
+  }
+
+  .page-status,
+  .fallback {
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .stacked {
+    @apply flex-col items-start;
+  }
+
+  .compact {
+    ul {
+      @apply relative;
+    }
+
+    .numbered {
+      @apply pointer-events-none invisible absolute top-0 left-0;
+    }
+
+    .compact-status {
+      @apply block;
+    }
+
+    .step {
+      @apply min-w-0 max-w-full;
+
+      span {
+        @apply min-w-0 wrap-anywhere;
+      }
+    }
+
+    li:not(.numbered) {
+      @apply min-w-0 shrink;
+    }
+
+    .page-status {
+      @apply min-w-0 px-0 wrap-anywhere text-body-2 text-on-surface;
+    }
+  }
+
+  bx-icon {
+    @apply size-5;
+  }
+}
+
+// states for the style guide, the same look as the real ones: the first page link
+:host([data-variant='pill']) {
+  a,
+  button {
+    @apply min-h-11 min-w-11 rounded-full border border-outline;
+  }
+
+  .number {
+    @apply size-11 p-0;
+  }
+
+  .step {
+    @apply px-4;
+  }
+}
+
+:host([data-state='hover']) li:nth-child(2) a {
+  @apply bg-surface-variant text-on-surface-variant;
+}
+
+:host([data-state='focus']) li:nth-child(2) a {
+  @apply outline-2 outline-offset-2 outline-focus-ring;
+}

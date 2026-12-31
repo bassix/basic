@@ -1,0 +1,215 @@
+<section class="panel" aria-labelledby="placements-title">
+  <h2 id="placements-title" class="heading">{{ 'admin.pages.area.whereTitle' | transloco }}</h2>
+  @if (contentId() === null) {
+    <p class="note">{{ 'admin.pages.area.saveFirst' | transloco }}</p>
+  } @else if (item.isLoading() && !item.hasValue()) {
+    <bx-skeleton [lines]="2" />
+  } @else if (item.error()) {
+    <bx-alert tone="error">
+      <bx-button variant="secondary" (click)="item.reload()">{{
+        'admin.legal.retry' | transloco
+      }}</bx-button>
+    </bx-alert>
+  } @else if (item.hasValue()) {
+    @if (isPost()) {
+      <p class="note">{{ 'admin.pages.area.postListingHint' | transloco }}</p>
+      @if (choices(); as rows) {
+        @if (rows.length === 0 && places().length === 0) {
+          <bx-alert tone="error">{{ 'admin.pages.area.noListing' | transloco }}</bx-alert>
+        }
+        @if (rows.length > 1 && listingId()) {
+          <bx-form-field [label]="'admin.pages.area.blogListing' | transloco">
+            <bx-select
+              [options]="options()"
+              [value]="listingId() ?? ''"
+              [disabled]="busy()"
+              (valueChange)="selectListing($event)"
+            />
+          </bx-form-field>
+        }
+        @if (rows.length === 1 && !rows[0]?.published && rows[0]?.labels) {
+          <p class="note">{{ options()[0]?.label ?? '' }}</p>
+        }
+        @if (waiting()) {
+          <p class="hint" role="status">{{ 'admin.pages.area.waitListing' | transloco }}</p>
+        }
+        @if (listingId() && canShow()) {
+          <bx-button variant="secondary" [loading]="busy()" (click)="showInBlog()">{{
+            'admin.pages.area.showInBlog' | transloco
+          }}</bx-button>
+        }
+      }
+    }
+    <ul class="chips" [attr.aria-label]="'admin.pages.area.placements' | transloco">
+      @for (row of visiblePlaces(); track $index) {
+        <li class="chip">
+          <span class="chip-text" tabindex="0">
+            <span class="path">{{ row.path }}</span>
+            @if (row.url) {
+              <code class="url">{{ row.url }}</code>
+            }
+          </span>
+          @if (canPlace() && row.place.entryId) {
+            <button
+              type="button"
+              class="remove"
+              [attr.aria-label]="('admin.pages.area.removePlacement' | transloco) + ': ' + row.path"
+              [disabled]="busy()"
+              (click)="removing.set(row.place)"
+            >
+              ×
+            </button>
+          }
+        </li>
+      }
+      @for (listing of listings(); track listing.id) {
+        <li class="chip">
+          <span class="chip-text"
+            ><span class="path"
+              >{{ 'admin.pages.area.appearsIn' | transloco }}: {{ listing.name }}</span
+            ></span
+          >
+        </li>
+      }
+    </ul>
+    @if (sharedBy() > 1) {
+      <p class="hint">{{ 'admin.pages.sharedWarning' | transloco: { count: sharedBy() } }}</p>
+    }
+    @if (places().length === 0 && listings().length === 0) {
+      <p class="note">{{ 'admin.pages.area.unplaced' | transloco }}</p>
+    }
+    @if (unplaced() && !isPost()) {
+      <p class="hint" role="status">
+        {{ 'admin.pages.area.unplacedHint' | transloco }}
+      </p>
+    }
+    @if (canPlace() && !isPost()) {
+      <bx-button variant="secondary" [disabled]="busy()" (click)="open()">{{
+        'admin.pages.area.place' | transloco
+      }}</bx-button>
+    }
+    @if (notice()) {
+      <p class="note" role="status">{{ notice() | transloco }}</p>
+    }
+    @if (error() && !placing() && !removing()) {
+      <bx-alert tone="error">{{ error() | transloco: { path: errorPath() } }}</bx-alert>
+    }
+    @if (session.can('navigation.write') && (places().length > 0 || !isPost())) {
+      <a class="link" routerLink="/content/structure">{{
+        'admin.pages.area.openStructure' | transloco
+      }}</a>
+    }
+  }
+</section>
+<bx-dialog
+  [heading]="'admin.pages.area.placeTitle' | transloco"
+  [open]="placing()"
+  (openChange)="$event || close()"
+>
+  <bx-admin-save-recovery [failure]="saveFailure" />
+
+  <div class="form">
+    <bx-form-field
+      [label]="'admin.pages.area.root' | transloco"
+      [hint]="'admin.pages.area.rootHint' | transloco"
+    >
+      <bx-select
+        [value]="root()"
+        [options]="rootOptions()"
+        [disabled]="busy()"
+        (valueChange)="setRoot($event)"
+      />
+    </bx-form-field>
+    @if (target.isLoading()) {
+      <bx-skeleton [lines]="2" />
+    } @else {
+      <bx-form-field
+        [label]="'admin.pages.area.parent' | transloco"
+        [hint]="'admin.pages.area.parentHint' | transloco"
+      >
+        <bx-select
+          [value]="parent()"
+          [options]="parents()"
+          [disabled]="busy()"
+          (valueChange)="setParent($event)"
+        />
+      </bx-form-field>
+      <bx-form-field
+        [label]="'admin.pages.area.position' | transloco"
+        [hint]="'admin.pages.area.positionHint' | transloco"
+      >
+        <bx-select
+          [value]="before()"
+          [options]="positions()"
+          [disabled]="busy()"
+          (valueChange)="before.set($event)"
+        />
+      </bx-form-field>
+    }
+    <div class="address">
+      <span class="note">{{ 'admin.pages.area.addressPreview' | transloco }}</span>
+      <span class="note">{{ 'admin.pages.area.addressHint' | transloco }}</span>
+      <code>{{ previewUrl() || '–' }}</code>
+    </div>
+    @if (error()) {
+      <p role="alert" class="error">{{ error() | transloco: { path: errorPath() } }}</p>
+    }
+  </div>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" [disabled]="busy()" (click)="close()">{{
+      'admin.legal.confirm.cancel' | transloco
+    }}</bx-button>
+    <bx-button
+      [loading]="busy()"
+      [disabled]="target.isLoading() || !target.hasValue()"
+      (click)="place()"
+      >{{ 'admin.pages.area.placeConfirm' | transloco }}</bx-button
+    >
+  </ng-container>
+</bx-dialog>
+<bx-dialog
+  [heading]="'admin.pages.area.removeTitle' | transloco"
+  [open]="removing() !== null"
+  (openChange)="$event || removing.set(null)"
+>
+  <p>{{ 'admin.pages.area.removeHint' | transloco }}</p>
+  @if (error()) {
+    <p role="alert" class="error">{{ error() | transloco: { path: errorPath() } }}</p>
+  }
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" [disabled]="busy()" (click)="removing.set(null)">{{
+      'admin.legal.confirm.cancel' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" [loading]="busy()" (click)="remove()">{{
+      'admin.blog.confirm' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>
+<bx-dialog
+  [open]="confirmPaths()"
+  [heading]="'admin.pages.confirmUrl' | transloco"
+  (openChange)="$event || decide(false)"
+>
+  <p>{{ 'admin.pages.confirmUrlHint' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="decide(false)">{{
+      'admin.legal.confirm.cancel' | transloco
+    }}</bx-button>
+    <bx-button (click)="decide(true)">{{ 'admin.blog.confirm' | transloco }}</bx-button>
+  </ng-container>
+</bx-dialog>
+<bx-dialog
+  [open]="membershipAsk()"
+  [heading]="'admin.pages.confirmMembership' | transloco"
+  (openChange)="$event || decideMembership(false)"
+>
+  <p>{{ 'admin.pages.removeMembershipHint' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="decideMembership(false)">{{
+      'admin.legal.confirm.cancel' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="decideMembership(true)">{{
+      'admin.blog.confirm' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>

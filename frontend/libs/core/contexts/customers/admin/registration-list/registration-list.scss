@@ -1,0 +1,18 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-4;
+
+  .back {
+    @apply text-primary underline;
+  }
+
+  // An address and the end of a link are read to the last character.
+  .whole {
+    @apply block wrap-anywhere;
+  }
+
+  .intro {
+    @apply text-body-2 text-on-surface-variant;
+  }
+}

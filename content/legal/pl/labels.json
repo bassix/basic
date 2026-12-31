@@ -1,0 +1,18 @@
+{
+  "empty": "nie podano",
+  "legalForm": {
+    "sole_proprietor": "Jednoosobowa działalność gospodarcza",
+    "gbr": "Spółka cywilna (GbR)",
+    "partg": "Spółka partnerska (PartG)",
+    "ohg": "Spółka jawna (OHG)",
+    "kg": "Spółka komandytowa (KG)",
+    "gmbh": "GmbH",
+    "ug": "UG (ograniczona odpowiedzialność)",
+    "gmbh_co_kg": "GmbH & Co. KG",
+    "ag": "Spółka akcyjna (AG)",
+    "se": "Spółka europejska (SE)",
+    "eg": "Spółdzielnia zarejestrowana (eG)",
+    "ev": "Stowarzyszenie zarejestrowane (e. V.)",
+    "other": "Inna"
+  }
+}

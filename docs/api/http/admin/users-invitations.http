@@ -1,0 +1,93 @@
+# POST /api/admin/users/invitations: invites a staff member; the mail arrives in the mail sink. Keeps the account for the next files.
+# Needs a signed-in session: run auth/login.http first, the HTTP client keeps the cookie.
+
+### [write] Invite
+POST {{base}}/api/admin/users/invitations
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "email": "qa-http-{{$timestamp}}@example.org",
+  "displayName": "QA Collection",
+  "locale": "en",
+  "profiles": ["ROLE_CONTACT"]
+}
+
+> {%
+    client.test("[write] the account is pending", () => {
+        try {
+            client.assert(response.status === 201 && response.body.status === "pending", String(JSON.stringify(response.body)));
+            client.log("HTTP-CHECK PASS [write] the account is pending");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the account is pending");
+            throw error;
+        }
+    });
+    client.global.set("invited_id", response.body.id);
+    client.global.set("invited_email", response.body.email);
+    client.global.set("invited_password", "QA-http-" + Date.now() + "-xY7");
+%}
+
+### [write] Read persisted account state
+GET {{base}}/api/admin/users
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("invited_id"));
+    client.test("[write] GET proves the new pending account persisted", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined && member.status === "pending" && member.email === client.global.get("invited_email"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the new pending account persisted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the new pending account persisted");
+            throw error;
+        }
+    });
+%}
+
+### [negative] The same address again
+POST {{base}}/api/admin/users/invitations
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "email": "{{invited_email}}",
+  "profiles": ["ROLE_CONTACT"]
+}
+
+> {%
+    client.test("[negative] an address in use is 409", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an address in use is 409");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an address in use is 409");
+            throw error;
+        }
+    });
+%}
+
+### [negative] An address the mailer refuses
+POST {{base}}/api/admin/users/invitations
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "email": "person@.example.org",
+  "profiles": ["ROLE_CONTACT"]
+}
+
+> {%
+    client.test("[negative] a malformed address is 422", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "validation", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] a malformed address is 422");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] a malformed address is 422");
+            throw error;
+        }
+    });
+%}

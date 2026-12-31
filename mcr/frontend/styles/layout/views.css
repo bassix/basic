@@ -1,0 +1,15 @@
+/* layout/views.css: views and stacked pages separate their panels with one gap (issue #46). */
+
+.view,
+.page-stack {
+  display: grid;
+  gap: var(--space-panel);
+  min-width: 0;
+}
+
+/* `main` raises the specificity above component margins (.classification, .metric-grid, .wide-panel), which load later. */
+main .view > *,
+main .agent-workspace .page-stack > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}

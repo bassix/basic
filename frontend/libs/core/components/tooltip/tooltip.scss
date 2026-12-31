@@ -1,0 +1,23 @@
+@reference "#basic.css";
+
+:host {
+  @apply relative inline-flex;
+
+  // the padding below the text bridges the gap to the control, so the pointer can reach the bubble
+  .bubble {
+    @apply absolute bottom-full left-0 z-dropdown hidden pb-2;
+
+    &[data-open] {
+      @apply block;
+    }
+  }
+
+  .text {
+    @apply block w-max max-w-64 rounded-md bg-inverse-surface px-3 py-2 text-body-2 text-inverse-on-surface;
+  }
+}
+
+// state for the style guide: the bubble shown, the same look as the real one
+:host([data-state='shown']) .bubble {
+  @apply block;
+}

@@ -1,0 +1,11 @@
+{#- Text body of the operator notification (R-31-03): every field complete, unescaped plaintext. -#}
+{{ labels.intro }}
+
+{{ labels.name }}: {{ fields.name }}
+{{ labels.email }}: {{ fields.email }}
+{{ labels.subject }}: {{ fields.subject is same as('') ? labels.noSubject : fields.subject }}{% for key, value in fields|filter((v, k) => k starts with 'extra:') %}{{ "\n" }}{{ fields['extra-label:' ~ key|slice(6)] }}: {{ value }}{% endfor %}{% if fields.attachments is defined %}{{ "\n" }}{{ labels.attachments }}: {{ fields.attachments }}{% for key, value in fields|filter((v, k) => k starts with 'attachment:') %}{{ "\n" }}- {{ value }}{% endfor %}{% endif %}
+
+{{ labels.message }}:
+{{ fields.message }}
+
+{{ labels.reply }}

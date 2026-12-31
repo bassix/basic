@@ -1,0 +1,207 @@
+@reference "#basic.css";
+
+// The admin frame in the dense admin scale: a drawer below lg, a rail of 64 px at lg, the full sidebar of 256 px
+// from xl (both from the admin layout tokens) (which the toggle collapses to the rail). The header row and the content share one column beside it
+// in the page gutter; the page mode sets the width of the content in it (reading, form, workspace). No other admin
+// component sets a page width or gutter. The root size grows from 3xl like the website's (one rule, tokens.css), so the frame scales with it.
+:host {
+  @apply block;
+
+  @media print {
+    .layout:has([data-print-content]) {
+      @apply block bg-surface;
+
+      .sidebar,
+      .header {
+        @apply hidden;
+      }
+    }
+  }
+
+  .layout {
+    @apply flex min-h-screen bg-admin-canvas text-dense text-on-surface pb-(--bx-dock-inset);
+
+    // A floating panel (the media upload dock) sets its height in --bx-dock-inset, so nothing hides behind it.
+  }
+
+  // above the sticky header, so the label of a rail entry is not drawn below it
+  .sidebar {
+    @apply sticky top-0 z-dropdown hidden h-screen w-admin-rail shrink-0 flex-col border-r border-admin-line bg-admin-chrome;
+  }
+
+  .brand {
+    @apply hidden h-admin-app-bar shrink-0 items-center px-5;
+  }
+
+  // the rail shows the mark alone (below xl or collapsed); the full logo shows at the full width
+  .brand-rail {
+    @apply flex h-admin-app-bar shrink-0 items-center justify-center;
+  }
+
+  bx-icon {
+    @apply size-5 shrink-0;
+  }
+
+  .sidebar-toggle,
+  .menu {
+    @apply size-10 shrink-0 cursor-pointer items-center justify-center rounded-md text-on-surface-variant;
+
+    &:hover {
+      @apply bg-surface-variant text-on-surface;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .sidebar-toggle {
+    @apply m-3 hidden min-h-admin-control min-w-admin-control shrink-0 self-end;
+  }
+
+  // an example inside another page: as high as its content, nothing sticks to the viewport
+  .layout[data-embedded] {
+    @apply min-h-0 rounded-md border border-outline-variant;
+
+    .sidebar,
+    .header {
+      @apply static;
+    }
+
+    .sidebar {
+      @apply h-auto;
+    }
+  }
+
+  .page {
+    @apply flex min-w-0 flex-1 flex-col;
+  }
+
+  .main {
+    @apply flex-1 px-admin-gutter py-4;
+
+    // On a phone the bulk bar of a list stands at the lower edge (issue 2614). Its room is always there, so nothing is
+    // ever behind it and the end of the page does not move when a selection starts or ends. Only a bar with more lines,
+    // as with large text, needs more.
+    &:has([data-bulk]) {
+      --bx-list-room: max(--spacing(20), var(--bx-list-bar-height, --spacing(0)));
+
+      @apply max-sm:pb-(--bx-list-room);
+    }
+  }
+
+  // One column for every page (issue 560): the header row and the content share it, as wide as the room up to the
+  // workspace width of the tokens and centred, so the gap between the navigation and the content stays within the
+  // inset of the tokens; the heading, the breadcrumb and the task actions start on its left edge on every page. The
+  // mode sets the content width on that edge: workspace (lists, dashboard) the column, form at most two columns of
+  // fields, reading the full column.
+  .header-row,
+  .column {
+    @apply mx-auto w-full max-w-admin-column;
+  }
+
+  .content {
+    @apply block w-full;
+  }
+
+  .page[data-mode='form'] .content {
+    @apply max-w-admin-form;
+  }
+}
+
+// Standalone frames retain their viewport breakpoints; specimens use their available host width.
+:host.embedded {
+  @apply @container/admin-layout;
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  :host:not(.embedded) {
+    .sidebar {
+      @apply flex;
+    }
+  }
+}
+
+@container admin-layout (width >= theme(--breakpoint-lg)) {
+  :host.embedded {
+    .sidebar {
+      @apply flex;
+    }
+  }
+}
+
+@media (width >= theme(--breakpoint-xl)) {
+  :host:not(.embedded) {
+    .sidebar {
+      @apply w-admin-sidebar;
+    }
+
+    .brand {
+      @apply flex;
+    }
+
+    .brand-rail {
+      @apply hidden;
+    }
+
+    .sidebar-toggle {
+      @apply inline-flex;
+    }
+
+    .layout[data-collapsed] {
+      .sidebar {
+        @apply w-admin-rail;
+      }
+
+      .brand {
+        @apply hidden;
+      }
+
+      .brand-rail {
+        @apply flex;
+      }
+
+      .sidebar-toggle {
+        @apply self-center;
+      }
+    }
+  }
+}
+
+@container admin-layout (width >= theme(--breakpoint-xl)) {
+  :host.embedded {
+    .sidebar {
+      @apply w-admin-sidebar;
+    }
+
+    .brand {
+      @apply flex;
+    }
+
+    .brand-rail {
+      @apply hidden;
+    }
+
+    .sidebar-toggle {
+      @apply inline-flex;
+    }
+
+    .layout[data-collapsed] {
+      .sidebar {
+        @apply w-admin-rail;
+      }
+
+      .brand {
+        @apply hidden;
+      }
+
+      .brand-rail {
+        @apply flex;
+      }
+
+      .sidebar-toggle {
+        @apply self-center;
+      }
+    }
+  }
+}

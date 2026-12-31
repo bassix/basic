@@ -1,0 +1,21 @@
+# POST /api/invitations/check: read-only, tells whether an invitation link can still be used (204) or not (410).
+# Run invitations-accept.http first; it sets link_token (the link is used by then, so 410 is the expected answer here).
+
+### [replay] Check the link
+POST {{base}}/api/invitations/check
+Content-Type: application/json
+Origin: {{base}}
+
+{ "token": "{{link_token}}" }
+
+> {%
+    client.test("[replay] the consumed invitation is 410 link_invalid", () => {
+        try {
+            client.assert(response.status === 410 && response.body.type === "about:blank" && response.body.code === "link_invalid", String(response.status));
+            client.log("HTTP-CHECK PASS [replay] the consumed invitation is 410 link_invalid");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [replay] the consumed invitation is 410 link_invalid");
+            throw error;
+        }
+    });
+%}

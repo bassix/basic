@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "einblicke-5",
+  "prompt": "a Central European photographer, a man in his thirties with tousled brown hair and a casual denim jacket, adjusting a camera on a tripod in a bright photo studio with softbox lights, smiling, laid back atmosphere, plain backdrop, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 2916692248,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Zu Besuch im Fotostudio",
+      "en": "Visiting the photo studio",
+      "fr": "Visite au studio photo",
+      "es": "Visita al estudio fotográfico",
+      "it": "Visita allo studio fotografico",
+      "nl": "Op bezoek in de fotostudio",
+      "pl": "Wizyta w studiu fotograficznym"
+    },
+    "alt": {
+      "de": "Ein Fotograf richtet eine Kamera auf einem Stativ zwischen Studioleuchten aus.",
+      "en": "A photographer adjusts a camera on a tripod between studio lights.",
+      "fr": "Un photographe règle un appareil sur un trépied entre des éclairages de studio.",
+      "es": "Un fotógrafo ajusta una cámara sobre un trípode entre los focos del estudio.",
+      "it": "Un fotografo regola una macchina fotografica su un treppiede tra le luci dello studio.",
+      "nl": "Een fotograaf stelt een camera op een statief af tussen studiolampen.",
+      "pl": "Fotograf ustawia aparat na statywie między lampami studyjnymi."
+    },
+    "caption": {
+      "de": "Fiktiver Kundenbesuch der Webagentur in einem Fotostudio.",
+      "en": "A fictional agency client visit to a photo studio.",
+      "fr": "Une visite fictive de l’agence chez un client dans un studio photo.",
+      "es": "Una visita ficticia de la agencia a un cliente en un estudio fotográfico.",
+      "it": "Una visita immaginaria dell’agenzia a un cliente in uno studio fotografico.",
+      "nl": "Een fictief klantbezoek van het bureau aan een fotostudio.",
+      "pl": "Fikcyjna wizyta agencji u klienta w studiu fotograficznym."
+    }
+  }
+}

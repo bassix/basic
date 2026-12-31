@@ -1,0 +1,308 @@
+# Public topic reads of the synthetic fixture created by admin/blog.http.
+# Run after auth/login.http and admin/blog.http, before admin/blog-cleanup.http in the same client.
+
+# Attach a topic to this run's synthetic published fixture; cleanup deletes the fixture.
+### [write] Read the synthetic post for its topic assignment
+GET {{base}}/api/admin/blog/posts/{{blog_post_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read the synthetic post for its topic assignment", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            const post = response.body;
+            client.global.set("topic_fixture_body", JSON.stringify({
+                version: post.version, kind: post.kind, status: post.status, publishedAt: post.publishedAt,
+                visibleFrom: post.visibleFrom, visibleUntil: post.visibleUntil, categoryIds: post.categoryIds,
+                teaserMediaId: post.teaserMediaId, translations: post.translations,
+                tagIds: [client.global.get("blog_taxonomy_target_id")]
+            }));
+            client.log("HTTP-CHECK PASS [write] Read the synthetic post for its topic assignment");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read the synthetic post for its topic assignment");
+            throw error;
+        }
+    });
+%}
+
+### [write] Assign a topic only to the synthetic post
+PUT {{base}}/api/admin/blog/posts/{{blog_post_id}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{{topic_fixture_body}}
+
+> {%
+    client.test("[write] Assign a topic only to the synthetic post", () => {
+        try {
+            client.assert(response.status === 200 && response.body.tagIds.includes(client.global.get("blog_taxonomy_target_id")), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Assign a topic only to the synthetic post");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Assign a topic only to the synthetic post");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The public blog detail renders the fixture
+GET {{base}}/api/blog/posts/en/{{blog_post_slug}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] The public blog detail renders the fixture", () => {
+        try {
+            client.assert(response.status === 200 && response.body.id === client.global.get("blog_post_id") && response.body.title === "QA HTTP post revised" && response.body.bodyHtml.includes("Synthetic HTTP collection revised body.") && response.body.bodyMarkdown === undefined && response.body.status === undefined, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The public blog detail renders the fixture");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The public blog detail renders the fixture");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The public blog page contains only the fixture
+GET {{base}}/api/blog/posts?locale=en&category={{blog_category_slug}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] The public blog page contains only the fixture", () => {
+        try {
+            client.assert(response.status === 200 && response.body.total === 1 && response.body.items.length === 1 && response.body.items[0].id === client.global.get("blog_post_id"), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The public blog page contains only the fixture");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The public blog page contains only the fixture");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The public blog category counts the fixture
+GET {{base}}/api/blog/categories?locale=en
+Accept: application/json
+
+> {%
+    client.test("[smoke] The public blog category counts the fixture", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.id === client.global.get("blog_category_id") && item.name === "QA HTTP category revised" && item.count === 1), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The public blog category counts the fixture");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The public blog category counts the fixture");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The blog taxonomy exposes the synthetic category
+GET {{base}}/api/blog/terms/category?locale=en
+Accept: application/json
+
+> {%
+    client.test("[smoke] The blog taxonomy exposes the synthetic category", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.id === client.global.get("blog_category_id") && item.slug === client.global.get("blog_category_slug")), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The blog taxonomy exposes the synthetic category");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The blog taxonomy exposes the synthetic category");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The blog sitemap includes the published fixture
+GET {{base}}/api/blog/sitemap
+Accept: application/json
+
+> {%
+    client.test("[smoke] The blog sitemap includes the published fixture", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.locale === "en" && item.path === "/en/" + client.global.get("pages_fixture_path")), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The blog sitemap includes the published fixture");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The blog sitemap includes the published fixture");
+            throw error;
+        }
+    });
+%}
+
+
+### [smoke] The public category resolves its canonical path
+GET {{base}}/api/blog/categories/en/{{blog_category_slug}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] The public category resolves its canonical path", () => {
+        try {
+            client.assert(response.status === 200 && response.body.id === client.global.get("blog_category_id") && response.body.href === "/en/blog/category/" + client.global.get("blog_category_slug"), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The public category resolves its canonical path");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The public category resolves its canonical path");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The public tags list contains the fixture destination
+GET {{base}}/api/blog/tags
+Accept: application/json
+
+> {%
+    client.test("[smoke] The public tags list contains the fixture destination", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.id === client.global.get("blog_taxonomy_target_id") && item.count === 1), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The public tags list contains the fixture destination");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The public tags list contains the fixture destination");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The public tag path resolves the fixture destination
+GET {{base}}/api/blog/tags/en/{{blog_category_slug}}-tag-target
+Accept: application/json
+
+> {%
+    client.test("[smoke] The public tag path resolves the fixture destination", () => {
+        try {
+            client.assert(response.status === 200 && response.body.id === client.global.get("blog_taxonomy_target_id") && response.body.href === "/en/" + client.global.get("pages_listing_slug") + "/tag/" + client.global.get("blog_category_slug") + "-tag-target" && response.body.count === 1 && response.body.path === client.global.get("blog_category_slug") + "-tag-target" && (response.body.redirectPath ?? null) === null, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The public tag path resolves the fixture destination");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The public tag path resolves the fixture destination");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The Atom data projection includes the visible fixture
+GET {{base}}/api/blog/feed/en?category={{pages_listing_slug}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] The Atom data projection includes the visible fixture", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.some(item => item.url.endsWith("/en/" + client.global.get("pages_fixture_path")) && item.id.startsWith("urn:uuid:")) && /^https?:\/\//.test(response.body.href), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The Atom data projection includes the visible fixture");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The Atom data projection includes the visible fixture");
+            throw error;
+        }
+    });
+%}
+
+### [negative] An unknown public taxonomy path is a real 404
+GET {{base}}/api/blog/categories/en/qa-http-nonexistent-path
+Accept: application/json
+
+> {%
+    client.test("[negative] An unknown public taxonomy path is a real 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] An unknown public taxonomy path is a real 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] An unknown public taxonomy path is a real 404");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The listing supplies local topic counts
+GET {{base}}/api/pages/en/{{pages_listing_slug}}
+Accept: application/json
+
+> {%
+    client.test("[smoke] The listing supplies local topic counts", () => {
+        try {
+            client.assert(response.status === 200 && response.body.tags.some(tag => tag.id === client.global.get("blog_taxonomy_target_id") && tag.count === 1 && tag.href === "/en/" + client.global.get("pages_listing_slug") + "/tag/" + client.global.get("blog_category_slug") + "-tag-target"), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The listing supplies local topic counts");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The listing supplies local topic counts");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The topic view filters the listing and stays noindex
+GET {{base}}/api/pages/en/{{pages_listing_slug}}/tag/{{blog_category_slug}}-tag-target?page=1
+Accept: application/json
+
+> {%
+    client.test("[smoke] The topic view filters the listing and stays noindex", () => {
+        try {
+            client.assert(response.status === 200 && response.body.total === 1 && response.body.tag.id === client.global.get("blog_taxonomy_target_id") && response.body.seo.indexable === false && response.body.seo.canonicalPath === null, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The topic view filters the listing and stays noindex");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The topic view filters the listing and stays noindex");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The old topic slug redirects within its listing
+# The slug the merged source tag had when it was merged (admin/blog.http renames it to "-tag-renamed" first).
+GET {{base}}/api/pages/en/{{pages_listing_slug}}/tag/{{blog_category_slug}}-tag-renamed
+Accept: application/json
+
+> {%
+    client.test("[smoke] The old topic slug redirects within its listing", () => {
+        try {
+            client.assert(response.status === 200 && response.body.redirectTo === "/en/" + client.global.get("pages_listing_slug") + "/tag/" + client.global.get("blog_category_slug") + "-tag-target", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The old topic slug redirects within its listing");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The old topic slug redirects within its listing");
+            throw error;
+        }
+    });
+%}
+
+### [write] Rename only the synthetic topic destination
+PUT {{base}}/api/admin/blog/tags/{{blog_taxonomy_target_id}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"translations":[{"locale":"en","name":"QA taxonomy latest","slug":"{{blog_category_slug}}-tag-latest"}]}
+
+> {%
+    client.test("[write] Rename only the synthetic topic destination", () => {
+        try {
+            client.assert(response.status === 200 && response.body.translations[0].slug === client.global.get("blog_category_slug") + "-tag-latest", String(response.status));
+            client.log("HTTP-CHECK PASS [write] Rename only the synthetic topic destination");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Rename only the synthetic topic destination");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The renamed topic redirects to its current address
+GET {{base}}/api/pages/en/{{pages_listing_slug}}/tag/{{blog_category_slug}}-tag-target
+Accept: application/json
+
+> {%
+    client.test("[smoke] The renamed topic redirects to its current address", () => {
+        try {
+            client.assert(response.status === 200 && response.body.redirectTo === "/en/" + client.global.get("pages_listing_slug") + "/tag/" + client.global.get("blog_category_slug") + "-tag-latest", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The renamed topic redirects to its current address");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The renamed topic redirects to its current address");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The renamed topic keeps only its current public path
+GET {{base}}/api/blog/tags/en/{{blog_category_slug}}-tag-latest
+Accept: application/json
+
+> {%
+    client.test("[smoke] The renamed topic keeps only its current public path", () => {
+        try {
+            client.assert(response.status === 200 && response.body.id === client.global.get("blog_taxonomy_target_id") && response.body.path === client.global.get("blog_category_slug") + "-tag-latest" && response.body.href === "/en/" + client.global.get("pages_listing_slug") + "/tag/" + client.global.get("blog_category_slug") + "-tag-latest" && (response.body.redirectPath ?? null) === null, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The renamed topic keeps only its current public path");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The renamed topic keeps only its current public path");
+            throw error;
+        }
+    });
+%}

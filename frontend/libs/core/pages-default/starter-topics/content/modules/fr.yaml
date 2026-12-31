@@ -1,0 +1,57 @@
+title: Modules
+description: 'Les fonctions actives sur ce site, ce qu’elles apportent et la façon de les activer.'
+sections:
+  - heading: Les modules de ce site
+    moduleList: true
+    paragraphs:
+      - 'La liste montre ce qui fonctionne actuellement sur ce site. Un nom marqué « Activé » indique une fonction en service. Si les visiteurs l’utilisent sur une page, un lien vous y mène. Avec « Désactivé », un administrateur peut l’activer. « Indisponible » signifie qu’il manque encore une condition. La liste précise laquelle.'
+      - 'Cinq éléments fonctionnent toujours. Le site web, l’administration, les pages, les médias et l’e-mail portent tous les autres.'
+  - heading: Six modules au choix
+    paragraphs:
+      - 'Dans le starter, le blog, le contact, la newsletter et les statistiques sont activés dès le départ. Vous activez la liste des clients quand vous en avez besoin. Les comptes qui permettront aux clients de se connecter sont encore en cours de développement. Pour les commentaires, votre équipe de développement doit d’abord rendre le module disponible.'
+    items:
+      - 'Blog pour des articles avec catégories, étiquettes et images'
+      - 'Commentaires sous les articles, visibles après votre accord'
+      - 'Contact avec formulaire, demandes, réponses et notes internes'
+      - 'Newsletter avec inscription confirmée, listes et campagnes'
+      - 'Clients dans une même liste, particuliers et entreprises'
+      - 'Statistiques de visite, sans cookies et sans reconnaître les personnes'
+  - heading: Ce qu’apporte un module
+    paragraphs:
+      - 'Un module contient tout ce dont sa fonction a besoin. La newsletter apporte un formulaire d’inscription à vos lecteurs, ainsi que des listes et des campagnes à votre équipe. Elle envoie ses messages en arrière-plan et ajoute une section à la politique de confidentialité.'
+      - 'Les droits en font partie. La rédaction prépare une campagne, regarde l’aperçu et s’envoie un test. L’envoi à tous les lecteurs revient à un administrateur.'
+    picture:
+      alt: 'En haut se trouve le module Newsletter avec un seul interrupteur. Trois groupes sont placés en dessous. Vos lecteurs ont un formulaire d’inscription, une confirmation et un moyen de se désabonner. Votre équipe a la gestion, les droits et les paramètres. En arrière-plan se trouvent l’envoi, la confidentialité, l’export et l’effacement des données. Quand le module est désactivé, le formulaire et l’envoi s’arrêtent. Les données restent et le désabonnement fonctionne encore.'
+      caption: 'La newsletter comme exemple. Un administrateur l’active ou la désactive en entier.'
+      labels:
+        newsletter: [Module Newsletter, un interrupteur pour l’ensemble]
+        readers: Pour vos lecteurs
+        form: [Formulaire, page d’accueil ou de contact]
+        mails: [Confirmation, seul le clic dans l’e-mail compte]
+        leave: [Désabonnement, par un lien dans chaque envoi]
+        team: Pour votre équipe
+        manage: [Gestion, 'abonnés, listes, campagnes']
+        rights: [Droits, rédaction et envoi séparés]
+        settings: [Paramètres, envoi et formulaire]
+        background: En arrière-plan
+        sending: [Envoi, à l’heure prévue]
+        privacy: [Confidentialité, une section dans la politique]
+        erase: [Export et effacement, pour chaque personne]
+        off:
+          [
+            Désactivé,
+            'Le formulaire et l’envoi s’arrêtent. Les données restent, et le désabonnement fonctionne encore.',
+          ]
+  - heading: Activer un module
+    paragraphs:
+      - 'Les administrateurs ouvrent la page Modules dans l’administration. Chaque module inclus dans votre installation y a une carte avec son état et ses conditions. Les modules facultatifs ont aussi un interrupteur. Avant tout changement, vous lisez ce qui s’ajoute sur le site et dans l’administration, puis vous confirmez.'
+      - 'Certains modules s’appuient sur d’autres. Les commentaires ont besoin du blog. Le contact et la newsletter ont besoin de l’e-mail pour que les messages partent. S’il manque quelque chose, la carte le nomme.'
+  - heading: Quand vous désactivez un module
+    paragraphs:
+      - 'La fonction disparaît du site, et un lien enregistré ne l’ouvre plus. Si vous réactivez le module plus tard, vous retrouvez vos paramètres et vos contenus. Le nettoyage régulier continue entre-temps, et d’anciennes statistiques journalières peuvent donc avoir été supprimées.'
+      - 'Certaines actions restent possibles, et c’est voulu. Les lecteurs peuvent se désabonner même quand la newsletter est désactivée. Les administrateurs peuvent toujours consulter et effacer les données personnelles enregistrées.'
+      - 'Relisez ensuite vos propres textes. Une page qui invite à s’abonner déroute les lecteurs si le formulaire a disparu. Cela vaut pour chaque langue de votre site.'
+  - heading: Créer votre propre module
+    paragraphs:
+      - 'S’il vous manque une fonction, votre équipe peut écrire son propre module. Il apparaît alors sur la même page que les autres, avec le même interrupteur. Il déclare lui-même son menu, ses droits et ses paramètres. Le guide des développeurs construit pas à pas un module pour des cours.'
+      - 'Votre module se trouve dans la partie du projet qui vous appartient. Une nouvelle version du starter n’y touche pas.'

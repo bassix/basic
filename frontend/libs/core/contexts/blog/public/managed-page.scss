@@ -1,0 +1,69 @@
+@reference "#basic.css";
+
+:host {
+  // the page passes the full width of the page frame on: the head glow reaches both edges, the columns centre themselves
+  @apply block min-w-0 frame-full;
+
+  figcaption {
+    @apply wrap-anywhere px-4 py-2 text-body-2 text-on-surface-variant;
+  }
+
+  .column {
+    @apply frame-page-column;
+  }
+
+  .wide {
+    @apply frame-page-wide;
+  }
+
+  // the text on the content edge (project option bodyAlign: content): the column starts at the wide column
+  .column.edge {
+    @apply frame-page-wide;
+
+    > * {
+      @apply max-w-page-column;
+    }
+  }
+
+  // the head is followed by the text, then the subpage cards and the call to action, each with room above
+  .body,
+  .listing {
+    @apply mt-8 md:mt-12;
+  }
+
+  .cta,
+  .comments:has(bx-comments.visible),
+  .newsletter:has(.available) {
+    @apply mt-12 block md:mt-20;
+  }
+
+  .cta {
+    @apply pb-12 md:pb-16;
+  }
+
+  section.wide {
+    @apply mt-12 flex flex-col gap-6 md:mt-20;
+  }
+
+  // the cards of a Group sit in a section inside the listing: the heading shares the left edge of the cards
+  .listing > section {
+    @apply flex flex-col gap-6;
+  }
+
+  section.wide > h2,
+  .listing > section > h2 {
+    @apply text-headline-3-m text-heading md:text-headline-3;
+  }
+
+  .cards {
+    @apply grid min-w-0 grid-cols-1 gap-6 p-0 list-none sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .listing {
+    @apply flex flex-col gap-6;
+
+    &:last-child {
+      @apply pb-12 md:pb-16;
+    }
+  }
+}

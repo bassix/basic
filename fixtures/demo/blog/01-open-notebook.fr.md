@@ -1,0 +1,4 @@
+---
+{"title":"Nous ouvrons notre carnet d’atelier","slug":"nous-ouvrons-notre-carnet-datelier","excerpt":"Demo Studio ouvre un carnet public consacré à la création d’un site utile."}
+---
+Demo Studio ouvre un carnet public consacré à la création d’un site utile. Notre équipe éditoriale est fictive et tous les récits servent de démonstration. Nous commençons par quelques pages compréhensibles : une présentation claire, un formulaire de contact accessible et un blog agréable à lire. Une belle page d’accueil aide peu si la suite du parcours reste obscure. Ce carnet expliquera nos choix, présentera les nouveautés et racontera nos essais sur des appareils ordinaires. Les annonces courtes côtoieront les guides pratiques. Les catégories permettront de choisir son chemin. L’exploitant pourra remplacer ces exemples par ses propres récits ou les supprimer entièrement.

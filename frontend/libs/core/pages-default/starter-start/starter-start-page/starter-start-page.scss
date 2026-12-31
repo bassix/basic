@@ -1,0 +1,134 @@
+@reference "#basic.css";
+
+:host {
+  @apply frame-full frame-subgrid;
+
+  > * {
+    @apply frame-content;
+  }
+
+  > .banner {
+    @apply mt-6 frame-full;
+  }
+
+  .intro,
+  .how,
+  .closing {
+    @apply flex flex-col items-start gap-4 py-section-mobile md:py-section-md lg:py-section;
+  }
+
+  // below md the heading and the lead keep the height of their longest wrap (three and five lines), so a font that
+  // arrives late does not move the sections below it (CLS)
+  .title {
+    @apply min-h-36 text-display-1-m wrap-anywhere text-heading md:min-h-0 md:text-display-1;
+  }
+
+  .heading {
+    @apply text-headline-2 font-heading text-heading;
+  }
+
+  .lead {
+    @apply text-body-1 text-on-surface-variant;
+  }
+
+  .intro .lead {
+    @apply min-h-32 md:min-h-0;
+  }
+
+  .actions {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  // a long word in the label breaks before the button grows past a narrow page (issue 2692)
+  .action {
+    @apply inline-flex min-h-button-md items-center justify-center text-center wrap-anywhere hyphens-auto rounded-md border border-transparent bg-primary px-button-md-x text-label text-on-primary no-underline hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+
+  .secondary {
+    @apply border-outline bg-transparent text-primary;
+  }
+
+  .more {
+    @apply flex flex-col items-start gap-3;
+  }
+
+  .more a {
+    @apply rounded-sm text-link underline decoration-1 underline-offset-4;
+
+    &:hover {
+      @apply decoration-2;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .copy {
+    @apply flex flex-col gap-4;
+
+    ul {
+      @apply flex list-none flex-col gap-3 p-0;
+    }
+
+    li {
+      @apply flex flex-wrap items-center gap-x-2 gap-y-1 border-l-2 border-primary pl-4;
+    }
+
+    li span {
+      @apply basis-full;
+    }
+  }
+
+  // the space stands above each block, so the line of a block does not reach into it
+  .how > :is(.subheading, .back, .copy) {
+    @apply mt-6;
+  }
+
+  .subheading {
+    @apply text-title font-heading text-heading;
+  }
+
+  // the steps under the picture: their numbers are the circles of the picture, from the same tokens
+  .steps {
+    @apply grid w-full list-none grid-cols-1 gap-8 p-0 md:grid-cols-2 xl:grid-cols-3;
+
+    li {
+      @apply flex min-w-0 items-start gap-3;
+    }
+  }
+
+  // the border shows the circle where a high contrast mode drops the background
+  .number {
+    @apply flex size-7 shrink-0 items-center justify-center rounded-full border border-transparent bg-diagram-step text-body-2 weight-bold text-on-diagram-step;
+  }
+
+  .step {
+    @apply flex min-w-0 flex-col gap-2 text-body-1 text-on-surface-variant hyphens-auto;
+
+    h3 {
+      @apply weight-semibold text-heading;
+    }
+  }
+
+  // the way back: its line has the colour of the arrow that returns in the picture
+  .back {
+    @apply flex flex-col gap-2 border-l-2 border-diagram-accent pl-4 text-body-1 text-on-surface-variant;
+  }
+
+  .goal {
+    @apply py-section-mobile md:py-section-md lg:py-section;
+
+    p {
+      @apply rounded-lg bg-primary-container p-6 text-title font-heading text-on-primary-container md:p-12 md:text-headline-2;
+    }
+  }
+
+  bx-newsletter-section {
+    @apply mb-section-mobile md:mb-section-md lg:mb-section;
+  }
+
+  .how {
+    @apply scroll-mt-24;
+  }
+}

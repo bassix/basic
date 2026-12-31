@@ -1,0 +1,38 @@
+{#
+  French texts of the no-JS contact pages (R-31-11): the same wording as frontend/libs/core/i18n/fr/core.json. A key that is
+  missing here fails the render in tests (strict variables), so every page is covered in every language.
+#}
+{% macro t(key, args = {}) %}
+{%-
+  set texts = {
+      'title': 'Contact',
+      'check': 'Veuillez vérifier les champs signalés et renvoyer votre message.',
+      'expired.title': 'Le formulaire a expiré.',
+      'expired.text': 'Votre saisie est conservée ; veuillez renvoyer votre message.',
+      'limited.title': 'Trop de demandes',
+      'limited.text': 'Veuillez patienter environ {{minutes}} minutes, puis renvoyer votre message.',
+      'forbidden.title': 'Le formulaire n\'a pas pu être accepté',
+      'forbidden.text': 'La demande ne provient pas de la page de contact de ce site. Veuillez ouvrir le formulaire de contact et renvoyer votre message.',
+      'unsupported.title': 'La demande n\'a pas pu être traitée',
+      'unsupported.text': 'Veuillez ouvrir le formulaire de contact et renvoyer votre message.',
+      'failed.title': 'Le message n\'a pas pu être envoyé',
+      'failed.text': 'L\'envoi n\'a pas pu être confirmé. Veuillez réessayer dans un instant.',
+      'back': 'Retour au formulaire de contact',
+      'form.name': 'Nom',
+      'form.email': 'Adresse e-mail',
+      'form.subject': 'Objet (facultatif)',
+      'form.message': 'Message',
+      'form.consent': 'Je reconnais avoir pris connaissance de la notice de confidentialité.',
+      'form.privacyNotice': 'Vos données sont utilisées pour répondre à votre demande. Précisions :',
+      'form.privacy': 'Politique de confidentialité',
+      'form.submit': 'Envoyer le message',
+      'error.required': 'Veuillez remplir ce champ.',
+      'error.too_short': 'Veuillez saisir au moins {{min}} caractères.',
+      'error.too_long': 'Veuillez utiliser au plus {{max}} caractères.',
+      'error.invalid': 'Veuillez vérifier ce champ.',
+      'error.email': 'Veuillez saisir une adresse e-mail valide.',
+      'error.consent': 'Veuillez confirmer avoir pris connaissance de la notice de confidentialité avant l’envoi.',
+  }
+-%}
+{{- texts[key]|replace(args) -}}
+{% endmacro %}

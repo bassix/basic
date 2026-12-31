@@ -1,0 +1,4 @@
+---
+{"title":"Apriamo il nostro quaderno di lavoro","slug":"apriamo-il-nostro-quaderno-di-lavoro","excerpt":"Demo Studio apre un quaderno pubblico sulla creazione di un sito utile."}
+---
+Demo Studio apre un quaderno pubblico sulla creazione di un sito utile. Siamo una redazione immaginaria e tutte le storie sono materiale dimostrativo. Partiamo da poche pagine comprensibili: una presentazione chiara, un modulo di contatto accessibile e un blog piacevole da leggere. Una bella pagina iniziale serve poco se il passo successivo è difficile da trovare. Nel quaderno spiegheremo le scelte, presenteremo gli aggiornamenti e racconteremo le prove sui dispositivi comuni. Notizie brevi affiancheranno guide pratiche. Le categorie aiuteranno a scegliere il percorso. Chi gestisce il sito potrà sostituire tutti gli esempi con storie proprie oppure eliminarli.

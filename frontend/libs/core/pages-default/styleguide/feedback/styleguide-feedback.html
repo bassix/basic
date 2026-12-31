@@ -1,0 +1,222 @@
+<bx-styleguide-section
+  anchor="feedback"
+  titleKey="styleguide.feedback.alerts.title"
+  whenKey="styleguide.feedback.alerts.when"
+  [code]="alertCode"
+>
+  <div class="part">
+    <h3>{{ 'styleguide.feedback.alerts.tones' | transloco }}</h3>
+    <div class="stack" data-testid="alerts">
+      @for (tone of tones; track tone) {
+        <bx-alert [tone]="tone">{{
+          'styleguide.feedback.alerts.messages.' + tone | transloco
+        }}</bx-alert>
+      }
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.feedback.alerts.withHeading' | transloco }}</h3>
+    <div class="stack">
+      <bx-alert tone="success" [heading]="'styleguide.feedback.alerts.savedTitle' | transloco">
+        {{ 'styleguide.feedback.alerts.savedText' | transloco }}
+      </bx-alert>
+      <bx-alert tone="error" [heading]="'styleguide.feedback.alerts.failedTitle' | transloco">
+        {{ 'styleguide.feedback.alerts.failedText' | transloco }}
+      </bx-alert>
+      <bx-alert
+        tone="warning"
+        live="polite"
+        [heading]="'styleguide.feedback.alerts.politeTitle' | transloco"
+      >
+        {{ 'styleguide.feedback.alerts.politeText' | transloco }}
+      </bx-alert>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.feedback.alerts.roles.title' | transloco }}</h3>
+    <div
+      class="scroll"
+      role="region"
+      tabindex="0"
+      [attr.aria-label]="'styleguide.feedback.alerts.roles.caption' | transloco"
+    >
+      <table>
+        <caption>
+          {{
+            'styleguide.feedback.alerts.roles.caption' | transloco
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'styleguide.feedback.alerts.roles.tone' | transloco }}</th>
+            <th scope="col">{{ 'styleguide.feedback.alerts.roles.role' | transloco }}</th>
+            <th scope="col">{{ 'styleguide.feedback.alerts.roles.live' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of roles; track item.tone) {
+            <tr>
+              <th scope="row">{{ 'styleguide.feedback.alerts.tone.' + item.tone | transloco }}</th>
+              <td>
+                <code>role="{{ item.role }}"</code>
+              </td>
+              <td>
+                <code>aria-live="{{ item.live }}"</code>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.feedback.alerts.try.title' | transloco }}</h3>
+    <div class="row">
+      <bx-button variant="secondary" (click)="add('success')">{{
+        'styleguide.feedback.alerts.try.success' | transloco
+      }}</bx-button>
+      <bx-button variant="secondary" (click)="add('error')">{{
+        'styleguide.feedback.alerts.try.error' | transloco
+      }}</bx-button>
+      <bx-button variant="tertiary" (click)="clear()">{{
+        'styleguide.feedback.alerts.try.clear' | transloco
+      }}</bx-button>
+    </div>
+    <div class="stack" data-testid="added">
+      @for (tone of added(); track $index) {
+        <bx-alert [tone]="tone">{{
+          'styleguide.feedback.alerts.try.added.' + tone | transloco
+        }}</bx-alert>
+      }
+    </div>
+  </div>
+  <bx-styleguide-notes [keys]="alertNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="feedback-loading"
+  titleKey="styleguide.feedback.loading.title"
+  whenKey="styleguide.feedback.loading.when"
+  [code]="loadingCode"
+>
+  <div class="part">
+    <h3>{{ 'styleguide.feedback.loading.skeletons' | transloco }}</h3>
+    <div class="tiles">
+      <bx-skeleton shape="text" [lines]="3" />
+      <bx-skeleton shape="block" />
+      <bx-skeleton shape="circle" />
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.feedback.loading.spinners' | transloco }}</h3>
+    <div class="row">
+      @for (size of sizes; track size) {
+        <bx-spinner [size]="size" />
+      }
+      <bx-spinner [label]="'styleguide.feedback.loading.messages' | transloco" />
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.feedback.loading.progress' | transloco }}</h3>
+    <div class="tiles">
+      <bx-progress [label]="'styleguide.feedback.loading.upload' | transloco" [value]="0" />
+      <bx-progress [label]="'styleguide.feedback.loading.upload' | transloco" [value]="65" />
+      <bx-progress [label]="'styleguide.feedback.loading.upload' | transloco" [value]="100" />
+      <bx-progress [label]="'styleguide.feedback.loading.unknown' | transloco" />
+    </div>
+    <div class="row">
+      <bx-progress
+        class="live"
+        data-testid="live-progress"
+        [label]="'styleguide.feedback.loading.live' | transloco"
+        [value]="progress()"
+      />
+      <bx-button variant="secondary" size="sm" (click)="advance()">{{
+        'styleguide.feedback.loading.advance' | transloco
+      }}</bx-button>
+      <bx-button variant="tertiary" size="sm" (click)="restart()">{{
+        'styleguide.feedback.loading.restart' | transloco
+      }}</bx-button>
+    </div>
+  </div>
+  <bx-styleguide-notes [keys]="loadingNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="feedback-states"
+  titleKey="styleguide.feedback.states.title"
+  whenKey="styleguide.feedback.states.when"
+  [code]="stateCode"
+>
+  <div class="part">
+    <h3>{{ 'styleguide.feedback.states.empty.title' | transloco }}</h3>
+    <div class="pair">
+      <bx-empty-state
+        [heading]="'styleguide.feedback.states.empty.heading' | transloco"
+        [level]="4"
+      >
+        {{ 'styleguide.feedback.states.empty.text' | transloco }}
+        <bx-button actions size="sm">{{
+          'styleguide.feedback.states.empty.action' | transloco
+        }}</bx-button>
+      </bx-empty-state>
+      <bx-empty-state
+        icon="search"
+        [heading]="'styleguide.feedback.states.empty.searchHeading' | transloco"
+        [level]="4"
+      >
+        {{ 'styleguide.feedback.states.empty.searchText' | transloco }}
+      </bx-empty-state>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.feedback.states.error.title' | transloco }}</h3>
+    <div class="pair">
+      <bx-error-state [problem]="problem()" [level]="4">
+        <bx-button actions variant="secondary" size="sm">{{
+          'styleguide.feedback.states.error.retry' | transloco
+        }}</bx-button>
+      </bx-error-state>
+      <bx-error-state [problem]="titleOnly()" [level]="4" />
+    </div>
+    <figure class="json">
+      <figcaption>{{ 'styleguide.feedback.states.error.json' | transloco }}</figcaption>
+      <pre tabindex="0"><code data-testid="problem-json">{{ problemJson() }}</code></pre>
+    </figure>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.feedback.states.rate.title' | transloco }}</h3>
+    <div class="pair">
+      <bx-rate-limit-notice [retryAfter]="retryAfter" />
+      <bx-rate-limit-notice [retryAfter]="longRetryAfter" />
+    </div>
+    <div class="row">
+      <bx-button variant="secondary" (click)="limited.set(true)">{{
+        'styleguide.feedback.states.rate.try' | transloco
+      }}</bx-button>
+      <bx-button variant="tertiary" (click)="limited.set(false)">{{
+        'styleguide.feedback.states.rate.hide' | transloco
+      }}</bx-button>
+    </div>
+    <div class="stack" data-testid="limited">
+      @if (limited()) {
+        <bx-rate-limit-notice [retryAfter]="45" />
+      }
+    </div>
+  </div>
+  <div class="part">
+    <h3>{{ 'styleguide.feedback.states.origin.title' | transloco }}</h3>
+    <div class="stack">
+      <bx-origin-refusal-notice example="linked" />
+      <bx-origin-refusal-notice example="plain" />
+    </div>
+  </div>
+  <bx-styleguide-notes [keys]="stateNotes" />
+</bx-styleguide-section>

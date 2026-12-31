@@ -1,0 +1,25 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% if fields.customerAccessOnly|default('0') == '1' %}
+    {% include 'mail/_partials/paragraph.html.twig' with {text: 'Uw klanttoegang is beëindigd. Uw toegang tot het beheer blijft behouden.'} %}
+  {% elseif fields.closedAt is defined %}
+    {% embed 'mail/_partials/paragraph.html.twig' %}
+    {% block text -%}
+      Uw account bij {{ branding.siteName }} is op {{ fields.closedAt }} gesloten en kan niet meer
+      worden gebruikt.
+    {%- endblock %}
+    {% endembed %}
+  {% else %}
+    {% include 'mail/_partials/paragraph.html.twig' with {text: 'Iemand, waarschijnlijk uzelf, heeft dit e-mailadres zojuist ingevuld bij ' ~ branding.siteName ~ '. Met dit adres konden we de aanvraag niet afronden.'} %}
+  {% endif %}
+  {% if footer.links.contactForm is defined %}
+    {% include 'mail/_partials/button.html.twig' with {url: footer.links.contactForm, label: 'Contact opnemen'} %}
+  {% endif %}
+  {% if fields.customerAccessOnly|default('0') != '1' %}
+    {% if fields.closedAt is defined %}
+      {% include 'mail/_partials/paragraph.html.twig' with {text: 'Neem contact met ons op om het weer te gebruiken of uw gegevens te laten wissen.'} %}
+    {% else %}
+      {% include 'mail/_partials/paragraph.html.twig' with {text: 'Neem contact met ons op om dit adres bij ons te gebruiken of uw gegevens te laten wissen. Was u dit niet, dan hoeft u niets te doen.'} %}
+    {% endif %}
+  {% endif %}
+{% endblock %}

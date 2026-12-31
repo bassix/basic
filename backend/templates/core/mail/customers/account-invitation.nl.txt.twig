@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Er is een account voor u aangemaakt – {{ branding.siteName }}{% endblock %}
+{% block content %}{{ branding.siteName }} heeft voor u een account aangemaakt met dit e-mailadres. Met het account logt u in op onze website en kunt u daar uw eigen gegevens bekijken en wijzigen.
+
+Kies daarvoor een wachtwoord via de onderstaande link. De link werkt één keer en is geldig tot {{ fields.expiresAt }}.
+
+Uitnodiging accepteren: {{ fields.link }}
+
+Verwachtte u dit bericht niet, dan hoeft u niets te doen. Zolang er via de link geen wachtwoord is gekozen, kan niemand het account gebruiken.
+{% endblock %}

@@ -1,0 +1,2419 @@
+{
+  "motionScenes": {
+    "title": "Doorlopende beweging",
+    "when": "Verbeeld één idee in een openbaar onderdeel. Navigatie, formulieren en beheer blijven stilstaan.",
+    "limits": "Cycli: {{minPeriod}}–{{maxPeriod}} s. Per scène: {{parts}} delen, {{nodes}} knooppunten. In beeld: {{visibleParts}} bewegende delen. Uitgesteld geladen module: maximaal {{runtimeBytes}} bytes.",
+    "running": "In beweging",
+    "still": "Ontworpen stilstaand beeld",
+    "stress": "Scène met 64 delen",
+    "lineOne": "Teken eerst het volledige idee.",
+    "lineTwo": "Laat beweging het daarna uitleggen.",
+    "lineThree": "Elke scène kan stilstaan.",
+    "kinds": {
+      "rotate": "Rotatie",
+      "pulse": "Puls",
+      "ticker": "Lopende tekst",
+      "sequence": "Reeks",
+      "hop": "Springende stip",
+      "travel": "Beweging langs een pad"
+    },
+    "options": {
+      "title": "Bedieningsopties",
+      "page": {
+        "title": "Eén teken per pagina",
+        "when": "De standaard: de scènes delen één teken. Het staat bij een scène waarvan de onderhoek in beeld is."
+      },
+      "placed": {
+        "title": "Door de pagina geplaatst",
+        "when": "Plaats bx-motion-pause waar de pagina haar teken wil tonen; de scènes tonen er dan geen."
+      },
+      "overlay": {
+        "title": "Overlappende bediening",
+        "when": "Gebruik een overlappende bediening als een scène een eigen knop nodig heeft en er een vrije hoek voor laat."
+      },
+      "backdrop": {
+        "title": "Decoratieve achtergrond",
+        "when": "Gebruik een achtergrond zonder aanwijzergebeurtenissen; de overlappende bediening blijft aanklikbaar."
+      },
+      "stagger": {
+        "title": "Gespreide reeks",
+        "when": "Gebruik vier delen met één partituuritem om ze in documentvolgorde te starten, telkens één seconde na elkaar."
+      }
+    },
+    "looks": {
+      "title": "Uiterlijk van het pauzeteken",
+      "when": "Het rustige teken is de standaard: klein, zonder kader en op elke ondergrond zichtbaar, omdat het zijn eigen omlijning heeft. Kies look=\"boxed\" als de knop moet opvallen.",
+      "quiet": "Rustig (standaard)",
+      "boxed": "Met kader",
+      "surface": "Op de pagina",
+      "colour": "Op een kleur",
+      "picture": "Op een afbeelding"
+    }
+  },
+  "toc": {
+    "button": "Inhoud",
+    "label": "Inhoud van de stijlgids"
+  },
+  "presets": {
+    "basic": "Basic",
+    "indigo": "Indigo",
+    "terracotta": "Terracotta",
+    "sunset": "Sunset"
+  },
+  "themes": {
+    "use": "Dit thema gebruiken",
+    "light": "Licht",
+    "dark": "Donker",
+    "stage": "{{theme}}, {{scheme}} modus",
+    "panels": {
+      "basic": {
+        "heading": "Eenvoudig, snel en gemaakt om lang mee te gaan.",
+        "text": "Het uitgangspunt: heldere oranje en blauwe tinten op een rustige, warme pagina."
+      },
+      "indigo": {
+        "heading": "Rustige focus voor diep werk.",
+        "text": "Koel indigo en violet sparen de ogen tijdens lange sessies."
+      },
+      "terracotta": {
+        "heading": "Warm, nuchter en handgemaakt.",
+        "text": "Aardse rood- en kleibruine tinten geven pagina’s een ambachtelijke uitstraling."
+      },
+      "sunset": {
+        "heading": "Gedurfde energie vanaf het eerste licht.",
+        "text": "Oranje en amber laten elke call-to-action gloeien."
+      }
+    },
+    "sample": {
+      "primary": "Aan de slag",
+      "secondary": "Meer weten",
+      "tertiary": "Overslaan",
+      "cardTitle": "Nieuw in deze versie",
+      "cardText": "Frisse kleuren, dezelfde componenten.",
+      "chip": "Nieuw"
+    }
+  },
+  "frame": {
+    "when": "Wanneer gebruiken:",
+    "code": "Code"
+  },
+  "sections": {
+    "colorRoles": {
+      "title": "Kleurrollen",
+      "when": "Kies een rol op basis van haar taak, nooit een kleur, en combineer alleen rollen waarvan het contrast hier staat."
+    },
+    "colorPalettes": {
+      "title": "Tonale paletten",
+      "when": "Lees een palet om te zien waar een rol vandaan komt; componenten gebruiken rollen, nooit losse tinten."
+    },
+    "themes": {
+      "title": "Thema’s",
+      "when": "Kies het uiterlijk van de hele site: elk thema is een compleet ontwerp in licht en donker, hier getoond zoals het op een pagina verschijnt."
+    },
+    "spacing": {
+      "title": "Afstanden",
+      "when": "Gebruik deze stappen voor elke tussenruimte, binnenmarge en buitenmarge, en geen waarde daartussen."
+    },
+    "typeScale": {
+      "title": "Tekstschaal",
+      "when": "Gebruik voor elke tekstgrootte een van deze stijlen, op smalle schermen de mobiele variant."
+    },
+    "radius": {
+      "title": "Hoekradii",
+      "when": "Rond elke hoek af met een van deze radii, zodat de vormen consistent blijven."
+    },
+    "elevation": {
+      "title": "Elevatie",
+      "when": "Til een element alleen met een van deze schaduwen op als het boven de pagina zweeft."
+    },
+    "textureGlass": {
+      "title": "Textuur en glas",
+      "when": "Gebruik de utility glass voor een kaart of balk die boven de getextureerde pagina zweeft, en de effen terugval waar niets mag doorschemeren."
+    },
+    "focusRing": {
+      "title": "Focusring",
+      "when": "Toon de focusring op elk element dat met het toetsenbord bereikbaar is."
+    },
+    "motion": {
+      "title": "Beweging",
+      "when": "Kies de duur uit deze lijst en schakel de beweging uit voor bezoekers die verminderde beweging verkiezen."
+    },
+    "typography": {
+      "title": "Typografie-elementen",
+      "when": "Schrijf inhoud met deze elementen, zodat koppen, citaten en lopende tekst overal hetzelfde eruitzien."
+    },
+    "lists": {
+      "title": "Lijsten",
+      "when": "Gebruik een lijst als meerdere items bij elkaar horen: opsommingstekens voor een willekeurige volgorde, cijfers voor stappen, termen voor definities."
+    },
+    "layers": {
+      "title": "Laagvolgorde en de @apply-regel",
+      "when": "Lees dit voordat u een stylesheet schrijft, want het bepaalt welke regel wint."
+    },
+    "ownComponent": {
+      "title": "Uw eigen component toevoegen",
+      "when": "Volg deze stappen als de starter een component mist die uw site nodig heeft."
+    },
+    "breakpoints": {
+      "title": "Breekpunten en kadertokens",
+      "when": "Gebruik een breekpunt waar de opmaak verandert, en neem elke paginabreedte en marge uit de kadertokens, nooit uit een eigen getal."
+    },
+    "quotes": {
+      "title": "Citaten",
+      "when": "Gebruik blockquote voor tekst die uit een andere bron wordt geciteerd. Zet uw eigen antwoord in alinea’s ervoor en erna."
+    }
+  },
+  "colors": {
+    "tableLabel": "Tabel met kleurrollen",
+    "caption": "Kleurrollen met variabele, waarde en contrast in licht en donker",
+    "role": "Rol en variabele",
+    "variable": "Variabele",
+    "light": "Licht",
+    "dark": "Donker",
+    "contrast": "Contrast",
+    "with": "met",
+    "pass": "voldoet, vereist {{min}}:1",
+    "none": "geen vereiste combinatie",
+    "seed": "Basiskleur"
+  },
+  "type": {
+    "sample": "Duidelijk en kort",
+    "dense": "Compacte schaal van het beheergedeelte",
+    "size": "grootte",
+    "lineHeight": "regelhoogte",
+    "weight": "dikte",
+    "mobile": "Mobiel"
+  },
+  "focus": {
+    "live": "Druk op Tab om hier te focussen",
+    "shown": "Ring getoond",
+    "text": "De ring is 2 px breed, staat 2 px van het element en gebruikt de rol focus-ring."
+  },
+  "motion": {
+    "caption": "Duur van bewegingen",
+    "name": "Naam",
+    "duration": "Duur",
+    "use": "Gebruik",
+    "uses": {
+      "fast": "Hover, focus en andere snelle statuswijzigingen",
+      "base": "Openen en sluiten van menu's en dialoogvensters",
+      "reveal": "Letter-voor-letter-onthulling van de hero-naam"
+    },
+    "reduced": "Bij prefers-reduced-motion is alle beweging uit en verschijnt direct de eindtoestand."
+  },
+  "textureGlass": {
+    "caption": "Dekking van de textuur en de grenzen van het designsysteem",
+    "variable": "Variabele",
+    "value": "Waarde",
+    "limit": "Grens",
+    "glass": "Glas",
+    "glassText": "Doorschijnende vulling, onscherpe achtergrond, haarlijn en zachte schaduw (utility glass).",
+    "solid": "Effen terugval",
+    "solidText": "Dezelfde kaart zonder transparantie (utility glass-solid).",
+    "reduced": "Waar backdrop-filter niet wordt ondersteund en bij prefers-reduced-transparency toont elk glasoppervlak de effen vulling; de contrastparen worden op die vulling gecontroleerd."
+  },
+  "typography": {
+    "smoothing": "Weergave voor het hele document op de website en in het beheer; auto behoudt de browserinstelling.",
+    "heading": "Kop niveau {{level}}",
+    "lead": "Een inleidende alinea leidt de pagina in en staat groter dan de lopende tekst.",
+    "paragraph": "Lopende tekst vult de container. Een beperkte leesbreedte geldt alleen voor de hoofdtekst van blog- en nieuwsartikelen.",
+    "small": "Kleine letters voor opmerkingen en bijschriften.",
+    "quote": "Minder, maar beter.",
+    "cite": "Dieter Rams",
+    "linkDefault": "Standaardlink",
+    "linkHover": "Hover",
+    "linkFocus": "Focus",
+    "linkActive": "Actief",
+    "linkVisited": "Bezocht",
+    "strong": "Sterk belang",
+    "em": "Nadruk",
+    "code": "code in de tekst",
+    "mark": "Gemarkeerde tekst",
+    "abbrTitle": "HyperText Markup Language",
+    "del": "Verwijderde tekst",
+    "ins": "Toegevoegde tekst"
+  },
+  "lists": {
+    "item": "Punt {{n}}",
+    "nested": "Genest punt {{n}}",
+    "step": "Stap {{n}}",
+    "term": "Term {{n}}",
+    "description": "Beschrijving van term {{n}}"
+  },
+  "layers": {
+    "order": "Elke app stelt de volgorde theme, base, components, utilities één keer in, vóór alle imports. Latere lagen winnen van eerdere.",
+    "apply": "@apply zet zijn declaraties direct in uw regel en blijft buiten elke laag, dus een componentregel wint altijd van de basisstijlen in lagen. Dit is zo bedoeld.",
+    "rule": "Een componentstylesheet begint met @reference en bevat daarna alleen selectors met @apply-regels. Kleuren, lengtes en willekeurige waarden tussen blokhaken zijn niet toegestaan; yarn lint:styles wijst ze af."
+  },
+  "ownComponent": {
+    "steps": {
+      "folder": "Maak één map per component aan met vier bestanden: name.ts, name.html, name.scss en name.spec.ts.",
+      "selector": "Geef de component het selectorvoorvoegsel bx-, standalone, OnPush-wijzigingsdetectie en signals.",
+      "stylesheet": "Begin de stylesheet met @reference \"#basic.css\"; en stijl uitsluitend met @apply, met rollen en tokens.",
+      "texts": "Zet elke zichtbare tekst en elk aria-label in de vertaalbestanden van alle zeven de talen.",
+      "spec": "Schrijf een test die elke toestand en de toegankelijke naam dekt.",
+      "entry": "Voeg het stijlgidsitem toe in dezelfde pull request, met kop, een regel over wanneer te gebruiken, voorbeeld en code."
+    }
+  },
+  "notes": {
+    "title": "Toetsenbord en schermlezer"
+  },
+  "actions": {
+    "buttons": {
+      "title": "Knoppen",
+      "when": "Gebruik een knop voor een actie op deze pagina, en de primaire stijl alleen voor de hoofdactie."
+    },
+    "links": {
+      "title": "Links",
+      "when": "Gebruik een link om naar een andere pagina of plek te gaan, en een knop wanneer er iets op deze pagina gebeurt.",
+      "current": "Huidige pagina",
+      "external": "Externe link"
+    },
+    "icons": {
+      "title": "Pictogrammen",
+      "when": "Gebruik een pictogram als aanvulling op een tekst, nooit als vervanging; een pictogram zonder tekst heeft een toegankelijke naam nodig.",
+      "list": "Beschikbare pictogrammen",
+      "labelled": "Een pictogram dat op zichzelf staat krijgt een naam voor schermlezers.",
+      "labelName": "Fout"
+    },
+    "states": {
+      "caption": "Knoppen per variant en status",
+      "variant": "Variant",
+      "normal": "Normaal",
+      "hover": "Aanwijzen",
+      "focus": "Focus",
+      "active": "Ingedrukt",
+      "disabled": "Uitgeschakeld",
+      "loading": "Bezig met laden",
+      "visited": "Bezocht"
+    },
+    "variants": {
+      "primary": "Primair",
+      "secondary": "Secundair",
+      "tertiary": "Tertiair",
+      "danger": "Gevaar"
+    },
+    "labels": {
+      "send": "Verzenden",
+      "save": "Opslaan",
+      "skip": "Overslaan",
+      "delete": "Verwijderen"
+    },
+    "sizes": {
+      "title": "Groottes",
+      "small": "Klein",
+      "medium": "Middel",
+      "large": "Groot"
+    },
+    "withIcon": {
+      "title": "Met pictogram",
+      "send": "Bericht verzenden",
+      "download": "Downloaden",
+      "next": "Volgende"
+    },
+    "iconOnly": {
+      "title": "Pictogramknoppen",
+      "add": "Item toevoegen",
+      "search": "Zoeken",
+      "close": "Sluiten",
+      "delete": "Item verwijderen"
+    },
+    "group": {
+      "title": "Knoppengroep",
+      "name": "Berichtacties"
+    },
+    "try": {
+      "title": "Probeer het",
+      "button": "Hier drukken",
+      "count": "Ingedrukt: {{count}}",
+      "busy": "Laadstatus tonen"
+    },
+    "notes": {
+      "button": {
+        "tab": "Tab zet de focus op een knop; Enter of Spatiebalk activeert de knop.",
+        "disabled": "Een uitgeschakelde knop wordt overgeslagen door Tab en aangekondigd als niet beschikbaar.",
+        "loading": "Een knop die laadt blijft focusbaar, wordt aangekondigd als bezig en negeert indrukken totdat de actie klaar is.",
+        "pressed": "Een schakelknop stelt pressed in: de native knop draagt dan aria-pressed true of false; zonder pressed wordt geen status aangekondigd.",
+        "iconOnly": "Een pictogramknop wordt voorgelezen met zijn naam, zoals \"Item verwijderen\"; het pictogram zelf is verborgen voor schermlezers.",
+        "group": "Een knoppengroep wordt aangekondigd met de naam vóór de eerste knop, en elke knop behoudt zijn eigen Tab-stop."
+      },
+      "link": {
+        "tab": "Tab zet de focus op een link, en Enter volgt deze.",
+        "external": "Een link die een nieuw tabblad opent meldt dit aan schermlezers en toont een pictogram.",
+        "current": "De link naar de huidige pagina heeft aria-current en een gekleurde achtergrond, niet alleen een andere tekstkleur.",
+        "underline": "De onderlijning markeert een link zonder op kleur te vertrouwen."
+      },
+      "icon": {
+        "decorative": "Een pictogram is standaard decoratief en verborgen voor schermlezers; de tekst ernaast benoemt de actie.",
+        "labelled": "Een pictogram dat op zichzelf staat krijgt een label en wordt gelezen als een afbeelding met die naam.",
+        "source": "De pictogrammen zijn Material Symbols Rounded, dikte 300, opgeslagen als inline SVG in de code; er is geen lettertypebestand en geen verzoek aan een andere server. WhatsApp is een merksymbool en mag gevuld blijven."
+      }
+    },
+    "bar": {
+      "title": "Actiebalk",
+      "when": "Boven een lijst: zoeken, filters, een statusregel en de hoofdacties delen één onderrand en lopen op kleine schermen door.",
+      "search": "Zoeken",
+      "status": "Status",
+      "language": "Taal",
+      "all": "Alle",
+      "matches": "12 items",
+      "create": "Nieuw item",
+      "navigationTitle": "Navigatiebediening",
+      "navigationHint": "Gebruik een native link met de afmetingen van een knop naast de zoekfunctie en de knop voor toevoegen.",
+      "selectionTitle": "Selectieacties",
+      "selectionHint": "Zoeken, filters en bulkacties delen één rij. Zolang er items geselecteerd zijn, staat de balk op dezelfde plek en beweegt de lijst niet. Wat niet past, staat onder ‘Meer’. Op een telefoon blijven de filters staan en staat de balk aan de onderrand.",
+      "summaryTitle": "Aantal en toelichting",
+      "summaryHint": "Open optionele toelichting onder het aantal over de volledige breedte van het inhoudspaneel."
+    },
+    "handles": {
+      "title": "Sleepgrepen",
+      "when": "Gebruik de gedeelde sleepgreep naast een afbrekende naam en een rijmenu. Het menu biedt het toetsenbordalternatief.",
+      "dragging": "Wordt versleept",
+      "rows": "Rij met sleepgreep en acties",
+      "drag": "{{name}} slepen",
+      "actionsFor": "Acties voor {{name}}",
+      "selected": "Geselecteerde map",
+      "drop-target": "Neerzetdoel",
+      "spacer": "Gereserveerde greepkolom",
+      "long": "Een map met een lange naam die over meerdere regels loopt",
+      "deep": "Diep geneste map"
+    }
+  },
+  "forms": {
+    "radioLayout": {
+      "title": "Indeling van keuzerondjes",
+      "when": "Plaats keuzes in een kolom of laat ze over een rij teruglopen."
+    },
+    "fields": {
+      "title": "Formuliervelden",
+      "when": "Plaats elk veld in een formulierveld, zodat het label, de helptekst en de foutmelding bij het veld horen."
+    },
+    "choices": {
+      "title": "Selectievakje, keuzerondje en schakelaar",
+      "when": "Gebruik een selectievakje voor ja-of-nee-opties, keuzerondjes om één uit enkele opties te kiezen en een schakelaar voor een instelling die meteen van kracht wordt.",
+      "checkbox": "Selectievakje",
+      "radio": "Keuzerondjes",
+      "switch": "Schakelaar",
+      "newsletter": "Abonneren op de nieuwsbrief",
+      "unchecked": "Stuur me een kopie",
+      "disabled": "Niet beschikbaar",
+      "terms": "Ik accepteer de voorwaarden",
+      "termsError": "Accepteer de voorwaarden om het formulier te verzenden.",
+      "reply": "Antwoord via",
+      "replyHint": "Gebruik de pijltjestoetsen om de keuze te wijzigen.",
+      "replies": {
+        "email": "E-mail",
+        "phone": "Telefoon",
+        "post": "Post"
+      },
+      "selected": "Geselecteerd: {{value}}",
+      "notifications": "E-mailmeldingen",
+      "off": "Wekelijkse samenvatting",
+      "switchNote": "Een schakelaar werkt meteen, dus heeft hij geen toestand verplicht of fout."
+    },
+    "search": {
+      "title": "Zoekveld",
+      "when": "Gebruik een zoekveld wanneer bezoekers inhoud moeten vinden door woorden te typen.",
+      "label": "Zoek op de site",
+      "placeholder": "Zoeken",
+      "result": "U zocht naar: {{query}}",
+      "sample": "openingstijden"
+    },
+    "states": {
+      "title": "Toestanden",
+      "normal": "Normaal",
+      "hover": "Aanwijzen",
+      "focus": "Focus",
+      "disabled": "Uitgeschakeld",
+      "readonly": "Alleen-lezen",
+      "required": "Verplicht",
+      "hint": "Helptekst",
+      "error": "Fout met bericht",
+      "checked": "Aangevinkt"
+    },
+    "labels": {
+      "name": "Naam",
+      "email": "E-mailadres",
+      "message": "Bericht",
+      "topic": "Onderwerp"
+    },
+    "hintText": "We gebruiken het om u op de startpagina te begroeten.",
+    "errorText": "Het e-mailadres moet een @ bevatten.",
+    "sample": {
+      "name": "Ada Lovelace",
+      "message": "Hallo, ik heb een vraag over uw aanbod."
+    },
+    "types": {
+      "title": "Invoertypes",
+      "text": "Tekst",
+      "email": "E-mail",
+      "password": "Wachtwoord",
+      "tel": "Telefoon",
+      "url": "Webadres",
+      "number": "Getal",
+      "date": "Datum",
+      "time": "Tijd"
+    },
+    "more": {
+      "messageHint": "Vertel ons in een paar zinnen wat u nodig heeft.",
+      "choose": "Een onderwerp kiezen"
+    },
+    "topics": {
+      "general": "Algemene vraag",
+      "support": "Ondersteuning",
+      "press": "Pers"
+    },
+    "notes": {
+      "field": {
+        "label": "Het label is gekoppeld aan het veld: een klik op het label zet de focus op het veld, en een schermlezer leest het label samen met het veld voor.",
+        "description": "De helptekst en de foutmelding worden na het label voorgelezen, en een ongeldig veld wordt aangekondigd als ongeldig.",
+        "live": "Een nieuwe foutmelding wordt aangekondigd zonder de lopende uitleg te onderbreken en zonder de focus te verplaatsen.",
+        "required": "Een verplicht veld heeft het required-attribuut; de asterisk is slechts een visuele hint.",
+        "placeholder": "Een plaatsaanduiding vervangt nooit het label."
+      },
+      "choice": {
+        "toggle": "Tab gaat naar een selectievakje of schakelaar, en Spatiebalk schakelt het om.",
+        "radio": "Tab komt in een groep keuzerondjes binnen bij de geselecteerde optie, de pijltjestoetsen verplaatsen en selecteren, en Tab verlaat de groep.",
+        "state": "Een selectievakje wordt aangekondigd als aangevinkt of niet aangevinkt, en een schakelaar als aan of uit.",
+        "error": "Een foutmelding hoort bij het veld en wordt met dit veld voorgelezen."
+      },
+      "search": {
+        "enter": "Enter verzendt de zoekopdracht; de wissen-knop verschijnt zodra er tekst staat en is de volgende Tab-stop.",
+        "clear": "De wissen-knop zet de focus terug op het veld.",
+        "region": "Het veld wordt aangekondigd als een zoekregio met de naam."
+      }
+    },
+    "material": {
+      "title": "Material-veld met omlijning",
+      "text": "Het Material-formulierveld in de variant \"outline\" gebruikt dezelfde kleurrollen als ons veld. Material houdt zijn eigen hoogte en zwevende label."
+    },
+    "controls": {
+      "input": "Invoerveld",
+      "textarea": "Tekstvak",
+      "select": "Keuzelijst",
+      "search": "Zoekveld"
+    },
+    "errors": {
+      "textarea": "Schrijf minstens één zin.",
+      "select": "Kies een onderwerp, zodat we kunnen antwoorden.",
+      "radio": "Kies hoe we u antwoorden.",
+      "search": "Voer een zoekwoord in."
+    },
+    "hints": {
+      "select": "We sturen uw bericht naar het juiste team.",
+      "checkbox": "U kunt zich op elk moment afmelden.",
+      "switch": "We sturen hooguit één e-mail per week.",
+      "search": "De zoekfunctie doorzoekt titels en teksten."
+    },
+    "examples": {
+      "state": "Toestand van het voorbeeld",
+      "states": {
+        "empty": "Leeg",
+        "filled": "Ingevuld",
+        "invalid": "Veldfouten",
+        "submitting": "Wordt verzonden",
+        "error": "Foutmelding"
+      },
+      "contact": {
+        "title": "Contactformulier",
+        "when": "Gebruik dit als voorbeeld van een openbaar formulier: weinig velden, een privacyverklaring en één duidelijke knop."
+      },
+      "signIn": {
+        "title": "Aanmeldformulier",
+        "when": "Gebruik het als voorbeeld voor een formulier waarmee iemand zich aanmeldt: twee velden die wachtwoordmanagers invullen en één melding voor elke weigering.",
+        "email": "E-mailadres",
+        "password": "Wachtwoord",
+        "submit": "Inloggen",
+        "error": {
+          "email": "Voer een geldig e-mailadres in.",
+          "password": "Voer uw wachtwoord in."
+        },
+        "refused": {
+          "title": "Inloggen mislukt",
+          "text": "Het e-mailadres of het wachtwoord klopt niet, of dit account kan niet inloggen. Controleer uw gegevens en probeer het opnieuw."
+        },
+        "forgot": "Wachtwoord vergeten?"
+      },
+      "operator": {
+        "title": "Formulier van de exploitant",
+        "when": "Gebruik het als voorbeeld van een lang beheerformulier: secties met een kop, veldgroepen met een legenda, keuzelijsten met vertaalde opties en vanaf middelbreed twee kolommen.",
+        "note": "Het verzonnen record is een GmbH met een bedrijfswebsite: daarom zijn de registergegevens verplicht, is de inhoudelijk verantwoordelijke verborgen en is de contactpersoon de eigenaar.",
+        "section": {
+          "company": "Bedrijf",
+          "people": "Personen en rollen",
+          "address": "Adres",
+          "publicContacts": "Openbare contacten",
+          "internal": "Interne ontvangers",
+          "transport": "Mailverzending",
+          "legal": "Juridische gegevens",
+          "developer": "Websiteontwikkeling en bureau"
+        },
+        "field": {
+          "legalName": "Statutaire naam",
+          "tradeName": "Handelsnaam",
+          "legalForm": "Rechtsvorm",
+          "offering": "Aanbod",
+          "street": "Straat",
+          "houseNumber": "Huisnummer",
+          "addressSuffix": "Adrestoevoeging",
+          "postalCode": "Postcode",
+          "city": "Plaats",
+          "region": "Regio",
+          "countryCode": "Landcode (ISO, bijv. DE)",
+          "publicEmail": "Openbaar e-mailadres",
+          "publicPhone": "Openbaar telefoonnummer",
+          "mobile": "Mobiel",
+          "whatsapp": "WhatsApp",
+          "fax": "Fax",
+          "website": "Website (https)",
+          "contactRecipients": "Ontvangers van contactaanvragen",
+          "systemRecipients": "Ontvangers van systeemmeldingen",
+          "moderationRecipients": "Ontvangers van moderatiemeldingen",
+          "fromAddress": "Afzenderadres",
+          "bounceAddress": "Bounce-adres",
+          "publicReplyAddress": "Antwoordadres",
+          "registerCourt": "Registerrechtbank",
+          "registerNumber": "Registernummer",
+          "vatId": "Btw-nummer",
+          "economicId": "Bedrijfsidentificatienummer",
+          "supervisoryAuthority": "Toezichthouder",
+          "professionalInfo": "Beroepsgegevens",
+          "dpoName": "Functionaris gegevensbescherming",
+          "dpoEmail": "E-mail van de functionaris gegevensbescherming (intern)",
+          "responsibleAddress": "Adres van de inhoudelijk verantwoordelijke",
+          "hostingProvider": "Hostingprovider",
+          "hostingCountry": "Hostingland",
+          "developerCompany": "Bedrijf",
+          "developerStreet": "Straat en huisnummer",
+          "developerPostalCode": "Postcode",
+          "developerCity": "Plaats",
+          "developerCountryCode": "Landcode (ISO, bijv. DE)",
+          "developerPhone": "Telefoon",
+          "developerEmail": "E-mailadres",
+          "developerUrl": "Website (https)"
+        },
+        "legalForm": {
+          "sole_proprietor": "Eenmanszaak",
+          "gbr": "Maatschap (GbR)",
+          "partg": "Beroepsvennootschap (PartG)",
+          "ohg": "Vennootschap onder firma (OHG)",
+          "kg": "Commanditaire vennootschap (KG)",
+          "gmbh": "Besloten vennootschap (GmbH)",
+          "ug": "Ondernemersvennootschap (UG)",
+          "gmbh_co_kg": "GmbH & Co. KG",
+          "ag": "Naamloze vennootschap (AG)",
+          "se": "Europese vennootschap (SE)",
+          "eg": "Geregistreerde coöperatie (eG)",
+          "ev": "Geregistreerde vereniging (e. V.)",
+          "other": "Anders"
+        },
+        "offering": {
+          "company": "Bedrijfswebsite",
+          "freelance": "Freelancediensten",
+          "editorial": "Redactionele inhoud"
+        },
+        "person": {
+          "name": "Naam",
+          "address": "Adres",
+          "email": "E-mailadres (intern)",
+          "phone": "Telefoon (intern)"
+        },
+        "role": {
+          "owner": "Eigenaar",
+          "representative": "Vertegenwoordiger {{number}}",
+          "contactPerson": "Contactpersoon",
+          "responsiblePerson": "Inhoudelijk verantwoordelijke"
+        },
+        "choose": "Kiezen",
+        "error": {
+          "required": "Dit veld is verplicht.",
+          "email": "Voer een geldig e-mailadres in.",
+          "pattern": "Deze waarde heeft niet het verwachte formaat.",
+          "too_short": "Deze waarde is te kort.",
+          "too_long": "Deze waarde is te lang.",
+          "invalid": "Deze waarde is niet geldig."
+        },
+        "internalNote": "Intern: nooit op de website getoond.",
+        "recipient": "Adres {{number}}",
+        "sameAsOwner": "Zelfde als eigenaar",
+        "invalid": "Controleer de gemarkeerde velden.",
+        "saveFailed": "De gegevens konden niet worden opgeslagen. Probeer het zo meteen opnieuw.",
+        "save": "Opslaan",
+        "values": {
+          "legalName": "Example Studio GmbH",
+          "tradeName": "Example Studio",
+          "owner": {
+            "name": "Jan Voorbeeld",
+            "address": "Meßweg 7, 41542 Dormagen",
+            "email": "alex@example.com",
+            "phone": "+49 221 4710100"
+          },
+          "street": "Meßweg",
+          "houseNumber": "7",
+          "postalCode": "41542",
+          "city": "Dormagen",
+          "countryCode": "DE",
+          "publicEmail": "hello@example.com",
+          "publicEmailWrong": "hello@example",
+          "publicPhone": "+49 221 4710142",
+          "website": "https://example.com",
+          "websiteWrong": "example.com",
+          "contactRecipients": "office@example.com",
+          "systemRecipients": "it@example.com",
+          "fromAddress": "noreply@example.com",
+          "bounceAddress": "bounce@example.com",
+          "publicReplyAddress": "hello@example.com",
+          "registerCourt": "Amtsgericht Neuss",
+          "registerNumber": "HRB 000000",
+          "vatId": "DE000000000",
+          "hostingProvider": "Example Hosting",
+          "hostingCountry": "DE"
+        },
+        "noteMore": "Weggelaten: de live-preview, de knoppen om een vertegenwoordiger of ontvanger toe te voegen of te verwijderen, en de opslagstatus.",
+        "developerNote": "Optioneel. Vermeld het bureau dat deze website heeft ontwikkeld. Zodra u een bedrijf invult, verschijnen de gegevens in een eigen onderdeel aan het einde van de wettelijke informatie en als de regel “Ontwikkeld door …” in de voettekst. Zonder bedrijf wordt niets getoond.",
+        "hint": {
+          "developerPhone": "Met landnummer, bijvoorbeeld +49 voor Duitsland.",
+          "developerUrl": "Volledig adres dat begint met https://. De regel in de voettekst verwijst hiernaar."
+        }
+      },
+      "notes": {
+        "inert": "De voorbeelden verzenden niets: ze hebben geen action; de knop verzendt niets, en elke waarde is verzonnen.",
+        "real": "Namen, autocomplete-waarden, labels en meldingen zijn die van het echte formulier; het echte formulier staat in zijn feature en wordt ingebonden zoals de code toont.",
+        "states": "De toestandsschakelaar toont het formulier leeg, ingevuld, met veldfouten, tijdens het verzenden en met de melding van een weigering."
+      },
+      "values": {
+        "name": "Jan Voorbeeld",
+        "email": "alex@example.com",
+        "emailWrong": "alex@example",
+        "subject": "Openingstijden",
+        "message": "Hallo, bent u ook op zaterdag open? Met vriendelijke groet, Jan",
+        "password": "example-password-1"
+      }
+    },
+    "upload": {
+      "title": "Bestanden uploaden",
+      "when": "Gebruik dit vak om bestanden te kiezen of neer te zetten. Het bovenliggende formulier controleert de toegestane typen, groottes en aantallen."
+    }
+  },
+  "navigation": {
+    "site": {
+      "title": "Navigatie",
+      "when": "Gebruik navigatie voor de hoofdroutes van de site: bovenaan bij een paar secties of aan de zijkant bij een lange lijst.",
+      "top": "Navigatie bovenaan",
+      "side": "Zijnavigatie"
+    },
+    "menu": {
+      "title": "Menuknop",
+      "when": "Gebruik een menuknop voor een korte lijst met acties op één object; gebruik navigatie voor links naar pagina’s.",
+      "reason": "De startpagina kan niet worden verwijderd."
+    },
+    "breadcrumbs": {
+      "title": "Broodkruimelpad",
+      "when": "Gebruik een broodkruimelpad op pagina’s die twee of meer niveaus onder de startpagina liggen, om aan te geven waar de bezoeker zich bevindt."
+    },
+    "breadcrumbsMuted": {
+      "title": "Broodkruimelpad, gedempt",
+      "when": "Gebruik het gedempte broodkruimelpad wanneer de koppelingen naar bovenliggende pagina's op de achtergrond moeten blijven, bijvoorbeeld in een compacte paginakop, ook op een donkere band."
+    },
+    "pagination": {
+      "columnWidth": "Kolombreedte",
+      "title": "Paginering",
+      "when": "Gebruik paginering om een lange lijst op te delen in pagina's die direct bereikbaar zijn.",
+      "first": "Eerste pagina",
+      "middle": "Middenpagina",
+      "last": "Laatste pagina"
+    },
+    "tabs": {
+      "title": "Tabbladen",
+      "when": "Gebruik tabbladen om tussen een aantal weergaven van dezelfde inhoud op één pagina te wisselen."
+    },
+    "accordion": {
+      "title": "Accordeon",
+      "when": "Gebruik een accordeon voor antwoorden en details die de meeste bezoekers niet volledig hoeven te lezen.",
+      "group": "Exclusieve groep: één item tegelijk geopend"
+    },
+    "language": {
+      "title": "Taalkeuze",
+      "when": "Gebruik de taalkeuze op volle grootte waar ruimte is, zoals in de voettekst, zodat een bezoeker dezelfde pagina in een andere taal kan lezen.",
+      "live": "De taalkeuze op volle grootte staat in de voettekst van deze pagina. Wissel daar de taal: het adres behoudt /styleguide en het anker.",
+      "tableLabel": "Taallinks van deze pagina",
+      "caption": "Waar elke taallink van de taalkeuze naartoe leidt vanaf deze pagina",
+      "language": "Taal",
+      "target": "Linkdoel"
+    },
+    "headerMenus": {
+      "title": "Menu's in de paginakop",
+      "when": "Gebruik de compacte menu's voor taal en weergave in de kopbalk, waar de keuzes op volle grootte te veel breedte zouden innemen; die blijven in de voettekst en in de menu-overlay van kleine schermen.",
+      "live": "Dit zijn de echte menu's van de paginakop. Kies een taal om deze pagina in die taal te openen, of een weergave om het kleurenschema en het kleurthema te wijzigen."
+    },
+    "skip": {
+      "title": "Overslaanlink",
+      "when": "Gebruik een overslaanlink als eerste element op elke pagina, zodat toetsenbordgebruikers de kop kunnen overslaan.",
+      "try": "De echte overslaanlink is onzichtbaar totdat hij de focus heeft. Herlaad deze pagina en druk één keer op Tab om hem linksboven te zien. Hier staat hij in de stroom van de pagina."
+    },
+    "states": {
+      "title": "Toestanden",
+      "normal": "Normaal",
+      "hover": "Aanwijzen",
+      "focus": "Focus",
+      "open": "Geopend"
+    },
+    "demo": {
+      "main": "Voorbeeldsite",
+      "handbook": "Handleiding",
+      "breadcrumb": "Broodkruimelpad",
+      "pagination": "Paginering",
+      "home": "Startpagina",
+      "services": "Diensten",
+      "consulting": "Advies",
+      "training": "Training",
+      "support": "Ondersteuning",
+      "projects": "Projecten",
+      "contact": "Contact",
+      "overview": "Overzicht",
+      "guides": "Gidsen",
+      "start": "Aan de slag",
+      "reference": "Referentie",
+      "actions": {
+        "label": "Acties",
+        "rename": "Hernoemen",
+        "duplicate": "Dupliceren",
+        "archive": "Archiveren",
+        "delete": "Verwijderen",
+        "none": "Nog geen actie gekozen.",
+        "last": "Laatste actie: {{action}}"
+      },
+      "tabs": {
+        "label": "Levering",
+        "overview": "Overzicht",
+        "details": "Details",
+        "reviews": "Beoordelingen",
+        "overviewText": "We leveren binnen twee tot drie werkdagen.",
+        "detailsText": "Pakketten tot 30 kg worden bij u aan de deur geleverd.",
+        "reviewsText": "Klanten beoordelen de levering met 4,8 op 5."
+      },
+      "faq": {
+        "included": {
+          "question": "Wat zit inbegrepen?",
+          "answer": "De prijs omvat het product, de levering en een eerste installatiegesprek."
+        },
+        "duration": {
+          "question": "Hoelang duurt het?",
+          "answer": "De meeste bestellingen komen binnen drie werkdagen aan."
+        },
+        "cancel": {
+          "question": "Kan ik annuleren?",
+          "answer": "Ja. U kunt gratis annuleren tot de bestelling verzonden wordt."
+        }
+      }
+    },
+    "notes": {
+      "site": {
+        "landmark": "De navigatie is een landmark met een naam, zodat een gebruiker van een schermlezer er direct naartoe kan springen vanuit de lijst met landmarks.",
+        "disclosure": "Een knop voor een submenu kondigt aan of het uitgevouwen is; Enter of Spatie vouwt het uit of vouwt het samen en Tab gaat door naar de koppelingen.",
+        "escape": "Escape sluit het geopende submenu en zet de focus terug op de knop ervan.",
+        "current": "De koppeling naar de huidige pagina heeft aria-current en een achtergrond, niet alleen een andere tekstkleur."
+      },
+      "menu": {
+        "open": "Enter, Spatie of de pijl Omlaag vouwt het menu uit en plaatst de focus op het eerste item; de pijl Omhoog vouwt het menu uit en plaatst de focus op het laatste item.",
+        "arrows": "De pijlen Omhoog en Omlaag gaan door de items en beginnen aan het eind weer bij het andere uiteinde; Home en End springen naar het eerste en het laatste item.",
+        "escape": "Escape sluit het menu en geeft de focus terug aan de knop; Tab sluit het menu en gaat verder.",
+        "role": "Alleen dit actiemenu gebruikt de rol menu; een lijst met koppelingen blijft een navigatie.",
+        "disabled": "Een uitgeschakeld item ziet eruit als een uitgeschakelde knop en de pijltoetsen slaan het over; noem de reden met aria-describedby."
+      },
+      "breadcrumbs": {
+        "landmark": "Het broodkruimelpad is een landmark met een naam.",
+        "list": "De stappen zijn een geordende lijst, zodat een schermlezer het aantal stappen aankondigt.",
+        "current": "De laatste stap is de huidige pagina: het is tekst, geen koppeling, en heeft aria-current=\"page\"."
+      },
+      "pagination": {
+        "landmark": "De paginering is een landmark met een naam; elke paginakoppeling heet \"Pagina 3\", niet alleen \"3\".",
+        "current": "De huidige pagina heeft aria-current=\"page\" en een achtergrond, niet alleen een andere tekstkleur.",
+        "disabled": "Op de eerste en laatste pagina blijven Vorige en Volgende op hun plaats als niet-beschikbare koppelingen die Tab overslaat."
+      },
+      "tabs": {
+        "tab": "Tab gaat in de tablijst alleen naar de geselecteerde tab; de volgende Tab gaat naar de inhoud van het paneel.",
+        "arrows": "De pijlen Links en Rechts gaan naar de vorige en volgende tab en beginnen aan het eind weer bij het andere uiteinde; Home en End springen naar de eerste en de laatste tab.",
+        "panel": "Elke tab bestuurt een paneel, en het paneel is benoemd door zijn tab.",
+        "activation": "Een tab wordt geselecteerd zodra de focus erop staat, zodat het paneel altijd overeenkomt met de gefocusde tab."
+      },
+      "accordion": {
+        "native": "Een item is een standaard details-element: Enter of Spatie op de samenvatting vouwt het uit of vouwt het samen, en een schermlezer kondigt het aan als uitgevouwen of samengevouwen.",
+        "group": "Items met dezelfde naam behoren tot een groep: het openen van één item sluit de anderen.",
+        "motion": "De chevron draait met een korte overgang die stopt als de bezoeker verminderde beweging verkiest."
+      },
+      "language": {
+        "path": "Elke koppeling gaat naar dezelfde pagina in de andere taal, met dezelfde querystring en hetzelfde anker.",
+        "cookie": "Een klik onthoudt de keuze in de taalcookie, zodat het volgende bezoek aan het rootadres die taal opent.",
+        "fallback": "Op een pagina die niet bestaat, verwijzen de koppelingen naar de startpagina van elke taal."
+      },
+      "headerMenus": {
+        "pattern": "Elke menuknop kondigt een menu aan (aria-haspopup en aria-expanded); de items zijn keuzerondjes van het menu, en aria-checked markeert de huidige keuze.",
+        "keys": "Enter, spatie of de pijl omlaag opent het menu bij het gekozen item; de pijltjes, Home en End verplaatsen de keuze, Escape sluit het menu en geeft de focus terug aan de knop, en een klik erbuiten sluit het ook.",
+        "language": "De taalitems zijn links met hreflang en lang; een keuze behoudt de pagina, de querystring en het anker.",
+        "appearance": "Systeem volgt de instelling van het apparaat; een kleurenschema of kleurthema geldt direct en wordt onthouden in een cookie."
+      },
+      "skip": {
+        "first": "De overslaanlink is het eerste element dat Tab op elke pagina bereikt.",
+        "visible": "Hij is alleen zichtbaar zolang hij de focus heeft, met de focusring en een kleurenpaar dat de contrastcontrole doorstaat.",
+        "target": "Enter verplaatst de focus naar het hoofdgebied, zodat de volgende Tab bij de inhoud begint."
+      }
+    }
+  },
+  "overlays": {
+    "dialog": {
+      "title": "Dialoog",
+      "when": "Gebruik een dialoog voor een beslissing of een kort taakje dat voltooid moet zijn voordat de bezoeker verdergaat.",
+      "open": "Dialoog openen",
+      "heading": "Bericht verwijderen?",
+      "text": "Het bericht wordt verwijderd uit uw inbox en kan niet hersteld worden.",
+      "cancel": "Annuleren",
+      "confirm": "Bericht verwijderen",
+      "removed": "Het bericht is verwijderd.",
+      "openLong": "Lange dialoog openen",
+      "longHeading": "De map ProjectDocumentationForInternationalEditorialTeamsArchive2026 en de volledige inhoud verwijderen?",
+      "longText": "Alle bestanden in deze map en de onderliggende mappen worden naar de prullenbak verplaatst. De mappenstructuur wordt uit de mediabibliotheek verwijderd.",
+      "longDetails": "Bestanden die op gepubliceerde pagina’s worden gebruikt, blijven in de prullenbak totdat ze veilig kunnen worden verwijderd. Controleer de bestanden en hun gebruik voordat u doorgaat.",
+      "longAdvice": "U kunt deze bewerking annuleren en terugkeren naar de bibliotheek. Bevestig pas nadat u de geselecteerde map en de inhoud hebt gecontroleerd.",
+      "longConfirm": "Map verwijderen"
+    },
+    "drawer": {
+      "title": "Zijpaneel",
+      "when": "Gebruik een zijpaneel voor secundaire inhoud naast de pagina, zoals filters, die de bezoeker kan instellen en sluiten.",
+      "open": "Filters openen",
+      "heading": "Filters",
+      "text": "Beperk de lijst met resultaten.",
+      "inStock": "Op voorraad",
+      "onSale": "In aanbieding",
+      "apply": "Resultaten tonen"
+    },
+    "lightbox": {
+      "title": "Lightbox",
+      "when": "Gebruik de lightbox om de afbeeldingen van een galerij beeldvullend te bekijken, één voor één.",
+      "open": "Viewer openen",
+      "first": "Staande afbeelding",
+      "second": "Tweede afbeelding"
+    },
+    "tooltip": {
+      "title": "Tooltip",
+      "when": "Gebruik een tooltip voor een korte hint bij een pictogram of een kort label, nooit voor informatie die nodig is om verder te gaan.",
+      "hidden": "Verborgen tot aanwijzen of focus",
+      "shown": "Getoond",
+      "price": "De prijs bevat 19 % BTW.",
+      "priceLabel": "Over de prijs",
+      "priceNote": "49,90 EUR"
+    },
+    "toast": {
+      "title": "Toast",
+      "when": "Gebruik een toast om een voltooide actie te bevestigen, wanneer de bezoeker geen reactie hoeft te geven.",
+      "try": "Uitproberen",
+      "kinds": "Soorten",
+      "show": {
+        "info": "Informatie tonen",
+        "success": "Succes tonen",
+        "warning": "Waarschuwing tonen",
+        "error": "Fout tonen"
+      },
+      "messages": {
+        "info": "Uw concept is klaar voor beoordeling.",
+        "success": "Uw bericht is verzonden.",
+        "warning": "De verbinding is traag.",
+        "error": "Het bericht kon niet verzonden worden. Probeer het opnieuw."
+      },
+      "undo": "Ongedaan maken",
+      "withAction": "Melding met actie tonen"
+    },
+    "notes": {
+      "dialog": {
+        "trap": "Tab en Shift+Tab blijven binnen het dialoogvenster; de pagina erachter is onbereikbaar.",
+        "escape": "Escape sluit het dialoogvenster; hetzelfde doet de sluitknop.",
+        "focus": "De focus gaat bij het openen naar het dialoogvenster en keert terug naar de knop die het heeft geopend.",
+        "name": "Een schermlezer kondigt het dialoogvenster aan met de koptekst als naam.",
+        "scroll": "Een lijn boven de acties wijst op verborgen inhoud verderop. De lijn verdwijnt zodra u het einde bereikt."
+      },
+      "drawer": {
+        "same": "Het zijpaneel is het dialoogvenster aan de rechterrand, dus het wordt op dezelfde manier bediend en aangekondigd.",
+        "trap": "Tab en Shift+Tab blijven binnen het zijpaneel; de pagina erachter is onbereikbaar.",
+        "escape": "Escape sluit het zijpaneel en geeft de focus terug aan de knop die het heeft geopend."
+      },
+      "tooltip": {
+        "trigger": "De tooltip verschijnt wanneer de aanwijzer op het besturingselement staat en wanneer dit besturingselement focus heeft, en hij neemt nooit de focus over.",
+        "describedby": "Hij is met aria-describedby aan het besturingselement gekoppeld, zodat een schermlezer hem na de naam voorleest.",
+        "escape": "Escape verbergt hem zonder de aanwijzer of focus te verplaatsen; de aanwijzer kan naar de tooltip zelf gaan.",
+        "only": "Een tooltip draagt nooit zelf informatie: op aanraakschermen is hover niet zichtbaar, dus dezelfde informatie moet op de pagina staan."
+      },
+      "toast": {
+        "live": "Het toast-gebied is een live-regio (polite) die vanaf het begin op de pagina staat, zodat een schermlezer elk nieuw bericht aankondigt.",
+        "focus": "Een toast verplaatst nooit de focus; de sluitknop is met Tab bereikbaar, net als elk ander besturingselement.",
+        "time": "Een succes sluit na vijf seconden; een info of waarschuwing blijft vijf seconden plus 0,4 seconde per woord staan; een fout blijft staan tot hij wordt gesloten.",
+        "pause": "Een toast neemt buiten zijn knop geen klikken aan en blokkeert dus nooit het bedieningselement eronder. De timer stopt zolang de aanwijzer op de knop staat of de focus in de toast ligt.",
+        "place": "Toasts verschijnen rechtsonder, op kleine schermen over de hele breedte; in een formulier blijven ze boven de meeschuivende actiebalk (bxToastClearance op de balk), zodat ze Opslaan nooit bedekken."
+      },
+      "lightbox": {
+        "keys": "De pijltoetsen, Escape en Tab werken zoals in een dialoogvenster; de pijlknoppen hebben een naam en voorbij het einde begint het weer aan de andere kant.",
+        "phone": "Onder 768 px gebruikt de afbeelding de volle breedte en staan de pijlen op de randen op een doorschijnend vlak, elk minstens 44 px; vanaf 768 px staan ze naast de afbeelding.",
+        "original": "Op een telefoon opent Origineel bekijken de grootste afbeelding in hetzelfde tabblad; het is een gewone link en werkt zonder script."
+      }
+    },
+    "dialogForm": {
+      "title": "Dialoogvenster met formulier",
+      "when": "Gebruik het voor een korte taak met enkele velden. De velden vullen de breedte van het paneel, de acties staan op één rij met gelijke ruimte en lopen op een telefoon door.",
+      "open": "Formulierdialoog openen",
+      "heading": "Een collega uitnodigen",
+      "emailLabel": "E-mailadres van de collega die de uitnodiging voor het redactieteam moet ontvangen",
+      "emailError": "Voer een adres in zoals naam@example.org.",
+      "nameLabel": "Weergavenaam (optioneel)",
+      "cancel": "Annuleren",
+      "draft": "Concept opslaan",
+      "send": "Uitnodiging verzenden"
+    },
+    "snackbar": {
+      "title": "Feedbackmelding (snackbar)",
+      "when": "Gebruik het om te bevestigen dat opslaan klaar is. Het verschijnt bij elke breedte gecentreerd onderaan en blijft boven een vaste formulierbalk.",
+      "show": "Opslagbevestiging tonen",
+      "message": "Uw profiel is opgeslagen."
+    }
+  },
+  "display": {
+    "postCards": {
+      "title": "Openbare artikelkaarten",
+      "when": "Gebruik een openbare artikelkaart om te linken naar een artikel met een datum, een afbeelding of plaatsaanduiding en een korte voorvertoning.",
+      "outlined": "Artikelkaart met rand",
+      "filled": "Artikelkaart met achtergrond",
+      "excerpt": "Een korte voorvertoning helpt bezoekers het volgende artikel te kiezen."
+    },
+    "cards": {
+      "title": "Kaart en lijst",
+      "when": "Gebruik een kaart om één onderwerp met bijbehorende acties te groeperen en een lijst voor rijen van hetzelfde type.",
+      "variants": "Kaarten",
+      "outlined": "Kaart met omlijning",
+      "filled": "Gevulde kaart",
+      "plain": "Kaart zonder acties",
+      "text": "Een kaart bevat één onderwerp: een kop, een korte tekst en de bijbehorende acties.",
+      "action": "Meer lezen"
+    },
+    "lists": {
+      "title": "Lijsten",
+      "rows": "Laatste berichten",
+      "steps": "Stappen om te publiceren",
+      "first": "Welkom",
+      "firstText": "Eerste stappen met de starter",
+      "second": "Reservekopie voltooid",
+      "secondText": "Alle bestanden zijn opgeslagen",
+      "step1": "Schrijf de tekst",
+      "step2": "Controleer de voorbeeldweergave",
+      "step3": "Publiceer de pagina",
+      "emptyTitle": "Nog geen berichten",
+      "emptyText": "Een lijst zonder rijen toont in plaats daarvan een lege staat."
+    },
+    "table": {
+      "title": "Tabel",
+      "when": "Gebruik een tabel om rijen en kolommen te vergelijken; voeg sorteren, filteren en pagina's toe bij veel rijen.",
+      "simple": "Eenvoudige tabel",
+      "zebra": "Zebrastrepen met totaalrij",
+      "interactive": "Sorteren, filteren en paginering",
+      "empty": "Lege tabel",
+      "total": "Totaal",
+      "captionSimple": "Grote steden (eenvoudig)",
+      "captionZebra": "Grote steden (met zebrastrepen en totalen)",
+      "captionInteractive": "Grote steden (sorteerbaar, filterbaar, met paginering)",
+      "captionEmpty": "Grote steden (geen rijen)",
+      "columns": {
+        "city": "Stad",
+        "population": "Inwoners",
+        "area": "Oppervlakte (km²)",
+        "updated": "Bijgewerkt",
+        "nearby": "Nabijgelegen steden"
+      }
+    },
+    "status": {
+      "title": "Badge, chip en avatar",
+      "when": "Gebruik een badge voor een status, een chip voor een korte waarde die verwijderd kan worden en een avatar voor een persoon.",
+      "badges": "Badges",
+      "chips": "Chips",
+      "chipList": "Geselecteerde kleuren",
+      "fixed": "Vaste waarde",
+      "reset": "Chips herstellen",
+      "avatars": "Avatars",
+      "tones": {
+        "neutral": "Concept",
+        "success": "Actief",
+        "warning": "In behandeling",
+        "error": "Mislukt",
+        "info": "Nieuw"
+      },
+      "chip": {
+        "red": "Rood",
+        "green": "Groen",
+        "blue": "Blauw"
+      }
+    },
+    "format": {
+      "title": "Datums, tijden en getallen",
+      "when": "Gebruik deze voor elke datum, tijd en elk getal dat een bezoeker leest, zodat alle zeven talen de Europese regel volgen.",
+      "input": "Tijdstempel van de API, in UTC:",
+      "caption": "Dezelfde waarden in de zeven talen",
+      "language": "Taal",
+      "date": "Datum",
+      "time": "Tijd (Berlijn)",
+      "number": "Getal",
+      "percent": "Procent",
+      "wait": "Wachten",
+      "live": "In de taal van de pagina:"
+    },
+    "trend": {
+      "title": "Verloopgrafiek",
+      "when": "Gebruik een verloopgrafiek voor een of twee waarden per dag over een week tot een kwartaal; toon een enkel cijfer als getal en een vergelijking van namen als lijst.",
+      "month": "30 dagen met vergelijking",
+      "view": "Weergave",
+      "chart": "Grafiek",
+      "table": "Tabel",
+      "views": "Paginaweergaven",
+      "visitors": "Bezoekers",
+      "before": "Paginaweergaven daarvoor, gemiddeld 84 per dag",
+      "first": "De eerste getelde dagen"
+    },
+    "rank": {
+      "title": "Ranglijst",
+      "when": "Gebruik een ranglijst voor de paar grootste van veel namen met elk één getal; gebruik voor rijen met meer waarden de tabel.",
+      "top": "De eerste vijf",
+      "complete": "Alle tien met hun aandeel",
+      "name": "Pagina",
+      "count": "Weergaven",
+      "share": "Aandeel",
+      "home": "Startpagina"
+    },
+    "notes": {
+      "card": {
+        "heading": "Een kaart is een artikel benoemd door zijn kop; het niveau van de kop wordt bepaald door de pagina, zodat de structuur klopt.",
+        "actions": "De knoppen van een kaart staan na de tekst, in leesvolgorde en Tab-volgorde.",
+        "order": "Een kaart is geen link als geheel; elke link of knop erin behoudt zijn eigen Tab-stop.",
+        "listSemantics": "Een lijst wordt aangekondigd met het aantal items, bijvoorbeeld \"lijst, 2 items\".",
+        "listEmpty": "Een lijst zonder rijen toont een lege staat, die wordt voorgelezen als een kop met een korte uitleg."
+      },
+      "table": {
+        "caption": "Een tabel wordt aangekondigd met naam en grootte; de eerste kolom wordt voorgelezen als rij-koptekst vóór elke cel.",
+        "sort": "Een sorteerbare kolomkop is een knop: Tab bereikt deze, Enter of Spatie sorteert, en de kolom wordt aangekondigd als oplopend of aflopend gesorteerd.",
+        "filter": "Typen in het filterveld wijzigt de rijen; het aantal overgebleven rijen wordt zonder onderbreking aangekondigd.",
+        "paging": "Vorige en Volgende zijn echte knoppen in Tab-volgorde; aan het einde van het bereik blijven ze focusbaar en worden ze aangekondigd als niet beschikbaar.",
+        "scroll": "Op een smal scherm behoudt de tabel haar kolommen en scrollt zijwaarts in een gebied dat de focus kan krijgen, zodat de pijltoetsen het scrollen; de pagina zelf scrolt niet zijwaarts."
+      },
+      "status": {
+        "text": "Een badge geeft de status altijd in woorden; de vorm van het pictogram en de kleur ondersteunen alleen de tekst.",
+        "chip": "Een chip met verwijderknop wordt voorgelezen als \"Rood verwijderen, knop\"; na verwijderen van een chip gaat de focus naar het volgende element.",
+        "avatar": "Een avatar wordt voorgelezen als een afbeelding met de naam van de persoon, of deze nu een foto of initialen toont."
+      },
+      "format": {
+        "zone": "Tijden worden opgeslagen in UTC en getoond in de tijdszone van de instellingen, standaard Europe/Berlin.",
+        "clock": "De klok gebruikt 24 uur in alle talen; Engels gebruikt de Britse volgorde dag en maand.",
+        "live": "De regel onder de tabel gebruikt de taal van de pagina en verandert mee bij het wisselen van taal."
+      },
+      "trend": {
+        "slider": "De grafiek is één tabstop en wordt voorgelezen als schuifregelaar met de naam ‘Dag in de grafiek’; de pijltjestoetsen gaan een dag verder, Page Up en Page Down een week, Home en End naar de eerste en de laatste dag, en Escape sluit de waarden.",
+        "pointer": "De muis toont de dichtstbijzijnde dag zonder dat iemand hoeft te mikken; na een tik blijven de waarden staan tot de volgende tik elders, en de pagina blijft scrollen.",
+        "table": "De tabel bevat elke waarde van de grafiek in dezelfde hoogte, met de nieuwste dag bovenaan; bij het wisselen verschuift er niets op de pagina.",
+        "colour": "De tweede reeks is gestreept en heeft ringen in plaats van gevulde punten, zodat beide verschillen ook als de kleuren van een merk op elkaar lijken; de legenda toont dezelfde tekens."
+      },
+      "rank": {
+        "text": "Een naam staat er altijd als tekst en nooit als link, want iedereen kan een adres verzinnen.",
+        "bar": "De balk vergelijkt elke regel met de eerste en helpt alleen het oog: schermlezers lezen de naam en het getal voor.",
+        "long": "Een lange naam blijft op één regel en eindigt met een beletselteken; in een dialoogvenster mag hij afbreken en staat hij er helemaal.",
+        "room": "Reserveer de hoogte van alle regels, zodat een kortere lijst niets op de pagina verschuift."
+      }
+    }
+  },
+  "feedback": {
+    "alerts": {
+      "title": "Melding en banner",
+      "when": "Gebruik een melding om de bezoeker te informeren over het resultaat van een actie of een situatie die de bezoeker moet kennen; plaats haar bovenaan de pagina voor een banner.",
+      "tones": "Soorten",
+      "withHeading": "Met kop en een waarschuwing die niet onderbreekt",
+      "messages": {
+        "info": "De openingstijden veranderen tijdens de feestdagen.",
+        "success": "Uw wijzigingen zijn opgeslagen.",
+        "warning": "Uw sessie eindigt over vijf minuten.",
+        "error": "Het bericht kon niet verzonden worden."
+      },
+      "tone": {
+        "info": "Informatie",
+        "success": "Succes",
+        "warning": "Waarschuwing",
+        "error": "Fout"
+      },
+      "savedTitle": "Profiel opgeslagen",
+      "savedText": "Het nieuwe adres wordt voortaan gebruikt.",
+      "failedTitle": "Betaling mislukt",
+      "failedText": "Controleer het kaartnummer en probeer het opnieuw.",
+      "politeTitle": "Onderhoud vanavond",
+      "politeText": "De site is niet beschikbaar van 02:00 tot 03:00.",
+      "roles": {
+        "title": "Rol en live-regio",
+        "caption": "Rol en live-regio van elke soort",
+        "tone": "Soort",
+        "role": "Rol",
+        "live": "Live-regio"
+      },
+      "try": {
+        "title": "Uitproberen",
+        "success": "Een succesmelding toevoegen",
+        "error": "Een foutmelding toevoegen",
+        "clear": "Meldingen verwijderen",
+        "added": {
+          "success": "Het bericht is toegevoegd.",
+          "error": "Er is iets misgegaan."
+        }
+      }
+    },
+    "loading": {
+      "title": "Laadskelet, laadindicator en voortgang",
+      "when": "Gebruik een laadskelet voor inhoud van bekende vorm, een spinner voor een korte onbekende wachttijd en voortgang voor een bekende wachttijd.",
+      "skeletons": "Laadskeletten",
+      "spinners": "Laadindicators",
+      "progress": "Voortgang",
+      "messages": "Berichten laden",
+      "upload": "Uploaden",
+      "unknown": "Bestand voorbereiden",
+      "live": "Uploaden in uitvoering",
+      "advance": "20 % verder",
+      "restart": "Opnieuw starten"
+    },
+    "states": {
+      "title": "Lege staat, foutstatus en verzoeklimiet",
+      "when": "Gebruik een lege staat voor ontbrekende inhoud, een foutstatus voor mislukt laden en een verzoeklimiet-melding voor een wachttijd.",
+      "empty": {
+        "title": "Lege staten",
+        "heading": "Nog geen berichten",
+        "text": "Ontvangen berichten verschijnen hier.",
+        "action": "Een bericht schrijven",
+        "searchHeading": "Niets gevonden",
+        "searchText": "Probeer een ander woord of verwijder het filter."
+      },
+      "error": {
+        "title": "Foutstaten",
+        "retry": "Opnieuw proberen",
+        "json": "De probleem-JSON van het eerste voorbeeld (RFC 9457)"
+      },
+      "origin": {
+        "title": "Verkeerd adres voor formulieren"
+      },
+      "rate": {
+        "title": "Te veel verzoeken (429)",
+        "try": "Te veel verzoeken verzenden",
+        "hide": "De melding verbergen"
+      },
+      "problem": {
+        "title": "De service is niet beschikbaar",
+        "detail": "De bestellingsservice reageert niet. Uw gegevens zijn veilig; probeer het over enkele minuten opnieuw."
+      }
+    },
+    "notes": {
+      "alerts": {
+        "roles": "Informatie en succes onderbreken niet (rol status) en worden voorgelezen als de schermlezer vrij is; waarschuwing en fout onderbreken (rol alert) en worden direct voorgelezen.",
+        "tone": "Een melding noemt haar soort in woorden, zoals \"Waarschuwing\", en toont een pictogram; kleur is nooit het enige teken.",
+        "dynamic": "Een bericht wordt voorgelezen als het na het laden van de pagina verschijnt of verandert; een bericht dat al op de pagina staat, wordt voorgelezen als onderdeel van de pagina. Een later toegevoegde melding die niet onderbreekt, toont eerst een lege statusregio en krijgt haar tekst een frame later, zodat schermlezers haar aankondigen.",
+        "banner": "Een banner is een melding bovenaan de pagina; zij behoudt haar rol en heeft geen sluitknop tenzij de bezoeker erop kan handelen."
+      },
+      "loading": {
+        "busy": "Een laadskelet en een laadindicator zijn als bezig gemarkeerd en zeggen één keer \"Bezig met laden\"; de grijze vormen zijn verborgen voor schermlezers.",
+        "motion": "Bij verminderde beweging blijven laadskelet en laadindicator stilstaan, en geeft de tekst aan dat er geladen wordt.",
+        "progress": "Voortgang wordt voorgelezen met naam en waarde, bijvoorbeeld \"Uploaden, 65 %\"; een voortgang zonder waarde wordt voorgelezen als \"In uitvoering\"."
+      },
+      "states": {
+        "empty": "Een lege staat is een kop met een korte uitleg en, indien aanwezig, een knop voor de volgende stap.",
+        "error": "Een foutstatus is een melding en wordt direct voorgelezen; hij noemt wat misging en biedt een manier om het opnieuw te proberen.",
+        "problem": "Status, type en instantie van het probleem worden vermeld als termen en waarden; de titel en de detail zijn de melding.",
+        "rate": "De melding voor te veel verzoeken onderbreekt niet, omdat de limiet verwacht wordt; zij noemt de wachttijd één keer in woorden en telt niet af."
+      }
+    }
+  },
+  "templates": {
+    "hero": {
+      "title": "Heldensectie",
+      "when": "De heldensectie opent een pagina met de ene hoofdboodschap; de pagina vult de plekken en het sjabloon voegt zelf geen inhoud toe.",
+      "short": "Korte naam",
+      "long": "Naam van 12 tekens",
+      "text": "Een korte regel onder de kop.",
+      "action": "Hoofdactie"
+    },
+    "content": {
+      "title": "Inhoudssectie",
+      "when": "Een inhoudssectie draagt één boodschap met kop, tekst en media; de tekstkant wisselt van sectie tot sectie.",
+      "left": "Tekst links",
+      "right": "Tekst rechts",
+      "heading": "Pagina's zijn code",
+      "text": "Elke pagina is een component, dus een wijziging is een codewijziging die u kunt reviewen en testen.",
+      "media": "Mediaplek"
+    },
+    "starterPictures": {
+      "title": "Diagram en illustratie",
+      "when": "Een diagram laat zien hoe onderdelen bij elkaar horen of op elkaar volgen. Het wordt getekend uit zijn labels, dus het spreekt elke taal en volgt het kleurthema. Een illustratie staat één keer per onderwerp en zegt in één beeld waar het over gaat."
+    },
+    "tiles": {
+      "title": "Tegelraster",
+      "when": "Het tegelraster toont enkele gelijkwaardige onderwerpen, elk met pictogram, kop, korte tekst en, zodra de pagina bestaat, een link.",
+      "news": "Nieuws",
+      "newsText": "De nieuwste artikelen van de site.",
+      "contact": "Contact",
+      "contactText": "Manieren om contact op te nemen.",
+      "admin": "Beheer",
+      "adminText": "De inhoud en de instellingen beheren.",
+      "link": "Meer lezen"
+    },
+    "notes": {
+      "hero": {
+        "slots": "De plekken zijn kop, tekst, acties en media; wat de pagina daar plaatst, wordt in die volgorde gelezen.",
+        "heading": "De kopplek is een kop van het niveau dat de pagina bepaalt; er is maar één h1 per pagina.",
+        "empty": "Een plek zonder inhoud is verborgen en laat geen gat achter."
+      },
+      "content": {
+        "order": "Op elk schermformaat komt eerst de kop, dan de tekst, dan het medium; de kant verandert alleen de plaats van het beeld.",
+        "heading": "De kop heeft het niveau dat de pagina bepaalt, één onder de kop van de pagina.",
+        "media": "Het medium is decoratief of brengt zijn eigen alternatieve tekst mee."
+      },
+      "tiles": {
+        "list": "De tegels vormen een lijst; een schermlezer meldt het aantal items.",
+        "link": "Een tegel met link heeft één link met zichtbare tekst; de tegel als geheel is geen link.",
+        "hover": "De rand wordt primair bij aanwijzen; de focus is te zien op de link zelf."
+      }
+    }
+  },
+  "shells": {
+    "example": "Voorbeeld",
+    "themes": "Beide thema's zijn ontworpen: de themaschakelaar van deze pagina toont het voorbeeld licht of donker.",
+    "slots": {
+      "title": "Slots",
+      "auth": "Slots van de inlogschil",
+      "slot": "Slot",
+      "selector": "Gemarkeerd met",
+      "content": "Wat erin hoort",
+      "default": "niets (het standaardslot)"
+    },
+    "auth": {
+      "title": "Inlogschil",
+      "when": "Voor inlog-, uitnodigings- en instelpagina's: een gecentreerde kaart met merk, kop, inhoud en links. De app voegt de formulierlogica en de routes toe.",
+      "brand": "basic",
+      "heading": "Inloggen",
+      "email": "E-mailadres",
+      "password": "Wachtwoord",
+      "submit": "Inloggen",
+      "help": "Help",
+      "privacy": "Privacy",
+      "slots": {
+        "brand": {
+          "name": "Merk",
+          "text": "De naam of het logo boven de kaart."
+        },
+        "heading": {
+          "name": "Kop",
+          "text": "Het eerste in de kaart. De app gebruikt hier een h1."
+        },
+        "body": {
+          "name": "Inhoud",
+          "text": "Het formulier, de tekst van een uitnodiging of een stap van de instelling."
+        },
+        "links": {
+          "name": "Links",
+          "text": "Help, privacy of een taalkeuze onder de kaart."
+        }
+      }
+    },
+    "notes": {
+      "auth": {
+        "landmarks": "De schil heeft geen eigen landmarks. De app zet haar main-element eromheen en gebruikt een h1 als kop; hier is de kop een niveau lager, omdat deze pagina een eigen h1 heeft.",
+        "labels": "Elk veld heeft een zichtbaar label. Een fout verschijnt onder het veld en wordt voorgelezen, zoals bij het formulierveld beschreven.",
+        "order": "De tabvolgorde is merk, velden, knop en de links onder de kaart."
+      }
+    }
+  },
+  "shellsEmail": {
+    "title": "E-mailopmaak",
+    "when": "Het voorbeeld gebruikt het Twig-sjabloon voor productie en openbare exploitantgegevens.",
+    "frame": "E-mailvoorbeeld van de server",
+    "example": {
+      "title": "Voorbeeld",
+      "show": "Voorbeeld tonen"
+    },
+    "tokens": {
+      "title": "Tokenset",
+      "text": "De waarden komen uit design/tokens.email.json, die yarn tokens:build genereert uit de tokenbron: vaste kleuren van het lichte schema en groottes in pixels, geen CSS-variabelen.",
+      "caption": "Kleuren van de tokenset voor e-mail",
+      "role": "Rol",
+      "value": "Kleur",
+      "font": "Lettertypestapel, alleen systeemlettertypen, omdat mailclients het weblettertype niet laden:"
+    },
+    "limits": {
+      "title": "Beperkingen",
+      "light": "Alleen het lichte schema: een donkere variant is er niet.",
+      "dark": "De donkere modus van een mailclient is niet te sturen; sommige clients keren kleuren zelf om.",
+      "tables": "De opmaak is een tabel van 680 pixels breed, daaronder vloeiend, omdat oudere clients moderne opmaak niet ondersteunen.",
+      "resources": "De openbare merkafbeelding is de enige externe bron; geen externe lettertypen of tracking.",
+      "escape": "Twig ontsnapt tekstvelden. Alleen het gekozen sjabloon en de gekozen taal worden weergegeven."
+    },
+    "preview": {
+      "template": "Sjabloon",
+      "language": "Taal",
+      "loading": "Voorbeeld laden…",
+      "error": "Het voorbeeld kon niet worden geladen.",
+      "html": "HTML-voorbeeld"
+    }
+  },
+  "site": {
+    "header": {
+      "title": "Paginakop",
+      "when": "Gebruik het als koptekst van elke openbare pagina. De website stelt de opties één keer in (navigatie naast het logo, in het midden of geen; accounttoegang; logo); de voorbeelden hieronder schakelen ze live om. Onder 1024 px houdt de balk het logo, de accounttoegang en een menuknop.",
+      "choose": "Opties van de voorbeelden",
+      "desktop": "Desktopbalk (vanaf 1024 px)",
+      "scroll": "Op een smal scherm houden de voorbeelden hun echte breedte: scrol ze opzij om ze helemaal te zien.",
+      "phone": "Telefoonbalk en geopend menu (onder 1024 px)",
+      "options": {
+        "align": "Navigatie",
+        "navigation": "Hoofdnavigatie",
+        "account": "Accounttoegang",
+        "logo": "Logo",
+        "phoneHeight": "Hoogte op de telefoon"
+      },
+      "values": {
+        "start": "Naast het logo",
+        "center": "In het midden",
+        "true": "Zichtbaar",
+        "false": "Verborgen",
+        "full": "Merklogo",
+        "wordmark": "Woordmerk",
+        "mark": "Beeldmerk",
+        "default": "Standaard",
+        "compact": "Compact"
+      },
+      "table": {
+        "title": "Opties",
+        "caption": "Opties van de koptekst",
+        "name": "Optie",
+        "values": "Waarden",
+        "default": "Standaard",
+        "effect": "Effect"
+      },
+      "effects": {
+        "align": "Waar de hoofdnavigatie in de desktopbalk staat: naast het logo of in het midden van de balk. Zonder navigatie geen effect.",
+        "navigation": "false geeft de gerichte koptekst voor inloggen en vergelijkbare pagina's: logo, taal, weergave, geen hoofdnavigatie en geen menuknop.",
+        "account": "Toont de accounttoegang (Inloggen, of het menu van een ingelogde persoon) aan het rechtereinde van de balk, ook op telefoons; verborgen laat hij geen gat.",
+        "logo": "Het logo uit de merkset: het volledige logo, het woordmerk of het beeldmerk; de hoogte is het token layout.logoHeight.",
+        "phoneHeight": "Compact gebruikt layout.headerHeightPhoneCompact onder sm; vanaf sm geldt de normale hoogte. Voorbeelden behouden hun eigen afstanden."
+      },
+      "taskPages": "Gericht (taakpagina’s)",
+      "signedInAccount": "Aangemelde accountknop"
+    },
+    "footer": {
+      "title": "Paginavoet",
+      "when": "Gebruik het als voettekst van elke openbare pagina: de contactkaart en de juridische links in kolommen, en één compacte rij met het copyright, de talen en het weergavemenu. Op kleine schermen staan de kolommen onder elkaar."
+    },
+    "footerOptions": {
+      "title": "Voettekstopties",
+      "when": "Kies het oppervlak, de kolommen, de contactlabels en de positie van de taalkeuze.",
+      "claim": "Rustige websites, gebouwd om te blijven.",
+      "nav": {
+        "services": "Diensten",
+        "about": "Over ons",
+        "journal": "Journaal"
+      }
+    },
+    "contactCard": {
+      "title": "Contactkaart",
+      "when": "Gebruik het voor de openbare contactgegevens van de exploitant: naam, persoon, adres, website en de contactwaarden, die de browser na de hydratie ontsleutelt. Het voorbeeld toont een verzonnen exploitant."
+    },
+    "notes": {
+      "header": {
+        "landmark": "De koptekst is een banner-landmark; de logolink draagt de naam van de site. In deze voorbeelden zijn logo en navigatie inert, omdat ze de pagina zouden verlaten.",
+        "menu": "De menuknop opent een schermvullend dialoogvenster met de navigatie, de taallinks en de weergave; de focus blijft erin en Escape sluit het.",
+        "focused": "De gerichte koptekst houdt het taal- en weergavemenu bij elke breedte in de balk en heeft geen menuknop.",
+        "sizes": "Het logo is layout.logoHeight hoog en houdt de koptekst op hoogte; de menuknop is een aanraakvlak van 48 x 48 px met een focusring."
+      },
+      "footer": {
+        "landmark": "De voet is een contentinfo-landmark; elke kolom heeft een kop.",
+        "language": "De taallinks zijn gewone tekstlinks; de huidige taal is onderstreept en gemarkeerd met aria-current."
+      },
+      "card": {
+        "links": "E-mail, telefoon en WhatsApp zijn links met een volledig label; de browser vult ze zonder klik in.",
+        "noscript": "Zonder JavaScript legt een opmerking uit waarom de contactwaarden ontbreken."
+      }
+    },
+    "phoneHeader": {
+      "title": "Kop op de telefoon",
+      "when": "Gebruik een lagere kop op smalle schermen.",
+      "room": "De inhoud bepaalt wanneer de brede balk verandert: zodra de knop en de andere hulpmiddelen minder ruimte overlaten dan de kortste vorm van de navigatie nodig heeft, gaat de navigatie achter de menuknop en blijven de hulpmiddelen staan."
+    },
+    "developer": {
+      "when": "Gebruik de bureauvermelding in de voettekst en als laatste onderdeel van de wettelijke informatie. Een bedrijf activeert beide; contactgegevens verschijnen na hydratatie."
+    }
+  },
+  "contact": {
+    "title": "Contactlink",
+    "when": "Gebruik een contactlink voor een e-mailadres of een telefoon-, mobiel of WhatsApp-nummer van de exploitant: de waarde komt gecodeerd binnen en de browser toont haar na het laden van de pagina als link, zonder klik.",
+    "decoded": {
+      "title": "Gedecodeerd in de browser",
+      "hint": "De stijlgids decodeert verzonnen waarden en verzendt geen verzoek."
+    },
+    "plain": {
+      "title": "Sobere links in een band",
+      "hint": "Gebruik sobere links alleen voor afzonderlijke contactmogelijkheden in een band of voettekst, elk met een pictogram op een eigen regel. Ze worden onderstreept bij aanwijzen en focus en behouden een zichtbare focusrand. Behoud de standaardonderstreping voor links in lopende tekst."
+    },
+    "noscript": {
+      "title": "Zonder JavaScript"
+    },
+    "notes": {
+      "server": "De server-HTML bevat alleen het lege element met zijn soort: geen waarde, geen link en geen leesbaar adres, dus een patroonscraper vindt niets.",
+      "decoded": "Na de hydratatie decodeert de browser de waarde en toont een mailto:-, tel:- of wa.me-link met de waarde als tekst; een WhatsApp-link draagt het WhatsApp-pictogram.",
+      "name": "De link heeft een volledige naam, zoals \"+00 000 000 0000 bellen\"; het nummer in het linkdoel bevat alleen cijfers."
+    }
+  },
+  "richText": {
+    "title": "Opgemaakte tekst",
+    "when": "Opgemaakte tekst is voor de inhoud die de API als HTML levert, zoals een juridische pagina: koppen, tabellen en code krijgen de typografie van de site en contactplaatshouders worden contactlinks.",
+    "notes": {
+      "contact": "Een contactplaatshouder wordt een contactlink in de tekst, gedecodeerd na het laden van de pagina, zoals in de sectie contactlink.",
+      "links": "Links zijn onderstreept en tonen een focusring; een tabel behoudt zijn native structuur, zodat een schermlezer de kopcellen aankondigt.",
+      "structure": "De paginatitel is de enige kop van het eerste niveau; de koppen in de tekst beginnen een niveau lager en behouden hun volgorde."
+    }
+  },
+  "contentPage": {
+    "compactCards": {
+      "title": "Compacte paginakaarten",
+      "when": "Navigeer naar verwante onderdelen met een titel, korte beschrijving en pijl, zonder afbeelding."
+    },
+    "compactHead": {
+      "title": "Compacte paginakop",
+      "when": "Verklein de ruimte in het kruimelpad en beperk de hoogte van de gestapelde afbeelding."
+    },
+    "closingTitle": "Een evenwichtige afsluitende titel vult zijn ruimte op smalle en brede schermen",
+    "title": "Inhoudspagina",
+    "when": "Gebruik de sjabloon voor de inhoudspagina voor elke beheerde pagina, elk groepsoverzicht en elk artikel: een kop met kruimelpad, titel en intro, een gecentreerde leeskolom, kaarten van de subpagina's en een contactbalk aan het eind.",
+    "notes": {
+      "column": "De tekst staat in een leeskolom van ongeveer 46 rem; de hoofdafbeelding en het kaartenraster worden tot ongeveer 68 rem breder.",
+      "cards": "Subpagina's verschijnen als kaarten met afbeelding, titel en teaser: dezelfde kaart voor een groepsoverzicht en voor de kinderen van een pagina.",
+      "cta": "De contactbalk aan het eind haalt zijn tekst uit de vertalingen (page.cta) en verwijst naar het contactformulier."
+    }
+  },
+  "brand": {
+    "title": "Merk",
+    "when": "De merkelementen laten zien van wie de site is: het logo in de kop, de twee merkkleuren, de pictogrammen in het browsertabblad en op het startscherm en de banner boven een pagina.",
+    "logo": {
+      "title": "Logo",
+      "light": "Op een lichte ondergrond",
+      "dark": "Op een donkere ondergrond"
+    },
+    "themes": {
+      "title": "Logo in elk thema",
+      "caption": "{{theme}}, {{scheme}}"
+    },
+    "colors": {
+      "title": "Merkkleuren",
+      "orange": "Merkoranje",
+      "blue": "Merkblauw"
+    },
+    "favicons": {
+      "title": "Favicon-set",
+      "size": "{{size}} x {{size}} px"
+    },
+    "banner": {
+      "title": "Banner",
+      "alt": "Het basic-logo als verlichte letters op een gestructureerde muur"
+    }
+  },
+  "admin": {
+    "example": "Voorbeeld",
+    "layout": {
+      "title": "Beheerlay-out",
+      "when": "Voor elke pagina van de beheerapp: zijbalk met de onderdelen, kopregel met kruimelpad en acties, en de pagina onder haar kop.",
+      "brand": "basic",
+      "signOut": "Afmelden",
+      "text": "Hier staat de inhoud van de pagina, onder haar kop; de breedte volgt de opmaakmodus van de pagina.",
+      "themes": "Het voorbeeld volgt het thema en de modus van deze pagina; de varianten hieronder tonen licht en donker naast elkaar.",
+      "nav": {
+        "styleguide": "Stijlgids",
+        "start": "Startpagina",
+        "contact": "Contact"
+      },
+      "notes": {
+        "landmarks": "In de beheerapp heeft de lay-out een skiplink, een navigatie-landmark, een kopregel en één hoofdgebied met de h1 van de pagina. Hier ingebed laat ze de skiplink en het hoofdgebied weg en gebruikt ze een h4, omdat deze pagina eigen heeft.",
+        "collapse": "Vanaf 1024 px klapt de knop van de zijbalk deze in tot pictogrammen; de labels blijven de toegankelijke namen. Aanwijzen of focussen van een pictogram toont naam en teller, en activeren opent een uitklapmenu met de onderdelen van het gebied. De app onthoudt de toestand, dit voorbeeld niet.",
+        "drawer": "Onder 1024 px opent een menuknop dezelfde navigatie als modale lade: de focus blijft erin, Escape sluit haar en de focus keert terug naar de knop."
+      },
+      "modes": {
+        "choose": "Opmaakmodus van het voorbeeld",
+        "title": "Opmaakmodi",
+        "caption": "Opmaakmodi van het beheerkader",
+        "mode": "Modus",
+        "width": "Breedte",
+        "pages": "Pagina's",
+        "ruler": "Het inhoudsgebied van de pagina: zo breed als de opmaakmodus toestaat.",
+        "names": {
+          "reading": "Lezen",
+          "form": "Formulier",
+          "workspace": "Werkruimte"
+        },
+        "widths": {
+          "reading": "De volledige breedte van de beheerkolom.",
+          "form": "Hoogstens twee kolommen en 960 px.",
+          "workspace": "De hele kolom: de beschikbare ruimte tot 2048 px, gecentreerd, nooit verder dan 256 px van de navigatie."
+        },
+        "uses": {
+          "reading": "Het detail van een contactaanvraag; de melding in plaats van een pagina die het account niet mag zien.",
+          "form": "Instellingen, exploitant en profiel.",
+          "workspace": "Dashboard, contactaanvragen en gebruikers."
+        }
+      }
+    },
+    "tableHeader": {
+      "title": "Tabelkop",
+      "when": "Voor lijsten van records zoals contactaanvragen: sorteerbare kolommen, en de eerste kolom linkt naar het record.",
+      "caption": "Contactaanvragen",
+      "name": "Naam",
+      "subject": "Onderwerp",
+      "received": "Ontvangen",
+      "subjectA": "Vraag over het aanbod",
+      "subjectB": "Verzoek om een offerte",
+      "note": "De kopcellen zijn th met scope=\"col\"; een sorteerbare kolom heeft een knop in haar cel en aria-sort op de cel. De naam in de eerste kolom is de link, zo is elke rij met Tab bereikbaar.",
+      "cue": "Op een smal scherm scrolt de tabel opzij."
+    },
+    "formRow": {
+      "title": "Formulierregel",
+      "when": "Voor elk veld van de beheerformulieren: label boven het veld, hint en fout eronder.",
+      "name": "Naam van de website",
+      "hint": "Verschijnt in de kopregel en in de titel van elke pagina.",
+      "days": "Bewaartermijn in dagen",
+      "error": "Voer een geheel getal van minstens 1 in.",
+      "note": "Label, hint en fout zijn met for en aria-describedby aan het veld gekoppeld; een fout zet aria-invalid en verschijnt als tekst met een pictogram, niet alleen als rode rand."
+    },
+    "palette": {
+      "title": "Opdrachtenpalet",
+      "when": "Zoek pagina’s, instellingen en gegevens via de bovenbalk.",
+      "note": "De focus blijft in het zoekveld bij het doorlopen van de resultaten."
+    },
+    "sidebarEntry": {
+      "moduleOn": "Module aan",
+      "manageModule": "Module beheren",
+      "requiresMail": "vereist E-mail",
+      "title": "Zijbalkitem",
+      "when": "Voor de onderdelen van het beheer in de zijbalk van de beheerlay-out.",
+      "label": "Zijbalkitems",
+      "current": "Dashboard",
+      "other": "Contactaanvragen",
+      "compact": "Reacties",
+      "contact": "Contact",
+      "content": "Inhoud",
+      "pages": "Pagina’s",
+      "posts": "Artikelen",
+      "countNew": "nieuw: {{count}}",
+      "settings": "Instellingen",
+      "legal": "Juridische informatie en privacy",
+      "security": "Beveiliging",
+      "regionFull": "Voorbeeld van de volledige zijbalk",
+      "regionRail": "Voorbeeld van de smalle balk",
+      "note": "Het voorbeeld is het navigatieonderdeel zelf, als volledige zijbalk en als smalle balk. Een gebied is een knop die zijn onderdelen opent, of een link. De huidige pagina heeft aria-current=\"page\", een gevulde achtergrond en een streep. Een teller is een getal met zijn woord in de beschrijving (een bolletje op de smalle balk).",
+      "all": "Alle instellingen",
+      "website": "Website",
+      "design": "Vormgeving",
+      "protection": "Formulierbeveiliging"
+    },
+    "states": {
+      "title": "Uitnodigingstoestanden",
+      "when": "Voor de toestand van een medewerkersaccount en zijn nieuwste uitnodiging in de gebruikerslijst.",
+      "pending": "In afwachting",
+      "expired": "Uitnodiging verlopen",
+      "revoked": "Uitnodiging ingetrokken",
+      "invalidated": "Uitnodiging ongeldig gemaakt",
+      "deliveryFailed": "Bezorging mislukt",
+      "active": "Actief",
+      "deactivated": "Gedeactiveerd",
+      "note": "Elke toestand is een woord in een badge; de toon en zijn pictogram herhalen het alleen, zo hangt de toestand nooit af van kleur."
+    },
+    "profiles": {
+      "title": "Profielkeuze",
+      "when": "In het uitnodigingsvenster en het profielvenster: een of meer profielen voor een medewerkersaccount.",
+      "legend": "Profielen",
+      "admin": "Beheer",
+      "editorial": "Redactie",
+      "contact": "Contactservice",
+      "warning": "Let op: beheerders beheren alle accounts, instellingen en gegevens. Kies dit profiel alleen bewust.",
+      "note": "Eén selectievakje per profiel in een veldgroep met legenda; de app selecteert niets vooraf, het voorbeeld toont één keuze. Het profiel Beheer draagt zijn waarschuwing als hint."
+    },
+    "blocked": {
+      "title": "Geblokkeerde actie met reden",
+      "when": "Als een actie nu niet mogelijk is, bijvoorbeeld het deactiveren van de laatste beheerder.",
+      "action": "Deactiveren",
+      "reason": "Er moet minstens één actieve beheerder blijven, daarom kan dit account niet worden gedeactiveerd.",
+      "note": "De actie blijft zichtbaar maar uitgeschakeld; de reden staat als gewone tekst ernaast, niet als tooltip, zo wordt ze gelezen zonder aanwijzen en zonder focus op een uitgeschakelde knop."
+    },
+    "forbidden": {
+      "title": "403-meldingspagina",
+      "when": "In plaats van een pagina of een record dat het account niet mag zien.",
+      "heading": "Geen toegang",
+      "text": "Uw account mag dit onderdeel of deze inhoud niet openen. Denkt u dat dat wel zou moeten, vraag het dan aan een beheerder.",
+      "back": "Terug naar het dashboard",
+      "note": "De melding toont alleen de uitleg en een link terug: geen gegevens en geen plaatshouder van de geweigerde pagina, waarvan het verzoek nooit wordt verzonden."
+    },
+    "hint": {
+      "title": "Eenmalige tip",
+      "when": "Voor optionele uitleg die ingeklapt achter een infoknop begint.",
+      "note": "Klik op de infoknop om de hint te openen. Klik opnieuw of verberg de hint om hem te sluiten. De toestand blijft per account bewaard; actuele toestanden en fouten blijven zichtbaar.",
+      "text": "Een optionele hint begint ingeklapt. Open hem wanneer u de uitleg nodig hebt."
+    },
+    "media-detail": {
+      "title": "Mediadetail",
+      "when": "Voor een compacte voorbeeldstatus en optionele uitleg onder de gebruikslijst.",
+      "note": "Statisch voorbeeld met de stijlen van het mediadetail, status en hints; zonder API-verzoek.",
+      "demo": {
+        "details": "Afbeeldingsdetails",
+        "protectedPreview": "Niet vrijgegeven",
+        "usedIn": "Gebruikt in",
+        "unused": "Deze afbeelding wordt niet gebruikt",
+        "previewAccess": "Toegang tot voorbeeld",
+        "previewAccessHelp": "Het origineel blijft privé. Alleen een uitdrukkelijk vrijgegeven voorbeeld is openbaar beschikbaar.",
+        "about": "Over {{topic}}",
+        "regeneration": {
+          "heading": "Voorbeelden opnieuw maken",
+          "help": "Gebruik het bewaarde origineel. Bestaande voorbeelden blijven beschikbaar; de openbare vrijgave verandert niet."
+        }
+      }
+    },
+    "visibility-period": {
+      "title": "Zichtbaarheidsperiode",
+      "when": "Stel een optionele zichtbaarheidsperiode in voor inhoud of een blok. Voorbeelden: ingeklapt, ingesteld en ongeldig.",
+      "note": "Periode instellen verplaatst de focus naar het eerste veld. Periode verwijderen wist beide velden en zet de focus terug. Fouten zijn aan hun veld gekoppeld."
+    },
+    "sidePanel": {
+      "title": "Zijpaneel",
+      "when": "Houd navigatie, een voorbeeld of details naast een lang werkgebied zichtbaar. Terwijl de lijst scrolt, blijft het paneel zichtbaar met de vaste afstand onder de paginakop of binnen het eigen scrolgebied van het dialoogvenster. Het scherm Structuur toont de varianten met begrensde hoogte.",
+      "page": "Werkgebied van de pagina",
+      "dialog": "In een dialoogvenster",
+      "narrow": "Smalle indeling",
+      "structure": "Structuur",
+      "details": "Paginagegevens: Diensten",
+      "start": "Startpagina",
+      "services": "Diensten",
+      "contact": "Contact",
+      "narrowCaption": "Het paneel volgt de lijst in de normale paginastroom; niets is vastgezet.",
+      "published": "Gepubliceerd",
+      "draft": "Concept",
+      "name": "Titel",
+      "address": "Adres",
+      "status": "Status",
+      "servicesPath": "/diensten",
+      "open": "Openen",
+      "edit": "Bewerken",
+      "close": "Sluiten"
+    }
+  },
+  "pages": {
+    "overview": {
+      "title": "Stijlgids",
+      "lead": "Het ontwerpsysteem van de starter in zes lagen, van de principes tot de toepassingen. Elke laag heeft een eigen pagina; de themaschakelaar in de kop verandert het thema van allemaal."
+    },
+    "principles": {
+      "title": "Principes",
+      "lead": "De houding achter elke beslissing: de zeven regels uit design/principles.md en de checklist waar elke wijziging van de interface doorheen gaat."
+    },
+    "basics": {
+      "title": "Basis",
+      "lead": "De basis uit design/tokens.json: kleur en thema's, merk, tekst, ruimte, vorm, beweging, breekpunten en iconen. Een project verandert de waarden in dat ene bestand."
+    },
+    "components": {
+      "title": "Onderdelen",
+      "lead": "Bouwstenen zonder domeinlogica, in vijf groepen; de formulierelementen hebben een eigen pagina. Elk toont zijn toestanden in licht en donker, met notities over toetsenbord en schermlezer."
+    },
+    "actions": {
+      "title": "Acties",
+      "lead": "Knoppen, de pictogramknop, de knoppengroep en links: alles waar iemand op drukt of dat iemand volgt."
+    },
+    "forms": {
+      "radioLayout": {
+        "title": "Indeling van keuzerondjes",
+        "when": "Plaats keuzes in een kolom of laat ze over een rij teruglopen."
+      },
+      "title": "Formulieren",
+      "lead": "De formulierelementen op een eigen pagina: velden, keuzes en het zoekveld, elk met label, hint, fout en toestanden."
+    },
+    "navigation": {
+      "title": "Navigatie",
+      "lead": "Wegen door de site: navigatie, kruimelpad, paginering, tabbladen, accordeon, de menu's voor taal en weergave en de overslaglink."
+    },
+    "feedback": {
+      "title": "Terugkoppeling",
+      "lead": "Wat de site terugzegt: meldingen, laden, lege en fouttoestanden, de melding van de verzoeklimiet en de korte melding."
+    },
+    "overlays": {
+      "title": "Overlays",
+      "lead": "Lagen boven de pagina: dialoog, zijpaneel, tooltip en het menu van een menuknop."
+    },
+    "data": {
+      "title": "Gegevens",
+      "lead": "Inhoud en waarden: kaarten, lijsten, de tabel, badges en chips, formaten, opgemaakte tekst en de gemaskeerde contactlink."
+    },
+    "templates": {
+      "title": "Sjablonen",
+      "lead": "Paginageraamtes zonder domeinlogica: het paginakader, de publieke schil, de hero en de secties, het beheerkader met zijn modi, de aanmeldschil en de e-mailopmaak."
+    },
+    "features": {
+      "title": "Functies",
+      "lead": "Domeineenheden met toestand en API-toegang, elk in een eigen map onder libs/core: wat ze doen, waar ze draaien, welke e-mails ze sturen."
+    },
+    "applications": {
+      "title": "Toepassingen",
+      "lead": "Wat de starter uit de lagen samenstelt: de website, het beheer en het e-mailkanaal, en de klantomgeving die hierna komt."
+    },
+    "email": {
+      "title": "E-mail",
+      "lead": "Bekijk de echte serversjablonen in elke ondersteunde taal, met de HTML- en de platte-tekstversie van elke e-mail. Op brede schermen staan de twee versies naast elkaar, op smalle onder elkaar."
+    },
+    "cms": {
+      "title": "CMS-componenten",
+      "lead": "Kies een bloktype om een voorbeeld van de weergave op uw website te zien."
+    },
+    "formatting": {
+      "title": "Markdown",
+      "lead": "Elk voorbeeld toont de weergegeven Markdown en de broncode."
+    },
+    "media": {
+      "title": "Media",
+      "lead": "Afbeeldingen en hun viewer."
+    },
+    "buildOuts": {
+      "title": "Build-outs",
+      "lead": "Een build-out is uw project op basis van deze starter. Probeer de uitbreidingspunten en ontdek waar uw wijzigingen thuishoren. Deze stijlgids is voor aangemelde medewerkers. Een build-out kan zijn eigen stijlgids openbaar maken via routes in libs/project/pages/routes.ts."
+    }
+  },
+  "overview": {
+    "layers": "De lagen en hun pagina's",
+    "direction": {
+      "title": "Richting van de afhankelijkheden",
+      "text": "Een laag importeert alleen uit de lagen na haar, en de principes leiden ze allemaal. ESLint bewaakt twee van de grenzen: core-bibliotheken importeren nooit projectbibliotheken, en de twee apps importeren elkaar nooit."
+    }
+  },
+  "components": {
+    "groups": "Groepen van onderdelen"
+  },
+  "principles": {
+    "rules": {
+      "title": "De zeven principes",
+      "when": "Lees ze voordat u een pagina of een onderdeel ontwerpt; elke andere regel van de stijlgids volgt eruit.",
+      "items": {
+        "scale": {
+          "title": "Hiërarchie door grootte",
+          "text": "Grootte toont belang. Elke tekstgrootte komt uit de typeschaal; gewicht en kleur ondersteunen de grootte, ze vervangen haar nooit."
+        },
+        "space": {
+          "title": "Ruimte voor lijnen",
+          "text": "Secties worden door ruimte gescheiden, niet door lijnen. Een contour van 1 px mag alleen rond een kop, kaart, tabel of formulierveld."
+        },
+        "statement": {
+          "title": "Eén boodschap per sectie",
+          "text": "Een sectie maakt één punt; de kop telt hoogstens 12 woorden. Alleen de hoofdtekst van blog- en nieuwsartikelen gebruikt layout.readingWidth (72 tekens). In het beheer en de stijlgids vult tekst zijn blok voordat hij afbreekt."
+        },
+        "color": {
+          "title": "Kleur is een rol, geen versiering",
+          "text": "Primary markeert de actie, tertiary de nadruk, de statuskleuren een toestand; de rest is neutraal. Een toestand staat er altijd ook als tekst of icoon."
+        },
+        "motion": {
+          "title": "Beweging met een doel",
+          "text": "De begroeting verschijnt één keer met een letteronthulling van 500 ms; toestandswissels duren hoogstens 200 ms. Doorlopende beweging illustreert één idee in een openbare bx-motion-scène, met pauzeknop en een stop buiten beeld. Beheer en e-mails blijven stil. Beperkte beweging toont het volledige stilstaande beeld."
+        },
+        "access": {
+          "title": "Toegankelijkheid hoort bij de definitie",
+          "text": "Een onderdeel is klaar als het aan WCAG AA voldoet: contrast in licht en donker, een zichtbare focusring, volledig toetsenbordgebruik, landmarks en aria-current."
+        },
+        "schemes": {
+          "title": "Licht en donker zijn allebei ontworpen",
+          "text": "Elk schema heeft eigen tinten; donker is geen omgekeerd licht. Beide halen dezelfde contrastparen en staan in elk voorbeeld."
+        }
+      }
+    },
+    "checklist": {
+      "title": "UI-checklist",
+      "when": "Controleer elke wijziging van de interface met deze lijst op 390, 1024 en 1440 px, licht en donker, voordat ze wordt samengevoegd.",
+      "items": {
+        "edge": "Kop, inhoud en voet delen één rand (het paginakader); geen onderdeel zet een eigen paginabreedte of paginamarge.",
+        "sticky": "Meeschuivende elementen houden een zichtbare afstand onder de meeschuivende kop en raken of bedekken hem nooit.",
+        "documentNav": "De navigatie van een document (juridische pagina's, hulp) staat links, direct naast de tekst.",
+        "close": "Wat bij elkaar hoort, staat dicht bij elkaar; kolommen worden nooit naar de randen van een breed scherm geduwd.",
+        "urls": "Adressen zijn in de taal van de pagina (/de/impressum, niet /de/legal-notice).",
+        "phone": "Op 390 px: geen horizontaal scrollen, menu's en inhoudsopgaven ingeklapt, de hoofdtekst begint op het eerste scherm.",
+        "labels": "Elke navigatie-ingang toont zijn label waar iemand het nodig heeft (labels in het zijpaneel, tooltip op een balk met alleen iconen).",
+        "values": "Waarden voor mensen zijn vertaalde labels, nooit enumwaarden of ISO-codes.",
+        "notes": "Notities beschrijven de werkelijke toestand (geen „vereist JavaScript” terwijl JavaScript draait).",
+        "passwords": "Aanmeld- en wachtwoordformulieren werken met wachtwoordbeheerders (echte veldnamen, automatisch aanvullen, honeypot na de inloggegevens).",
+        "wide": "Brede schermen houden de inhoudsbreedte; 4K schaalt mee in plaats van een lege strook te laten.",
+        "examples": "Voorbeelden in de stijlgids verschijnen op de breedte die ze tonen; niets overlapt.",
+        "hints": "Tekst in het beheer en de stijlgids vult zijn blok voordat hij afbreekt; breedtegrenzen van pagina’s en formulieren blijven. Een eenmalige hint begint ingeklapt achter de infoknop en opent bij een klik; de toestand wordt per account hersteld.",
+        "motion": "Doorlopende beweging bestaat alleen in openbare bx-motion-scènes: volledige stilstaande inhoud, één pauzeteken voor de pagina, toetsenbordpauze voor de hele pagina. Beperkte beweging, geforceerde kleuren en afdrukken tonen het stilstaande beeld; scènes buiten beeld en verborgen tabbladen pauzeren. Controleer expectMotionContract(page)."
+      }
+    }
+  },
+  "breakpoints": {
+    "caption": "Breekpunten",
+    "name": "Naam",
+    "from": "Vanaf",
+    "changes": "Wat verandert",
+    "uses": {
+      "sm": "Grote telefoons: lijsten van kleine elementen, zoals de iconen, krijgen een tweede kolom.",
+      "md": "Tablets staand: tegels en kaarten staan naast elkaar.",
+      "lg": "Tablets liggend: de navigatie van de stijlgids en de balk van het beheer verschijnen.",
+      "xl": "Desktop: het volledige zijpaneel van het beheer en de sectie-index van de juridische pagina's.",
+      "2xl": "De inhoudskolom gaat naar haar grote breedte.",
+      "3xl": "De basistekst begint te groeien, zodat een 4K-scherm op 100 % in verhouding oogt, niet leeg."
+    },
+    "frameCaption": "Kadertokens",
+    "token": "Token",
+    "value": "Waarde",
+    "meaning": "Betekenis",
+    "measures": {
+      "headerHeight": "Hoogte van de meeschuivende kop; een sprong naar een anker houdt deze afstand.",
+      "logoHeight": "Hoogte van het logo in de kop; de breedte volgt de afbeelding, de kop houdt zijn hoogte.",
+      "gutter": "Ruimte links en rechts van de inhoud; ze groeit met het venster van het minimum tot het maximum.",
+      "contentMaxWidth": "Breedte van de inhoudskolom van kop, pagina en voet.",
+      "contentMaxWidthLarge": "Breedte van de inhoudskolom vanaf het breekpunt 2xl.",
+      "readingMeasure": "Langste regel lopende tekst, in tekens, vanaf de inhoudsrand.",
+      "scale": "Vensterbreedtes waarover de basistekst groeit, en zijn grootste maat."
+    }
+  },
+  "pageFrame": {
+    "title": "Paginakader",
+    "when": "Elke pagina van de website zit in dit kader: kies een kolom voor uw inhoud en zet nooit een eigen paginabreedte of marge.",
+    "columns": {
+      "full": "Van rand tot rand: banners en banden.",
+      "content": "Kop, pagina en voet: dezelfde randen op elke pagina.",
+      "reading": "Lopende tekst vanaf de inhoudsrand, hoogstens de leesmaat."
+    },
+    "example": "Het voorbeeld is het kader zelf op de breedte van deze kolom: de ruimte links en rechts van de banden is zijn echte marge.",
+    "notes": {
+      "edges": "Het kader voegt geen landmark toe en niets wat een schermlezer aankondigt: kop, hoofdinhoud en voet blijven de landmarks van de pagina.",
+      "columns": "Een kolom verandert alleen de breedte, nooit de volgorde: de inhoud wordt in de volgorde van de pagina gelezen.",
+      "wide": "Vergroot tot 400 % is de pagina één kolom met de kleinste marge en scrolt ze niet opzij."
+    }
+  },
+  "features": {
+    "list": {
+      "title": "Functies van de starter",
+      "when": "Kijk hier voordat u een functie bouwt: wat er al is, welke toepassing haar gebruikt en welke e-mails ze stuurt.",
+      "caption": "Functies met toepassing en e-mails",
+      "feature": "Functie",
+      "purpose": "Wat ze doet",
+      "app": "Toepassing",
+      "mails": "E-mails",
+      "folder": "Map onder libs/core/features"
+    },
+    "apps": {
+      "website": "Website",
+      "admin": "Beheer"
+    },
+    "items": {
+      "contact": {
+        "name": "Contact",
+        "purpose": "Het contactformulier met spambescherming; het bericht gaat per e-mail naar de exploitant.",
+        "mails": "Melding aan de exploitant, bevestiging aan de afzender"
+      },
+      "greeting": {
+        "name": "Begroeting",
+        "purpose": "Het welkom op de startpagina met een naam die de bezoeker kiest.",
+        "mails": "Geen"
+      },
+      "signIn": {
+        "name": "Aanmelden",
+        "purpose": "Aanmelden, vergeten en nieuw wachtwoord, uitnodiging en wachtwoordwijziging voor medewerkersaccounts.",
+        "mails": "Uitnodiging, wachtwoord herstellen"
+      },
+      "profile": {
+        "name": "Profiel",
+        "purpose": "Naam, e-mailadres en wachtwoord van het eigen medewerkersaccount.",
+        "mails": "Geen"
+      },
+      "dashboard": {
+        "name": "Dashboard",
+        "purpose": "De startpagina van het beheer: toestand van de site, nieuwe contactaanvragen en snelkoppelingen.",
+        "mails": "Geen"
+      },
+      "contactRequests": {
+        "name": "Contactaanvragen",
+        "purpose": "Contactaanvragen via het formulier op de website met de bijbehorende details.",
+        "mails": "Geen"
+      },
+      "operator": {
+        "name": "Exploitant",
+        "purpose": "De gegevens van de exploitant voor de juridische informatie en de contactgegevens van de site.",
+        "mails": "Geen"
+      },
+      "settings": {
+        "name": "Instellingen",
+        "purpose": "Identiteit, beveiliging en inhoud van de site, zoals haar naam en thema.",
+        "mails": "Geen"
+      },
+      "users": {
+        "name": "Gebruikers",
+        "purpose": "Medewerkersaccounts: uitnodigingen, profielen en deactivering.",
+        "mails": "Geen; de uitnodiging hoort bij aanmelden"
+      },
+      "media": {
+        "name": "Mediabibliotheek",
+        "purpose": "Gebruik dit venster in formulieren om een afbeelding te zoeken, te uploaden en te selecteren zodra deze klaar is.",
+        "mails": "Geen"
+      },
+      "customers": {
+        "name": "Klanten",
+        "purpose": "Klantenlijsten, details, uitnodigingen en prullenbak; de moduleschakelaar staat onder Identiteit.",
+        "mails": "Uitnodigingen en optionele meldingen bij heractivering."
+      },
+      "comments": {
+        "name": "Reacties",
+        "purpose": "Goedgekeurde discussies bij artikelen en gastreacties die op controle wachten.",
+        "mails": "Nieuwe reactie"
+      },
+      "commentModeration": {
+        "purpose": "Modereren en antwoorden met gedeelde lijstfuncties; reacties beheren in de inhoudsinstellingen en artikeleditor.",
+        "mails": "Nieuwe reactie",
+        "name": "Reactiebeheer"
+      }
+    },
+    "newsletter": {
+      "title": "Aanmelden voor de nieuwsbrief",
+      "when": "Op de start- en contactpagina wanneer verzenden beschikbaar is. Lichte en donkere voorbeelden tonen beide breedtes."
+    },
+    "publishDialog": {
+      "title": "Publiceren met afbeeldingen",
+      "when": "Gebruik de gedeelde bevestiging voor het publiceren of inplannen van inhoud met nog niet vrijgegeven afbeeldingen.",
+      "ready": "Gereed",
+      "needsFix": "Herstel nodig",
+      "forbidden": "Geen toestemming"
+    },
+    "mediaUploads": {
+      "title": "Uploads",
+      "when": "Uploads gaan door tijdens het navigeren. Bekijk duplicaten voordat u Overslaan of Beide behouden kiest."
+    },
+    "campaignRecipients": {
+      "title": "Voorbeeld van campagneontvangers",
+      "when": "Bekijk toegestane ontvangers en afzonderlijk bewijs van verzending en bezorging. Alle voorbeelden gebruiken lokale testgegevens; opnieuw proberen verzendt niets.",
+      "name": "Buurtnieuws — november",
+      "longName": "Nieuws voor vrijwilligers en buurtverenigingen — ontwikkelingen in november 2026",
+      "outbox": "Postvak uit · volledige namen en adressen",
+      "anonymous": "Campagne · anoniem, zonder zoeken",
+      "loading": "Bezig met laden",
+      "empty": "Lege campagne",
+      "error": "Laadfout · opnieuw proberen",
+      "long": "Lange namen, adressen en redenen",
+      "erased": "Gewiste en interne ontvangers",
+      "confirmation": "Bevestiging · hele campagne"
+    },
+    "contentSection": {
+      "title": "Inhoudssectie",
+      "when": "Stel een pagina samen uit inhouden met een naam. De blokeditor verschijnt alleen in een geopende sectie; de waarschuwing voor gewijzigde gedeelde inhouden blijft zichtbaar.",
+      "states": {
+        "closed": "Gesloten",
+        "open": "Open",
+        "shared": "Gedeeld",
+        "changed": "Gewijzigd"
+      },
+      "name": "Introductie van diensten",
+      "body": "Beschrijf de diensten die beschikbaar zijn voor uw bezoekers.",
+      "thisPage": "Startpagina",
+      "otherPage": "Diensten",
+      "reset": "Voorbeeld herstellen"
+    },
+    "contentPicker": {
+      "title": "Inhoudskiezer",
+      "when": "Kies een bestaande inhoud of een onafhankelijke kopie. Dit voorbeeld gebruikt een gecontroleerde alleen-lezen catalogus met twee pagina’s resultaten."
+    },
+    "pageList": {
+      "parts": {
+        "languages": "Status per taal",
+        "create": "Nieuwe pagina",
+        "selection": "Selectie en bulkactie",
+        "result": "Resultaat van de bulkactie"
+      },
+      "title": "Onderdelen van redactionele lijsten",
+      "when": "Hergebruik de selectiebalk en het resultaat voor redactionele lijsten met paginering. Pagina’s en Structuur delen het aanmaakvenster en de bevestigingen van acties.",
+      "states": "Groepeer taalcodes op status; concepten gebruiken warning. Elke code noemt de taal."
+    },
+    "contentsWorkspace": {
+      "title": "Werkruimte Inhoud",
+      "when": "Gedeelde lijstacties, taalstatussen, selectie en resultaten; de gedeelde inhoudseditor en de gesloten sectie in de prullenbak."
+    },
+    "comment": {
+      "title": "Reactie",
+      "when": "Voor een goedgekeurde reactie, met de Team-badge alleen voor medewerkers."
+    },
+    "comments": {
+      "title": "Reacties",
+      "when": "Onder een artikel: goedgekeurde discussies, gastreacties en de toestanden open, leeg, gesloten, inloggen en fout."
+    },
+    "saveRecovery": {
+      "title": "Uitkomst van opslaan onbekend",
+      "when": "Gebruik deze melding in elke beheereditor wanneer het antwoord op opslaan niet op tijd aankomt. Bewaar het concept en de bevestiging bij verlaten, geef de bediening vrij en bied opnieuw opslaan of herladen aan. Herladen vervangt het concept; probeer nooit automatisch opnieuw."
+    }
+  },
+  "applications": {
+    "label": "Toepassingen van de starter",
+    "website": {
+      "title": "Website",
+      "text": "De publieke site: op de server gerenderde pagina's in zeven talen, licht en donker, het contactformulier en deze stijlgids.",
+      "link": "Startpagina openen"
+    },
+    "admin": {
+      "title": "Beheer",
+      "text": "Het gebied voor medewerkers, met aanmelden en account: dashboard, contactaanvragen, exploitant, instellingen en gebruikers. Vóór het aanmelden is er niets van te zien.",
+      "link": "Aanmelden openen"
+    },
+    "email": {
+      "title": "E-mailkanaal",
+      "text": "De mails van de functies, in de backend met Twig gerenderd uit de e-mailtokens en verzonden met de afzenderrollen van de exploitant.",
+      "link": "E-mailopmaak bekijken"
+    },
+    "customer": {
+      "title": "Klantomgeving",
+      "badge": "Gepland",
+      "text": "Hierna: een eenvoudig account voor de bezoekers van de website, in het kader van de website. Er is nog geen code.",
+      "scope": {
+        "register": "Registreren met e-mailbevestiging (double opt-in), aanmelden en afmelden.",
+        "password": "Wachtwoord vergeten en wachtwoord wijzigen.",
+        "profile": "Het eigen profiel: naam en e-mailadres.",
+        "privacy": "Het account verwijderen en de eigen gegevens exporteren (AVG)."
+      },
+      "limit": "De starter blijft een website zonder winkel: geen catalogus, geen bestellingen, geen betalingen. Alles buiten dit account valt buiten v1.0.0."
+    }
+  },
+  "library": {
+    "title": "Componentenbibliotheek",
+    "when": "Om een component te vinden, de pagina die het toont en of de website of de beheeromgeving het al gebruikt.",
+    "note": "Gegenereerd uit de imports door yarn tokens:build (frontend/tools/component-library.mjs), zodat de tabel niet kan verouderen: een component wordt gebruikt wanneer het startpunt van een applicatie het bereikt; de stijlgids zelf telt niet mee.",
+    "caption": "Elk component van libs/core/components met zijn groep en waar het wordt gebruikt",
+    "component": "Component",
+    "group": "Groep",
+    "usedIn": "Gebruikt in",
+    "noGroup": "Op geen pagina getoond",
+    "apps": {
+      "both": "Website en beheer",
+      "website": "Website",
+      "admin": "Beheer",
+      "none": "Alleen de stijlgids"
+    },
+    "noteMore": "De groep is de pagina die het component toont; een component dat geen pagina zelf toont, krijgt de groep van een component dat erop voortbouwt."
+  },
+  "mails": {
+    "contact": {
+      "title": "Contact: zijn e-mails",
+      "when": "Gebruik ze als voorbeeld van de mails die een openbaar formulier verzendt: een volledige melding voor de exploitant en een korte, neutrale bevestiging voor wie schrijft."
+    },
+    "signIn": {
+      "title": "Aanmelden: zijn e-mails",
+      "when": "Gebruik ze als voorbeeld van een mail met een eenmalige link: één knop, de link als tekst eronder en wat te doen als de mail onverwacht kwam."
+    },
+    "to": "Aan",
+    "subject": "Onderwerp",
+    "show": "E-mail tonen",
+    "frame": "Voorbeeld van het HTML-deel van de e-mail",
+    "text": "Tekstdeel",
+    "items": {
+      "contact-operator": {
+        "name": "Melding van een contactaanvraag",
+        "to": "De ontvangers van contactaanvragen uit de gegevens van de exploitant; Reply-To is wie schrijft"
+      },
+      "contact-confirmation": {
+        "name": "Bevestiging voor wie schrijft",
+        "to": "Wie schrijft, alleen zolang bevestigingen aanstaan"
+      },
+      "invitation": {
+        "name": "Uitnodiging",
+        "to": "Het uitgenodigde teamlid"
+      },
+      "password-reset": {
+        "name": "Wachtwoord opnieuw instellen",
+        "to": "De persoon van wie het account is"
+      },
+      "password-reset-notice": {
+        "name": "Melding wachtwoordherstel",
+        "to": "De persoon van wie het account is"
+      },
+      "password-changed": {
+        "name": "Wachtwoord gewijzigd",
+        "to": "De persoon die het wachtwoord heeft gewijzigd"
+      },
+      "contact-reply": {
+        "name": "Antwoord op contactaanvraag (met citaat)",
+        "to": "De bezoeker die de contactaanvraag heeft verzonden"
+      },
+      "newsletter_confirm": {
+        "name": "Bevestiging nieuwsbrief",
+        "to": "De bezoeker die zich voor de nieuwsbrief heeft aangemeld"
+      },
+      "contact-assignment": {
+        "name": "Contactaanvraag toegewezen"
+      },
+      "password-reset-requests": {
+        "name": "Herhaalde verzoeken om wachtwoordherstel"
+      },
+      "password-reset-requests-customer": {
+        "name": "Herhaalde verzoeken om wachtwoordherstel (klant)"
+      },
+      "mail-account-test": {
+        "name": "E-mailaccount testen"
+      },
+      "newsletter": {
+        "name": "Nieuwsbriefcampagne"
+      },
+      "comment-notification": {
+        "name": "Nieuwe reactie",
+        "description": "Een nieuwe reactie wacht op moderatie."
+      }
+    },
+    "notes": {
+      "rendered": "Het voorbeeld gebruikt het Twig-sjabloon voor productie en openbare exploitantgegevens.",
+      "isolated": "Het HTML-deel verschijnt in een frame met een lege sandbox: er draait geen script en er opent geen link.",
+      "madeUp": "Bezoekersgegevens en actielinks op example.invalid zijn fictief."
+    }
+  },
+  "quotes": {
+    "emailLink": "Een volledig geciteerd contactantwoord in de echte HTML- en tekstvoorbeeldweergave bekijken.",
+    "exampleHtml": "<p>Bedankt voor uw bericht. Ik kom er morgen op terug.</p><blockquote><p>Kunt u het herziene voorstel vóór vrijdag sturen?</p></blockquote><p>Groeten,<br />Alex</p>"
+  },
+  "blocks": {
+    "title": "Paginablokken",
+    "when": "Met blokken bouwt u een beheerde pagina: redacteuren kiezen het type en vullen de inhoud, nooit de lay-out. Elk type is één component van het designsysteem met dezelfde naam.",
+    "previewWidth": "Breedte van het voorbeeld in pixels",
+    "notes": {
+      "catalog": "Zeven typen: tekst, afbeelding, galerij, tekst met afbeelding, citaat, oproep tot actie en video. Een project voegt eigen typen toe met het voorvoegsel x-.",
+      "language": "Volgorde en opbouw zijn in alle talen gelijk; teksten zijn per taal, en een blok kan in afzonderlijke talen worden verborgen.",
+      "embed": "Een video wordt alleen van YouTube (nocookie) of Vimeo geaccepteerd als spelersadres; het frame is afgeschermd en de herkomst moet in CSP_FRAME_SRC staan.",
+      "preview": "Het voorbeeldkader van de blokeditor ordent de blokken voor zijn eigen breedte, 390, 1024 of 1440 px, ongeacht het venster, en scrolt zijwaarts als het venster smaller is.",
+      "project": "Het laatste blok, x-demo, is het voorbeeld van een projecttype: backend/src/Project/Content/DemoBlock.php en frontend/libs/project/blocks/demo-block.ts. Kopieer het voor het eerste type van een project en verwijder het zodra het project eigen types heeft."
+    },
+    "sample": {
+      "heading": "Een korte kop",
+      "text": "Blokken houden een pagina consistent: tekst, afbeelding en acties komen uit hetzelfde designsysteem.",
+      "caption": "Een bijschrift bij de afbeelding",
+      "quote": "Goed ontwerp is zo min mogelijk ontwerp.",
+      "author": "Dieter Rams",
+      "label": "Contact opnemen"
+    },
+    "width": {
+      "title": "Breedte van een blok",
+      "when": "Afbeeldingen en kaarten mogen de brede kolom van de pagina gebruiken. De tekst met hun kop krijgt dezelfde breedte, al het andere blijft in de leeskolom."
+    }
+  },
+  "blockExamples": {
+    "title": "Blokvoorbeelden",
+    "when": "Kies een bloktype om een voorbeeld van de weergave op uw website te zien."
+  },
+  "formatting": {
+    "title": "Markdown",
+    "when": "Elk voorbeeld toont de weergegeven Markdown en de broncode.",
+    "exampleWhen": "Kopieer de broncode naar de Markdown-editor.",
+    "examples": {
+      "headings": "Koppen",
+      "paragraphs": "Alinea en regeleinde",
+      "emphasis": "Tekstopmaak",
+      "links": "Links",
+      "image": "Afbeelding",
+      "unordered": "Ongeordende lijst",
+      "ordered": "Geordende lijst",
+      "tasks": "Takenlijst",
+      "quote": "Citaat",
+      "code": "Code",
+      "table": "Tabel",
+      "rule": "Scheidingslijn",
+      "escaping": "Escapen"
+    },
+    "samples": {
+      "headings": {
+        "source": "# Kop 1\n\n## Kop 2\n\n### Kop 3\n\n#### Kop 4\n\n##### Kop 5\n\n###### Kop 6",
+        "html": "<h1>Kop 1</h1>\n<h2>Kop 2</h2>\n<h3>Kop 3</h3>\n<h4>Kop 4</h4>\n<h5>Kop 5</h5>\n<h6>Kop 6</h6>\n"
+      },
+      "paragraphs": {
+        "source": "Een alinea is gewone lopende tekst. Een lege regel begint een nieuwe alinea.\n\nDeze regel eindigt met een backslash\\\nen maakt zo een hard regeleinde binnen dezelfde alinea.",
+        "html": "<p>Een alinea is gewone lopende tekst. Een lege regel begint een nieuwe alinea.</p>\n<p>Deze regel eindigt met een backslash<br />\nen maakt zo een hard regeleinde binnen dezelfde alinea.</p>\n"
+      },
+      "emphasis": {
+        "source": "Tekst kan **vet**, *cursief*, ***vet en cursief*** of ~~doorgestreept~~ zijn.",
+        "html": "<p>Tekst kan <strong>vet</strong>, <em>cursief</em>, <em><strong>vet en cursief</strong></em> of <del>doorgestreept</del> zijn.</p>\n"
+      },
+      "links": {
+        "source": "Een [link met tekst](https://example.com), een [link met titel](https://example.com \"Titel van de link\") en een automatische link: <https://example.com>",
+        "html": "<p>Een <a href=\"https://example.com\" rel=\"noopener noreferrer\">link met tekst</a>, een <a href=\"https://example.com\" title=\"Titel van de link\" rel=\"noopener noreferrer\">link met titel</a> en een automatische link: <a href=\"https://example.com\" rel=\"noopener noreferrer\">https://example.com</a></p>\n"
+      },
+      "image": {
+        "source": "![Alternatieve tekst voor de afbeelding](/assets/block-samples/entrance.svg \"Optionele afbeeldingstitel\")",
+        "html": "<p><img src=\"/assets/block-samples/entrance.svg\" alt=\"Alternatieve tekst voor de afbeelding\" title=\"Optionele afbeeldingstitel\" /></p>\n"
+      },
+      "unordered": {
+        "source": "- Eerste punt\n- Tweede punt\n  - Genest punt\n  - Nog een genest punt\n- Derde punt",
+        "html": "<ul>\n<li>Eerste punt</li>\n<li>Tweede punt\n<ul>\n<li>Genest punt</li>\n<li>Nog een genest punt</li>\n</ul>\n</li>\n<li>Derde punt</li>\n</ul>\n"
+      },
+      "ordered": {
+        "source": "1. Eerste stap\n2. Tweede stap\n   1. Deelstap\n   2. Deelstap\n3. Derde stap",
+        "html": "<ol>\n<li>Eerste stap</li>\n<li>Tweede stap\n<ol>\n<li>Deelstap</li>\n<li>Deelstap</li>\n</ol>\n</li>\n<li>Derde stap</li>\n</ol>\n"
+      },
+      "tasks": {
+        "source": "- [x] Voltooide taak\n- [ ] Openstaande taak",
+        "html": "<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input checked=\"\" disabled=\"\" type=\"checkbox\"> Voltooide taak</li>\n<li class=\"task-list-item\"><input disabled=\"\" type=\"checkbox\"> Openstaande taak</li>\n</ul>\n"
+      },
+      "quote": {
+        "source": "> Een citaat over een of meer regels.\n>\n> > Een genest citaat.",
+        "html": "<blockquote>\n<p>Een citaat over een of meer regels.</p>\n<blockquote>\n<p>Een genest citaat.</p>\n</blockquote>\n</blockquote>\n"
+      },
+      "code": {
+        "source": "Inline-code staat in de lopende tekst: `const antwort = 42;`\n\n```js\n// Codeblock mit Sprachangabe\nfunction hallo(name) {\n  return `Hallo ${name}!`;\n}\n```",
+        "html": "<p>Inline-code staat in de lopende tekst: <code>const antwort &#61; 42;</code></p>\n<pre><code class>// Codeblock mit Sprachangabe\nfunction hallo(name) {\n  return &#96;Hallo ${name}!&#96;;\n}\n</code></pre>\n"
+      },
+      "table": {
+        "source": "| Links uitgelijnd | Gecentreerd | Rechts uitgelijnd |\n| :---------- | :-------: | -----------: |\n| Appel | Fruit | 1,20 € |\n| Wortel | Groente | 0,80 € |",
+        "html": "<table>\n<thead>\n<tr>\n<th align=\"left\">Links uitgelijnd</th>\n<th align=\"center\">Gecentreerd</th>\n<th align=\"right\">Rechts uitgelijnd</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"left\">Appel</td>\n<td align=\"center\">Fruit</td>\n<td align=\"right\">1,20 €</td>\n</tr>\n<tr>\n<td align=\"left\">Wortel</td>\n<td align=\"center\">Groente</td>\n<td align=\"right\">0,80 €</td>\n</tr>\n</tbody>\n</table>\n"
+      },
+      "rule": {
+        "source": "Tekst voor de scheidingslijn.\n\n---\n\nTekst na de scheidingslijn.",
+        "html": "<p>Tekst voor de scheidingslijn.</p>\n<hr />\n<p>Tekst na de scheidingslijn.</p>\n"
+      },
+      "escaping": {
+        "source": "Speciale tekens worden met een backslash ge-escapet: \\*niet cursief\\*, \\# geen kop.",
+        "html": "<p>Speciale tekens worden met een backslash ge-escapet: *niet cursief*, # geen kop.</p>\n"
+      }
+    }
+  },
+  "imageCarousel": {
+    "title": "Afbeeldingscarrousel",
+    "when": "Afbeeldingen bekijken in een vierkant vlak met een horizontale strook miniaturen.",
+    "one": "Eén afbeelding",
+    "five": "Vijf afbeeldingen met verschillende verhoudingen",
+    "forty": "Veertig afbeeldingen",
+    "failed": "Een afbeelding die niet laadt",
+    "alt": "Voorbeeldafbeelding {{position}}"
+  },
+  "buildOuts": {
+    "guide": "Lees de build-out-handleiding",
+    "fixture": "Alleen een voorbeeld. Wijzigingen blijven in deze voorvertoning.",
+    "reset": "Voorbeeld herstellen",
+    "noScript": "Schakel JavaScript in om de bediening te proberen. De voorbeelden en code blijven leesbaar.",
+    "motion": {
+      "title": "Beweging",
+      "when": "Gebruik beweging om één idee in openbare inhoud uit te leggen. Navigatie, formulieren en beheerpagina’s blijven stil.",
+      "doc": "Lees het bewegingscontract"
+    },
+    "palette": {
+      "title": "Categoriepalet",
+      "when": "Onderscheid categorieën met benoemde kleuren. Combineer elke achtergrond met de gegenereerde tekstkleur.",
+      "doc": "Lees over categoriekleuren",
+      "names": {
+        "blue": "Blauw",
+        "violet": "Violet",
+        "pink": "Roze",
+        "orange": "Oranje",
+        "yellow": "Geel",
+        "mint": "Mint"
+      },
+      "background": "Achtergrond",
+      "text": "Tekstkleur",
+      "contrast": "Contrast",
+      "note": "Alleen een voorbeeldpalet. De starter definieert geen categoriekleuren."
+    },
+    "module": {
+      "title": "Een projectmodule",
+      "when": "Voeg projectgebonden beheerfuncties toe volgens de rechten, moduleschakelaars en updategrenzen van de starter.",
+      "doc": "Lees over projectmodules",
+      "settings": "Modules",
+      "name": "Diensten",
+      "adminPage": "Beheerpagina",
+      "purpose": "De diensten van het bureau, gelezen uit één projectbestand.",
+      "facts": {
+        "website": "Niets.",
+        "websiteOn": "De pagina Diensten en de bijbehorende navigatievermelding.",
+        "admin": "De pagina Diensten voor elk account dat deze mag lezen.",
+        "mail": "Geen e-mails of geplande taken.",
+        "data": "Geen: de lijst is een projectbestand."
+      }
+    },
+    "consent": {
+      "title": "Cookiemelding en videotoestemming",
+      "when": "Vraag toestemming voordat externe video’s laden. Houd vooraf een nuttige plaatsaanduiding en een link beschikbaar.",
+      "doc": "Lees over toestemming en externe media",
+      "video": "Videovoorbeeld",
+      "local": "Dit voorbeeld laadt geen externe media.",
+      "permitted": "Video toegestaan in dit voorbeeld."
+    },
+    "deferred": {
+      "title": "Vroege interactie met uitgestelde inhoud",
+      "when": "Gebruik interactiehydratie als op de server gerenderde bediening op de eerste klik of toetsaanslag moet reageren.",
+      "doc": "Lees de regel voor uitgestelde blokken",
+      "overview": "Overzicht",
+      "details": "Details",
+      "before": "De bediening is aanwezig vóór hydratie.",
+      "after": "Uw eerste actie heeft dit tabblad geopend.",
+      "rule": "Op de server gerenderde bediening gebruikt interactiehydratie. Blokken op de client en automatisch startende blokken volgen andere regels."
+    },
+    "language": {
+      "title": "Eén openbare taal",
+      "when": "Bied één openbare taal met uw eigen juridische teksten. Behoud taalalternatieven en de zeven beheertalen.",
+      "doc": "Lees over websitetalen",
+      "public": "Openbare taal: Engels",
+      "legal": "Juridische informatie van het project",
+      "body": "Dit voorbeeld gebruikt juridische teksten van het project.",
+      "switcher": "Geen taalschakelaar",
+      "alternates": "Alternatieve links voor Engels en de standaardtaal blijven bestaan",
+      "admin": "Beheer beschikbaar in zeven talen",
+      "note": "Dit voorbeeld verandert de talen van de stijlgids niet.",
+      "legalDoc": "Lees over juridische projectteksten"
+    },
+    "services": {
+      "filter": {
+        "area": "Gebied",
+        "status": "Status",
+        "all": "Alle"
+      },
+      "column": {
+        "name": "Dienst",
+        "area": "Gebied",
+        "purpose": "Doel",
+        "status": "Status",
+        "place": "Draait op",
+        "address": "Adres",
+        "documentation": "Documentatie",
+        "nextStep": "Volgende stap"
+      },
+      "count": {
+        "one": "{{count}} dienst",
+        "few": "{{count}} diensten",
+        "many": "{{count}} diensten",
+        "other": "{{count}} diensten"
+      },
+      "empty": "Geen dienst voldoet aan de filters",
+      "retry": "Opnieuw proberen",
+      "unavailable": {
+        "title": "De diensten konden niet worden geladen",
+        "text": "Probeer het over een ogenblik opnieuw."
+      },
+      "rows": {
+        "website": {
+          "name": "Website",
+          "area": "Web",
+          "purpose": "De openbare website met beheeromgeving.",
+          "status": "Actief",
+          "place": "Voorbeeldwerkruimte",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "De volgende starterversie overnemen."
+        },
+        "newsletter": {
+          "name": "Nieuwsbrief",
+          "area": "Web",
+          "purpose": "De maandelijkse nieuwsbrief van het bureau.",
+          "status": "Gepland",
+          "place": "Voorbeeldwerkruimte",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "De eerste editie schrijven."
+        },
+        "backups": {
+          "name": "Back-ups",
+          "area": "Beheer",
+          "purpose": "Nachtelijke back-ups van database en media.",
+          "status": "Actief",
+          "place": "Voorbeeldarchief",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "Een herstel testen."
+        }
+      }
+    }
+  }
+}

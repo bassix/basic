@@ -1,0 +1,3 @@
+# Domain events
+
+`App\Core\Contact\Application\ContactRequestReceived` carries only `requestId`. It is dispatched synchronously on `event.bus` inside the transaction storing a new contact request, never for spam; a throwing handler rolls back the request and its queued mail intents. Register handlers with `#[AsMessageHandler(bus: 'event.bus')]` in `backend/src/Project/` (autoconfigured); enqueue external work transactionally rather than causing irreversible side effects. Bus wiring: `backend/config/packages/messenger.yaml`; guard: `backend/tests/Functional/Contact/ContactRequestProbeTest.php`.

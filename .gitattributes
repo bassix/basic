@@ -1,0 +1,2 @@
+# Concurrent PRs all add lines to the [Unreleased] section; keep both sides instead of conflicting (#1061).
+CHANGELOG.md merge=union

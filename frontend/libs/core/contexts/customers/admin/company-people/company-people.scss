@@ -1,0 +1,34 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0 wrap-anywhere;
+
+  section,
+  .form {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  h2 {
+    @apply text-headline-5;
+  }
+
+  .head {
+    @apply flex flex-wrap items-center justify-between gap-3;
+  }
+
+  .address {
+    @apply block wrap-anywhere;
+  }
+
+  .buttons {
+    @apply flex flex-wrap justify-end gap-3;
+  }
+
+  bx-person-contacts {
+    @apply mt-4;
+  }
+
+  a {
+    @apply text-primary underline;
+  }
+}

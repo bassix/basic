@@ -1,0 +1,1630 @@
+{
+  "palette": {
+    "search": "Zoeken of gaan naar…",
+    "cancel": "Annuleren",
+    "admin": "Beheer",
+    "settings": "Instellingen",
+    "content": "Pagina’s en artikelen",
+    "enquiries": "Contactaanvragen",
+    "actions": "Acties",
+    "recent": "Recent geopend",
+    "page": "Beheerpagina",
+    "upload": "Media uploaden",
+    "invite": "Medewerker uitnodigen",
+    "form": "Contactformulier op de website bekijken",
+    "publicContact": "Openbare contactgegevens",
+    "languages": {
+      "one": "{{count}} taal",
+      "few": "{{count}} talen",
+      "many": "{{count}} talen",
+      "other": "{{count}} talen"
+    },
+    "searching": "Zoeken…",
+    "failed": "Zoeken in {{group}} is mislukt.",
+    "deep": "In {{group}} zoeken naar ‘{{q}}’",
+    "full": "De volledige tekst van contactaanvragen doorzoeken",
+    "none": "Niets gevonden voor ‘{{q}}’",
+    "searched": "Doorzocht werden {{scopes}}.",
+    "nothing": "Niets gevonden",
+    "count": "{{count}} resultaten",
+    "keys": "↑↓ selecteren · ↵ openen · Esc sluiten",
+    "shortcut": "Ctrl K",
+    "adminScope": "het beheer",
+    "settingsScope": "de instellingen",
+    "titles": "de titels in {{names}}",
+    "one": "1 resultaat"
+  },
+  "motion": {
+    "pause": "Animaties pauzeren"
+  },
+  "language": {
+    "label": "Taal"
+  },
+  "appearance": {
+    "label": "Weergave",
+    "scheme": "Kleurenschema",
+    "system": "Systeem",
+    "light": "Licht",
+    "dark": "Donker"
+  },
+  "theme": {
+    "label": "Donker thema",
+    "on": "Aan",
+    "off": "Uit",
+    "switcher": {
+      "label": "Kleurthema",
+      "basic": "Basic",
+      "indigo": "Indigo",
+      "terracotta": "Terracotta",
+      "sunset": "Sunset"
+    }
+  },
+  "nav": {
+    "skipToContent": "Naar de inhoud"
+  },
+  "shell": {
+    "home": "Home",
+    "breadcrumb": "Broodkruimelpad",
+    "homeLabel": "{{name}} - startpagina",
+    "navLabel": "Hoofdnavigatie",
+    "navMore": "Meer",
+    "navSubmenu": "Submenu openen",
+    "menuOpen": "Menu openen",
+    "menuTitle": "Menu",
+    "operatorTitle": "Beheerder",
+    "operatorPlaceholder": "Hier komen de gegevens van de beheerder.",
+    "operatorPerson": "Contactpersoon: {{name}}",
+    "operatorContacts": "Contactgegevens",
+    "legalTitle": "Juridisch",
+    "quickLinksTitle": "Snelle links",
+    "footerLanguage": "Taal, paginavoet",
+    "copyright": "© {{year}} {{name}}",
+    "legalNotice": "Wettelijke informatie",
+    "privacy": "Privacyverklaring",
+    "terms": "Algemene voorwaarden",
+    "contact": "Contact",
+    "account": {
+      "signIn": "Inloggen",
+      "menu": "Accountmenu, aangemeld",
+      "profile": "Mijn profiel",
+      "administration": "Beheer",
+      "signOut": "Afmelden",
+      "signOutFailed": "Het afmelden heeft de server niet bereikt, u bent nog aangemeld. Probeer het opnieuw.",
+      "styleGuide": "Stijlgids",
+      "menuNamed": "Accountmenu, aangemeld als {{name}}",
+      "signedIn": "Aangemeld",
+      "sheet": "Account"
+    },
+    "contactTitle": "Contact",
+    "contactFields": {
+      "website": "Website:",
+      "email": "E-mail:",
+      "phone": "Tel.:",
+      "mobile": "Mobiel:",
+      "whatsapp": "WhatsApp:",
+      "fax": "Fax:",
+      "phoneMobile": "Tel. / Mobiel:"
+    },
+    "whatsappChat": "WhatsApp-chat openen",
+    "contactForm": "Contactformulier",
+    "footerNav": "Voettekst",
+    "developedBy": "Ontwikkeld door",
+    "editPage": "Deze pagina bewerken"
+  },
+  "error": {
+    "notFound": {
+      "title": "Pagina niet gevonden",
+      "text": "De pagina die u zoekt bestaat niet.",
+      "description": "Deze pagina bestaat niet of is niet meer beschikbaar. Via de startpagina en de navigatie vindt u al onze inhoud.",
+      "home": "Terug naar de startpagina",
+      "contact": "Contact opnemen"
+    }
+  },
+  "button": {
+    "loading": "Bezig met laden"
+  },
+  "link": {
+    "external": "(opent in een nieuw tabblad)"
+  },
+  "search": {
+    "clear": "Zoektekst wissen",
+    "submit": "Zoeken"
+  },
+  "pagination": {
+    "back": "Terug",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "page": "Pagina {{number}}",
+    "pageSize": "Items per pagina",
+    "range": "{{from}}–{{to}} van {{total}}",
+    "pageStatus": "Pagina {{page}} van {{pages}}"
+  },
+  "dialog": {
+    "close": "Sluiten"
+  },
+  "lightbox": {
+    "previous": "Vorige afbeelding",
+    "next": "Volgende afbeelding",
+    "original": "Origineel bekijken",
+    "position": "Afbeelding {{position}} van {{total}}"
+  },
+  "toast": {
+    "dismiss": "Bericht sluiten",
+    "info": "Informatie",
+    "success": "Succes",
+    "warning": "Waarschuwing",
+    "error": "Fout"
+  },
+  "alert": {
+    "tone": {
+      "info": "Informatie",
+      "success": "Succes",
+      "warning": "Waarschuwing",
+      "error": "Fout"
+    }
+  },
+  "chip": {
+    "remove": "{{label}} verwijderen",
+    "count": "{{name}}, artikelen: {{count}}"
+  },
+  "spinner": {
+    "loading": "Bezig met laden"
+  },
+  "skeleton": {
+    "loading": "Content wordt geladen"
+  },
+  "progress": {
+    "working": "In uitvoering"
+  },
+  "errorState": {
+    "status": "Status",
+    "type": "Type",
+    "instance": "Instantie"
+  },
+  "rateLimit": {
+    "title": "Te veel verzoeken",
+    "text": "Probeer het opnieuw over {{wait}}."
+  },
+  "loadFailure": {
+    "message": "Dit deel van de pagina kon niet worden geladen.",
+    "reload": "Pagina opnieuw laden"
+  },
+  "originRefusal": {
+    "title": "Formulieren werken niet op dit adres",
+    "text": "Open de website op dit adres en probeer het opnieuw.",
+    "textNoAddress": "Open de website op het officiële adres en probeer het opnieuw."
+  },
+  "table": {
+    "filter": "{{caption}} filteren",
+    "placeholder": "Rijen filteren",
+    "pagination": "Pagina’s van {{caption}}",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "position": "Pagina {{page}} van {{pages}}",
+    "sortBy": "Sorteren op",
+    "selectAll": "Alles op deze pagina selecteren",
+    "sorted": "Gesorteerd op {{column}}, {{direction}}",
+    "ascending": "oplopend",
+    "descending": "aflopend",
+    "shown": "{{count}} van {{total}} rijen weergegeven",
+    "noMatch": "Geen rijen om weer te geven."
+  },
+  "trend": {
+    "today": "vandaag",
+    "pick": "Dag in de grafiek",
+    "day": "Dag",
+    "soFar": "{{day}}, tot nu toe",
+    "since": "Geteld sinds {{day}}",
+    "nothing": "Niets geteld",
+    "notYet": "Nog niet geteld"
+  },
+  "contact": {
+    "label": {
+      "email": "E-mail sturen naar {{value}}",
+      "phone": "{{value}} bellen",
+      "mobile": "Mobiel {{value}} bellen",
+      "whatsapp": "WhatsApp-chat met {{value}} openen",
+      "fax": "Fax: {{value}}"
+    },
+    "noscript": "Contactgegevens vereisen JavaScript.",
+    "noscriptLink": "Naar het contactformulier.",
+    "form": {
+      "name": "Naam",
+      "email": "E-mailadres",
+      "subject": "Onderwerp (optioneel)",
+      "message": "Bericht",
+      "consent": "Ik heb kennisgenomen van de privacyverklaring.",
+      "privacyNotice": "Uw gegevens worden gebruikt om uw vraag te beantwoorden. Meer informatie:",
+      "privacy": "Privacyverklaring",
+      "submit": "Bericht verzenden",
+      "requiredNote": "* Verplicht veld"
+    },
+    "attachments": {
+      "label": "Bijlagen (optioneel)",
+      "hint": "Toegestaan: {{types}}, maximaal {{count}} bestanden van elk {{size}}.",
+      "needsJs": "Bestanden bijvoegen vraagt JavaScript. U kunt uw bericht ook zonder bestanden verzenden.",
+      "done": "Bijgevoegd",
+      "notAttached": "Niet bijgevoegd",
+      "remove": "{{name}} verwijderen",
+      "progress": "Voortgang van het uploaden van {{name}}",
+      "error": {
+        "tooMany": "Er zijn al genoeg bestanden bijgevoegd.",
+        "tooLarge": "Het bestand is te groot.",
+        "type": "Dit bestand wordt niet geaccepteerd.",
+        "empty": "Het bestand is leeg.",
+        "failed": "Het uploaden is mislukt. Probeer het opnieuw.",
+        "limited": "Te veel uploads. Probeer het later opnieuw.",
+        "busy": "Gedurende een paar minuten kunnen er geen bestanden worden geüpload. Probeer het zo opnieuw of verzend uw bericht zonder het bestand."
+      },
+      "lost": {
+        "title": "De bestanden zijn niet bijgevoegd",
+        "text": "Kies de bestanden opnieuw en verzend uw bericht nogmaals."
+      },
+      "choose": "Bestanden kiezen",
+      "drop": "of hier neerzetten",
+      "dropActive": "Zet de bestanden neer om ze bij te voegen"
+    },
+    "error": {
+      "required": "Vul dit veld in.",
+      "tooShort": "Voer minstens {{min}} tekens in.",
+      "tooLong": "Gebruik hoogstens {{max}} tekens.",
+      "invalid": "Controleer dit veld.",
+      "email": "Voer een geldig e-mailadres in.",
+      "consent": "Bevestig vóór het verzenden dat u kennis hebt genomen van de privacyverklaring.",
+      "failed": {
+        "title": "Het bericht kon niet worden verzonden",
+        "text": "De bezorging kon niet worden bevestigd. Probeer het zo meteen opnieuw."
+      },
+      "expired": {
+        "title": "Het formulier is verlopen",
+        "text": "Laad de pagina opnieuw en verzend uw bericht nog eens."
+      }
+    },
+    "thanks": {
+      "title": "Hartelijk dank!",
+      "text": "Uw bericht is verzonden. Wij antwoorden op het opgegeven e-mailadres.",
+      "home": "Terug naar de startpagina"
+    },
+    "channel": {
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "whatsapp": "WhatsApp",
+      "mobile": "Mobiel"
+    }
+  },
+  "newsletter": {
+    "home": "Terug naar de startpagina",
+    "error": {
+      "failed": "Er is iets misgegaan. Probeer het zo meteen opnieuw."
+    },
+    "signup": {
+      "email": "E-mailadres",
+      "emailLabel": "E-mailadres voor de nieuwsbrief",
+      "consent": "Ik wil de nieuwsbrief per e-mail ontvangen. Ik kan me op elk moment met één klik afmelden. Mijn e-mailadres en, indien opgegeven, mijn naam worden hiervoor opgeslagen.",
+      "privacy": "Privacyverklaring",
+      "submit": "Aanmelden",
+      "needsJs": "De aanmelding voor de nieuwsbrief heeft JavaScript nodig. Schakel het in of neem rechtstreeks contact met ons op.",
+      "done": {
+        "title": "Controleer uw mailbox",
+        "text": "Als dit adres de nieuwsbrief kan ontvangen, hebben we een bericht met een bevestigingslink gestuurd. De nieuwsbrief begint pas na uw bevestiging. Als u al bent ingeschreven, verandert er niets."
+      },
+      "error": {
+        "required": "Vul dit veld in.",
+        "email": "Voer een geldig e-mailadres in.",
+        "consent": "Vink het vakje aan om u aan te melden.",
+        "failed": {
+          "title": "De aanmelding is niet gelukt",
+          "text": "Probeer het zo meteen opnieuw."
+        },
+        "expired": {
+          "title": "Het formulier is verlopen",
+          "text": "Verzend het formulier nog een keer."
+        },
+        "name": "Voer een naam van maximaal 120 tekens in, zonder regeleinden of besturingstekens."
+      },
+      "lists": "Onderwerpen die u interesseren (optioneel)",
+      "name": "Naam (optioneel)",
+      "nameHint": "Maximaal 120 tekens. U kunt dit veld leeg laten."
+    },
+    "confirm": {
+      "title": "Bevestig uw aanmelding",
+      "text": "Druk op de knop om te bevestigen dat u de nieuwsbrief wilt ontvangen. Tot dan wordt er niets verzonden.",
+      "button": "Aanmelding bevestigen",
+      "done": "Bedankt. Uw adres is bevestigd en u ontvangt de nieuwsbrief.",
+      "invalid": "Deze link is niet meer geldig: hij is verlopen of al gebruikt. Meld u opnieuw aan."
+    },
+    "unsubscribe": {
+      "invalid": "Gebruik de afmeldlink in een nieuwsbriefmail.",
+      "title": "Afmelden voor de nieuwsbrief",
+      "text": "Druk op de knop om de nieuwsbrief niet meer te ontvangen.",
+      "button": "Afmelden",
+      "done": "U bent afgemeld en ontvangt de nieuwsbrief niet meer."
+    },
+    "preferences": {
+      "name": "Naam (optioneel)",
+      "nameInvalid": "Voer een naam van maximaal 120 tekens in, zonder regeleinden of besturingstekens.",
+      "title": "Uw nieuwsbriefinstellingen",
+      "text": "Kies uw taal en de onderwerpen die u wilt ontvangen en sla op. Wilt u de nieuwsbrief helemaal stopzetten, gebruik dan de afmeldlink onderaan elke mail.",
+      "address": "Adres: {{address}}",
+      "language": "Taal",
+      "lists": "Onderwerpen",
+      "save": "Instellingen opslaan",
+      "saved": "Uw instellingen zijn opgeslagen.",
+      "invalid": "Deze link opent geen instellingen. Gebruik de link in de nieuwste nieuwsbriefmail.",
+      "expired": "Deze link is verlopen. Open uw instellingen via de link in de nieuwste nieuwsbriefmail.",
+      "unsubscribe": "Uitschrijven voor de nieuwsbrief",
+      "left": "U bent op dit moment niet geabonneerd op de nieuwsbrief, dus er valt niets te wijzigen."
+    },
+    "section": {
+      "title": "Abonneer u op de nieuwsbrief",
+      "text": "Ontvang ons nieuws per e-mail. Vul uw adres in en bevestig het via de link die wij u sturen."
+    }
+  },
+  "legal": {
+    "updated": "Laatst bijgewerkt:",
+    "index": "Op deze pagina",
+    "templateNotice": "Sjabloon, laat het door een jurist controleren voordat het live gaat.",
+    "retry": "Opnieuw proberen",
+    "error": {
+      "title": "De pagina kon niet worden geladen",
+      "text": "Er ging iets mis bij het laden van deze pagina. Laad de pagina opnieuw of probeer het zo nog eens."
+    },
+    "developerHeading": "Websiteontwikkeling en bureau"
+  },
+  "adminLayout": {
+    "navLabel": "Navigatie",
+    "sidebar": "Zijbalk",
+    "menuOpen": "Navigatie openen",
+    "breadcrumb": "Broodkruimelpad"
+  },
+  "media": {
+    "tree": {
+      "loading": "Mappen laden",
+      "error": "Mappen konden niet worden geladen.",
+      "noResults": "Geen mappen komen overeen met deze zoekopdracht.",
+      "expand": "{{name}} uitvouwen",
+      "collapse": "{{name}} samenvouwen",
+      "empty": "Geen submappen"
+    },
+    "title": "Media",
+    "search": "Afbeeldingen zoeken",
+    "view": "Weergave",
+    "grid": "Raster",
+    "list": "Lijst",
+    "upload": "Bestanden uploaden",
+    "uploadHelp": "JPEG-, PNG- of WebP-afbeeldingen (worden vóór selectie verwerkt) en PDF-documenten.",
+    "uploading": "Afbeelding uploaden",
+    "empty": "Nog geen afbeeldingen",
+    "noResults": "Geen overeenkomende afbeeldingen",
+    "emptyHelp": "Upload een afbeelding of pas de zoekopdracht aan.",
+    "untitled": "Zonder titel",
+    "select": "Afbeelding gebruiken",
+    "replaceFile": "Bestand vervangen",
+    "replaceHelp": "Kies één bestand van hetzelfde type.",
+    "fileReplaced": "Bestand vervangen.",
+    "documentWaiting": "Het vorige bestand blijft openbaar totdat u het nieuwe bestand vrijgeeft.",
+    "selectDocument": "Document gebruiken",
+    "document": {
+      "search": "Documenten zoeken",
+      "upload": "Documenten uploaden",
+      "uploadHelp": "PDF-bestanden.",
+      "drop": "Sleep documenten hierheen of kies bestanden.",
+      "uploaded": "Document geüpload.",
+      "duplicate": {
+        "heading": "Document bestaat al",
+        "skipHelp": "Overslaan behoudt het bestaande document.",
+        "inTrash": "Dit document staat in de prullenbak. Herstel het in de mediabibliotheek voordat u het gebruikt."
+      },
+      "empty": "Nog geen documenten",
+      "emptyHelp": "Upload een document of probeer een andere zoekopdracht.",
+      "emptyFolderHelp": "Upload hier documenten of open een andere map.",
+      "noResults": "Geen overeenkomende documenten",
+      "readyOnly": "Alleen gereedstaande documenten kunnen worden geselecteerd. Kies een ander document.",
+      "releaseOption": {
+        "all": "Alle documenten",
+        "unreleased": "Niet vrijgegeven",
+        "released": "Vrijgegeven"
+      },
+      "pick": {
+        "unreleasedHint": "Documenten met de status ‘Niet vrijgegeven’ verschijnen pas op de website nadat iemand met het recht daartoe ze heeft vrijgegeven."
+      },
+      "status": {
+        "processing": "Document wordt verwerkt",
+        "ready": "Gereed"
+      },
+      "error": {
+        "load": "Documenten konden niet worden geladen.",
+        "type": "Kies een PDF-document.",
+        "invalid": "Het document kon niet worden geaccepteerd."
+      },
+      "details": "Documentdetails",
+      "saved": "Documentdetails opgeslagen.",
+      "unused": "Dit document wordt niet gebruikt",
+      "move": "Document verplaatsen",
+      "moved": "Document verplaatst.",
+      "copyPublicUrl": "Openbaar adres kopiëren",
+      "copied": "Adres van het document gekopieerd.",
+      "previewAccess": "Openbare toegang",
+      "previewAccessHelp": "Het document blijft privé tot het wordt vrijgegeven. Daarna kan iedereen het op het openbare adres downloaden.",
+      "releasePreview": "Document vrijgeven",
+      "revokePreview": "Vrijgave intrekken",
+      "previewReleased": "Document vrijgegeven.",
+      "previewRevoked": "Vrijgave ingetrokken.",
+      "releaseDirtyHelp": "Sla uw wijzigingen op voordat u dit document vrijgeeft.",
+      "revokePreviewHelp": "Openbare pagina’s bieden dit document niet meer aan. U kunt de vrijgave ook intrekken als het document in gebruik is.",
+      "releaseConflictHelp": "De openbare toegang is gewijzigd. Uw wijzigingen blijven behouden. Laad de huidige toegangsstatus en bevestig uw beslissing opnieuw.",
+      "confirmDelete": "‘{{title}}’ wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt. Verwijzingen in de inhoud blijven bestaan en tonen geen bestand.",
+      "imageDeleted": "Document definitief verwijderd.",
+      "deleteChanged": "Verwijderen is niet gelukt. Laad het document en het gebruik opnieuw voordat u nogmaals bevestigt.",
+      "viewer": {
+        "close": "Documentweergave sluiten",
+        "previous": "Vorig bestand",
+        "next": "Volgend bestand",
+        "loading": "Document wordt geladen"
+      },
+      "publicPreview": "Vrijgegeven",
+      "protectedPreview": "Niet vrijgegeven",
+      "queue": {
+        "ready": "Gereed"
+      },
+      "usedIn": "Gebruikt in",
+      "caption": "Omschrijving",
+      "captionHelp": "Deze tekst blijft in de mediabibliotheek. Bezoekers zien hem niet."
+    },
+    "image": {
+      "upload": "Afbeeldingen uploaden",
+      "uploadHelp": "JPEG-, PNG- of WebP-afbeeldingen (worden vóór selectie verwerkt).",
+      "drop": "Sleep afbeeldingen hierheen of kies bestanden.",
+      "error": {
+        "type": "Kies een JPEG-, PNG- of WebP-afbeelding."
+      }
+    },
+    "edit": "Alternatieve tekst bewerken",
+    "language": "Taal",
+    "alt": "Alternatieve tekst",
+    "altHelp": "Beschrijf in deze taal wat de afbeelding toont. Een afbeelding heeft in minstens één taal een alternatieve tekst nodig voordat ze kan worden vrijgegeven.",
+    "altSuggestion": "Voorstel: ‘{{text}}’",
+    "useAltSuggestion": "Voorstel overnemen",
+    "altIsFileName": "Deze alternatieve tekst is de bestandsnaam. Beschrijf wat de afbeelding toont.",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "saved": "Afbeeldingsdetails opgeslagen.",
+    "deleteTitle": "Deze afbeelding verwijderen?",
+    "deleteHelp": "De afbeelding en varianten worden definitief verwijderd. Controleer waar de afbeelding wordt gebruikt voordat u bevestigt.",
+    "choose": "Afbeelding kiezen",
+    "linkUnavailable": "U kunt de link naar ‘{{name}}’ opslaan. De link verschijnt op de website zodra u het document vrijgeeft in Media.",
+    "linkTrash": "‘{{name}}’ staat in de prullenbak. U kunt de bestaande link behouden. Herstel het document in Media om het opnieuw te gebruiken.",
+    "linkRefused": "U kunt ‘{{name}}’ niet toevoegen. Herstel het document in Media of kies een ander document.",
+    "linkPrivate": "niet openbaar",
+    "linkTrashed": "in de prullenbak",
+    "linkUnknown": "Document niet beschikbaar",
+    "linkHelp": "Kies een document naast het adres. De link blijft werken als u het document hernoemt. U kunt de link vóór vrijgave opslaan. De website toont alleen links naar openbare documenten.",
+    "chooseDocument": "Document kiezen",
+    "selected": "Geselecteerde afbeelding",
+    "uploaded": "Afbeelding geüpload.",
+    "filesUploaded": "Bestanden geüpload.",
+    "processingLater": "De verwerking duurt langer. Probeer opnieuw om de status te controleren; het bestand wordt niet tweemaal geüpload.",
+    "retry": "Opnieuw proberen",
+    "pages": "Pagina’s",
+    "page": "Pagina {{page}} van {{pages}}",
+    "demoTitle": "Herbruikbare afbeeldingskiezer",
+    "demoWhen": "Gebruik dit venster in formulieren om een afbeelding te zoeken, te uploaden en te selecteren zodra deze klaar is.",
+    "demoAccess": "Meld u aan met mediatoegang om dit voorbeeld te gebruiken.",
+    "status": {
+      "processing": "Afbeelding verwerken",
+      "ready": "Gereed",
+      "failed": "Verwerking mislukt"
+    },
+    "error": {
+      "forbidden": "U hebt geen toegang tot media.",
+      "load": "De afbeeldingen konden niet worden geladen.",
+      "generic": "De actie kon niet worden voltooid. Probeer het opnieuw.",
+      "inUse": "Het gebruik is gewijzigd. Controleer waar het bestand wordt gebruikt en bevestig opnieuw.",
+      "conflict": "Dit item is gewijzigd. Uw invoer blijft bewaard. Herlaad of pas opnieuw toe.",
+      "tooLarge": "Het bestand is te groot.",
+      "type": "Kies een JPEG-, PNG- of WebP-afbeelding of een PDF-document.",
+      "invalid": "De afbeelding kon niet worden geaccepteerd.",
+      "limited": "Te veel aanvragen. Probeer het later opnieuw.",
+      "capacity": "Onvoldoende opslagruimte. Probeer het later opnieuw.",
+      "processing": "De verwerking is mislukt. Kies een andere afbeelding.",
+      "processingUnavailable": "De beeldverwerking is mislukt door een serverfout. Probeer het opnieuw.",
+      "treeRepair": "De mapstructuur moet worden hersteld. Er is niets gewijzigd; neem contact op met een beheerder.",
+      "retry": "De dienst is bezet. Uw selectie blijft bewaard; probeer het zo opnieuw.",
+      "storageBusy": "Er wordt een back-up van de website gemaakt, daarom kan er nu niets worden opgeslagen. Uw invoer blijft hier staan; probeer het over een paar minuten opnieuw."
+    },
+    "fieldTitle": "Titel",
+    "caption": "Bijschrift",
+    "captionHelp": "Deze tekst blijft in de mediabibliotheek. Bezoekers zien hem niet, ook niet bij een artikel met deze afbeelding.",
+    "details": "Afbeeldingsdetails",
+    "back": "Terug naar de mediabibliotheek",
+    "filename": "Bestandsnaam",
+    "publicName": {
+      "label": "Openbare bestandsnaam",
+      "help": "Letters a tot en met z, cijfers en koppeltekens, hoogstens 80 tekens. Andere tekst wordt omgezet wanneer u het veld verlaat: ‘Ons Team 2026’ wordt ‘ons-team-2026’.",
+      "proposed": "Deze naam is een voorstel. Hij wordt ingesteld wanneer het bestand wordt vrijgegeven. Vul een andere in als u de naam zelf wilt kiezen.",
+      "unnamed": "Dit bestand is openbaar zonder naam.",
+      "useProposal": "‘{{name}}’ gebruiken",
+      "invalid": "Van deze tekst is geen naam te maken. Gebruik de letters a tot en met z, zonder accenten of trema’s, cijfers en koppeltekens.",
+      "contact": "Een openbare bestandsnaam mag geen e-mailadres en geen telefoonnummer bevatten.",
+      "address": "Openbaar adres:",
+      "redirectHelp": "Het adres van tot nu toe blijft werken en leidt naar het nieuwe.",
+      "atRelease": "Na het vrijgeven is het bestand openbaar onder de naam ‘{{name}}’."
+    },
+    "type": "Bestandstype",
+    "dimensions": "Afmetingen",
+    "size": "Grootte in bytes",
+    "uploadDate": "Uploaddatum",
+    "sourceModule": "Bronmodule",
+    "usedIn": "Gebruikt in",
+    "usagesFailed": "Het gebruik kon niet worden geladen.",
+    "unused": "Deze afbeelding wordt niet gebruikt",
+    "copyUrl": "Afbeeldings-URL kopiëren",
+    "copied": "Afbeeldings-URL gekopieerd.",
+    "copyFailed": "Kopiëren mislukt. Probeer opnieuw of geef toegang tot het klembord.",
+    "reload": "Nieuwste versie laden",
+    "reapply": "Mijn wijzigingen opnieuw toepassen",
+    "conflictHelp": "Uw invoer blijft bewaard. Herladen verwijdert die; opnieuw toepassen slaat gewijzigde velden op in de nieuwste versie.",
+    "unsaved": "Niet-opgeslagen wijzigingen",
+    "unsavedHelp": "Bewerk verder of verwijder uw wijzigingen om terug te keren naar de bibliotheek.",
+    "discard": "Wijzigingen verwijderen",
+    "folder": "Map",
+    "folderActions": "Mapacties",
+    "folderActionsFor": "Acties voor {{name}}",
+    "folders": "Mappen",
+    "root": "Bestanden",
+    "findFolder": "Map zoeken",
+    "folderName": "Mapnaam",
+    "createFolder": "Map maken",
+    "renameFolder": "Map hernoemen",
+    "deleteFolder": "Map verwijderen",
+    "folderConflict": "Hier bestaat al een map met deze naam. Kies een andere naam.",
+    "folderDeleteHelp": "Deze map verwijderen?",
+    "promoteCount": "{{count}} afbeeldingen worden omhoog verplaatst. Submappen en nieuwe namen staan hieronder.",
+    "move": "Afbeeldingen verplaatsen",
+    "moveHere": "Hierheen verplaatsen",
+    "moved": "Afbeeldingen verplaatst.",
+    "undo": "Verplaatsen ongedaan maken",
+    "undone": "Verplaatsen ongedaan gemaakt.",
+    "selectItem": "Afbeelding selecteren",
+    "selectedCount": "{{count}} geselecteerd",
+    "searchScope": "Zoekbereik",
+    "sortBy": "Sorteren op",
+    "direction": "Sorteerrichting",
+    "scope": {
+      "folder": "Deze map",
+      "all": "Alle mappen",
+      "subtree": "Submappen meenemen"
+    },
+    "sort": {
+      "date": "Uploaddatum",
+      "name": "Naam",
+      "size": "Grootte"
+    },
+    "order": {
+      "asc": "Oplopend",
+      "desc": "Aflopend"
+    },
+    "clearSearch": "Zoekopdracht wissen",
+    "emptyFolderHelp": "Upload hier afbeeldingen of open een andere map en verplaats geselecteerde afbeeldingen hierheen.",
+    "confirm": "Bevestigen",
+    "confirmDelete": "‘{{title}}’ en de voorbeelden worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt. Verwijzingen in de inhoud blijven bestaan en tonen geen bestand.",
+    "folderCreated": "Map aangemaakt.",
+    "folderRenamed": "Map hernoemd.",
+    "folderDeleted": "Map verwijderd.",
+    "folderTrashBlocked": "Deze map bevat nog bestanden in de prullenbak. Herstel ze of verwijder ze definitief voordat u de map verwijdert.",
+    "imageDeleted": "Afbeelding definitief verwijderd.",
+    "imagesDeleted": "Afbeeldingen verwijderd.",
+    "deleted": "Verwijderd.",
+    "drop": "Sleep afbeeldingen of PDF-documenten hierheen of kies bestanden.",
+    "queueSummary": "{{ready}} van {{total}} geüpload",
+    "queue": {
+      "waiting": "Wachtend",
+      "uploading": "Uploaden",
+      "processing": "Verwerken",
+      "ready": "Gereed",
+      "failed": "Mislukt",
+      "decision": "Keuze nodig",
+      "skipped": "Overgeslagen"
+    },
+    "folderInvalid": "Voer een mapnaam van 1–100 tekens in.",
+    "deleteMany": "Afbeeldingen verwijderen",
+    "retryIn": "Opnieuw proberen over {{wait}}.",
+    "deleteChanged": "Verwijderen is niet gelukt. Laad de afbeelding en het gebruik opnieuw voordat u nogmaals bevestigt.",
+    "chooseMany": "Afbeeldingen kiezen",
+    "selectedMany": "Geselecteerde afbeeldingen",
+    "selectionLimit": "Kies maximaal {{max}} afbeeldingen. Verwijder er één voordat u een andere kiest.",
+    "selectionOrder": "Positie in selectie {{order}}",
+    "readyOnly": "Alleen gereedstaande afbeeldingen kunnen worden geselecteerd. Wacht op de verwerking of kies een andere afbeelding.",
+    "demoManyTitle": "Meerdere afbeeldingen kiezen",
+    "demoManyWhen": "Kies maximaal {{max}} afbeeldingen voor een galerij. De selectievolgorde wordt de galerijvolgorde; bevestig om toe te passen.",
+    "previewAccess": "Toegang tot voorbeeld",
+    "protectedPreview": "Niet vrijgegeven",
+    "publicPreview": "Vrijgegeven",
+    "previewAccessHelp": "Het origineel blijft privé. Alleen een uitdrukkelijk vrijgegeven voorbeeld is openbaar beschikbaar.",
+    "releasePreview": "Voorbeeld vrijgeven",
+    "revokePreview": "Vrijgave intrekken",
+    "downloadOriginal": "Origineel downloaden",
+    "copyPublicUrl": "URL van openbaar voorbeeld kopiëren",
+    "copyTextLink": "Link voor teksten kopiëren",
+    "publicTitleAtRelease": "Bij vrijgave wordt de titel “{{title}}” samen met het bestand openbaar.",
+    "textLinkCopied": "Link gekopieerd. Plak hem in een tekst of een nieuwsbrief.",
+    "previewReleased": "Voorbeeld vrijgegeven.",
+    "previewRevoked": "Vrijgave ingetrokken.",
+    "releaseDirtyHelp": "Sla uw wijzigingen op voordat u dit voorbeeld vrijgeeft.",
+    "releaseNeedsAlt": "Vul een alternatieve tekst in en sla op. Zonder die tekst kan een afbeelding niet worden vrijgegeven.",
+    "revokePreviewHelp": "Openbare pagina’s die deze afbeelding gebruiken, verliezen hun voorbeeld. U kunt de vrijgave ook intrekken als de afbeelding in gebruik is.",
+    "revokeCacheHelp": "Intrekken blokkeert nieuwe openbare verzoeken. Downloads, lopende overdrachten en kopieën die onder het vorige beleid zijn opgeslagen, kunnen niet worden teruggehaald.",
+    "confirmRevoke": "Intrekking bevestigen",
+    "releaseConflictHelp": "De toegang tot het voorbeeld is gewijzigd. Uw wijzigingen blijven behouden. Laad de huidige toegangsstatus en bevestig uw beslissing opnieuw.",
+    "reloadAccess": "Toegangsstatus herladen",
+    "explorer": {
+      "all": "Alle media",
+      "browse": "Mappen bekijken",
+      "uploadTo": "Uploadbestemming",
+      "changeDestination": "Bestemming wijzigen",
+      "useDestination": "Deze map gebruiken"
+    },
+    "viewer": {
+      "open": "{{name}} bekijken",
+      "close": "Afbeeldingsviewer sluiten",
+      "details": "Details tonen",
+      "previous": "Vorige afbeelding",
+      "next": "Volgende afbeelding",
+      "position": "{{position}} van {{total}} · huidige resultaten",
+      "shortcuts": "← → Bladeren · Esc Sluiten",
+      "loading": "Afbeelding laden",
+      "imageFailed": "Deze afbeelding kon niet worden geladen.",
+      "resultsChanged": "De resultaten zijn gewijzigd. Probeer de huidige pagina opnieuw te laden.",
+      "hideDetails": "Details verbergen"
+    },
+    "regeneration": {
+      "action": "Voorbeelden opnieuw maken",
+      "heading": "Voorbeelden opnieuw maken",
+      "help": "Gebruik het bewaarde origineel. Bestaande voorbeelden blijven beschikbaar; de openbare vrijgave verandert niet.",
+      "queued": "In de wachtrij voor nieuwe voorbeelden.",
+      "processing": "Voorbeelden worden opnieuw gemaakt.",
+      "succeeded": "Voorbeelden opnieuw gemaakt.",
+      "failed": "Opnieuw maken mislukt. Bestaande voorbeelden zijn ongewijzigd.",
+      "originalMissing": "Het origineel ontbreekt. Herstel het en probeer opnieuw. Bestaande voorbeelden blijven beschikbaar.",
+      "originalInvalid": "Het origineel is beschadigd of gewijzigd. Herstel het exacte origineel voordat u opnieuw probeert.",
+      "profileConflict": "De bestaande voorbeeldgegevens verschillen. Ze zijn behouden. Neem contact op met de beheerder.",
+      "altMissing": "Het nieuwe bestand is niet overgenomen: deze afbeelding is openbaar en heeft geen alternatieve tekst. Het vorige bestand blijft openbaar. Vul een alternatieve tekst in, sla op en maak de voorbeelden opnieuw.",
+      "diskFull": "Onvoldoende schijfruimte. Bestaande voorbeelden blijven beschikbaar.",
+      "failedHelp": "Conversie gestopt na maximaal drie pogingen. Los de oorzaak op en probeer opnieuw.",
+      "loadFailed": "De actuele status kon niet worden geladen.",
+      "dirtyHelp": "Sla uw wijzigingen op of verwerp ze voordat u nieuwe voorbeelden maakt.",
+      "replaceRelease": "Nieuwe voorbeelden vrijgeven",
+      "releaseHelp": "Het openbare voorbeeld gebruikt nog de eerder goedgekeurde afbeelding. Geef deze voorbeelden uitdrukkelijk vrij om die te vervangen.",
+      "interrupted": "De verwerking is mogelijk onderbroken. U kunt veilig opnieuw proberen; bestaande voorbeelden blijven beschikbaar."
+    },
+    "folderMove": {
+      "action": "Map verplaatsen…",
+      "help": "Verplaats ‘{{name}}’ en alle submappen. Kies een bestemming en positie.",
+      "inside": "Binnen",
+      "before": "Voor",
+      "after": "Na",
+      "position": "Positie",
+      "invalidTarget": "Kies een bestemming buiten deze map en de onderliggende mappen.",
+      "done": "Map verplaatst.",
+      "filtered": "Slepen is niet beschikbaar in zoekresultaten. Gebruik ‘Map verplaatsen…’ om een bestemming te kiezen.",
+      "drag": "{{name}} slepen",
+      "confirm": "Verplaatsen"
+    },
+    "releaseFilter": "Vrijgavestatus",
+    "releaseOption": {
+      "all": "Alle afbeeldingen",
+      "unreleased": "Niet vrijgegeven",
+      "released": "Vrijgegeven"
+    },
+    "bulk": {
+      "selected": {
+        "one": "{{count}} geselecteerd",
+        "few": "{{count}} geselecteerd",
+        "many": "{{count}} geselecteerd",
+        "other": "{{count}} geselecteerd"
+      },
+      "selectAllMatching": "Alle {{count}} in dit overzicht selecteren",
+      "limit": "Een bulkactie omvat maximaal {{max}} afbeeldingen. De eerste {{max}} worden geselecteerd.",
+      "release": "Vrijgeven",
+      "releaseTitle": "Afbeeldingen vrijgeven",
+      "releaseHelp": "De geselecteerde voorbeelden worden openbaar toegankelijk. Afbeeldingen zonder alternatieve tekst worden niet vrijgegeven en worden achteraf vermeld.",
+      "releaseNames": "Elk bestand wordt openbaar onder de naam die hier staat. Open eerst het bestand en pas ‘Openbare bestandsnaam’ aan om een naam te wijzigen.",
+      "releasePlain": "al openbaar, zonder naam",
+      "releaseUnnamed": "Een bestand dat al openbaar is, krijgt door deze vrijgave geen naam. Selecteer zulke bestanden en kies ‘Namen toekennen’ om ze een naam te geven.",
+      "assignNames": "Namen toekennen",
+      "assignNamesHelp": "Elk bestand krijgt de openbare naam die hier staat. Een bestand dat al openbaar is, is daarna bereikbaar op het nieuwe adres; het huidige adres leidt daarheen. Open het bestand en pas ‘Openbare bestandsnaam’ aan om een andere naam te kiezen.",
+      "alreadyNamed": "{{count}} van de geselecteerde bestanden hebben al een naam en houden die.",
+      "named": "{{count}} bestanden benoemd.",
+      "namesList": "Bestanden en hun openbare namen",
+      "released": "{{count}} afbeeldingen vrijgegeven.",
+      "deleted": "{{count}} afbeeldingen verwijderd.",
+      "resultTitle": "Resultaat",
+      "failures": "Deze afbeeldingen zijn niet gewijzigd:",
+      "close": "Sluiten",
+      "code": {
+        "forbidden": "U mag dit niet doen.",
+        "not_found": "Niet meer gevonden.",
+        "folder_not_found": "De map bestaat niet meer.",
+        "not_ready": "Nog bezig.",
+        "alt_missing": "Alternatieve tekst ontbreekt. Voeg deze toe in de afbeeldingdetails en geef vervolgens opnieuw vrij.",
+        "version_conflict": "Gewijzigd door iemand anders. Ververs en probeer het opnieuw.",
+        "in_use": "Nog in gebruik.",
+        "invalid": "Afgewezen.",
+        "name_invalid": "De voorgestelde naam is niet geldig. Open het bestand en vul een naam in.",
+        "name_contact_data": "De naam zou een telefoonnummer bevatten. Open het bestand en vul een naam in.",
+        "store_unavailable": "Tijdelijk niet beschikbaar. Probeer het opnieuw.",
+        "gone": "Al verwijderd.",
+        "state_conflict": "Het bestand heeft niet de vereiste status. Laad de bibliotheek opnieuw."
+      },
+      "alreadyReleased": "{{count}} al vrijgegeven."
+    },
+    "dock": {
+      "title": "Uploads",
+      "summary": "{{done}} van {{total}} voltooid",
+      "summaryFailed": "{{done}} van {{total}} voltooid, {{failed}} mislukt",
+      "collapse": "Uploadlijst inklappen",
+      "expand": "Uploadlijst uitklappen",
+      "placeholder": "Bestand wordt voorbereid"
+    },
+    "pick": {
+      "releaseLabel": "Vrijgeven: {{name}}",
+      "unreleasedHint": "Afbeeldingen met de status ‘Niet vrijgegeven’ verschijnen pas op de website nadat iemand met het recht om afbeeldingen vrij te geven ze heeft vrijgegeven."
+    },
+    "duplicate": {
+      "review": "Duplicaat bekijken",
+      "heading": "Bestand bestaat al",
+      "match": "‘{{incoming}}’ heeft dezelfde inhoud als ‘{{existing}}’.",
+      "skipHelp": "Overslaan behoudt het bestaande bestand.",
+      "keepBothHelp": "Beide behouden maakt een afzonderlijk item in de door u gekozen map.",
+      "batch": "Deze keuze toepassen op resterende duplicaten in deze batch",
+      "replace": "Vervangen",
+      "skip": "Overslaan",
+      "keepBoth": "Beide behouden",
+      "replaceHelp": "Vervangen werkt de bestaande afbeelding bij en behoudt de verwijzingen, beschrijvingen en map. Een openbare afbeelding blijft beschikbaar terwijl de nieuwe voorbeelden worden voorbereid.",
+      "inTrash": "Dit bestand staat in de prullenbak. Herstel het in de mediabibliotheek voordat u het gebruikt of vervangt."
+    },
+    "trash": {
+      "view": "Bibliotheekweergave",
+      "normal": "Mediabibliotheek",
+      "label": "Prullenbak",
+      "state": "In de prullenbak",
+      "count": "Prullenbak ({{count}})",
+      "move": "Naar de prullenbak verplaatsen",
+      "restore": "Herstellen",
+      "purge": "Definitief verwijderen",
+      "confirmTrash": "{{count}} bestanden naar de prullenbak verplaatsen? U kunt dit ongedaan maken. Bij een bulkactie blijven bestanden die in gebruik zijn behouden en worden ze achteraf vermeld.",
+      "confirmRestore": "{{count}} bestanden herstellen? Ze keren terug naar hun mappen. Er wordt niets openbaar gemaakt.",
+      "confirmPurge": "{{count}} bestanden en hun voorbeelden definitief verwijderen? Dit kan niet ongedaan worden gemaakt. Bij een bulkactie blijven bestanden die in gebruik zijn behouden en worden achteraf vermeld.",
+      "empty": "De prullenbak is leeg",
+      "emptyHelp": "Verplaatste bestanden blijven hier totdat u ze herstelt of definitief verwijdert.",
+      "confirmSingle": "‘{{title}}’ naar de prullenbak verplaatsen? Dit kan ongedaan worden gemaakt. Inhoud die het gebruikt toont geen bestand totdat het is hersteld en opnieuw vrijgegeven. De verwijzingen blijven behouden.",
+      "moved": "Bestand naar de prullenbak verplaatst.",
+      "confirmMoveTitle": "‘{{title}}’ naar de prullenbak verplaatsen?",
+      "confirmPurgeTitle": "‘{{title}}’ definitief verwijderen?",
+      "confirmRestoreTitle": "‘{{title}}’ herstellen?",
+      "confirmRestoreSingle": "‘{{title}}’ keert terug naar de eigen map. Het bestand blijft beschermd totdat het uitdrukkelijk opnieuw wordt vrijgegeven.",
+      "confirmRestoreRoot": "‘{{title}}’ keert terug naar de hoofdmap omdat de map (‘{{folder}}’) niet meer bestaat. Het bestand blijft beschermd totdat het uitdrukkelijk opnieuw wordt vrijgegeven.",
+      "restored": "Bestand hersteld.",
+      "reference": "Dit bestand staat in de prullenbak. Herstel het in de mediabibliotheek of verwijder het uit de inhoud. De inhoud kan niet worden opgeslagen zolang deze dit bestand gebruikt."
+    },
+    "folderRemoval": {
+      "title": "‘{{name}}’ met alle inhoud verwijderen?",
+      "foldersOne": "{{count}} map wordt verwijderd.",
+      "foldersMany": "{{count}} mappen worden verwijderd.",
+      "filesOne": "{{count}} bestand gaat naar de prullenbak.",
+      "filesMany": "{{count}} bestanden gaan naar de prullenbak.",
+      "usedOne": "{{count}} wordt in inhoud gebruikt en is daar niet zichtbaar totdat het bestand is hersteld en opnieuw vrijgegeven.",
+      "usedMany": "{{count}} worden in inhoud gebruikt en zijn daar niet zichtbaar totdat de bestanden zijn hersteld en opnieuw vrijgegeven.",
+      "permanent": "Er wordt niets definitief verwijderd.",
+      "trashedOne": "{{count}} bestand uit deze map staat al in de prullenbak en blijft daar.",
+      "trashedMany": "{{count}} bestanden uit deze map staan al in de prullenbak en blijven daar.",
+      "done": "Map ‘{{name}}’ verwijderd: {{folders}}, {{files}}.",
+      "foldersDoneOne": "{{count}} map verwijderd",
+      "foldersDoneMany": "{{count}} mappen verwijderd",
+      "filesDoneOne": "{{count}} bestand naar de prullenbak verplaatst",
+      "filesDoneMany": "{{count}} bestanden naar de prullenbak verplaatst",
+      "wasIn": "Stond in: {{folder}}",
+      "loading": "De inhoud van de map wordt geteld…",
+      "missing": "Deze map bestaat niet meer.",
+      "reloadTree": "Mappen opnieuw laden"
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Verhalen, nieuws en handleidingen. Bekijk de nieuwste artikelen of ontdek een categorie.",
+    "all": "Alle",
+    "empty": "Geen artikelen gevonden",
+    "error": "De blog kon niet worden geladen. Probeer het opnieuw.",
+    "pagination": "Blogpagina’s",
+    "viewLabel": "Weergave",
+    "viewList": "Lijstweergave",
+    "viewGrid": "Rasterweergave",
+    "breadcrumb": "Kruimelpad",
+    "filterTopics": "Artikelen op onderwerp filteren",
+    "topicCount": "Artikelen over dit onderwerp: {{count}}",
+    "topics": "Onderwerpen",
+    "moreTopicsLabel": {
+      "one": "en nog {{count}} onderwerp",
+      "other": "en nog {{count}} onderwerpen"
+    },
+    "topicTitle": "{{tag}} – {{listing}}",
+    "topicDescription": "Artikelen over {{tag}} in {{listing}}.",
+    "moreTopics": "+{{count}}"
+  },
+  "page": {
+    "children": "In dit onderdeel",
+    "more": "Meer lezen",
+    "cta": {
+      "title": "Laten we praten",
+      "text": "Stuur ons een bericht, dan nemen we contact met u op.",
+      "action": "Contact opnemen"
+    }
+  },
+  "adminHint": {
+    "hide": "Tip verbergen",
+    "about": "Over {{topic}}"
+  },
+  "blockEmbed": {
+    "open": "De video op {{provider}} bekijken"
+  },
+  "mailPreview": {
+    "inbox": "In het postvak IN",
+    "noSubject": "Nog geen onderwerp",
+    "title": "E-mailvoorbeeld",
+    "when": "Toont de e-mail met een optionele regel voor het postvak. De kleurkeuze geldt alleen voor het voorbeeld; smalle en brede kaders passen in hun container.",
+    "previewText": "Voorbeeldtekst in het postvak"
+  },
+  "dateField": {
+    "placeholder": "dd-mm-jjjj",
+    "calendarLabel": "Kalender",
+    "openCalendarLabel": "Kalender openen",
+    "closeCalendarLabel": "Kalender sluiten",
+    "prevMonthLabel": "Vorige maand",
+    "nextMonthLabel": "Volgende maand",
+    "prevYearLabel": "Vorig jaar",
+    "nextYearLabel": "Volgend jaar",
+    "prevMultiYearLabel": "Vorige 24 jaar",
+    "nextMultiYearLabel": "Volgende 24 jaar",
+    "switchToMonthViewLabel": "Maand kiezen",
+    "switchToMultiYearViewLabel": "Jaar kiezen",
+    "yearRange": "{{start}} tot {{end}}",
+    "format": "Notatie: {{format}}",
+    "invalidDate": "Voer een geldige datum in de aangegeven notatie in.",
+    "invalidRange": "De begindatum moet op of vóór de einddatum liggen."
+  },
+  "richText": {
+    "tableRegion": "Tabel, scrollbaar"
+  },
+  "blockExamples": {
+    "section": "CMS-componenten",
+    "disclosure": "Blokvoorbeelden",
+    "select": "Bloktype",
+    "formattingReference": "Naslagwerk voor inhoudsopmaak",
+    "introduction": "Kies een bloktype om een voorbeeld van de weergave op uw website te zien.",
+    "empty": "Er zijn geen blokvoorbeelden beschikbaar.",
+    "failure": "Dit voorbeeld kon niet worden geladen. Probeert u het opnieuw.",
+    "embedNote": "Deze synthetische video wordt met de starter meegeleverd.",
+    "openVideo": "Voorbeeldvideo openen",
+    "projectType": "Projectvoorbeeld",
+    "descriptions": {
+      "text": "Licht een onderwerp toe met alinea’s en lijsten.",
+      "image": "Toon één afbeelding met een optioneel bijschrift.",
+      "gallery": "Toon meerdere afbeeldingen die bij elkaar horen.",
+      "textImage": "Licht een onderwerp toe naast een passende afbeelding.",
+      "quote": "Benadruk een citaat met bronvermelding.",
+      "cta": "Bied één duidelijke volgende stap.",
+      "embed": "Vul uw tekst aan met een ingesloten video.",
+      "x-demo": "Toon projectspecifieke inhoud met gekoppelde kaarten."
+    },
+    "sample": {
+      "heading": "Bezoek onze werkplaats",
+      "body": "U kunt onze werkplaats op zaterdag bezoeken. Reserveer uw bezoek vooraf.",
+      "quotation": "Nu begrijp ik hoe hout een stoel wordt.",
+      "cta": "Bezoek plannen",
+      "entrance": "Ingang van de werkplaats",
+      "workbench": "Werkbank in de werkplaats",
+      "chair": "Afgewerkte houten stoel",
+      "visiting": "Open op zaterdag",
+      "booking": "Reserveer vooraf"
+    }
+  },
+  "admin": {
+    "blocks": {
+      "types": {
+        "text": "Tekst",
+        "image": "Afbeelding",
+        "gallery": "Galerij",
+        "textImage": "Tekst met afbeelding",
+        "quote": "Citaat",
+        "cta": "Oproep tot actie",
+        "embed": "Video"
+      }
+    }
+  },
+  "seo": {
+    "contact": {
+      "title": "Contact",
+      "description": "Schrijf ons: het formulier stuurt uw bericht per e-mail naar de beheerder, die antwoordt op het opgegeven adres."
+    },
+    "legalNotice": {
+      "title": "Wettelijke informatie",
+      "description": "Juridische informatie over de beheerder, met contactgegevens en de personen die verantwoordelijk zijn voor deze website."
+    },
+    "privacy": {
+      "title": "Privacyverklaring",
+      "description": "Lees hoe deze website persoonsgegevens verwerkt, uw privacy beschermt en uw rechten en contactmogelijkheden toelicht."
+    },
+    "terms": {
+      "title": "Algemene voorwaarden",
+      "description": "Lees de voorwaarden die gelden voor de diensten, overeenkomsten en het gebruik van deze website."
+    }
+  },
+  "topics": {
+    "explore": "Onderwerpen verkennen",
+    "back": "Terug naar de startpagina",
+    "on": "Aan",
+    "off": "Uit",
+    "unavailable": "Niet beschikbaar",
+    "error": "De lijst met modules kon niet worden geladen.",
+    "retry": "Opnieuw proberen",
+    "loading": "De lijst met modules wordt geladen.",
+    "ready": "De lijst met modules is klaar.",
+    "when": "Voor artikelen van de starter met een inhoudsopgave en een actuele lijst met modules.",
+    "links": {
+      "factory": "Ontdek de AI-softwarefabriek",
+      "foundation": "Verken het websitefundament",
+      "modules": "Bekijk welke modules beschikbaar zijn",
+      "project": "Begin stap voor stap uw eigen project",
+      "outlook": "Ontdek de plannen"
+    },
+    "names": {
+      "website": "Website",
+      "admin": "Beheeromgeving",
+      "email": "E-mail",
+      "customers": "Klanten",
+      "contact": "Contact",
+      "pages": "Pagina’s",
+      "blog": "Blog",
+      "comments": "Reacties",
+      "media": "Media",
+      "newsletter": "Nieuwsbrief",
+      "statistics": "Statistieken"
+    },
+    "visit": {
+      "website": "Naar de startpagina",
+      "admin": "Inloggen op de beheeromgeving",
+      "customers": "Uw account openen",
+      "contact": "Het contactformulier openen",
+      "pages": "De privacyverklaring lezen",
+      "blog": "Naar het blog",
+      "comments": "Reacties lezen",
+      "newsletter": "Aanmelden voor de nieuwsbrief"
+    },
+    "fallback": {
+      "email": "De website verzendt berichten via de ingestelde e-mailaccounts.",
+      "media": "Afbeeldingen en documenten verschijnen waar de website ze gebruikt.",
+      "statistics": "Beheerders kunnen de bezoekstatistieken in de beheeromgeving bekijken.",
+      "blog": "Blogartikelen verschijnen hier zodra ze zijn gepubliceerd.",
+      "comments": "U kunt reacties lezen bij artikelen die reacties toestaan.",
+      "newsletter": "Het aanmeldformulier verschijnt waar een beheerder het plaatst."
+    },
+    "activate": "Een beheerder kan in de beheeromgeving Modules openen en bij ‘{{module}}’ voor Inschakelen kiezen.",
+    "enableFirst": "Een beheerder moet ‘{{prerequisite}}’ inschakelen voordat ‘{{module}}’ werkt.",
+    "needFirst": "Deze website heeft ‘{{prerequisite}}’ nodig om ‘{{module}}’ te gebruiken.",
+    "install": "De technisch beheerder moet ‘{{module}}’ beschikbaar maken voordat een beheerder de module kan inschakelen."
+  },
+  "starter": {
+    "meta": {
+      "title": "basic: websitefundament en AI-softwarefabriek",
+      "description": "Een werkende website met beheeromgeving, en de regels waarmee AI die uitbreidt en controleert. U voegt inhoud, kleuren en eigen functies toe."
+    },
+    "hero": {
+      "title": "Uw website begint op een fundament dat er al ligt",
+      "text": "basic is een werkende website met een eigen beheeromgeving. Er hoort een AI-softwarefabriek bij, die er met regels, rollen en controles aan verder bouwt. U voegt toe wat alleen bij u hoort.",
+      "signIn": "Inloggen op de beheeromgeving",
+      "how": "Hoe alles in elkaar grijpt"
+    },
+    "factory": {
+      "title": "De AI-softwarefabriek",
+      "text": "In de fabriek werken AI-agents volgens opgeschreven regels. Elke wijziging volgt dezelfde weg, van de wens tot de nieuwe versie.",
+      "a": "U beslist wat er wordt gebouwd. Plannen, ontwerpen en bouwen doet de fabriek.",
+      "b": "Wie een wijziging schrijft, controleert die nooit zelf.",
+      "c": "De tests starten vanzelf bij elke wijziging. Mislukt er een, dan gaat het niet verder.",
+      "d": "Bij elke wijziging staat in het project waarom die er is en hoe die is gecontroleerd.",
+      "alt": "Vier werkplekken op een werkbank. Een schets wordt een half afgemaakte pagina, gaat door een poort met drie vinkjes en is aan het eind helemaal klaar."
+    },
+    "foundation": {
+      "title": "Het websitefundament",
+      "text": "Na de eerste start draait er al een complete website. U vult die met uw inhoud en schakelt in wat u nodig hebt.",
+      "a": "Bezoekers kunnen de website in maximaal zeven talen lezen: Nederlands, Duits, Engels, Frans, Spaans, Italiaans en Pools.",
+      "b": "In de beheeromgeving houdt uw team pagina’s, afbeeldingen, accounts en instellingen bij.",
+      "c": "Blog, contactformulier, nieuwsbrief en andere modules zet u één voor één aan of uit.",
+      "d": "Kleuren en lettertype kiest u op één plek. De lichte en de donkere weergave volgen daaruit.",
+      "alt": "Een website staat op een fundament van drie lagen, met dezelfde pagina op een telefoon ernaast. Een oranje blok wordt net op de vrije plek gezet."
+    },
+    "goal": {
+      "label": "Ons doel",
+      "text": "Fabriek en fundament horen bij elkaar. Zo werkt u al op de eerste dag aan wat uw website bijzonder maakt."
+    },
+    "how": {
+      "title": "Hoe alles in elkaar grijpt",
+      "text": "U zegt wat u nodig hebt. Daarna volgt elke wijziging dezelfde weg, met zes overdrachten. Bij elke overdracht ligt vast wat moet kloppen voordat het werk verdergaat.",
+      "caption": "De nummers staan bij de overdrachten. Onder de afbeelding leest u wat er bij elk gebeurt.",
+      "alt": "De weg van een wijziging in zes stappen. De opdrachtgever beslist wat er wordt gebouwd. De product owner plant, verdeelt taken en keurt goed. De ontwikkeling met AI werkt aan backend, frontend, ontwerp en documentatie. Daaruit komt een wijzigingsvoorstel. Review, tests, beveiliging en een QA-ronde onderzoeken het, en wat niet klopt gaat terug. De mergeregel neemt op wat is goedgekeurd en elke week verschijnt er een release. Die breidt het websitefundament uit waarop uw project staat.",
+      "steps": {
+        "title": "De zes overdrachten",
+        "s1": {
+          "title": "Uw wens wordt een taak.",
+          "text": "Eén zin van u is genoeg. De product owner schrijft op wat er moet komen en waaraan men ziet dat het klaar is. Over geld, recht, toegangsgegevens en de start van uw website beslist u. Zonder die verheldering bouwt AI al snel iets wat niemand nodig had."
+        },
+        "s2": {
+          "title": "De taak gaat naar één agent.",
+          "text": "Die krijgt een duidelijk begrensde opdracht en een eigen werkkopie, zodat niemand andermans werk overschrijft. Per onderdeel werkt er zo mogelijk maar één. Lopend werk gaat voor nieuw werk. Ooit stonden er 24 wijzigingen tegelijk open, en toen liep al het werk vast."
+        },
+        "s3": {
+          "title": "Het werk komt terug als voorstel.",
+          "text": "Code, tests, teksten in alle talen en de handleiding horen in één pakket. Bij elk punt van de taak zit een bewijs. Een bewering van de AI telt niet als bewijs, want een model klinkt ook overtuigd als het fout zit."
+        },
+        "s4": {
+          "title": "Anderen controleren het voorstel.",
+          "text": "Een tweede agent leest het, meestal met een AI-model van een andere aanbieder. De tests draaien op een schone computer. Beide zijn nodig. Bij een wijziging aan het blog had de review al ingestemd. Pas de tests vonden een fout op een heel andere plek."
+        },
+        "s5": {
+          "title": "Een vaste regel neemt de wijziging op.",
+          "text": "Geen agent kan zijn eigen werk doorwuiven. Alleen precies wat is goedgekeurd en getest, komt erin. Verandert daarna ook maar één regel, dan begint de controle opnieuw."
+        },
+        "s6": {
+          "title": "Al het afgeronde werk wordt een versie.",
+          "text": "Dat gebeurt één keer per week. Eerst gaat een grote test door de hele website. Wat dan nog niet klaar is, komt in de volgende versie. U leest wat er is veranderd en neemt het over wanneer het u uitkomt."
+        }
+      },
+      "back": {
+        "title": "De weg terug hoort erbij",
+        "text": "De oranje pijl in de afbeelding is de belangrijkste. De fabriek houdt er rekening mee dat iets niet meteen klopt. In december 2026 ging bijna elke derde wijziging minstens één keer terug. Na drie rondes wordt er niet verder opgelapt. Dan beslist de product owner opnieuw over de aanpak."
+      },
+      "special": {
+        "title": "Wat er bijzonder aan is",
+        "a": {
+          "title": "AI controleert AI, maar nooit zichzelf.",
+          "text": "Wat het ene model ontgaat, kan dat van een andere aanbieder opvallen."
+        },
+        "b": {
+          "title": "Veel regels zijn tegelijk tests.",
+          "text": "De ene meet het kleurcontrast, de andere zoekt in de code naar wachtwoorden."
+        },
+        "c": {
+          "title": "De fabriek kan worden stilgezet.",
+          "text": "Eén commando is genoeg en haar hulpmiddelen starten geen nieuw werk meer."
+        },
+        "d": {
+          "title": "Elke beslissing blijft na te lezen.",
+          "text": "Ook over een jaar leest u waarom een wijziging er is en wat bij de controle opviel."
+        },
+        "e": {
+          "title": "Ze bouwt aan zichzelf.",
+          "text": "Dit project wordt met deze fabriek gemaakt, ook de pagina die u nu leest."
+        }
+      }
+    },
+    "flow": {
+      "client": "Opdrachtgever",
+      "clientText": "beslist wat er wordt gebouwd",
+      "owner": "Product owner",
+      "ownerText": "plant, verdeelt taken, keurt goed",
+      "build": "Ontwikkeling met AI",
+      "backend": "Backend",
+      "backendText": "gegevens en processen",
+      "frontend": "Frontend",
+      "frontendText": "pagina’s, formulieren",
+      "design": "Ontwerp",
+      "designText": "schetsen",
+      "docs": "Documentatie",
+      "docsText": "handleidingen",
+      "change": "Wijzigingsvoorstel",
+      "changeText": "als pull request, met bewijs",
+      "checks": "Controles",
+      "review": "Review",
+      "reviewText": "nooit door de auteur",
+      "tests": "Tests",
+      "testsText": "starten vanzelf",
+      "security": "Beveiliging",
+      "securityText": "geen wachtwoord in code",
+      "walk": "QA-ronde",
+      "walkText": "zoals een bezoeker",
+      "merge": "Mergeregel",
+      "mergeText": "goedgekeurd en alle tests groen",
+      "release": "Release",
+      "releaseText": "elke week een nieuwe versie",
+      "approve": "Akkoord",
+      "fix": "verbeteren",
+      "status": "Status",
+      "foundation": "Websitefundament",
+      "site": "Openbare website",
+      "admin": "Beheeromgeving",
+      "api": "API",
+      "modules": "Modules",
+      "system": "Designsysteem",
+      "project": "Uw project",
+      "projectText": "uw inhoud, uw uiterlijk"
+    },
+    "asText": "De afbeelding als tekst",
+    "outlook": {
+      "title": "Wat er op de planning staat",
+      "text": "Het is de bedoeling dat basic verder groeit dan de website. Er zijn drie onderdelen gepland, en u neemt alleen wat u nodig hebt.",
+      "planned": "Gepland",
+      "shop": {
+        "title": "Webwinkel",
+        "text": "Klanten kiezen producten in de catalogus, leggen ze in de winkelwagen en bestellen."
+      },
+      "portal": {
+        "title": "Klantenportaal",
+        "text": "Klanten vinden hun bestellingen, documenten en berichten op één plek."
+      },
+      "business": {
+        "title": "Bedrijfssoftware",
+        "text": "Uw team doet het dagelijkse werk op hetzelfde platform."
+      },
+      "alt": "De website staat klaar op het fundament. Eromheen zijn een winkel, een deur en een werkplek alleen met streepjeslijnen getekend."
+    },
+    "closing": {
+      "title": "Neem een kijkje",
+      "text": "Log in op de beheeromgeving, verander een pagina of plaats een afbeelding. Alles wat u daar ziet, hoort bij de starter en uw project kan ermee beginnen.",
+      "action": "Inloggen op de beheeromgeving"
+    }
+  },
+  "styleguide": {
+    "navigation": {
+      "pagination": {
+        "sized": "Paginagrootte en totalen",
+        "oneItem": "Eén item",
+        "empty": "Geen items",
+        "loading": "Bezig met laden",
+        "error": "Laadfout",
+        "local": "Lokale paginering",
+        "independent": "Onafhankelijke lijsten"
+      },
+      "notes": {
+        "pagination": {
+          "sizing": "Kies een paginagrootte zonder uw filters te wijzigen.",
+          "local": "Paginering in het selectievenster laat de bovenliggende pagina ongewijzigd."
+        }
+      }
+    }
+  },
+  "imageCarousel": {
+    "role": "carrousel",
+    "images": "Afbeeldingen",
+    "open": "Afbeeldingsviewer openen",
+    "empty": "Geen afbeelding beschikbaar.",
+    "failed": "Deze afbeelding kon niet worden geladen.",
+    "larger": "Groter bekijken"
+  },
+  "auth": {
+    "login": {
+      "title": "Inloggen",
+      "email": "E-mailadres",
+      "password": "Wachtwoord",
+      "submit": "Inloggen",
+      "error": {
+        "email": "Voer een geldig e-mailadres in.",
+        "password": "Voer uw wachtwoord in."
+      },
+      "refused": {
+        "title": "Inloggen mislukt",
+        "text": "Het e-mailadres of het wachtwoord klopt niet, of dit account kan niet inloggen. Controleer uw gegevens en probeer het opnieuw."
+      },
+      "unavailable": {
+        "title": "Inloggen niet beschikbaar",
+        "text": "Inloggen is op dit moment niet bereikbaar. Probeer het zo meteen opnieuw."
+      },
+      "notice": {
+        "ended": "Uw sessie is beëindigd. Log opnieuw in.",
+        "signedOut": "U bent uitgelogd.",
+        "passwordSet": "Uw wachtwoord is ingesteld. Meld u aan.",
+        "emailChanged": "Uw e-mailadres is gewijzigd. Log in met het nieuwe adres."
+      },
+      "forgot": "Wachtwoord vergeten?"
+    },
+    "forgot": {
+      "title": "Wachtwoord vergeten",
+      "intro": "Voer het e-mailadres van uw account in. We sturen een link om een nieuw wachtwoord in te stellen.",
+      "submit": "Link verzenden",
+      "sent": {
+        "title": "Controleer uw inbox",
+        "text": "Als het adres bij een actief account hoort, is een link om een nieuw wachtwoord in te stellen onderweg. De link is 60 minuten geldig."
+      }
+    },
+    "password": {
+      "new": "Nieuw wachtwoord",
+      "hint": "{{min}} tot {{max}} tekens; spaties en alle tekens zijn toegestaan.",
+      "error": {
+        "required": "Voer een wachtwoord in.",
+        "tooShort": "Gebruik minstens {{min}} tekens.",
+        "tooLong": "Gebruik hoogstens {{max}} tekens.",
+        "compromised": "Dit wachtwoord komt voor in bekende datalekken. Kies een ander wachtwoord.",
+        "current": "Het huidige wachtwoord is niet juist."
+      },
+      "unchecked": {
+        "title": "Wachtwoord kon niet worden gecontroleerd",
+        "text": "De controle tegen bekende datalekken is nu niet bereikbaar. Uw invoer blijft bewaard; probeer het zo meteen opnieuw."
+      }
+    },
+    "link": {
+      "reset": {
+        "title": "Nieuw wachtwoord instellen",
+        "intro": "Kies een nieuw wachtwoord voor uw account. Daarna meldt u zich op elk apparaat opnieuw aan.",
+        "submit": "Wachtwoord opslaan",
+        "invalidTitle": "Link ongeldig of verlopen",
+        "invalidText": "Deze link is ongeldig of verlopen. Vraag een nieuwe link aan om uw wachtwoord in te stellen.",
+        "requestNew": "Nieuwe link aanvragen"
+      },
+      "invite": {
+        "title": "Uitnodiging accepteren",
+        "intro": "Kies het wachtwoord voor uw nieuwe account. Meld u daarna aan met uw e-mailadres.",
+        "submit": "Wachtwoord instellen",
+        "invalidTitle": "Uitnodiging ongeldig of verlopen",
+        "invalidText": "Deze uitnodiging is ongeldig of verlopen. Vraag uw beheerder om een nieuwe uitnodiging."
+      }
+    },
+    "backToSignIn": "Terug naar aanmelden",
+    "backToWebsite": "Terug naar de website",
+    "failed": {
+      "title": "Niet verzonden",
+      "text": "Het verzoek kon niet worden afgerond. Probeer het zo meteen opnieuw."
+    },
+    "devices": {
+      "remember": "Ingelogd blijven",
+      "rememberHint": "Alleen op een eigen apparaat gebruiken.",
+      "title": "Ingelogde apparaten",
+      "current": "Dit apparaat",
+      "created": "Ingelogd sinds:",
+      "lastUsed": "Laatst actief:",
+      "until": "Onthouden tot:",
+      "sessionOnly": "Alleen deze sessie",
+      "end": "Uitloggen",
+      "endOthers": "Uitloggen op alle andere apparaten",
+      "loadFailed": "Apparaten konden niet worden geladen of gewijzigd.",
+      "endTitle": "Afmelden op {{device}}?",
+      "endHint": "Het gekozen apparaat of alle andere apparaten moeten opnieuw inloggen. Het account en de rechten blijven behouden.",
+      "confirmTitle": "Bevestig uw wachtwoord",
+      "confirmHint": "Bevestig uw wachtwoord eenmaal voor deze herstelde sessie om door te gaan met deze gevoelige actie.",
+      "confirmFailed": "Bevestigen mislukt. Controleer uw wachtwoord of probeer het later opnieuw als het maximum aantal pogingen is bereikt.",
+      "confirm": "Wachtwoord bevestigen",
+      "cancel": "Annuleren",
+      "unknown": "Browser",
+      "ended": "Uitloggen van apparaten opgeslagen.",
+      "row": "Afmelden op {{device}}",
+      "here": "Afmelden op dit apparaat?",
+      "group": "Afmelden op alle andere apparaten?",
+      "oneHint": "U moet zich opnieuw aanmelden op dit apparaat.",
+      "hereHint": "U verlaat uw account op dit apparaat.",
+      "groupHint": "U blijft hier aangemeld. Op andere apparaten moet u zich opnieuw aanmelden.",
+      "confirmOthers": "Afmelden op andere apparaten",
+      "otherSuccess": "Uw andere apparaten zijn afgemeld.",
+      "already": "Deze sessie is al beëindigd.",
+      "actionFailed": "Afmelden is mislukt. Probeer het opnieuw."
+    }
+  },
+  "addresses": {
+    "count": {
+      "few": "{{count}} adressen",
+      "many": "{{count}} adressen",
+      "one": "{{count}} adres",
+      "other": "{{count}} adressen"
+    },
+    "empty": "Nog geen adressen",
+    "add": "Adres toevoegen",
+    "editTitle": "Adres bewerken",
+    "default": "Standaardadres",
+    "edit": "Bewerken",
+    "make": "Als standaard instellen",
+    "remove": "Verwijderen",
+    "save": "Adres opslaan",
+    "confirm": "Adres verwijderen?",
+    "keep": "Adres behouden",
+    "delete": "Adres verwijderen",
+    "newDefault": "Nieuw standaardadres",
+    "linked": "Gekoppelde gebruiker",
+    "view": "Bekijken in Gebruikers",
+    "readOnly": "Alleen lezen",
+    "reload": "Adressen opnieuw laden",
+    "limit": "U kunt maximaal {{max}} adressen opslaan. Verwijder er een om een ander adres toe te voegen.",
+    "editFor": "Adres bewerken voor {{name}}, {{street}}",
+    "makeFor": "Standaardadres instellen voor {{name}}, {{street}}",
+    "removeFor": "Adres verwijderen voor {{name}}, {{street}}",
+    "fields": {
+      "name": "Naam",
+      "company": "Bedrijf (optioneel)",
+      "street": "Straat en huisnummer",
+      "line2": "Adresregel 2 (optioneel)",
+      "postalCode": "Postcode",
+      "city": "Plaats",
+      "region": "Regio (optioneel)",
+      "country": "Land",
+      "phone": "Telefoon (optioneel)"
+    },
+    "required": {
+      "name": "Vul een naam in.",
+      "street": "Vul straat en huisnummer in.",
+      "postalCode": "Vul een postcode in.",
+      "city": "Vul een plaats in.",
+      "country": "Kies een land."
+    },
+    "tooLong": "Gebruik maximaal {{max}} tekens.",
+    "control": "Verwijder regeleinden en stuurtekens.",
+    "invalidCountry": "Kies een land uit de lijst.",
+    "invalidPhone": "Gebruik cijfers, spaties, haakjes, schuine strepen, punten, streepjes of een plusteken vooraan.",
+    "digits": "Vul een telefoonnummer met cijfers in.",
+    "hint": "Uw eerste adres wordt uw standaardadres.",
+    "adminEmpty": "Deze klant heeft geen opgeslagen adressen.",
+    "loading": "Adressen laden…",
+    "saving": "Adres opslaan…",
+    "changing": "Standaardadres wijzigen…",
+    "removing": "Adres verwijderen…",
+    "added": "Adres toegevoegd.",
+    "first": "Adres toegevoegd en als standaard ingesteld.",
+    "edited": "Adres opgeslagen.",
+    "changed": "Standaardadres gewijzigd.",
+    "question": "Dit adres uit uw adresboek verwijderen?",
+    "replacement": "Uw oudste resterende adres wordt uw standaardadres.",
+    "last": "Uw adresboek zal leeg zijn.",
+    "removed": "Adres verwijderd.",
+    "promoted": "Adres verwijderd. Uw oudste resterende adres is nu uw standaardadres.",
+    "loadFailed": "Adressen laden is mislukt. Probeer het opnieuw.",
+    "savingFailed": "Uw adres opslaan is mislukt. Probeer het opnieuw.",
+    "changingFailed": "Uw standaardadres wijzigen is mislukt. Probeer het opnieuw.",
+    "removingFailed": "Het adres verwijderen is mislukt. Probeer het opnieuw.",
+    "conflict": "Uw adresboek is elders gewijzigd. Laad het opnieuw voordat u het weer probeert.",
+    "denied": "U hebt geen toegang tot dit onderdeel.",
+    "download": "Uw download bevat uw klantgegevens, opgeslagen adressen en ingevoerde telefoonnummers.",
+    "close": "Uw account gaat naar de prullenbak. Ons team kan het terugzetten. Opgeslagen adressen worden definitief verwijderd. Uw nieuwsbriefabonnementen en reacties blijven ongewijzigd.",
+    "end": "Uw klantprofiel wordt verwijderd en alle klantsessies worden beëindigd. Opgeslagen adressen worden definitief verwijderd. Uw nieuwsbriefabonnementen en reacties blijven ongewijzigd. Uw medewerkerstoegang blijft behouden."
+  },
+  "account": {
+    "signIn": {
+      "register": "Nieuw hier? Maak een account aan",
+      "administration": "Medewerkers · Aanmelden bij het beheer",
+      "confirmed": "Uw adres is bevestigd en uw wachtwoord is ingesteld. Meld u aan.",
+      "required": "Meld u aan om uw account te bekijken.",
+      "emailChanged": "Uw e-mailadres is gewijzigd. Log in met het nieuwe adres."
+    },
+    "register": {
+      "title": "Uw account aanmaken",
+      "intro": "Voer uw e-mailadres in. Wij sturen u een link om het te bevestigen en uw wachtwoord te kiezen.",
+      "name": "Naam (optioneel)",
+      "nameHint": "U kunt dit leeg laten. Maximaal 100 tekens.",
+      "language": "Uw account gebruikt {{language}}. U kunt dit later wijzigen in Mijn account.",
+      "privacy": "Lees in de privacyverklaring hoe wij uw accountgegevens gebruiken.",
+      "submit": "Bevestigingslink verzenden",
+      "signIn": "Heeft u al een account? Meld u aan",
+      "error": {
+        "name": "Gebruik maximaal 100 tekens.",
+        "email": "Gebruik een e-mailadres van maximaal 254 tekens."
+      },
+      "sent": {
+        "title": "Controleer uw e-mail",
+        "text": "Er is een bericht met de volgende stap onderweg naar {{address}}. Als u al een account heeft, vertelt het bericht wat u kunt doen.",
+        "spam": "Controleer ook uw spammap. Berichten kunnen enkele minuten op zich laten wachten.",
+        "again": "Uw adres opnieuw invoeren"
+      },
+      "closed": {
+        "title": "Registratie is gesloten",
+        "invitation": "U heeft een uitnodiging nodig om een account aan te maken. Open de link in uw uitnodigingsmail. Vraag ons om een nieuwe als deze is verlopen.",
+        "off": "Er kunnen momenteel geen nieuwe accounts worden aangemaakt. Als u al een account heeft, kunt u zich nog steeds aanmelden."
+      }
+    },
+    "link": {
+      "checking": "Uw link wordt gecontroleerd…",
+      "failed": {
+        "title": "De link kon niet worden gecontroleerd",
+        "text": "Probeer het opnieuw."
+      },
+      "retry": "Opnieuw proberen",
+      "confirm": {
+        "title": "Uw e-mailadres bevestigen",
+        "intro": "Kies uw wachtwoord om uw adres te bevestigen en het aanmaken van uw account te voltooien.",
+        "submit": "Bevestigen en account aanmaken",
+        "invalidTitle": "Link ongeldig of verlopen",
+        "invalidText": "Deze link is ongeldig of verlopen. Registreer u opnieuw om een nieuwe te ontvangen.",
+        "requestNew": "Opnieuw registreren"
+      },
+      "email": {
+        "title": "Uw nieuwe e-mailadres bevestigen",
+        "intro": "Vanaf nu logt u in met dit adres en ontvangt u hier onze berichten.",
+        "submit": "E-mailwijziging bevestigen",
+        "invalidTitle": "Link ongeldig of verlopen",
+        "invalidText": "Deze link is ongeldig of verlopen. Vraag de wijziging opnieuw aan in Mijn account.",
+        "staffInvalidText": "Deze link is ongeldig of verlopen. Vraag de wijziging opnieuw aan in uw profiel.",
+        "back": "Naar Mijn account",
+        "staffBack": "Naar mijn profiel"
+      }
+    },
+    "area": {
+      "title": "Mijn account",
+      "navigation": "Accountonderdelen",
+      "nav": {
+        "addresses": "Adressen",
+        "profile": "Profiel",
+        "security": "Beveiliging",
+        "privacy": "Privacy"
+      },
+      "loadFailed": "Uw account kon niet worden geladen.",
+      "retry": "Opnieuw proberen",
+      "noAccess": {
+        "title": "Mijn account",
+        "text": "U hebt geen toegang tot dit gedeelte."
+      },
+      "details": {
+        "nameHint": "Wordt getoond in de kop en in onze berichten, maximaal 100 tekens. Reacties die u al hebt geschreven, houden de oude naam.",
+        "language": "Taal",
+        "languageHint": "De taal van uw account en van onze berichten aan u.",
+        "leaveTitle": "Niet-opgeslagen wijzigingen verwerpen?",
+        "leave": "Uw wijzigingen in de accountgegevens zijn nog niet opgeslagen.",
+        "stay": "Verder bewerken",
+        "discard": "Wijzigingen verwerpen",
+        "failed": "Uw wijzigingen konden niet worden opgeslagen. Probeer het opnieuw.",
+        "conflict": "Uw account is elders gewijzigd. Laad het opnieuw voordat u opslaat.",
+        "reload": "Opnieuw laden"
+      },
+      "email": {
+        "title": "E-mailadres",
+        "new": "Nieuw e-mailadres",
+        "newHint": "We sturen een bevestigingslink naar het nieuwe adres. Uw huidige adres blijft werken totdat u bevestigt.",
+        "password": "Huidig wachtwoord",
+        "passwordHint": "Voer uw huidige wachtwoord in om deze wijziging aan te vragen.",
+        "submit": "Bevestigingslink verzenden",
+        "own": "Dit is al uw e-mailadres.",
+        "pendingTitle": "Controleer uw nieuwe inbox",
+        "pending": "Als u een bevestigingslink ontvangt, open deze dan binnen 48 uur na uw aanvraag. Uw huidige adres blijft werken.",
+        "confirmed": "Uw e-mailadres is gewijzigd. Andere apparaten zijn afgemeld."
+      },
+      "password": {
+        "title": "Wachtwoord",
+        "intro": "Als u uw wachtwoord wijzigt, worden uw andere apparaten afgemeld. Hier blijft u aangemeld.",
+        "submit": "Wachtwoord wijzigen",
+        "saved": "Uw wachtwoord is gewijzigd. Andere apparaten zijn afgemeld."
+      },
+      "profileWhen": "Wijzig één profielgegeven tegelijk. Medewerkers slaan wijzigingen op via de balk onder het formulier.",
+      "styleguideWhen": "Voor de onderdelen van Mijn account: zijnavigatie op brede schermen en ingeklapte navigatie op kleine schermen.",
+      "titles": {
+        "addresses": "Adressen · Mijn account",
+        "profile": "Profiel · Mijn account",
+        "security": "Beveiliging · Mijn account",
+        "privacy": "Privacy · Mijn account"
+      },
+      "change": "Wijzigen",
+      "changeEmail": "E-mailadres wijzigen",
+      "changeLanguage": "Taal wijzigen",
+      "saveName": "Naam opslaan",
+      "saveLanguage": "Taal opslaan",
+      "nameSaved": "Uw naam is opgeslagen.",
+      "nameRemoved": "Uw naam is verwijderd.",
+      "languageSaved": "Uw taal is opgeslagen.",
+      "addressHint": "U gebruikt dit adres om in te loggen.",
+      "awaiting": "Wacht op bevestiging",
+      "replacement": "Een nieuwe aanvraag maakt de vorige link ongeldig.",
+      "invalidated": "Uw profiel is gewijzigd. Vraag een nieuwe link aan om uw e-mailadres te wijzigen.",
+      "clean": "Sla uw wijzigingen eerst op of verwerp ze.",
+      "effective": "Momenteel {{language}}.",
+      "unnamed": "Geen naam ingesteld",
+      "contactAdmin": "Neem contact op met uw beheerder om uw medewerkersaccount te sluiten.",
+      "only": "U bent alleen op dit apparaat ingelogd.",
+      "empty": "Geen ingelogde apparaten",
+      "refresh": "Apparaten vernieuwen",
+      "shortcut": "Ctrl S",
+      "cancel": "Annuleren",
+      "sections": "Profielonderdelen"
+    },
+    "data": {
+      "title": "Privacy",
+      "download": {
+        "title": "Uw gegevens downloaden",
+        "text": "U ontvangt één JSON-bestand met uw accountgegevens, uw aangemelde apparaten en de berichten die wij u hebben gestuurd.",
+        "submit": "Mijn gegevens downloaden",
+        "preparing": "Uw download wordt voorbereid…",
+        "done": "Uw download is gestart.",
+        "failed": "Uw gegevens konden niet worden gedownload. Probeer het opnieuw."
+      },
+      "close": {
+        "title": "Uw account sluiten",
+        "text": "Uw account wordt gesloten en kan niet meer worden gebruikt. U wordt op elk apparaat afgemeld. Als u uw gegevens wilt laten wissen,",
+        "contact": "neem contact met ons op",
+        "afterContact": ".",
+        "submit": "Mijn account sluiten",
+        "dialogTitle": "Uw account sluiten?",
+        "hint": "Voer uw wachtwoord in om te bevestigen. Uw account wordt meteen gesloten.",
+        "keep": "Mijn account behouden"
+      },
+      "staff": {
+        "title": "Uw klanttoegang beëindigen",
+        "text": "Uw klanttoegang eindigt en u wordt hier afgemeld. U houdt toegang tot het beheer.",
+        "submit": "Klanttoegang beëindigen",
+        "dialogTitle": "Uw klanttoegang beëindigen?",
+        "hint": "Voer uw wachtwoord in om te bevestigen.",
+        "keep": "Klanttoegang behouden"
+      }
+    },
+    "closed": {
+      "title": "Uw account is gesloten",
+      "text": "Het kan niet meer worden gebruikt. Neem contact met ons op om het opnieuw te gebruiken of uw gegevens te laten wissen.",
+      "staffTitle": "Uw klanttoegang is beëindigd",
+      "staffText": "Uw toegang tot het beheer blijft behouden.",
+      "contact": "Neem contact op",
+      "home": "Naar de startpagina"
+    }
+  },
+  "consent": {
+    "title": "Cookiemelding",
+    "text": "Wij gebruiken technisch noodzakelijke opslag. Externe video’s worden alleen geladen als u toestemming geeft. U kunt uw keuze altijd wijzigen onder «Cookie-instellingen».",
+    "necessaryOnly": "Alleen noodzakelijke",
+    "acceptAll": "Alles accepteren",
+    "choose": "Kiezen",
+    "necessary": "Noodzakelijk",
+    "necessaryText": "Bij het aanmelden worden sessiecookies gebruikt. Cookies voor weergave en taal worden opgeslagen nadat u deze functies hebt gekozen.",
+    "external": "Externe media",
+    "externalText": "Video’s van YouTube en Vimeo. De aanbieders ontvangen uw IP-adres.",
+    "save": "Keuze opslaan",
+    "load": "Video laden",
+    "always": "Externe media altijd laden",
+    "placeholder": "Om deze video van {{provider}} te tonen, hebben wij uw toestemming nodig.",
+    "settings": "Cookie-instellingen"
+  },
+  "comments": {
+    "heading": "Reacties ({{count}})",
+    "team": "Team",
+    "edited": "Bewerkt door het team",
+    "write": "Een reactie schrijven",
+    "name": "Naam",
+    "nickname": "Een bijnaam is prima.",
+    "email": "E-mailadres",
+    "privateEmail": "Dit wordt niet gepubliceerd.",
+    "message": "Reactie",
+    "counter": "{{count}} / {{max}} tekens",
+    "privacy": "We controleren reacties voordat we ze publiceren. Uw gegevens worden alleen hiervoor gebruikt.",
+    "privacyLink": "Privacybeleid",
+    "send": "Reactie verzenden",
+    "account": "Heeft u een account?",
+    "signIn": "Inloggen",
+    "noScript": "Om een reactie te schrijven is JavaScript nodig.",
+    "sent": "Bedankt. We publiceren uw reactie na controle.",
+    "another": "Nog een reactie schrijven",
+    "failed": "Uw reactie kon niet worden verzonden. Probeer het opnieuw.",
+    "session": "U bent uitgelogd. Log opnieuw in of reageer als gast.",
+    "reply": "Antwoorden",
+    "cancel": "Annuleren",
+    "pagination": "Reactiepagina’s",
+    "closed": "Reacties op dit artikel zijn gesloten.",
+    "pageEmpty": "Op deze pagina staan geen reacties.",
+    "firstPage": "Terug naar de eerste pagina met reacties",
+    "customersOnly": "Log in om een reactie te schrijven.",
+    "asCustomer": "U reageert als {{name}}",
+    "changeName": "Naam wijzigen",
+    "empty": "Nog geen reacties. Schrijf de eerste.",
+    "loadError": "De reacties konden niet worden geladen.",
+    "tryAgain": "Opnieuw proberen",
+    "report": "Een reactie melden",
+    "adminReply": "Antwoorden in de beheeromgeving",
+    "honeypot": "Laat dit veld leeg",
+    "error": {
+      "required": "Vul dit veld in.",
+      "too_short": "Schrijf minimaal {{min}} tekens.",
+      "too_long": "Gebruik maximaal {{max}} tekens.",
+      "email": "Voer een geldig e-mailadres in.",
+      "invalid": "Controleer dit veld."
+    }
+  },
+  "saveRecovery": {
+    "unknown": "Het resultaat van het opslaan is onbekend.",
+    "unknownDetail": "Er is niet op tijd een antwoord ontvangen. Uw wijzigingen zijn behouden. Probeer opnieuw op te slaan of laad de opgeslagen gegevens ter controle. Opnieuw laden vervangt uw concept.",
+    "retry": "Opnieuw opslaan",
+    "reload": "Opgeslagen gegevens herladen"
+  },
+  "sectionFooter": {
+    "unchanged": "Geen wijzigingen",
+    "changes": "Niet-opgeslagen wijzigingen: {{count}}",
+    "lastSaved": "Laatst opgeslagen om {{time}}",
+    "oneChange": "1 niet-opgeslagen wijziging",
+    "discard": "Verwerpen",
+    "save": "Opslaan"
+  }
+}

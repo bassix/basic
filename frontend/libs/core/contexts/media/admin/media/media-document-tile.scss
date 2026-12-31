@@ -1,0 +1,9 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col items-center gap-1 font-heading text-headline-6;
+
+  bx-icon {
+    @apply size-12;
+  }
+}

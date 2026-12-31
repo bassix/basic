@@ -1,0 +1,22 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    {{- branding.siteName }} ha creado para usted una cuenta con esta dirección de correo. Con la
+    cuenta puede iniciar sesión en nuestro sitio web y ver y cambiar allí sus datos.
+  {%- endblock -%}
+  {%- endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Para usarla, elija una contraseña con el enlace siguiente. El enlace solo funciona una vez y es
+    válido hasta el {{ fields.expiresAt }}.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Aceptar invitación'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Si no esperaba este mensaje, no tiene que hacer nada. Mientras no se elija una contraseña con el
+    enlace, nadie puede usar la cuenta.
+  {%- endblock -%}
+  {%- endembed %}
+{% endblock %}

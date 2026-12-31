@@ -1,0 +1,51 @@
+@reference "#basic.css";
+
+:host {
+  @apply relative inline-block;
+
+  button {
+    @apply cursor-pointer text-label;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .trigger {
+    @apply inline-flex min-h-10 items-center gap-1 rounded-md border border-outline px-4 text-primary;
+
+    &:hover {
+      @apply bg-surface-variant text-on-surface-variant;
+    }
+
+    &[aria-expanded='true'] bx-icon {
+      @apply rotate-180;
+    }
+  }
+
+  bx-icon {
+    @apply size-5 transition-transform duration-150 ease-standard motion-reduce:transition-none;
+  }
+
+  .list {
+    @apply absolute left-0 top-full z-dropdown mt-1 flex min-w-48 flex-col rounded-md border border-outline bg-surface p-1 shadow-medium;
+  }
+
+  [role='menuitem'] {
+    @apply flex min-h-10 w-full items-center rounded-sm px-3 text-left text-on-surface;
+
+    &:hover,
+    &:focus {
+      @apply bg-surface-variant text-on-surface-variant;
+    }
+  }
+}
+
+// states for the style guide, the same look as the real ones
+:host([data-state='hover']) .trigger {
+  @apply bg-surface-variant text-on-surface-variant;
+}
+
+:host([data-state='focus']) .trigger {
+  @apply outline-2 outline-offset-2 outline-focus-ring;
+}

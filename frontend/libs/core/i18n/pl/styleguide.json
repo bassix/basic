@@ -1,0 +1,2419 @@
+{
+  "motionScenes": {
+    "title": "Ciągły ruch",
+    "when": "Zilustruj jedną myśl w sekcji publicznej. Nawigacja, formularze i panel administracyjny pozostają nieruchome.",
+    "limits": "Cykle: {{minPeriod}}–{{maxPeriod}} s. Na scenę: {{parts}} części, {{nodes}} węzłów. W widoku: {{visibleParts}} ruchomych części. Leniwie ładowany moduł: maksymalnie {{runtimeBytes}} bajtów.",
+    "running": "W ruchu",
+    "still": "Zaprojektowany kadr statyczny",
+    "stress": "Scena z 64 częściami",
+    "lineOne": "Najpierw narysuj całą myśl.",
+    "lineTwo": "Potem wyjaśnij ją ruchem.",
+    "lineThree": "Każda scena może stać nieruchomo.",
+    "kinds": {
+      "rotate": "Obrót",
+      "pulse": "Pulsowanie",
+      "ticker": "Przewijany tekst",
+      "sequence": "Sekwencja",
+      "hop": "Skaczący punkt",
+      "travel": "Ruch po ścieżce"
+    },
+    "options": {
+      "title": "Opcje sterowania",
+      "page": {
+        "title": "Jeden znak na stronę",
+        "when": "Domyślnie sceny mają wspólny znak. Znajduje się on przy scenie, której dolny róg jest widoczny."
+      },
+      "placed": {
+        "title": "Umieszczony przez stronę",
+        "when": "Element bx-motion-pause należy umieścić tam, gdzie strona ma pokazywać znak; sceny nie pokazują wtedy żadnego."
+      },
+      "overlay": {
+        "title": "Sterowanie nakładkowe",
+        "when": "Nakładka jest dla sceny, która potrzebuje własnego przycisku i pozostawia na niego wolny narożnik."
+      },
+      "backdrop": {
+        "title": "Dekoracyjne tło",
+        "when": "Użyj tła bez zdarzeń wskaźnika; jego przycisk nakładkowy nadal można kliknąć."
+      },
+      "stagger": {
+        "title": "Seria z opóźnieniem",
+        "when": "Użyj czterech elementów z jednym wpisem partytury, aby uruchamiać je w kolejności dokumentu co sekundę."
+      }
+    },
+    "looks": {
+      "title": "Wygląd znaku pauzy",
+      "when": "Dyskretny znak jest domyślny: mały, bez ramki i widoczny na każdym tle, bo ma własny kontur. Wariant look=\"boxed\" jest dla miejsc, w których przycisk ma przyciągać wzrok.",
+      "quiet": "Dyskretny (domyślny)",
+      "boxed": "W ramce",
+      "surface": "Na stronie",
+      "colour": "Na kolorze",
+      "picture": "Na obrazie"
+    }
+  },
+  "toc": {
+    "button": "Spis treści",
+    "label": "Spis treści przewodnika stylu"
+  },
+  "presets": {
+    "basic": "Basic",
+    "indigo": "Indigo",
+    "terracotta": "Terracotta",
+    "sunset": "Sunset"
+  },
+  "themes": {
+    "use": "Użyj tego motywu",
+    "light": "Jasny",
+    "dark": "Ciemny",
+    "stage": "{{theme}}, tryb: {{scheme}}",
+    "panels": {
+      "basic": {
+        "heading": "Prosto, szybko i na lata.",
+        "text": "Punkt wyjścia: wyrazisty pomarańcz i błękit na spokojnej, ciepłej stronie."
+      },
+      "indigo": {
+        "heading": "Spokojne skupienie przy głębokiej pracy.",
+        "text": "Chłodny indygo i fiolet oszczędzają wzrok podczas długich sesji."
+      },
+      "terracotta": {
+        "heading": "Ciepło, ziemiście i ręcznie.",
+        "text": "Ziemista czerwień i gliniany brąz nadają stronom rzemieślniczy charakter."
+      },
+      "sunset": {
+        "heading": "Odważna energia od pierwszego światła.",
+        "text": "Pomarańcz i bursztyn sprawiają, że każde wezwanie do działania zaczyna lśnić."
+      }
+    },
+    "sample": {
+      "primary": "Zaczynamy",
+      "secondary": "Dowiedz się więcej",
+      "tertiary": "Pomiń",
+      "cardTitle": "Nowości",
+      "cardText": "Świeże kolory, te same komponenty.",
+      "chip": "Nowe"
+    }
+  },
+  "frame": {
+    "when": "Kiedy używać:",
+    "code": "Kod"
+  },
+  "sections": {
+    "colorRoles": {
+      "title": "Role kolorów",
+      "when": "Proszę wybierać rolę według jej zadania, nigdy kolor, i łączyć tylko role, których kontrast jest tu podany."
+    },
+    "colorPalettes": {
+      "title": "Palety tonalne",
+      "when": "Proszę czytać paletę, żeby zobaczyć, skąd pochodzi rola; komponenty używają ról, nigdy pojedynczych tonów."
+    },
+    "themes": {
+      "title": "Motywy",
+      "when": "Proszę wybrać wygląd całej witryny: każdy motyw to kompletny projekt w trybie jasnym i ciemnym, pokazany tak, jak wygląda na stronie."
+    },
+    "spacing": {
+      "title": "Odstępy",
+      "when": "Proszę używać tych stopni dla każdego odstępu, wypełnienia i marginesu, bez wartości pośrednich."
+    },
+    "typeScale": {
+      "title": "Skala typograficzna",
+      "when": "Proszę używać jednego z tych stylów dla każdego rozmiaru tekstu, a na wąskich ekranach jego wariantu mobilnego."
+    },
+    "radius": {
+      "title": "Promienie zaokrągleń",
+      "when": "Proszę zaokrąglać każdy narożnik jednym z tych promieni, żeby kształty pozostały spójne."
+    },
+    "elevation": {
+      "title": "Elewacja",
+      "when": "Proszę unosić element jednym z tych cieni tylko wtedy, gdy unosi się nad stroną."
+    },
+    "textureGlass": {
+      "title": "Tekstura i szkło",
+      "when": "Proszę użyć utility glass dla karty lub paska, który unosi się nad teksturowaną stroną, a pełnego zamiennika tam, gdzie nic nie może prześwitywać."
+    },
+    "focusRing": {
+      "title": "Pierścień fokusa",
+      "when": "Proszę pokazywać pierścień fokusa na każdym elemencie dostępnym z klawiatury."
+    },
+    "motion": {
+      "title": "Ruch",
+      "when": "Proszę wziąć czas trwania z tej listy i wyłączyć ruch dla osób, które wolą ograniczony ruch."
+    },
+    "typography": {
+      "title": "Elementy typograficzne",
+      "when": "Proszę pisać treść tymi elementami, żeby nagłówki, cytaty i tekst w wierszu wyglądały wszędzie tak samo."
+    },
+    "lists": {
+      "title": "Listy",
+      "when": "Proszę użyć listy, gdy kilka pozycji łączy się w całość: punktory dla dowolnej kolejności, numery dla kroków, terminy dla definicji."
+    },
+    "layers": {
+      "title": "Kolejność warstw i reguła @apply",
+      "when": "Proszę przeczytać to przed napisaniem arkusza stylów, bo to decyduje, która reguła wygrywa."
+    },
+    "ownComponent": {
+      "title": "Dodaj własny komponent",
+      "when": "Proszę wykonać te kroki, gdy w starterze brakuje komponentu, którego potrzebuje Państwa strona."
+    },
+    "breakpoints": {
+      "title": "Punkty przełamania i tokeny ramy",
+      "when": "Proszę użyć punktu przełamania tam, gdzie zmienia się układ, a każdą szerokość strony i margines brać z tokenów ramy, nigdy z własnej liczby."
+    },
+    "quotes": {
+      "title": "Cytaty",
+      "when": "Proszę używać blockquote dla tekstu cytowanego z innego źródła. Własną odpowiedź proszę umieścić w akapitach przed cytatem i po nim."
+    }
+  },
+  "colors": {
+    "tableLabel": "Tabela ról kolorów",
+    "caption": "Role kolorów z nazwą zmiennej, wartością i kontrastem w trybie jasnym i ciemnym",
+    "role": "Rola i zmienna",
+    "variable": "Zmienna",
+    "light": "Jasny",
+    "dark": "Ciemny",
+    "contrast": "Kontrast",
+    "with": "z",
+    "pass": "spełnia, wymaga {{min}}:1",
+    "none": "brak wymaganej pary",
+    "seed": "Kolor bazowy"
+  },
+  "type": {
+    "sample": "Jasno i krótko",
+    "dense": "Gęsta skala obszaru administracyjnego",
+    "size": "rozmiar",
+    "lineHeight": "wysokość wiersza",
+    "weight": "grubość",
+    "mobile": "Mobilny"
+  },
+  "focus": {
+    "live": "Proszę nacisnąć Tab, aby tu ustawić fokus",
+    "shown": "Pierścień widoczny",
+    "text": "Pierścień ma 2 px szerokości, leży 2 px od elementu i używa roli focus-ring."
+  },
+  "motion": {
+    "caption": "Czasy trwania ruchu",
+    "name": "Nazwa",
+    "duration": "Czas trwania",
+    "use": "Użycie",
+    "uses": {
+      "fast": "Najechanie, fokus i inne szybkie zmiany stanu",
+      "base": "Otwieranie i zamykanie menu i okien dialogowych",
+      "reveal": "Odsłanianie liter nazwy w sekcji hero"
+    },
+    "reduced": "Przy prefers-reduced-motion cały ruch jest wyłączony, a stan końcowy pojawia się od razu."
+  },
+  "textureGlass": {
+    "caption": "Krycie tekstury i limity systemu projektowego",
+    "variable": "Zmienna",
+    "value": "Wartość",
+    "limit": "Limit",
+    "glass": "Szkło",
+    "glassText": "Półprzezroczyste wypełnienie, rozmyte tło, cienka linia i miękki cień (utility glass).",
+    "solid": "Pełny zamiennik",
+    "solidText": "Ta sama karta bez przezroczystości (utility glass-solid).",
+    "reduced": "Tam, gdzie backdrop-filter nie jest obsługiwany, oraz przy prefers-reduced-transparency każda powierzchnia szklana pokazuje pełne wypełnienie; pary kontrastu są sprawdzane na tym wypełnieniu."
+  },
+  "typography": {
+    "smoothing": "Renderowanie całego dokumentu w witrynie i panelu administracyjnym; auto zachowuje ustawienie przeglądarki.",
+    "heading": "Nagłówek poziomu {{level}}",
+    "lead": "Akapit wprowadzający otwiera stronę i jest większy niż tekst główny.",
+    "paragraph": "Tekst główny wypełnia swój kontener. Ograniczona szerokość wiersza dotyczy tylko treści artykułów na blogu i w aktualnościach.",
+    "small": "Drobny druk dla uwag i podpisów.",
+    "quote": "Mniej, ale lepiej.",
+    "cite": "Dieter Rams",
+    "linkDefault": "Domyślny link",
+    "linkHover": "Najechanie",
+    "linkFocus": "Fokus",
+    "linkActive": "Aktywny",
+    "linkVisited": "Odwiedzony",
+    "strong": "Duże znaczenie",
+    "em": "Wyróżnienie",
+    "code": "kod w tekście",
+    "mark": "Zaznaczony tekst",
+    "abbrTitle": "HyperText Markup Language",
+    "del": "Usunięty tekst",
+    "ins": "Dodany tekst"
+  },
+  "lists": {
+    "item": "Pozycja {{n}}",
+    "nested": "Zagnieżdżona pozycja {{n}}",
+    "step": "Krok {{n}}",
+    "term": "Termin {{n}}",
+    "description": "Opis terminu {{n}}"
+  },
+  "layers": {
+    "order": "Każda aplikacja raz ustala kolejność theme, base, components, utilities, przed wszystkimi importami. Późniejsze warstwy wygrywają z wcześniejszymi.",
+    "apply": "@apply wstawia swoje deklaracje bezpośrednio do Państwa reguły i pozostaje poza każdą warstwą, więc reguła komponentu zawsze wygrywa ze stylami bazowymi w warstwach. Tak ma być.",
+    "rule": "Arkusz stylów komponentu zaczyna się od @reference, a dalej zawiera tylko selektory z liniami @apply. Kolory, długości i dowolne wartości w nawiasach kwadratowych są niedozwolone; yarn lint:styles je odrzuca."
+  },
+  "ownComponent": {
+    "steps": {
+      "folder": "Proszę utworzyć po jednym folderze na komponent z czterema plikami: name.ts, name.html, name.scss i name.spec.ts.",
+      "selector": "Proszę nadać komponentowi prefiks selektora bx-, standalone, wykrywanie zmian OnPush i sygnały.",
+      "stylesheet": "Proszę rozpocząć arkusz stylów od @reference \"#basic.css\"; i stylizować tylko dzięki @apply, używając ról i tokenów.",
+      "texts": "Proszę umieścić każdy widoczny tekst i każdy aria-label w plikach tłumaczeń dla wszystkich siedmiu języków.",
+      "spec": "Proszę napisać test, który obejmuje każdy stan i nazwę dostępną.",
+      "entry": "Proszę dodać wpis do przewodnika stylu w tym samym pull requeście, z nagłówkiem, wierszem o zastosowaniu, przykładem i kodem."
+    }
+  },
+  "notes": {
+    "title": "Klawiatura i czytnik ekranu"
+  },
+  "actions": {
+    "buttons": {
+      "title": "Przyciski",
+      "when": "Proszę użyć przycisku do czynności na tej stronie, a stylu podstawowego tylko do głównej czynności."
+    },
+    "links": {
+      "title": "Linki",
+      "when": "Proszę użyć linku, aby przejść na inną stronę lub miejsce; przycisk proszę stosować, gdy działanie odbywa się na tej stronie.",
+      "current": "Bieżąca strona",
+      "external": "Link zewnętrzny"
+    },
+    "icons": {
+      "title": "Ikony",
+      "when": "Proszę używać ikony jako uzupełnienia tekstu, nigdy w jego zastępstwie; ikona bez tekstu wymaga dostępnej nazwy.",
+      "list": "Dostępne ikony",
+      "labelled": "Ikona samodzielna otrzymuje nazwę dla czytnika ekranu.",
+      "labelName": "Błąd"
+    },
+    "states": {
+      "caption": "Przyciski według wersji i stanu",
+      "variant": "Wariant",
+      "normal": "Normalny",
+      "hover": "Najechanie",
+      "focus": "Fokus",
+      "active": "Naciśnięty",
+      "disabled": "Wyłączony",
+      "loading": "Ładowanie",
+      "visited": "Odwiedzony"
+    },
+    "variants": {
+      "primary": "Podstawowy",
+      "secondary": "Dodatkowy",
+      "tertiary": "Trzeciorzędny",
+      "danger": "Niebezpieczny"
+    },
+    "labels": {
+      "send": "Wyślij",
+      "save": "Zapisz",
+      "skip": "Pomiń",
+      "delete": "Usuń"
+    },
+    "sizes": {
+      "title": "Rozmiary",
+      "small": "Mały",
+      "medium": "Średni",
+      "large": "Duży"
+    },
+    "withIcon": {
+      "title": "Z ikoną",
+      "send": "Wyślij wiadomość",
+      "download": "Pobierz",
+      "next": "Dalej"
+    },
+    "iconOnly": {
+      "title": "Przyciski ikonowe",
+      "add": "Dodaj element",
+      "search": "Wyszukaj",
+      "close": "Zamknij",
+      "delete": "Usuń element"
+    },
+    "group": {
+      "title": "Grupa przycisków",
+      "name": "Działania wiadomości"
+    },
+    "try": {
+      "title": "Wypróbuj",
+      "button": "Naciśnij",
+      "count": "Naciśnięcia: {{count}}",
+      "busy": "Pokaż stan ładowania"
+    },
+    "notes": {
+      "button": {
+        "tab": "Tab przenosi fokus na przycisk, a Enter lub Spacja go uruchamia.",
+        "disabled": "Wyłączony przycisk jest pomijany przez Tab i ogłasany jako niedostępny.",
+        "loading": "Przycisk w trakcie ładowania nadal może otrzymać fokus, jest ogłaszany jako zajęty i ignoruje naciśnięcia do czasu zakończenia operacji.",
+        "pressed": "Przycisk przełączający ustawia pressed: natywny przycisk ma wtedy aria-pressed true lub false; bez pressed żaden stan nie jest ogłaszany.",
+        "iconOnly": "Przycisk ikonowy jest odczytywany z jego nazwy, np. „Usuń element”; sama ikona jest ukryta przed czytnikami ekranu.",
+        "group": "Grupa przycisków jest ogłaszana z nazwą przed pierwszym przyciskiem, a każdy przycisk zachowuje własne miejsce w kolejności Tab."
+      },
+      "link": {
+        "tab": "Tab przenosi fokus na link, a Enter przechodzi pod jego adres.",
+        "external": "Link otwierający nową kartę informuje o tym czytniki ekranu i wyświetla ikonę.",
+        "current": "Link do bieżącej strony ma atrybut aria-current i jest wyróżniony tłem, nie tylko innym kolorem tekstu.",
+        "underline": "Podkreślenie wskazuje link niezależnie od koloru."
+      },
+      "icon": {
+        "decorative": "Ikona domyślnie jest dekoracyjna i ukryta przed czytnikami ekranu; działanie nazywa tekst obok niej.",
+        "labelled": "Ikona samodzielna otrzymuje etykietę i jest odczytywana jako obraz o tej nazwie.",
+        "source": "Ikony to Material Symbols Rounded, grubość 300, zapisane jako wbudowane SVG w kodzie; nie ma pliku czcionki ani zapytania do innego serwera. WhatsApp jest symbolem marki i może pozostać wypełniony."
+      }
+    },
+    "bar": {
+      "title": "Pasek akcji",
+      "when": "Nad listą: wyszukiwanie, filtry, wiersz stanu i główne akcje mają wspólną dolną krawędź i zawijają się na małych ekranach.",
+      "search": "Szukaj",
+      "status": "Status",
+      "language": "Język",
+      "all": "Wszystkie",
+      "matches": "12 wpisów",
+      "create": "Nowy wpis",
+      "navigationTitle": "Elementy nawigacji",
+      "navigationHint": "Proszę używać natywnego linku w kształcie przycisku obok wyszukiwania i przycisku dodawania.",
+      "selectionTitle": "Działania na zaznaczeniu",
+      "selectionHint": "Wyszukiwanie, filtry i działania zbiorcze dzielą jeden wiersz. Gdy pozycje są zaznaczone, pasek zajmuje to samo miejsce, a lista się nie przesuwa. To, co się nie mieści, znajduje się pod „Więcej”. Na telefonie filtry pozostają, a pasek znajduje się przy dolnej krawędzi.",
+      "summaryTitle": "Liczba i objaśnienie",
+      "summaryHint": "Proszę otwierać dodatkowe objaśnienia pod liczbą na całej szerokości panelu treści."
+    },
+    "handles": {
+      "title": "Uchwyty przeciągania",
+      "when": "Proszę używać wspólnego uchwytu obok zawijanej nazwy i menu wiersza. Menu zapewnia obsługę klawiaturą.",
+      "dragging": "Przeciąganie",
+      "rows": "Wiersz z uchwytem i działaniami",
+      "drag": "Przeciągnij {{name}}",
+      "actionsFor": "Działania dla {{name}}",
+      "selected": "Wybrany folder",
+      "drop-target": "Cel upuszczenia",
+      "spacer": "Zarezerwowana kolumna uchwytu",
+      "long": "Folder z długą nazwą, która zawija się na kilka wierszy",
+      "deep": "Głęboko zagnieżdżony folder"
+    }
+  },
+  "forms": {
+    "radioLayout": {
+      "title": "Układ opcji wyboru",
+      "when": "Proszę ułożyć opcje w kolumnie lub pozwolić im zawijać się w wierszu."
+    },
+    "fields": {
+      "title": "Pola formularza",
+      "when": "Proszę umieścić każde pole w polu formularza, aby jego etykieta, tekst pomocniczy i komunikat o błędzie należały do niego."
+    },
+    "choices": {
+      "title": "Pole wyboru, przycisk opcji i przełącznik",
+      "when": "Proszę użyć pola wyboru do opcji tak/nie, przycisków opcji do wyboru jednej z kilku i przełącznika do ustawienia, które zaczyna działać natychmiast.",
+      "checkbox": "Pole wyboru",
+      "radio": "Przyciski opcji",
+      "switch": "Przełącznik",
+      "newsletter": "Zapisz mnie do newslettera",
+      "unchecked": "Wyślij mi kopię",
+      "disabled": "Niedostępne",
+      "terms": "Akceptuję warunki",
+      "termsError": "Proszę zaakceptować warunki, aby wysłać formularz.",
+      "reply": "Odpowiedz za pomocą",
+      "replyHint": "Proszę użyć klawiszy strzałek, aby zmienić wybór.",
+      "replies": {
+        "email": "E-mail",
+        "phone": "Telefon",
+        "post": "Poczta"
+      },
+      "selected": "Wybrane: {{value}}",
+      "notifications": "Powiadomienia e-mail",
+      "off": "Tygodniowe podsumowanie",
+      "switchNote": "Przełącznik działa od razu, więc nie ma stanu wymaganego ani błędu."
+    },
+    "search": {
+      "title": "Pole wyszukiwania",
+      "when": "Proszę użyć pola wyszukiwania, gdy odwiedzający mają znajdować treści, wpisując słowa.",
+      "label": "Przeszukaj stronę",
+      "placeholder": "Wyszukaj",
+      "result": "Szukano: {{query}}",
+      "sample": "godziny otwarcia"
+    },
+    "states": {
+      "title": "Stany",
+      "normal": "Normalny",
+      "hover": "Najechanie",
+      "focus": "Fokus",
+      "disabled": "Wyłączony",
+      "readonly": "Tylko do odczytu",
+      "required": "Wymagane",
+      "hint": "Tekst pomocniczy",
+      "error": "Błąd z komunikatem",
+      "checked": "Zaznaczone"
+    },
+    "labels": {
+      "name": "Imię i nazwisko",
+      "email": "Adres e-mail",
+      "message": "Wiadomość",
+      "topic": "Temat"
+    },
+    "hintText": "Używamy go, aby przywitać Państwa na stronie startowej.",
+    "errorText": "Adres e-mail musi zawierać @.",
+    "sample": {
+      "name": "Ada Lovelace",
+      "message": "Dzień dobry, mam pytanie dotyczące oferty."
+    },
+    "types": {
+      "title": "Typy pól",
+      "text": "Tekst",
+      "email": "E-mail",
+      "password": "Hasło",
+      "tel": "Telefon",
+      "url": "Adres internetowy",
+      "number": "Liczba",
+      "date": "Data",
+      "time": "Godzina"
+    },
+    "more": {
+      "messageHint": "Proszę opisać w kilku zdaniach, w czym możemy pomóc.",
+      "choose": "Wybierz temat"
+    },
+    "topics": {
+      "general": "Pytanie ogólne",
+      "support": "Wsparcie",
+      "press": "Prasa"
+    },
+    "notes": {
+      "field": {
+        "label": "Etykieta jest powiązana z polem: kliknięcie jej ustawia fokus w polu, a czytnik ekranu odczytuje ją wraz z polem.",
+        "description": "Tekst pomocniczy i komunikat błędu są odczytywane po etykiecie, a nieprawidłowe pole jest ogłaszane jako nieprawidłowe.",
+        "live": "Nowy komunikat błędu jest ogłaszany bez przerywania odczytu i bez przesuwania fokusu.",
+        "required": "Pole wymagane ma atrybut required; gwiazdka to tylko wskazówka wizualna.",
+        "placeholder": "Tekst zastępczy nigdy nie zastępuje etykiety."
+      },
+      "choice": {
+        "toggle": "Tab przenosi fokus na pole wyboru lub przełącznik, Spacja zmienia jego stan.",
+        "radio": "Tab wchodzi do grupy przycisków opcji na zaznaczonym przycisku, strzałki przemieszczają i zaznaczają, a Tab opuszcza grupę.",
+        "state": "Pole wyboru ogłaszane jest jako zaznaczone lub niezaznaczone, przełącznik jako włączony lub wyłączony.",
+        "error": "Komunikat błędu należy do pola i jest odczytywany razem z nim."
+      },
+      "search": {
+        "enter": "Enter wysyła zapytanie; przycisk czyszczenia pojawia się po wpisaniu tekstu i jest następnym miejscem w kolejności Tab.",
+        "clear": "Przycisk czyszczenia zwraca fokus do pola.",
+        "region": "Pole jest ogłaszane jako region wyszukiwania z nazwą."
+      }
+    },
+    "material": {
+      "title": "Pole Material z obramowaniem",
+      "text": "Pole formularza Material w wariancie „outline” używa tych samych ról kolorów co nasze pole. Material zachowuje własną wysokość i pływającą etykietę."
+    },
+    "controls": {
+      "input": "Pole tekstowe",
+      "textarea": "Obszar tekstowy",
+      "select": "Lista wyboru",
+      "search": "Pole wyszukiwania"
+    },
+    "errors": {
+      "textarea": "Proszę napisać co najmniej jedno zdanie.",
+      "select": "Proszę wybrać temat, abyśmy mogli odpowiedzieć.",
+      "radio": "Proszę wybrać sposób odpowiedzi.",
+      "search": "Proszę wpisać słowo do wyszukania."
+    },
+    "hints": {
+      "select": "Przekażemy wiadomość odpowiedniemu zespołowi.",
+      "checkbox": "Mogą Państwo zrezygnować w każdej chwili.",
+      "switch": "Wysyłamy najwyżej jeden e-mail tygodniowo.",
+      "search": "Wyszukiwanie obejmuje tytuły i teksty."
+    },
+    "examples": {
+      "state": "Stan przykładu",
+      "states": {
+        "empty": "Pusty",
+        "filled": "Wypełniony",
+        "invalid": "Błędy pól",
+        "submitting": "Wysyłanie",
+        "error": "Komunikat o błędzie"
+      },
+      "contact": {
+        "title": "Formularz kontaktowy",
+        "when": "Wzór formularza publicznego: kilka pól, informacja o prywatności i jeden wyraźny przycisk."
+      },
+      "signIn": {
+        "title": "Formularz logowania",
+        "when": "Proszę traktować go jako wzór formularza logowania: dwa pola, które wypełniają menedżery haseł, i jeden komunikat dla każdej odmowy.",
+        "email": "Adres e-mail",
+        "password": "Hasło",
+        "submit": "Zaloguj się",
+        "error": {
+          "email": "Proszę wpisać prawidłowy adres e-mail.",
+          "password": "Proszę wpisać hasło."
+        },
+        "refused": {
+          "title": "Logowanie nie powiodło się",
+          "text": "Adres e-mail lub hasło są nieprawidłowe albo to konto nie może się zalogować. Proszę sprawdzić dane i spróbować ponownie."
+        },
+        "forgot": "Zapomniane hasło?"
+      },
+      "operator": {
+        "title": "Formularz operatora",
+        "when": "Proszę użyć go jako wzoru długiego formularza panelu: sekcje z nagłówkiem, grupy pól z legendą, listy wyboru z przetłumaczonymi opcjami i od średniej szerokości dwie kolumny.",
+        "note": "Zmyślony rekord to GmbH ze stroną firmową: dlatego dane rejestrowe są wymagane, osoba odpowiedzialna za treść jest ukryta, a osobą kontaktową jest właściciel.",
+        "section": {
+          "company": "Firma",
+          "people": "Osoby i role",
+          "address": "Adres",
+          "publicContacts": "Kontakty publiczne",
+          "internal": "Odbiorcy wewnętrzni",
+          "transport": "Wysyłka poczty",
+          "legal": "Dane prawne",
+          "developer": "Wykonanie strony i agencja"
+        },
+        "field": {
+          "legalName": "Nazwa prawna",
+          "tradeName": "Nazwa handlowa",
+          "legalForm": "Forma prawna",
+          "offering": "Oferta",
+          "street": "Ulica",
+          "houseNumber": "Numer domu",
+          "addressSuffix": "Uzupełnienie adresu",
+          "postalCode": "Kod pocztowy",
+          "city": "Miejscowość",
+          "region": "Region",
+          "countryCode": "Kod kraju (ISO, np. DE)",
+          "publicEmail": "Publiczny adres e-mail",
+          "publicPhone": "Publiczny telefon",
+          "mobile": "Komórka",
+          "whatsapp": "WhatsApp",
+          "fax": "Faks",
+          "website": "Strona internetowa (https)",
+          "contactRecipients": "Odbiorcy zapytań kontaktowych",
+          "systemRecipients": "Odbiorcy komunikatów systemowych",
+          "moderationRecipients": "Odbiorcy powiadomień moderacji",
+          "fromAddress": "Adres nadawcy",
+          "bounceAddress": "Adres zwrotów (bounce)",
+          "publicReplyAddress": "Adres do odpowiedzi",
+          "registerCourt": "Sąd rejestrowy",
+          "registerNumber": "Numer rejestrowy",
+          "vatId": "Numer VAT",
+          "economicId": "Identyfikator gospodarczy",
+          "supervisoryAuthority": "Organ nadzorczy",
+          "professionalInfo": "Informacje zawodowe",
+          "dpoName": "Inspektor ochrony danych",
+          "dpoEmail": "E-mail inspektora ochrony danych (wewnętrzny)",
+          "responsibleAddress": "Adres osoby odpowiedzialnej za treść",
+          "hostingProvider": "Dostawca hostingu",
+          "hostingCountry": "Kraj hostingu",
+          "developerCompany": "Firma",
+          "developerStreet": "Ulica i numer domu",
+          "developerPostalCode": "Kod pocztowy",
+          "developerCity": "Miejscowość",
+          "developerCountryCode": "Kod kraju (ISO, np. DE)",
+          "developerPhone": "Telefon",
+          "developerEmail": "Adres e-mail",
+          "developerUrl": "Witryna (https)"
+        },
+        "legalForm": {
+          "sole_proprietor": "Jednoosobowa działalność gospodarcza",
+          "gbr": "Spółka cywilna (GbR)",
+          "partg": "Spółka partnerska (PartG)",
+          "ohg": "Spółka jawna (OHG)",
+          "kg": "Spółka komandytowa (KG)",
+          "gmbh": "Spółka z ograniczoną odpowiedzialnością (GmbH)",
+          "ug": "Spółka przedsiębiorców (UG)",
+          "gmbh_co_kg": "GmbH & Co. KG",
+          "ag": "Spółka akcyjna (AG)",
+          "se": "Spółka europejska (SE)",
+          "eg": "Zarejestrowana spółdzielnia (eG)",
+          "ev": "Zarejestrowane stowarzyszenie (e. V.)",
+          "other": "Inna"
+        },
+        "offering": {
+          "company": "Strona firmowa",
+          "freelance": "Usługi freelance",
+          "editorial": "Treści redakcyjne"
+        },
+        "person": {
+          "name": "Imię i nazwisko",
+          "address": "Adres",
+          "email": "Adres e-mail (wewnętrzny)",
+          "phone": "Telefon (wewnętrzny)"
+        },
+        "role": {
+          "owner": "Właściciel",
+          "representative": "Przedstawiciel {{number}}",
+          "contactPerson": "Osoba kontaktowa",
+          "responsiblePerson": "Osoba odpowiedzialna za treść"
+        },
+        "choose": "Wybierz",
+        "error": {
+          "required": "To pole jest wymagane.",
+          "email": "Proszę wpisać poprawny adres e-mail.",
+          "pattern": "Ta wartość nie ma oczekiwanego formatu.",
+          "too_short": "Ta wartość jest za krótka.",
+          "too_long": "Ta wartość jest za długa.",
+          "invalid": "Ta wartość jest nieprawidłowa."
+        },
+        "internalNote": "Wewnętrzne: nigdy nie są pokazywane na stronie.",
+        "recipient": "Adres {{number}}",
+        "sameAsOwner": "Tak jak właściciel",
+        "invalid": "Proszę sprawdzić zaznaczone pola.",
+        "saveFailed": "Nie udało się zapisać danych. Proszę spróbować ponownie za chwilę.",
+        "save": "Zapisz",
+        "values": {
+          "legalName": "Example Studio GmbH",
+          "tradeName": "Example Studio",
+          "owner": {
+            "name": "Jan Przykładowy",
+            "address": "Meßweg 7, 41542 Dormagen",
+            "email": "alex@example.com",
+            "phone": "+49 221 4710100"
+          },
+          "street": "Meßweg",
+          "houseNumber": "7",
+          "postalCode": "41542",
+          "city": "Dormagen",
+          "countryCode": "DE",
+          "publicEmail": "hello@example.com",
+          "publicEmailWrong": "hello@example",
+          "publicPhone": "+49 221 4710142",
+          "website": "https://example.com",
+          "websiteWrong": "example.com",
+          "contactRecipients": "office@example.com",
+          "systemRecipients": "it@example.com",
+          "fromAddress": "noreply@example.com",
+          "bounceAddress": "bounce@example.com",
+          "publicReplyAddress": "hello@example.com",
+          "registerCourt": "Amtsgericht Neuss",
+          "registerNumber": "HRB 000000",
+          "vatId": "DE000000000",
+          "hostingProvider": "Example Hosting",
+          "hostingCountry": "DE"
+        },
+        "noteMore": "Pominięto podgląd na żywo, przyciski dodawania lub usuwania przedstawiciela albo odbiorcy oraz stan zapisu.",
+        "developerNote": "Opcjonalnie. Proszę podać agencję, która opracowała tę witrynę. Po wpisaniu firmy dane pojawią się w osobnej sekcji na końcu informacji prawnych oraz w wierszu „Wykonanie: …” w stopce. Bez firmy nic nie będzie wyświetlane.",
+        "hint": {
+          "developerPhone": "Z numerem kierunkowym kraju, na przykład +49 dla Niemiec.",
+          "developerUrl": "Pełny adres zaczynający się od https://. Wiersz w stopce prowadzi do tego adresu."
+        }
+      },
+      "notes": {
+        "inert": "Przykłady niczego nie wysyłają: nie mają akcji; przycisk niczego nie wysyła, a każda wartość jest zmyślona.",
+        "real": "Nazwy, wartości autocomplete, etykiety i komunikaty pochodzą z prawdziwego formularza; prawdziwy formularz znajduje się w swojej funkcji i jest osadzany tak, jak pokazuje kod.",
+        "states": "Przełącznik stanu pokazuje formularz pusty, wypełniony, z błędami pól, podczas wysyłania i z komunikatem odmowy."
+      },
+      "values": {
+        "name": "Jan Przykładowy",
+        "email": "alex@example.com",
+        "emailWrong": "alex@example",
+        "subject": "Godziny otwarcia",
+        "message": "Dzień dobry, czy są Państwo otwarci także w soboty? Pozdrawiam, Jan",
+        "password": "example-password-1"
+      }
+    },
+    "upload": {
+      "title": "Przesyłanie plików",
+      "when": "Proszę wybrać lub upuścić pliki w tym polu. Formularz nadrzędny sprawdza dozwolone typy, rozmiary i liczbę plików."
+    }
+  },
+  "navigation": {
+    "site": {
+      "title": "Nawigacja",
+      "when": "Proszę użyć nawigacji do głównych działów witryny: na górze dla kilku sekcji lub z boku dla długiej listy.",
+      "top": "Nawigacja górna",
+      "side": "Nawigacja boczna"
+    },
+    "menu": {
+      "title": "Przycisk menu",
+      "when": "Proszę użyć przycisku menu dla krótkiej listy działań na jednym obiekcie; proszę użyć nawigacji do łączy do stron.",
+      "reason": "Strony głównej nie można usunąć."
+    },
+    "breadcrumbs": {
+      "title": "Ścieżka nawigacji",
+      "when": "Proszę użyć ścieżki nawigacji na stronach położonych dwa lub więcej poziomów pod stroną startową, aby pokazać, gdzie znajduje się odwiedzający."
+    },
+    "breadcrumbsMuted": {
+      "title": "Ścieżka nawigacji, stonowana",
+      "when": "Proszę użyć stonowanej ścieżki, gdy łącza do stron nadrzędnych mają schodzić na dalszy plan, na przykład w kompaktowym nagłówku strony, także na ciemnym pasie."
+    },
+    "pagination": {
+      "columnWidth": "Szerokość kolumny",
+      "title": "Podział na strony",
+      "when": "Proszę użyć podziału na strony, aby podzielić długą listę na strony dostępne bezpośrednio.",
+      "first": "Pierwsza strona",
+      "middle": "Środkowa strona",
+      "last": "Ostatnia strona"
+    },
+    "tabs": {
+      "title": "Zakładki",
+      "when": "Proszę użyć zakładek, aby przełączać się między kilkoma widokami tej samej zawartości na jednej stronie."
+    },
+    "accordion": {
+      "title": "Akordeon",
+      "when": "Proszę użyć akordeona do odpowiedzi i szczegółów, których większość odwiedzających nie musi czytać w pełni.",
+      "group": "Rozłączna grupa: jednocześnie otwarty tylko jeden element"
+    },
+    "language": {
+      "title": "Przełącznik języka",
+      "when": "Proszę użyć pełnowymiarowego przełącznika języka tam, gdzie jest miejsce, na przykład w stopce, aby odwiedzający mógł czytać tę samą stronę w innym języku.",
+      "live": "Pełnowymiarowy przełącznik języka znajduje się w stopce tej strony. Proszę zmienić język właśnie tam: adres zachowuje /styleguide oraz kotwicę.",
+      "tableLabel": "Łącza językowe tej strony",
+      "caption": "Dokąd prowadzi każde łącze językowe przełącznika z tej strony",
+      "language": "Język",
+      "target": "Cel łącza"
+    },
+    "headerMenus": {
+      "title": "Menu w nagłówku",
+      "when": "Proszę użyć kompaktowych menu języka i wyglądu w pasku nagłówka, gdzie pełnowymiarowe przełączniki zajęłyby zbyt dużo szerokości; pełnowymiarowe przełączniki zostają w stopce i w nakładce menu na małych ekranach.",
+      "live": "To są prawdziwe menu nagłówka. Proszę wybrać język, aby otworzyć tę stronę w nim, albo wygląd, aby zmienić schemat kolorów i motyw."
+    },
+    "skip": {
+      "title": "Łącze pominięcia",
+      "when": "Proszę użyć łącza pominięcia jako pierwszego elementu każdej strony, aby użytkownicy klawiaturowi mogli przeskoczyć nagłówek.",
+      "try": "Rzeczywiste łącze pominięcia jest niewidoczne, dopóki nie otrzyma fokusa. Proszę załadować ponownie tę stronę i nacisnąć raz Tab, aby zobaczyć je w lewym górnym rogu. Tutaj pokazane jest ono w przepływie strony."
+    },
+    "states": {
+      "title": "Stany",
+      "normal": "Normalny",
+      "hover": "Najechanie",
+      "focus": "Fokus",
+      "open": "Otwarty"
+    },
+    "demo": {
+      "main": "Przykładowa witryna",
+      "handbook": "Podręcznik",
+      "breadcrumb": "Ścieżka nawigacji",
+      "pagination": "Podział na strony",
+      "home": "Strona główna",
+      "services": "Usługi",
+      "consulting": "Konsultacje",
+      "training": "Szkolenia",
+      "support": "Wsparcie",
+      "projects": "Projekty",
+      "contact": "Kontakt",
+      "overview": "Przegląd",
+      "guides": "Przewodniki",
+      "start": "Wprowadzenie",
+      "reference": "Referencje",
+      "actions": {
+        "label": "Działania",
+        "rename": "Zmień nazwę",
+        "duplicate": "Duplikuj",
+        "archive": "Archiwizuj",
+        "delete": "Usuń",
+        "none": "Nie wybrano jeszcze żadnego działania.",
+        "last": "Ostatnie działanie: {{action}}"
+      },
+      "tabs": {
+        "label": "Dostawa",
+        "overview": "Przegląd",
+        "details": "Szczegóły",
+        "reviews": "Opinie",
+        "overviewText": "Dostarczamy w ciągu dwóch do trzech dni roboczych.",
+        "detailsText": "Przesyłki do 30 kg są dostarczane prosto do drzwi.",
+        "reviewsText": "Klienci oceniają dostawę na 4,8 z 5."
+      },
+      "faq": {
+        "included": {
+          "question": "Co obejmuje cena?",
+          "answer": "Cena obejmuje produkt, dostawę oraz pierwsze spotkanie konfiguracyjne."
+        },
+        "duration": {
+          "question": "Jak długo to trwa?",
+          "answer": "Większość zamówień dociera w ciągu trzech dni roboczych."
+        },
+        "cancel": {
+          "question": "Czy mogę anulować?",
+          "answer": "Tak. Mogą Państwo anulować bez opłat do chwili wysyłki zamówienia."
+        }
+      }
+    },
+    "notes": {
+      "site": {
+        "landmark": "Nawigacja jest punktem orientacyjnym z nazwą, dzięki czemu użytkownik czytnika ekranu może przejść do niej z listy punktów orientacyjnych.",
+        "disclosure": "Przycisk podmenu informuje, czy jest rozwinięty; klawisze Enter lub Spacja otwierają i zamykają go, a Tab przechodzi dalej do łączy.",
+        "escape": "Klawisz Escape zamyka otwarte podmenu i zwraca fokus do jego przycisku.",
+        "current": "Łącze do bieżącej strony zawiera atrybut aria-current oraz tło, a nie tylko inny kolor tekstu."
+      },
+      "menu": {
+        "open": "Klawisze Enter, Spacja lub Strzałka w dół otwierają menu i przenoszą fokus do pierwszego elementu; Strzałka w górę otwiera menu na ostatnim elemencie.",
+        "arrows": "Strzałki w górę i w dół przesuwają się między elementami i zapętlają; klawisze Home i End przechodzą odpowiednio do pierwszego i ostatniego elementu.",
+        "escape": "Klawisz Escape zamyka menu i zwraca fokus do przycisku; Tab zamyka menu i przechodzi dalej.",
+        "role": "Tylko to menu akcji wykorzystuje rolę menu; lista łączy pozostaje nawigacją.",
+        "disabled": "Wyłączona pozycja wygląda jak wyłączony przycisk, a strzałki ją pomijają; powód proszę podać przez aria-describedby."
+      },
+      "breadcrumbs": {
+        "landmark": "Ścieżka nawigacji jest punktem orientacyjnym z nazwą.",
+        "list": "Kroki tworzą uporządkowaną listę, dzięki czemu czytnik ekranu podaje liczbę kroków.",
+        "current": "Ostatni krok to bieżąca strona: jest tekstem, a nie łączem, i ma atrybut aria-current=\"page\"."
+      },
+      "pagination": {
+        "landmark": "Podział na strony jest punktem orientacyjnym z nazwą; każde łącze strony nazywa się „Strona 3”, a nie tylko „3”.",
+        "current": "Bieżąca strona zawiera atrybut aria-current=\"page\" oraz tło, a nie tylko inny kolor tekstu.",
+        "disabled": "Na pierwszej i ostatniej stronie „Poprzednia” i „Następna” pozostają na miejscu jako niedostępne łącza, które Tab pomija."
+      },
+      "tabs": {
+        "tab": "Tab trafia do listy zakładek tylko na zaznaczoną zakładkę; kolejny Tab przechodzi do treści panelu.",
+        "arrows": "Strzałki w lewo i w prawo przechodzą do poprzedniej i następnej zakładki i zapętlają; klawisze Home i End przechodzą odpowiednio do pierwszej i ostatniej zakładki.",
+        "panel": "Każda zakładka steruje panelem, a panel ma nazwę odpowiadającą nazwie zakładki.",
+        "activation": "Zakładka jest zaznaczana natychmiast po otrzymaniu fokusu, dzięki czemu panel zawsze odpowiada aktywnej zakładce."
+      },
+      "accordion": {
+        "native": "Element jest natywnym elementem details: klawisze Enter lub Spacja na podsumowaniu otwierają i zamykają go, a czytnik ekranu wypowiada „rozwinięty” lub „złożony”.",
+        "group": "Elementy o tej samej nazwie należą do grupy: otwarcie jednego zamyka pozostałe.",
+        "motion": "Strzałka obraca się krótką animacją, która nie działa, gdy użytkownik woli ograniczony ruch."
+      },
+      "language": {
+        "path": "Każde łącze prowadzi do tej samej strony w innym języku, z tymi samymi parametrami zapytania i kotwicą.",
+        "cookie": "Kliknięcie zapamiętuje wybór w pliku cookie języka, dzięki czemu przy kolejnej wizycie w adresie głównym otwiera się wybrany język.",
+        "fallback": "Na stronie, której nie ma, łącza prowadzą do strony głównej danego języka."
+      },
+      "headerMenus": {
+        "pattern": "Każdy przycisk menu zapowiada menu (aria-haspopup i aria-expanded); jego pozycje to opcje menu z wyborem jednej wartości, a aria-checked oznacza bieżący wybór.",
+        "keys": "Enter, spacja lub strzałka w dół otwiera menu przy wybranej pozycji; strzałki, Home i End przesuwają, Escape zamyka menu i oddaje fokus przyciskowi, a kliknięcie poza menu też je zamyka.",
+        "language": "Pozycje języków to linki z hreflang i lang; wybór zachowuje stronę, zapytanie i kotwicę.",
+        "appearance": "System podąża za ustawieniem urządzenia; schemat lub motyw działa od razu i jest zapamiętywany w ciasteczku."
+      },
+      "skip": {
+        "first": "Łącze pominięcia to pierwszy element, do którego dochodzi Tab na każdej stronie.",
+        "visible": "Jest widoczne tylko wtedy, gdy ma fokus, z obwódką fokusa i parą kolorów, która spełnia wymóg kontrastu.",
+        "target": "Enter przenosi fokus do głównej części strony, dzięki czemu następny Tab zaczyna od treści."
+      }
+    }
+  },
+  "overlays": {
+    "dialog": {
+      "title": "Okno dialogowe",
+      "when": "Proszę użyć okna dialogowego do decyzji lub krótkiego zadania, które trzeba zakończyć, zanim odwiedzający pójdzie dalej.",
+      "open": "Otwórz okno dialogowe",
+      "heading": "Usunąć wiadomość?",
+      "text": "Wiadomość zostanie usunięta ze skrzynki odbiorczej i nie można jej przywrócić.",
+      "cancel": "Anuluj",
+      "confirm": "Usuń wiadomość",
+      "removed": "Wiadomość została usunięta.",
+      "openLong": "Otwórz długie okno",
+      "longHeading": "Usunąć folder ProjectDocumentationForInternationalEditorialTeamsArchive2026 i całą jego zawartość?",
+      "longText": "Wszystkie pliki w tym folderze i jego podfolderach zostaną przeniesione do kosza. Struktura folderów zostanie usunięta z biblioteki multimediów.",
+      "longDetails": "Pliki używane na opublikowanych stronach pozostają w koszu, dopóki nie będzie można ich bezpiecznie usunąć. Przed kontynuowaniem proszę sprawdzić pliki i ich użycie.",
+      "longAdvice": "Można anulować tę operację i wrócić do biblioteki. Proszę potwierdzić dopiero po sprawdzeniu wybranego folderu i jego zawartości.",
+      "longConfirm": "Usuń folder"
+    },
+    "drawer": {
+      "title": "Panel boczny",
+      "when": "Proszę użyć panelu bocznego do treści dodatkowych obok strony, na przykład filtrów, które odwiedzający może ustawić i zamknąć.",
+      "open": "Otwórz filtry",
+      "heading": "Filtry",
+      "text": "Proszę zawęzić listę wyników.",
+      "inStock": "W magazynie",
+      "onSale": "W promocji",
+      "apply": "Pokaż wyniki"
+    },
+    "lightbox": {
+      "title": "Lightbox",
+      "when": "Proszę użyć lightboxa, aby oglądać zdjęcia z galerii w całym oknie, jedno po drugim.",
+      "open": "Otwórz przeglądarkę",
+      "first": "Zdjęcie pionowe",
+      "second": "Drugie zdjęcie"
+    },
+    "tooltip": {
+      "title": "Podpowiedź",
+      "when": "Proszę użyć podpowiedzi, aby przedstawić krótką wskazówkę przy ikonie lub krótki podpis, nigdy w celu dostarczenia informacji koniecznych do kontynuacji.",
+      "hidden": "Ukryta do najechania lub fokusa",
+      "shown": "Wyświetlona",
+      "price": "Cena zawiera 19 % VAT.",
+      "priceLabel": "Informacje o cenie",
+      "priceNote": "49,90 EUR"
+    },
+    "toast": {
+      "title": "Komunikat toast",
+      "when": "Proszę użyć komunikatu toast, aby potwierdzić dokończone działanie, gdy odwiedzający nie musi udzielać odpowiedzi.",
+      "try": "Wypróbuj",
+      "kinds": "Rodzaje",
+      "show": {
+        "info": "Pokaż informację",
+        "success": "Pokaż sukces",
+        "warning": "Pokaż ostrzeżenie",
+        "error": "Pokaż błąd"
+      },
+      "messages": {
+        "info": "Szkic jest gotowy do przeglądu.",
+        "success": "Wiadomość została wysłana.",
+        "warning": "Połączenie jest wolne.",
+        "error": "Wiadomość nie mogła zostać wysłana. Proszę spróbować ponownie."
+      },
+      "undo": "Cofnij",
+      "withAction": "Pokaż powiadomienie z działaniem"
+    },
+    "notes": {
+      "dialog": {
+        "trap": "Tab i Shift+Tab krążą wewnątrz okna dialogowego; strona za nim jest nieosiągalna.",
+        "escape": "Escape zamyka okno dialogowe; zamyka je też przycisk zamknięcia.",
+        "focus": "Gdy okno dialogowe się otwiera, fokus przechodzi do niego, a po jego zamknięciu powraca do przycisku, który je otworzył.",
+        "name": "Czytnik ekranu zapowiada okno dialogowe, a jego nazwą jest nagłówek.",
+        "scroll": "Linia nad przyciskami wskazuje treść ukrytą poniżej. Znika po dotarciu do końca."
+      },
+      "drawer": {
+        "same": "Panel boczny to okno dialogowe przy prawej krawędzi, więc obsługuje się go i zapowiada tak samo.",
+        "trap": "Tab i Shift+Tab krążą wewnątrz panelu bocznego; strona za nim jest nieosiągalna.",
+        "escape": "Escape zamyka panel boczny i zwraca fokus do przycisku, który go otworzył."
+      },
+      "tooltip": {
+        "trigger": "Podpowiedź pojawia się, gdy kursor znajduje się nad elementem sterującym lub gdy na niego przechodzi fokus; nigdy nie pobiera fokusu.",
+        "describedby": "Jest połączona z elementem sterującym za pomocą atrybutu aria-describedby, dzięki czemu czytnik ekranu wypowiada ją po nazwie elementu.",
+        "escape": "Escape ukrywa podpowiedź bez przesuwania wskaźnika ani fokusa; wskaźnik może przejść na samą podpowiedź.",
+        "only": "Podpowiedź nigdy nie przekazuje informacji samodzielnie: na ekranach dotykowych nie działa najechanie, dlatego ta sama informacja musi znajdować się na stronie."
+      },
+      "toast": {
+        "live": "Obszar toastów to uprzejmy (polite) region na żywo, który jest na stronie od początku, dzięki czemu czytnik ekranu zapowiada każdą nową wiadomość.",
+        "focus": "Powiadomienie toast nigdy nie przesuwa fokusu; przycisk zamknięcia jest osiągalny klawiszem Tab jak każdy inny element sterujący.",
+        "time": "Sukces znika po pięciu sekundach; informacja lub ostrzeżenie zostaje pięć sekund plus 0,4 sekundy na słowo; błąd zostaje, dopóki nie zostanie zamknięty.",
+        "pause": "Toast nie przyjmuje kliknięć poza swoim przyciskiem, więc nigdy nie blokuje elementu pod spodem. Licznik czasu zatrzymuje się, dopóki wskaźnik jest na przycisku lub fokus jest w toaście.",
+        "place": "Toasty pojawiają się w prawym dolnym rogu, na małych ekranach na całą szerokość; w formularzu pozostają nad jego przyklejonym paskiem akcji (bxToastClearance na pasku), więc nigdy nie zasłaniają przycisku Zapisz."
+      },
+      "lightbox": {
+        "keys": "Klawisze strzałek, Escape i Tab działają jak w oknie dialogowym; przyciski strzałek mają nazwy, a po przekroczeniu końca przeglądanie wraca na początek.",
+        "phone": "Poniżej 768 px zdjęcie zajmuje całą szerokość, a strzałki leżą na jego brzegach na półprzezroczystej powierzchni, każda o wymiarze co najmniej 44 px; od 768 px stoją obok zdjęcia.",
+        "original": "Na telefonie Zobacz oryginał otwiera największe zdjęcie w tej samej karcie; to zwykły link, działa bez skryptu."
+      }
+    },
+    "dialogForm": {
+      "title": "Okno dialogowe z formularzem",
+      "when": "Do krótkiego zadania z kilkoma polami. Pola wypełniają szerokość panelu, akcje stoją w jednym rzędzie ze stałym odstępem i zawijają się na telefonie.",
+      "open": "Otwórz okno z formularzem",
+      "heading": "Zaproś współpracownika",
+      "emailLabel": "Adres e-mail osoby, która ma otrzymać zaproszenie do zespołu redakcyjnego",
+      "emailError": "Proszę wpisać adres w rodzaju imie@example.org.",
+      "nameLabel": "Nazwa wyświetlana (opcjonalnie)",
+      "cancel": "Anuluj",
+      "draft": "Zapisz szkic",
+      "send": "Wyślij zaproszenie"
+    },
+    "snackbar": {
+      "title": "Komunikat zwrotny (snackbar)",
+      "when": "Potwierdza zakończenie zapisu. Pojawia się na środku u dołu przy każdej szerokości i pozostaje nad przypiętym paskiem formularza.",
+      "show": "Pokaż potwierdzenie zapisu",
+      "message": "Państwa profil został zapisany."
+    }
+  },
+  "display": {
+    "postCards": {
+      "title": "Publiczne karty wpisów",
+      "when": "Użyj publicznej karty wpisu, aby połączyć artykuł z datą, obrazem lub symbolem zastępczym i krótkim podglądem.",
+      "outlined": "Karta wpisu z obramowaniem",
+      "filled": "Wypełniona karta wpisu",
+      "excerpt": "Krótki podgląd pomaga wybrać kolejny artykuł do przeczytania."
+    },
+    "cards": {
+      "title": "Karta i lista",
+      "when": "Proszę użyć karty do zgrupowania jednego tematu z jego działaniami oraz listy dla wierszy tego samego rodzaju.",
+      "variants": "Karty",
+      "outlined": "Karta z obramowaniem",
+      "filled": "Karta wypełniona",
+      "plain": "Karta bez działań",
+      "text": "Karta zawiera jeden temat: nagłówek, krótki tekst oraz działania do niego należące.",
+      "action": "Czytaj więcej"
+    },
+    "lists": {
+      "title": "Listy",
+      "rows": "Najnowsze wiadomości",
+      "steps": "Kroki do opublikowania",
+      "first": "Witamy",
+      "firstText": "Pierwsze kroki z aplikacją startową",
+      "second": "Kopia zapasowa ukończona",
+      "secondText": "Wszystkie pliki zostały zapisane",
+      "step1": "Napisanie tekstu",
+      "step2": "Sprawdzenie podglądu",
+      "step3": "Publikacja strony",
+      "emptyTitle": "Brak jeszcze wiadomości",
+      "emptyText": "Lista bez wierszy wyświetla zamiast niej stan pusty."
+    },
+    "table": {
+      "title": "Tabela",
+      "when": "Proszę użyć tabeli do porównywania wierszy i kolumn; proszę dodać sortowanie, filtrowanie i stronicowanie dla wielu wierszy.",
+      "simple": "Prosta tabela",
+      "zebra": "Tabela z paskami zebra i wierszem podsumowującym",
+      "interactive": "Sortowanie, filtrowanie i stronicowanie",
+      "empty": "Pusta tabela",
+      "total": "Razem",
+      "captionSimple": "Duże miasta (prosta)",
+      "captionZebra": "Duże miasta (z paskami zebra i sumami)",
+      "captionInteractive": "Duże miasta (sortowalne, filtrowalne, stronicowane)",
+      "captionEmpty": "Duże miasta (brak wierszy)",
+      "columns": {
+        "city": "Miasto",
+        "population": "Liczba mieszkańców",
+        "area": "Powierzchnia (km²)",
+        "updated": "Zaktualizowano",
+        "nearby": "Pobliskie miasta"
+      }
+    },
+    "status": {
+      "title": "Znacznik statusu, chip i awatar",
+      "when": "Proszę użyć znacznika statusu dla statusu, chipu dla krótkiej usuwalnej wartości oraz awatara dla osoby.",
+      "badges": "Znaczniki statusu",
+      "chips": "Chipy",
+      "chipList": "Wybrane kolory",
+      "fixed": "Stała wartość",
+      "reset": "Przywróć chipy",
+      "avatars": "Awatary",
+      "tones": {
+        "neutral": "Szkic",
+        "success": "Aktywny",
+        "warning": "W trakcie",
+        "error": "Nieudane",
+        "info": "Nowy"
+      },
+      "chip": {
+        "red": "Czerwony",
+        "green": "Zielony",
+        "blue": "Niebieski"
+      }
+    },
+    "format": {
+      "title": "Daty, czasy i liczby",
+      "when": "Proszę stosować to dla każdej daty, godziny i liczby, które czyta odwiedzający, aby wszystkie siedem języków stosowało regułę europejską.",
+      "input": "Sygnatura czasowa z API, w UTC:",
+      "caption": "Te same wartości w siedmiu językach",
+      "language": "Język",
+      "date": "Data",
+      "time": "Czas (Berlin)",
+      "number": "Liczba",
+      "percent": "Procent",
+      "wait": "Czas oczekiwania",
+      "live": "W języku strony:"
+    },
+    "trend": {
+      "title": "Wykres przebiegu",
+      "when": "Wykres przebiegu stosuje się dla jednej lub dwóch wartości dziennie w okresie od tygodnia do kwartału; pojedynczą liczbę należy pokazać jako liczbę, a porównanie nazw jako listę.",
+      "month": "30 dni z porównaniem",
+      "view": "Widok",
+      "chart": "Wykres",
+      "table": "Tabela",
+      "views": "Wyświetlenia stron",
+      "visitors": "Odwiedzający",
+      "before": "Wyświetlenia stron wcześniej, średnio 84 dziennie",
+      "first": "Pierwsze zliczone dni"
+    },
+    "rank": {
+      "title": "Ranking",
+      "when": "Ranking stosuje się dla kilku największych spośród wielu nazw, każda z jedną liczbą; dla wierszy z kilkoma wartościami służy tabela.",
+      "top": "Pierwsze pięć",
+      "complete": "Wszystkie dziesięć z udziałem",
+      "name": "Strona",
+      "count": "Wyświetlenia",
+      "share": "Udział",
+      "home": "Strona główna"
+    },
+    "notes": {
+      "card": {
+        "heading": "Karta to artykuł nazwany swoim nagłówkiem; poziom nagłówka ustawia strona, dzięki czemu struktura strony pozostaje poprawna.",
+        "actions": "Przyciski karty znajdują się po tekście, w kolejności czytania i Tab.",
+        "order": "Karta nie jest odnośnikiem jako całość; każdy odnośnik lub przycisk w niej ma swój własny punkt zatrzymania Tab.",
+        "listSemantics": "Lista jest ogłaszana wraz z liczbą elementów, na przykład „lista, 2 elementy”.",
+        "listEmpty": "Lista bez wierszy wyświetla stan pusty, czytany jako nagłówek z krótkim wyjaśnieniem."
+      },
+      "table": {
+        "caption": "Tabela jest ogłaszana wraz z nazwą i rozmiarem; pierwsza kolumna jest czytana jako nagłówek wiersza przed każdą komórką.",
+        "sort": "Nagłówek kolumny sortowalnej to przycisk: Tab prowadzi do niego, Enter lub Spacja sortuje, a kolumna jest ogłaszana jako posortowana rosnąco lub malejąco.",
+        "filter": "Wpisywanie w pole filtra zmienia wiersze; liczba pozostałych wierszy jest ogłaszana bez przerywania.",
+        "paging": "Poprzednia i Następna to prawdziwe przyciski w kolejności Tab; na końcu zakresu nadal można na nie przejść fokusem i są ogłaszane jako niedostępne.",
+        "scroll": "Na wąskim ekranie tabela zachowuje kolumny i przewija się poziomo w obszarze, który może otrzymać fokus, dzięki czemu strzałki go przewijają; sama strona nie przewija się poziomo."
+      },
+      "status": {
+        "text": "Znacznik statusu zawsze podaje status słowami; kształt ikony i kolor jedynie uzupełniają tekst.",
+        "chip": "Chip z przyciskiem usunięcia jest czytany jako „Usuń Czerwony, przycisk”; po usunięciu chipu fokus przechodzi na następny element sterujący.",
+        "avatar": "Awatar jest czytany jako obraz z imieniem osoby, niezależnie od tego, czy wyświetla zdjęcie czy inicjały."
+      },
+      "format": {
+        "zone": "Czasy są przechowywane w UTC i wyświetlane w strefie czasowej ustawień, domyślnie Europe/Berlin.",
+        "clock": "Zegar ma 24 godziny we wszystkich językach; angielski używa brytyjskiego porządku dnia i miesiąca.",
+        "live": "Linia pod tabelą korzysta z języka strony i zmienia się przy przełączeniu języka."
+      },
+      "trend": {
+        "slider": "Wykres jest jednym przystankiem klawisza Tab i jest odczytywany jako suwak o nazwie „Dzień na wykresie”; strzałki przesuwają o dzień, Page Up i Page Down o tydzień, Home i End prowadzą do pierwszego i ostatniego dnia, a Escape zamyka wartości.",
+        "pointer": "Mysz pokazuje najbliższy dzień bez celowania; po dotknięciu wartości pozostają widoczne do następnego dotknięcia w innym miejscu, a stronę nadal można przewijać.",
+        "table": "Tabela zawiera wszystkie wartości wykresu przy tej samej wysokości, z najnowszym dniem na górze; przełączenie widoku niczego nie przesuwa na stronie.",
+        "colour": "Druga seria jest kreskowana i ma pierścienie zamiast pełnych punktów, dlatego obie różnią się także wtedy, gdy kolory marki są podobne; legenda pokazuje te same znaki."
+      },
+      "rank": {
+        "text": "Nazwa jest zawsze tekstem, nigdy linkiem, ponieważ każdy może wymyślić adres.",
+        "bar": "Pasek porównuje każdy wiersz z pierwszym i pomaga tylko oku: czytniki ekranu odczytują nazwę i liczbę.",
+        "long": "Długa nazwa pozostaje w jednym wierszu i kończy się wielokropkiem; w oknie dialogowym może się zawijać i jest widoczna w całości.",
+        "room": "Należy zarezerwować wysokość wszystkich wierszy, aby krótsza lista niczego nie przesuwała na stronie."
+      }
+    }
+  },
+  "feedback": {
+    "alerts": {
+      "title": "Komunikat i baner",
+      "when": "Proszę użyć komunikatu, aby poinformować odwiedzającego o wyniku działania; proszę umieścić go na górze strony jako baner.",
+      "tones": "Rodzaje",
+      "withHeading": "Z nagłówkiem i ostrzeżeniem bez przerywania",
+      "messages": {
+        "info": "Godziny otwarcia zmieniają się w czasie świąt.",
+        "success": "Państwa zmiany zostały zapisane.",
+        "warning": "Państwa sesja zakończy się za pięć minut.",
+        "error": "Wiadomość nie mogła zostać wysłana."
+      },
+      "tone": {
+        "info": "Informacja",
+        "success": "Sukces",
+        "warning": "Ostrzeżenie",
+        "error": "Błąd"
+      },
+      "savedTitle": "Profil zapisany",
+      "savedText": "Nowy adres jest używany od teraz.",
+      "failedTitle": "Płatność nie powiodła się",
+      "failedText": "Proszę sprawdzić numer karty i spróbować ponownie.",
+      "politeTitle": "Prace konserwacyjne dziś w nocy",
+      "politeText": "Strona nie będzie dostępna od 02:00 do 03:00.",
+      "roles": {
+        "title": "Rola i region dynamiczny",
+        "caption": "Rola i region dynamiczny każdego rodzaju",
+        "tone": "Rodzaj",
+        "role": "Rola",
+        "live": "Region dynamiczny"
+      },
+      "try": {
+        "title": "Spróbuj",
+        "success": "Dodaj komunikat o sukcesie",
+        "error": "Dodaj komunikat o błędzie",
+        "clear": "Usuń komunikaty",
+        "added": {
+          "success": "Komunikat został dodany.",
+          "error": "Coś poszło nie tak."
+        }
+      }
+    },
+    "loading": {
+      "title": "Szkielet ładowania, wskaźnik ładowania i postęp",
+      "when": "Proszę użyć szkieletu ładowania dla treści o znanej strukturze, wskaźnika ładowania dla krótkiego, nieokreślonego czasu oczekiwania oraz paska postępu dla działań o znanej długości.",
+      "skeletons": "Szkielety ładowania",
+      "spinners": "Wskaźniki ładowania",
+      "progress": "Postęp",
+      "messages": "Ładowanie wiadomości",
+      "upload": "Wysyłanie",
+      "unknown": "Przygotowywanie pliku",
+      "live": "Wysyłanie trwa",
+      "advance": "Zwiększ o 20 %",
+      "restart": "Rozpocznij ponownie"
+    },
+    "states": {
+      "title": "Stan pusty, stan błędu i limit żądań",
+      "when": "Proszę użyć stanu pustego dla brakującej treści, stanu błędu dla nieudanego ładowania oraz komunikatu o limicie żądań dla czasu oczekiwania.",
+      "empty": {
+        "title": "Stany puste",
+        "heading": "Brak jeszcze wiadomości",
+        "text": "Otrzymywane wiadomości pojawią się tutaj.",
+        "action": "Napisz wiadomość",
+        "searchHeading": "Nic nie znaleziono",
+        "searchText": "Proszę spróbować innego słowa lub usunąć filtr."
+      },
+      "error": {
+        "title": "Stany błędów",
+        "retry": "Spróbuj ponownie",
+        "json": "JSON problemu pierwszego przykładu (RFC 9457)"
+      },
+      "origin": {
+        "title": "Niewłaściwy adres dla formularzy"
+      },
+      "rate": {
+        "title": "Zbyt wiele żądań (429)",
+        "try": "Wyślij zbyt wiele żądań",
+        "hide": "Ukryj komunikat"
+      },
+      "problem": {
+        "title": "Usługa jest niedostępna",
+        "detail": "Usługa zamówień nie odpowiada. Państwa dane są bezpieczne; proszę spróbować ponownie za kilka minut."
+      }
+    },
+    "notes": {
+      "alerts": {
+        "roles": "Informacja i sukces nie przerywają (rola status) i są czytane, gdy czytnik ekranu jest wolny; ostrzeżenie i błąd przerywają (rola alert) i są czytane natychmiast.",
+        "tone": "Komunikat podaje swój rodzaj słowami, np. „Ostrzeżenie”, i pokazuje ikonę; kolor nigdy nie jest jedynym znakiem.",
+        "dynamic": "Komunikat jest czytany, gdy pojawia się lub zmienia po załadowaniu strony; ten, który już jest na stronie, jest czytany jako jej część. Komunikat, który nie przerywa, a został dodany później, najpierw pokazuje pusty region statusu i dostaje tekst klatkę później, dzięki czemu czytniki ekranu go ogłaszają.",
+        "banner": "Baner to komunikat na górze strony; zachowuje swoją rolę i nie ma przycisku zamknięcia, chyba że odwiedzający może na niego działać."
+      },
+      "loading": {
+        "busy": "Szkielet ładowania i wskaźnik ładowania są oznaczone jako zajęte i wypowiadają „Ładowanie” raz; szare kształty są ukryte przed czytnikami ekranu.",
+        "motion": "Przy ograniczonym ruchu szkielet i wskaźnik ładowania stają się nieruchome, a tekst nadal informuje o ładowaniu.",
+        "progress": "Postęp jest czytany wraz z nazwą i wartością, np. „Wysyłanie, 65 %”; postęp bez wartości jest czytany jako „W trakcie”."
+      },
+      "states": {
+        "empty": "Stan pusty to nagłówek z krótkim wyjaśnieniem i, jeśli jest taki, przyciskiem do następnego kroku.",
+        "error": "Stan błędu to komunikat i jest czytany natychmiast; wskazuje, co się nie powiodło, i proponuje ponowną próbę.",
+        "problem": "Status, typ i instancja problemu są wymienione jako pojęcia i wartości; tytuł i szczegół to komunikat.",
+        "rate": "Komunikat o zbyt wielu żądaniach nie przerywa, ponieważ limit jest oczekiwany; podaje czas oczekiwania raz słowami i nie odlicza."
+      }
+    }
+  },
+  "templates": {
+    "hero": {
+      "title": "Sekcja hero",
+      "when": "Sekcja hero otwiera stronę jednym głównym przekazem; strona wypełnia miejsca, szablon nie dodaje własnej treści.",
+      "short": "Krótkie imię",
+      "long": "Imię z 12 znakami",
+      "text": "Krótka linia pod nagłówkiem.",
+      "action": "Główna akcja"
+    },
+    "content": {
+      "title": "Sekcja treści",
+      "when": "Sekcja treści niesie jeden przekaz: nagłówek, tekst i medium; strona tekstu zmienia się z sekcji na sekcję.",
+      "left": "Tekst po lewej",
+      "right": "Tekst po prawej",
+      "heading": "Strony to kod",
+      "text": "Każda strona jest komponentem, więc zmiana to zmiana kodu, którą można sprawdzić i przetestować.",
+      "media": "Miejsce na medium"
+    },
+    "starterPictures": {
+      "title": "Diagram i ilustracja",
+      "when": "Diagram pokazuje, jak części łączą się ze sobą albo po sobie następują. Powstaje z własnych podpisów, więc mówi w każdym języku i przyjmuje kolory motywu. Ilustracja pojawia się raz na temat i jednym obrazem mówi, o co w nim chodzi."
+    },
+    "tiles": {
+      "title": "Siatka kafelków",
+      "when": "Siatka kafelków pokazuje kilka równorzędnych tematów, każdy z ikoną, nagłówkiem, krótkim tekstem i, gdy strona istnieje, linkiem.",
+      "news": "Aktualności",
+      "newsText": "Najnowsze wpisy w serwisie.",
+      "contact": "Kontakt",
+      "contactText": "Sposoby, by się odezwać.",
+      "admin": "Administracja",
+      "adminText": "Zarządzanie treścią i ustawieniami.",
+      "link": "Czytaj więcej"
+    },
+    "notes": {
+      "hero": {
+        "slots": "Miejsca to nagłówek, tekst, akcje i medium; to, co strona w nich umieści, jest czytane w tej kolejności.",
+        "heading": "Miejsce nagłówka jest nagłówkiem na poziomie ustalonym przez stronę; na stronie jest tylko jeden h1.",
+        "empty": "Miejsce bez treści jest ukryte, więc nie zostawia przerwy."
+      },
+      "content": {
+        "order": "Na każdym ekranie najpierw jest nagłówek, potem tekst, potem medium; strona zmienia tylko położenie obrazu.",
+        "heading": "Nagłówek ma poziom ustalony przez stronę, o jeden niżej niż nagłówek strony.",
+        "media": "Medium jest dekoracją albo ma własny tekst alternatywny."
+      },
+      "tiles": {
+        "list": "Kafelki tworzą listę; czytnik ekranu podaje liczbę pozycji.",
+        "link": "Kafelek z linkiem ma jeden link z widocznym tekstem; kafelek jako całość nie jest linkiem.",
+        "hover": "Obramowanie zmienia kolor na podstawowy po najechaniu; fokus widać na samym linku."
+      }
+    }
+  },
+  "shells": {
+    "example": "Przykład",
+    "themes": "Oba motywy są zaprojektowane: przełącznik motywu tej strony pokazuje przykład w jasnym lub ciemnym motywie.",
+    "slots": {
+      "title": "Sloty",
+      "auth": "Sloty powłoki logowania",
+      "slot": "Slot",
+      "selector": "Oznaczony atrybutem",
+      "content": "Co w nim umieścić",
+      "default": "nic (slot domyślny)"
+    },
+    "auth": {
+      "title": "Powłoka logowania",
+      "when": "Dla stron logowania, zaproszenia i konfiguracji: wyśrodkowana karta z marką, nagłówkiem, treścią i linkami. Aplikacja dodaje logikę formularza i trasy.",
+      "brand": "basic",
+      "heading": "Zaloguj się",
+      "email": "Adres e-mail",
+      "password": "Hasło",
+      "submit": "Zaloguj się",
+      "help": "Pomoc",
+      "privacy": "Prywatność",
+      "slots": {
+        "brand": {
+          "name": "Marka",
+          "text": "Nazwa lub logo nad kartą."
+        },
+        "heading": {
+          "name": "Nagłówek",
+          "text": "Pierwszy element karty. Aplikacja używa tu h1."
+        },
+        "body": {
+          "name": "Treść",
+          "text": "Formularz, tekst zaproszenia lub krok konfiguracji."
+        },
+        "links": {
+          "name": "Linki",
+          "text": "Pomoc, prywatność lub przełącznik języka pod kartą."
+        }
+      }
+    },
+    "notes": {
+      "auth": {
+        "landmarks": "Powłoka nie ma własnych punktów orientacyjnych. Aplikacja umieszcza wokół niej swój element main i używa h1 jako nagłówka; tu nagłówek jest poziom niżej, bo ta strona ma własny h1.",
+        "labels": "Każde pole ma widoczną etykietę. Błąd pojawia się pod polem i jest odczytywany, jak opisano przy polu formularza.",
+        "order": "Kolejność tabulatora to marka, pola, przycisk i linki pod kartą."
+      }
+    }
+  },
+  "shellsEmail": {
+    "title": "Układ e-maila",
+    "when": "Podgląd używa produkcyjnego szablonu Twig i publicznych danych operatora.",
+    "frame": "Podgląd wiadomości z serwera",
+    "example": {
+      "title": "Przykład",
+      "show": "Pokaż podgląd"
+    },
+    "tokens": {
+      "title": "Zestaw tokenów",
+      "text": "Wartości pochodzą z design/tokens.email.json, które yarn tokens:build generuje ze źródła tokenów: stałe kolory jasnego schematu i rozmiary w pikselach, bez zmiennych CSS.",
+      "caption": "Kolory zestawu tokenów e-maila",
+      "role": "Rola",
+      "value": "Kolor",
+      "font": "Stos czcionek, tylko czcionki systemowe, bo klienci poczty nie ładują czcionki internetowej:"
+    },
+    "limits": {
+      "title": "Ograniczenia",
+      "light": "Tylko jasny schemat: ciemnego wariantu nie ma.",
+      "dark": "Trybu ciemnego klienta poczty nie można kontrolować; niektórzy klienci sami odwracają kolory.",
+      "tables": "Układ to tabela o szerokości 680 pikseli, poniżej elastyczna, bo starsi klienci nie obsługują nowoczesnego układu.",
+      "resources": "Publiczny obraz marki jest jedynym zasobem zewnętrznym; bez zewnętrznych czcionek i śledzenia.",
+      "escape": "Twig zabezpiecza pola tekstowe. Renderowany jest tylko wybrany szablon i język."
+    },
+    "preview": {
+      "template": "Szablon",
+      "language": "Język",
+      "loading": "Ładowanie podglądu…",
+      "error": "Nie udało się załadować podglądu.",
+      "html": "Podgląd HTML"
+    }
+  },
+  "site": {
+    "header": {
+      "title": "Nagłówek strony",
+      "when": "Proszę używać jako nagłówka każdej strony publicznej. Witryna ustawia jego opcje raz (nawigacja obok logo, pośrodku lub brak; wejście do konta; logo); poniższe przykłady przełączają je na żywo. Poniżej 1024 px pasek zachowuje logo, wejście do konta i przycisk menu.",
+      "choose": "Opcje przykładów",
+      "desktop": "Pasek na komputerze (od 1024 px)",
+      "scroll": "Na wąskim ekranie przykłady zachowują swoją rzeczywistą szerokość: proszę przewinąć je w bok, aby zobaczyć je w całości.",
+      "phone": "Pasek na telefonie i otwarte menu (poniżej 1024 px)",
+      "options": {
+        "align": "Nawigacja",
+        "navigation": "Nawigacja główna",
+        "account": "Wejście do konta",
+        "logo": "Logo",
+        "phoneHeight": "Wysokość na telefonie"
+      },
+      "values": {
+        "start": "Obok logo",
+        "center": "Pośrodku",
+        "true": "Widoczne",
+        "false": "Ukryte",
+        "full": "Logo marki",
+        "wordmark": "Logotyp",
+        "mark": "Sygnet",
+        "default": "Domyślna",
+        "compact": "Kompaktowa"
+      },
+      "table": {
+        "title": "Opcje",
+        "caption": "Opcje nagłówka strony",
+        "name": "Opcja",
+        "values": "Wartości",
+        "default": "Domyślnie",
+        "effect": "Działanie"
+      },
+      "effects": {
+        "align": "Gdzie stoi nawigacja główna na pasku komputera: obok logo lub pośrodku paska. Bez nawigacji nie działa.",
+        "navigation": "false daje skupiony nagłówek dla logowania i podobnych stron: logo, język, wygląd, bez nawigacji głównej i bez przycisku menu.",
+        "account": "Pokazuje wejście do konta (Zaloguj się albo menu zalogowanej osoby) na prawym końcu paska, także na telefonach; ukryte nie zostawia luki.",
+        "logo": "Logo z zestawu marki: pełne logo, logotyp lub sygnet; jego wysokość to token layout.logoHeight.",
+        "phoneHeight": "Tryb kompaktowy używa layout.headerHeightPhoneCompact poniżej sm; od sm wraca zwykła wysokość. Podglądy zachowują własne odstępy."
+      },
+      "taskPages": "Skupiony (strony zadań)",
+      "signedInAccount": "Wpis zalogowanego konta"
+    },
+    "footer": {
+      "title": "Stopka strony",
+      "when": "Proszę używać jako stopki każdej strony publicznej: karta kontaktowa i linki prawne w kolumnach oraz jeden zwarty wiersz z prawami autorskimi, językami i menu wyglądu. Na małych ekranach kolumny układają się jedna pod drugą."
+    },
+    "footerOptions": {
+      "title": "Opcje stopki",
+      "when": "Proszę wybrać powierzchnię, kolumny, etykiety kontaktów i położenie wyboru języka.",
+      "claim": "Spokojne strony internetowe, stworzone na lata.",
+      "nav": {
+        "services": "Usługi",
+        "about": "O nas",
+        "journal": "Dziennik"
+      }
+    },
+    "contactCard": {
+      "title": "Karta kontaktowa",
+      "when": "Proszę użyć jej dla publicznych danych kontaktowych operatora: nazwa, osoba, adres, strona internetowa i wartości kontaktowe, które przeglądarka odkodowuje po hydratacji. Przykład pokazuje wymyślonego operatora."
+    },
+    "notes": {
+      "header": {
+        "landmark": "Nagłówek jest punktem orientacyjnym banner; link logo nosi nazwę witryny. W tych przykładach logo i nawigacja są nieaktywne (inert), bo opuściłyby stronę.",
+        "menu": "Przycisk menu otwiera pełnoekranowe okno z nawigacją, linkami języków i wyglądem; fokus zostaje w środku, Escape je zamyka.",
+        "focused": "Skupiony nagłówek zachowuje menu języka i wyglądu na pasku przy każdej szerokości i nie ma przycisku menu.",
+        "sizes": "Logo ma wysokość layout.logoHeight i utrzymuje wysokość nagłówka; przycisk menu to pole dotyku 48 x 48 px z obwódką fokusu."
+      },
+      "footer": {
+        "landmark": "Stopka jest punktem orientacyjnym contentinfo; każda kolumna ma nagłówek.",
+        "language": "Linki języków są zwykłymi linkami tekstowymi; bieżący język jest podkreślony i oznaczony aria-current."
+      },
+      "card": {
+        "links": "E-mail, telefon i WhatsApp są linkami z pełną etykietą; przeglądarka uzupełnia je bez kliknięcia.",
+        "noscript": "Bez JavaScriptu notatka wyjaśnia, dlaczego brakuje wartości kontaktowych."
+      }
+    },
+    "phoneHeader": {
+      "title": "Nagłówek na telefonie",
+      "when": "Proszę użyć niższego nagłówka na wąskich ekranach.",
+      "room": "O zmianie szerokiego paska decyduje treść: gdy przycisk i pozostałe narzędzia zostawiają mniej miejsca, niż potrzebuje najkrótsza postać nawigacji, nawigacja przechodzi pod przycisk menu, a narzędzia zostają."
+    },
+    "developer": {
+      "when": "Proszę używać informacji o agencji w stopce i na końcu informacji prawnych. Firma włącza oba miejsca; dane kontaktowe pojawiają się po hydratacji."
+    }
+  },
+  "contact": {
+    "title": "Link kontaktowy",
+    "when": "Proszę używać linku kontaktowego dla adresu e-mail lub numeru telefonu, komórki albo WhatsApp operatora: wartość przychodzi zakodowana, a przeglądarka pokazuje ją jako link po załadowaniu strony, bez kliknięcia.",
+    "decoded": {
+      "title": "Dekodowane w przeglądarce",
+      "hint": "Przewodnik po stylu dekoduje zmyślone wartości i nie wysyła żadnego żądania."
+    },
+    "plain": {
+      "title": "Proste linki na pasie",
+      "hint": "Proszę używać prostych linków tylko dla samodzielnych sposobów kontaktu na pasie lub w stopce, każdego z ikoną w osobnym wierszu. Po najechaniu i uzyskaniu fokusu pojawia się podkreślenie, a widoczna ramka fokusu pozostaje. W tekście ciągłym proszę zachować domyślne podkreślenie linków."
+    },
+    "noscript": {
+      "title": "Bez JavaScriptu"
+    },
+    "notes": {
+      "server": "HTML serwera zawiera tylko pusty element z jego rodzajem: bez wartości, bez linku i bez jawnego adresu, więc scraper szukający wzorców nic nie znajdzie.",
+      "decoded": "Po hydratacji przeglądarka dekoduje wartość i pokazuje link mailto:, tel: lub wa.me z wartością jako tekstem; link WhatsApp ma ikonę WhatsApp.",
+      "name": "Link ma pełną nazwę, np. „Zadzwoń pod +00 000 000 0000”; numer w celu linku zawiera tylko cyfry."
+    }
+  },
+  "richText": {
+    "title": "Tekst sformatowany",
+    "when": "Tekstu sformatowanego używa się dla treści, którą API zwraca jako HTML, na przykład strony prawnej: nagłówki, tabele i kod dostają typografię witryny, a symbole zastępcze kontaktu stają się linkami kontaktowymi.",
+    "notes": {
+      "contact": "Symbol zastępczy kontaktu staje się linkiem kontaktowym w tekście, dekodowanym po załadowaniu strony, jak w sekcji link kontaktowy.",
+      "links": "Linki są podkreślone i mają pierścień fokusu; tabela zachowuje natywną strukturę, więc czytnik ekranu odczytuje komórki nagłówka.",
+      "structure": "Tytuł strony jest jedynym nagłówkiem pierwszego poziomu; nagłówki tekstu zaczynają się poziom niżej i zachowują kolejność."
+    }
+  },
+  "contentPage": {
+    "compactCards": {
+      "title": "Kompaktowe karty stron",
+      "when": "Proszę przechodzić do powiązanych sekcji za pomocą tytułu, krótkiego opisu i strzałki, bez obrazu."
+    },
+    "compactHead": {
+      "title": "Kompaktowy nagłówek strony",
+      "when": "Proszę zmniejszyć odstępy w ścieżce nawigacji i ograniczyć wysokość obrazu pod tekstem."
+    },
+    "closingTitle": "Zrównoważony tytuł końcowy wypełnia swój obszar na wąskich i szerokich ekranach",
+    "title": "Strona treści",
+    "when": "Proszę użyć szablonu strony treści dla każdej zarządzanej strony, każdego przeglądu grupy i każdego wpisu: nagłówek z okruszkami, tytułem i lead, wyśrodkowana kolumna czytania, karty podstron i pasek kontaktowy na końcu.",
+    "notes": {
+      "column": "Tekst stoi w kolumnie czytania o szerokości około 46 rem; obraz główny i siatka kart rozszerzają się do około 68 rem.",
+      "cards": "Podstrony pojawiają się jako karty z obrazem, tytułem i zajawką: ta sama karta dla przeglądu grupy i dla podstron strony.",
+      "cta": "Pasek kontaktowy na końcu bierze tekst z tłumaczeń (page.cta) i prowadzi do formularza kontaktowego."
+    }
+  },
+  "brand": {
+    "title": "Marka",
+    "when": "Elementy marki pokazują, do kogo należy strona: logo w nagłówku, dwa kolory marki, ikony na karcie przeglądarki i na ekranie głównym oraz baner nad stroną.",
+    "logo": {
+      "title": "Logo",
+      "light": "Na jasnym tle",
+      "dark": "Na ciemnym tle"
+    },
+    "themes": {
+      "title": "Logo w każdym motywie",
+      "caption": "{{theme}}, {{scheme}}"
+    },
+    "colors": {
+      "title": "Kolory marki",
+      "orange": "Pomarańcz marki",
+      "blue": "Błękit marki"
+    },
+    "favicons": {
+      "title": "Zestaw favicon",
+      "size": "{{size}} x {{size}} px"
+    },
+    "banner": {
+      "title": "Baner",
+      "alt": "Logo basic jako podświetlony napis na fakturowanej ścianie"
+    }
+  },
+  "admin": {
+    "example": "Przykład",
+    "layout": {
+      "title": "Układ panelu administracyjnego",
+      "when": "Dla każdej strony aplikacji administracyjnej: pasek boczny z obszarami, nagłówek ze ścieżką i akcjami oraz strona pod jej nagłówkiem.",
+      "brand": "basic",
+      "signOut": "Wyloguj",
+      "text": "Tutaj znajduje się treść strony, pod jej nagłówkiem; jej szerokość wynika z trybu układu strony.",
+      "themes": "Przykład podąża za motywem i schematem tej strony; warianty poniżej pokazują tryb jasny i ciemny obok siebie.",
+      "nav": {
+        "styleguide": "Przewodnik stylu",
+        "start": "Strona główna",
+        "contact": "Kontakt"
+      },
+      "notes": {
+        "landmarks": "W aplikacji administracyjnej układ ma link pomijania, punkt orientacyjny nawigacji, nagłówek i jeden obszar główny z h1 strony. Osadzony tutaj pomija link pomijania i obszar główny oraz używa h4, ponieważ ta strona ma własne.",
+        "collapse": "Od 1024 px przycisk paska bocznego zwija go do ikon; etykiety pozostają dostępnymi nazwami. Najechanie lub fokus na ikonie pokazuje jej nazwę i licznik, a aktywacja otwiera menu z pozycjami obszaru. Aplikacja zapamiętuje stan, ten przykład nie.",
+        "drawer": "Poniżej 1024 px przycisk menu otwiera tę samą nawigację jako modalną szufladę: fokus pozostaje w środku, Escape ją zamyka, a fokus wraca do przycisku."
+      },
+      "modes": {
+        "choose": "Tryb układu przykładu",
+        "title": "Tryby układu",
+        "caption": "Tryby układu ramy panelu",
+        "mode": "Tryb",
+        "width": "Szerokość",
+        "pages": "Strony",
+        "ruler": "Obszar treści strony: tak szeroki, jak pozwala tryb układu.",
+        "names": {
+          "reading": "Czytanie",
+          "form": "Formularz",
+          "workspace": "Obszar roboczy"
+        },
+        "widths": {
+          "reading": "Pełna szerokość kolumny administracyjnej.",
+          "form": "Najwyżej dwie kolumny i 960 px.",
+          "workspace": "Cała kolumna: dostępne miejsce do 2048 px, wyśrodkowane, nigdy dalej niż 256 px od nawigacji."
+        },
+        "uses": {
+          "reading": "Szczegóły zapytania kontaktowego; komunikat zamiast strony, której konto nie może zobaczyć.",
+          "form": "Ustawienia, operator i profil.",
+          "workspace": "Pulpit, zapytania kontaktowe i użytkownicy."
+        }
+      }
+    },
+    "tableHeader": {
+      "title": "Nagłówek tabeli",
+      "when": "Dla list rekordów, takich jak zapytania kontaktowe: sortowalne kolumny, a pierwsza kolumna prowadzi do rekordu.",
+      "caption": "Zapytania kontaktowe",
+      "name": "Imię i nazwisko",
+      "subject": "Temat",
+      "received": "Otrzymano",
+      "subjectA": "Pytanie o ofertę",
+      "subjectB": "Prośba o wycenę",
+      "note": "Komórki nagłówka to th z scope=\"col\"; sortowalna kolumna ma przycisk w komórce i aria-sort na komórce. Nazwa w pierwszej kolumnie jest linkiem, więc każdy wiersz jest osiągalny klawiszem Tab.",
+      "cue": "Na wąskim ekranie tabela przewija się w bok."
+    },
+    "formRow": {
+      "title": "Wiersz formularza",
+      "when": "Dla każdego pola formularzy panelu: etykieta nad polem, podpowiedź i błąd pod nim.",
+      "name": "Nazwa witryny",
+      "hint": "Wyświetlana w nagłówku i w tytule każdej strony.",
+      "days": "Przechowywanie w dniach",
+      "error": "Proszę wpisać liczbę całkowitą równą co najmniej 1.",
+      "note": "Etykieta, podpowiedź i błąd są powiązane z polem przez for i aria-describedby; błąd ustawia aria-invalid i jest pokazywany jako tekst z ikoną, nie tylko jako czerwona ramka."
+    },
+    "palette": {
+      "title": "Paleta poleceń",
+      "when": "Wyszukiwanie stron, ustawień i wpisów z górnego paska.",
+      "note": "Podczas przeglądania wyników fokus pozostaje w polu wyszukiwania."
+    },
+    "sidebarEntry": {
+      "moduleOn": "Moduł włączony",
+      "manageModule": "Zarządzaj modułem",
+      "requiresMail": "wymaga E-mail",
+      "title": "Wpis paska bocznego",
+      "when": "Dla obszarów panelu w pasku bocznym układu panelu.",
+      "label": "Wpisy paska bocznego",
+      "current": "Pulpit",
+      "other": "Zapytania kontaktowe",
+      "compact": "Komentarze",
+      "contact": "Kontakt",
+      "content": "Treść",
+      "pages": "Strony",
+      "posts": "Wpisy",
+      "countNew": "nowe: {{count}}",
+      "settings": "Ustawienia",
+      "legal": "Informacje prawne i prywatność",
+      "security": "Bezpieczeństwo",
+      "regionFull": "Przykład pełnego paska bocznego",
+      "regionRail": "Przykład wąskiego paska",
+      "note": "Przykład to sam komponent nawigacji, jako pełny pasek boczny i jako wąski pasek. Obszar to przycisk otwierający jego pozycje albo link. Bieżąca strona ma aria-current=\"page\", wypełnione tło i pasek. Licznik to liczba ze swoim słowem w opisie (na wąskim pasku kropka).",
+      "all": "Wszystkie ustawienia",
+      "website": "Witryna",
+      "design": "Wygląd",
+      "protection": "Ochrona formularzy"
+    },
+    "states": {
+      "title": "Stany zaproszeń",
+      "when": "Dla stanu konta pracownika i jego najnowszego zaproszenia na liście użytkowników.",
+      "pending": "Oczekuje",
+      "expired": "Zaproszenie wygasło",
+      "revoked": "Zaproszenie cofnięte",
+      "invalidated": "Zaproszenie unieważnione",
+      "deliveryFailed": "Doręczenie nieudane",
+      "active": "Aktywne",
+      "deactivated": "Dezaktywowane",
+      "note": "Każdy stan to słowo w odznace; ton i jego ikona tylko je powtarzają, więc stan nigdy nie zależy od koloru."
+    },
+    "profiles": {
+      "title": "Wybór profilu",
+      "when": "W oknie zaproszenia i w oknie profili: jeden lub więcej profili dla konta pracownika.",
+      "legend": "Profile",
+      "admin": "Administracja",
+      "editorial": "Redakcja",
+      "contact": "Obsługa kontaktu",
+      "warning": "Uwaga: administratorzy zarządzają wszystkimi kontami, ustawieniami i danymi. Proszę wybierać ten profil tylko świadomie.",
+      "note": "Jedno pole wyboru na profil w grupie pól z legendą; aplikacja niczego nie zaznacza wstępnie, przykład pokazuje jeden wybór. Profil Administracja ma ostrzeżenie jako podpowiedź."
+    },
+    "blocked": {
+      "title": "Zablokowana akcja z uzasadnieniem",
+      "when": "Gdy akcja nie jest teraz możliwa, na przykład dezaktywacja ostatniego administratora.",
+      "action": "Dezaktywuj",
+      "reason": "Musi pozostać co najmniej jeden aktywny administrator, dlatego tego konta nie można dezaktywować.",
+      "note": "Akcja pozostaje widoczna, ale wyłączona; powód jest zwykłym tekstem obok, nie podpowiedzią, więc czyta się go bez najeżdżania i bez fokusu na wyłączonym przycisku."
+    },
+    "forbidden": {
+      "title": "Strona komunikatu 403",
+      "when": "Zamiast strony lub rekordu, którego konto nie może zobaczyć.",
+      "heading": "Brak dostępu",
+      "text": "Państwa konto nie może otworzyć tego obszaru ani tej treści. Jeśli uważają Państwo, że powinno, proszę zwrócić się do administratora.",
+      "back": "Wróć do pulpitu",
+      "note": "Komunikat pokazuje tylko wyjaśnienie i link powrotny: żadnych danych ani zastępczej treści odrzuconej strony, której zapytanie nigdy nie zostaje wysłane."
+    },
+    "hint": {
+      "title": "Jednorazowa wskazówka",
+      "when": "Dla opcjonalnych wyjaśnień początkowo zwiniętych za przyciskiem informacji.",
+      "note": "Proszę kliknąć przycisk informacji, aby otworzyć wskazówkę. Proszę kliknąć ponownie lub ją ukryć, aby zamknąć. Stan jest zapamiętywany dla konta; aktualne stany i błędy pozostają widoczne.",
+      "text": "Opcjonalna wskazówka zaczyna zwinięta. Proszę ją otworzyć, gdy potrzebują Państwo wyjaśnienia."
+    },
+    "media-detail": {
+      "title": "Szczegóły mediów",
+      "when": "Dla zwięzłego stanu podglądu i opcjonalnych wyjaśnień pod listą użycia.",
+      "note": "Przykład statyczny ze stylami szczegółów mediów, statusem i wskazówkami; bez żądania API.",
+      "demo": {
+        "details": "Szczegóły obrazu",
+        "protectedPreview": "Nieudostępniony",
+        "usedIn": "Używany w",
+        "unused": "Ten obraz nie jest używany",
+        "previewAccess": "Dostęp do podglądu",
+        "previewAccessHelp": "Oryginał pozostaje prywatny. Publicznie dostępny jest tylko wyraźnie udostępniony podgląd.",
+        "about": "O: {{topic}}",
+        "regeneration": {
+          "heading": "Ponowne generowanie podglądów",
+          "help": "Proszę użyć zachowanego oryginału. Istniejące podglądy pozostaną dostępne; zgoda na publikację nie zmieni się."
+        }
+      }
+    },
+    "visibility-period": {
+      "title": "Okres widoczności",
+      "when": "Proszę ustawić opcjonalny okres widoczności treści lub bloku. Przykłady: zwinięty, ustawiony i nieprawidłowy.",
+      "note": "Ustaw okres przenosi fokus na pierwsze pole. Usuń okres czyści oba pola i przywraca fokus. Błędy są powiązane ze swoim polem."
+    },
+    "sidePanel": {
+      "title": "Panel boczny",
+      "when": "Proszę pozostawić nawigację, podgląd lub szczegóły obok długiego obszaru roboczego. Podczas przewijania listy panel pozostaje widoczny dzięki stałemu odstępowi pod nagłówkiem strony lub we własnym obszarze przewijania okna dialogowego. Widok Struktura pokazuje warianty o ograniczonej wysokości.",
+      "page": "Obszar roboczy strony",
+      "dialog": "W oknie dialogowym",
+      "narrow": "Wąski układ",
+      "structure": "Struktura",
+      "details": "Szczegóły strony: Usługi",
+      "start": "Strona główna",
+      "services": "Usługi",
+      "contact": "Kontakt",
+      "narrowCaption": "Panel znajduje się pod listą w normalnym układzie strony; żaden element nie jest przypięty.",
+      "published": "Opublikowano",
+      "draft": "Szkic",
+      "name": "Tytuł",
+      "address": "Adres",
+      "status": "Status",
+      "servicesPath": "/uslugi",
+      "open": "Otwórz",
+      "edit": "Edytuj",
+      "close": "Zamknij"
+    }
+  },
+  "pages": {
+    "overview": {
+      "title": "Przewodnik stylu",
+      "lead": "System projektowy startera w sześciu warstwach, od zasad do aplikacji. Każda warstwa ma swoją stronę; przełącznik motywu w nagłówku zmienia motyw ich wszystkich."
+    },
+    "principles": {
+      "title": "Zasady",
+      "lead": "Postawa za każdą decyzją: siedem reguł z design/principles.md i lista kontrolna, przez którą przechodzi każda zmiana interfejsu."
+    },
+    "basics": {
+      "title": "Podstawy",
+      "lead": "Podstawy z design/tokens.json: kolor i motywy, marka, pismo, odstępy, kształt, ruch, punkty przełamania i ikony. Projekt zmienia wartości w tym jednym pliku."
+    },
+    "components": {
+      "title": "Komponenty",
+      "lead": "Elementy bez logiki domenowej, w pięciu grupach; elementy formularzy mają własną stronę. Każdy pokazuje swoje stany w jasnym i ciemnym motywie, z uwagami o klawiaturze i czytniku ekranu."
+    },
+    "actions": {
+      "title": "Akcje",
+      "lead": "Przyciski, przycisk z ikoną, grupa przycisków i linki: wszystko, co się naciska lub za czym się idzie."
+    },
+    "forms": {
+      "radioLayout": {
+        "title": "Układ opcji wyboru",
+        "when": "Proszę ułożyć opcje w kolumnie lub pozwolić im zawijać się w wierszu."
+      },
+      "title": "Formularze",
+      "lead": "Elementy formularzy na własnej stronie: pola, wybory i pole wyszukiwania, każde z etykietą, podpowiedzią, błędem i stanami."
+    },
+    "navigation": {
+      "title": "Nawigacja",
+      "lead": "Drogi przez stronę: nawigacja, okruszki, stronicowanie, karty, akordeon, menu języka i wyglądu oraz link pominięcia."
+    },
+    "feedback": {
+      "title": "Informacja zwrotna",
+      "lead": "Co strona odpowiada: komunikaty, ładowanie, stany puste i błędów, informacja o limicie zapytań i powiadomienie."
+    },
+    "overlays": {
+      "title": "Nakładki",
+      "lead": "Warstwy nad stroną: okno dialogowe, panel boczny, podpowiedź i menu przycisku menu."
+    },
+    "data": {
+      "title": "Dane",
+      "lead": "Treści i wartości: karty, listy, tabela, plakietki i chipy, formaty, tekst sformatowany i zamaskowany link kontaktowy."
+    },
+    "templates": {
+      "title": "Szablony",
+      "lead": "Szkielety stron bez logiki domenowej: rama strony, publiczna powłoka, hero i sekcje, rama panelu z jej trybami, powłoka logowania i układ e-maila."
+    },
+    "features": {
+      "title": "Funkcje",
+      "lead": "Jednostki domenowe ze stanem i dostępem do API, każda w swoim folderze w libs/core: co robią, gdzie działają, jakie e-maile wysyłają."
+    },
+    "applications": {
+      "title": "Aplikacje",
+      "lead": "Co starter składa z warstw: stronę, panel administracyjny i kanał e-mail, oraz strefę klienta, która pojawi się następna."
+    },
+    "email": {
+      "title": "E-mail",
+      "lead": "Proszę sprawdzić rzeczywiste szablony serwera we wszystkich obsługiwanych językach, z wersją HTML i zwykłym tekstem każdej wiadomości. Na szerokich ekranach obie wersje są obok siebie, na wąskich jedna pod drugą."
+    },
+    "cms": {
+      "title": "Komponenty CMS",
+      "lead": "Proszę wybrać typ bloku, aby zobaczyć przykład jego wyglądu w witrynie."
+    },
+    "formatting": {
+      "title": "Markdown",
+      "lead": "Każdy przykład pokazuje wynik renderowania Markdown i tekst źródłowy."
+    },
+    "media": {
+      "title": "Media",
+      "lead": "Zdjęcia i ich przeglądarka."
+    },
+    "buildOuts": {
+      "title": "Build-outs",
+      "lead": "Build-out to Państwa projekt oparty na tym starterze. Proszę wypróbować punkty rozszerzeń i sprawdzić, gdzie wprowadzać zmiany. Ten przewodnik po stylach jest przeznaczony dla zalogowanych pracowników. Build-out może udostępnić własny przewodnik publicznie za pomocą tras w libs/project/pages/routes.ts."
+    }
+  },
+  "overview": {
+    "layers": "Warstwy i ich strony",
+    "direction": {
+      "title": "Kierunek zależności",
+      "text": "Warstwa importuje tylko z warstw po niej, a zasady prowadzą je wszystkie. ESLint pilnuje dwóch granic: biblioteki core nigdy nie importują bibliotek projektu, a dwie aplikacje nigdy nie importują siebie nawzajem."
+    }
+  },
+  "components": {
+    "groups": "Grupy komponentów"
+  },
+  "principles": {
+    "rules": {
+      "title": "Siedem zasad",
+      "when": "Proszę je przeczytać przed zaprojektowaniem strony lub komponentu; każda inna reguła przewodnika wynika z nich.",
+      "items": {
+        "scale": {
+          "title": "Hierarchia przez skalę",
+          "text": "Rozmiar pokazuje wagę. Każdy rozmiar tekstu pochodzi ze skali typograficznej; grubość i kolor wspierają rozmiar, nigdy go nie zastępują."
+        },
+        "space": {
+          "title": "Przestrzeń zamiast linii",
+          "text": "Sekcje oddziela przestrzeń, nie linia. Kontur 1 px jest dozwolony tylko wokół nagłówka, karty, tabeli lub pola formularza."
+        },
+        "statement": {
+          "title": "Jedno stwierdzenie na sekcję",
+          "text": "Sekcja przekazuje jedną myśl; jej nagłówek ma najwyżej 12 słów. Tylko treść artykułów bloga i aktualności używa layout.readingWidth (72 znaki). W panelu i przewodniku stylów tekst wypełnia blok przed zawinięciem."
+        },
+        "color": {
+          "title": "Kolor to rola, nie ozdoba",
+          "text": "Primary oznacza akcję, tertiary wyróżnienie, kolory statusu stan; reszta jest neutralna. Stan jest zawsze zapisany także tekstem lub ikoną."
+        },
+        "motion": {
+          "title": "Ruch z celem",
+          "text": "Powitanie pojawia się raz z odsłanianiem liter przez 500 ms; zmiany stanu trwają najwyżej 200 ms. Ciągły ruch ilustruje jedną myśl w publicznej scenie bx-motion, z przyciskiem pauzy i zatrzymaniem poza ekranem. Panel i e-maile pozostają nieruchome. Ograniczony ruch pokazuje pełny nieruchomy kadr."
+        },
+        "access": {
+          "title": "Dostępność należy do definicji",
+          "text": "Komponent jest gotowy, gdy spełnia WCAG AA: kontrast w jasnym i ciemnym, widoczny pierścień fokusu, pełna obsługa klawiaturą, punkty orientacyjne i aria-current."
+        },
+        "schemes": {
+          "title": "Jasny i ciemny są oba zaprojektowane",
+          "text": "Każdy schemat ma własne tony; ciemny to nie odwrócony jasny. Oba przechodzą te same pary kontrastu i są w każdym przykładzie."
+        }
+      }
+    },
+    "checklist": {
+      "title": "Lista kontrolna UI",
+      "when": "Proszę sprawdzić każdą zmianę interfejsu z tą listą przy 390, 1024 i 1440 px, w jasnym i ciemnym, zanim zostanie scalona.",
+      "items": {
+        "edge": "Nagłówek, treść i stopka mają wspólną krawędź (ramę strony); żaden komponent nie ustawia własnej szerokości ani marginesu strony.",
+        "sticky": "Przyklejone elementy zachowują widoczny odstęp pod przyklejonym nagłówkiem i nigdy go nie dotykają ani nie zasłaniają.",
+        "documentNav": "Nawigacja dokumentu (strony prawne, pomoc) stoi po lewej, tuż obok tekstu.",
+        "close": "Powiązane elementy stoją blisko siebie; kolumny nigdy nie są rozpychane do krawędzi szerokiego ekranu.",
+        "urls": "Adresy są w języku strony (/de/impressum, nie /de/legal-notice).",
+        "phone": "Przy 390 px: brak przewijania w poziomie, menu i spisy zwinięte, główny tekst zaczyna się na pierwszym ekranie.",
+        "labels": "Każda pozycja nawigacji pokazuje etykietę tam, gdzie jest potrzebna (etykiety w panelu, podpowiedź na pasku z samymi ikonami).",
+        "values": "Wartości pokazywane ludziom to przetłumaczone etykiety, nigdy wartości wyliczeń ani kody ISO.",
+        "notes": "Uwagi opisują rzeczywisty stan (żadnego „wymaga JavaScriptu”, gdy JavaScript działa).",
+        "passwords": "Formularze logowania i haseł działają z menedżerami haseł (prawdziwe nazwy pól, autouzupełnianie, honeypot za danymi logowania).",
+        "wide": "Szerokie ekrany zachowują szerokość treści; 4K skaluje się proporcjonalnie zamiast zostawiać pusty pas.",
+        "examples": "Przykłady w przewodniku są wyświetlane w szerokości, którą pokazują; nic się nie nakłada.",
+        "hints": "Tekst w panelu i przewodniku stylów wypełnia blok przed zawinięciem; limity stron i formularzy pozostają. Wskazówka zaczyna zwinięta za przyciskiem informacji i otwiera się kliknięciem; jej stan jest przywracany dla konta.",
+        "motion": "Ciągły ruch występuje tylko w publicznych scenach bx-motion: pełna nieruchoma treść, jeden znak pauzy dla strony, pauza klawiaturą dla całej strony. Ograniczony ruch, wymuszone kolory i druk pokazują nieruchomy kadr; sceny poza ekranem i ukryte karty są wstrzymane. Proszę sprawdzić expectMotionContract(page)."
+      }
+    }
+  },
+  "breakpoints": {
+    "caption": "Punkty przełamania",
+    "name": "Nazwa",
+    "from": "Od",
+    "changes": "Co się zmienia",
+    "uses": {
+      "sm": "Duże telefony: listy małych elementów, jak ikony, dostają drugą kolumnę.",
+      "md": "Tablety pionowo: kafelki i karty stoją obok siebie.",
+      "lg": "Tablety poziomo: pojawiają się nawigacja przewodnika i pasek panelu.",
+      "xl": "Komputer: pełny panel boczny administracji i spis sekcji stron prawnych.",
+      "2xl": "Kolumna treści przechodzi na swoją dużą szerokość.",
+      "3xl": "Pismo bazowe zaczyna rosnąć, by ekran 4K przy 100 % wyglądał proporcjonalnie, a nie pusto."
+    },
+    "frameCaption": "Tokeny ramy",
+    "token": "Token",
+    "value": "Wartość",
+    "meaning": "Znaczenie",
+    "measures": {
+      "headerHeight": "Wysokość przyklejonego nagłówka; skok do kotwicy zachowuje ten odstęp.",
+      "logoHeight": "Wysokość logo w nagłówku; szerokość wynika z grafiki, nagłówek zachowuje swoją wysokość.",
+      "gutter": "Przestrzeń po lewej i prawej od treści; rośnie z oknem od minimum do maksimum.",
+      "contentMaxWidth": "Szerokość kolumny treści nagłówka, strony i stopki.",
+      "contentMaxWidthLarge": "Szerokość kolumny treści od punktu przełamania 2xl.",
+      "readingMeasure": "Najdłuższy wiersz tekstu ciągłego, w znakach, od krawędzi treści.",
+      "scale": "Szerokości okna, w których rośnie pismo bazowe, i jego największy rozmiar."
+    }
+  },
+  "pageFrame": {
+    "title": "Rama strony",
+    "when": "Każda strona witryny siedzi w tej ramie: proszę wybrać kolumnę dla treści i nigdy nie ustawiać własnej szerokości strony ani marginesu.",
+    "columns": {
+      "full": "Od krawędzi do krawędzi: banery i pasy.",
+      "content": "Nagłówek, strona i stopka: te same krawędzie na każdej stronie.",
+      "reading": "Tekst ciągły od krawędzi treści, najwyżej miara czytania."
+    },
+    "example": "Przykład to sama rama w szerokości tej kolumny: przestrzeń po lewej i prawej od pasów to jej prawdziwy margines.",
+    "notes": {
+      "edges": "Rama nie dodaje punktu orientacyjnego ani niczego, co ogłasza czytnik ekranu: nagłówek, główny obszar i stopka pozostają punktami orientacyjnymi strony.",
+      "columns": "Kolumna zmienia tylko szerokość, nigdy kolejność: treść jest czytana w kolejności strony.",
+      "wide": "Przy powiększeniu 400 % strona jest jedną kolumną z najmniejszym marginesem i nie przewija się w bok."
+    }
+  },
+  "features": {
+    "list": {
+      "title": "Funkcje startera",
+      "when": "Proszę tu zajrzeć przed zbudowaniem funkcji: co już jest, która aplikacja jej używa i jakie e-maile wysyła.",
+      "caption": "Funkcje z aplikacją i e-mailami",
+      "feature": "Funkcja",
+      "purpose": "Co robi",
+      "app": "Aplikacja",
+      "mails": "E-maile",
+      "folder": "Folder w libs/core/features"
+    },
+    "apps": {
+      "website": "Strona",
+      "admin": "Panel"
+    },
+    "items": {
+      "contact": {
+        "name": "Kontakt",
+        "purpose": "Formularz kontaktowy z ochroną przed spamem; wiadomość trafia e-mailem do operatora.",
+        "mails": "Powiadomienie dla operatora, potwierdzenie dla nadawcy"
+      },
+      "greeting": {
+        "name": "Powitanie",
+        "purpose": "Powitanie na stronie startowej z imieniem, które wybiera odwiedzający.",
+        "mails": "Brak"
+      },
+      "signIn": {
+        "name": "Logowanie",
+        "purpose": "Logowanie, zapomniane i nowe hasło, zaproszenie i zmiana hasła dla kont pracowników.",
+        "mails": "Zaproszenie, reset hasła"
+      },
+      "profile": {
+        "name": "Profil",
+        "purpose": "Imię, adres e-mail i hasło własnego konta pracownika.",
+        "mails": "Brak"
+      },
+      "dashboard": {
+        "name": "Pulpit",
+        "purpose": "Strona startowa panelu: stan strony, nowe zapytania kontaktowe i skróty.",
+        "mails": "Brak"
+      },
+      "contactRequests": {
+        "name": "Zapytania kontaktowe",
+        "purpose": "Zapytania kontaktowe z formularza na stronie wraz ze szczegółami.",
+        "mails": "Brak"
+      },
+      "operator": {
+        "name": "Operator",
+        "purpose": "Dane operatora do noty prawnej i dane kontaktowe strony.",
+        "mails": "Brak"
+      },
+      "settings": {
+        "name": "Ustawienia",
+        "purpose": "Tożsamość, bezpieczeństwo i treść strony, na przykład jej nazwa i motyw.",
+        "mails": "Brak"
+      },
+      "users": {
+        "name": "Użytkownicy",
+        "purpose": "Konta pracowników: zaproszenia, profile i dezaktywacja.",
+        "mails": "Brak; zaproszenie należy do logowania"
+      },
+      "media": {
+        "name": "Biblioteka mediów",
+        "purpose": "Proszę użyć tego okna w formularzach, aby wyszukać, przesłać i wybrać gotowy obraz.",
+        "mails": "Brak"
+      },
+      "customers": {
+        "name": "Klienci",
+        "purpose": "Listy klientów, szczegóły, zaproszenia i kosz; przełącznik modułu jest w ustawieniach tożsamości.",
+        "mails": "Zaproszenia i opcjonalne powiadomienia o reaktywacji."
+      },
+      "comments": {
+        "name": "Komentarze",
+        "purpose": "Zatwierdzone dyskusje pod wpisami i odpowiedzi gości oczekujące na moderację.",
+        "mails": "Nowy komentarz"
+      },
+      "commentModeration": {
+        "purpose": "Moderacja i odpowiedzi ze wspólnymi narzędziami list; sterowanie komentarzami w ustawieniach treści i edytorze wpisu.",
+        "mails": "Nowy komentarz",
+        "name": "Moderacja komentarzy"
+      }
+    },
+    "newsletter": {
+      "title": "Zapis do newslettera",
+      "when": "Na stronie głównej i kontaktowej, gdy wysyłka jest dostępna. Jasne i ciemne przykłady pokazują obie szerokości."
+    },
+    "publishDialog": {
+      "title": "Publikacja z obrazami",
+      "when": "Proszę użyć wspólnego potwierdzenia, aby publikować lub planować treść z nieudostępnionymi obrazami.",
+      "ready": "Gotowe",
+      "needsFix": "Wymaga poprawy",
+      "forbidden": "Brak uprawnień"
+    },
+    "mediaUploads": {
+      "title": "Przesłane",
+      "when": "Przesyłanie trwa podczas nawigacji. Proszę sprawdzić duplikaty przed wybraniem Pomiń lub Zachowaj oba."
+    },
+    "campaignRecipients": {
+      "title": "Podgląd odbiorców kampanii",
+      "when": "Proszę sprawdzić udostępnione dane odbiorców oraz osobne informacje o wysyłce i doręczeniu. Przykłady używają lokalnych danych testowych; ponowienie niczego nie wysyła.",
+      "name": "Wiadomości sąsiedzkie — listopad",
+      "longName": "Wiadomości dla wolontariuszy i stowarzyszeń sąsiedzkich — aktualności z listopada 2026",
+      "outbox": "Skrzynka nadawcza · pełne nazwiska i adresy",
+      "anonymous": "Kampania · anonimowo, bez wyszukiwania",
+      "loading": "Ładowanie",
+      "empty": "Pusta kampania",
+      "error": "Błąd ładowania · ponowna próba",
+      "long": "Długie nazwiska, adresy i przyczyny",
+      "erased": "Usunięci i wewnętrzni odbiorcy",
+      "confirmation": "Potwierdzenie · cała kampania"
+    },
+    "contentSection": {
+      "title": "Sekcja treści",
+      "when": "Proszę złożyć stronę z nazwanych treści. Edytor bloków pojawia się tylko w otwartej sekcji; ostrzeżenie o zmienionych współdzielonych treściach pozostaje widoczne.",
+      "states": {
+        "closed": "Zamknięta",
+        "open": "Otwarta",
+        "shared": "Współdzielona",
+        "changed": "Zmieniona"
+      },
+      "name": "Prezentacja usług",
+      "body": "Proszę opisać usługi dostępne dla odwiedzających.",
+      "thisPage": "Strona główna",
+      "otherPage": "Usługi",
+      "reset": "Zresetuj przykład"
+    },
+    "contentPicker": {
+      "title": "Wybór treści",
+      "when": "Proszę wybrać istniejącą treść lub niezależną kopię. Ten przykład używa kontrolowanego katalogu tylko do odczytu z dwiema stronami wyników."
+    },
+    "pageList": {
+      "parts": {
+        "languages": "Stan w każdym języku",
+        "create": "Nowa strona",
+        "selection": "Wybór i działanie zbiorcze",
+        "result": "Wynik działania zbiorczego"
+      },
+      "title": "Elementy list redakcyjnych",
+      "when": "Listy redakcyjne ze stronicowaniem korzystają ze wspólnego paska wyboru i wyników. Strony i Struktura używają jednego okna tworzenia i tych samych potwierdzeń działań.",
+      "states": "Kody języków grupuje się według stanu; szkice używają warning. Każdy kod określa język."
+    },
+    "contentsWorkspace": {
+      "title": "Obszar treści",
+      "when": "Wspólne działania list, stany języków, wybór i wyniki; wspólny edytor treści i zamknięta sekcja w koszu."
+    },
+    "comment": {
+      "title": "Komentarz",
+      "when": "Dla zatwierdzonego komentarza; oznaczenie zespołu przysługuje tylko pracownikom."
+    },
+    "comments": {
+      "title": "Komentarze",
+      "when": "Pod wpisem: zatwierdzone dyskusje, odpowiedzi gości oraz stany otwarty, pusty, zamknięty, logowanie i błąd."
+    },
+    "saveRecovery": {
+      "title": "Nieznany wynik zapisu",
+      "when": "Używaj tego komunikatu w każdym edytorze administracyjnym, gdy odpowiedź na zapis nie nadejdzie na czas. Zachowaj szkic i potwierdzenie opuszczenia strony, odblokuj przyciski i zaoferuj ponowny zapis lub wczytanie. Wczytanie zastępuje szkic; nigdy nie ponawiaj zapisu automatycznie."
+    }
+  },
+  "applications": {
+    "label": "Aplikacje startera",
+    "website": {
+      "title": "Strona",
+      "text": "Publiczna strona: strony renderowane na serwerze w siedmiu językach, jasne i ciemne, formularz kontaktowy i ten przewodnik.",
+      "link": "Otwórz stronę startową"
+    },
+    "admin": {
+      "title": "Panel",
+      "text": "Obszar dla pracowników, z logowaniem i kontem: pulpit, zapytania kontaktowe, operator, ustawienia i użytkownicy. Przed zalogowaniem nic z tego nie widać.",
+      "link": "Otwórz logowanie"
+    },
+    "email": {
+      "title": "Kanał e-mail",
+      "text": "E-maile funkcji, renderowane w backendzie przez Twig z tokenów e-mail i wysyłane z rolami nadawcy operatora.",
+      "link": "Zobacz układ e-maila"
+    },
+    "customer": {
+      "title": "Strefa klienta",
+      "badge": "Planowane",
+      "text": "Następny krok: proste konto dla odwiedzających stronę, w ramie strony. Kodu jeszcze nie ma.",
+      "scope": {
+        "register": "Rejestracja z potwierdzeniem e-mail (double opt-in), logowanie i wylogowanie.",
+        "password": "Zapomniane hasło i zmiana hasła.",
+        "profile": "Własny profil: imię i adres e-mail.",
+        "privacy": "Usunięcie konta i eksport własnych danych (RODO)."
+      },
+      "limit": "Starter pozostaje stroną bez sklepu: bez katalogu, zamówień i płatności. Wszystko poza tym kontem nie należy do v1.0.0."
+    }
+  },
+  "library": {
+    "title": "Biblioteka komponentów",
+    "when": "Aby znaleźć komponent, stronę, która go pokazuje, i sprawdzić, czy strona internetowa lub panel administracyjny już go używają.",
+    "note": "Generowana z importów przez yarn tokens:build (frontend/tools/component-library.mjs), więc tabela nie może się zdezaktualizować: komponent jest używany, gdy dociera do niego punkt wejścia aplikacji; sam przewodnik stylu się nie liczy.",
+    "caption": "Każdy komponent z libs/core/components z jego grupą i miejscem użycia",
+    "component": "Komponent",
+    "group": "Grupa",
+    "usedIn": "Używany w",
+    "noGroup": "Niepokazany na żadnej stronie",
+    "apps": {
+      "both": "Strona i panel",
+      "website": "Strona",
+      "admin": "Panel",
+      "none": "Tylko przewodnik stylu"
+    },
+    "noteMore": "Grupa to strona, która pokazuje komponent; komponent, którego żadna strona nie pokazuje osobno, przejmuje grupę komponentu zbudowanego na nim."
+  },
+  "mails": {
+    "contact": {
+      "title": "Kontakt: jego e-maile",
+      "when": "Proszę użyć ich jako wzoru wiadomości, które wywołuje publiczny formularz: pełne powiadomienie dla operatora i krótkie, neutralne potwierdzenie dla osoby piszącej."
+    },
+    "signIn": {
+      "title": "Logowanie: jego e-maile",
+      "when": "Proszę użyć ich jako wzoru wiadomości z jednorazowym linkiem: jeden przycisk, link jako tekst pod nim i co zrobić, gdy wiadomość była nieoczekiwana."
+    },
+    "to": "Do",
+    "subject": "Temat",
+    "show": "Pokaż e-mail",
+    "frame": "Podgląd części HTML wiadomości",
+    "text": "Część tekstowa",
+    "items": {
+      "contact-operator": {
+        "name": "Powiadomienie o zapytaniu kontaktowym",
+        "to": "Odbiorcy zapytań kontaktowych z danych operatora; Reply-To to osoba pisząca"
+      },
+      "contact-confirmation": {
+        "name": "Potwierdzenie dla osoby piszącej",
+        "to": "Osoba pisząca, tylko gdy potwierdzenia są włączone"
+      },
+      "invitation": {
+        "name": "Zaproszenie",
+        "to": "Zaproszona osoba z zespołu"
+      },
+      "password-reset": {
+        "name": "Reset hasła",
+        "to": "Osoba, do której należy konto"
+      },
+      "password-reset-notice": {
+        "name": "Powiadomienie o zresetowaniu hasła",
+        "to": "Osoba, do której należy konto"
+      },
+      "password-changed": {
+        "name": "Hasło zmienione",
+        "to": "Osoba, która zmieniła swoje hasło"
+      },
+      "contact-reply": {
+        "name": "Odpowiedź na prośbę kontaktową (z cytatem)",
+        "to": "Osoba, która wysłała zapytanie kontaktowe"
+      },
+      "newsletter_confirm": {
+        "name": "Potwierdzenie newslettera",
+        "to": "Osoba, która zapisała się do newslettera"
+      },
+      "contact-assignment": {
+        "name": "Przypisane zapytanie kontaktowe"
+      },
+      "password-reset-requests": {
+        "name": "Powtarzające się prośby o reset hasła"
+      },
+      "password-reset-requests-customer": {
+        "name": "Powtarzające się prośby o reset hasła (klient)"
+      },
+      "mail-account-test": {
+        "name": "Test konta pocztowego"
+      },
+      "newsletter": {
+        "name": "Kampania newslettera"
+      },
+      "comment-notification": {
+        "name": "Nowy komentarz",
+        "description": "Nowy komentarz oczekuje na moderację."
+      }
+    },
+    "notes": {
+      "rendered": "Podgląd używa produkcyjnego szablonu Twig i publicznych danych operatora.",
+      "isolated": "Część HTML pojawia się w ramce z pustym sandboxem: żaden skrypt nie działa i żaden link się nie otwiera.",
+      "madeUp": "Dane odwiedzającego i odnośniki w domenie example.invalid są przykładowe."
+    }
+  },
+  "quotes": {
+    "emailLink": "Pełną cytowaną odpowiedź kontaktową można zobaczyć w rzeczywistym podglądzie HTML i tekstu.",
+    "exampleHtml": "<p>Dziękuję za wiadomość. Wrócę do Państwa jutro.</p><blockquote><p>Czy mogą Państwo wysłać poprawioną ofertę do piątku?</p></blockquote><p>Pozdrawiam,<br />Alex</p>"
+  },
+  "blocks": {
+    "title": "Bloki strony",
+    "when": "Z bloków budują Państwo zarządzaną stronę: redaktorzy wybierają typ i wypełniają treść, nigdy układ. Każdy typ to jeden komponent systemu projektowego o tej samej nazwie.",
+    "previewWidth": "Szerokość podglądu w pikselach",
+    "notes": {
+      "catalog": "Siedem typów: tekst, obraz, galeria, tekst z obrazem, cytat, wezwanie do działania i wideo. Projekt dodaje własne typy z prefiksem x-.",
+      "language": "Kolejność i układ są takie same we wszystkich językach, teksty są osobne dla każdego języka; blok można ukryć w wybranych językach.",
+      "embed": "Wideo jest przyjmowane tylko z YouTube (nocookie) lub Vimeo jako adres odtwarzacza; ramka jest izolowana, a jej źródło musi być na liście CSP_FRAME_SRC.",
+      "preview": "Ramka podglądu edytora bloków układa bloki dla własnej szerokości, 390, 1024 lub 1440 px, niezależnie od okna, i przewija się poziomo, gdy okno jest węższe.",
+      "project": "Ostatni blok, x-demo, jest przykładem typu projektu: backend/src/Project/Content/DemoBlock.php i frontend/libs/project/blocks/demo-block.ts. Proszę go skopiować dla pierwszego typu projektu i usunąć, gdy projekt ma własne."
+    },
+    "sample": {
+      "heading": "Krótki nagłówek",
+      "text": "Bloki zachowują spójność strony: tekst, obraz i akcje pochodzą z tego samego systemu projektowego.",
+      "caption": "Podpis pod obrazem",
+      "quote": "Dobry design to jak najmniej designu.",
+      "author": "Dieter Rams",
+      "label": "Skontaktuj się"
+    },
+    "width": {
+      "title": "Szerokość bloku",
+      "when": "Obrazy i karty mogą zajmować szeroką kolumnę strony. Tekst z ich nagłówkiem ma tę samą szerokość, a reszta pozostaje w kolumnie do czytania."
+    }
+  },
+  "blockExamples": {
+    "title": "Przykłady bloków",
+    "when": "Proszę wybrać typ bloku, aby zobaczyć przykład jego wyglądu w witrynie."
+  },
+  "formatting": {
+    "title": "Markdown",
+    "when": "Każdy przykład pokazuje wynik renderowania Markdown i tekst źródłowy.",
+    "exampleWhen": "Proszę skopiować tekst źródłowy do edytora Markdown.",
+    "examples": {
+      "headings": "Nagłówki",
+      "paragraphs": "Akapit i podział wiersza",
+      "emphasis": "Formatowanie tekstu",
+      "links": "Odnośniki",
+      "image": "Obraz",
+      "unordered": "Lista nieuporządkowana",
+      "ordered": "Lista uporządkowana",
+      "tasks": "Lista zadań",
+      "quote": "Cytat",
+      "code": "Kod",
+      "table": "Tabela",
+      "rule": "Separator",
+      "escaping": "Znaki ucieczki"
+    },
+    "samples": {
+      "headings": {
+        "source": "# Nagłówek 1\n\n## Nagłówek 2\n\n### Nagłówek 3\n\n#### Nagłówek 4\n\n##### Nagłówek 5\n\n###### Nagłówek 6",
+        "html": "<h1>Nagłówek 1</h1>\n<h2>Nagłówek 2</h2>\n<h3>Nagłówek 3</h3>\n<h4>Nagłówek 4</h4>\n<h5>Nagłówek 5</h5>\n<h6>Nagłówek 6</h6>\n"
+      },
+      "paragraphs": {
+        "source": "Akapit to zwykły tekst ciągły. Pusty wiersz rozpoczyna nowy akapit.\n\nTen wiersz kończy się ukośnikiem odwrotnym\\\ni powoduje twardy podział wiersza w tym samym akapicie.",
+        "html": "<p>Akapit to zwykły tekst ciągły. Pusty wiersz rozpoczyna nowy akapit.</p>\n<p>Ten wiersz kończy się ukośnikiem odwrotnym<br />\ni powoduje twardy podział wiersza w tym samym akapicie.</p>\n"
+      },
+      "emphasis": {
+        "source": "Tekst może być **pogrubiony**, *pochylony*, ***pogrubiony i pochylony*** lub ~~przekreślony~~.",
+        "html": "<p>Tekst może być <strong>pogrubiony</strong>, <em>pochylony</em>, <em><strong>pogrubiony i pochylony</strong></em> lub <del>przekreślony</del>.</p>\n"
+      },
+      "links": {
+        "source": "[Odnośnik z tekstem](https://example.com), [odnośnik z tytułem](https://example.com \"Tytuł odnośnika\") i odnośnik automatyczny: <https://example.com>",
+        "html": "<p><a href=\"https://example.com\" rel=\"noopener noreferrer\">Odnośnik z tekstem</a>, <a href=\"https://example.com\" title=\"Tytuł odnośnika\" rel=\"noopener noreferrer\">odnośnik z tytułem</a> i odnośnik automatyczny: <a href=\"https://example.com\" rel=\"noopener noreferrer\">https://example.com</a></p>\n"
+      },
+      "image": {
+        "source": "![Tekst alternatywny obrazu](/assets/block-samples/entrance.svg \"Opcjonalny tytuł obrazu\")",
+        "html": "<p><img src=\"/assets/block-samples/entrance.svg\" alt=\"Tekst alternatywny obrazu\" title=\"Opcjonalny tytuł obrazu\" /></p>\n"
+      },
+      "unordered": {
+        "source": "- Pierwszy punkt\n- Drugi punkt\n  - Zagnieżdżony punkt\n  - Kolejny zagnieżdżony punkt\n- Trzeci punkt",
+        "html": "<ul>\n<li>Pierwszy punkt</li>\n<li>Drugi punkt\n<ul>\n<li>Zagnieżdżony punkt</li>\n<li>Kolejny zagnieżdżony punkt</li>\n</ul>\n</li>\n<li>Trzeci punkt</li>\n</ul>\n"
+      },
+      "ordered": {
+        "source": "1. Pierwszy krok\n2. Drugi krok\n   1. Podkrok\n   2. Podkrok\n3. Trzeci krok",
+        "html": "<ol>\n<li>Pierwszy krok</li>\n<li>Drugi krok\n<ol>\n<li>Podkrok</li>\n<li>Podkrok</li>\n</ol>\n</li>\n<li>Trzeci krok</li>\n</ol>\n"
+      },
+      "tasks": {
+        "source": "- [x] Zadanie ukończone\n- [ ] Zadanie otwarte",
+        "html": "<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input checked=\"\" disabled=\"\" type=\"checkbox\"> Zadanie ukończone</li>\n<li class=\"task-list-item\"><input disabled=\"\" type=\"checkbox\"> Zadanie otwarte</li>\n</ul>\n"
+      },
+      "quote": {
+        "source": "> Cytat obejmujący jeden lub więcej wierszy.\n>\n> > Zagnieżdżony cytat.",
+        "html": "<blockquote>\n<p>Cytat obejmujący jeden lub więcej wierszy.</p>\n<blockquote>\n<p>Zagnieżdżony cytat.</p>\n</blockquote>\n</blockquote>\n"
+      },
+      "code": {
+        "source": "Kod w wierszu znajduje się w tekście ciągłym: `const antwort = 42;`\n\n```js\n// Codeblock mit Sprachangabe\nfunction hallo(name) {\n  return `Hallo ${name}!`;\n}\n```",
+        "html": "<p>Kod w wierszu znajduje się w tekście ciągłym: <code>const antwort &#61; 42;</code></p>\n<pre><code class>// Codeblock mit Sprachangabe\nfunction hallo(name) {\n  return &#96;Hallo ${name}!&#96;;\n}\n</code></pre>\n"
+      },
+      "table": {
+        "source": "| Do lewej | Do środka | Do prawej |\n| :---------- | :-------: | -----------: |\n| Jabłko | Owoc | 1,20 € |\n| Marchew | Warzywo | 0,80 € |",
+        "html": "<table>\n<thead>\n<tr>\n<th align=\"left\">Do lewej</th>\n<th align=\"center\">Do środka</th>\n<th align=\"right\">Do prawej</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"left\">Jabłko</td>\n<td align=\"center\">Owoc</td>\n<td align=\"right\">1,20 €</td>\n</tr>\n<tr>\n<td align=\"left\">Marchew</td>\n<td align=\"center\">Warzywo</td>\n<td align=\"right\">0,80 €</td>\n</tr>\n</tbody>\n</table>\n"
+      },
+      "rule": {
+        "source": "Tekst przed separatorem.\n\n---\n\nTekst po separatorze.",
+        "html": "<p>Tekst przed separatorem.</p>\n<hr />\n<p>Tekst po separatorze.</p>\n"
+      },
+      "escaping": {
+        "source": "Znaki specjalne poprzedza się ukośnikiem odwrotnym: \\*bez kursywy\\*, \\# bez nagłówka.",
+        "html": "<p>Znaki specjalne poprzedza się ukośnikiem odwrotnym: *bez kursywy*, # bez nagłówka.</p>\n"
+      }
+    }
+  },
+  "imageCarousel": {
+    "title": "Karuzela zdjęć",
+    "when": "Przeglądanie zdjęć w kwadratowym obszarze z poziomym paskiem miniatur.",
+    "one": "Jedno zdjęcie",
+    "five": "Pięć zdjęć o różnych proporcjach",
+    "forty": "Czterdzieści zdjęć",
+    "failed": "Zdjęcie z błędem wczytywania",
+    "alt": "Przykładowe zdjęcie {{position}}"
+  },
+  "buildOuts": {
+    "guide": "Przeczytaj przewodnik po build-outach",
+    "fixture": "Tylko przykład. Zmiany pozostają w tej podglądzie.",
+    "reset": "Zresetuj przykład",
+    "noScript": "Proszę włączyć JavaScript, aby wypróbować sterowanie. Przykłady i kod pozostają czytelne.",
+    "motion": {
+      "title": "Ruch",
+      "when": "Ruch powinien wyjaśniać jedną myśl w treściach publicznych. Nawigacja, formularze i panel administracyjny pozostają nieruchome.",
+      "doc": "Przeczytaj kontrakt ruchu"
+    },
+    "palette": {
+      "title": "Paleta kategorii",
+      "when": "Nazwane kolory rozróżniają kategorie. Każde tło wymaga wygenerowanego koloru tekstu.",
+      "doc": "Przeczytaj o kolorach kategorii",
+      "names": {
+        "blue": "Niebieski",
+        "violet": "Fioletowy",
+        "pink": "Różowy",
+        "orange": "Pomarańczowy",
+        "yellow": "Żółty",
+        "mint": "Miętowy"
+      },
+      "background": "Tło",
+      "text": "Kolor tekstu",
+      "contrast": "Kontrast",
+      "note": "Tylko przykładowa paleta. Starter nie definiuje kolorów kategorii."
+    },
+    "module": {
+      "title": "Moduł projektu",
+      "when": "Proszę dodać funkcje administracyjne projektu zgodne z uprawnieniami, przełącznikami modułów i granicami aktualizacji startera.",
+      "doc": "Przeczytaj o modułach projektu",
+      "settings": "Moduły",
+      "name": "Usługi",
+      "adminPage": "Strona administracyjna",
+      "purpose": "Usługi prowadzone przez agencję, odczytane z pliku projektu.",
+      "facts": {
+        "website": "Nic.",
+        "websiteOn": "Strona Usługi i jej pozycja w nawigacji.",
+        "admin": "Strona Usługi dla każdego konta z prawem odczytu.",
+        "mail": "Bez wiadomości i zadań cyklicznych.",
+        "data": "Brak: lista jest plikiem projektu."
+      }
+    },
+    "consent": {
+      "title": "Informacja o cookies i zgoda na wideo",
+      "when": "Przed ładowaniem zewnętrznych filmów należy poprosić o zgodę. Wcześniej pozostają pomocny komunikat i link.",
+      "doc": "Przeczytaj o zgodzie i mediach zewnętrznych",
+      "video": "Podgląd wideo",
+      "local": "Ten podgląd nie ładuje mediów zewnętrznych.",
+      "permitted": "Wideo dozwolone w tym przykładzie."
+    },
+    "deferred": {
+      "title": "Wczesna interakcja z odroczoną treścią",
+      "when": "Hydratacja przy interakcji pozwala elementom wyrenderowanym na serwerze reagować na pierwsze kliknięcie lub naciśnięcie klawisza.",
+      "doc": "Przeczytaj regułę odroczonych bloków",
+      "overview": "Przegląd",
+      "details": "Szczegóły",
+      "before": "Elementy sterujące są dostępne przed hydratacją.",
+      "after": "Pierwsza akcja otworzyła tę kartę.",
+      "rule": "Elementy renderowane na serwerze używają hydratacji przy interakcji. Bloki klienckie i uruchamiane samoczynnie mają inne reguły."
+    },
+    "language": {
+      "title": "Jeden język publiczny",
+      "when": "Proszę udostępnić jeden język publiczny i własne teksty prawne. Alternatywy językowe i siedem języków panelu pozostają dostępne.",
+      "doc": "Przeczytaj o językach witryny",
+      "public": "Język publiczny: angielski",
+      "legal": "Informacje prawne projektu",
+      "body": "Ten przykład używa własnych tekstów prawnych projektu.",
+      "switcher": "Bez przełącznika języka",
+      "alternates": "Linki alternatywne dla angielskiego i języka domyślnego pozostają",
+      "admin": "Panel dostępny w siedmiu językach",
+      "note": "Podgląd nie zmienia języków przewodnika po stylu.",
+      "legalDoc": "Przeczytaj o tekstach prawnych projektu"
+    },
+    "services": {
+      "filter": {
+        "area": "Obszar",
+        "status": "Stan",
+        "all": "Wszystkie"
+      },
+      "column": {
+        "name": "Usługa",
+        "area": "Obszar",
+        "purpose": "Cel",
+        "status": "Stan",
+        "place": "Miejsce działania",
+        "address": "Adres",
+        "documentation": "Dokumentacja",
+        "nextStep": "Następny krok"
+      },
+      "count": {
+        "one": "{{count}} usługa",
+        "few": "{{count}} usługi",
+        "many": "{{count}} usług",
+        "other": "{{count}} usługi"
+      },
+      "empty": "Żadna usługa nie pasuje do filtrów",
+      "retry": "Spróbuj ponownie",
+      "unavailable": {
+        "title": "Nie udało się wczytać usług",
+        "text": "Proszę spróbować ponownie za chwilę."
+      },
+      "rows": {
+        "website": {
+          "name": "Witryna",
+          "area": "Sieć",
+          "purpose": "Publiczna witryna z panelem administracyjnym.",
+          "status": "Aktywna",
+          "place": "Przykładowy obszar",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "Przyjąć kolejną wersję startera."
+        },
+        "newsletter": {
+          "name": "Newsletter",
+          "area": "Sieć",
+          "purpose": "Miesięczny newsletter agencji.",
+          "status": "Planowana",
+          "place": "Przykładowy obszar",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "Napisać pierwszy numer."
+        },
+        "backups": {
+          "name": "Kopie zapasowe",
+          "area": "Utrzymanie",
+          "purpose": "Nocne kopie bazy danych i mediów.",
+          "status": "Aktywna",
+          "place": "Przykładowe archiwum",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "Sprawdzić przywracanie."
+        }
+      }
+    }
+  }
+}

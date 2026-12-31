@@ -1,0 +1,16 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Eine Administratorin oder ein Administrator hat Ihrem Konto bei {{ branding.siteName }} Zugang
+    zur Administration gegeben.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Administration öffnen'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Melden Sie sich auf Ihren Geräten erneut an. Wenn Sie dies nicht erwartet haben, kontaktieren
+    Sie {{ branding.siteName }} umgehend.
+  {%- endblock -%}
+  {%- endembed %}
+{% endblock %}

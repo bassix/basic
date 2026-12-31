@@ -1,0 +1,48 @@
+{
+  "title": "Controlekamer",
+  "nav": { "start": "Start" },
+  "start": { "heading": "Controlekamer" },
+  "dashboard": {
+    "tokens": {
+      "fresh": "vers",
+      "processed": "verwerkt (met cache)",
+      "explanation": "Vers: ongecachete invoer + uitvoer + cache-schrijven. Verwerkt (met cache): vers + gelezen invoercache."
+    }
+  },
+  "services": {
+    "loading": "De services worden gecontroleerd …",
+    "error": "De service lijst kon niet worden geladen. Werkt de controlekamer-server?",
+    "open": "Openen",
+    "groups": {
+      "stack": "Stack",
+      "repository": "Repository",
+      "models": "Modellen",
+      "controlRoom": "Controlekamer",
+      "project": "Project"
+    },
+    "health": { "up": "Online", "down": "Offline", "unknown": "Niet gecontroleerd" },
+    "labels": {
+      "website": "Website",
+      "admin": "Beheer",
+      "styleGuide": "Stijlgids",
+      "mail": "Mailvanger",
+      "adminer": "Adminer",
+      "phpmyadmin": "phpMyAdmin",
+      "dozzle": "Dozzle",
+      "giteaRepository": "Repository",
+      "giteaIssues": "Problemen",
+      "giteaPulls": "Pull requests",
+      "giteaActions": "Acties",
+      "giteaMilestones": "Mijlpalen",
+      "releaseIssue": "Huidige release",
+      "openWebui": "Open WebUI",
+      "ollama": "Ollama",
+      "mcrApi": "Controlekamer-API",
+      "mcrLegacy": "Controlekamer (klassieke weergaven)",
+      "plan": "Plan",
+      "docs": "Documentatie",
+      "snapshot": "Momentopname",
+      "releaseLadder": "Releaseladder"
+    }
+  }
+}

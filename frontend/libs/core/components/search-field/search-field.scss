@@ -1,0 +1,74 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .box {
+    @apply flex min-h-10 items-center rounded-sm border border-outline pr-1 transition-colors duration-150 ease-standard motion-reduce:transition-none;
+
+    &:hover:not(:has(.control:disabled)) {
+      @apply border-on-surface;
+    }
+
+    &:focus-within {
+      @apply border-primary outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    &:has(.control[aria-invalid='true']) {
+      @apply border-error;
+    }
+
+    &:has(.control:disabled) {
+      @apply cursor-not-allowed opacity-50;
+    }
+  }
+
+  .control {
+    @apply min-h-10 min-w-0 flex-1 appearance-none bg-transparent px-3 text-body-1 text-on-surface outline-none;
+
+    &::placeholder {
+      @apply text-on-surface-variant;
+    }
+
+    &::-webkit-search-cancel-button {
+      @apply appearance-none;
+    }
+  }
+
+  .action {
+    @apply inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-sm text-on-surface-variant;
+
+    &:hover:not(:disabled) {
+      @apply bg-surface-variant;
+    }
+
+    &:disabled {
+      @apply cursor-not-allowed;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .submit {
+    @apply text-primary;
+  }
+
+  .visually-hidden {
+    @apply sr-only;
+  }
+}
+
+:host([tab-tools]) .action {
+  @apply size-11;
+}
+
+// states for the style guide, the same look as the real ones
+:host([data-state='hover']) .box {
+  @apply border-on-surface;
+}
+
+:host([data-state='focus']) .box {
+  @apply border-primary outline-2 outline-offset-2 outline-focus-ring;
+}

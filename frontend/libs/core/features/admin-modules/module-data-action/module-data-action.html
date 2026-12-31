@@ -1,0 +1,96 @@
+@let name = card().name | transloco;
+@if (!data.error() && data.value(); as preview) {
+  @if (preview.total > 0 || mounted()) {
+    <bx-menu-button
+      placement="auto"
+      touch
+      align="end"
+      icon="more_vert"
+      [label]="'admin.modules.erase.more' | transloco: { name }"
+    >
+      <button type="button" role="menuitem" tabindex="-1" (click)="show()">
+        {{ 'admin.modules.erase.action' | transloco }}
+      </button>
+    </bx-menu-button>
+    @if (mounted()) {
+      @let contact = card().enquiries;
+      @let count = contact ? (preview.counts['enquiries'] ?? 0) : preview.total;
+      <bx-dialog
+        [open]="confirmation.open()"
+        (openChange)="$event || close()"
+        (closed)="closed()"
+        [closeGuard]="canClose"
+        [heading]="'admin.modules.erase.title' | transloco: { name }"
+        initialFocus="input"
+      >
+        <div class="content">
+          <p>
+            {{ 'admin.modules.erase.lead' | transloco }}
+            <strong>{{
+              plural(contact ? 'enquiries' : 'records', count) | transloco: { count }
+            }}</strong>
+            @if (contact) {
+              @let attachments = preview.counts['attachments'] ?? 0;
+              {{ 'admin.modules.erase.with' | transloco }}
+              <strong>{{
+                plural('attachments', attachments) | transloco: { count: attachments }
+              }}</strong>
+              {{ 'admin.modules.erase.notes' | transloco }}
+            }
+            {{ 'admin.modules.erase.permanent' | transloco }}
+          </p>
+          @if (preview.active) {
+            <bx-alert tone="warning" [heading]="'admin.modules.erase.on' | transloco: { name }">
+              {{
+                (contact ? 'admin.modules.erase.inbox' : 'admin.modules.erase.online') | transloco
+              }}
+            </bx-alert>
+          }
+          <bx-form-field [label]="'admin.modules.erase.type' | transloco: { name }">
+            <bx-input autocomplete="off" [(value)]="typed" />
+          </bx-form-field>
+          @if (card().deletionRequiresPassword !== false) {
+            <bx-password-confirmation-dialog
+              [embedded]="true"
+              [label]="'admin.modules.erase.password' | transloco"
+            />
+            <p>
+              {{
+                (contact ? 'admin.modules.erase.personal' : 'admin.modules.erase.reason')
+                  | transloco
+              }}
+            </p>
+          }
+          @if (wait()) {
+            <bx-rate-limit-notice [retryAfter]="wait()" />
+          }
+          @if (conflict()) {
+            <bx-alert tone="error">{{ 'admin.modules.erase.conflict' | transloco }}</bx-alert>
+          }
+          @if (refusal()) {
+            <bx-alert tone="error">{{
+              'admin.modules.dialog.' + refusal() | transloco: { name }
+            }}</bx-alert>
+          }
+        </div>
+        <bx-button
+          dialog-actions
+          variant="secondary"
+          [disabled]="confirmation.busy()"
+          (click)="close()"
+        >
+          {{ 'admin.modules.cancel' | transloco }}
+        </bx-button>
+        <bx-button
+          dialog-actions
+          variant="danger"
+          [disabled]="typed() !== name || !!refusal() || data.isLoading() || !preview.total"
+          [loading]="confirmation.busy()"
+          (click)="erase()"
+        >
+          {{ plural(contact ? 'deleteEnquiries' : 'deleteRecords', count) | transloco: { count } }}
+        </bx-button>
+      </bx-dialog>
+    }
+  }
+}

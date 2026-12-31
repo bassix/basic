@@ -1,0 +1,10 @@
+@reference "#basic.css";
+
+// the grid and its columns come from the generated `frame-*` utilities (tools/tokens/emit-utilities.mjs)
+bx-page-frame {
+  @apply frame-grid;
+
+  > * {
+    @apply frame-content;
+  }
+}

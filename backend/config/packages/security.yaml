@@ -1,0 +1,80 @@
+# Staff sign-in (R-32-10, R-95-30) and customer sign-in (plan 31, section 5): one stateful firewall per area, each with
+# its own provider, cookie and session table; everything else stays stateless.
+security:
+    # A new session id at every login, the old row is destroyed (session fixation, ASVS 7.2).
+    session_fixation_strategy: migrate
+    password_hashers:
+        # Named hasher of the Identity context (R-95-31): Argon2id, used through App\Core\Identity\Application\PasswordHasher.
+        identity:
+            algorithm: argon2id
+    providers:
+        staff:
+            id: App\Core\Identity\Presentation\Security\StaffUserProvider
+        # Customer accounts only (plan 31, R-31-10): rows of customer_account, never app_user.
+        customer:
+            id: App\Core\CustomerAccount\Presentation\Security\CustomerUserProvider
+    firewalls:
+        dev:
+            # Ensure dev tools and static assets are always allowed
+            pattern: ^/(_profiler|_wdt|assets|build)/
+            security: false
+        account_links:
+            # Anonymous link workflows never restore a session, including remembered devices.
+            pattern: ^/api/account/(?:register|confirm(?:/check)?)\z
+            stateless: true
+        # The customer area (plan 31, section 5.1) ahead of staff. Both firewalls match by the shared path classification
+        # (RequestArea), which no path of the staff firewall satisfies. While the module `customer_account` is
+        # unavailable or off, every path of the area answers 404 before a firewall runs (ModuleRequestGate).
+        customer_links:
+            # Exactly the eight anonymous rows of section 6.1: stateless, so they never restore a session (R-31-32).
+            request_matcher: App\Core\CustomerAccount\Presentation\Security\CustomerLinksMatcher
+            stateless: true
+        customer:
+            # Sign-in, sign-out, the session state and every route that needs a customer account. The session lives in
+            # customer_session under the cookie __Host-bx_customer (AreaSessionStorageFactory); the firewall reloads the
+            # account on every request. `/api/customer/session` has no access_control rule: a visitor gets no session.
+            request_matcher: App\Core\CustomerAccount\Presentation\Security\CustomerAreaMatcher
+            provider: customer
+            user_checker: App\Core\CustomerAccount\Presentation\Security\CustomerUserChecker
+            # "Stay signed in" of the customer area (R-31-20): its own cookie, its own handler with the customer
+            # provider and the device store of the entry `account`. The staff cookie is not read here.
+            remember_me:
+                service: app.customer_remember_me
+                name: '__Host-bx_customer_remember%app.cookie_suffix%'
+                secure: true
+                httponly: true
+                samesite: strict
+                path: /
+            custom_authenticators:
+                - App\Core\CustomerAccount\Presentation\Security\CustomerAuthenticator
+            entry_point: App\Core\CustomerAccount\Presentation\Security\CustomerAuthenticator
+            logout:
+                path: /api/customer/logout
+                invalidate_session: true
+        staff:
+            # Login, logout, the own account, the session state and the admin API; the firewall reloads the account from
+            # the database on every request and ends the session when its security version deviates (R-32-30).
+            # `/api/session` has no access_control rule: it stays public, and a visitor gets no session started (R-32-15).
+            pattern: ^/api/(?:login|logout|me|session|admin|account)(?:/|$)
+            provider: staff
+            user_checker: App\Core\Identity\Presentation\Security\StaffUserChecker
+            remember_me:
+                service: App\Core\Identity\Presentation\Security\StaffRememberMe
+                name: '__Host-bx_remember%app.cookie_suffix%'
+                secure: true
+                httponly: true
+                samesite: strict
+                path: /
+            custom_authenticators:
+                - App\Core\Identity\Presentation\Security\LoginAuthenticator
+            entry_point: App\Core\Identity\Presentation\Security\LoginAuthenticator
+            logout:
+                path: api_logout
+                invalidate_session: true
+        main:
+            stateless: true
+    # A session is the first gate; every operation there also declares one action of the catalog, which ActionGuard checks
+    # through ActionVoter (R-95-35a, docs/permissions.md).
+    access_control:
+        - { path: ^/api/me(?:/|$), roles: IS_AUTHENTICATED }
+        - { path: ^/api/admin(?:/|$), roles: IS_AUTHENTICATED }

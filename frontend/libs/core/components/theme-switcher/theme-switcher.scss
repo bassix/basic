@@ -1,0 +1,69 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .legend {
+    @apply sr-only;
+  }
+
+  .options {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .option {
+    @apply relative inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-md border border-outline px-3 py-1 text-label text-on-surface-variant;
+
+    &:hover {
+      @apply bg-surface-variant text-on-surface;
+    }
+
+    &:has(.control:checked) {
+      @apply bg-primary-container text-on-primary-container;
+    }
+
+    &:has(.control:focus-visible) {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  // the radio input is the control but stays invisible; the swatches and the name show its state
+  .control {
+    @apply absolute inset-0 size-full cursor-pointer opacity-0;
+  }
+
+  .swatches {
+    @apply inline-flex;
+  }
+
+  .swatch {
+    @apply size-4 rounded-full border border-outline bg-current;
+
+    & + .swatch {
+      @apply -ml-1;
+    }
+  }
+
+  // compact (header bars): one row of small swatch buttons that never wraps; the names stay for assistive technology
+  .compact {
+    .options {
+      @apply flex-nowrap gap-1;
+    }
+
+    .option {
+      @apply size-7 min-h-0 justify-center gap-0 p-0;
+    }
+
+    .name {
+      @apply sr-only;
+    }
+
+    .swatch {
+      @apply size-2.5;
+
+      & + .swatch {
+        @apply -ml-0.5;
+      }
+    }
+  }
+}

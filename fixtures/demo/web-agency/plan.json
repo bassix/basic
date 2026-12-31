@@ -1,0 +1,264 @@
+{
+ "set": "web-agency",
+ "brief": "Lichtfeld Webagentur is a fictitious small web agency in Dormagen (demo company, not real). The company and people are fictional; use the project's real main office at Meßweg 7, 41542 Dormagen. Use no other real persons, companies, addresses or phone numbers; fictional phone numbers must come from the Bundesnetzagentur drama-number block for Köln (+49 221 4710000 to +49 221 4710999). Contact: hallo@lichtfeld.example, +49 221 4710000. Tone: friendly, competent, concrete, no buzzword salad.",
+ "items": [
+  {
+   "id": "start",
+   "kind": "page",
+   "states": {
+    "de": "published",
+    "en": "published",
+    "fr": "published"
+   },
+   "slugs": {
+    "de": "willkommen",
+    "en": "welcome",
+    "fr": "bienvenue"
+   },
+   "topic": "Home page: who we are, three service highlights (web design, hosting, SEO), one call to action to get in touch."
+  },
+  {
+   "id": "leistungen",
+   "kind": "page",
+   "states": {
+    "de": "published",
+    "en": "published",
+    "fr": "published"
+   },
+   "slugs": {
+    "de": "leistungen",
+    "en": "services",
+    "fr": "prestations"
+   },
+   "topic": "Services overview: web design, hosting, SEO; how a project runs in four steps."
+  },
+  {
+   "id": "webdesign",
+   "kind": "page",
+   "states": {
+    "de": "published",
+    "en": "published",
+    "fr": "published"
+   },
+   "slugs": {
+    "de": "webdesign",
+    "en": "web-design",
+    "fr": "web-design"
+   },
+   "topic": "Web design service: responsive design, accessibility, design systems, typical project duration."
+  },
+  {
+   "id": "hosting",
+   "kind": "page",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "slugs": {
+    "de": "hosting",
+    "en": "hosting"
+   },
+   "topic": "Managed hosting service: EU data centres, backups, monitoring, updates, support hours."
+  },
+  {
+   "id": "seo",
+   "kind": "page",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "slugs": {
+    "de": "seo",
+    "en": "seo"
+   },
+   "topic": "SEO service: technical SEO, content strategy, local SEO, honest about what SEO cannot promise."
+  },
+  {
+   "id": "team",
+   "kind": "page",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "slugs": {
+    "de": "team",
+    "en": "team"
+   },
+   "topic": "Team page: five fictitious team members with first name, role and one personal sentence each."
+  },
+  {
+   "id": "geschichte",
+   "kind": "page",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "slugs": {
+    "de": "geschichte",
+    "en": "history"
+   },
+   "topic": "Company history: founded 2014 in a backyard office, milestones until today."
+  },
+  {
+   "id": "karriere",
+   "kind": "page",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "slugs": {
+    "de": "karriere",
+    "en": "careers"
+   },
+   "topic": "Careers: what working here is like, two open positions (frontend developer, project manager), how to apply by e-mail."
+  },
+  {
+   "id": "einblicke",
+   "kind": "page",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "slugs": {
+    "de": "einblicke",
+    "en": "insights"
+   },
+   "topic": "Insights page: a short intro and a gallery of eight client project scenes from very different trades."
+  },
+  {
+   "id": "sommeraktion",
+   "kind": "page",
+   "states": {
+    "de": "draft"
+   },
+   "slugs": {
+    "de": "sommeraktion"
+   },
+   "topic": "Unpublished draft for a summer website check offer; deliberately not placed in the structure."
+  },
+  {
+   "id": "news-1",
+   "kind": "post",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "topic": "Relaunch for a fictitious regional bakery chain: faster pages, online pre-ordering."
+  },
+  {
+   "id": "blog-1",
+   "kind": "post",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "topic": "Why accessibility matters: the European Accessibility Act explained for small businesses (no legal advice).",
+   "section": "blog"
+  },
+  {
+   "id": "news-3",
+   "kind": "post",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "topic": "Our new office terrace and the team summer party."
+  },
+  {
+   "id": "blog-2",
+   "kind": "post",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "topic": "Core Web Vitals in practice: three quick wins for slow websites.",
+   "section": "blog"
+  },
+  {
+   "id": "news-5",
+   "kind": "post",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "topic": "Case study: a fictitious architecture firm gets a portfolio site with large images."
+  },
+  {
+   "id": "news-6",
+   "kind": "post",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "topic": "We now host exclusively in EU data centres powered by renewable energy."
+  },
+  {
+   "id": "news-7",
+   "kind": "post",
+   "states": {
+    "de": "published"
+   },
+   "topic": "Workshop recap: design systems for small teams."
+  },
+  {
+   "id": "blog-3",
+   "kind": "post",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "topic": "Five questions to ask before starting a website project.",
+   "section": "blog"
+  },
+  {
+   "id": "blog-4",
+   "kind": "post",
+   "section": "blog",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "topic": "Accessibility checklist for small businesses: ten quick checks a non-expert can do on their own website (contrast, keyboard use, alt text, forms, headings)."
+  },
+  {
+   "id": "blog-5",
+   "kind": "post",
+   "section": "blog",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "topic": "Relaunch without losing search rankings: redirects, URL mapping, content audit and a launch-week checklist."
+  },
+  {
+   "id": "blog-6",
+   "kind": "post",
+   "section": "blog",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "topic": "GDPR basics for EU hosting: where data lives, processors, data processing agreements and what a small business should check (no legal advice)."
+  },
+  {
+   "id": "blog-7",
+   "kind": "post",
+   "section": "blog",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "topic": "Five SEO myths that waste a small business budget, and what actually helps."
+  },
+  {
+   "id": "blog-8",
+   "kind": "post",
+   "section": "blog",
+   "states": {
+    "de": "published",
+    "en": "published"
+   },
+   "topic": "Design systems for small teams: tokens, a handful of components and a style guide that saves time instead of adding work."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .error {
+    @apply flex items-start gap-3 rounded-md border border-error bg-surface p-4 text-on-surface;
+  }
+
+  bx-icon {
+    @apply mt-0.5 size-6 shrink-0 text-error;
+  }
+
+  .content {
+    @apply flex min-w-0 flex-col gap-2;
+  }
+
+  .heading {
+    @apply text-title;
+  }
+
+  .detail {
+    @apply text-body-1;
+  }
+
+  .facts {
+    @apply flex flex-col gap-2 text-body-2;
+  }
+
+  .fact {
+    @apply flex flex-col;
+  }
+
+  dt {
+    @apply text-label text-on-surface-variant;
+  }
+
+  dd {
+    @apply min-w-0 break-all;
+  }
+
+  .actions {
+    @apply mt-1 flex flex-wrap items-center gap-2;
+
+    &:empty {
+      @apply hidden;
+    }
+  }
+}

@@ -1,0 +1,80 @@
+<bx-styleguide-section
+  anchor="display-trend"
+  titleKey="styleguide.display.trend.title"
+  whenKey="styleguide.display.trend.when"
+  [code]="code"
+>
+  <div class="part">
+    <div class="head">
+      <h3>{{ 'styleguide.display.trend.month' | transloco }}</h3>
+      <bx-button-group [label]="'styleguide.display.trend.view' | transloco">
+        <bx-button
+          variant="secondary"
+          size="sm"
+          [pressed]="view() === 'chart'"
+          (click)="view.set('chart')"
+        >
+          {{ 'styleguide.display.trend.chart' | transloco }}
+        </bx-button>
+        <bx-button
+          variant="secondary"
+          size="sm"
+          [pressed]="view() === 'table'"
+          (click)="view.set('table')"
+        >
+          {{ 'styleguide.display.trend.table' | transloco }}
+        </bx-button>
+      </bx-button-group>
+    </div>
+    <div class="surface">
+      <bx-trend-chart
+        [label]="'styleguide.display.trend.month' | transloco"
+        [days]="days"
+        [series]="[
+          {
+            key: 'views',
+            label: 'styleguide.display.trend.views' | transloco,
+            values: views,
+            shape: 'area',
+          },
+          {
+            key: 'visitors',
+            label: 'styleguide.display.trend.visitors' | transloco,
+            values: visitors,
+            shape: 'line',
+          },
+        ]"
+        [reference]="{ label: 'styleguide.display.trend.before' | transloco, value: 84 }"
+        [openEnd]="true"
+        [view]="view()"
+      />
+    </div>
+  </div>
+  <div class="part">
+    <h3>{{ 'styleguide.display.trend.first' | transloco }}</h3>
+    <div class="surface">
+      <bx-trend-chart
+        size="tile"
+        [label]="'styleguide.display.trend.first' | transloco"
+        [days]="week.days"
+        [since]="week.since"
+        [series]="[
+          {
+            key: 'views',
+            label: 'styleguide.display.trend.views' | transloco,
+            values: week.views,
+            shape: 'area',
+          },
+          {
+            key: 'visitors',
+            label: 'styleguide.display.trend.visitors' | transloco,
+            values: week.visitors,
+            shape: 'line',
+          },
+        ]"
+        [openEnd]="true"
+      />
+    </div>
+  </div>
+  <bx-styleguide-notes [keys]="notes" />
+</bx-styleguide-section>

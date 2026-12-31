@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Utworzono dla Państwa konto – {{ branding.siteName }}{% endblock %}
+{% block content %}W {{ branding.siteName }} utworzono dla Państwa konto z tym adresem e-mail. Za pomocą konta mogą Państwo logować się w naszej witrynie oraz przeglądać i zmieniać tam swoje dane.
+
+Aby z niego korzystać, proszę wybrać hasło za pomocą poniższego linku. Link działa jeden raz i jest ważny do {{ fields.expiresAt }}.
+
+Przyjmij zaproszenie: {{ fields.link }}
+
+Jeśli nie spodziewali się Państwo tej wiadomości, nie trzeba nic robić. Dopóki za pomocą linku nie zostanie wybrane hasło, nikt nie może korzystać z konta.
+{% endblock %}

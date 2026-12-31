@@ -1,0 +1,413 @@
+{
+  "as_of": "2026-11-05",
+  "source": "Research list (AI-assisted web answer), translated to English; sizes and requirements are vendor or community figures for Q4 quantisations unless noted.",
+  "status": "Unverified reference. Check availability in the Ollama library, the licence and the real memory use before pinning a model in docs/versions.md.",
+  "selected": {
+    "helper_default": "gemma4:12b",
+    "verified": "Ollama registry 2026-11-05: gemma4:12b exists, 11.9B parameters, Q4_K_M, ~8.0 GB download (model 7.4 GB + vision projector + draft model), licence Apache-2.0.",
+    "reason": "Translate, testdata, CI log summary and triage roles must fit next to Docker, Codex and Claude on a developer machine with 64 GB; qwen3-coder-next (51 GB) does not. Gemma 4 12B replaces the first choice gemma2:9b (5.4 GB, Gemma Terms of Use, 8K context) as the newer model with an Apache-2.0 licence.",
+    "decided": "Stakeholder, 2026-11-05"
+  },
+  "models": [
+    {
+      "rank": 1,
+      "name": "Kimi K3",
+      "architecture": "MoE (2.8T total / 104B active)",
+      "download_size": "~280 GB+ (NVFP4)",
+      "required_memory": ">192 GB VRAM",
+      "strengths": "Leader in multi-step reasoning, complex agent workflows and ultra-long context (1M+ tokens)."
+    },
+    {
+      "rank": 2,
+      "name": "DeepSeek-V4.1-Flash",
+      "architecture": "MoE (552B total / 23B active)",
+      "download_size": "~280 GB (NVFP4)",
+      "required_memory": ">160 GB VRAM",
+      "strengths": "Very high inference speed, excellent coding and maths performance, optimised causal encoder-decoder."
+    },
+    {
+      "rank": 3,
+      "name": "GLM-5.3",
+      "architecture": "MoE (753B total)",
+      "download_size": "~380 GB (FP16)",
+      "required_memory": ">160 GB VRAM",
+      "strengths": "Very strong on verified SWE-bench / software-engineering tasks, excellent long-horizon reasoning."
+    },
+    {
+      "rank": 4,
+      "name": "NVIDIA Nemotron 3 Ultra",
+      "architecture": "Hybrid MoE (550B)",
+      "download_size": "~260 GB (Q4)",
+      "required_memory": ">160 GB VRAM",
+      "strengths": "Hybrid architecture (Mamba-2 + Transformer), very high throughput on very long contexts."
+    },
+    {
+      "rank": 5,
+      "name": "Qwen3.8-27B",
+      "architecture": "Dense (27B)",
+      "download_size": "~16 GB (Q4)",
+      "required_memory": "24-32 GB RAM/VRAM",
+      "strengths": "Sweet spot for consumer GPUs (e.g. RTX 4090); leading in RAG, coding and German/multilingual performance."
+    },
+    {
+      "rank": 6,
+      "name": "Gemma 4 31B",
+      "architecture": "Dense (31B)",
+      "download_size": "~18 GB (Q4)",
+      "required_memory": "24-32 GB RAM/VRAM",
+      "strengths": "Google DeepMind's flagship for local workstations; very high argumentative precision; Apache-2.0 licence."
+    },
+    {
+      "rank": 7,
+      "name": "Llama 4 Scout",
+      "architecture": "MoE (109B total / 17B active)",
+      "download_size": "~60 GB (Q4)",
+      "required_memory": "48-64 GB RAM/VRAM",
+      "strengths": "Meta flagship with very low inference cost and high-end language ability."
+    },
+    {
+      "rank": 8,
+      "name": "DeepSeek-R1-Distill-Qwen-32B",
+      "architecture": "Dense (32B)",
+      "download_size": "~19 GB (Q4)",
+      "required_memory": "24-32 GB RAM/VRAM",
+      "strengths": "Reference for logical reasoning and mathematical proofs on a single GPU."
+    },
+    {
+      "rank": 9,
+      "name": "Gemma 4 12B",
+      "architecture": "Dense (12B)",
+      "download_size": "~7.5 GB (Q4)",
+      "required_memory": "12-16 GB RAM/VRAM",
+      "strengths": "Ideal for capable consumer laptops; excellent balance of memory need and multimodal ability."
+    },
+    {
+      "rank": 10,
+      "name": "Phi-4-Mini-4B",
+      "architecture": "Dense (3.8B)",
+      "download_size": "~2.4 GB (Q4)",
+      "required_memory": "4-8 GB RAM/VRAM",
+      "strengths": "Very fast and frugal; well suited to text classification, summaries and on-device agents."
+    },
+    {
+      "rank": 11,
+      "name": "Qwen2.5-Coder-32B-Instruct",
+      "architecture": "Dense (32B)",
+      "download_size": "~19 GB (Q4)",
+      "required_memory": "24-32 GB RAM/VRAM",
+      "strengths": "One of the best open-source models for programming, refactoring and code generation."
+    },
+    {
+      "rank": 12,
+      "name": "Llama 3.3 70B Instruct",
+      "architecture": "Dense (70B)",
+      "download_size": "~40 GB (Q4)",
+      "required_memory": "48-64 GB RAM/VRAM",
+      "strengths": "Stable GPT-4o-level performance for general knowledge, argumentation and instruction following."
+    },
+    {
+      "rank": 13,
+      "name": "Command R+ (v01)",
+      "architecture": "Dense (104B)",
+      "download_size": "~60 GB (Q4)",
+      "required_memory": "64-96 GB RAM/VRAM",
+      "strengths": "Optimised for complex enterprise RAG systems and multilingual tool use."
+    },
+    {
+      "rank": 14,
+      "name": "Mistral Large 2 (123B)",
+      "architecture": "Dense (123B)",
+      "download_size": "~70 GB (Q4)",
+      "required_memory": "80-128 GB RAM/VRAM",
+      "strengths": "Excellent understanding of European languages, efficient function calling and code."
+    },
+    {
+      "rank": 15,
+      "name": "DeepSeek-V3",
+      "architecture": "MoE (671B total / 37B active)",
+      "download_size": "~350 GB (Q4)",
+      "required_memory": ">160 GB VRAM",
+      "strengths": "High sparsity ratio; very cost-efficient in production with top-tier performance."
+    },
+    {
+      "rank": 16,
+      "name": "Mixtral 8x22B Instruct",
+      "architecture": "MoE (141B total / 39B active)",
+      "download_size": "~80 GB (Q4)",
+      "required_memory": "96-128 GB RAM/VRAM",
+      "strengths": "Classic for mathematical operations, fast handling of large data and multilingual context."
+    },
+    {
+      "rank": 17,
+      "name": "Qwen2.5-72B-Instruct",
+      "architecture": "Dense (72B)",
+      "download_size": "~42 GB (Q4)",
+      "required_memory": "48-64 GB RAM/VRAM",
+      "strengths": "Well-balanced general model; excellent at structuring JSON, tables and analysis."
+    },
+    {
+      "rank": 18,
+      "name": "Yi-1.5-34B-Chat",
+      "architecture": "Dense (34B)",
+      "download_size": "~20 GB (Q4)",
+      "required_memory": "24-32 GB RAM/VRAM",
+      "strengths": "Strong prose, summaries and bilingual (English/Chinese) setups."
+    },
+    {
+      "rank": 19,
+      "name": "DeepSeek-R1-Distill-Llama-70B",
+      "architecture": "Dense (70B)",
+      "download_size": "~40 GB (Q4)",
+      "required_memory": "48-64 GB RAM/VRAM",
+      "strengths": "Combines R1 reasoning with the language nuance of the Llama 3.3 architecture."
+    },
+    {
+      "rank": 20,
+      "name": "Llama 3.1 405B",
+      "architecture": "Dense (405B)",
+      "download_size": "~230 GB (Q4)",
+      "required_memory": ">256 GB VRAM",
+      "strengths": "Massive open-weight foundation model; a strong base for synthetic data and distillation."
+    },
+    {
+      "rank": 21,
+      "name": "Gemma 2 27B",
+      "architecture": "Dense (27B)",
+      "download_size": "~16 GB (Q4)",
+      "required_memory": "24 GB RAM/VRAM",
+      "strengths": "High throughput in logic processing, robust against hallucinations."
+    },
+    {
+      "rank": 22,
+      "name": "Phi-4 (14B)",
+      "architecture": "Dense (14B)",
+      "download_size": "~8.5 GB (Q4)",
+      "required_memory": "12-16 GB RAM/VRAM",
+      "strengths": "Strong at mathematical tasks thanks to Microsoft's synthetic training data."
+    },
+    {
+      "rank": 23,
+      "name": "Qwen2.5-Coder-14B",
+      "architecture": "Dense (14B)",
+      "download_size": "~8.5 GB (Q4)",
+      "required_memory": "12-16 GB RAM/VRAM",
+      "strengths": "Local programming workhorse for IDE integrations (tab completion, infilling)."
+    },
+    {
+      "rank": 24,
+      "name": "Llama 3.2 11B Vision Instruct",
+      "architecture": "Dense (11B + vision)",
+      "download_size": "~7 GB (Q4)",
+      "required_memory": "12 GB RAM/VRAM",
+      "strengths": "Processes text and images (OCR, chart analysis) with low VRAM need."
+    },
+    {
+      "rank": 25,
+      "name": "Codestral 22B",
+      "architecture": "Dense (22B)",
+      "download_size": "~13 GB (Q4)",
+      "required_memory": "16-24 GB RAM/VRAM",
+      "strengths": "Mistral AI model specialised in 80+ programming languages with a 32k context window."
+    },
+    {
+      "rank": 26,
+      "name": "StarCoder2-15B",
+      "architecture": "Dense (15B)",
+      "download_size": "~9 GB (Q4)",
+      "required_memory": "12-16 GB RAM/VRAM",
+      "strengths": "Transparently trained on The Stack v2; suited to commercially safe code-completion hosting."
+    },
+    {
+      "rank": 27,
+      "name": "Mistral NeMo 12B",
+      "architecture": "Dense (12B)",
+      "download_size": "~7.5 GB (Q4)",
+      "required_memory": "12 GB RAM/VRAM",
+      "strengths": "Built with NVIDIA; 128k context window and very efficient tokenisation."
+    },
+    {
+      "rank": 28,
+      "name": "Qwen2.5-Math-72B",
+      "architecture": "Dense (72B)",
+      "download_size": "~42 GB (Q4)",
+      "required_memory": "48-64 GB RAM/VRAM",
+      "strengths": "Specialised maths engine for higher mathematics and physics."
+    },
+    {
+      "rank": 29,
+      "name": "DeepSeek-R1-Distill-Qwen-14B",
+      "architecture": "Dense (14B)",
+      "download_size": "~9 GB (Q4)",
+      "required_memory": "12-16 GB RAM/VRAM",
+      "strengths": "Good compromise for chain-of-thought reasoning on mid-range GPUs."
+    },
+    {
+      "rank": 30,
+      "name": "Hermes 3 Llama-3.1-70B",
+      "architecture": "Dense (70B)",
+      "download_size": "~40 GB (Q4)",
+      "required_memory": "48-64 GB RAM/VRAM",
+      "strengths": "Uncensored fine-tune by Nous Research; strong at complex role play and free-form function calling."
+    },
+    {
+      "rank": 31,
+      "name": "InternLM2.5-20B-Chat",
+      "architecture": "Dense (20B)",
+      "download_size": "~12 GB (Q4)",
+      "required_memory": "16 GB RAM/VRAM",
+      "strengths": "Very strong long-context retrieval (1M tokens) and precise data extraction."
+    },
+    {
+      "rank": 32,
+      "name": "GLM-4-9B-Chat",
+      "architecture": "Dense (9B)",
+      "download_size": "~5.5 GB (Q4)",
+      "required_memory": "8-12 GB RAM/VRAM",
+      "strengths": "Good performance on everyday tasks; supports code-execution environments."
+    },
+    {
+      "rank": 33,
+      "name": "Mixtral 8x7B Instruct",
+      "architecture": "MoE (47B total / 13B active)",
+      "download_size": "~26 GB (Q4)",
+      "required_memory": "32 GB RAM/VRAM",
+      "strengths": "The pioneer among open-weight MoEs; fast, reliable and versatile."
+    },
+    {
+      "rank": 34,
+      "name": "Solar Pro 22B",
+      "architecture": "Dense (22B)",
+      "download_size": "~13 GB (Q4)",
+      "required_memory": "16-24 GB RAM/VRAM",
+      "strengths": "Upstage depth-up-scaled model; excellent instruction following."
+    },
+    {
+      "rank": 35,
+      "name": "Qwen2.5-VL-7B-Instruct",
+      "architecture": "Dense (7B + vision)",
+      "download_size": "~4.5 GB (Q4)",
+      "required_memory": "8 GB RAM/VRAM",
+      "strengths": "Strong multimodal model for video and document understanding on consumer hardware."
+    },
+    {
+      "rank": 36,
+      "name": "Llama 3.2 3B Instruct",
+      "architecture": "Dense (3B)",
+      "download_size": "~2.0 GB (Q4)",
+      "required_memory": "4 GB RAM/VRAM",
+      "strengths": "Suited to mobile and embedded systems; very fast responses."
+    },
+    {
+      "rank": 37,
+      "name": "Gemma 2 9B Instruct",
+      "architecture": "Dense (9B)",
+      "download_size": "~5.5 GB (Q4)",
+      "required_memory": "8-12 GB RAM/VRAM",
+      "strengths": "Popular mid-size model with high output quality for general text understanding."
+    },
+    {
+      "rank": 38,
+      "name": "DeepSeek-R1-Distill-Qwen-7B",
+      "architecture": "Dense (7B)",
+      "download_size": "~4.5 GB (Q4)",
+      "required_memory": "8 GB RAM/VRAM",
+      "strengths": "Surprisingly good mathematical reasoning for the 7B class."
+    },
+    {
+      "rank": 39,
+      "name": "Qwen2.5-Coder-7B",
+      "architecture": "Dense (7B)",
+      "download_size": "~4.5 GB (Q4)",
+      "required_memory": "8 GB RAM/VRAM",
+      "strengths": "The standard for lightweight local coding assistants."
+    },
+    {
+      "rank": 40,
+      "name": "Falcon 2 11B",
+      "architecture": "Dense (11B)",
+      "download_size": "~6.5 GB (Q4)",
+      "required_memory": "10-12 GB RAM/VRAM",
+      "strengths": "TII model with multimodal extensions and solid multilingual ability."
+    },
+    {
+      "rank": 41,
+      "name": "Mistral 7B Instruct v0.3",
+      "architecture": "Dense (7B)",
+      "download_size": "~4.3 GB (Q4)",
+      "required_memory": "8 GB RAM/VRAM",
+      "strengths": "Proven 7B model with function calling and extended context handling."
+    },
+    {
+      "rank": 42,
+      "name": "OpenHermes 2.5 (7B)",
+      "architecture": "Dense (7B)",
+      "download_size": "~4.3 GB (Q4)",
+      "required_memory": "8 GB RAM/VRAM",
+      "strengths": "Community classic for creative writing and casual dialogue."
+    },
+    {
+      "rank": 43,
+      "name": "Yi-1.5-9B-Chat",
+      "architecture": "Dense (9B)",
+      "download_size": "~5.5 GB (Q4)",
+      "required_memory": "8-12 GB RAM/VRAM",
+      "strengths": "High throughput, fluent style and excellent summaries."
+    },
+    {
+      "rank": 44,
+      "name": "Granite 3.0 8B Instruct",
+      "architecture": "Dense (8B)",
+      "download_size": "~4.8 GB (Q4)",
+      "required_memory": "8 GB RAM/VRAM",
+      "strengths": "IBM enterprise model; optimised for business tasks, RAG and governance."
+    },
+    {
+      "rank": 45,
+      "name": "EXAONE 3.5 7.8B",
+      "architecture": "Dense (7.8B)",
+      "download_size": "~4.8 GB (Q4)",
+      "required_memory": "8 GB RAM/VRAM",
+      "strengths": "LG AI Research model; strong at analysing scientific and technical texts."
+    },
+    {
+      "rank": 46,
+      "name": "SmolLM2 1.7B",
+      "architecture": "Dense (1.7B)",
+      "download_size": "~1.0 GB (Q4)",
+      "required_memory": "2-4 GB RAM/VRAM",
+      "strengths": "Very light Hugging Face model for in-browser LLMs or mobile edge devices."
+    },
+    {
+      "rank": 47,
+      "name": "Llama 3.2 1B Instruct",
+      "architecture": "Dense (1B)",
+      "download_size": "~0.7 GB (Q4)",
+      "required_memory": "2 GB RAM/VRAM",
+      "strengths": "Tiny footprint for one-word classification, routing and very fast responses."
+    },
+    {
+      "rank": 48,
+      "name": "Qwen2.5-0.5B",
+      "architecture": "Dense (0.5B)",
+      "download_size": "~0.4 GB (Q4)",
+      "required_memory": "1 GB RAM/VRAM",
+      "strengths": "Micro LLM for microcontrollers, IoT devices and simple scripts."
+    },
+    {
+      "rank": 49,
+      "name": "Vicuna 13B v1.5",
+      "architecture": "Dense (13B)",
+      "download_size": "~7.8 GB (Q4)",
+      "required_memory": "12 GB RAM/VRAM",
+      "strengths": "Pioneer chatbot model; often used for comparisons and historical benchmarks."
+    },
+    {
+      "rank": 50,
+      "name": "TinyLlama 1.1B",
+      "architecture": "Dense (1.1B)",
+      "download_size": "~0.6 GB (Q4)",
+      "required_memory": "2 GB RAM/VRAM",
+      "strengths": "Open-source experiment trained on 3 trillion tokens; for research and minimal resources."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text %}Este es un mensaje de prueba de la cuenta de correo configurada.{% endblock -%}
+  {%- endembed %}
+  {% embed 'mail/_partials/note.html.twig' -%}
+  {%- block text %}{{ branding.siteName }}{% endblock -%}
+  {%- endembed %}
+{% endblock %}

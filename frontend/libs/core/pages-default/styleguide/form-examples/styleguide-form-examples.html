@@ -1,0 +1,165 @@
+@for (form of forms; track form.id) {
+  @let state = states()[form.id] ?? 'empty';
+  <bx-styleguide-section
+    [anchor]="'forms-' + form.id"
+    [titleKey]="form.texts + '.title'"
+    [whenKey]="form.texts + '.when'"
+    [code]="form.code"
+  >
+    <bx-button-group
+      [attr.data-testid]="'example-' + form.id + '-state'"
+      [label]="'styleguide.forms.examples.state' | transloco"
+    >
+      @for (option of stateList; track option) {
+        <bx-button
+          variant="secondary"
+          size="sm"
+          [attr.data-state]="option"
+          [icon]="state === option ? 'check_circle' : undefined"
+          [pressed]="state === option"
+          (click)="choose(form.id, option)"
+          >{{ 'styleguide.forms.examples.states.' + option | transloco }}</bx-button
+        >
+      }
+    </bx-button-group>
+    <div class="frame" [class.wide]="form.wide" [attr.data-testid]="'example-' + form.id">
+      <!-- one form per state: a change of state starts from the made-up values, not from what was typed before -->
+      @switch (state) {
+        @case ('empty') {
+          <ng-container *ngTemplateOutlet="example" />
+        }
+        @case ('filled') {
+          <ng-container *ngTemplateOutlet="example" />
+        }
+        @case ('invalid') {
+          <ng-container *ngTemplateOutlet="example" />
+        }
+        @case ('submitting') {
+          <ng-container *ngTemplateOutlet="example" />
+        }
+        @case ('error') {
+          <ng-container *ngTemplateOutlet="example" />
+        }
+      }
+      <ng-template #example>
+        <form
+          method="post"
+          action="#"
+          class="form"
+          [attr.aria-describedby]="form.id === 'contact' ? 'example-contact-privacy' : null"
+          novalidate
+          [attr.aria-busy]="state === 'submitting' ? 'true' : null"
+          (submit)="$event.preventDefault()"
+        >
+          @for (field of form.fields ?? []; track field.label) {
+            <ng-container *ngTemplateOutlet="control; context: { $implicit: field }" />
+          }
+          @for (section of form.sections ?? []; track section.id) {
+            @let id = 'example-' + form.id + '-' + section.id;
+            <section class="section" [attr.aria-labelledby]="id">
+              <h3 class="heading" [id]="id">{{ section.heading | transloco }}</h3>
+              @if (section.note; as note) {
+                <p class="note">{{ note | transloco }}</p>
+              }
+              @for (group of section.groups; track $index) {
+                @if (group.legend; as legend) {
+                  <fieldset class="group" [class.list]="group.list">
+                    <legend class="legend">{{ legend | transloco }}</legend>
+                    @if (group.sameAs; as sameAs) {
+                      <bx-checkbox [checked]="true">{{ sameAs | transloco }}</bx-checkbox>
+                    }
+                    <ng-container
+                      *ngTemplateOutlet="columns; context: { $implicit: group.fields }"
+                    />
+                  </fieldset>
+                } @else {
+                  <ng-container *ngTemplateOutlet="columns; context: { $implicit: group.fields }" />
+                }
+              }
+            </section>
+          }
+          @if (form.id === 'contact') {
+            <p class="privacy-notice" id="example-contact-privacy">
+              {{ 'contact.form.privacyNotice' | transloco }}
+              <a class="link" [routerLink]="['/', locale(), slugs.privacy[locale()]]">{{
+                'contact.form.privacy' | transloco
+              }}</a>
+            </p>
+          }
+          @if (state === 'invalid' && form.marked) {
+            <bx-alert tone="error" [heading]="form.marked | transloco" />
+          }
+          @if (state === 'error') {
+            <bx-alert tone="error" [heading]="form.refused.title | transloco">{{
+              form.refused.text ? (form.refused.text | transloco) : ''
+            }}</bx-alert>
+          }
+          <bx-button
+            class="submit"
+            [icon]="form.icon"
+            [loading]="state === 'submitting'"
+            [disabled]="state === 'submitting' && (form.disabledWhileSending ?? false)"
+            >{{ form.submit | transloco }}</bx-button
+          >
+        </form>
+        @if (form.link; as link) {
+          <a class="link after" [href]="anchors.href('forms-' + form.id)">{{ link | transloco }}</a>
+        }
+      </ng-template>
+      <ng-template #columns let-fields>
+        <div class="columns">
+          @for (field of fields; track field.label) {
+            <ng-container *ngTemplateOutlet="control; context: { $implicit: field }" />
+          }
+        </div>
+      </ng-template>
+      <ng-template #control let-item>
+        @let field = item; @let shows = shown(field, state);
+        @let typed = field.control !== 'select' && field.control !== 'checkbox';
+        @let value = typed && shows.value ? (shows.value | transloco) : '';
+        @let error = shows.error ? (shows.error | transloco) : undefined;
+        <bx-form-field
+          [class.span]="field.wide"
+          [label]="field.control === 'checkbox' ? '' : (field.label | transloco: { number: 1 })"
+          [required]="field.control !== 'checkbox' && (field.required ?? false)"
+          [error]="error"
+          [hint]="field.hint ? (field.hint | transloco) : undefined"
+        >
+          @switch (field.control) {
+            @case ('checkbox') {
+              <bx-checkbox [name]="field.name" [required]="true" [checked]="shows.value !== null"
+                >{{ field.label | transloco }}
+                @if (field.link; as link) {
+                  <a class="link" [routerLink]="['/', locale(), slugs.privacy[locale()]]">{{
+                    link | transloco
+                  }}</a>
+                }
+              </bx-checkbox>
+            }
+            @case ('select') {
+              <bx-select
+                [name]="field.name"
+                [options]="optionsOf(field)"
+                [placeholder]="'styleguide.forms.examples.operator.choose' | transloco"
+                [value]="shows.value ?? ''"
+              />
+            }
+            @case ('textarea') {
+              <bx-textarea [name]="field.name" [rows]="field.rows ?? 6" [value]="value" />
+            }
+            @default {
+              <bx-input
+                [name]="field.name"
+                [type]="field.type ?? 'text'"
+                [autocomplete]="field.autocomplete"
+                [disabled]="field.disabled ?? false"
+                [value]="value"
+              />
+            }
+          }
+        </bx-form-field>
+      </ng-template>
+    </div>
+    <bx-styleguide-notes [keys]="notesOf(form)" />
+  </bx-styleguide-section>
+}

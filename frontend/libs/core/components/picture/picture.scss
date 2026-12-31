@@ -1,0 +1,34 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  img {
+    @apply block h-auto w-full max-w-full;
+  }
+}
+
+// fills its parent and crops to the box; the focal point is the centre
+:host(.cover) {
+  @apply h-full w-full;
+
+  picture {
+    @apply block h-full w-full;
+  }
+
+  img {
+    @apply h-full object-cover;
+  }
+}
+
+:host(.contain) {
+  @apply h-full w-full;
+
+  picture {
+    @apply block h-full w-full;
+  }
+
+  img {
+    @apply h-full object-contain;
+  }
+}

@@ -1,0 +1,177 @@
+<ng-template bxAdminPageActions>
+  <a class="back" routerLink="/content/blocks" [queryParams]="listParams">{{
+    'admin.content.detail.back' | transloco
+  }}</a>
+</ng-template>
+@if (loading()) {
+  <bx-skeleton [lines]="10" />
+} @else if (failed()) {
+  <bx-error-state [problem]="{ title: 'admin.pages.area.failed' | transloco }"
+    ><bx-button actions variant="secondary" (click)="load()">{{
+      'admin.legal.retry' | transloco
+    }}</bx-button></bx-error-state
+  >
+} @else {
+  @if (content()?.trashed) {
+    <bx-alert tone="info">{{ 'admin.content.detail.trashed' | transloco }}</bx-alert>
+  }
+  @if (notice()) {
+    <div data-content-error tabindex="-1">
+      <bx-alert tone="error">{{ notice() | transloco }}</bx-alert>
+    </div>
+  }
+  @if (conflict()) {
+    <div data-content-conflict tabindex="-1">
+      <bx-error-state
+        [problem]="{
+          title: 'admin.content.section.conflict.title' | transloco: { name: name() },
+          detail: 'admin.content.section.conflict.text' | transloco,
+        }"
+      >
+        <bx-button actions variant="secondary" [disabled]="working()" (click)="load()">{{
+          'admin.content.section.conflict.reload' | transloco
+        }}</bx-button>
+      </bx-error-state>
+    </div>
+  }
+  <div class="workspace">
+    <div class="main-column">
+      <bx-tabs
+        [label]="'admin.blog.languages' | transloco"
+        [selected]="selected()"
+        (selectedChange)="selected.set($event)"
+      >
+        @for (language of locales(); track language) {
+          <bx-tab [label]="names[language]">
+            @if (language === locale()) {
+              <div class="section translation" [attr.lang]="language">
+                <div class="badges">
+                  <bx-badge [tone]="content()?.trashed ? 'neutral' : state().tone" wrap>{{
+                    (content()?.trashed
+                      ? 'admin.blog.trash.label'
+                      : 'admin.languageStrip.state.' + state().state
+                    ) | transloco
+                  }}</bx-badge>
+                  @if (!content()?.trashed && unpublished()) {
+                    <bx-badge tone="warning" wrap>{{
+                      'admin.languageStrip.unpublishedChanges' | transloco
+                    }}</bx-badge>
+                  }
+                  <bx-chip
+                    wrap
+                    size="sm"
+                    [label]="
+                      'admin.content.usedOnPages.' +
+                        ((content()?.usedOnCount ?? 0) === 1 ? 'one' : 'other')
+                        | transloco: { count: content()?.usedOnCount ?? 0 }
+                    "
+                  />
+                </div>
+                @if (!content()?.trashed && session.can('content.write')) {
+                  <bx-content-preview
+                    [locale]="language"
+                    [contents]="previewContents()"
+                    [disabled]="!writable() || working()"
+                    [permitted]="session.can('content.write')"
+                    (loadingChange)="busy.set($event)"
+                    (failed)="notice.set('admin.blog.bodyEditor.previewError')"
+                  />
+                }
+                <bx-content-body
+                  [headingLevel]="2"
+                  [name]="name()"
+                  (nameChange)="name.set($event)"
+                  [blocks]="blocks()"
+                  (blocksChange)="blocks.set($event)"
+                  [types]="types()"
+                  [locale]="language"
+                  [disabled]="!writable() || working()"
+                  [permissions]="permissions()"
+                  [userId]="session.me()?.id ?? ''"
+                  [error]="nameError()"
+                  [blockErrors]="errors()"
+                />
+              </div>
+            }
+          </bx-tab>
+        }
+      </bx-tabs>
+    </div>
+    <aside class="section inspector" [attr.aria-label]="'admin.content.detail.shownOn' | transloco">
+      <h2 class="heading">{{ 'admin.content.detail.shownOn' | transloco }}</h2>
+      @if ((content()?.usedOnCount ?? 0) > 0) {
+        @if (session.can('page.read')) {
+          <ul class="usage-list">
+            @for (page of content()?.usedOn ?? []; track page.pageId) {
+              <li>
+                <a class="link" [routerLink]="['/content/pages', page.pageId]">{{ page.title }}</a
+                ><span class="address">{{ page.path }}</span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p>
+            {{
+              'admin.content.usedOnPages.' + ((content()?.usedOnCount ?? 0) === 1 ? 'one' : 'other')
+                | transloco: { count: content()?.usedOnCount ?? 0 }
+            }}
+          </p>
+        }
+        <p class="note">
+          {{
+            (content()?.trashed
+              ? 'admin.content.detail.trashedHint'
+              : 'admin.content.detail.sharedHint'
+            ) | transloco
+          }}
+        </p>
+      } @else if (!content()?.trashed) {
+        <p class="note">{{ 'admin.content.list.unusedHint' | transloco }}</p>
+      } @else {
+        <p class="note">{{ 'admin.content.detail.noPages' | transloco }}</p>
+      }
+    </aside>
+  </div>
+  <bx-admin-save-recovery [failure]="saveFailure" />
+  <div class="save-bar" bxEditorClearance bxToastClearance>
+    <p class="save-status" role="status" tabindex="-1">
+      {{ 'admin.page.editor.editing' | transloco: { language: names[locale()] } }} ·
+      {{ (dirty() ? 'admin.page.editor.unsaved' : 'admin.page.editor.noChanges') | transloco }}
+    </p>
+    <div class="actions">
+      @if (!content()?.trashed) {
+        @if (content() && session.can('content.delete')) {
+          <bx-button variant="danger" [disabled]="working()" (click)="prepare('trash')">{{
+            'admin.blog.trash.move' | transloco
+          }}</bx-button>
+        }
+        @if (writable()) {
+          <bx-button [loading]="busy()" [disabled]="!dirty() || working()" (click)="save()">{{
+            'admin.blog.save' | transloco
+          }}</bx-button>
+        }
+      } @else if (session.can('content.delete')) {
+        <bx-button variant="secondary" [disabled]="working()" (click)="prepare('restore')">{{
+          'admin.blog.trash.restore' | transloco
+        }}</bx-button>
+        <bx-button variant="danger" [disabled]="working()" (click)="prepare('delete')">{{
+          'admin.blog.trash.purge' | transloco
+        }}</bx-button>
+      }
+    </div>
+  </div>
+}
+<bx-page-lifecycle kind="content" (changed)="changed($event)" />
+<bx-dialog
+  [open]="leaving()"
+  [heading]="'admin.settings.leave.title' | transloco"
+  (openChange)="$event || resolveLeave(false)"
+>
+  <p>{{ 'admin.settings.leave.text' | transloco }}</p>
+  <bx-button dialog-actions variant="secondary" (click)="resolveLeave(false)">{{
+    'admin.settings.leave.stay' | transloco
+  }}</bx-button>
+  <bx-button dialog-actions variant="danger" (click)="resolveLeave(true)">{{
+    'admin.settings.leave.discard' | transloco
+  }}</bx-button>
+</bx-dialog>

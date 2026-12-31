@@ -1,0 +1,23 @@
+@reference "#basic.css";
+
+:host {
+  @apply block rounded-md py-4;
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
+
+  .fallback {
+    @apply mb-3 text-title text-heading;
+  }
+
+  &.inactive {
+    @apply hidden;
+  }
+}
+
+@media (scripting: none) {
+  :host.inactive {
+    @apply block;
+  }
+}

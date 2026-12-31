@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Newsletter\Domain\Subscriber" table="newsletter_subscriber">
+        <indexes>
+            <index name="idx_newsletter_subscriber_confirm" columns="confirm_hash"/>
+            <index name="idx_newsletter_subscriber_pending" columns="status,confirm_mailed_at"/>
+        </indexes>
+        <unique-constraints>
+            <unique-constraint name="uniq_newsletter_subscriber_email" columns="email"/>
+        </unique-constraints>
+        <id name="id" type="string" column="id" length="36"/>
+        <field name="email" type="string" column="email" length="254"/>
+        <field name="name" type="string" column="name" length="120" nullable="true"/>
+        <field name="locale" type="string" column="locale" length="5"/>
+        <field name="textVersion" type="string" column="text_version" length="64"/>
+        <field name="status" type="string" column="status" length="12" enum-type="App\Core\Newsletter\Domain\SubscriberStatus"/>
+        <field name="restorationStatus" type="string" column="restoration_status" length="12" nullable="true" enum-type="App\Core\Newsletter\Domain\SubscriberStatus"/>
+        <field name="restoredAt" type="datetime_immutable" column="restored_at" nullable="true"/>
+        <field name="confirmHash" type="string" column="confirm_hash" length="64" nullable="true"/>
+        <field name="confirmExpiresAt" type="datetime_immutable" column="confirm_expires_at" nullable="true"/>
+        <field name="confirmMailedAt" type="datetime_immutable" column="confirm_mailed_at" nullable="true"/>
+        <field name="confirmedAt" type="datetime_immutable" column="confirmed_at" nullable="true"/>
+        <field name="unsubscribedAt" type="datetime_immutable" column="unsubscribed_at" nullable="true"/>
+        <field name="mailsSent" type="integer" column="mails_sent"/>
+        <field name="createdAt" type="datetime_immutable" column="created_at"/>
+    </entity>
+</doctrine-mapping>

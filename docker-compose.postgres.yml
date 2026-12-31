@@ -1,0 +1,104 @@
+# Production-ready defaults of the postgres service; development extras live in docker-compose.postgres.dev.yml.
+services:
+  postgres:
+    image: postgres:${PG_IMAGE_TAG:?required}@sha256:b60e90042aa6b8dbecd58e224b3e36114dbf8ad754465264c2476ad58a86e45c
+    container_name: ${APP_NAME:?required}_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PG_NAME:?required}
+      POSTGRES_USER: ${PG_USER:?required}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+      - /run/postgresql:size=1m,uid=999,gid=999,mode=3777
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - internal
+      - media-internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  # Same backup loop as the MariaDB sidecar, using PostgreSQL client tools.
+  postgres-backup:
+    image: postgres:${PG_IMAGE_TAG:?required}@sha256:b60e90042aa6b8dbecd58e224b3e36114dbf8ad754465264c2476ad58a86e45c
+    container_name: ${APP_NAME:?required}_postgres_backup
+    profiles:
+      - backup
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    user: "999:999"
+    environment:
+      PGPASSWORD: ${PG_PASSWORD:?required}
+      PGUSER: ${PG_USER:?required}
+      BACKUP_INTERVAL: "86400"
+      BACKUP_KEEP: "7"
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -eu -o pipefail
+        trap 'exit 0' TERM INT
+        while :; do
+          name="basic-pg-$$(date -u +%Y%m%dT%H%M%SZ).sql.gz"
+          if pg_dumpall --host=postgres --username="$$PGUSER" | gzip > "/var/lib/postgresql/data/.$$name.part"; then
+            mv "/var/lib/postgresql/data/.$$name.part" "/var/lib/postgresql/data/$$name"
+            echo "postgres-backup: wrote $$name"
+          else
+            rm -f "/var/lib/postgresql/data/.$$name.part"
+            echo "postgres-backup: dump failed" >&2
+          fi
+          find /var/lib/postgresql/data -maxdepth 1 -name 'basic-pg-*.sql.gz' | sort -r | tail -n +$$((BACKUP_KEEP + 1)) | xargs -r rm -f
+          sleep "$$BACKUP_INTERVAL" & wait $$!
+        done
+    volumes:
+      - backups:/var/lib/postgresql/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "find /var/lib/postgresql/data -maxdepth 1 -name 'basic-pg-*.sql.gz' -mmin -1500 | grep -q ."]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 5m
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

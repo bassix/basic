@@ -1,0 +1,37 @@
+<bx-dialog
+  [open]="open()"
+  [locked]="busy()"
+  (openChange)="open.set($event)"
+  (closed)="reset()"
+  [heading]="'admin.people.contactPerson.removeTitle' | transloco: { name: name(shown()) }"
+  initialFocus="[data-safe] button"
+>
+  @if (!turned()) {
+    <p>
+      {{
+        (accounts() ? 'admin.people.contactPerson.removeText' : 'admin.people.database.remove')
+          | transloco: { name: name(shown()) }
+      }}
+    </p>
+  }
+  @if (open() && person().mainPerson) {
+    <bx-person-mentions [customer]="person()" purpose="remove" />
+  }
+  @if (error(); as error) {
+    <bx-alert tone="error">{{ error | transloco }}</bx-alert>
+  }
+  <ng-container dialog-actions>
+    <bx-button data-safe variant="secondary" [disabled]="busy()" (click)="open.set(false)">{{
+      'admin.users.cancel' | transloco
+    }}</bx-button>
+    @if (outdated() || turned()) {
+      <bx-button [disabled]="busy()" (click)="reload()">{{
+        'account.area.details.reload' | transloco
+      }}</bx-button>
+    } @else {
+      <bx-button variant="danger" [loading]="busy()" [disabled]="!ready()" (click)="run()">{{
+        'admin.people.contactPerson.remove' | transloco
+      }}</bx-button>
+    }
+  </ng-container>
+</bx-dialog>

@@ -1,0 +1,4 @@
+---
+{"title":"Une question utile à la fin du brouillon","slug":"une-question-utile-a-la-fin-du-brouillon","excerpt":"Notre équipe fictive termine la relecture par une question : que pourra faire ou comprendre le lecteur après cet article qu’il ne pouvait pas faire auparavant ?"}
+---
+Notre équipe fictive termine la relecture par une question : que pourra faire ou comprendre le lecteur après cet article qu’il ne pouvait pas faire auparavant ? Une réponse concrète améliore souvent le dernier paragraphe. Si elle reste vague, il faut peut-être réduire le sujet plutôt qu’ajouter des mots. Nous gardons cette question près de la liste de publication, car elle convient aux annonces comme aux guides. Elle offre aussi un bon point d’arrêt : un texte complet peut paraître sans accueillir toutes les idées voisines.

@@ -1,0 +1,18 @@
+# GET /api/admin/schedule: whether the scheduled jobs run, and when each of them last did (modules.read). `running` is false while the service
+# for them stands still; then every job keeps its last known run. Sign in first.
+
+### [smoke] Read the state of the scheduled jobs
+GET {{base}}/api/admin/schedule
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read the state of the scheduled jobs", () => {
+        try {
+            client.assert(response.status === 200 && typeof response.body.running === "boolean" && "lastRun" in response.body && response.body.jobs.length > 0 && response.body.jobs.every(job => ["ok", "waiting", "late", "never", "failed"].includes(job.state)), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read the state of the scheduled jobs");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the state of the scheduled jobs");
+            throw error;
+        }
+    });
+%}

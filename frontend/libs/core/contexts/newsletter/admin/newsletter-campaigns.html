@@ -1,0 +1,70 @@
+<ng-template
+  bxAdminPageActions
+  [bxAdminPageMeta]="'admin.campaign.list.count' | transloco: { count: count() }"
+>
+  @if (session.can('newsletter.campaigns.write')) {
+    <bx-button class="new-campaign" (click)="create()">{{
+      'admin.campaign.list.new' | transloco
+    }}</bx-button>
+  }
+</ng-template>
+
+@if (campaigns.isLoading()) {
+  <bx-skeleton [lines]="5" />
+} @else if (campaigns.error()) {
+  <bx-error-state [problem]="{ title: text('loadFailed') }" [level]="2">
+    <bx-button actions variant="secondary" (click)="campaigns.reload()">{{
+      'admin.campaign.list.retry' | transloco
+    }}</bx-button>
+  </bx-error-state>
+} @else if (campaigns.hasValue()) {
+  @if (campaigns.value(); as result) {
+    @if (!result.items.length) {
+      <bx-empty-state [heading]="'admin.campaign.list.empty' | transloco" [level]="2">{{
+        'admin.campaign.list.emptyHelp' | transloco
+      }}</bx-empty-state>
+    } @else {
+      <ng-template #nameCell let-row
+        ><span class="cell-copy">{{ row['name'] }}</span></ng-template
+      >
+      <ng-template #dateCell let-row
+        ><span class="date-phase">{{ row['datePhase'] }}</span
+        >{{ ' ' }}
+        <time class="date-value" [attr.datetime]="row['date']">{{
+          row['dateText']
+        }}</time></ng-template
+      >
+      <ng-template #recipientsCell let-row>
+        @if (row['progressing']) {
+          <bx-progress
+            [label]="row['recipients']"
+            [value]="row['accepted']"
+            [max]="row['selected']"
+          />
+        } @else {
+          {{ row['recipients'] }}
+        }
+      </ng-template>
+      <bx-table
+        [cards]="true"
+        [wrap]="true"
+        [caption]="'admin.campaign.list.caption' | transloco"
+        [columns]="columns()"
+        [rows]="rows()"
+        link="href"
+        [linkQueryParams]="context()"
+        [cellTemplates]="{ name: nameCell, date: dateCell, recipients: recipientsCell }"
+      />
+    }
+  }
+}
+<bx-pagination
+  [label]="'admin.campaign.list.caption' | transloco"
+  [page]="paging().state.page"
+  [pages]="campaigns.hasValue() ? campaigns.value().pages : 1"
+  [size]="paging().state.size"
+  [sizeChoices]="profile.options"
+  [total]="pageState() === 'success' && campaigns.hasValue() ? campaigns.value().total : null"
+  [state]="pageState()"
+  (paginationChange)="resize($event.size)"
+/>

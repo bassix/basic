@@ -1,0 +1,280 @@
+# Account life cycle, second half: a live account cannot be deleted directly; it goes to the trash, can be restored and is deleted for good only from the trash (#1852,
+# #592). Works on the invited account of users-invitations.http after users-deactivate.http; the passwordless account of users-revoke-invitation.http stays.
+# Trashing ends sessions and links; restoring brings back the state the account had before; deleting oneself is refused (409 own_account).
+# Needs a signed-in session: run auth/login.http first, the HTTP client keeps the cookie.
+
+### [negative] Delete a live account directly
+DELETE {{base}}/api/admin/users/{{invited_id}}
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[negative] a live account is not deleted directly: exactly 409 state_conflict", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank" && response.body.code === "state_conflict", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [negative] a live account is not deleted directly: exactly 409 state_conflict");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] a live account is not deleted directly: exactly 409 state_conflict");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read the account after the refused deletion
+GET {{base}}/api/admin/users
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("invited_id"));
+    client.test("[write] GET proves the refused deletion changed nothing", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined && member.status === "active", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] GET proves the refused deletion changed nothing");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the refused deletion changed nothing");
+            throw error;
+        }
+    });
+%}
+
+### [write] Move the owned account to trash
+POST {{base}}/api/admin/users/{{invited_id}}/trash
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] Move the owned account to trash", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "trash" && response.body.restorationStatus === "active", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] Move the owned account to trash");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Move the owned account to trash");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted first move to trash
+GET {{base}}/api/admin/users?includeTrash=1
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("invited_id"));
+    client.test("[write] GET proves first move to trash", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined && member.status === "trash", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] GET proves first move to trash");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves first move to trash");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read the list without the trash
+GET {{base}}/api/admin/users
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("invited_id"));
+    client.test("[write] GET proves the default list leaves out the trash", () => {
+        try {
+            client.assert(response.status === 200 && member === undefined, String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] GET proves the default list leaves out the trash");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the default list leaves out the trash");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Deactivate a trashed account
+POST {{base}}/api/admin/users/{{invited_id}}/deactivate
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] a trashed account cannot be deactivated: exactly 409 state_conflict", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank" && response.body.code === "state_conflict", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [negative] a trashed account cannot be deactivated: exactly 409 state_conflict");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] a trashed account cannot be deactivated: exactly 409 state_conflict");
+            throw error;
+        }
+    });
+%}
+
+### [write] Restore the owned account
+POST {{base}}/api/admin/users/{{invited_id}}/restore
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] Restore the owned account", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "active" && response.body.restorationStatus === null, String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] Restore the owned account");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Restore the owned account");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted restored state
+GET {{base}}/api/admin/users?includeTrash=1
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("invited_id"));
+    client.test("[write] GET proves restored active state", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined && member.status === "active", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] GET proves restored active state");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves restored active state");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Restore an account that is not in the trash
+POST {{base}}/api/admin/users/{{invited_id}}/restore
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] restoring a live account is exactly 409 state_conflict", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank" && response.body.code === "state_conflict", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [negative] restoring a live account is exactly 409 state_conflict");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] restoring a live account is exactly 409 state_conflict");
+            throw error;
+        }
+    });
+%}
+
+### [write] Move the restored account to trash before purge
+POST {{base}}/api/admin/users/{{invited_id}}/trash
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] Move the restored account to trash before purge", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === "trash", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] Move the restored account to trash before purge");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Move the restored account to trash before purge");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted second move to trash
+GET {{base}}/api/admin/users?includeTrash=1
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("invited_id"));
+    client.test("[write] GET proves second move to trash", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined && member.status === "trash", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] GET proves second move to trash");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves second move to trash");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Move your own account to trash
+POST {{base}}/api/admin/users/{{own_id}}/trash
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] trashing the own account is exactly 409 own_account", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank" && response.body.code === "own_account", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [negative] trashing the own account is exactly 409 own_account");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] trashing the own account is exactly 409 own_account");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Delete your own account
+DELETE {{base}}/api/admin/users/{{own_id}}
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[negative] deleting the own account is exactly 409 own_account", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank" && response.body.code === "own_account", String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [negative] deleting the own account is exactly 409 own_account");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] deleting the own account is exactly 409 own_account");
+            throw error;
+        }
+    });
+%}
+
+### [write] Delete from the trash
+DELETE {{base}}/api/admin/users/{{invited_id}}
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[write] the trashed account is deleted for good", () => {
+        try {
+            client.assert(response.status === 204, String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] the trashed account is deleted for good");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the trashed account is deleted for good");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted account state
+GET {{base}}/api/admin/users?includeTrash=1
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("invited_id"));
+    client.test("[write] GET proves the account is gone", () => {
+        try {
+            client.assert(response.status === 200 && member === undefined, String(response.status) + " " + JSON.stringify(response.body).slice(0, 300));
+            client.log("HTTP-CHECK PASS [write] GET proves the account is gone");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the account is gone");
+            throw error;
+        }
+    });
+%}

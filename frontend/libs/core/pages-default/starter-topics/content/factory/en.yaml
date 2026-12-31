@@ -1,0 +1,51 @@
+title: The AI software factory
+description: How something you ask for reaches the website, one checked step at a time.
+sections:
+  - heading: From an idea to a release
+    paragraphs:
+      - 'Take an example. Visitors keep phoning to ask whether their message from the contact form arrived. You want them to see a clear answer as soon as they press send. That one sentence is enough for the factory to start.'
+      - 'It becomes a task with two cases. In one the message arrives, in the other sending fails. A draft shows both answers, on the small screen of a phone as well. Then the change is built, checked and released.'
+    picture:
+      alt: 'On the left is the contact form before the change, with no answer after sending. Five steps lead down from the task through draft, build and check to the release. If the check finds something, the work goes back to the build step. On the right is the form afterwards. It says whether the message arrived or was not sent.'
+      caption: 'The example from the text. After sending, the form says whether the message arrived.'
+      labels:
+        before: Before
+        nothing: no answer
+        after: After
+        sent: Arrived
+        failed: Not sent
+        task: [Task, visitors see whether their message arrived]
+        draft: [Draft, 'shows the answer, on a phone too']
+        build: [Build, code and tests for both cases]
+        check: [Check, 'review, tests, a walk in the browser']
+        publish: [Release, the answer is part of the new version]
+        fix: fix
+  - heading: Who does what
+    paragraphs:
+      - 'You are the client. You decide what gets built, and you look at the result. The product owner plans the work, hands it out and accepts it. AI agents take this role and do the development. Each agent gets one task with clear limits.'
+      - 'Nobody reviews their own work. The review goes to another agent, usually with an AI model from a different maker. One more agent takes the path of your visitors in the browser. It might send a second message after an error and see which of the two arrives.'
+      - 'What you get to see at the end, you try out in the browser. You do not have to read code. If you dislike something, say so in your own words, and the factory puts it right.'
+  - heading: Rules, tools and checks
+    paragraphs:
+      - 'All rules are written down in the project. People and AI read the same pages. There they learn which parts already exist and how a form treats what someone types. The rules also say when a task counts as finished.'
+      - 'Tests start by themselves for every change. They check the code and look for passwords saved by mistake. Before each new version they also click through the most important pages. A change goes in only when the review agrees and every test is green.'
+  - heading: 'Eight patterns, each with a safeguard'
+    paragraphs:
+      - 'There are well-known patterns for working with AI agents. The factory uses eight of them and relies on none of them alone. Each has a safeguard, which is a limit, a condition to stop or an independent judge.'
+    items:
+      - 'Step by step. A task passes through fixed stations, and each one ends with a check that can be measured.'
+      - 'The right place. Rules decide which model builds and which one checks. An attempt that fails is not repeated unchanged.'
+      - 'Side by side. Several agents build at the same time, in different areas where possible. Each has a working copy of its own.'
+      - 'Think, act, look. The agent measures its progress by the tests. A time limit ends work that goes round in circles.'
+      - 'Plan first, then build. After each part someone asks whether the rest of the plan still holds.'
+      - 'Learn from criticism. The verdict always comes from outside, because a model is poor at finding its own mistakes.'
+      - 'One leads. The product owner plans and accepts. Carrying it out is up to agents with a limited assignment.'
+      - 'A person decides. A short list names what waits for them. Nothing else holds up the work.'
+  - heading: After the release
+    paragraphs:
+      - 'A new version comes out once a week. It holds whatever is finished and checked by then. A list describes in words what has changed and what to watch when updating. You can read it at any time.'
+      - 'If a fault turns up later, it becomes the next task and goes the same way as any other. A year from now, the task still says what was decided and why.'
+  - heading: The factory in your project
+    paragraphs:
+      - 'Your own project receives the rules and checks when it is created. Your team can work with them or carry on developing the way it is used to. A guide follows one example from start to finish and shows how the factory delivers its first change.'
+      - 'The website itself needs no AI to run. The factory comes in when you want to change something or add to it. It does not run on the server of your website.'

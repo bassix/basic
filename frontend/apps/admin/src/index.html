@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--
+      Admin (R-95-33): a static page under a content security policy without 'unsafe-inline'. nginx replaces every
+      __CSP_NONCE__ with the nonce of the request ($request_id) and names the same value in the header
+      (docker/nginx/admin-index.inc); the build copies the nonce of ngCspNonce to the styles and scripts it inlines.
+    -->
+    <style nonce="__CSP_NONCE__">
+      @layer theme, base, components, utilities;
+    </style>
+    <meta charset="utf-8" />
+    <base href="/admin/" />
+    <script nonce="__CSP_NONCE__" src="early-forms.js"></script>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- Appearance before the first paint (R-93-06), the same script as the website: bx_scheme and bx_theme cookies. -->
+    <script nonce="__CSP_NONCE__">
+      (function () {
+        function read(name, allowed) {
+          var found = new RegExp('(?:^|;\\s*)' + name + '=([a-z]+)(?:;|$)').exec(document.cookie);
+
+          return found && allowed.indexOf(found[1]) !== -1 ? found[1] : null;
+        }
+
+        try {
+          var choice = read('bx_scheme', ['light', 'dark', 'system']) || 'system';
+          var theme = read('bx_theme', ['basic', 'indigo', 'terracotta', 'sunset']);
+          var dark =
+            choice === 'system'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+              : choice === 'dark';
+          var root = document.documentElement;
+
+          root.setAttribute('data-scheme', dark ? 'dark' : 'light');
+          root.style.setProperty('color-scheme', dark ? 'dark' : 'light');
+
+          if (theme) {
+            root.setAttribute('data-theme', theme);
+          }
+        } catch (error) {}
+      })();
+    </script>
+    <title>Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- brand:fonts:begin -->
+    <link
+      rel="preload"
+      href="fonts/jost/Jost-latin-wght.woff2?v=2f3e73bb"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!-- The Jost faces of the website (docs/fonts.md), served from the admin build. -->
+    <style nonce="__CSP_NONCE__">
+      @font-face {
+        font-family: 'Jost Variable';
+        font-style: normal;
+        font-display: swap;
+        font-weight: 100 900;
+        src: url('fonts/jost/Jost-latin-wght.woff2?v=2f3e73bb') format('woff2-variations');
+      }
+
+      @font-face {
+        font-family: 'Jost Fallback';
+        src: local('Arial'), local('Liberation Sans'), local('Arimo');
+        size-adjust: 95.7%;
+        ascent-override: 111.8%;
+        descent-override: 39.2%;
+        line-gap-override: 0%;
+      }
+    </style>
+    <!-- brand:fonts:end -->
+    <link rel="icon" type="image/svg+xml" href="assets/brand/favicon/favicon.svg" />
+    <link rel="icon" href="assets/brand/favicon/favicon.ico" sizes="any" />
+  </head>
+  <body>
+    <bx-admin-root ngCspNonce="__CSP_NONCE__"></bx-admin-root>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+title: Fundament witryny
+description: 'Co widzą odwiedzający, czym opiekuje się Państwa zespół i co działa w tle.'
+sections:
+  - heading: Co widzą odwiedzający
+    paragraphs:
+      - 'Odwiedzający znajdują witrynę ze stroną główną, menu, formularzem kontaktowym i stronami prawnymi. Serwer wysyła pełny tekst już w pierwszej odpowiedzi. Można więc czytać, zanim załaduje się reszta, a wyszukiwarki dostają ten sam tekst. W telefonie menu otwiera się na całą stronę. Wszystko da się też obsłużyć samą klawiaturą.'
+      - 'Każdy język ma własny adres. Proszę zmienić język u góry tej strony, a trafią Państwo do tłumaczenia tego samego tematu. Obok można wybrać motyw kolorów oraz jasny lub ciemny widok. Witryna zapamiętuje ten wybór.'
+  - heading: Czym opiekuje się Państwa zespół
+    paragraphs:
+      - 'W panelu administracyjnym zespół pisze strony, dodaje obrazy i odpowiada na zapytania. Podgląd pokazuje, jak tekst będzie wyglądał w telefonie, na tablecie i na komputerze. Nowy tekst pozostaje szkicem, dopóki ktoś go nie opublikuje.'
+      - 'Każda osoba w zespole ma własne konto. Redakcja pisze i dba o obrazy, a obsługa kontaktu zajmuje się zapytaniami kontaktowymi. Konta, moduły i ustawienia pozostają w rękach administratorów.'
+      - 'Wszystkie obrazy są w jednej bibliotece. Obraz staje się publiczny dopiero wtedy, gdy ktoś go udostępni. Do codziennej pracy jest podręcznik. Otwiera się w panelu pod nazwą „Pomoc” i nie wymaga żadnej wiedzy technicznej.'
+  - heading: Co można włączyć
+    paragraphs:
+      - 'Blog, komentarze, kontakt, newsletter, klienci i statystyki są modułami. Administrator włącza je i wyłącza na jednej stronie. Widać tam również, który moduł potrzebuje innego. Jeśli na przykład newsletter nie jest Państwu potrzebny, może po prostu pozostać wyłączony.'
+      - 'Statystyki liczą wizyty bez plików cookie i nikogo nie rozpoznają. Newsletter trafia tylko do osób, które wyraziły na to zgodę. Komentarz pojawia się pod wpisem dopiero po akceptacji zespołu. Konta dla Państwa klientów są jeszcze w budowie.'
+  - heading: Jak to wszystko współpracuje
+    paragraphs:
+      - 'Ani witryna, ani panel nie sięgają bezpośrednio do bazy danych. Pomiędzy nimi jest interfejs, czyli API. Przy każdym zapytaniu sprawdza, kto pyta i co ta osoba może zobaczyć. Szkic nigdy więc nie trafia do odwiedzającego.'
+      - 'Obie części korzystają z tego samego systemu projektowego. Gdy zmieni się w nim kolor lub krój pisma, zmienia się też wszystko inne, łącznie z e-mailami.'
+    picture:
+      alt: 'U góry są odwiedzający i Państwa zespół. Odwiedzający korzystają z witryny publicznej, a zespół z panelu administracyjnego. Obie części mają wspólny system projektowy i pytają to samo API, które sprawdza, co dana osoba może zobaczyć. Niżej są moduły. Strony, media i e-mail są zawsze. Blog, komentarze, kontakt, newsletter, klienci i statystyki są do wyboru. Na samym dole jest baza danych.'
+      caption: 'Odwiedzający i Państwa zespół korzystają z tego samego fundamentu. Każde zapytanie przechodzi przez API.'
+      labels:
+        visitors: Odwiedzający
+        team: Państwa zespół
+        system: Jeden system projektowy
+        site: [Witryna publiczna, 'czytanie, pytania, subskrypcja']
+        admin: [Panel administracyjny, pisanie i publikowanie]
+        api: [API, 'wydaje tylko to, co dana osoba może zobaczyć']
+        always: Zawsze
+        pages: Strony
+        media: Media
+        mail: E-mail
+        chosen: Do wyboru
+        blog: Blog
+        comments: Komentarze
+        contact: Kontakt
+        newsletter: Newsletter
+        accounts: Klienci
+        statistics: Statystyki
+        data: [Baza danych, 'MariaDB, PostgreSQL lub SQLite']
+  - heading: Gdzie działa Państwa witryna
+    paragraphs:
+      - 'basic działa na Państwa własnym serwerze i nie potrzebuje żadnej usługi w chmurze. Teksty, obrazy i zapytania zostają u Państwa. Jako bazę danych zespół wybiera MariaDB, PostgreSQL lub SQLite. Kilka krótkich poleceń uruchamia całość, a jeszcze jedno robi kopię zapasową.'
+      - 'Formularz kontaktowy odrzuca zgłoszenia automatyczne. Dla informacji prawnych i polityki prywatności są gotowe szablony, które przejmują Państwa dane. Przed publikacją witryny warto oddać oba teksty do sprawdzenia.'

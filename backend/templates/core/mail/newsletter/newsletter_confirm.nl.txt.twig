@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Bevestig uw aanmelding voor de nieuwsbrief – {{ branding.siteName }}{% endblock %}
+{% block content %}Iemand, waarschijnlijk u, heeft de nieuwsbrief van {{ branding.siteName }} aangevraagd voor dit adres. Bevestig binnen 7 dagen met de knop hieronder; de nieuwsbrief begint pas daarna, en de link werkt maar één keer.
+
+Aanmelding bevestigen: {{ fields.link }}
+
+Hebt u zich niet aangemeld, negeer dit bericht dan: er gebeurt niets en dit adres wordt niet ingeschreven.
+
+Dit bericht is automatisch verzonden.
+{% endblock %}

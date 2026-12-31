@@ -1,0 +1,76 @@
+@if (settings.isLoading()) {
+  <div class="loading" [attr.aria-label]="'admin.settings.loading' | transloco" role="status">
+    <bx-skeleton />
+  </div>
+} @else if (settings.error()) {
+  <bx-alert tone="error" [heading]="'admin.settings.loadFailed' | transloco">
+    <bx-button variant="secondary" icon="refresh" (click)="settings.reload()">{{
+      'admin.settings.retry' | transloco
+    }}</bx-button>
+  </bx-alert>
+} @else if (settings.value(); as data) {
+  <bx-module-settings-header module="newsletter" />
+  <div class="settings-body">
+    <bx-section-nav
+      [label]="'admin.nav.settings' | transloco"
+      [sections]="[
+        {
+          id: 'newsletter-sending',
+          title: ('admin.moduleSettings.sending' | transloco),
+          changes: 0,
+        },
+        {
+          id: 'newsletter-signup',
+          title: ('admin.dashboard.kpi.mail.newsletterSignUp' | transloco),
+          changes: 0,
+        },
+      ]"
+    />
+    <div class="cards">
+      <section class="section" aria-labelledby="newsletter-sending">
+        <h2 tabindex="-1" class="heading" id="newsletter-sending">
+          {{ 'admin.moduleSettings.sending' | transloco }}
+        </h2>
+        @if (data.blockedReason === 'no_account' || data.blockedReason === 'communication_paused') {
+          <p class="note">{{ 'admin.campaign.pausedReason.' + data.blockedReason | transloco }}</p>
+        } @else if (data.blockedReason === 'module_off') {
+          <p class="note">{{ 'admin.settings.off' | transloco }}</p>
+        } @else if (!data.held && !data.recoveryHeld && !data.blockedReason) {
+          <p class="note">{{ 'admin.moduleSettings.ready' | transloco }}</p>
+        }
+        @if (data.recoveryHeld) {
+          <bx-alert tone="warning">
+            {{ 'admin.campaign.problem.newsletter_recovery' | transloco }}
+          </bx-alert>
+        }
+        @if (data.releaseSince && data.releaseReason) {
+          <p class="note recovery-decision">
+            {{ 'admin.moduleSettings.recoveryDecision' | transloco: { since: data.releaseSince } }}
+            {{ data.releaseReason }}
+          </p>
+        }
+        @if (data.held || data.blockedReason === 'newsletter_held') {
+          <bx-alert
+            tone="warning"
+            [heading]="'mail.deliverability.suppressions.heldTitle' | transloco"
+          >
+            {{ 'mail.deliverability.suppressions.held' | transloco }}
+            @if (session.can('mail.accounts.read')) {
+              <a class="link" routerLink="/email/delivery">{{
+                'admin.campaign.openDelivery' | transloco
+              }}</a>
+            }
+          </bx-alert>
+        }
+      </section>
+      @if (signup(); as state) {
+        <section class="section" aria-labelledby="newsletter-signup">
+          <h2 tabindex="-1" class="heading" id="newsletter-signup">
+            {{ 'admin.dashboard.kpi.mail.newsletterSignUp' | transloco }}
+          </h2>
+          <bx-badge [tone]="state.tone">{{ state.text | transloco }}</bx-badge>
+        </section>
+      }
+    </div>
+  </div>
+}

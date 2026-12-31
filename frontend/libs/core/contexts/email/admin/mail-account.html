@@ -1,0 +1,557 @@
+@switch (state()) {
+  @case ('loading') {
+    <div role="status"><bx-skeleton /></div>
+  }
+  @case ('failed') {
+    <bx-alert tone="error" [heading]="'admin.communication.loadFailed' | transloco">
+      <bx-button variant="secondary" icon="refresh" (click)="load()">{{
+        'admin.settings.retry' | transloco
+      }}</bx-button>
+    </bx-alert>
+  }
+  @default {
+    @if (!canWrite) {
+      <bx-alert tone="info" [heading]="'admin.settings.readOnly' | transloco" />
+    }
+    @if (draft().smtp.activated === true && draft().smtp.verified) {
+      <bx-alert tone="success" [heading]="'admin.communication.activated' | transloco" />
+    } @else if (draft().smtp.activated === true) {
+      <bx-alert tone="info" [heading]="'admin.communication.selectedUnverified' | transloco" />
+    } @else {
+      <bx-alert tone="info" [heading]="'admin.communication.notActivated' | transloco" />
+    }
+    @if (runtime(); as mailRuntime) {
+      <bx-alert tone="info" [heading]="'admin.communication.runtime.title' | transloco">
+        <p>{{ 'admin.communication.runtime.modes.' + mailRuntime.mode | transloco }}</p>
+        <p>{{ 'admin.communication.runtime.routes.' + mailRuntime.route | transloco }}</p>
+        @if (mailRuntime.mode === 'staging') {
+          <p>{{ 'admin.communication.runtime.stagingPolicy' | transloco }}</p>
+        }
+      </bx-alert>
+    }
+
+    @for (which of channels; track which) {
+      @let e = draft()[which];
+      <h2>
+        {{
+          (which === 'smtp' ? 'admin.communication.sender' : 'admin.communication.incoming')
+            | transloco
+        }}
+      </h2>
+      <form class="form" novalidate (submit)="submit($event)">
+        @if (which === 'smtp') {
+          <section class="section" aria-labelledby="mail-account">
+            <h3 tabindex="-1" id="mail-account">{{ 'admin.communication.account' | transloco }}</h3>
+            <div class="fields">
+              <bx-form-field
+                [label]="'admin.communication.label' | transloco"
+                [required]="true"
+                [error]="error(form.label())"
+                ><bx-input [formField]="form.label"
+              /></bx-form-field>
+              <bx-form-field
+                [label]="'admin.communication.fromName' | transloco"
+                [error]="error(form.fromName())"
+                ><bx-input [formField]="form.fromName"
+              /></bx-form-field>
+            </div>
+            <p class="note">
+              {{ 'admin.communication.owner' | transloco }}
+              @if (readsOwner) {
+                <a class="link" routerLink="/settings/website" fragment="settings-operator"
+                  >{{ 'admin.nav.settings' | transloco }} ›
+                  {{ 'admin.settings.area.website' | transloco }}</a
+                >
+              }
+            </p>
+            @if (canWrite) {
+              <bx-section-footer
+                [changes]="count('account')"
+                [busy]="!canEdit()"
+                [saving]="saving() && active() === 'account'"
+                (discard)="discard('account')"
+                (save)="submit($event, 'account')"
+              />
+            }
+            <ng-container
+              [ngTemplateOutlet]="outcome"
+              [ngTemplateOutletContext]="{ $implicit: 'account' }"
+            />
+          </section>
+        }
+        <section class="section" [attr.aria-labelledby]="'mail-' + which">
+          <h3 tabindex="-1" [id]="'mail-' + which">
+            {{ 'admin.communication.' + which | transloco }}
+          </h3>
+          <div class="fields">
+            <bx-form-field
+              [label]="'admin.communication.host' | transloco"
+              [required]="which === 'smtp'"
+              [error]="error(form[which].host())"
+              ><bx-input [formField]="form[which].host" autocomplete="off"
+            /></bx-form-field>
+            <bx-form-field
+              [label]="'admin.communication.port' | transloco"
+              [required]="true"
+              [error]="error(form[which].port())"
+              ><bx-input type="number" [formField]="form[which].port"
+            /></bx-form-field>
+            <bx-form-field
+              [label]="'admin.communication.encryption' | transloco"
+              [hint]="which === 'imap' ? ('mail.imapStarttls' | transloco) : undefined"
+              [error]="error(form[which].encryption())"
+            >
+              <bx-select [formField]="form[which].encryption" [options]="options(which)" />
+            </bx-form-field>
+            <bx-form-field [label]="'admin.communication.username' | transloco"
+              ><bx-input [formField]="form[which].username" autocomplete="off"
+            /></bx-form-field>
+            <bx-form-field
+              [label]="'admin.communication.password' | transloco"
+              [hint]="'admin.communication.passwordHint' | transloco"
+              [error]="error(form[which].password())"
+            >
+              <bx-input
+                type="password"
+                [formField]="form[which].password"
+                autocomplete="new-password"
+              />
+            </bx-form-field>
+          </div>
+          @if (canWrite && e.hasPassword) {
+            <div class="credential">
+              @if (stored()[which]; as value) {
+                <label [attr.for]="'stored-' + which">{{
+                  'admin.communication.storedPassword' | transloco
+                }}</label>
+                <output [id]="'stored-' + which" dir="ltr" translate="no" aria-live="off">{{
+                  value
+                }}</output>
+                <bx-button
+                  size="sm"
+                  variant="secondary"
+                  [label]="
+                    ('admin.communication.copyPassword' | transloco) +
+                    ' ' +
+                    (which === 'smtp' ? 'SMTP' : 'IMAP')
+                  "
+                  (click)="clipboard.copy(value, which)"
+                  >{{ 'mail.copy' | transloco }}</bx-button
+                >
+                @if (clipboard.failed() === which) {
+                  <p role="alert">{{ 'mail.copyFailed' | transloco }}</p>
+                }
+              } @else {
+                <p role="alert">{{ 'admin.communication.passwordUnavailable' | transloco }}</p>
+              }
+            </div>
+          }
+          <p class="status">
+            {{
+              (e.verified ? 'admin.communication.verified' : 'admin.communication.notVerified')
+                | transloco
+            }}
+            ·
+            {{
+              (e.hasPassword
+                ? 'admin.communication.passwordStored'
+                : 'admin.communication.noPassword'
+              ) | transloco
+            }}
+          </p>
+          @if (canEdit() && e.hasPassword && e.password === '') {
+            <bx-button variant="secondary" [pressed]="e.clear" (click)="clearPassword(which)">{{
+              (e.clear ? 'admin.communication.keepPassword' : 'admin.communication.clearPassword')
+                | transloco
+            }}</bx-button>
+          }
+          @if (canWrite) {
+            <bx-section-footer
+              [changes]="count(which)"
+              [busy]="!canEdit()"
+              [saving]="saving() && active() === which"
+              (discard)="discard(which)"
+              (save)="submit($event, which)"
+            />
+          }
+          <ng-container
+            [ngTemplateOutlet]="outcome"
+            [ngTemplateOutletContext]="{ $implicit: which }"
+          />
+        </section>
+      </form>
+      @if (which === 'smtp') {
+        <section class="section" aria-labelledby="smtp-verification">
+          <h3 tabindex="-1" id="smtp-verification">
+            {{ 'admin.communication.verification' | transloco }}
+          </h3>
+          <p class="note">
+            {{
+              (dirty() || saving()
+                ? 'admin.communication.saveFirst'
+                : requestPending()
+                  ? 'admin.communication.waitForRequest'
+                  : 'admin.communication.verifyHelp'
+              ) | transloco
+            }}
+          </p>
+          @if (verificationError(); as code) {
+            <bx-alert tone="error" [heading]="verificationErrorKey() | transloco">
+              @if (code === 'stale_version') {
+                <bx-button variant="secondary" (click)="load()">{{
+                  'admin.communication.reload' | transloco
+                }}</bx-button>
+              }
+            </bx-alert>
+          }
+          @if (verification(); as result) {
+            @if (result.errorCode === null && result.verified && result.activated) {
+              <bx-alert
+                tone="success"
+                [heading]="'admin.communication.verifiedActivated' | transloco"
+              />
+            }
+            <ul class="stages" aria-label="{{ 'admin.communication.stageResults' | transloco }}">
+              @for (stage of result.stages; track stage.name) {
+                <li>{{ stageKey(stage) | transloco }}</li>
+              }
+            </ul>
+          }
+          @if (canWrite) {
+            <bx-button [disabled]="!canVerify()" [loading]="verifying()" (click)="verifySmtp()">{{
+              'admin.communication.verifyActivate' | transloco
+            }}</bx-button>
+          }
+        </section>
+        @if (canWrite) {
+          <section class="section" aria-labelledby="test-mail">
+            <h3 tabindex="-1" id="test-mail">{{ 'admin.communication.testMail' | transloco }}</h3>
+            <p class="note">{{ 'admin.communication.testMailHelp' | transloco }}</p>
+            @if (recipientsState() === 'loading') {
+              <div role="status"><bx-skeleton /></div>
+            } @else if (recipientsState() === 'failed') {
+              <bx-alert tone="error" [heading]="'admin.communication.recipientsFailed' | transloco">
+                <bx-button variant="secondary" icon="refresh" (click)="loadTestRecipients()">{{
+                  'admin.settings.retry' | transloco
+                }}</bx-button>
+              </bx-alert>
+            } @else if (testRecipients().length === 0) {
+              <bx-alert tone="info" [heading]="'admin.communication.noTestRecipients' | transloco">
+                <a class="link" routerLink="/settings/website" fragment="settings-operator">{{
+                  'admin.communication.configureRecipients' | transloco
+                }}</a>
+              </bx-alert>
+            } @else {
+              @if (!canTest()) {
+                <bx-alert
+                  tone="info"
+                  [heading]="
+                    (dirty() || saving()
+                      ? 'admin.communication.saveFirst'
+                      : requestPending()
+                        ? 'admin.communication.waitForRequest'
+                        : 'admin.communication.testNotReady'
+                    ) | transloco
+                  "
+                />
+              }
+              <form class="test-form" novalidate (submit)="sendTestMail($event)">
+                <bx-form-field
+                  [label]="'admin.communication.testRecipient' | transloco"
+                  [required]="true"
+                  [error]="error(testForm.recipient())"
+                >
+                  <bx-select [formField]="testForm.recipient" [options]="testRecipients()" />
+                </bx-form-field>
+                @if (testError() === 'uncertain') {
+                  <bx-alert
+                    tone="warning"
+                    [heading]="'admin.communication.testUncertain' | transloco"
+                  />
+                  @if (keyMatchesDraft(testKey())) {
+                    <bx-button
+                      [disabled]="!canTest()"
+                      [loading]="testPosting()"
+                      (click)="retryTestMail()"
+                      >{{ 'admin.communication.testRetrySame' | transloco }}</bx-button
+                    >
+                  } @else {
+                    <bx-button
+                      type="submit"
+                      [disabled]="!canTest() || testPosting() || testPolling()"
+                      [loading]="testPosting()"
+                      >{{ 'admin.communication.testSend' | transloco }}</bx-button
+                    >
+                  }
+                } @else if (testError() === 'status') {
+                  <bx-alert
+                    tone="warning"
+                    [heading]="'admin.communication.testStatusFailed' | transloco"
+                  />
+                } @else if (testError() === 'timeout') {
+                  <bx-alert
+                    tone="info"
+                    [heading]="'admin.communication.testTimedOut' | transloco"
+                  />
+                } @else if (testError() === 'conflict') {
+                  <bx-alert tone="error" [heading]="'admin.communication.testConflict' | transloco"
+                    ><bx-button variant="secondary" (click)="load()">{{
+                      'admin.communication.reload' | transloco
+                    }}</bx-button></bx-alert
+                  >
+                } @else if (testError() === 'rejected') {
+                  <bx-alert
+                    tone="error"
+                    [heading]="'admin.communication.testRejected' | transloco"
+                  />
+                }
+                @if (testStatus() !== null) {
+                  <p class="status" role="status" aria-live="polite">
+                    {{ testStatusKey() | transloco }}
+                  </p>
+                  @if (testStatus() === 'accepted') {
+                    <p class="note">{{ 'admin.communication.acceptedNote' | transloco }}</p>
+                  }
+                }
+                @if (
+                  testKey() !== null &&
+                  testError() !== 'uncertain' &&
+                  testStatus() !== 'accepted' &&
+                  testStatus() !== 'failed' &&
+                  testStatus() !== 'cancelled'
+                ) {
+                  <bx-button
+                    variant="secondary"
+                    [disabled]="testPolling()"
+                    (click)="refreshTestStatus()"
+                    >{{
+                      testPolling()
+                        ? ('admin.communication.checking' | transloco)
+                        : ('admin.communication.refreshStatus' | transloco)
+                    }}</bx-button
+                  >
+                }
+                @if (testError() !== 'uncertain') {
+                  <bx-button
+                    type="submit"
+                    [disabled]="
+                      !canTest() ||
+                      testPosting() ||
+                      testPolling() ||
+                      (testStatus() !== null &&
+                        testStatus() !== 'accepted' &&
+                        testStatus() !== 'failed' &&
+                        testStatus() !== 'cancelled')
+                    "
+                    [loading]="testPosting()"
+                    >{{
+                      (testStatus() === 'accepted' ||
+                      testStatus() === 'failed' ||
+                      testStatus() === 'cancelled'
+                        ? 'admin.communication.testAnother'
+                        : 'admin.communication.testSend'
+                      ) | transloco
+                    }}</bx-button
+                  >
+                }
+              </form>
+            }
+          </section>
+        }
+        <section class="section" aria-labelledby="mail-policy">
+          <h3 tabindex="-1" id="mail-policy">{{ 'mail.policy' | transloco }}</h3>
+          <fieldset class="choice">
+            <legend>{{ 'mail.replyMode' | transloco }}</legend>
+            <bx-checkbox
+              [checked]="draft().replyMode === 'closed'"
+              [disabled]="!canEdit()"
+              (checkedChange)="replyClosed($event)"
+              >{{ 'mail.replyClosed' | transloco }}</bx-checkbox
+            >
+            <p class="note">
+              {{
+                (draft().replyMode === 'closed' ? 'mail.replyClosedHelp' : 'mail.replyAllowedHelp')
+                  | transloco
+              }}
+            </p>
+          </fieldset>
+          <div class="choice">
+            <bx-checkbox
+              [checked]="draft().paused"
+              [disabled]="!canEdit()"
+              (checkedChange)="paused($event)"
+              >{{ 'mail.pauseSending' | transloco }}</bx-checkbox
+            >
+            <p class="note">{{ 'mail.pauseHelp' | transloco }}</p>
+          </div>
+          @if (canWrite) {
+            <bx-section-footer
+              [changes]="count('policy')"
+              [busy]="!canEdit()"
+              [saving]="saving() && active() === 'policy'"
+              (discard)="discard('policy')"
+              (save)="submit($event, 'policy')"
+            />
+          }
+          <ng-container
+            [ngTemplateOutlet]="outcome"
+            [ngTemplateOutletContext]="{ $implicit: 'policy' }"
+          />
+        </section>
+        <section class="section" aria-labelledby="mail-signature">
+          <h3 tabindex="-1" id="mail-signature">{{ 'mail.signature' | transloco }}</h3>
+          <p class="note">{{ 'mail.signatureHelp' | transloco }}</p>
+          <div class="fields">
+            @for (locale of locales; track locale) {
+              <bx-form-field [label]="languageNames[locale]">
+                <bx-textarea
+                  [value]="draft().signature[locale] ?? ''"
+                  [disabled]="!canEdit()"
+                  [characterLimit]="2000"
+                  [rows]="3"
+                  (valueChange)="signatureValue(locale, $event)"
+                />
+              </bx-form-field>
+            }
+          </div>
+          @if (canWrite) {
+            <bx-section-footer
+              [changes]="count('signature')"
+              [busy]="!canEdit()"
+              [saving]="saving() && active() === 'signature'"
+              (discard)="discard('signature')"
+              (save)="submit($event, 'signature')"
+            />
+          }
+          <ng-container
+            [ngTemplateOutlet]="outcome"
+            [ngTemplateOutletContext]="{ $implicit: 'signature' }"
+          />
+        </section>
+      } @else {
+        <section class="section" aria-labelledby="imap-verification">
+          <h3 tabindex="-1" id="imap-verification">{{ 'mail.imapVerification' | transloco }}</h3>
+          <p class="note">{{ 'mail.imapVerificationHelp' | transloco }}</p>
+          @if (draft().imap.verified && !imapError()) {
+            <p role="status">{{ 'mail.imapVerified' | transloco }}</p>
+            <p class="note">{{ 'mail.imapVerifiedLimits' | transloco }}</p>
+            @if (imapCanAppend() === null) {
+              <p class="note">{{ 'mail.appendUntested' | transloco }}</p>
+            }
+          }
+          @if (imapError()) {
+            <bx-alert tone="error" [heading]="'mail.imapFailedTitle' | transloco">
+              <p>{{ imapErrorKey() | transloco }}</p>
+              @if (imapMissing().length) {
+                <details>
+                  <summary>{{ 'mail.imapDetails' | transloco }}</summary>
+                  <p>
+                    {{
+                      (imapMissing().includes('php') ? 'mail.imapMissingPhp' : 'mail.imapMissing')
+                        | transloco: { missing: imapMissing().join(', ') }
+                    }}
+                  </p>
+                </details>
+              }
+            </bx-alert>
+          }
+          @if (canWrite) {
+            <bx-button
+              variant="secondary"
+              [disabled]="!canVerify()"
+              [loading]="imapVerifying()"
+              (click)="verifyImap()"
+              >{{ 'mail.verifyImap' | transloco }}</bx-button
+            >
+          }
+        </section>
+        <section class="section" aria-labelledby="mail-copy">
+          <h3 tabindex="-1" id="mail-copy">{{ 'mail.copyMode' | transloco }}</h3>
+          <div class="fields">
+            <bx-form-field [label]="'mail.copyMode' | transloco">
+              <bx-select
+                [value]="draft().copyMode"
+                [options]="copyModes()"
+                [disabled]="!canEdit()"
+                (valueChange)="copyValue('copyMode', $event)"
+              />
+            </bx-form-field>
+            @if (choosesSentFolder()) {
+              <bx-form-field [label]="'mail.sentFolder' | transloco">
+                @if (imapFolders().length) {
+                  <bx-select
+                    [value]="draft().sentFolder"
+                    [options]="sentFolders()"
+                    [placeholder]="'mail.chooseFolder' | transloco"
+                    [disabled]="!canEdit()"
+                    (valueChange)="copyValue('sentFolder', $event)"
+                  />
+                } @else {
+                  <bx-input
+                    [value]="draft().sentFolder || ('mail.chooseFolder' | transloco)"
+                    [disabled]="true"
+                  />
+                }
+              </bx-form-field>
+            }
+          </div>
+          <p class="note">
+            {{
+              (draft().copyMode === 'provider'
+                ? 'mail.providerExpectation'
+                : draft().copyMode === 'imap'
+                  ? 'mail.imapEvidence'
+                  : 'mail.noCopy'
+              ) | transloco
+            }}
+          </p>
+          @if (draft().copyMode === 'imap' && !draft().imap.verified) {
+            <p class="note" role="status">{{ 'mail.imapUnverified' | transloco }}</p>
+          }
+          @if (canWrite) {
+            <bx-section-footer
+              [changes]="count('copy')"
+              [busy]="!canEdit()"
+              [saving]="saving() && active() === 'copy'"
+              (discard)="discard('copy')"
+              (save)="submit($event, 'copy')"
+            />
+          }
+          <ng-container
+            [ngTemplateOutlet]="outcome"
+            [ngTemplateOutletContext]="{ $implicit: 'copy' }"
+          />
+        </section>
+      }
+    }
+    <ng-template #outcome let-section>
+      @if ((active() ?? 'account') === section) {
+        @if (failure() === 'conflict') {
+          <bx-alert tone="error" [heading]="'admin.communication.conflict' | transloco">
+            <bx-button variant="secondary" (click)="load()">{{
+              'admin.communication.reload' | transloco
+            }}</bx-button>
+          </bx-alert>
+        } @else if (failure() === 'save') {
+          <bx-alert tone="error" [heading]="'admin.settings.saveFailed' | transloco" />
+        }
+        <bx-admin-save-recovery [failure]="saveFailure" />
+      }
+    </ng-template>
+  }
+}
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="leaving()"
+  (openChange)="$event || answer(false)"
+>
+  <p>{{ 'admin.settings.leave.text' | transloco }}</p>
+  <ng-container dialog-actions
+    ><bx-button variant="secondary" (click)="answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button
+    ><bx-button variant="danger" (click)="answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button></ng-container
+  >
+</bx-dialog>

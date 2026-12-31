@@ -1,0 +1,32 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .content {
+    @apply grid grid-cols-1 items-center gap-statement py-section-mobile md:grid-cols-2 md:py-section-md lg:py-section;
+  }
+
+  .copy {
+    @apply flex flex-col gap-4;
+  }
+
+  .heading {
+    @apply text-headline-2 font-heading text-heading;
+  }
+
+  .text {
+    @apply text-body-1 text-on-surface-variant;
+  }
+
+  .media {
+    @apply empty:hidden;
+  }
+}
+
+// the text on the right: the medium comes first beside it, below the text on small screens
+:host([data-text-side='right']) {
+  .copy {
+    @apply md:order-2;
+  }
+}

@@ -1,0 +1,251 @@
+<bx-dialog
+  [heading]="heading()"
+  [open]="open()"
+  [closeGuard]="mayClose"
+  (openChange)="open.set($event)"
+  (closed)="onClosed()"
+>
+  <div class="body">
+    @if (entity() === 'page') {
+      <p>
+        {{
+          'admin.publishDialog.pageText'
+            | transloco: { title: title(), languages: publicationLanguages() }
+        }}
+      </p>
+    } @else {
+      <p>
+        {{
+          (mode() === 'save'
+            ? 'admin.publishDialog.text.save'
+            : mode() === 'schedule'
+              ? 'admin.publishDialog.text.schedule'
+              : locale()
+                ? 'admin.publishDialog.text.language'
+                : 'admin.pages.area.publication.publishText'
+          ) | transloco: { title: title(), date: date() }
+        }}
+      </p>
+    }
+    @if (sharedPageCount() > 0) {
+      <bx-alert
+        class="shared-warning"
+        tone="warning"
+        [heading]="
+          plural('shared.heading', sharedPageCount()) | transloco: { count: sharedPageCount() }
+        "
+      >
+        <ul class="shared-pages">
+          @for (content of sharedContents(); track content.contentId) {
+            @for (page of content.pages; track page.pageId) {
+              <li class="shared-page">
+                {{
+                  (mode() === 'schedule'
+                    ? 'admin.publishDialog.shared.scheduledRow'
+                    : 'admin.publishDialog.shared.row'
+                  )
+                    | transloco
+                      : {
+                          content: content.name,
+                          page: page.title,
+                          languages: languageNames(page.publishedLanguages),
+                        }
+                }}
+              </li>
+            }
+          }
+        </ul>
+        <p>{{ 'admin.publishDialog.shared.hint' | transloco }}</p>
+      </bx-alert>
+    }
+    @for (reason of pageReasons(); track reason) {
+      <p class="reason" role="alert">
+        {{ reason | transloco: { language: publicationLanguages() } }}
+      </p>
+    }
+    @if (publishFrom(); as time) {
+      <p>{{ 'admin.pages.area.publication.publishFrom' | transloco: { time } }}</p>
+    }
+    @if (blogPost() && mode() !== 'save') {
+      <p>{{ 'admin.pages.area.postListingHint' | transloco }}</p>
+    }
+    @if (listingError()) {
+      <bx-alert tone="error">{{ listingError() | transloco }}</bx-alert>
+    }
+    @if (notice(); as note) {
+      <p>{{ note.key | transloco: note.params }}</p>
+    }
+    @if (contextLoading()) {
+      <p class="loading-blocks">
+        <bx-spinner size="sm" [label]="'admin.pages.area.publication.checkingBlocks' | transloco" />
+        <span aria-hidden="true">{{
+          'admin.pages.area.publication.checkingBlocks' | transloco
+        }}</span>
+      </p>
+    }
+    @if (checkingFailed()) {
+      <bx-error-state
+        [level]="3"
+        [problem]="{ title: 'admin.publishDialog.checkFailed' | transloco }"
+      >
+        <bx-button actions variant="secondary" (click)="check()">{{
+          'admin.legal.retry' | transloco
+        }}</bx-button>
+      </bx-error-state>
+    }
+    <p role="status" aria-atomic="true">{{ announcement() }}</p>
+    @if (inventory()) {
+      @if (rows().length > 0) {
+        <h3>{{ 'admin.publishDialog.images.heading' | transloco }}</h3>
+        @if (mode() === 'schedule') {
+          <p>
+            {{
+              plural('images.scheduleNote', rows().length)
+                | transloco: { count: rows().length, date: date() }
+            }}
+          </p>
+        }
+        <ul [attr.aria-busy]="loading()">
+          @for (row of rows(); track row.id) {
+            <li [attr.aria-label]="name(row)" [class.needs-fix]="row.state !== 'releasable'">
+              @if (row.asset; as asset) {
+                @if (!asset.trashed && thumbnail(asset); as src) {
+                  <img
+                    class="thumbnail"
+                    [src]="src"
+                    [attr.srcset]="sourceSet(asset) || null"
+                    sizes="64px"
+                    width="64"
+                    height="64"
+                    alt=""
+                  />
+                } @else {
+                  <div class="thumbnail"><bx-icon name="photo_library" /></div>
+                }
+              } @else {
+                <div class="thumbnail"><bx-icon name="photo_library" /></div>
+              }
+              <div class="details">
+                <p class="name">{{ name(row) }}</p>
+                <p class="use">{{ uses(row) }}</p>
+                @if (fileName(row); as file) {
+                  <p class="file-name">
+                    {{ 'admin.publishDialog.images.fileName' | transloco: { name: file } }}
+                  </p>
+                }
+                <bx-badge
+                  [tone]="tones[row.state]"
+                  [icon]="row.state === 'releasable' ? 'lock' : undefined"
+                  >{{ state(row) | transloco }}</bx-badge
+                >
+                @if (row.state !== 'releasable') {
+                  <p class="reason">{{ reason(row) | transloco }}</p>
+                }
+                <bx-button
+                  variant="tertiary"
+                  size="sm"
+                  [disabled]="loading()"
+                  [label]="(action(row) | transloco) + ': ' + name(row)"
+                  (click)="rowAction(row)"
+                  >{{ action(row) | transloco }}</bx-button
+                >
+              </div>
+            </li>
+          }
+        </ul>
+        <bx-button
+          variant="tertiary"
+          [disabled]="loading() || retryAfter() !== null"
+          (click)="check()"
+          >{{ 'admin.publishDialog.action.recheck' | transloco }}</bx-button
+        >
+      }
+    }
+    @if (noPermission()) {
+      <bx-alert
+        tone="warning"
+        [heading]="'admin.publishDialog.forbidden.heading' | transloco"
+        [attr.id]="uid"
+        >{{
+          (mode() === 'save'
+            ? 'admin.publishDialog.forbidden.textSave'
+            : 'admin.publishDialog.forbidden.text'
+          ) | transloco: { roles: roles() }
+        }}</bx-alert
+      >
+    } @else if (needsFix() > 0 || inventory()?.truncated) {
+      <bx-alert
+        tone="warning"
+        [heading]="plural('needFix.heading', needsFix()) | transloco: { count: needsFix() }"
+        [attr.id]="uid"
+      >
+        {{
+          (inventory()?.truncated
+            ? 'admin.publishDialog.tooMany'
+            : 'admin.publishDialog.needFix.text'
+          ) | transloco: { max: inventory()?.limit }
+        }}
+        @if (inventory()?.truncated && permissions().includes('media.read')) {
+          <a href="/admin/media" target="_blank" rel="noopener">{{
+            'admin.publishDialog.library' | transloco
+          }}</a>
+        }
+      </bx-alert>
+    }
+    @if (changed()) {
+      <bx-alert tone="info">{{ 'admin.publishDialog.changed' | transloco }}</bx-alert>
+    }
+    @if (saveFailure(); as failure) {
+      <bx-admin-save-recovery [failure]="failure" />
+    }
+    @if (failed() && !saveFailure()?.unknown()) {
+      <bx-alert tone="error">{{ 'admin.publishDialog.failed' | transloco }}</bx-alert>
+    }
+    @if (retryAfter(); as seconds) {
+      <bx-rate-limit-notice [attr.id]="uid + '-limit'" [retryAfter]="seconds" />
+    }
+  </div>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" [disabled]="loading()" (click)="open.set(false)">{{
+      (noPermission() ? 'dialog.close' : 'admin.legal.confirm.cancel') | transloco
+    }}</bx-button>
+    @if (!noPermission() && !checkingFailed()) {
+      <bx-button
+        [disabled]="blocked()"
+        [loading]="loading() || contextLoading()"
+        [describedBy]="
+          retryAfter() !== null
+            ? uid + '-limit'
+            : needsFix() > 0 || inventory()?.truncated
+              ? uid
+              : undefined
+        "
+        (click)="confirm()"
+        >{{
+          (rows().length > 0
+            ? plural('submit.' + mode(), rows().length)
+            : 'admin.blog.' +
+              (mode() === 'save' ? 'save' : mode() === 'schedule' ? 'schedule' : 'publish')
+          ) | transloco: { count: rows().length }
+        }}</bx-button
+      >
+    }
+  </ng-container>
+</bx-dialog>
+<bx-drawer
+  [heading]="'media.viewer.details' | transloco"
+  [open]="drawerOpen()"
+  [closeGuard]="mayCloseDrawer"
+  (openChange)="$event || closeDrawer()"
+>
+  @if (editing(); as asset) {
+    <bx-media-detail
+      [embedded]="true"
+      [asset]="asset"
+      [locale]="uiLocale()"
+      [permissions]="permissions()"
+      (closed)="detailSaved()"
+      (changed)="detailSaved()"
+    />
+  }
+</bx-drawer>

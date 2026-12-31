@@ -1,0 +1,17 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-3;
+
+  ul {
+    @apply flex min-w-0 flex-col gap-2;
+  }
+
+  li {
+    @apply min-w-0;
+  }
+
+  .children {
+    @apply mt-2 ps-4;
+  }
+}

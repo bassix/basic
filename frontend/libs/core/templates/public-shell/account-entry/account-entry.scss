@@ -1,0 +1,27 @@
+@reference "#basic.css";
+
+// no box of its own: a hidden entry leaves no gap at the end of the row
+:host {
+  @apply contents;
+
+  .sign-in {
+    @apply inline-flex min-h-10 min-w-10 items-center gap-2 rounded-md px-3 text-label text-on-surface-variant;
+
+    &:hover {
+      @apply bg-surface-variant text-on-surface;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    // the look of the menu buttons next to it in the header bar; the name stays for screen readers
+    &.compact {
+      @apply h-11 w-11 shrink-0 justify-center p-0;
+
+      .label {
+        @apply sr-only;
+      }
+    }
+  }
+}

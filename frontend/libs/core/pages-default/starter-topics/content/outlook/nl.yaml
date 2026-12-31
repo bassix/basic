@@ -1,0 +1,42 @@
+title: Wat er op de planning staat
+description: 'Welke onderdelen gepland zijn en wat u vandaag al kunt gebruiken.'
+sections:
+  - heading: Wat er vandaag is
+    paragraphs:
+      - 'De website, de beheeromgeving en de modules kunt u nu al gebruiken. Inloggen, rechten, media, e-mail en vormgeving bestaan maar één keer en dienen alle onderdelen. Ook de volgende onderdelen komen straks op dit platform. Een webwinkel vindt er bijvoorbeeld al veel van wat hij nodig heeft. De website verzendt zelf al e-mails.'
+      - 'Een webwinkel, een klantenportaal en bedrijfssoftware zijn gepland. Een datum is er op dit moment nog niet. Elk onderdeel blijft optioneel. Wie alleen een website wil, houdt ook later alleen een website.'
+      - 'De nieuwe onderdelen komen straks als modules. Ze staan dan in dezelfde lijst als het blog en hebben een eigen schakelaar. Op uw website verandert niets zolang u die niet omzet.'
+    picture:
+      alt: 'Links staat wat er vandaag is, namelijk de website, de beheeromgeving en de modules. Rechts staan met streepjeslijnen een webwinkel, een klantenportaal en bedrijfssoftware. Ze zijn gepland en naar keuze. Beide kanten rusten op één gezamenlijk platform met inloggen, rechten, media, e-mail en vormgeving.'
+      caption: 'Doorgetrokken lijnen laten zien wat er is. Streepjeslijnen laten zien wat gepland is.'
+      labels:
+        today: Vandaag
+        site: [Website, 'openbaar, in maximaal zeven talen']
+        admin: [Beheeromgeving, 'pagina’s, media, accounts']
+        modules: [Modules, 'zoals blog, contact, nieuwsbrief']
+        planned: 'Gepland, elk deel naar keuze'
+        shop: [Webwinkel, 'catalogus, winkelwagen, bestelling']
+        portal: [Klantenportaal, 'bestellingen, documenten, berichten']
+        business: [Bedrijfssoftware, dagelijks werk van het team]
+        platform: Eén gezamenlijk platform
+        signin: Inloggen
+        rights: Rechten
+        media: Media
+        mail: E-mail
+        design: Vormgeving
+  - heading: Webwinkel
+    planned: true
+    paragraphs:
+      - 'In de webwinkel kunnen klanten straks uw producten in een catalogus vinden en in de winkelwagen leggen. Daarna bestellen ze. Hij is bedoeld voor projecten die via hun website willen verkopen. Welke betaalmethoden er komen, is nog niet besloten.'
+      - 'Tot die tijd laat u producten op gewone pagina’s zien, met tekst en afbeeldingen. Wie iets wil kopen, schrijft u via het contactformulier. Voor kleine aantallen is dat vaak genoeg. U merkt zo ook welke vragen mensen vóór een aankoop hebben.'
+  - heading: Klantenportaal
+    planned: true
+    paragraphs:
+      - 'In het portaal vinden klanten straks alles wat bij hen hoort. Dat zijn bestellingen, documenten en berichten. Een vraag over een levering stellen ze dan direct bij de bestelling.'
+      - 'Aan het eerste deel wordt nu gebouwd. Met klantaccounts loggen bezoekers straks in en houden ze hun gegevens zelf bij. U bepaalt dan of iedereen zich mag registreren of alleen wie u uitnodigt. Een klantaccount opent nooit de beheeromgeving. Die scheiding geldt straks ook voor het portaal. Tot die tijd schrijven klanten u via het contactformulier.'
+  - heading: Bedrijfssoftware
+    planned: true
+    paragraphs:
+      - 'Achter elke bestelling zit werk. Iemand pakt het pakket in en schrijft de factuur, een collega beantwoordt vragen. Zulk werk krijgt later een plek op hetzelfde platform, met dezelfde accounts en rechten.'
+      - 'Waarmee dat begint, staat nog open. Voor contactaanvragen is er al een gezamenlijke lijst. Uw team wijst een aanvraag daar toe aan een persoon, antwoordt per e-mail en markeert die als afgehandeld. Notities voor collega’s blijven intern.'
+      - 'Wilt u zich voorbereiden, volg dan één gewone vraag van binnenkomst tot afronding. Noteer wie de vraag oppakt en waar die blijft liggen. Met die lijst ziet u later of een van de geplande onderdelen u werk bespaart. Misschien is een duidelijkere zin op de website uiteindelijk al genoeg.'

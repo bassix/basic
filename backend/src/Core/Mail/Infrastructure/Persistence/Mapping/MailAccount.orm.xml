@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Mail\Domain\MailAccount" table="mail_account">
+        <id name="id" type="string" column="id" length="16"/>
+        <field name="version" type="integer" column="version" version="true"><options><option name="default">1</option></options></field>
+        <field name="label" type="string" column="label" length="100"/>
+        <field name="fromName" type="string" column="from_name" length="200"/>
+        <field name="smtpHost" type="string" column="smtp_host" length="253"/>
+        <field name="smtpPort" type="integer" column="smtp_port"/>
+        <field name="smtpEncryption" type="string" column="smtp_encryption" length="16"/>
+        <field name="smtpUsername" type="string" column="smtp_username" length="254"/>
+        <field name="smtpPassword" type="text" column="smtp_password" nullable="true"/>
+        <field name="smtpVerified" type="boolean" column="smtp_verified"/>
+        <field name="smtpActivated" type="boolean" column="smtp_activated"><options><option name="default">0</option></options></field>
+        <field name="smtpVerifiedFingerprint" type="string" column="smtp_verified_fingerprint" length="64" nullable="true"/>
+        <field name="imapHost" type="string" column="imap_host" length="253"/>
+        <field name="imapPort" type="integer" column="imap_port"/>
+        <field name="imapEncryption" type="string" column="imap_encryption" length="16"/>
+        <field name="imapUsername" type="string" column="imap_username" length="254"/>
+        <field name="imapPassword" type="text" column="imap_password" nullable="true"/>
+        <field name="imapVerified" type="boolean" column="imap_verified"/>
+        <field name="replyMode" type="string" column="reply_mode" length="16"><options><option name="default">allowed</option></options></field>
+        <field name="copyMode" type="string" column="copy_mode" length="16"><options><option name="default">none</option></options></field>
+        <field name="sentFolder" type="string" column="sent_folder" length="255"><options><option name="default"></option></options></field>
+        <field name="paused" type="boolean" column="paused"><options><option name="default">0</option></options></field>
+        <field name="signature" type="json" column="signature"><options><option name="default">{}</option></options></field>
+        <field name="journal" type="json" column="journal"/>
+    </entity>
+</doctrine-mapping>

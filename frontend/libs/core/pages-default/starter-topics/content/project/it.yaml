@@ -1,0 +1,44 @@
+title: Il suo progetto passo dopo passo
+description: 'Dalla prima frase alla prossima versione dello starter, passando per i suoi contenuti.'
+sections:
+  - heading: Cominciare da un compito
+    paragraphs:
+      - 'Annoti che cosa devono poter fare i visitatori sul suo sito. Un laboratorio di ceramica vuole, per esempio, che si trovi un corso e si chieda se c’è ancora posto. Da questa frase si capisce quali pagine e moduli servono.'
+      - 'Al laboratorio per iniziare bastano una pagina sui corsi e il modulo di contatto. Un blog o una newsletter possono arrivare più avanti.'
+  - heading: Creare il progetto
+    paragraphs:
+      - 'Il suo team di sviluppo crea il progetto con un comando. Il comando prende una versione pubblicata dello starter, inserisce il suo nome e salva tutto nel suo repository. La presentazione che sta leggendo, a quel punto, non ne fa più parte.'
+      - 'Il progetto ricorda da quale versione è partito. Tutti gli aggiornamenti successivi si basano su questo dato. Poi il team avvia il sito sul proprio computer. Un secondo comando crea lì il primo account per l’amministrazione.'
+    picture:
+      alt: 'Due percorsi stanno uno sopra l’altro. In alto si susseguono le versioni 1, 2 e 3 dello starter. In basso il suo progetto va dalla creazione alla costruzione e all’aggiornamento. La versione 1 è il punto di partenza. La versione 2 si può saltare, la versione 3 si controlla e si adotta. Nessuna nuova versione sovrascrive ciò che ha cambiato in colori, pagine e testi.'
+      caption: 'Si parte da una versione e si decide più avanti quali nuove versioni adottare.'
+      labels:
+        starter: Lo starter
+        first: [Versione 1, il punto di partenza]
+        second: [Versione 2, la può saltare]
+        third: [Versione 3, 'novità, correzioni']
+        own: Il suo progetto
+        create: [Creare, 'nome, lingue, aspetto']
+        grow: [Costruire, 'contenuti, moduli, pagine']
+        update: [Aggiornare, 'controllare e adottare']
+        keep:
+          [
+            Questo resta suo,
+            'Nessuna nuova versione sovrascrive ciò che ha cambiato in colori, pagine e testi.',
+          ]
+  - heading: Definire aspetto e lingue
+    paragraphs:
+      - 'Colori, carattere e spaziature si trovano in un unico file. Il team cambia lì i valori, e sito, amministrazione ed e-mail li seguono. Intanto si misura il contrasto, così il testo resta leggibile. La guida di stile mostra in anticipo ogni elemento con i suoi colori.'
+      - 'Cominci con le lingue che può tenere aggiornate. Il suo team di sviluppo potrà aggiungerne altre in seguito.'
+  - heading: Inserire i contenuti
+    paragraphs:
+      - 'Ora il suo team scrive le prime pagine nell’amministrazione e carica le immagini. Ogni immagine riceve una descrizione per chi non la vede. Nell’anteprima si legge una pagina prima che diventi pubblica.'
+      - 'Attivi i moduli che le servono. Poi mandi una richiesta di prova con il modulo di contatto. Guardi se arriva alla persona giusta.'
+  - heading: Controllare e pubblicare
+    paragraphs:
+      - 'Indichi chi gestisce il sito. I dati entrano nei modelli delle note legali e dell’informativa sulla privacy. Faccia controllare entrambi i testi prima della pubblicazione.'
+      - 'Faccia una volta il percorso dei suoi visitatori, prima su un telefono e poi con la sola tastiera. Chieda lo stesso a qualcuno che non conosce ancora il sito. Dove quella persona esita, di solito manca una frase.'
+  - heading: Adottare le nuove versioni
+    paragraphs:
+      - 'Lo starter continua a crescere. Decide lei quando adottare una nuova versione, e può anche saltarne una. Un comando la porta nel suo progetto. Se lei e lo starter avete cambiato lo stesso punto, il comando si ferma e lo indica.'
+      - 'Provi prima la nuova versione lontano dal sito in uso. Apra le pagine più importanti e mandi un’altra richiesta. Se arriva, la nuova versione può andare online.'

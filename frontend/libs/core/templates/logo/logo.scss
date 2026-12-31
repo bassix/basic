@@ -1,0 +1,63 @@
+@reference "#basic.css";
+
+// Size: 160px below the tablet breakpoint, 260px from it (the artwork is 1300 x 306, the height follows), or the height
+// of the box with `fit="height"`.
+// The logo is corporate identity, not part of a theme (R-21-54): it always uses the two brand tokens, whatever the
+// theme and the scheme of the page.
+:host {
+  @apply block w-40 min-w-0 max-w-full md:w-65;
+
+  svg,
+  img {
+    @apply block h-auto w-full;
+  }
+
+  .compact {
+    @apply sm:hidden;
+  }
+
+  .regular {
+    @apply hidden sm:block;
+  }
+
+  // a logo image of the build-out (brand.json) keeps its own colours
+  picture {
+    @apply contents;
+  }
+
+  .primary {
+    @apply fill-brand-orange;
+  }
+
+  .secondary {
+    @apply fill-brand-blue;
+  }
+
+  .edge {
+    @apply stroke-brand-blue;
+  }
+}
+
+// sized by the height of its box, as in the page header: the width is that of the artwork at this height
+:host([data-fit='height']) {
+  @apply inline-flex h-full w-auto min-w-0 aspect-logo-compact sm:aspect-logo;
+
+  svg,
+  img {
+    @apply h-full w-auto min-w-0 max-w-full object-contain object-left;
+  }
+}
+
+:host([data-fit='height'].compact-only) {
+  @apply aspect-logo-compact;
+}
+
+:host(.compact-only) {
+  .compact {
+    @apply block;
+  }
+
+  .regular {
+    @apply hidden;
+  }
+}

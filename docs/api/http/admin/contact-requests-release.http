@@ -1,0 +1,42 @@
+# POST /api/admin/contact-requests/{id}/release: delivers a request from the spam folder. An unknown id shows the guard; a real release needs a request in the spam folder.
+# Needs a signed-in session: run auth/login.http first, the HTTP client keeps the cookie.
+
+### [negative] Unknown request
+POST {{base}}/api/admin/contact-requests/01890000-0000-7000-8000-000000000404/release
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] an unknown request is 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown request is 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown request is 404");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Unknown request cannot be quarantined
+POST {{base}}/api/admin/contact-requests/01890000-0000-7000-8000-000000000404/spam
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] an unknown spam source is 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an unknown spam source is 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an unknown spam source is 404");
+            throw error;
+        }
+    });
+%}

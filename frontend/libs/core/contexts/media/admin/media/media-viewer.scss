@@ -1,0 +1,110 @@
+@reference "#basic.css";
+
+:host {
+  .viewer-backdrop {
+    @apply fixed inset-0 z-overlay grid place-items-center bg-scrim/60 md:p-4;
+  }
+
+  .viewer {
+    @apply flex h-full w-full min-w-0 flex-col overflow-hidden bg-surface text-on-surface md:rounded-lg;
+  }
+
+  .viewer-header,
+  .viewer-footer {
+    @apply flex shrink-0 flex-wrap items-center justify-between gap-3 border-outline p-3 md:px-5;
+  }
+
+  .document-stage {
+    @apply flex flex-col items-center gap-3 p-6 text-center;
+
+    bx-icon {
+      @apply size-20;
+    }
+
+    a {
+      @apply underline;
+    }
+  }
+
+  .viewer-header {
+    @apply border-b;
+  }
+
+  .heading {
+    @apply min-w-0 flex-1;
+  }
+
+  h2 {
+    @apply truncate font-heading text-headline-6;
+  }
+
+  p,
+  .viewer-footer {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .heading p {
+    @apply truncate;
+  }
+
+  .header-actions {
+    @apply flex shrink-0 items-center gap-2;
+  }
+
+  .viewer-body {
+    @apply grid min-h-0 flex-1 grid-cols-1 grid-rows-1;
+  }
+
+  .viewer-body.with-inspector {
+    @apply grid-rows-2 lg:flex;
+  }
+
+  .stage {
+    @apply relative flex min-h-0 min-w-0 items-center justify-center overflow-hidden bg-surface-variant p-4;
+  }
+
+  .with-inspector .stage {
+    @apply lg:flex-1;
+  }
+
+  .viewer-image {
+    @apply max-h-full max-w-full object-contain;
+  }
+
+  .viewer-image.pending {
+    @apply invisible;
+  }
+
+  .image-problem {
+    @apply absolute inset-0 flex flex-col items-center justify-center gap-3 p-12;
+  }
+
+  .previous,
+  .next {
+    @apply absolute top-1/2 -translate-y-1/2 rounded-full border border-outline bg-surface;
+  }
+
+  .previous {
+    @apply left-3;
+  }
+
+  .next {
+    @apply right-3;
+  }
+
+  .loading {
+    @apply absolute inset-x-4 top-3;
+  }
+
+  .stage-message {
+    @apply absolute inset-x-4 top-4 z-header;
+  }
+
+  .inspector {
+    @apply min-h-0 min-w-0 overflow-y-auto overscroll-contain border-t border-outline bg-surface lg:w-80 lg:shrink-0 lg:border-t-0 lg:border-l;
+  }
+
+  .viewer-footer {
+    @apply border-t;
+  }
+}

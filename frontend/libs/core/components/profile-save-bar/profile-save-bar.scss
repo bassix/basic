@@ -1,0 +1,21 @@
+@reference "#basic.css";
+
+:host {
+  @apply sticky bottom-0 block bg-surface;
+}
+
+div {
+  @apply flex flex-wrap items-center gap-2 border-t border-outline-variant py-4;
+}
+
+span {
+  @apply mr-auto text-body-2;
+}
+
+small {
+  @apply hidden text-body-2 text-on-surface-variant md:inline;
+}
+
+kbd {
+  @apply hidden md:inline;
+}

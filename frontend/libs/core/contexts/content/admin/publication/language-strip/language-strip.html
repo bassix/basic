@@ -1,0 +1,136 @@
+<div class="strip">
+  <h2 class="heading" id="language-strip-heading">
+    {{ 'admin.languageStrip.heading' | transloco }}
+  </h2>
+  <p class="note">{{ 'admin.languageStrip.hint' | transloco }}</p>
+  @if (disabled() || (readonly() && entity() !== 'page')) {
+    <p class="note" role="status">
+      {{
+        (readonly() ? 'admin.blog.trash.readOnly' : 'admin.languageStrip.reason.unsaved')
+          | transloco
+      }}
+    </p>
+  }
+  @if (loaded.error()) {
+    <p class="note" role="alert">{{ 'admin.languageStrip.error.failed' | transloco }}</p>
+  }
+  @if (error(); as key) {
+    <p class="note" [attr.role]="key === 'rateLimit.text' ? 'status' : 'alert'">
+      {{ sentence(key) }}
+    </p>
+  }
+  <ul class="rows" [attr.aria-busy]="busy() || loaded.isLoading()">
+    @for (row of rows(); track row.locale) {
+      <li
+        class="row"
+        [attr.lang]="entity() === 'page' ? displayLocale() : row.locale"
+        [attr.data-state]="row.state"
+      >
+        <div class="summary">
+          <span class="language" [attr.lang]="row.locale">{{ name(row) }}</span>
+          <bx-badge [tone]="tone(row)" [wrap]="entity() === 'page'">{{
+            'admin.languageStrip.state.' + row.state | transloco
+          }}</bx-badge>
+          @if (row.unpublishedChanges) {
+            <bx-badge tone="warning" [wrap]="entity() === 'page'">{{
+              'admin.languageStrip.unpublishedChanges' | transloco
+            }}</bx-badge>
+          }
+          @if (row.state === 'scheduled' && row.publishAt) {
+            <span class="detail">{{
+              'admin.languageStrip.scheduledFor' | transloco: { time: time(row.publishAt) }
+            }}</span>
+          }
+          @if (row.state === 'published' && row.publishedAt) {
+            <span class="detail">{{
+              'admin.languageStrip.publishedOn' | transloco: { time: time(row.publishedAt) }
+            }}</span>
+          }
+        </div>
+        @if (row.overdue === true && row.publishAt) {
+          <bx-alert tone="warning">{{
+            'admin.languageStrip.overdueText' | transloco: { time: time(row.publishAt) }
+          }}</bx-alert>
+        }
+        @if (row.publishFailure; as code) {
+          <bx-alert tone="warning">{{ scheduledFailure(code) }}</bx-alert>
+        }
+        @if (row.transitions.length > 0 && !(readonly() && entity() === 'page')) {
+          <div class="actions">
+            @for (to of row.transitions; track to) {
+              <bx-button
+                variant="secondary"
+                [disabled]="busy() || publishDialog.loading() || reason(row, to) !== null"
+                [attr.title]="why(row, to)"
+                (click)="choose(row, to)"
+                >{{ label(row, to) | transloco
+                }}<span class="visually-hidden"> – {{ name(row) }}</span></bx-button
+              >
+            }
+          </div>
+          @for (why of reasons(row); track why) {
+            <p class="detail">{{ why }}</p>
+          }
+        }
+      </li>
+    }
+  </ul>
+</div>
+<bx-dialog
+  [heading]="'admin.languageStrip.confirm.title' | transloco"
+  [open]="dialogOpen()"
+  (openChange)="$event || cancel()"
+>
+  <p>{{ pendingText() | transloco: { language: pendingName() } }}</p>
+  @if (blogPost() && (pending()?.to === 'published' || pending()?.to === 'scheduled')) {
+    <p>{{ 'admin.pages.area.postListingHint' | transloco }}</p>
+  }
+  @if (notice(); as note) {
+    @if (
+      batchLanguages() !== null || pending()?.to === 'published' || pending()?.to === 'scheduled'
+    ) {
+      <p>{{ note.key | transloco: note.params }}</p>
+    }
+  }
+  @if (pending()?.to === 'scheduled') {
+    <bx-form-field
+      [label]="'admin.languageStrip.confirm.time' | transloco"
+      [error]="timeError() ? (timeError() | transloco) : undefined"
+    >
+      <bx-input
+        type="datetime-local"
+        [step]="1"
+        [(value)]="when"
+        (valueChange)="timeError.set(null)"
+      />
+    </bx-form-field>
+  }
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="cancel()">{{
+      'admin.legal.confirm.cancel' | transloco
+    }}</bx-button>
+    <bx-button [disabled]="busy()" (click)="confirm()">{{
+      'admin.blog.confirm' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>
+
+<bx-publish-dialog
+  #publishDialog
+  [blogPost]="blogPost()"
+  [contentId]="contentId()"
+  [entity]="entity()"
+  [title]="entity() === 'page' ? pageTitle() : pendingName()"
+  [locale]="entity() === 'page' && pageLocales().length > 1 ? undefined : mediaPending()?.locale"
+  [locales]="pageLocales()"
+  [mode]="mediaPending()?.to === 'scheduled' ? 'schedule' : 'publish'"
+  [date]="time(mediaPending()?.publishAt ?? null)"
+  [notice]="notice()"
+  [permissions]="session.me()?.permissions ?? []"
+  [submit]="publishWithImages"
+  (checked)="pageCheck.set($event)"
+  (invalidSchedule)="scheduleInvalid()"
+  (conflicted)="conflict()"
+  (closed)="mediaClosed()"
+  (showInContent)="referenceSelected.emit($event)"
+/>

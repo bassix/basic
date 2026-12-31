@@ -1,0 +1,18 @@
+<ul>
+  @for (color of colors(); track color.name) {
+    <li>
+      <h3 class="category" [bxPalettePair]="color">
+        {{ 'styleguide.buildOuts.palette.names.' + color.name | transloco }}
+      </h3>
+      <span class="swatch" [bxSwatch]="color.background"></span>
+      <dl>
+        <dt>{{ 'styleguide.buildOuts.palette.background' | transloco }}</dt>
+        <dd>{{ color.background }}</dd>
+        <dt>{{ 'styleguide.buildOuts.palette.text' | transloco }}</dt>
+        <dd>{{ color.foreground }}</dd>
+        <dt>{{ 'styleguide.buildOuts.palette.contrast' | transloco }}</dt>
+        <dd>{{ ratio(color.ratio) }}</dd>
+      </dl>
+    </li>
+  }
+</ul>

@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "news-7",
+  "prompt": "a workshop in a bright room, six German colleagues of Central European appearance of different ages and hair colours around a table covered with colored sticky notes and cards, well-groomed and stylishly dressed in business-casual clothes, a woman facilitator in her forties with styled blonde hair facing the camera and smiling, collaborative mood, flattering light, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 207675776,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Workshop zur Seitenstruktur",
+      "en": "Website structure workshop",
+      "fr": "Atelier sur la structure d’un site web",
+      "es": "Taller sobre la estructura de un sitio web",
+      "it": "Un workshop sulla struttura del sito web",
+      "nl": "Workshop over websitestructuur",
+      "pl": "Warsztaty o strukturze strony internetowej"
+    },
+    "alt": {
+      "de": "Sechs Kolleginnen und Kollegen sitzen an einem Tisch mit bunten Notizzetteln und Karten.",
+      "en": "Six colleagues sit at a table covered with colourful sticky notes and cards.",
+      "fr": "Six collègues sont assis à une table couverte de notes adhésives colorées et de fiches.",
+      "es": "Seis compañeros están sentados a una mesa cubierta de notas adhesivas de colores y tarjetas.",
+      "it": "Sei colleghi sono seduti a un tavolo coperto di foglietti adesivi colorati e cartoncini.",
+      "nl": "Zes collega’s zitten aan een tafel vol kleurrijke plakbriefjes en kaarten.",
+      "pl": "Sześć osób z zespołu siedzi przy stole pokrytym kolorowymi karteczkami samoprzylepnymi i kartami."
+    },
+    "caption": {
+      "de": "Ein Planungsworkshop im fiktiven Agenturteam.",
+      "en": "A planning workshop with the fictional agency team.",
+      "fr": "Un atelier de planification avec l’équipe de l’agence fictive.",
+      "es": "Un taller de planificación con el equipo de la agencia ficticia.",
+      "it": "Un workshop di pianificazione con il team dell’agenzia immaginaria.",
+      "nl": "Een planningsworkshop met het team van het fictieve bureau.",
+      "pl": "Warsztaty planowania z zespołem fikcyjnej agencji."
+    }
+  }
+}

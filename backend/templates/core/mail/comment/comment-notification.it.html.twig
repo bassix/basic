@@ -1,0 +1,14 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Un nuovo commento attende la moderazione.'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text %}Articolo: {{ fields.post }}{% endblock %}
+  {% endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text %}Nome: {{ fields.name }}{% endblock %}
+  {% endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text %}{{ fields.message }}{% endblock %}
+  {% endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: publicOrigin ~ fields.path, label: 'Verifica commento'} %}
+{% endblock %}

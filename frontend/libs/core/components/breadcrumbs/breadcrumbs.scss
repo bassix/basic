@@ -1,0 +1,149 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  ol {
+    @apply flex flex-wrap items-center gap-x-1 gap-y-1 type-mark-body;
+  }
+
+  li {
+    @apply inline-flex min-w-0 items-center gap-1;
+  }
+
+  // a long label (a 100-character topic name) wraps inside the row instead of widening the page
+  a,
+  span {
+    @apply min-w-0 wrap-anywhere;
+  }
+
+  a {
+    @apply rounded-sm text-link underline decoration-1 underline-offset-4;
+
+    &:hover {
+      @apply decoration-2;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  [aria-current='page'] {
+    @apply text-on-surface;
+  }
+
+  bx-icon {
+    @apply size-4 text-on-surface-variant;
+  }
+}
+
+// the page identity of a phone toolbar (compact): one line below lg, the current page as its title and at most the level
+// above it, without the start page
+:host(.compact) {
+  ol {
+    @apply max-lg:flex-nowrap;
+  }
+
+  li {
+    @apply max-lg:min-w-0;
+
+    &:not(:nth-last-child(-n + 2)),
+    &:first-child:not(:last-child) {
+      @apply max-lg:hidden;
+    }
+  }
+
+  a,
+  span {
+    @apply max-lg:truncate;
+  }
+
+  [aria-current='page'] {
+    @apply max-lg:type-mark-toolbar;
+  }
+
+  bx-icon {
+    @apply shrink-0;
+  }
+}
+
+// states for the style guide, the same look as the real ones: the first link
+:host([data-state='hover']) li:first-child a {
+  @apply decoration-2;
+}
+
+:host([data-state='focus']) li:first-child a {
+  @apply outline-2 outline-offset-2 outline-focus-ring;
+}
+
+// muted trail (linkTone): colour, underline and weight only; size and spacing stay with the density
+:host([data-link-tone='muted']) {
+  a {
+    @apply text-on-surface-variant no-underline type-mark-regular;
+
+    &:hover {
+      @apply text-link underline decoration-1 underline-offset-4;
+    }
+  }
+
+  [aria-current='page'] {
+    @apply type-mark-regular;
+  }
+}
+
+:host([data-link-tone='muted'][data-state='hover']) li:first-child a {
+  @apply text-link underline decoration-1 underline-offset-4;
+}
+
+// on the dark band (page head tone dark): links in the accent, the current page and the separators in the band colours
+:host([data-tone='dark']) {
+  a {
+    @apply text-on-band-dark-link focus-visible:outline-on-band-dark;
+  }
+
+  [aria-current='page'] {
+    @apply text-on-band-dark;
+  }
+
+  bx-icon {
+    @apply text-on-band-dark-variant;
+  }
+}
+
+:host([data-tone='dark'][data-link-tone='muted']) {
+  a {
+    @apply text-on-band-dark-variant no-underline;
+
+    &:hover {
+      @apply text-on-band-dark-link underline;
+    }
+  }
+}
+
+:host([data-tone='dark'][data-link-tone='muted'][data-state='hover']) li:first-child a {
+  @apply text-on-band-dark-link underline;
+}
+
+:host([data-density='compact']) {
+  ol {
+    @apply gap-x-0 gap-y-0 type-mark-label;
+  }
+
+  a {
+    @apply inline-flex min-h-6 items-center;
+  }
+
+  li {
+    @apply min-w-0 gap-0;
+  }
+
+  a,
+  span {
+    @apply min-w-0 wrap-anywhere;
+  }
+
+  bx-icon {
+    @apply shrink-0;
+  }
+}

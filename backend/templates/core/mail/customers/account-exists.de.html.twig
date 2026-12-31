@@ -1,0 +1,6 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Jemand hat angefragt, diese Adresse für ein Konto bei ' ~ branding.siteName ~ ' zu verwenden. Sie haben bereits ein Konto.'} %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Anmelden'} %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Passwort vergessen? Fordern Sie auf der Anmeldeseite ein neues an. Wenn Sie dies nicht selbst waren, müssen Sie nichts tun.'} %}
+{% endblock %}

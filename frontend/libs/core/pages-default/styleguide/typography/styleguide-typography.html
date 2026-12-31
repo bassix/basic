@@ -1,0 +1,74 @@
+<bx-styleguide-section
+  anchor="basics-typography"
+  titleKey="styleguide.sections.typography.title"
+  whenKey="styleguide.sections.typography.when"
+  [code]="textCode"
+>
+  <div class="specimen">
+    <p>
+      <code>typography.smoothing: '{{ smoothing }}'</code>
+      {{ 'styleguide.typography.smoothing' | transloco }}
+    </p>
+    <h1>{{ 'styleguide.typography.heading' | transloco: { level: 1 } }}</h1>
+    <h2>{{ 'styleguide.typography.heading' | transloco: { level: 2 } }}</h2>
+    <h3>{{ 'styleguide.typography.heading' | transloco: { level: 3 } }}</h3>
+    <h4>{{ 'styleguide.typography.heading' | transloco: { level: 4 } }}</h4>
+    <h5>{{ 'styleguide.typography.heading' | transloco: { level: 5 } }}</h5>
+    <h6>{{ 'styleguide.typography.heading' | transloco: { level: 6 } }}</h6>
+    <p class="lead">{{ 'styleguide.typography.lead' | transloco }}</p>
+    <p>{{ 'styleguide.typography.paragraph' | transloco }}</p>
+    <p>
+      <small>{{ 'styleguide.typography.small' | transloco }}</small>
+    </p>
+    <blockquote>
+      <p>{{ 'styleguide.typography.quote' | transloco }}</p>
+      <footer>
+        <cite>{{ 'styleguide.typography.cite' | transloco }}</cite>
+      </footer>
+    </blockquote>
+    <hr />
+    @let here = anchors.href('basics-typography');
+    <p class="links">
+      <a [href]="here">{{ 'styleguide.typography.linkDefault' | transloco }}</a>
+      <a [href]="here" class="hover">{{ 'styleguide.typography.linkHover' | transloco }}</a>
+      <a [href]="here" class="focus">{{ 'styleguide.typography.linkFocus' | transloco }}</a>
+      <a [href]="here" class="active">{{ 'styleguide.typography.linkActive' | transloco }}</a>
+      <a [href]="here" class="visited">{{ 'styleguide.typography.linkVisited' | transloco }}</a>
+    </p>
+    <dl class="elements">
+      <dt><code>strong</code></dt>
+      <dd>
+        <strong>{{ 'styleguide.typography.strong' | transloco }}</strong>
+      </dd>
+      <dt><code>em</code></dt>
+      <dd>
+        <em>{{ 'styleguide.typography.em' | transloco }}</em>
+      </dd>
+      <dt><code>code</code></dt>
+      <dd>
+        <code>{{ 'styleguide.typography.code' | transloco }}</code>
+      </dd>
+      <dt><code>kbd</code></dt>
+      <dd><kbd>Ctrl</kbd> + <kbd>K</kbd></dd>
+      <dt><code>mark</code></dt>
+      <dd>
+        <mark>{{ 'styleguide.typography.mark' | transloco }}</mark>
+      </dd>
+      <dt><code>abbr</code></dt>
+      <dd>
+        <abbr [title]="'styleguide.typography.abbrTitle' | transloco">HTML</abbr>
+      </dd>
+      <dt><code>sup</code>, <code>sub</code></dt>
+      <dd><span>m<sup>2</sup>, H<sub>2</sub>O</span></dd>
+      <dt><code>del</code>, <code>ins</code></dt>
+      <dd>
+        <del>{{ 'styleguide.typography.del' | transloco }}</del>
+        <ins>{{ 'styleguide.typography.ins' | transloco }}</ins>
+      </dd>
+      <dt><code>time</code></dt>
+      <dd>
+        <time datetime="2026-10-26">{{ date() }}</time>
+      </dd>
+    </dl>
+  </div>
+</bx-styleguide-section>

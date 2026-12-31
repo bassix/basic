@@ -1,0 +1,14 @@
+{% extends 'mail/base.html.twig' %}
+{#- Campaign mail (R-30-31): `newsletter.html` is the one unescaped value; the Newsletter context sanitizes it (mail profile) before it gets here. -#}
+{% block preheader -%}
+  {%- if newsletter.preheader|default('') is not empty -%}
+    {%- include 'mail/_partials/preheader.html.twig' with {text: newsletter.preheader} -%}
+  {%- endif -%}
+{%- endblock %}
+{% block salutation %}{% endblock %}
+{% block content %}
+  {% include 'mail/_partials/newsletter.html.twig' %}
+{% endblock %}
+{% block footerIntro -%}
+  {%- include 'mail/_partials/unsubscribe.html.twig' with {text: 'Recibe este boletín porque se suscribió.', label: 'Darse de baja'} -%}
+{%- endblock %}

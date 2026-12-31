@@ -1,0 +1,97 @@
+@reference "#basic.css";
+
+// no box of its own: the sticky header sticks within the page shell; not on paper (R-23-37)
+:host {
+  @apply contents print:hidden;
+
+  header {
+    // Both rows query the same shell-bounded box, including the muted band outside .frame.
+    @apply @container sticky top-0 z-header h-header glass;
+
+    // glass has a full hairline and a shadow; the header keeps only the bottom line
+    @apply border-0 border-b shadow-none;
+  }
+
+  .frame {
+    @apply h-full;
+  }
+
+  .bar {
+    // a narrow bar or a large text size shrinks the logo, never pushes the menu button off the page (WCAG 1.4.4, 1.4.10, issue 1423)
+    @apply flex h-full min-w-0 max-w-full items-center gap-2 sm:gap-4 xl:gap-6;
+  }
+
+  // the logo takes its height from layout.logoHeight (issue 425); the link is as wide as the logo, also in the grid
+  .brand {
+    @apply flex h-logo max-h-full min-w-0 max-w-full shrink justify-self-start rounded-sm;
+  }
+
+  .brand,
+  .edit-tool,
+  .cta {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+
+  .menu-button {
+    @apply shrink-0;
+  }
+
+  // the navigation takes the room between the logo and the tools; what does not fit moves behind its More button
+  .nav {
+    @apply min-w-0 flex-1;
+  }
+
+  // the claim beside the logo; hidden on a narrow bar, where the logo, account entry and menu button need the room
+  .claim {
+    @apply hidden min-w-0 text-body-2 wrap-anywhere text-on-surface-variant;
+  }
+
+  .edit-tool,
+  .cta {
+    @apply inline-flex min-h-10 items-center justify-center rounded-md;
+  }
+
+  .edit-tool {
+    @apply min-w-10 shrink-0 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface;
+
+    bx-icon {
+      @apply size-6;
+    }
+  }
+
+  .tools {
+    @apply ml-auto flex shrink-0 items-center gap-1 whitespace-nowrap;
+  }
+
+  // below the desktop breakpoint (1024 px) the navigation and the two menus sit in the overlay behind the menu button;
+  // the logo, the account entry and the menu button stay in the bar
+  .wide {
+    @apply hidden;
+  }
+
+  .language-hint {
+    @apply justify-end bg-surface px-4 py-1 text-body-2 text-on-surface-variant;
+  }
+
+  .menu {
+    @apply flex flex-col items-start gap-6;
+  }
+
+  // the call to action: a filled button by tokens, a full touch target, a visible focus ring
+  .cta {
+    @apply bg-primary px-4 text-label text-on-primary no-underline hover:opacity-90;
+  }
+
+  .cta bx-icon {
+    @apply ms-2 size-5;
+  }
+
+  // the open overlay as a picture (preview "menu"): the panel of the full-screen dialog below the bar
+  .open-menu {
+    @apply flex flex-col gap-4 bg-surface p-4;
+  }
+
+  .menu-title {
+    @apply text-headline-6 font-heading text-on-surface;
+  }
+}

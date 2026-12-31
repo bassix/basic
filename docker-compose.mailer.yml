@@ -1,0 +1,53 @@
+# Production-ready defaults of the mailer service; development extras live in docker-compose.mailer.dev.yml.
+# smtp4dev: staging mail sink; SMTP stays internal, IMAP is available on host loopback for an SSH tunnel. POP3 is off.
+# Image user app (1654) is non-root, so all ports are unprivileged; in-memory database, nothing persists.
+# Only DOCKER_MODE=staging selects this file (bin/docker-list.sh), so it also pins the mail of php and worker to the sink:
+# whatever MAILER_DSN the host's .env holds, staging never sends real mail (R-95-54).
+services:
+  php:
+    environment:
+      MAILER_DSN: smtp://mailer:1025
+  worker:
+    environment:
+      MAILER_DSN: smtp://mailer:1025
+  mailer:
+    image: rnwood/smtp4dev:3.15.0@sha256:25c434c1900a9c5b61e17ead0a774d9e81b80554d05cf64719d69e5ea8c66537
+    container_name: ${APP_NAME:?required}_mailer
+    restart: unless-stopped
+    user: "1654:1654"
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      # the image sets SERVEROPTIONS__URLS (upper case); the same spelling overrides it instead of racing with a second variable
+      SERVEROPTIONS__URLS: http://*:8025
+      ServerOptions__Port: "1025"
+      ServerOptions__ImapPort: "1143"
+      ServerOptions__Pop3Port: ""
+      ServerOptions__Database: ""
+      ServerOptions__Users__0__Username: ${MAILER_IMAP_USER:-dev}
+      ServerOptions__Users__0__Password: ${MAILER_IMAP_PASSWORD:-dev-only-password}
+      ServerOptions__Users__0__DefaultMailbox: ${MAILER_MAILBOX:-Default}
+    ports:
+      - ${MAILER_BIND:-127.0.0.1}:${MAILER_WEB_PORT:-10225}:8025
+      - 127.0.0.1:${MAILER_IMAP_PORT:-10227}:1143
+    networks:
+      - internal
+      - external
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8025/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

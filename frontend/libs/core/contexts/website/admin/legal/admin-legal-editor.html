@@ -1,0 +1,200 @@
+<ng-template bxAdminPageActions>
+  <p class="back">
+    <a class="link" routerLink="/settings/legal">{{ 'admin.legal.back' | transloco }}</a>
+  </p></ng-template
+>
+
+@if (loaded.isLoading()) {
+  <bx-skeleton [lines]="10" />
+} @else if (loaded.error()) {
+  <bx-error-state [problem]="problem()" [level]="2">
+    <bx-button actions variant="secondary" icon="refresh" (click)="reload()">
+      {{ 'admin.legal.retry' | transloco }}
+    </bx-button>
+  </bx-error-state>
+} @else {
+  <form class="form" novalidate (submit)="save($event)">
+    <section class="section" aria-labelledby="legal-document">
+      <h2 class="heading" id="legal-document">{{ heading() }}</h2>
+      <dl class="facts">
+        <div class="fact">
+          <dt>{{ 'admin.legal.fact.live' | transloco }}</dt>
+          <dd>
+            @if (published(); as live) {
+              {{ 'admin.legal.fact.revision' | transloco: { revision: live.revision } }} ·
+              <time [attr.datetime]="live.publishedAt">{{ live.publishedAt ?? '' | bxDate }}</time>
+            } @else {
+              {{ 'admin.legal.fact.starter' | transloco }}
+            }
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>{{ 'admin.legal.fact.draft' | transloco }}</dt>
+          <dd>
+            @if (draft(); as open) {
+              {{ 'admin.legal.fact.revision' | transloco: { revision: open.revision } }}
+            } @else {
+              {{ 'admin.legal.fact.noDraft' | transloco }}
+            }
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>{{ 'admin.legal.fact.changed' | transloco }}</dt>
+          <dd>
+            @if (lastChange(); as change) {
+              <time [attr.datetime]="change.at">{{ change.at | bxDate }}</time> · {{ change.by }}
+            } @else {
+              {{ 'admin.legal.fact.never' | transloco }}
+            }
+          </dd>
+        </div>
+      </dl>
+      @if (draft()?.outdated) {
+        <bx-alert tone="warning" [heading]="'admin.legal.outdated.title' | transloco">
+          <p>{{ 'admin.legal.outdated.text' | transloco }}</p>
+          @if (canWrite()) {
+            <bx-button variant="secondary" (click)="continueAsNewDraft()">{{
+              'admin.legal.outdated.start' | transloco
+            }}</bx-button>
+          }
+        </bx-alert>
+      }
+    </section>
+
+    <section class="section" aria-labelledby="legal-text">
+      <h2 class="heading" id="legal-text">{{ 'admin.legal.text' | transloco }}</h2>
+      <p class="note">{{ 'admin.legal.textIntro' | transloco }}</p>
+      @if (templateHint(); as hint) {
+        <p class="note">{{ 'admin.legal.template.' + hint | transloco }}</p>
+      }
+      <bx-form-field
+        [label]="'admin.legal.title' | transloco"
+        [required]="true"
+        [error]="titleError()"
+      >
+        <bx-input [formField]="editor.title" />
+      </bx-form-field>
+      <bx-form-field
+        [label]="'admin.legal.body' | transloco"
+        [required]="true"
+        [error]="bodyError()"
+      >
+        <bx-markdown-editor [formField]="editor.body" />
+      </bx-form-field>
+    </section>
+
+    <section class="section" aria-labelledby="legal-placeholders">
+      <h2 class="heading" id="legal-placeholders">
+        {{ 'admin.legal.placeholders.title' | transloco }}
+      </h2>
+      <p class="note">{{ 'admin.legal.placeholders.intro' | transloco }}</p>
+      <ul class="placeholders">
+        @for (placeholder of loaded.value()?.placeholders ?? []; track placeholder.key) {
+          <li class="placeholder">
+            <code class="key">{{ token(placeholder.key) }}</code>
+            <span class="value">
+              @if (placeholder.masked) {
+                {{ 'admin.legal.placeholders.masked' | transloco }}
+              } @else {
+                {{ placeholder.value || ('admin.legal.placeholders.empty' | transloco) }}
+              }
+            </span>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="legal-preview">
+      <h2 class="heading" id="legal-preview">{{ 'admin.legal.preview.title' | transloco }}</h2>
+      @if (draft() === null) {
+        <p class="note">{{ 'admin.legal.preview.none' | transloco }}</p>
+      } @else if (dirty()) {
+        <p class="note">{{ 'admin.legal.preview.unsaved' | transloco }}</p>
+      } @else {
+        <p class="note">{{ 'admin.legal.preview.intro' | transloco }}</p>
+        <div>
+          <bx-button variant="secondary" [loading]="busy()" (click)="preview()">{{
+            'admin.legal.preview.show' | transloco
+          }}</bx-button>
+        </div>
+      }
+      @if (previewed(); as page) {
+        @if (page.damagedComment) {
+          <bx-alert tone="warning" [heading]="'admin.legal.preview.damagedComment' | transloco" />
+        }
+        <article class="page" [attr.aria-label]="'admin.legal.preview.title' | transloco">
+          <h3 class="page-title">{{ page.title }}</h3>
+          <bx-rich-text [html]="page.bodyHtml" />
+        </article>
+      }
+    </section>
+
+    <div class="actions" bxToastClearance>
+      @switch (outcome()) {
+        @case ('invalid') {
+          <bx-alert tone="error" [heading]="'admin.settings.invalid' | transloco" />
+        }
+        @case ('conflict') {
+          <bx-alert tone="error" [heading]="'admin.legal.conflict.title' | transloco">
+            <p>{{ 'admin.legal.conflict.text' | transloco }}</p>
+            <bx-button variant="secondary" icon="refresh" (click)="reload()">{{
+              'admin.legal.conflict.reload' | transloco
+            }}</bx-button>
+          </bx-alert>
+        }
+        @case ('failed') {
+          <bx-alert tone="error" [heading]="'admin.users.failed' | transloco">{{
+            'auth.failed.text' | transloco
+          }}</bx-alert>
+        }
+      }
+      <p class="status" aria-live="polite">
+        {{ (dirty() ? 'admin.settings.unsaved' : 'admin.settings.upToDate') | transloco }}
+      </p>
+      @if (canWrite()) {
+        <bx-button type="submit" variant="secondary" [loading]="saving()">{{
+          'admin.legal.save' | transloco
+        }}</bx-button>
+      }
+      @if (canPublish()) {
+        <bx-button
+          [disabled]="draft() === null || dirty() || draft()?.outdated === true || busy()"
+          (click)="confirming.set(true)"
+          >{{ 'admin.legal.publish' | transloco }}</bx-button
+        >
+      }
+    </div>
+    <bx-admin-save-recovery [failure]="saveFailure" />
+  </form>
+}
+@if (canPublish()) {
+  <bx-dialog
+    [heading]="'admin.legal.confirm.title' | transloco"
+    [open]="confirming()"
+    (openChange)="confirming.set($event)"
+  >
+    <p>{{ 'admin.legal.confirm.text' | transloco: { document: heading() } }}</p>
+    <ng-container dialog-actions>
+      <bx-button variant="secondary" (click)="confirming.set(false)">{{
+        'admin.legal.confirm.cancel' | transloco
+      }}</bx-button>
+      <bx-button (click)="publish()">{{ 'admin.legal.confirm.publish' | transloco }}</bx-button>
+    </ng-container>
+  </bx-dialog>
+}
+
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="leaving()"
+  (openChange)="$event || answer(false)"
+>
+  <p>{{ 'admin.legal.leave' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>

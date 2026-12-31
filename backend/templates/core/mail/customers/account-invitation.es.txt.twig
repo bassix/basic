@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Se ha creado una cuenta para usted – {{ branding.siteName }}{% endblock %}
+{% block content %}{{ branding.siteName }} ha creado para usted una cuenta con esta dirección de correo. Con la cuenta puede iniciar sesión en nuestro sitio web y ver y cambiar allí sus datos.
+
+Para usarla, elija una contraseña con el enlace siguiente. El enlace solo funciona una vez y es válido hasta el {{ fields.expiresAt }}.
+
+Aceptar invitación: {{ fields.link }}
+
+Si no esperaba este mensaje, no tiene que hacer nada. Mientras no se elija una contraseña con el enlace, nadie puede usar la cuenta.
+{% endblock %}

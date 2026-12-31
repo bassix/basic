@@ -1,0 +1,9 @@
+{
+  "comment": "Operator handbook limits for #2412. Key exceptions by chapter id with maxWords, reason and numeric issue.",
+  "chapterWords": 2500,
+  "shortChapterWords": 300,
+  "taskWords": 500,
+  "stepsPerTask": 7,
+  "exceptions": {},
+  "labelExceptions": []
+}

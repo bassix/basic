@@ -1,0 +1,127 @@
+@reference "#basic.css";
+
+:host {
+  // the menu button of the phone toolbar: a touch target of 44 px
+  .menu {
+    @apply inline-flex size-11;
+  }
+
+  .header {
+    @apply sticky top-0 z-header inset-ring inset-ring-admin-line bg-admin-chrome px-admin-gutter;
+  }
+
+  .header-row {
+    @apply flex min-h-admin-app-bar items-center gap-x-3;
+  }
+
+  .phone-title {
+    @apply min-w-0 flex-1 truncate text-dense-section;
+  }
+
+  .breadcrumbs {
+    @apply hidden min-w-0 flex-1;
+  }
+
+  // Flexible space between navigation and account controls remains available for search and notifications.
+  .actions {
+    @apply ml-auto flex min-w-0 items-center justify-end gap-2;
+  }
+
+  .admin-large-text {
+    .header-row,
+    .actions {
+      @apply flex-wrap;
+    }
+
+    .phone-title {
+      @apply basis-16;
+    }
+  }
+
+  .heading {
+    @apply min-w-0 text-dense-title wrap-anywhere;
+  }
+
+  .page-header {
+    @apply mb-4 flex flex-col gap-3;
+  }
+
+  .page-title,
+  .page-actions {
+    @apply flex min-w-0 flex-wrap items-center gap-2;
+  }
+
+  .meta {
+    @apply text-dense-label text-on-surface-variant wrap-anywhere;
+  }
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  :host:not(.embedded) {
+    .menu {
+      @apply hidden;
+    }
+
+    .header-row {
+      @apply flex-wrap;
+    }
+
+    .breadcrumbs {
+      @apply block basis-40;
+    }
+
+    .phone-title {
+      @apply hidden;
+    }
+  }
+}
+
+@container admin-layout (width >= theme(--breakpoint-lg)) {
+  :host.embedded {
+    .menu {
+      @apply hidden;
+    }
+
+    .header-row {
+      @apply flex-wrap;
+    }
+
+    .breadcrumbs {
+      @apply block basis-40;
+    }
+
+    .phone-title {
+      @apply hidden;
+    }
+  }
+}
+
+@media (width >= theme(--breakpoint-xl)) {
+  :host:not(.embedded) {
+    .page-header {
+      @apply flex-row items-center justify-between;
+    }
+
+    .page-actions {
+      @apply justify-end;
+    }
+  }
+}
+
+@container admin-layout (width >= theme(--breakpoint-xl)) {
+  :host.embedded {
+    .page-header {
+      @apply flex-row items-center justify-between;
+    }
+
+    .page-actions {
+      @apply justify-end;
+    }
+  }
+}
+
+@media (width < theme(--breakpoint-lg)) {
+  :host:not(.embedded) .list-heading {
+    @apply sr-only;
+  }
+}

@@ -1,0 +1,21 @@
+@reference "#basic.css";
+
+:host {
+  @apply inline-flex text-primary;
+
+  bx-icon {
+    @apply size-6;
+  }
+
+  .visually-hidden {
+    @apply sr-only;
+  }
+}
+
+:host([data-size='sm']) bx-icon {
+  @apply size-4;
+}
+
+:host([data-size='lg']) bx-icon {
+  @apply size-12;
+}

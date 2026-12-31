@@ -1,0 +1,232 @@
+<ng-template #mark let-tone let-area="area">
+  <svg class="mark" viewBox="0 0 20 12" aria-hidden="true" [attr.data-tone]="tone">
+    @if (area) {
+      <path d="M0 3H20V12H0Z" fill="currentColor" fill-opacity="0.2" />
+    }
+    <path
+      class="stroke"
+      stroke-linecap="round"
+      [attr.d]="tone === 2 ? 'M1 6H6M14 6H19' : area ? 'M0 3H20' : 'M1 6H19'"
+    />
+    <circle
+      cx="10"
+      [class]="tone === 2 ? 'ring' : 'dot'"
+      [attr.cy]="area ? 3 : 6"
+      [attr.r]="tone === 2 ? 2.5 : 3"
+    />
+  </svg>
+</ng-template>
+<ul class="legend">
+  @if (loading()) {
+    <li class="shape bx-pulse" aria-hidden="true"></li>
+  }
+  @for (line of loading() ? [] : series(); track line.key; let index = $index) {
+    <li>
+      <ng-container
+        [ngTemplateOutlet]="mark"
+        [ngTemplateOutletContext]="{ $implicit: index + 1, area: line.shape === 'area' }"
+      />
+      {{ line.label }}
+    </li>
+  }
+  @if (reference(); as average) {
+    <li>
+      <svg class="mark" viewBox="0 0 20 12" aria-hidden="true">
+        <path class="reference" stroke-width="1.5" stroke-dasharray="5 3" d="M0 6H20" />
+      </svg>
+      {{ average.label }}
+    </li>
+  }
+  @if (hasEmptyDays()) {
+    <li>
+      <svg class="mark" viewBox="0 0 20 12" aria-hidden="true">
+        <circle class="empty" stroke-width="1.5" cx="10" cy="6" r="3.5" />
+      </svg>
+      {{ 'trend.nothing' | transloco }}
+    </li>
+  }
+  @if (countedSince() && drawing() && !drawing()?.before) {
+    <li>{{ countedSince() }}</li>
+  }
+  @for (remark of notes(); track remark) {
+    <li>{{ remark }}</li>
+  }
+</ul>
+<div #box class="box">
+  @if (loading()) {
+    <bx-skeleton shape="block" height="fill" />
+  } @else if (view() === 'table') {
+    <bx-table
+      [caption]="label()"
+      [columns]="columns()"
+      [rows]="rows()"
+      [footer]="firstRow()"
+      [striped]="true"
+      [fill]="true"
+    />
+  } @else {
+    <div
+      class="plot"
+      role="slider"
+      tabindex="0"
+      aria-valuemin="1"
+      [attr.aria-label]="'trend.pick' | transloco"
+      [attr.aria-valuemax]="days().length"
+      [attr.aria-valuenow]="(marked() ?? days().length - 1) + 1"
+      [attr.aria-valuetext]="spoken()"
+      (pointermove)="point($event)"
+      (pointerdown)="point($event)"
+      (pointerleave)="leave($event)"
+      (focus)="focus()"
+      (blur)="marked.set(null)"
+      (keydown)="press($event)"
+    >
+      @if (drawing(); as chart) {
+        <svg
+          class="drawing"
+          aria-hidden="true"
+          [attr.width]="chart.frame.width"
+          [attr.height]="chart.frame.height"
+          [attr.viewBox]="'0 0 ' + chart.frame.width + ' ' + chart.frame.height"
+        >
+          <defs>
+            <linearGradient [id]="gradient" data-tone="1" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="currentColor" stop-opacity="0.26" />
+              <stop offset="1" stop-color="currentColor" stop-opacity="0.05" />
+            </linearGradient>
+          </defs>
+          @for (tick of chart.ticks; track tick.y; let first = $first) {
+            <path
+              class="guide"
+              shape-rendering="crispEdges"
+              [class.base]="first"
+              [attr.d]="'M' + chart.left + ' ' + tick.y + 'H' + chart.frame.width"
+            />
+            <text x="0" dominant-baseline="central" [attr.y]="tick.y">
+              {{ tick.text }}
+            </text>
+          }
+          @for (day of chart.days; track day.x) {
+            <text [attr.x]="day.x" [attr.y]="day.y" [attr.text-anchor]="day.anchor">
+              {{ day.text }}
+            </text>
+          }
+          @for (line of chart.lines; track line.key) {
+            @if (line.area) {
+              <path [attr.d]="line.area" [attr.fill]="'url(#' + gradient + ')'" />
+            }
+          }
+          @if (chart.reference !== null) {
+            <path
+              class="reference"
+              stroke-width="1.5"
+              stroke-dasharray="6 4"
+              [attr.d]="'M' + chart.left + ' ' + chart.reference + 'H' + chart.frame.width"
+            />
+          }
+          @for (line of chart.lines; track line.key; let index = $index) {
+            <g stroke-linecap="round" stroke-linejoin="round" [attr.data-tone]="index + 1">
+              <path
+                class="stroke"
+                [attr.stroke-dasharray]="index === 1 ? '6 4' : null"
+                [attr.d]="line.closed"
+              />
+              <path class="stroke" stroke-dasharray="1 5" [attr.d]="line.open" />
+              @for (dot of line.dots; track dot.x) {
+                <circle
+                  r="4"
+                  [class]="index === 1 ? 'ring' : 'dot'"
+                  [attr.cx]="dot.x"
+                  [attr.cy]="dot.y"
+                />
+              }
+              @if (line.end; as end) {
+                <circle
+                  r="4"
+                  [class]="index === 1 ? 'ring' : 'dot'"
+                  [attr.cx]="end.x"
+                  [attr.cy]="end.y"
+                />
+              }
+            </g>
+          }
+          @for (day of chart.empty; track day.x) {
+            <circle class="empty" stroke-width="1.5" r="3.5" [attr.cx]="day.x" [attr.cy]="day.y" />
+          }
+          @if (cursor(); as cursor) {
+            <path class="cursor" [attr.d]="'M' + cursor.x + ' ' + chart.top + 'V' + chart.base" />
+            @if (cursor.counted) {
+              @for (value of cursor.values; track value.key; let index = $index) {
+                <circle
+                  r="5"
+                  [class]="index === 1 ? 'ring' : 'dot'"
+                  [attr.data-tone]="index + 1"
+                  [attr.cx]="cursor.x"
+                  [attr.cy]="value.y"
+                />
+              }
+            }
+          } @else if (chart.peak) {
+            <circle
+              class="dot"
+              r="4"
+              data-tone="1"
+              [attr.cx]="chart.peak.x"
+              [attr.cy]="chart.peak.y"
+            />
+          }
+          @if (!cursor() || (chart.numbered && !chart.narrow)) {
+            @for (value of chart.values; track value.index) {
+              @if (value.index !== cursor()?.index) {
+                <text
+                  class="value"
+                  paint-order="stroke"
+                  stroke-linejoin="round"
+                  [attr.x]="value.x"
+                  [attr.y]="value.y"
+                  [attr.text-anchor]="value.anchor"
+                >
+                  {{ value.text }}
+                </text>
+              }
+            }
+          }
+        </svg>
+        @if (chart.before) {
+          <p class="since">
+            <span>{{ countedSince() }}</span>
+          </p>
+        }
+        @if (cursor(); as cursor) {
+          <div class="layer" aria-hidden="true" [class.mirrored]="cursor.mirrored">
+            <span class="room"></span>
+            <div class="values">
+              <p class="title">{{ cursor.title }}</p>
+              @if (cursor.missing) {
+                <p>{{ cursor.missing }}</p>
+              } @else {
+                <dl>
+                  @for (value of cursor.values; track value.key; let index = $index) {
+                    <div>
+                      <dt>
+                        <ng-container
+                          [ngTemplateOutlet]="mark"
+                          [ngTemplateOutletContext]="{
+                            $implicit: index + 1,
+                            area: series()[index]?.shape === 'area',
+                          }"
+                        />
+                        {{ value.label }}
+                      </dt>
+                      <dd>{{ value.text }}</dd>
+                    </div>
+                  }
+                </dl>
+              }
+            </div>
+          </div>
+        }
+      }
+    </div>
+  }
+</div>

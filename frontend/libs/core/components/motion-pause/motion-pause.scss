@@ -1,0 +1,10 @@
+@reference "#basic.css";
+
+// The place is kept while there is nothing to pause, so the page does not move when the sign comes.
+:host {
+  @apply pointer-events-auto inline-flex size-11 items-center justify-center print:hidden;
+}
+
+:host([data-look='boxed']) {
+  @apply size-12;
+}

@@ -1,0 +1,25 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% if fields.customerAccessOnly|default('0') == '1' %}
+    {% include 'mail/_partials/paragraph.html.twig' with {text: 'Il Suo accesso cliente è terminato. Il Suo accesso all’amministrazione rimane.'} %}
+  {% elseif fields.closedAt is defined %}
+    {% embed 'mail/_partials/paragraph.html.twig' %}
+    {% block text -%}
+      Il Suo account su {{ branding.siteName }} è stato chiuso il {{ fields.closedAt }} e non può
+      più essere utilizzato.
+    {%- endblock %}
+    {% endembed %}
+  {% else %}
+    {% include 'mail/_partials/paragraph.html.twig' with {text: 'Qualcuno, probabilmente Lei, ha appena inserito questo indirizzo e-mail su ' ~ branding.siteName ~ '. Non abbiamo potuto completare la richiesta con questo indirizzo.'} %}
+  {% endif %}
+  {% if footer.links.contactForm is defined %}
+    {% include 'mail/_partials/button.html.twig' with {url: footer.links.contactForm, label: 'Ci contatti'} %}
+  {% endif %}
+  {% if fields.customerAccessOnly|default('0') != '1' %}
+    {% if fields.closedAt is defined %}
+      {% include 'mail/_partials/paragraph.html.twig' with {text: 'Per utilizzarlo di nuovo o chiedere la cancellazione dei Suoi dati, ci contatti.'} %}
+    {% else %}
+      {% include 'mail/_partials/paragraph.html.twig' with {text: 'Per utilizzare questo indirizzo con noi o chiedere la cancellazione dei Suoi dati, ci contatti. Se non è stato Lei, non deve fare nulla.'} %}
+    {% endif %}
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Vous êtes invité·e à l’administration de {{ branding.siteName }}. Utilisez le lien ci-dessous
+    pour choisir votre propre mot de passe ; il fonctionne une seule fois et expire le
+    {{ fields.expiresAt }}.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Choisir mon mot de passe'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Si vous n’attendiez pas cette invitation, ignorez ce message ; aucun compte ne devient
+    utilisable sans le lien.
+  {%- endblock -%}
+  {%- endembed %}
+  {% embed 'mail/_partials/note.html.twig' -%}
+  {%- block text %}Ce message a été envoyé automatiquement.{% endblock -%}
+  {%- endembed %}
+{% endblock %}

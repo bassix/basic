@@ -1,0 +1,140 @@
+<div
+  class="viewer-backdrop"
+  (click)="backdrop($event)"
+  (keydown)="keys($event)"
+  role="presentation"
+>
+  <section
+    #modal
+    class="viewer"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="uid + '-title'"
+    tabindex="-1"
+    cdkTrapFocus
+    [cdkTrapFocusAutoCapture]="true"
+  >
+    <header class="viewer-header">
+      <div class="heading">
+        <h2 [id]="uid + '-title'">{{ label() }}</h2>
+        <p>{{ current()?.filename }}</p>
+      </div>
+      <div class="header-actions">
+        <bx-button
+          variant="secondary"
+          class="detail-toggle"
+          [expanded]="inspecting()"
+          (click)="toggleInspector()"
+        >
+          {{ (inspecting() ? 'media.viewer.hideDetails' : 'media.viewer.details') | transloco }}
+        </bx-button>
+        <bx-icon-button
+          icon="close"
+          [label]="kindText('media.viewer.close') | transloco"
+          (click)="close()"
+        />
+      </div>
+    </header>
+    <div class="viewer-body" [class.with-inspector]="inspecting()">
+      <div #stage class="stage">
+        @if (error()) {
+          <div class="stage-message">
+            <bx-alert live="assertive" [tone]="error() === resultsChanged ? 'info' : 'error'"
+              >{{ kindText(error()) | transloco
+              }}<bx-button (click)="retry()">{{ 'media.retry' | transloco }}</bx-button></bx-alert
+            >
+          </div>
+        }
+        @if (loading()) {
+          <div class="loading">
+            <bx-progress [label]="kindText('media.viewer.loading') | transloco" />
+          </div>
+        }
+        @if (preview(); as image) {
+          @for (attempt of [imageAttempt()]; track attempt) {
+            <img
+              [attr.width]="image.width"
+              [attr.height]="image.height"
+              class="viewer-image"
+              [class.pending]="!imageLoaded() || imageFailed()"
+              [attr.sizes]="imageSizes()"
+              [attr.srcset]="sourceSet()"
+              [src]="image.url"
+              [alt]="current()?.alt?.[locale()] ?? ''"
+              (load)="loaded(image.url)"
+              (error)="failed(image.url)"
+            />
+          }
+          @if (imageFailed()) {
+            <div class="image-problem">
+              <p role="status">{{ 'media.viewer.imageFailed' | transloco }}</p>
+              <bx-button (click)="retryImage()">{{ 'media.retry' | transloco }}</bx-button>
+            </div>
+          } @else if (!imageLoaded()) {
+            <div class="loading">
+              <bx-progress [label]="kindText('media.viewer.loading') | transloco" />
+            </div>
+          }
+        } @else if (current(); as item) {
+          @if (item.kind === 'document' && item.status === 'ready') {
+            <div class="document-stage">
+              <bx-icon name="article" />
+              <p>{{ label() }}</p>
+              @if (item.originalUrl) {
+                <a [href]="item.originalUrl" download>{{ 'media.downloadOriginal' | transloco }}</a>
+              }
+            </div>
+          } @else {
+            <p role="status">
+              {{
+                (item.status === 'ready'
+                  ? 'media.viewer.imageFailed'
+                  : kindText('media.status.' + item.status)
+                ) | transloco
+              }}
+            </p>
+          }
+        } @else {
+          <p role="status">{{ 'media.status.failed' | transloco }}</p>
+        }
+        <bx-icon-button
+          class="previous"
+          icon="chevron_left"
+          [label]="kindText('media.viewer.previous') | transloco"
+          [disabled]="!previous() || loading()"
+          (click)="navigate(-1)"
+        />
+        <bx-icon-button
+          class="next"
+          icon="chevron_right"
+          [label]="kindText('media.viewer.next') | transloco"
+          [disabled]="!next() || loading()"
+          (click)="navigate(1)"
+        />
+      </div>
+      @if (inspecting() && inspectorAsset(); as item) {
+        <aside class="inspector" [attr.aria-label]="kindText('media.details') | transloco">
+          <bx-media-detail
+            [embedded]="true"
+            [trashContext]="context().query.trashed === true"
+            [asset]="item"
+            [locale]="locale()"
+            [defaultLocale]="defaultLocale()"
+            [permissions]="permissions()"
+            (closed)="detailClosed()"
+            (changed)="detailChanged()"
+            (updated)="detailUpdated($event)"
+            (deleted)="detailDeleted()"
+            (move)="moveCurrent($event)"
+          />
+        </aside>
+      }
+    </div>
+    <footer class="viewer-footer">
+      <span role="status" aria-live="polite">{{
+        'media.viewer.position' | transloco: { position: position(), total: page().total }
+      }}</span
+      ><span>{{ 'media.viewer.shortcuts' | transloco }}</span>
+    </footer>
+  </section>
+</div>

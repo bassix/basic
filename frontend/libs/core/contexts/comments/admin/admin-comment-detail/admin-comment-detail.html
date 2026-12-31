@@ -1,0 +1,134 @@
+@let entry = !loading() && !failed() ? current() : null;
+<ng-template
+  bxAdminPageActions
+  [bxAdminPageStatus]="
+    entry ? { tone: tones[entry.status], label: t('status.' + entry.status) } : null
+  "
+  [bxAdminPageMeta]="entry ? entry.name + ' · ' + (entry.createdAt | bxDate) : null"
+>
+  <bx-button class="back" variant="tertiary" (click)="back.emit()">{{ t('back') }}</bx-button>
+  @if (entry; as row) {
+    @for (action of actions().allowed(row); track action) {
+      <bx-button
+        [variant]="action === 'delete' ? 'danger' : 'secondary'"
+        [disabled]="actions().selection.busy()"
+        (click)="actions().prepare(action, row)"
+      >
+        {{ actionKey(action) | transloco }}
+      </bx-button>
+    }
+  }
+</ng-template>
+@if (loading()) {
+  <bx-skeleton [lines]="6" />
+} @else if (failed()) {
+  <bx-error-state [problem]="{ title: t('loadError') }" [level]="2">
+    <bx-button actions variant="secondary" (click)="retry.emit()">{{ t('retry') }}</bx-button>
+  </bx-error-state>
+} @else if (current(); as row) {
+  <section class="detail">
+    @if (row.postGone) {
+      <bx-alert tone="warning">{{ t('postGone') }}</bx-alert>
+    }
+    <p class="message">{{ row.message }}</p>
+    <dl class="facts">
+      <div>
+        <dt>{{ t('author') }}</dt>
+        <dd>{{ row.name }} · {{ t('kind.' + row.kind) }}</dd>
+      </div>
+      @if (row.email) {
+        <div>
+          <dt>{{ t('email') }}</dt>
+          <dd>{{ row.email }}</dd>
+        </div>
+      }
+      <div *bxRecordCustomer="'comment'; id: row.id; let customer">
+        <dt>{{ 'admin.people.related.customer' | transloco }}</dt>
+        <dd>
+          <a
+            class="customer-link"
+            [queryParams]="{ owner: 'record' }"
+            [routerLink]="['/customers', customer.id]"
+            >{{ customer.label }}</a
+          >
+        </dd>
+      </div>
+      <div>
+        <dt>{{ t('post') }}</dt>
+        <dd>
+          {{ row.postTitle }}
+          @if (session.can('page.read') && !row.postGone) {
+            <bx-button variant="tertiary" (click)="post.emit(row.post)">{{
+              t('editPost')
+            }}</bx-button>
+          }
+          @if (row.address) {
+            <bx-link [href]="row.address" [external]="true">{{ t('viewPost') }}</bx-link>
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>{{ t('language') }}</dt>
+        <dd>{{ languageName(row.locale) }}</dd>
+      </div>
+      <div>
+        <dt>{{ t('received') }}</dt>
+        <dd>
+          <time [attr.datetime]="row.createdAt">{{ row.createdAt | bxDate }}</time>
+        </dd>
+      </div>
+      <div>
+        <dt>{{ t('state') }}</dt>
+        <dd>
+          {{ t('status.' + row.status) }} · {{ row.statusAt | bxDate }}
+          @if (row.statusBy) {
+            · {{ row.statusBy }}
+          }
+        </dd>
+      </div>
+    </dl>
+    <section class="thread" [attr.aria-label]="t('thread')">
+      <h2>{{ t('thread') }}</h2>
+      @for (entry of thread(); track entry.id) {
+        <article>
+          <h3>
+            {{ entry.name }}
+            @if (entry.kind === 'team') {
+              <bx-badge tone="info">{{ t('kind.team') }}</bx-badge>
+            }
+          </h3>
+          <time [attr.datetime]="entry.createdAt">{{ entry.createdAt | bxDate }}</time>
+          <bx-badge [tone]="tones[entry.status]">{{ t('status.' + entry.status) }}</bx-badge>
+          <p class="message">{{ entry.message }}</p>
+        </article>
+      }
+    </section>
+    @if (canReply(row)) {
+      <form class="reply" (submit)="reply().publish($event)">
+        <h2>{{ t('reply') }}</h2>
+        @if (reply().error()) {
+          <bx-alert class="reply-error" tabindex="-1" tone="error">
+            {{ t(reply().error()) }}
+            <bx-button variant="secondary" (click)="retry.emit()">{{ t('retry') }}</bx-button>
+          </bx-alert>
+        }
+        <bx-form-field
+          [label]="t('reply')"
+          [error]="
+            reply().fields.message().touched() && reply().fields.message().invalid()
+              ? t('messageError')
+              : ''
+          "
+        >
+          <bx-textarea [formField]="reply().fields.message" />
+        </bx-form-field>
+        <bx-form-field [label]="t('publishAs')">
+          <bx-select [formField]="reply().fields.as" [options]="publishAs()" />
+        </bx-form-field>
+        <bx-button type="submit" [disabled]="reply().busy() || actions().selection.busy()">
+          {{ t(row.status === 'pending' ? 'approveReply' : 'publishReply') }}
+        </bx-button>
+      </form>
+    }
+  </section>
+}

@@ -1,0 +1,832 @@
+# Run auth/login.http first with an Admin or Editorial session.
+# The synthetic upload is read back and deleted in the same run.
+# The deliberately non-UUID ID cannot identify stored media, so refusals never mutate existing data.
+
+### [smoke] The admin media list answers even when empty
+GET {{base}}/api/admin/media
+Accept: application/json
+
+> {%
+    client.test("[smoke] The admin media list answers even when empty", () => {
+        try {
+            const page = response.body;
+            client.assert(response.status === 200 && Array.isArray(page.items) && Number.isInteger(page.total) && page.total >= 0 && page.page === 1 && page.pages === Math.max(1, Math.ceil(page.total / 20)) && page.items.length === Math.min(page.total, 20), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] The admin media list answers even when empty");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] The admin media list answers even when empty");
+            throw error;
+        }
+    });
+%}
+
+# Plain uploads accept identical content as a new asset (202).
+# Opt in with duplicateAction=detect to receive 409 media_duplicate with one readable candidate.
+# The candidate includes trashed (boolean); trashed images/documents have canReplace=false. Restore in Trash.
+# To keep both, resubmit this multipart body with duplicateAction=keep_both and a stable UUID operationId.
+# Reuse that operationId only for retries of the same file and captured folder.
+# To replace an existing image, use duplicateAction=replace, replaceId=<candidate UUID>,
+# version=<current asset version> and a stable operationId. Requires media.update on that asset.
+# The id, references, editorial metadata and folder stay unchanged; verified previews activate atomically.
+### [write] Upload a synthetic image
+POST {{base}}/api/admin/media
+Accept: application/json
+Content-Type: multipart/form-data; boundary=qa-media-boundary
+Origin: {{base}}
+X-Requested-With: XMLHttpRequest
+
+--qa-media-boundary
+Content-Disposition: form-data; name="file"; filename="qa-media.png"
+Content-Type: image/png
+
+< ../fixtures/media.png
+--qa-media-boundary--
+
+> {%
+    client.test("[write] Upload a synthetic image", () => {
+        try {
+            const item = response.body;
+            client.assert(response.status === 202 && /^[0-9a-f-]{36}$/.test(item.id) && item.status === "processing" && item.kind === "image" && Array.isArray(item.variants) && item.variants.length === 0, String(response.status));
+            client.assert(response.headers.valueOf("Location") === "/api/admin/media/" + item.id, "upload Location");
+            client.global.set("media_upload_id", item.id);
+            client.log("HTTP-CHECK PASS [write] Upload a synthetic image");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Upload a synthetic image");
+            throw error;
+        }
+    });
+%}
+
+### [write] Poll the uploaded image
+GET {{base}}/api/admin/media/{{media_upload_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] Poll the uploaded image", () => {
+        try {
+            const item = response.body;
+            client.assert(response.status === 200 && item.id === client.global.get("media_upload_id") && ["processing", "ready", "failed"].includes(item.status), String(response.status));
+            client.global.set("media_upload_version", item.version);
+            const fields = ["id", "kind", "trashed", "width", "height", "variants", "alt", "title", "version", "key", "status", "caption", "filename", "originalBytes", "mime", "uploadedAt", "folderId", "formerFolderName", "releaseState", "releaseRevision", "releaseCurrent", "regeneration", "publicUrl", "originalUrl"];
+            client.assert(item.releaseCurrent === false && item.regeneration === null, "new uploads have no release or regeneration");
+            client.assert(item.releaseState === "protected" && item.releaseRevision === 0 && item.publicUrl === null && item.originalUrl === "/api/admin/media/" + item.id + "/original", "protected upload delivery");
+            client.assert(item.variants.every(variant => variant.url.startsWith("/api/admin/media/" + item.id + "/preview/")), "private variants");
+            if (item.status === "failed") {
+                fields.push("error");
+                client.assert(["image_invalid", "disk_full"].includes(item.error.code) && Object.keys(item.error).join() === "code", "safe error code");
+            }
+            client.assert(Object.keys(item).sort().join() === fields.sort().join(), "item allowlist");
+            client.log("HTTP-CHECK PASS [write] Poll the uploaded image");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Poll the uploaded image");
+            throw error;
+        }
+    });
+%}
+
+### [write] Trash only the uploaded image
+POST {{base}}/api/admin/media/{{media_upload_id}}/trash
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version": {{media_upload_version}}}
+
+> {%
+    client.test("[write] Trash only the uploaded image", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true && response.body.releaseState === "protected" && response.body.id === client.global.get("media_upload_id") && Number.isInteger(response.body.version) && response.body.version > client.global.get("media_upload_version"), String(response.status));
+            client.global.set("media_upload_version", response.body.version);
+            client.log("HTTP-CHECK PASS [write] Trash only the uploaded image");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Trash only the uploaded image");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the trashed upload
+GET {{base}}/api/admin/media/{{media_upload_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the trashed upload", () => {
+        try {
+            const item = response.body;
+            client.assert(response.status === 200 && item.id === client.global.get("media_upload_id") && item.trashed === true && item.releaseState === "protected" && Number.isInteger(item.version) && item.version === client.global.get("media_upload_version"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the trashed upload");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the trashed upload");
+            throw error;
+        }
+    });
+%}
+
+### [write] Restore only the uploaded image
+POST {{base}}/api/admin/media/{{media_upload_id}}/restore
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version": {{media_upload_version}}}
+
+> {%
+    client.test("[write] Restore only the uploaded image", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === false && response.body.releaseState === "protected" && response.body.id === client.global.get("media_upload_id") && Number.isInteger(response.body.version) && response.body.version > client.global.get("media_upload_version"), String(response.status));
+            client.global.set("media_upload_version", response.body.version);
+            client.log("HTTP-CHECK PASS [write] Restore only the uploaded image");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Restore only the uploaded image");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the protected restored upload
+GET {{base}}/api/admin/media/{{media_upload_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the protected restored upload", () => {
+        try {
+            const item = response.body;
+            client.assert(response.status === 200 && item.id === client.global.get("media_upload_id") && item.trashed === false && item.releaseState === "protected" && Number.isInteger(item.version) && item.version === client.global.get("media_upload_version"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the protected restored upload");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the protected restored upload");
+            throw error;
+        }
+    });
+%}
+
+### [write] Trash the restored upload
+POST {{base}}/api/admin/media/{{media_upload_id}}/trash
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version": {{media_upload_version}}}
+
+> {%
+    client.test("[write] Trash the restored upload", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true && response.body.releaseState === "protected" && response.body.id === client.global.get("media_upload_id") && Number.isInteger(response.body.version) && response.body.version > client.global.get("media_upload_version"), String(response.status));
+            client.global.set("media_upload_version", response.body.version);
+            client.log("HTTP-CHECK PASS [write] Trash the restored upload");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Trash the restored upload");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the upload before permanent deletion
+GET {{base}}/api/admin/media/{{media_upload_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the upload before permanent deletion", () => {
+        try {
+            const item = response.body;
+            client.assert(response.status === 200 && item.id === client.global.get("media_upload_id") && item.trashed === true && item.releaseState === "protected" && Number.isInteger(item.version) && item.version === client.global.get("media_upload_version"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the upload before permanent deletion");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the upload before permanent deletion");
+            throw error;
+        }
+    });
+%}
+
+### [write] Delete only the uploaded image
+# A DELETE needs Content-Type: application/json and an Origin of the site, even without a body; otherwise 403 "Mutation headers refused" (docs/operations.md, "Admin API writes by hand").
+DELETE {{base}}/api/admin/media/{{media_upload_id}}?version={{media_upload_version}}
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[write] Delete only the uploaded image", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Delete only the uploaded image");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Delete only the uploaded image");
+            throw error;
+        }
+    });
+%}
+
+### [write] The deleted upload is not found
+GET {{base}}/api/admin/media/{{media_upload_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] The deleted upload is not found", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [write] The deleted upload is not found");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The deleted upload is not found");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Missing media detail is not found
+GET {{base}}/api/admin/media/qa-http-missing-media
+Accept: application/json
+
+> {%
+    client.test("[negative] Missing media detail is not found", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Missing media detail is not found");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Missing media detail is not found");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Missing media usages are not found
+GET {{base}}/api/admin/media/qa-http-missing-media/usages
+Accept: application/json
+
+> {%
+    client.test("[negative] Missing media usages are not found", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Missing media usages are not found");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Missing media usages are not found");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Missing media cannot be patched
+PATCH {{base}}/api/admin/media/qa-http-missing-media
+Accept: application/json
+Content-Type: application/merge-patch+json
+Origin: {{base}}
+
+{
+  "version": 1,
+  "alt": {"en": "Synthetic HTTP collection media"},
+  "publicName": "synthetic-http-collection-media"
+}
+
+> {%
+    client.test("[negative] Missing media cannot be patched", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Missing media cannot be patched");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Missing media cannot be patched");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Missing media cannot be deleted
+DELETE {{base}}/api/admin/media/qa-http-missing-media?version=1
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[negative] Missing media cannot be deleted", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Missing media cannot be deleted");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Missing media cannot be deleted");
+            throw error;
+        }
+    });
+%}
+
+# These probes reuse only the synthetic ID deleted above; no existing asset is released.
+
+### [negative] The deleted original is not found
+GET {{base}}/api/admin/media/{{media_upload_id}}/original
+Accept: application/json
+
+> {%
+    client.test("[negative] The deleted original is not found", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            const cache = response.headers.valueOf("Cache-Control");
+            client.assert(cache.includes("private") && cache.includes("no-store"), "unavailable bytes are not cached");
+            client.log("HTTP-CHECK PASS [negative] The deleted original is not found");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] The deleted original is not found");
+            throw error;
+        }
+    });
+%}
+
+### [negative] The deleted private preview is not found
+GET {{base}}/api/admin/media/{{media_upload_id}}/preview/v1-0000000000000000000000000000000000000000000000000000000000000000/8.webp
+Accept: application/json
+
+> {%
+    client.test("[negative] The deleted private preview is not found", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            const cache = response.headers.valueOf("Cache-Control");
+            client.assert(cache.includes("private") && cache.includes("no-store"), "unavailable bytes are not cached");
+            client.log("HTTP-CHECK PASS [negative] The deleted private preview is not found");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] The deleted private preview is not found");
+            throw error;
+        }
+    });
+%}
+
+### [negative] The deleted image cannot be released
+POST {{base}}/api/admin/media/{{media_upload_id}}/release
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version": 1, "released": true}
+
+> {%
+    client.test("[negative] The deleted image cannot be released", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            const cache = response.headers.valueOf("Cache-Control");
+            client.assert(cache.includes("private") && cache.includes("no-store"), "unavailable bytes are not cached");
+            client.log("HTTP-CHECK PASS [negative] The deleted image cannot be released");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] The deleted image cannot be released");
+            throw error;
+        }
+    });
+%}
+
+### [negative] The deleted public preview has no bytes
+GET {{base}}/media/{{media_upload_id}}/v1-0000000000000000000000000000000000000000000000000000000000000000/8.webp
+Accept: application/json
+
+> {%
+    client.test("[negative] The deleted public preview has no bytes", () => {
+        try {
+            client.assert(response.status === 404 && String(response.body ?? "") === "", String(response.status));
+            const cache = response.headers.valueOf("Cache-Control");
+            client.assert(cache.includes("private") && cache.includes("no-store"), "unavailable bytes are not cached");
+            client.log("HTTP-CHECK PASS [negative] The deleted public preview has no bytes");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] The deleted public preview has no bytes");
+            throw error;
+        }
+    });
+%}
+
+# Folder and bulk examples use placeholder UUIDs, never IDs from existing content.
+# Replace IDs only with synthetic fixture IDs when trying these requests manually.
+# The HTTP client reuses the session cookie from auth/login.http.
+
+### List root media folders
+GET {{base}}/api/admin/media-folders?parent=root&page=1&limit=20
+Accept: application/json
+
+### Read a synthetic media folder
+GET {{base}}/api/admin/media-folders/00000000-0000-7000-8000-000000000765
+Accept: application/json
+
+### Create a synthetic media folder under a synthetic parent
+# The placeholder parent must exist before this request can create a folder.
+POST {{base}}/api/admin/media-folders
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+X-Requested-With: XMLHttpRequest
+
+{
+  "name": "Holiday 2026",
+  "parentId": "00000000-0000-7000-8000-000000000766"
+}
+
+### Rename a synthetic media folder with its expected version
+PATCH {{base}}/api/admin/media-folders/00000000-0000-7000-8000-000000000765
+Accept: application/json
+Content-Type: application/merge-patch+json
+Origin: {{base}}
+X-Requested-With: XMLHttpRequest
+
+{
+  "version": 1,
+  "name": "Holiday 2026 renamed"
+}
+
+### Move a complete synthetic folder subtree with its expected structural revision
+# Read the current folder revision first. Use before/after with a real target UUID;
+# explicit null is valid only with inside and means physical Files, never All media.
+POST {{base}}/api/admin/media-folders/00000000-0000-7000-8000-000000000765/move
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{
+  "revision": 1,
+  "targetId": null,
+  "position": "inside"
+}
+
+### Delete an empty synthetic media folder
+# A non-empty folder returns 409 with contentRevision. To confirm, retry with
+# recursive=true&confirm=true and that returned contentRevision instead of the placeholder.
+DELETE {{base}}/api/admin/media-folders/00000000-0000-7000-8000-000000000765?version=1&confirm=false&contentRevision=0000000000000000000000000000000000000000000000000000000000000000
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+X-Requested-With: XMLHttpRequest
+
+### Preview bulk deletion of synthetic media with expected versions
+# Only trashed files are accepted; active files return 409 state_conflict. A valid trash batch returns 409 with usageRevision even when no asset is in use.
+# To confirm, retry with confirm=true and the returned usageRevision.
+POST {{base}}/api/admin/media/bulk
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+X-Requested-With: XMLHttpRequest
+
+{
+  "action": "delete",
+  "ids": ["00000000-0000-7000-8000-000000000767"],
+  "versions": {"00000000-0000-7000-8000-000000000767": 1},
+  "confirm": false,
+  "usageRevision": "0000000000000000000000000000000000000000000000000000000000000000"
+}
+
+### Release several synthetic images at once (per-file results)
+# One result per file; a file without alternative text, a stale version or an unknown id fails on its own.
+POST {{base}}/api/admin/media/bulk-release
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+X-Requested-With: XMLHttpRequest
+
+{
+  "items": [{"id": "00000000-0000-7000-8000-000000000767", "version": 1}]
+}
+
+### Move several synthetic images into a folder (null is the root)
+POST {{base}}/api/admin/media/bulk-move
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+X-Requested-With: XMLHttpRequest
+
+{
+  "folderId": null,
+  "items": [{"id": "00000000-0000-7000-8000-000000000767", "version": 1}]
+}
+
+### Give several synthetic files without a public name the name shown for each (a named file is unchanged)
+# Also for files that are released: this is how the files from before v3.8.0 get their names in one go (#2596).
+POST {{base}}/api/admin/media/bulk-name
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+X-Requested-With: XMLHttpRequest
+
+{
+  "items": [{"id": "00000000-0000-7000-8000-000000000767", "version": 1, "name": "summer-fete-2026"}]
+}
+
+### Permanently delete several synthetic trashed images (active files report state_conflict)
+POST {{base}}/api/admin/media/bulk-delete
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+X-Requested-With: XMLHttpRequest
+
+{
+  "items": [{"id": "00000000-0000-7000-8000-000000000767", "version": 1}]
+}
+
+### List only files that are not released, across all folders
+GET {{base}}/api/admin/media?scope=all&released=false&limit=48
+Accept: application/json
+
+### List only documents, across all folders
+GET {{base}}/api/admin/media?scope=all&kind=document
+Accept: application/json
+
+### [negative] A kind that does not exist is refused
+GET {{base}}/api/admin/media?scope=all&kind=video
+Accept: application/json
+
+### [negative] The deleted synthetic image cannot be regenerated
+# Reuses only this file's already deleted upload; no existing media is selected.
+POST {{base}}/api/admin/media/{{media_upload_id}}/regenerate
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version": 1}
+
+> {%
+    client.test("[negative] The deleted synthetic image cannot be regenerated", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            const cache = response.headers.valueOf("Cache-Control");
+            client.assert(cache.includes("private") && cache.includes("no-store"), "unavailable image is not cached");
+            client.log("HTTP-CHECK PASS [negative] The deleted synthetic image cannot be regenerated");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] The deleted synthetic image cannot be regenerated");
+            throw error;
+        }
+    });
+%}
+
+### List trash across all folders with original folderPath provenance
+GET {{base}}/api/admin/media?trashed=true&page=1&limit=24
+Accept: application/json
+
+### Trash several synthetic files (used files report in_use; no force-all confirmation)
+POST {{base}}/api/admin/media/bulk-trash
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"items": [{"id": "00000000-0000-7000-8000-000000000767", "version": 1}]}
+
+### Restore several synthetic files, protected
+POST {{base}}/api/admin/media/bulk-restore
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"items": [{"id": "00000000-0000-7000-8000-000000000767", "version": 2}]}
+
+### Count the trash without fetching a file page or recent uploads (media.read)
+GET {{base}}/api/admin/media-summary?recent=0
+Accept: application/json
+
+### Preview recursive folder removal without changing files or the tree
+GET {{base}}/api/admin/media-folders/00000000-0000-7000-8000-000000000765/deletion-preview?version=1
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+### Confirm the exact subtree preview once; stale revisions change nothing
+# Replace the synthetic ID, version and digest with the preview's values.
+DELETE {{base}}/api/admin/media-folders/00000000-0000-7000-8000-000000000765?version=1&recursive=true&confirm=true&contentRevision=0000000000000000000000000000000000000000000000000000000000000000
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+# Positive recursive deletion: only the folder subtree and upload created below are changed.
+### [write] Create the recursive deletion fixture folder
+< {% client.global.set("folder_delete_name", "HTTP recursive " + Date.now()); %}
+POST {{base}}/api/admin/media-folders
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"name":"{{folder_delete_name}}","parentId":null}
+
+> {%
+    client.test("[write] Create the recursive deletion fixture folder", () => {
+        try {
+            client.assert(response.status === 201 && response.body.name === client.global.get("folder_delete_name"), String(response.status));
+            client.global.set("folder_delete_id", response.body.id);
+            client.log("HTTP-CHECK PASS [write] Create the recursive deletion fixture folder");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Create the recursive deletion fixture folder");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the fixture folder
+GET {{base}}/api/admin/media-folders/{{folder_delete_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the fixture folder", () => {
+        try {
+            client.assert(response.status === 200 && response.body.id === client.global.get("folder_delete_id"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the fixture folder");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the fixture folder");
+            throw error;
+        }
+    });
+%}
+
+### [write] Create a nested fixture folder
+POST {{base}}/api/admin/media-folders
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"name":"Nested fixture","parentId":"{{folder_delete_id}}"}
+
+> {%
+    client.test("[write] Create a nested fixture folder", () => {
+        try {
+            client.assert(response.status === 201 && response.body.parentId === client.global.get("folder_delete_id"), String(response.status));
+            client.global.set("folder_delete_child", response.body.id);
+            client.log("HTTP-CHECK PASS [write] Create a nested fixture folder");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Create a nested fixture folder");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the nested fixture folder
+GET {{base}}/api/admin/media-folders/{{folder_delete_child}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the nested fixture folder", () => {
+        try {
+            client.assert(response.status === 200 && response.body.parentId === client.global.get("folder_delete_id"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the nested fixture folder");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the nested fixture folder");
+            throw error;
+        }
+    });
+%}
+
+### [write] Upload only into the fixture subtree
+POST {{base}}/api/admin/media
+Accept: application/json
+Content-Type: multipart/form-data; boundary=qa-recursive-boundary
+Origin: {{base}}
+X-Requested-With: XMLHttpRequest
+
+--qa-recursive-boundary
+Content-Disposition: form-data; name="folderId"
+
+{{folder_delete_child}}
+--qa-recursive-boundary
+Content-Disposition: form-data; name="file"; filename="qa-recursive.pdf"
+Content-Type: application/pdf
+
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog >>
+endobj
+trailer
+<< /Root 1 0 R >>
+startxref
+0
+%%EOF
+--qa-recursive-boundary--
+
+> {%
+    client.test("[write] Upload only into the fixture subtree", () => {
+        try {
+            client.assert(response.status === 202 && response.body.status === "ready" && response.body.folderId === client.global.get("folder_delete_child"), String(response.status));
+            client.global.set("folder_delete_asset", response.body.id);
+            client.log("HTTP-CHECK PASS [write] Upload only into the fixture subtree");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Upload only into the fixture subtree");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the subtree upload
+GET {{base}}/api/admin/media/{{folder_delete_asset}}
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the subtree upload", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === false && response.body.folderId === client.global.get("folder_delete_child"), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the subtree upload");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the subtree upload");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read recursive deletion counts without mutation
+GET {{base}}/api/admin/media-folders/{{folder_delete_id}}/deletion-preview?version=1
+Accept: application/json
+
+> {%
+    client.test("[write] Read recursive deletion counts without mutation", () => {
+        try {
+            client.assert(response.status === 200 && response.body.folderCount === 2 && response.body.assetCount === 1 && response.body.trashedCount === 0 && response.body.usedCount === 0, String(response.status));
+            client.assert(response.headers.valueOf("Cache-Control").includes("no-store"), "private preview is no-store");
+            client.assert(/^[a-f0-9]{64}$/.test(response.body.contentRevision), "exact content revision");
+            client.global.set("folder_delete_revision", response.body.contentRevision);
+            client.log("HTTP-CHECK PASS [write] Read recursive deletion counts without mutation");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read recursive deletion counts without mutation");
+            throw error;
+        }
+    });
+%}
+
+### [write] Confirm only the fixture recursive deletion
+DELETE {{base}}/api/admin/media-folders/{{folder_delete_id}}?version=1&recursive=true&confirm=true&contentRevision={{folder_delete_revision}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[write] Confirm only the fixture recursive deletion", () => {
+        try {
+            client.assert(response.status === 200 && response.body.folderCount === 2 && response.body.assetCount === 1, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Confirm only the fixture recursive deletion");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Confirm only the fixture recursive deletion");
+            throw error;
+        }
+    });
+%}
+
+### [write] The fixture parent is gone
+GET {{base}}/api/admin/media-folders/{{folder_delete_id}}
+Accept: application/json
+
+> {%
+    client.test("[write] The fixture parent is gone", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [write] The fixture parent is gone");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The fixture parent is gone");
+            throw error;
+        }
+    });
+%}
+
+### [write] The fixture child is gone
+GET {{base}}/api/admin/media-folders/{{folder_delete_child}}
+Accept: application/json
+
+> {%
+    client.test("[write] The fixture child is gone", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [write] The fixture child is gone");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The fixture child is gone");
+            throw error;
+        }
+    });
+%}
+
+### [write] The fixture file is retained in trash
+GET {{base}}/api/admin/media/{{folder_delete_asset}}
+Accept: application/json
+
+> {%
+    client.test("[write] The fixture file is retained in trash", () => {
+        try {
+            client.assert(response.status === 200 && response.body.trashed === true && response.body.folderId === null && response.body.formerFolderName === "Nested fixture", String(response.status));
+            client.global.set("folder_delete_asset_version", response.body.version);
+            client.log("HTTP-CHECK PASS [write] The fixture file is retained in trash");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The fixture file is retained in trash");
+            throw error;
+        }
+    });
+%}
+
+### [write] Clean up only the fixture trashed file
+DELETE {{base}}/api/admin/media/{{folder_delete_asset}}?version={{folder_delete_asset_version}}
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+> {%
+    client.test("[write] Clean up only the fixture trashed file", () => {
+        try {
+            client.assert(response.status === 204, String(response.status));
+            client.log("HTTP-CHECK PASS [write] Clean up only the fixture trashed file");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Clean up only the fixture trashed file");
+            throw error;
+        }
+    });
+%}
+
+### [write] The cleaned up fixture file is gone
+GET {{base}}/api/admin/media/{{folder_delete_asset}}
+Accept: application/json
+
+> {%
+    client.test("[write] The cleaned up fixture file is gone", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [write] The cleaned up fixture file is gone");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] The cleaned up fixture file is gone");
+            throw error;
+        }
+    });
+%}

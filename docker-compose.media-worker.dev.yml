@@ -1,0 +1,26 @@
+# Development code and dependencies; retain production network isolation and the null mail transport.
+services:
+  media-worker:
+    image: ${IMAGE_REPOSITORY:-basic}/php:${IMAGE_TAG:-dev}-dev
+    environment:
+      APP_ENV: dev
+      APP_DEBUG: "1"
+      # Linux-volume locks shared by every writer and the backup bridge (#1693).
+      MEDIA_LOCK_DIR: /var/www/html/backend/var/media-locks
+    volumes:
+      - type: bind
+        source: ./backend
+        target: /var/www/html/backend
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./content
+        target: /var/www/html/content
+        read_only: true
+        bind:
+          create_host_path: false
+      - media_locks:/var/www/html/backend/var/media-locks
+      - php_vendor:/var/www/html/backend/vendor
+
+volumes:
+  php_vendor:

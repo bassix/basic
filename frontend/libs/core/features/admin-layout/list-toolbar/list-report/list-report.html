@@ -1,0 +1,30 @@
+<bx-icon class="sign" name="warning" />
+<!-- The toolbar announces the same sentence in its live region. -->
+<p class="summary">{{ summary() }}</p>
+<bx-button class="details" variant="secondary" data-on-bar data-report (click)="open.set(true)">{{
+  'admin.selection.report.details' | transloco
+}}</bx-button>
+<bx-button
+  icon="close"
+  variant="tertiary"
+  data-on-bar
+  data-touch
+  [label]="'toast.dismiss' | transloco"
+  (click)="closed.emit()"
+/>
+<bx-dialog
+  [heading]="'admin.selection.report.title' | transloco"
+  [open]="open()"
+  (openChange)="open.set($event)"
+>
+  <div class="lines">
+    <p>{{ result().message ?? (result().counts | adminListResult: changedLabel()) }}</p>
+    @if (remarks().length > 0) {
+      <bx-list-result-rows [rows]="remarks()" />
+    }
+    @if (refused().length > 0) {
+      <p>{{ 'admin.selection.report.refused' | transloco }}</p>
+      <bx-list-result-rows [rows]="refused()" />
+    }
+  </div>
+</bx-dialog>

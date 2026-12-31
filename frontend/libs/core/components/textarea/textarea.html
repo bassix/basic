@@ -1,0 +1,17 @@
+<textarea
+  #field
+  class="control"
+  [id]="binding.id"
+  [rows]="rows()"
+  [attr.maxlength]="characterLimit()"
+  [value]="value()"
+  [attr.name]="name() || null"
+  [attr.placeholder]="placeholder() || null"
+  [disabled]="disabled()"
+  [readOnly]="readonly()"
+  [required]="binding.required()"
+  [attr.aria-invalid]="binding.invalid() ? 'true' : null"
+  [attr.aria-describedby]="binding.describedBy()"
+  (input)="update($event)"
+  (blur)="touch.emit()"
+></textarea>

@@ -1,0 +1,48 @@
+{
+  "title": "Sala di controllo",
+  "nav": { "start": "Inizio" },
+  "start": { "heading": "Sala di controllo" },
+  "dashboard": {
+    "tokens": {
+      "fresh": "nuovi",
+      "processed": "elaborati (con cache)",
+      "explanation": "Nuovi: input senza cache + output + scrittura in cache. Elaborati (con cache): nuovi + lettura della cache di input."
+    }
+  },
+  "services": {
+    "loading": "Controllo dei servizi in corso …",
+    "error": "Impossibile caricare l’elenco dei servizi. Il server della sala di controllo è in esecuzione?",
+    "open": "Apri",
+    "groups": {
+      "stack": "Stack",
+      "repository": "Repository",
+      "models": "Modelli",
+      "controlRoom": "Sala di controllo",
+      "project": "Progetto"
+    },
+    "health": { "up": "Online", "down": "Offline", "unknown": "Non controllato" },
+    "labels": {
+      "website": "Sito web",
+      "admin": "Admin",
+      "styleGuide": "Guida di stile",
+      "mail": "Cattura posta",
+      "adminer": "Adminer",
+      "phpmyadmin": "phpMyAdmin",
+      "dozzle": "Dozzle",
+      "giteaRepository": "Repository",
+      "giteaIssues": "Issue",
+      "giteaPulls": "Pull request",
+      "giteaActions": "Azioni",
+      "giteaMilestones": "Milestone",
+      "releaseIssue": "Release corrente",
+      "openWebui": "Open WebUI",
+      "ollama": "Ollama",
+      "mcrApi": "API della sala di controllo",
+      "mcrLegacy": "Sala di controllo (viste classiche)",
+      "plan": "Piano",
+      "docs": "Documentazione",
+      "snapshot": "Istantanea",
+      "releaseLadder": "Scala delle versioni"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  table {
+    td,
+    th {
+      @apply whitespace-nowrap px-2;
+    }
+  }
+
+  .part {
+    @apply flex flex-col gap-2;
+
+    h3 {
+      @apply text-title text-on-surface;
+    }
+  }
+
+  .row {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  .counter {
+    @apply text-body-1 text-on-surface;
+  }
+
+  // Both schemes occupy the real example pane, never scaled thumbnails or half-width cards.
+  .bar-stage {
+    @apply flex min-w-0 flex-col gap-6 rounded-md border border-outline-variant p-4 text-dense;
+  }
+
+  .scheme {
+    @apply text-dense-eyebrow uppercase text-on-surface-variant;
+  }
+
+  .handle-stage {
+    @apply flex min-w-0 flex-col gap-4 rounded-md border border-outline-variant p-2 text-dense;
+  }
+
+  .handle-states {
+    @apply flex flex-wrap gap-4;
+  }
+
+  .folder-rows {
+    @apply flex w-full min-w-0 max-w-full flex-col gap-2;
+  }
+
+  .navigator-width {
+    @apply w-full max-w-aside;
+  }
+
+  .folder-row {
+    @apply flex min-w-0 items-center gap-1 rounded-md text-on-surface-variant;
+
+    &[data-row-state='selected'] {
+      @apply bg-secondary-container text-on-secondary-container;
+    }
+
+    &[data-row-state='drop-target'] {
+      @apply bg-primary-container text-on-primary-container;
+    }
+
+    &.deep {
+      @apply pl-24;
+    }
+  }
+
+  .folder-name {
+    @apply min-w-0 flex-1 wrap-anywhere text-inherit;
+  }
+
+  .row-arrow {
+    @apply size-4 shrink-0 text-inherit;
+  }
+
+  .handle-spacer {
+    @apply w-11 shrink-0 lg:w-8;
+  }
+
+  .folder-action {
+    @apply min-h-10 w-full cursor-pointer rounded-sm px-3 text-left wrap-anywhere text-on-surface hover:bg-surface-variant focus:bg-surface-variant;
+  }
+}

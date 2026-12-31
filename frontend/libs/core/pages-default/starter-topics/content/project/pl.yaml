@@ -1,0 +1,44 @@
+title: Własny projekt krok po kroku
+description: 'Od pierwszego zdania przez własne treści do następnej wersji startera.'
+sections:
+  - heading: Na początek jedno zadanie
+    paragraphs:
+      - 'Proszę zapisać, co odwiedzający mają móc zrobić w Państwa witrynie. Pracownia ceramiczna chce na przykład, aby ktoś znalazł odpowiedni kurs i zapytał o wolne miejsce. Z tego zdania wynika, jakie strony i moduły są potrzebne.'
+      - 'Takiej pracowni na początek wystarczą jedna strona o kursach i formularz kontaktowy. Blog lub newsletter może dojść później.'
+  - heading: Tworzenie projektu
+    paragraphs:
+      - 'Zespół programistów tworzy projekt jednym poleceniem. Polecenie bierze wydaną wersję startera, wpisuje Państwa nazwę i zapisuje całość w Państwa repozytorium. Wprowadzenie, które właśnie Państwo czytają, już do niego nie należy.'
+      - 'Projekt pamięta, od której wersji zaczął. Na tej informacji opierają się wszystkie późniejsze aktualizacje. Potem zespół uruchamia witrynę najpierw na własnym komputerze. Drugie polecenie tworzy tam pierwsze konto do panelu administracyjnego.'
+    picture:
+      alt: 'Dwie drogi biegną jedna nad drugą. U góry następują po sobie wersje 1, 2 i 3 startera. Na dole Państwa projekt przechodzi od utworzenia przez rozbudowę do aktualizacji. Wersja 1 jest punktem wyjścia. Wersję 2 można pominąć, a wersję 3 sprawdzić i przejąć. Żadna nowa wersja nie nadpisuje tego, co Państwo zmienili w kolorach, na stronach i w tekstach.'
+      caption: 'Zaczynają Państwo od jednej wersji i później decydują, które nowe wersje przejąć.'
+      labels:
+        starter: Starter
+        first: [Wersja 1, punkt wyjścia]
+        second: [Wersja 2, można ją pominąć]
+        third: [Wersja 3, 'nowe funkcje, poprawki']
+        own: Państwa projekt
+        create: [Utworzenie, 'nazwa, języki, wygląd']
+        grow: [Rozbudowa, 'treści, moduły, strony']
+        update: [Aktualizacja, 'sprawdzić i przejąć']
+        keep:
+          [
+            To pozostaje Państwa,
+            'Żadna nowa wersja nie nadpisuje tego, co Państwo zmienili w kolorach, na stronach i w tekstach.',
+          ]
+  - heading: Wygląd i języki
+    paragraphs:
+      - 'Kolory, krój pisma i odstępy są zapisane w jednym pliku. Zespół zmienia tam wartości, a witryna, panel i e-maile się dostosowują. Przy okazji mierzony jest kontrast, aby tekst był wszędzie czytelny. Przewodnik stylu z góry pokazuje każdy element w Państwa kolorach.'
+      - 'Warto zacząć od języków, które mogą Państwo na bieżąco utrzymywać. Kolejne zespół programistów może dodać później.'
+  - heading: Wprowadzanie treści
+    paragraphs:
+      - 'Teraz zespół pisze w panelu administracyjnym pierwsze strony i dodaje do nich obrazy. Każdy obraz dostaje krótki opis dla osób, które go nie widzą. W podglądzie można przeczytać stronę, zanim stanie się publiczna.'
+      - 'Proszę włączyć potrzebne moduły. Potem warto samemu wysłać zapytanie przez formularz kontaktowy i sprawdzić, czy dotarło do właściwej osoby.'
+  - heading: Kontrola i publikacja
+    paragraphs:
+      - 'Proszę podać w ustawieniach, kto prowadzi witrynę. Dane trafią do szablonów informacji prawnych i polityki prywatności. Oba teksty warto oddać do sprawdzenia, zanim witryna będzie dostępna w sieci.'
+      - 'Proszę raz przejść drogę swoich odwiedzających, najpierw w telefonie, a potem tylko z klawiaturą. O to samo warto poprosić kogoś, kto witryny jeszcze nie zna. Tam, gdzie ta osoba się waha, zwykle brakuje jednego zdania.'
+  - heading: Przejmowanie nowych wersji
+    paragraphs:
+      - 'Starter rozwija się dalej. To Państwo decydują, kiedy przejąć nową wersję, i mogą też którąś pominąć. Jedno polecenie wprowadza ją do projektu. Jeśli Państwo i starter zmienili to samo miejsce, polecenie zatrzymuje się i je wskazuje.'
+      - 'Każdą nową wersję najlepiej najpierw wypróbować poza działającą witryną. Proszę otworzyć w niej najważniejsze strony i jeszcze raz wysłać zapytanie. Jeśli dotrze, nowa wersja może trafić do sieci.'

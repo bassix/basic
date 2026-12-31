@@ -1,0 +1,74 @@
+<bx-styleguide-section
+  anchor="basics-focus-ring"
+  titleKey="styleguide.sections.focusRing.title"
+  whenKey="styleguide.sections.focusRing.when"
+  [code]="focusCode"
+>
+  <div class="focus">
+    <button type="button" class="demo">{{ 'styleguide.focus.live' | transloco }}</button>
+    <button type="button" class="demo ring" tabindex="-1" aria-hidden="true">
+      {{ 'styleguide.focus.shown' | transloco }}
+    </button>
+  </div>
+  <p>{{ 'styleguide.focus.text' | transloco }}</p>
+  <ul>
+    @for (item of focusPairs(); track item.scheme + item.other) {
+      <li>
+        {{ 'styleguide.colors.' + item.scheme | transloco }}: <code>focus-ring</code>
+        {{ 'styleguide.colors.with' | transloco }} <code>{{ item.other }}</code
+        >: <strong>{{ item.ratio }}</strong
+        >, {{ 'styleguide.colors.pass' | transloco: { min: number(item.minRatio) } }}
+      </li>
+    }
+  </ul>
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="basics-motion"
+  titleKey="styleguide.sections.motion.title"
+  whenKey="styleguide.sections.motion.when"
+  noteKey="styleguide.motion.reduced"
+  [code]="motionCode"
+>
+  <p>
+    <a routerLink="../components/media" fragment="motion">{{
+      'styleguide.motionScenes.title' | transloco
+    }}</a>
+  </p>
+  <div
+    class="scroll"
+    role="region"
+    tabindex="0"
+    [attr.aria-label]="'styleguide.motion.caption' | transloco"
+  >
+    <table>
+      <caption>
+        {{
+          'styleguide.motion.caption' | transloco
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'styleguide.motion.name' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.motion.duration' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.colors.variable' | transloco }}</th>
+          <th scope="col">{{ 'styleguide.motion.use' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of durations; track item[0]) {
+          <tr>
+            <th scope="row">
+              <code>{{ item[0] }}</code>
+            </th>
+            <td>{{ number(item[1]) }} ms</td>
+            <td>
+              <code>--bx-duration-{{ item[0] }}</code>
+            </td>
+            <td>{{ 'styleguide.motion.uses.' + item[0] | transloco }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</bx-styleguide-section>

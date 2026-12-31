@@ -1,0 +1,13 @@
+<article class="card" [attr.aria-labelledby]="id">
+  <div class="header">
+    <div class="heading" role="heading" [id]="id" [attr.aria-level]="level()">
+      @if (icon(); as name) {
+        <bx-icon [name]="name" />
+      }
+      {{ heading() }}
+    </div>
+    <div class="meta"><ng-content select="[meta]" /></div>
+  </div>
+  <div class="body"><ng-content /></div>
+  <div class="actions"><ng-content select="[actions]" /></div>
+</article>

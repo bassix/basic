@@ -1,0 +1,151 @@
+@reference "#basic.css";
+
+:host {
+  // Until table.ts has measured the table (server render, first paint) the cards belong to the viewport below lg; from
+  // then on to the width the table really has, so a side column or a text size of 200 % never squeezes the columns.
+  .scroll[data-cards] {
+    @apply max-lg:hidden;
+  }
+
+  .card-head {
+    @apply flex flex-wrap items-end gap-x-4 gap-y-3 lg:hidden;
+  }
+
+  // its box stands exactly above the boxes of the cards: the same inset, the same column
+  .card-select-all {
+    @apply flex min-h-11 min-w-0 cursor-pointer items-center gap-2 border-s border-transparent ps-4 text-label text-on-surface;
+  }
+
+  .card-sort {
+    @apply min-w-0 flex-1 basis-48;
+  }
+
+  .cards {
+    @apply flex flex-col gap-3 lg:hidden;
+
+    li {
+      @apply flex flex-col gap-2 rounded-md border border-outline px-4 py-3 text-on-surface;
+    }
+
+    &[data-striped] li:nth-child(even) {
+      @apply bg-surface-container;
+    }
+
+    &[data-striped] li {
+      @apply hover:bg-surface-container-high focus-within:bg-surface-container-high;
+    }
+
+    .card-title {
+      @apply min-w-0 flex-1 wrap-anywhere;
+    }
+
+    .card-heading {
+      @apply flex min-w-0 items-center gap-2;
+    }
+
+    .card-select {
+      @apply flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center;
+
+      &:has(input:disabled) {
+        @apply cursor-not-allowed;
+      }
+    }
+  }
+
+  .card-select-all .card-select {
+    @apply flex min-h-11 min-w-11 shrink-0 items-center justify-center;
+  }
+
+  // label, text, badge and buttons of a fact stand on one line, as in the rows of the table
+  .facts {
+    --bx-line: '\200b';
+
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1;
+  }
+
+  .fact {
+    @apply flex max-w-full flex-wrap items-baseline gap-1;
+
+    dt {
+      @apply max-w-full shrink-0 text-dense-small wrap-anywhere text-on-surface-variant;
+    }
+
+    dd {
+      @apply min-w-0 max-w-full;
+    }
+  }
+
+  .cards li {
+    @apply text-body-2;
+  }
+
+  .cards .card-title {
+    @apply text-label;
+  }
+
+  .cards .card-heading:has(.card-actions) {
+    @apply flex-wrap;
+
+    .card-title {
+      @apply basis-40;
+    }
+
+    .card-actions {
+      @apply min-w-0;
+    }
+  }
+
+  .compact {
+    .card-select-all {
+      @apply ps-3;
+    }
+
+    .cards {
+      @apply gap-2;
+
+      .fact[data-type='badge'] {
+        @apply -order-1;
+      }
+
+      li {
+        @apply gap-0 px-3 py-1;
+      }
+    }
+  }
+}
+
+.table[data-measured] {
+  .scroll[data-cards] {
+    @apply block;
+  }
+
+  .cards {
+    @apply flex;
+  }
+
+  .card-head {
+    @apply flex;
+  }
+
+  &:not([data-stacked]) :is(.cards, .card-head) {
+    @apply hidden;
+  }
+
+  &[data-stacked] .scroll[data-cards] {
+    @apply hidden;
+  }
+}
+
+.table[data-measured][data-card-breakpoint='lg'] {
+  .scroll[data-cards] {
+    @apply max-lg:hidden;
+  }
+
+  .cards {
+    @apply max-lg:flex;
+  }
+
+  .card-head {
+    @apply max-lg:flex;
+  }
+}

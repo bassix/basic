@@ -1,0 +1,17 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col items-start gap-4;
+
+  .note {
+    @apply text-on-surface-variant;
+  }
+
+  .link {
+    @apply text-primary underline underline-offset-4;
+
+    &:focus-visible {
+      @apply rounded-sm outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+}

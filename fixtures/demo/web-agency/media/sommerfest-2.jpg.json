@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "sommerfest-2",
+  "prompt": "a very attractive German woman in her thirties with long wavy hair and natural make-up, in a modest high-necked light linen blouse, laughing on a rooftop terrace in the evening sun with a glass of lemonade, tasteful and relaxed, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 2273577719,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Limonade in der Abendsonne",
+      "en": "Lemonade in the evening sun",
+      "fr": "Une limonade au soleil du soir",
+      "es": "Limonada al sol del atardecer",
+      "it": "Limonata al sole della sera",
+      "nl": "Limonade in de avondzon",
+      "pl": "Lemoniada w wieczornym słońcu"
+    },
+    "alt": {
+      "de": "Eine Frau mit einem Glas Limonade lacht auf einer sonnigen Dachterrasse.",
+      "en": "A woman holding a glass of lemonade laughs on a sunny rooftop terrace.",
+      "fr": "Une femme tenant un verre de limonade rit sur un toit-terrasse ensoleillé.",
+      "es": "Una mujer con un vaso de limonada en la mano ríe en una azotea soleada.",
+      "it": "Una donna con un bicchiere di limonata in mano ride su una terrazza soleggiata sul tetto.",
+      "nl": "Een vrouw met een glas limonade in haar hand lacht op een zonnig dakterras.",
+      "pl": "Kobieta trzymająca szklankę lemoniady śmieje się na słonecznym tarasie na dachu."
+    },
+    "caption": {
+      "de": "Ein Moment beim Sommerfest der fiktiven Agentur.",
+      "en": "A moment at the fictional agency's summer party.",
+      "fr": "Un instant de la fête d’été de l’agence fictive.",
+      "es": "Un momento de la fiesta de verano de la agencia ficticia.",
+      "it": "Un momento della festa estiva dell’agenzia immaginaria.",
+      "nl": "Een moment op het zomerfeest van het fictieve bureau.",
+      "pl": "Chwila podczas letniej imprezy fikcyjnej agencji."
+    }
+  }
+}

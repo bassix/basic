@@ -1,0 +1,32 @@
+[
+  {
+    "name": "blue",
+    "light": "#0062ff",
+    "dark": "#78a9ff"
+  },
+  {
+    "name": "violet",
+    "light": "#8a3ffc",
+    "dark": "#be95ff"
+  },
+  {
+    "name": "pink",
+    "light": "#d02670",
+    "dark": "#ff7eb6"
+  },
+  {
+    "name": "orange",
+    "light": "#ff832b",
+    "dark": "#ffb784"
+  },
+  {
+    "name": "yellow",
+    "light": "#f1c21b",
+    "dark": "#fddc69"
+  },
+  {
+    "name": "mint",
+    "light": "#009d9a",
+    "dark": "#3ddbd9"
+  }
+]

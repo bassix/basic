@@ -1,0 +1,99 @@
+@if (active() && draft.outcome() !== 'off') {
+  @if (loaded.error()) {
+    <bx-error-state [problem]="{ title: ('comments.loadError' | transloco) }" [level]="2">
+      <bx-button actions variant="secondary" (click)="loaded.reload()">{{
+        'comments.tryAgain' | transloco
+      }}</bx-button>
+    </bx-error-state>
+  } @else if (pageData(); as data) {
+    @if (state() !== 'closed' || data.count > 0 || draft.outcome() === 'closed') {
+      <section [attr.aria-labelledby]="headingId">
+        <h2 [id]="headingId" tabindex="-1">
+          {{ 'comments.heading' | transloco: { count: data.count } }}
+        </h2>
+        @if (data.page > data.pages) {
+          <p>{{ 'comments.pageEmpty' | transloco }}</p>
+          <a
+            [routerLink]="[]"
+            [queryParams]="{ comments: 1 }"
+            queryParamsHandling="merge"
+            [fragment]="headingId"
+            >{{ 'comments.firstPage' | transloco }}</a
+          >
+        } @else if (data.count === 0 && state() === 'open') {
+          <p>{{ 'comments.empty' | transloco }}</p>
+        }
+        <div class="threads">
+          @for (thread of data.items; track thread.id) {
+            <div class="thread">
+              <bx-comment [comment]="thread" />
+              @for (reply of thread.replies; track reply.id) {
+                <bx-comment class="reply" [comment]="reply" />
+              }
+              @if (writable() && !staff()) {
+                <bx-button
+                  class="reply-action"
+                  variant="tertiary"
+                  [disabled]="draft.outcome() === 'sending'"
+                  (click)="reply(thread.id, $event)"
+                  >{{ 'comments.reply' | transloco }}</bx-button
+                >
+              }
+              @if (replyTo() === thread.id && writable()) {
+                <div class="reply-form"><ng-container [ngTemplateOutlet]="editor" /></div>
+              }
+            </div>
+          }
+        </div>
+        @if (data.pages > 1) {
+          <bx-pagination
+            [label]="'comments.pagination' | transloco"
+            [page]="data.page"
+            [pages]="data.pages"
+            pageParam="comments"
+          />
+        }
+        @if (state() === 'closed') {
+          <p role="status">{{ 'comments.closed' | transloco }}</p>
+          @if (draft.outcome() === 'closed') {
+            <ng-container [ngTemplateOutlet]="editor" />
+          }
+        } @else if (state() === 'customers' && !staff() && !customer()) {
+          <p>{{ 'comments.customersOnly' | transloco }}</p>
+          <bx-button (click)="signIn()">{{ 'comments.signIn' | transloco }}</bx-button>
+        } @else if (!replyTo()) {
+          <ng-container [ngTemplateOutlet]="editor" />
+        }
+        @if (contactActive()) {
+          <footer>
+            <a [routerLink]="report()">{{ 'comments.report' | transloco }}</a>
+          </footer>
+        }
+      </section>
+    }
+  } @else {
+    <bx-skeleton [lines]="3" />
+  }
+}
+<ng-template #editor>
+  @if (staff()) {
+    <a class="admin-reply" [href]="'/admin/comments?post=' + post() + '&lang=' + locale()">{{
+      'comments.adminReply' | transloco
+    }}</a>
+  } @else {
+    <bx-guest-comment-form
+      [post]="post()"
+      [parent]="replyTo()"
+      [customers]="account.customers()"
+      [customer]="customer()"
+      [customerName]="customer() ? account.name() : null"
+      (sessionEnded)="account.forget()"
+      [ready]="account.ready()"
+    />
+  }
+  @if (replyTo() && draft.outcome() !== 'done') {
+    <bx-button variant="secondary" [disabled]="draft.outcome() === 'sending'" (click)="cancel()">{{
+      'comments.cancel' | transloco
+    }}</bx-button>
+  }
+</ng-template>

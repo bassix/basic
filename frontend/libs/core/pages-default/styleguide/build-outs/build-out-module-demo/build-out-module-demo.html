@@ -1,0 +1,22 @@
+<h3>{{ 'styleguide.buildOuts.module.settings' | transloco }}</h3>
+<div class="form">
+  <bx-module-card [card]="card()" [level]="3" [editable]="true" (request)="open.set(true)">
+    <div class="actions">
+      @if (fixture.active()) {
+        <bx-button data-touch variant="tertiary" (click)="show()">{{
+          'admin.modules.open' | transloco: { name: 'styleguide.buildOuts.module.name' | transloco }
+        }}</bx-button>
+      }
+    </div>
+  </bx-module-card>
+</div>
+@if (fixture.active()) {
+  <nav [attr.aria-label]="'styleguide.buildOuts.module.adminPage' | transloco">
+    <bx-button data-touch variant="tertiary" (click)="show()">{{
+      'styleguide.buildOuts.module.name' | transloco
+    }}</bx-button>
+  </nav>
+  <h3 #servicesHeading tabindex="-1">{{ 'styleguide.buildOuts.module.adminPage' | transloco }}</h3>
+  <bx-build-out-services-demo />
+}
+<bx-admin-module-switch-dialog [card]="card()" [(open)]="open" />

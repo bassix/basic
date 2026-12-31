@@ -1,0 +1,17 @@
+{
+  "page": {
+    "title": "Contacto",
+    "description": "Escríbanos: el formulario envía su mensaje por correo electrónico al operador, que responde a la dirección indicada.",
+    "intro": "¿Tiene alguna pregunta o consulta? Escríbanos – le responderemos por correo electrónico.",
+    "details": "Otras formas de contacto",
+    "write": "Escríbanos",
+    "mail": "Su mensaje se envía por correo electrónico al operador. La dirección indicada se usa solo para la respuesta."
+  },
+  "summary": {
+    "title": "Su solicitud",
+    "site": "Sitio web",
+    "sentAt": "Enviada el",
+    "print": "Imprimir",
+    "subject": "Asunto"
+  }
+}

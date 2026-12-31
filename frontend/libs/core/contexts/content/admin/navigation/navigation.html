@@ -1,0 +1,911 @@
+<ng-template #rootManager>
+  @if (canStructureRead()) {
+    @if (roots.isLoading()) {
+      <bx-skeleton [lines]="2" />
+    } @else if (roots.error()) {
+      <bx-alert tone="error" [heading]="'admin.blog.roots.failed' | transloco"
+        ><bx-button variant="secondary" [disabled]="controlsBusy()" (click)="reloadRoots()">{{
+          'admin.blog.roots.reload' | transloco
+        }}</bx-button></bx-alert
+      >
+    } @else if (roots.hasValue()) {
+      <section
+        class="roots-toolbar"
+        [attr.aria-label]="'admin.navigation.roots.heading' | transloco"
+      >
+        <bx-form-field class="root-selector" [label]="'admin.blog.roots.selected' | transloco"
+          ><bx-select
+            [value]="rootSelection()"
+            [options]="rootOptions()"
+            [disabled]="controlsBusy()"
+            (valueChange)="changeRoot($event)"
+        /></bx-form-field>
+        @if (canStructureWrite()) {
+          <bx-button variant="secondary" [disabled]="controlsBusy()" (click)="editRoot(null)">{{
+            'admin.blog.roots.create' | transloco
+          }}</bx-button>
+          @if (currentRoot(); as root) {
+            <bx-menu-button
+              icon="menu"
+              align="end"
+              touch
+              [label]="'admin.blog.roots.actions' | transloco: { name: rootName(root) }"
+            >
+              <button
+                type="button"
+                role="menuitem"
+                tabindex="-1"
+                class="menu-action"
+                [disabled]="controlsBusy()"
+                (click)="editRoot(root)"
+              >
+                {{ 'admin.blog.roots.rename' | transloco }}
+              </button>
+              @if (rootMovable(-1)) {
+                <button
+                  type="button"
+                  role="menuitem"
+                  tabindex="-1"
+                  class="menu-action"
+                  [disabled]="controlsBusy()"
+                  (click)="moveRoot(-1)"
+                >
+                  {{ 'admin.blog.roots.up' | transloco }}
+                </button>
+              }
+              @if (rootMovable(1)) {
+                <button
+                  type="button"
+                  role="menuitem"
+                  tabindex="-1"
+                  class="menu-action"
+                  [disabled]="controlsBusy()"
+                  (click)="moveRoot(1)"
+                >
+                  {{ 'admin.blog.roots.down' | transloco }}
+                </button>
+              }
+              <button
+                type="button"
+                role="menuitem"
+                tabindex="-1"
+                class="menu-action"
+                [disabled]="controlsBusy()"
+                (click)="prepareRootRemoval()"
+              >
+                {{
+                  (root.reserved ? 'admin.blog.roots.clear' : 'admin.blog.roots.delete') | transloco
+                }}
+              </button></bx-menu-button
+            >
+          }
+        }
+        <p class="root-context">
+          {{
+            (selectedRoot() === 'nav:footer'
+              ? 'admin.pages.footerBound'
+              : selectedRoot() === 'nav:main'
+                ? 'admin.navigation.roots.bound'
+                : 'admin.navigation.roots.unbound'
+            ) | transloco
+          }}
+          @if (!currentRoot()) {
+            · {{ 'admin.blog.roots.notFound' | transloco }}
+            <bx-button variant="secondary" (click)="reloadRoots()">{{
+              'admin.blog.roots.reload' | transloco
+            }}</bx-button>
+          }
+        </p>
+      </section>
+    }
+  }
+</ng-template>
+@if (!pagesMode || (!loaded.hasValue() && !loaded.isLoading())) {
+  <ng-container [ngTemplateOutlet]="rootManager" />
+}
+@if (error() || loaded.error()) {
+  <bx-alert
+    tone="error"
+    [heading]="(error() ? 'admin.users.failed' : 'admin.pages.area.failed') | transloco"
+  >
+    <p>
+      {{
+        error() || 'admin.navigation.failed'
+          | transloco: { path: errorPath(), language: errorLanguage() }
+      }}
+    </p>
+    <bx-button variant="secondary" [disabled]="controlsBusy()" (click)="reload()">{{
+      'admin.navigation.reload' | transloco
+    }}</bx-button>
+  </bx-alert>
+}
+<p class="notice" role="status">
+  {{
+    draggedId() !== null
+      ? dragNotice()
+      : pagesMode && workspaceDirty()
+        ? ('admin.settings.unsaved' | transloco)
+        : notice()
+          ? (notice() | transloco)
+          : ''
+  }}
+</p>
+@if (loaded.isLoading()) {
+  <bx-skeleton [lines]="4" />
+}
+@if (loaded.hasValue()) {
+  <div
+    class="workspace"
+    [class.with-inspector]="editing() !== undefined"
+    [class.pages-workspace]="pagesMode"
+  >
+    <section
+      class="collection"
+      [attr.aria-label]="
+        (contentV4 ? 'admin.pages.editEntry' : 'admin.navigation.edit') | transloco
+      "
+    >
+      @if (pagesMode) {
+        <ng-container [ngTemplateOutlet]="rootManager" />
+      }
+      <bx-action-bar class="structure-toolbar">
+        <bx-form-field
+          class="search"
+          [label]="(pagesMode ? 'admin.pages.search' : 'admin.navigation.search') | transloco"
+          ><bx-input [(value)]="query" [disabled]="busy() || editing() !== undefined"
+        /></bx-form-field>
+        <bx-form-field class="trash-filter" [hint]="'admin.navigation.trashHint' | transloco">
+          <bx-checkbox
+            [checked]="showTrash()"
+            [disabled]="busy() || editing() !== undefined"
+            (checkedChange)="changeTrash($event)"
+          >
+            {{
+              (hiddenTrashCount() > 0
+                ? 'admin.navigation.showTrashCount'
+                : 'admin.navigation.showTrash'
+              ) | transloco: { count: hiddenTrashCount() }
+            }}
+          </bx-checkbox>
+        </bx-form-field>
+        <ng-template bxAdminPageActions>
+          @if (pagesMode && !contentV4) {
+            <a bx-action-bar-link routerLink="/content">{{ 'admin.pages.library' | transloco }}</a>
+          }
+          @if (contentV4 && session.can('page.write')) {
+            <bx-button [disabled]="busy() || loaded.isLoading()" (click)="newPage()">{{
+              'admin.pages.editor.create' | transloco
+            }}</bx-button>
+          }
+          @if (canStructureWrite()) {
+            <bx-button
+              [variant]="contentV4 ? 'secondary' : 'primary'"
+              [disabled]="busy() || loaded.isLoading()"
+              (click)="edit(null)"
+              >{{ 'admin.navigation.add' | transloco }}</bx-button
+            >
+          }
+        </ng-template>
+      </bx-action-bar>
+      <div class="collection-body">
+        <ng-container
+          [ngTemplateOutlet]="treeList"
+          [ngTemplateOutletContext]="{ $implicit: tree(), parentId: null }"
+        />
+        @if (tree().length === 0) {
+          <bx-empty-state [heading]="'admin.navigation.empty' | transloco" [level]="2" />
+        }
+      </div>
+    </section>
+    <aside
+      class="inspector"
+      [attr.aria-label]="
+        (editing() !== undefined
+          ? contentV4
+            ? 'admin.pages.editEntry'
+            : 'admin.navigation.edit'
+          : 'admin.navigation.preview'
+        ) | transloco
+      "
+    >
+      @if (editing() !== undefined) {
+        <bx-card
+          [heading]="
+            (editing() === null
+              ? 'admin.navigation.add'
+              : contentV4
+                ? 'admin.pages.editEntry'
+                : 'admin.navigation.edit'
+            ) | transloco
+          "
+          [level]="2"
+        >
+          @if (pagesMode) {
+            <div meta class="actions inspector-actions">
+              @if (canStructureWrite()) {
+                <bx-button [loading]="controlsBusy()" (click)="save($event)">{{
+                  'admin.blog.save' | transloco
+                }}</bx-button>
+              }
+              <bx-button variant="secondary" [disabled]="controlsBusy()" (click)="cancel()">{{
+                'admin.legal.confirm.cancel' | transloco
+              }}</bx-button>
+            </div>
+          }
+          <form class="entry-form" novalidate (submit)="save($event)">
+            @if (
+              pagesMode && editing() !== null && selectedPage()?.paths?.[currentContentLocale()];
+              as path
+            ) {
+              <p class="url-preview">
+                {{ contentV4 ? path : '/' + currentContentLocale() + '/' + path }}
+              </p>
+            }
+            <ng-template #identityFields>
+              <div class="identity-fields" [class.routable]="pagesMode && hasSlug()">
+                <bx-form-field
+                  [label]="'admin.navigation.label' | transloco"
+                  [hint]="
+                    contentV4 && pageModel().kind === 'link' && model().type === 'category'
+                      ? ('admin.pages.inheritCategoryHint' | transloco)
+                      : contentV4 && pageModel().kind === 'link' && model().type === 'managed'
+                        ? ('admin.pages.inheritTitleHint' | transloco)
+                        : undefined
+                  "
+                  ><bx-input [formField]="fields.labels[currentContentLocale()]"
+                /></bx-form-field>
+                @if (pagesMode && hasSlug()) {
+                  <bx-form-field
+                    [label]="'admin.blog.slug' | transloco"
+                    [error]="urlFeedback() ? ('admin.pages.invalidUrl' | transloco) : undefined"
+                    [hint]="
+                      (pageModel().slugs[currentContentLocale()].automatic
+                        ? 'admin.pages.slugAuto'
+                        : 'admin.pages.slugManual'
+                      ) | transloco
+                    "
+                    ><bx-input
+                      [value]="pageSlug(currentContentLocale())"
+                      [disabled]="controlsBusy()"
+                      (valueChange)="changeSlug(currentContentLocale(), $event)"
+                  /></bx-form-field>
+                  @if (!pageModel().slugs[currentContentLocale()].automatic) {
+                    <bx-button
+                      variant="secondary"
+                      [disabled]="controlsBusy()"
+                      (click)="restoreSlug(currentContentLocale())"
+                      >{{ 'admin.pages.restoreSlug' | transloco }}</bx-button
+                    >
+                  }
+                  @if (
+                    urlProposal.hasValue() && urlProposal.value().paths[currentContentLocale()];
+                    as url
+                  ) {
+                    <p class="url-preview">{{ url }}</p>
+                  }
+                  @if (
+                    urlProposal.hasValue() &&
+                    !urlProposal.value().paths[currentContentLocale()] &&
+                    model().labels[currentContentLocale()].trim()
+                  ) {
+                    <p class="validation">{{ 'admin.pages.missingParent' | transloco }}</p>
+                  }
+                  @if (urlProposal.error()) {
+                    <p class="validation" role="status">
+                      {{ 'admin.pages.invalidUrl' | transloco }}
+                    </p>
+                  }
+                }
+              </div></ng-template
+            >
+            <bx-tabs [label]="'admin.blog.languages' | transloco" [(selected)]="selectedLanguage">
+              @for (language of languages; track language.locale; let index = $index) {
+                <bx-tab [label]="language.name">
+                  @if (selectedLanguage() === index) {
+                    @if (pagesMode) {
+                      <bx-accordion-item
+                        [heading]="'admin.pages.identity' | transloco"
+                        [(open)]="identityOpen"
+                        ><bx-form-field [label]="'admin.pages.type' | transloco"
+                          ><bx-select
+                            [value]="pageKindSelection()"
+                            [disabled]="
+                              controlsBusy() ||
+                              !canStructureWrite() ||
+                              (contentV4 && selectedPage() !== undefined)
+                            "
+                            [options]="pageKinds()"
+                            (valueChange)="changePageKind($event)" /></bx-form-field
+                        ><ng-container [ngTemplateOutlet]="identityFields"
+                      /></bx-accordion-item>
+                    } @else {
+                      <ng-container [ngTemplateOutlet]="identityFields" />
+                    }
+                  }
+                </bx-tab>
+              }
+            </bx-tabs>
+            @if (pagesMode) {
+              <bx-accordion-item
+                [heading]="'admin.pages.position' | transloco"
+                [(open)]="positionOpen"
+                ><bx-form-field [label]="'admin.navigation.parent' | transloco"
+                  ><bx-select
+                    [formField]="fields.parentId"
+                    [options]="parentOptions()" /></bx-form-field
+                ><bx-checkbox [formField]="fields.visible">{{
+                  'admin.navigation.visible' | transloco
+                }}</bx-checkbox></bx-accordion-item
+              >
+            } @else {
+              <bx-form-field [label]="'admin.navigation.parent' | transloco"
+                ><bx-select [formField]="fields.parentId" [options]="parentOptions()"
+              /></bx-form-field>
+            }
+            @if (!pagesMode) {
+              <bx-form-field [label]="'admin.navigation.type' | transloco"
+                ><bx-select
+                  [value]="model().type"
+                  (valueChange)="changeType($event)"
+                  [options]="types()"
+                  [disabled]="controlsBusy()"
+              /></bx-form-field>
+              @if (model().type !== 'link') {
+                <bx-form-field [label]="'admin.navigation.target' | transloco"
+                  ><bx-select [formField]="fields.value" [options]="targets()"
+                /></bx-form-field>
+              } @else {
+                <ng-container *ngTemplateOutlet="address" />
+              }
+            } @else if (pageModel().kind === 'link') {
+              <bx-form-field [label]="'admin.navigation.type' | transloco"
+                ><bx-select
+                  [value]="model().type"
+                  (valueChange)="changeType($event)"
+                  [options]="linkTypes()"
+                  [disabled]="controlsBusy()"
+              /></bx-form-field>
+              @if (model().type === 'link') {
+                <ng-container *ngTemplateOutlet="address" />
+              } @else {
+                <bx-form-field [label]="'admin.pages.linkTarget' | transloco"
+                  ><bx-select
+                    [formField]="fields.value"
+                    [options]="model().type === 'managed' ? allPageOptions() : targets()"
+                /></bx-form-field>
+              }
+            } @else if (pageModel().kind === 'group') {
+              <fieldset class="group-settings">
+                <legend>{{ 'admin.pages.group.legend' | transloco }}</legend>
+                <bx-checkbox [formField]="pageFields.useName">{{
+                  'admin.pages.group.useName' | transloco
+                }}</bx-checkbox>
+                @if (pageModel().useName) {
+                  <bx-form-field [label]="'admin.pages.group.mode' | transloco"
+                    ><bx-select [formField]="pageFields.mode" [options]="groupModes()"
+                  /></bx-form-field>
+                  @if (pageModel().mode === 'overview') {
+                    <bx-form-field [label]="'admin.pages.group.depth' | transloco"
+                      ><bx-select [formField]="pageFields.depth" [options]="groupDepths()"
+                    /></bx-form-field>
+                  }
+                  <p class="metadata">
+                    {{ 'admin.pages.group.hint.' + pageModel().mode | transloco }}
+                  </p>
+                  @if (editing()?.address?.missingLocales?.length) {
+                    <bx-alert tone="warning">{{
+                      'admin.pages.group.missingLocales'
+                        | transloco: { languages: editing()!.address!.missingLocales!.join(', ') }
+                    }}</bx-alert>
+                  }
+                } @else {
+                  <p class="metadata">{{ 'admin.pages.groupHint' | transloco }}</p>
+                }
+              </fieldset>
+            }
+            @if (!pagesMode) {
+              <bx-checkbox [formField]="fields.visible">{{
+                'admin.navigation.visible' | transloco
+              }}</bx-checkbox>
+            }
+            @if (externalTarget()) {
+              <bx-checkbox [formField]="fields.newTab">{{
+                'admin.navigation.newTab' | transloco
+              }}</bx-checkbox>
+            }
+            @if (pagesMode && pageModel().kind === 'listing') {
+              <h3>{{ 'admin.pages.membership' | transloco }}</h3>
+              <bx-form-field [label]="'admin.pages.listingType' | transloco"
+                ><bx-select [formField]="pageFields.listing" [options]="listingKinds()"
+              /></bx-form-field>
+              <div class="listing-members">
+                @for (option of pageOptions(); track option.value) {
+                  <bx-checkbox
+                    [checked]="pageModel().members.includes(option.value)"
+                    [disabled]="controlsBusy()"
+                    (checkedChange)="toggleMember(option.value)"
+                    >{{ option.label }}</bx-checkbox
+                  >
+                }
+              </div>
+              <bx-checkbox [formField]="pageFields.includeSubListings">{{
+                'admin.pages.includeSubListings' | transloco
+              }}</bx-checkbox>
+              @if (session.can('blog.publish')) {
+                <bx-checkbox [formField]="pageFields.published">{{
+                  'admin.pages.listingPublished' | transloco
+                }}</bx-checkbox>
+              }
+              <p class="metadata">{{ 'admin.pages.listingPublicationHint' | transloco }}</p>
+            }
+            @if (
+              pagesMode &&
+              !contentV4 &&
+              pageModel().kind === 'page' &&
+              (selectedPage() === undefined || selectedPage()?.contentId === null)
+            ) {
+              <h3>{{ 'admin.pages.content' | transloco }}</h3>
+              <bx-form-field [label]="'admin.pages.contentChoice' | transloco"
+                ><bx-select
+                  [value]="contentModeSelection()"
+                  (valueChange)="changeContentMode($event)"
+                  [disabled]="controlsBusy()"
+                  [options]="contentModes()"
+              /></bx-form-field>
+              @if (pageModel().contentMode === 'existing') {
+                <bx-form-field [label]="'admin.blog.search' | transloco"
+                  ><bx-input
+                    [value]="contentSearch()"
+                    (valueChange)="searchContent($event)"
+                    [disabled]="controlsBusy()" /></bx-form-field
+                ><bx-form-field [label]="'admin.pages.content' | transloco"
+                  ><bx-select
+                    [formField]="pageFields.contentId"
+                    [options]="contentOptions()"
+                    (valueChange)="retainContent($event)"
+                /></bx-form-field>
+                @if (contentChoices.isLoading()) {
+                  <bx-skeleton [lines]="2" />
+                } @else if (contentChoices.error()) {
+                  <bx-alert tone="error" [heading]="'admin.pages.editor.notFound' | transloco"
+                    ><bx-button variant="secondary" (click)="contentChoices.reload()">{{
+                      'admin.legal.retry' | transloco
+                    }}</bx-button></bx-alert
+                  >
+                }
+                <bx-pagination
+                  mode="local"
+                  [label]="'admin.pages.contentPagination' | transloco"
+                  [page]="contentPage()"
+                  [size]="25"
+                  [showSizeControl]="false"
+                  [pages]="contentChoices.hasValue() ? contentChoices.value().pages : 0"
+                  [total]="contentChoices.hasValue() ? contentChoices.value().total : null"
+                  [state]="
+                    contentChoices.isLoading() || controlsBusy()
+                      ? 'loading'
+                      : contentChoices.error()
+                        ? 'error'
+                        : 'success'
+                  "
+                  (paginationChange)="contentPage.set($event.page)"
+                />
+              }
+              @if (pageModel().contentMode === 'copy' || pageModel().contentMode === 'shared') {
+                <bx-form-field [label]="'admin.pages.existingPage' | transloco"
+                  ><bx-select [formField]="pageFields.sourcePageId" [options]="pageOptions()"
+                /></bx-form-field>
+              }
+              <p class="metadata">
+                {{ 'admin.pages.modeHint.' + pageModel().contentMode | transloco }}
+              </p>
+            }
+            @if (!pagesMode) {
+              <div class="actions">
+                <bx-button type="submit" [loading]="controlsBusy()">{{
+                  'admin.blog.save' | transloco
+                }}</bx-button
+                ><bx-button variant="secondary" [disabled]="controlsBusy()" (click)="cancel()">{{
+                  'admin.legal.confirm.cancel' | transloco
+                }}</bx-button>
+              </div>
+            }
+            <bx-admin-save-recovery
+              [hidden]="rootEditing() !== undefined"
+              [failure]="saveFailure"
+            />
+          </form>
+          @if (
+            pagesMode && !contentV4 && pageModel().kind === 'page' && selectedPage()?.contentId;
+            as contentId
+          ) {
+            <section class="page-content">
+              <p class="metadata">{{ 'admin.pages.contentLinkHint' | transloco }}</p>
+              <a class="link" [routerLink]="['/content', contentId]">{{
+                'admin.pages.editContent' | transloco
+              }}</a>
+            </section>
+          }
+        </bx-card>
+        @if (contentV4) {
+          <div class="actions">
+            @if (selectedPage(); as page) {
+              <a
+                class="link"
+                [routerLink]="['/content/pages', page.id]"
+                [queryParams]="{ root: selectedRoot(), select: editing()?.id }"
+                >{{ 'admin.pages.editPage' | transloco }}</a
+              >
+            }
+            @if (session.can('page.write')) {
+              <bx-button
+                variant="secondary"
+                [disabled]="controlsBusy()"
+                (click)="newPage(editing()?.id ?? null)"
+                >{{ 'admin.pages.editor.create' | transloco }}</bx-button
+              >
+            }
+          </div>
+        }
+      } @else {
+        <bx-card class="preview" [heading]="'admin.navigation.preview' | transloco" [level]="2">
+          <div class="preview-content">
+            <p class="metadata">{{ 'admin.navigation.previewHint' | transloco }}</p>
+            <bx-form-field [label]="'admin.blog.languages' | transloco"
+              ><bx-select [(value)]="previewLocale" [options]="localeOptions"
+            /></bx-form-field>
+            <bx-navigation
+              nativeLinks
+              orientation="side"
+              [label]="'admin.navigation.preview' | transloco"
+              [submenuLabel]="'shell.navSubmenu' | transloco"
+              [items]="preview()"
+            />
+          </div>
+        </bx-card>
+      }
+    </aside>
+  </div>
+}
+<ng-template #treeList let-rows let-parentId="parentId">
+  <ul class="entries" [class.children]="parentId !== null">
+    @for (row of rows; track row.entry.id) {
+      <li>
+        <div
+          class="entry-row"
+          cdkDrag
+          cdkDragLockAxis="y"
+          [cdkDragData]="row.entry"
+          [cdkDragDisabled]="blocked() || query().trim() !== ''"
+          [attr.data-navigation-id]="row.entry.id"
+          [class.dragging]="draggedId() === row.entry.id"
+          [class.selected]="editing()?.id === row.entry.id"
+          [attr.data-row-state]="
+            editing()?.id === row.entry.id ||
+            (dropTarget()?.anchorId === row.entry.id && dropTarget()?.zone === 'inside')
+              ? 'drop-target'
+              : null
+          "
+          [class.drop-inside]="
+            dropTarget()?.anchorId === row.entry.id && dropTarget()?.zone === 'inside'
+          "
+          (cdkDragStarted)="startDrag(row.entry)"
+          (cdkDragMoved)="trackDrag($event)"
+          (cdkDragEnded)="endDrag($event)"
+        >
+          @if (dropTarget()?.anchorId === row.entry.id && dropTarget()?.zone !== 'inside') {
+            <span
+              class="drop-line"
+              [class.after]="dropTarget()?.zone === 'after'"
+              aria-hidden="true"
+            ></span>
+          }
+          <bx-drag-handle
+            cdkDragHandle
+            [disabled]="blocked() || query().trim() !== ''"
+            [label]="'admin.navigation.drag' | transloco: { name: name(row.entry) }"
+          />
+          <div class="description">
+            <h3>
+              <button
+                type="button"
+                class="select-entry"
+                [disabled]="controlsBusy()"
+                [attr.aria-pressed]="editing()?.id === row.entry.id"
+                (click)="edit(row.entry)"
+              >
+                {{ name(row.entry) }}
+              </button>
+            </h3>
+            <span class="metadata"
+              >{{ targetName(row.entry) }} ·
+              {{
+                (row.entry.visible ? 'admin.navigation.visible' : 'admin.navigation.hidden')
+                  | transloco
+              }}
+              @if (languageSummary(row.entry); as languages) {
+                · {{ languages }}
+              }
+            </span>
+            @if (pagesMode) {
+              <span class="address">
+                @if (rowUrl(row.entry); as url) {
+                  <code>{{ url }}</code>
+                } @else {
+                  <i>{{ 'admin.pages.noOwnAddress' | transloco }}</i>
+                }
+              </span>
+            }
+          </div>
+          @if (pagesMode || row.entry.contentTrashed === true) {
+            <bx-badge wrap [tone]="rowState(row.entry).tone">{{
+              rowState(row.entry).key | transloco
+            }}</bx-badge>
+          }
+          <bx-menu-button
+            icon="more_vert"
+            align="end"
+            touch
+            [label]="'admin.blog.taxonomy.actions' | transloco: { name: name(row.entry) }"
+          >
+            <button
+              type="button"
+              role="menuitem"
+              tabindex="-1"
+              class="menu-action"
+              [disabled]="controlsBusy()"
+              (click)="edit(row.entry)"
+            >
+              {{ (contentV4 ? 'admin.pages.editEntry' : 'admin.navigation.edit') | transloco }}
+            </button>
+            @if (rowPage(row.entry); as pageId) {
+              <a
+                role="menuitem"
+                tabindex="-1"
+                class="menu-action"
+                [routerLink]="['/content/pages', pageId]"
+                [queryParams]="{ root: selectedRoot(), select: row.entry.id }"
+                >{{ 'admin.pages.editPage' | transloco }}</a
+              >
+            }
+            @if (rowContent(row.entry); as contentId) {
+              <a
+                role="menuitem"
+                tabindex="-1"
+                class="menu-action"
+                [routerLink]="['/content', contentId]"
+                >{{ 'admin.pages.editContent' | transloco }}</a
+              >
+            }
+            @if (!blocked() && movable(row.entry, -1)) {
+              <button
+                type="button"
+                role="menuitem"
+                tabindex="-1"
+                class="menu-action"
+                [disabled]="blocked() || !movable(row.entry, -1)"
+                (click)="move(row.entry, -1)"
+              >
+                {{ 'admin.blog.taxonomy.up' | transloco }}
+              </button>
+            }
+            @if (!blocked() && movable(row.entry, 1)) {
+              <button
+                type="button"
+                role="menuitem"
+                tabindex="-1"
+                class="menu-action"
+                [disabled]="blocked() || !movable(row.entry, 1)"
+                (click)="move(row.entry, 1)"
+              >
+                {{ 'admin.blog.taxonomy.down' | transloco }}
+              </button>
+            }
+            <button
+              type="button"
+              role="menuitem"
+              tabindex="-1"
+              class="menu-action"
+              [disabled]="deleteBlocked()"
+              (click)="prepareDelete(row.entry)"
+            >
+              {{ 'admin.blog.delete' | transloco }}
+            </button>
+          </bx-menu-button>
+        </div>
+        @if (row.children.length > 0) {
+          <ng-container
+            [ngTemplateOutlet]="treeList"
+            [ngTemplateOutletContext]="{ $implicit: row.children, parentId: row.entry.id }"
+          />
+        }
+      </li>
+    }
+  </ul>
+</ng-template>
+<bx-dialog
+  [heading]="'admin.navigation.confirmDelete' | transloco"
+  [open]="deleting() !== null"
+  (openChange)="$event || deleting.set(null)"
+>
+  <p>{{ deleting() ? name(deleting()!.entry) : '' }}</p>
+  <p>{{ 'admin.navigation.promote' | transloco }}</p>
+  @if (!contentV4) {
+    <p>{{ 'admin.pages.removeMembershipHint' | transloco }}</p>
+  }
+  @if (pagesMode) {
+    <p>{{ 'admin.pages.deleteHint' | transloco }}</p>
+  }
+  @if (error()) {
+    <p role="alert">{{ error() | transloco: { path: errorPath(), language: errorLanguage() } }}</p>
+  }
+  <ng-container dialog-actions
+    ><bx-button variant="secondary" [disabled]="controlsBusy()" (click)="deleting.set(null)">{{
+      'admin.legal.confirm.cancel' | transloco
+    }}</bx-button
+    ><bx-button variant="danger" [loading]="controlsBusy()" (click)="remove()">{{
+      'admin.blog.confirm' | transloco
+    }}</bx-button></ng-container
+  >
+</bx-dialog>
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="leaving()"
+  (openChange)="$event || answer(false)"
+>
+  <p>{{ 'admin.legal.leave' | transloco }}</p>
+  <ng-container dialog-actions
+    ><bx-button variant="secondary" (click)="answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button
+    ><bx-button variant="danger" (click)="answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button></ng-container
+  >
+</bx-dialog>
+
+<bx-root-label-dialog
+  [heading]="rootEditing() === null ? 'admin.blog.roots.create' : 'admin.blog.roots.rename'"
+  [open]="rootEditing() !== undefined"
+  [(labels)]="rootModel"
+  [busy]="busy()"
+  [conflict]="rootConflict()"
+  [error]="error()"
+  (save)="saveRoot($event)"
+  (dismissed)="closeRoot()"
+  (reload)="reloadRoots()"
+>
+  @if (rootEditing() !== undefined) {
+    <bx-admin-save-recovery [failure]="saveFailure" />
+  }
+</bx-root-label-dialog>
+<bx-dialog
+  [heading]="
+    (rootRemoval()?.mode === 'clear' ? 'admin.blog.roots.clear' : 'admin.blog.roots.delete')
+      | transloco
+  "
+  [open]="rootRemoval() !== null"
+  (openChange)="$event || rootRemoval.set(null)"
+>
+  @if (rootRemoval(); as removal) {
+    <div class="root-removal">
+      @if (rootHasPages()) {
+        <p>{{ 'admin.pages.rootWithPages' | transloco }}</p>
+      } @else {
+        @if (!contentV4) {
+          <p>{{ 'admin.pages.removeMembershipHint' | transloco }}</p>
+        }
+        @if (pagesMode) {
+          <p>{{ 'admin.pages.rootRemovalHint' | transloco }}</p>
+        }
+        <p>{{ 'admin.navigation.roots.effects' | transloco: { count: removal.entryCount } }}</p>
+        <p>
+          {{
+            (removal.bound
+              ? 'admin.navigation.roots.clearHint'
+              : 'admin.navigation.roots.deleteHint'
+            ) | transloco
+          }}
+        </p>
+        @if (removal.bound && !removal.initialized) {
+          <p>{{ 'admin.navigation.roots.fallbackHint' | transloco }}</p>
+        }
+        @if (notice()) {
+          <p role="status">{{ notice() | transloco }}</p>
+        }
+        @if (error()) {
+          <bx-alert tone="error">{{ error() | transloco }}</bx-alert>
+        }
+        <bx-checkbox [(checked)]="rootAcknowledged" [disabled]="controlsBusy()">{{
+          'admin.navigation.roots.acknowledge' | transloco
+        }}</bx-checkbox>
+      }
+    </div>
+  }
+  <ng-container dialog-actions
+    ><bx-button variant="secondary" [disabled]="controlsBusy()" (click)="rootRemoval.set(null)">{{
+      'admin.legal.confirm.cancel' | transloco
+    }}</bx-button>
+    @if (!rootHasPages()) {
+      <bx-button
+        variant="danger"
+        [loading]="controlsBusy()"
+        [disabled]="!rootAcknowledged()"
+        (click)="removeRoot()"
+        >{{ 'admin.blog.confirm' | transloco }}</bx-button
+      >
+    }
+  </ng-container>
+</bx-dialog>
+
+<bx-page-path-confirmation />
+
+@if (pagesMode) {
+  <bx-admin-hint hintId="pages.help" [label]="'admin.pages.helpTitle' | transloco">
+    <p>{{ 'admin.pages.helpStructure' | transloco }}</p>
+    <p>{{ 'admin.pages.helpContent' | transloco }}</p>
+    @if (canMedia()) {
+      <p>{{ 'media.linkHelp' | transloco }}</p>
+    }
+    <p>{{ 'admin.pages.helpPublication' | transloco }}</p>
+  </bx-admin-hint>
+}
+
+<bx-dialog
+  [open]="membershipConfirmation()"
+  [heading]="'admin.pages.confirmMembership' | transloco"
+  (openChange)="$event || membershipDecision(false)"
+  ><p>{{ 'admin.pages.confirmMembershipHint' | transloco }}</p>
+  <div class="actions">
+    <bx-button (click)="membershipDecision(true)">{{ 'admin.blog.confirm' | transloco }}</bx-button>
+    <bx-button variant="secondary" (click)="membershipDecision(false)">{{
+      'admin.legal.confirm.cancel' | transloco
+    }}</bx-button>
+  </div>
+</bx-dialog>
+@if (contentV4) {
+  <bx-page-create-dialog />
+}
+
+<ng-template #address>
+  <bx-form-field
+    [label]="'admin.navigation.url' | transloco"
+    [hint]="'admin.navigation.urlHint' | transloco"
+    [error]="
+      documentError() && documentError() === model().value.trim()
+        ? documents.refusal(documentError())
+        : ''
+    "
+  >
+    <div class="document-link">
+      <bx-input
+        [value]="documents.display(model().value)"
+        [disabled]="controlsBusy() || !canStructureWrite()"
+        (valueChange)="changeAddress($event)"
+      />
+      @if (canMedia() && canStructureWrite()) {
+        <bx-button variant="secondary" [disabled]="controlsBusy()" (click)="picker.set(true)">{{
+          'media.chooseDocument' | transloco
+        }}</bx-button>
+      }
+      @if (documents.notice(model().value.trim()); as doc) {
+        @if (doc.warning) {
+          <bx-alert tone="warning">{{ doc.warning | transloco: { name: doc.name } }}</bx-alert>
+        } @else {
+          <span role="status">{{
+            doc.loading ? ('media.document.viewer.loading' | transloco) : doc.name
+          }}</span>
+        }
+      }
+    </div>
+  </bx-form-field>
+  @if (picker() && canMedia() && canStructureWrite()) {
+    <bx-media-picker
+      kind="document"
+      [(open)]="picker"
+      [permissions]="mediaPermissions()"
+      [userId]="session.me()?.id ?? ''"
+      (selected)="picked($event)"
+    />
+  }
+</ng-template>

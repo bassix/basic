@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Your account is active again – {{ branding.siteName }}{% endblock %}
+{% block content %}Your account at {{ branding.siteName }} is active again. You can sign in as before with your e-mail address and your password.
+
+Sign in: {{ fields.link }}
+
+If you no longer know your password, ask for a new one on the sign-in page. If you do not want to use the account, you do not need to do anything.
+{% endblock %}

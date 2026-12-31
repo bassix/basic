@@ -1,0 +1,38 @@
+// The animations of loading states, for the website and the admin. Keyframes cannot be written in component stylesheets
+// (R-93-10), so they live here. With reduced motion and on paper they stand still; the loading text is still announced.
+@keyframes bx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bx-spin {
+  animation: bx-spin 1s linear infinite;
+}
+
+// The placeholders of loading content (bx-skeleton) and the line above rows that load again (bx-list-rows) pulse
+// slowly; the native indeterminate progress bar is stopped the same way when the visitor asks for less motion.
+@keyframes bx-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.bx-pulse {
+  animation: bx-pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-spin,
+  .bx-pulse,
+  progress::-webkit-progress-value {
+    animation: none;
+  }
+}
+
+@media print {
+  .bx-spin,
+  .bx-pulse {
+    animation: none;
+  }
+}

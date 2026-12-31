@@ -1,0 +1,12 @@
+@reference "#basic.css";
+
+// the legal layout, the not-found and the error states are full-width blocks of the page frame: each centres its own
+// column under the glow of its head
+:host {
+  @apply block min-w-0 frame-full;
+}
+
+bx-error-state,
+bx-skeleton {
+  @apply frame-page-column mt-8 pb-16 md:mt-12 md:pb-24;
+}

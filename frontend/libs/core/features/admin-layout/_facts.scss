@@ -1,0 +1,21 @@
+// The facts of one object, a description list of label and text (Users, Modules). The label stands above its text;
+// from sm it stands beside it in a column of its own, unless the place is narrow by nature (a dialog).
+@mixin fact($beside: true) {
+  @apply flex flex-col gap-1;
+
+  @if $beside {
+    @apply sm:flex-row sm:items-baseline sm:gap-4;
+  }
+
+  dt {
+    @apply text-label text-on-surface-variant;
+
+    @if $beside {
+      @apply sm:w-40 sm:shrink-0;
+    }
+  }
+
+  dd {
+    @apply min-w-0 break-words text-on-surface;
+  }
+}

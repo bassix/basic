@@ -1,0 +1,233 @@
+# Read a nonexistent test intent without disclosing another mail occasion.
+
+### [smoke] absent test-mail status stays unknown
+GET {{base}}/api/admin/mail-account/test-mail/00000000-0000-4000-8000-000000000000
+Accept: application/json
+
+> {%
+    client.test("[smoke] absent test-mail status stays unknown", () => {
+        try {
+            client.assert(response.status === 200 && response.body.status === null, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] absent test-mail status stays unknown");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] absent test-mail status stays unknown");
+            throw error;
+        }
+    });
+%}
+
+# Outbox requests use a synthetic absent intent for refusal checks. They never resend or file real mail.
+# List: {items,total,page,pages,counts:{all,problems,waiting,sent,copy},kinds:string[]}.
+# Counts apply q/kind/from/to and account scope before view/pagination; sending=failed maps to view=problems.
+# The frontend URL uses size (standard profile 20/25/50/100, default 25); only the list request maps it to limit.
+# For example /email/outbox?view=problems&q=visitor&page=3&size=50 opens a detail with the same query.
+# Detail/back/reload retain view/q/kind/from/to/page/size and unrelated recipient context; detail GET takes only its ID.
+# Totals/pages count scoped standalone histories plus one row per campaign, never expanded campaign recipients.
+# Rows add route (account|environment-bootstrap|sink), deliveryReport:null|{kind:bounced|policy|delayed|other,at:ISO8601}.
+# Managers get recipientName when known for the actual address, and recipient:string OR recipientRole:internal, never the configured routing address.
+# Detail adds delivery:[{at,dimension:sending|filing|delivery,state,reason?}] in server order, including repeated events.
+# timeline remains its compatibility alias. Detail omits an absent deliveryReport (skip_null_values).
+# Managers additionally get resendSource:{subject,version,recipient?:string,recipientRole?:internal}, when rebuildable.
+# sourceVersion remains an alias for resendSource.version; POST resend takes {version:integer}.
+# Stale source: 409 code=version_conflict; unavailable source: 409 code=source_gone; neither creates an intent.
+# Content/copy failures: 409 code=state_conflict with violations code=snapshot_unavailable/source_or_account_unavailable.
+# Without mail.outbox.manage, recipient/role, reasons, delivery/timeline, resend source and protected content are absent.
+
+### [smoke] Bounded Outbox page
+GET {{base}}/api/admin/outbox?view=all&page=1&limit=20
+Accept: application/json
+
+> {%
+    client.test("[smoke] Outbox lists independent sending and filing states", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.items), String(response.status));
+            client.assert(Number.isInteger(response.body.total) && response.body.page === 1 && Number.isInteger(response.body.pages), "Outbox paging is invalid");
+            client.assert(response.body.items.length <= 20 && response.body.pages === Math.ceil(response.body.total / 20), "Campaigns must share the page limit and total");
+            client.assert(response.body.items.every(item => typeof item.sending === "string" && typeof item.filing === "string" && typeof item.kind === "string"), "Outbox state projection is incomplete");
+            client.log("HTTP-CHECK PASS [smoke] Outbox lists independent sending and filing states");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Outbox lists independent sending and filing states");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Newsletter campaigns use the requested page and limit
+GET {{base}}/api/admin/outbox?kind=newsletter&page=2&limit=1
+Accept: application/json
+
+> {%
+    client.test("[smoke] newsletter outbox pagination", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(response.body.page === 2 && response.body.items.length <= 1, "Newsletter page limit is invalid");
+            client.assert(response.body.pages === response.body.total, "Newsletter total must include every matching campaign");
+            client.log("HTTP-CHECK PASS [smoke] newsletter outbox pagination");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] newsletter outbox pagination");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent Outbox detail
+GET {{base}}/api/admin/outbox/00000000-0000-4000-8000-000000000883
+Accept: application/json
+
+> {%
+    client.test("[negative] an absent Outbox intent is 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an absent Outbox intent is 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an absent Outbox intent is 404");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent original MIME preview
+GET {{base}}/api/admin/outbox/00000000-0000-4000-8000-000000000883/preview
+Accept: application/json
+
+> {%
+    client.test("[negative] missing original MIME has no preview", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] missing original MIME has no preview");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] missing original MIME has no preview");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent original EML download
+GET {{base}}/api/admin/outbox/00000000-0000-4000-8000-000000000883/eml
+Accept: application/json
+
+> {%
+    client.test("[negative] missing original EML cannot be downloaded", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] missing original EML cannot be downloaded");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] missing original EML cannot be downloaded");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent Sent filing job cannot be retried
+POST {{base}}/api/admin/outbox/00000000-0000-4000-8000-000000000883/archive-retry
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[negative] an absent Sent filing job is not retried", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an absent Sent filing job is not retried");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an absent Sent filing job is not retried");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent source cannot mint a resend
+POST {{base}}/api/admin/outbox/00000000-0000-4000-8000-000000000883/resend
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version":1}
+
+> {%
+    client.test("[negative] an absent source cannot mint a resend", () => {
+        try {
+            client.assert(response.status === 409 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] an absent source cannot mint a resend");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] an absent source cannot mint a resend");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Absent Outbox recipient list
+GET {{base}}/api/admin/outbox/00000000-0000-4000-8000-000000000883/recipients?page=1&limit=25
+Accept: application/json
+
+> {%
+    client.test("[negative] absent Outbox recipients are not disclosed", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] absent Outbox recipients are not disclosed");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] absent Outbox recipients are not disclosed");
+            throw error;
+        }
+    });
+%}
+
+# Campaign inspection: page/limit (max 50), q (max 120), sending and report.
+# Campaign door requires send; full address/search/link require subscriber-read.
+# Outbox requires read+manage, independent of send; ordinary addresses stay visible.
+# The nullable name is current subscriber data, disclosed only with the address; never for internal/erased identities.
+# CSV Display Name uses that stored name, otherwise the address; q searches addresses only.
+# Internal/erased identities never match q; entry/withAddress cannot grant disclosure.
+# Responses are no-store; retryAvailable grants no mutation right.
+
+### [negative] mail-account-test-mail-id absent campaign inspection
+GET {{base}}/api/admin/outbox/00000000-0000-4000-8000-000000000883/recipients?page=1&limit=25&sending=failed&report=any
+Accept: application/json
+
+> {%
+    client.test("[negative] mail-account-test-mail-id absent campaign inspection", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.assert(!Object.prototype.hasOwnProperty.call(response.body, "items") && !Object.prototype.hasOwnProperty.call(response.body, "total"), "Refusal must disclose no recipient context");
+            client.log("HTTP-CHECK PASS [negative] mail-account-test-mail-id absent campaign inspection");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] mail-account-test-mail-id absent campaign inspection");
+            throw error;
+        }
+    });
+%}
+
+### [negative] mail-account-test-mail-id campaign recipient bound
+GET {{base}}/api/admin/outbox/00000000-0000-4000-8000-000000000883/recipients?limit=51
+Accept: application/json
+
+> {%
+    client.test("[negative] mail-account-test-mail-id campaign recipient bound", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.assert(!Object.prototype.hasOwnProperty.call(response.body, "items") && !Object.prototype.hasOwnProperty.call(response.body, "total"), "Refusal must disclose no recipient context");
+            client.log("HTTP-CHECK PASS [negative] mail-account-test-mail-id campaign recipient bound");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] mail-account-test-mail-id campaign recipient bound");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Missing campaign page cannot export private recipients
+GET {{base}}/api/admin/outbox/018f0000-0000-7000-8000-000000000000/recipients/export.csv?page=2&limit=50&sending=failed&report=none
+Accept: text/csv
+
+> {%
+    client.test("[negative] missing campaign export is refused", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] missing campaign export is refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] missing campaign export is refused");
+            throw error;
+        }
+    });
+%}

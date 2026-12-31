@@ -1,0 +1,14 @@
+{#
+  The notice pages of the no-JS adapter for a request that is no submission of our form: 403 (`forbidden`), 415 and 413
+  (`unsupported`). No input is echoed; the link leads back to the form of the same language.
+#}
+{% extends 'contact/_layout.html.twig' %}
+{% import 'contact/texts.' ~ locale ~ '.html.twig' as texts %}
+{% block title %}{{ texts.t(kind ~ '.title') }}{% endblock %}
+{% block main %}
+  <h1>{{ texts.t(kind ~ '.title') }}</h1>
+  <p role="status">{{ texts.t(kind ~ '.text') }}</p>
+  <p
+    ><a href="{{ contactPath }}">{{ texts.t('back') }}</a></p
+  >
+{% endblock %}

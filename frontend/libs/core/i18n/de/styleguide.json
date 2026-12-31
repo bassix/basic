@@ -1,0 +1,2419 @@
+{
+  "motionScenes": {
+    "title": "Fortlaufende Bewegung",
+    "when": "Veranschaulichen Sie eine Idee in einem öffentlichen Abschnitt. Navigation, Formulare und Verwaltung bleiben unbewegt.",
+    "limits": "Zyklen: {{minPeriod}}–{{maxPeriod}} s. Je Szene: {{parts}} Teile, {{nodes}} Knoten. Im Sichtfeld: {{visibleParts}} bewegte Teile. Nachgeladene Laufzeit: höchstens {{runtimeBytes}} Bytes.",
+    "running": "In Bewegung",
+    "still": "Gestaltetes Standbild",
+    "stress": "Szene mit 64 Teilen",
+    "lineOne": "Zeichnen Sie zuerst die vollständige Idee.",
+    "lineTwo": "Lassen Sie Bewegung sie dann erklären.",
+    "lineThree": "Jede Szene kann stillstehen.",
+    "kinds": {
+      "rotate": "Drehung",
+      "pulse": "Pulsieren",
+      "ticker": "Lauftext",
+      "sequence": "Abfolge",
+      "hop": "Hüpfender Punkt",
+      "travel": "Bewegung auf einem Pfad"
+    },
+    "options": {
+      "title": "Steuerungsoptionen",
+      "page": {
+        "title": "Ein Zeichen pro Seite",
+        "when": "Der Standard: Die Szenen teilen sich ein Zeichen. Es steht an einer Szene, deren untere Ecke zu sehen ist."
+      },
+      "placed": {
+        "title": "Von der Seite platziert",
+        "when": "Setzen Sie bx-motion-pause dorthin, wo die Seite ihr Zeichen haben soll; die Szenen zeigen dann keines."
+      },
+      "overlay": {
+        "title": "Überlagerte Steuerung",
+        "when": "Verwenden Sie eine überlagerte Steuerung, wenn eine Szene eine eigene Taste braucht und dafür eine freie Ecke lässt."
+      },
+      "backdrop": {
+        "title": "Dekorativer Hintergrund",
+        "when": "Verwenden Sie einen Hintergrund ohne Zeigerereignisse; seine überlagerte Steuerung bleibt anklickbar."
+      },
+      "stagger": {
+        "title": "Gestaffelte Serie",
+        "when": "Verwenden Sie vier Teile mit einem Partitureintrag, um sie in Dokumentreihenfolge im Abstand von einer Sekunde zu starten."
+      }
+    },
+    "looks": {
+      "title": "Aussehen des Pausenzeichens",
+      "when": "Das ruhige Zeichen ist der Standard: klein, ohne Kasten und auf jedem Untergrund zu erkennen, weil es seine eigene Umrandung mitbringt. Wählen Sie look=\"boxed\", wenn die Taste auffallen soll.",
+      "quiet": "Ruhig (Standard)",
+      "boxed": "Mit Rahmen",
+      "surface": "Auf der Seite",
+      "colour": "Auf einer Farbfläche",
+      "picture": "Auf einem Bild"
+    }
+  },
+  "toc": {
+    "button": "Inhalt",
+    "label": "Inhalt des Styleguides"
+  },
+  "presets": {
+    "basic": "Basic",
+    "indigo": "Indigo",
+    "terracotta": "Terracotta",
+    "sunset": "Sunset"
+  },
+  "themes": {
+    "use": "Dieses Thema verwenden",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "stage": "{{theme}}, Modus {{scheme}}",
+    "panels": {
+      "basic": {
+        "heading": "Einfach, schnell und für die Dauer gebaut.",
+        "text": "Der Ausgangspunkt: klares Orange und Blau auf einer ruhigen, warmen Seite."
+      },
+      "indigo": {
+        "heading": "Ruhiger Fokus für konzentrierte Arbeit.",
+        "text": "Kühles Indigo und Violett schonen bei langen Sitzungen die Augen."
+      },
+      "terracotta": {
+        "heading": "Warm, bodenständig und handgemacht.",
+        "text": "Erdiges Rot und Lehmbraun geben Seiten eine handwerkliche Note."
+      },
+      "sunset": {
+        "heading": "Kräftige Energie vom ersten Licht an.",
+        "text": "Orange und Bernstein lassen jede Handlungsaufforderung leuchten."
+      }
+    },
+    "sample": {
+      "primary": "Loslegen",
+      "secondary": "Mehr erfahren",
+      "tertiary": "Überspringen",
+      "cardTitle": "Neuigkeiten",
+      "cardText": "Frische Farben, dieselben Komponenten.",
+      "chip": "Neu"
+    }
+  },
+  "frame": {
+    "when": "Wann verwenden:",
+    "code": "Code"
+  },
+  "sections": {
+    "colorRoles": {
+      "title": "Farbrollen",
+      "when": "Wählen Sie eine Rolle nach ihrer Aufgabe, nie eine Farbe, und kombinieren Sie nur Rollen, deren Kontrast hier steht."
+    },
+    "colorPalettes": {
+      "title": "Tonpaletten",
+      "when": "Lesen Sie eine Palette, um zu sehen, woher eine Rolle stammt; Komponenten nutzen Rollen, nie einzelne Töne."
+    },
+    "themes": {
+      "title": "Themen",
+      "when": "Wählen Sie das Aussehen der ganzen Website: Jedes Thema ist ein vollständiges Design in Hell und Dunkel, hier so gezeigt, wie es auf einer Seite erscheint."
+    },
+    "spacing": {
+      "title": "Abstände",
+      "when": "Nutzen Sie diese Stufen für jeden Abstand, Innen- und Außenabstand, und keinen Wert dazwischen."
+    },
+    "typeScale": {
+      "title": "Schriftskala",
+      "when": "Nutzen Sie für jede Textgröße einen dieser Stile, auf schmalen Bildschirmen dessen mobile Variante."
+    },
+    "radius": {
+      "title": "Eckenradien",
+      "when": "Runden Sie jede Ecke mit einem dieser Radien, damit die Formen einheitlich bleiben."
+    },
+    "elevation": {
+      "title": "Elevation",
+      "when": "Heben Sie ein Element nur mit einem dieser Schatten an, wenn es über der Seite schwebt."
+    },
+    "textureGlass": {
+      "title": "Textur und Glas",
+      "when": "Verwenden Sie die Utility glass für eine Karte oder Leiste, die über der texturierten Seite schwebt, und den soliden Ersatz dort, wo nichts durchscheinen darf."
+    },
+    "focusRing": {
+      "title": "Fokusring",
+      "when": "Zeigen Sie den Fokusring bei jedem Element an, das mit der Tastatur erreichbar ist."
+    },
+    "motion": {
+      "title": "Bewegung",
+      "when": "Wählen Sie die Dauer aus dieser Liste und schalten Sie die Bewegung für Besucher ab, die reduzierte Bewegung bevorzugen."
+    },
+    "typography": {
+      "title": "Typografie-Elemente",
+      "when": "Schreiben Sie Inhalte mit diesen Elementen, damit Überschriften, Zitate und Fließtext überall gleich aussehen."
+    },
+    "lists": {
+      "title": "Listen",
+      "when": "Nutzen Sie eine Liste, wenn mehrere Einträge zusammengehören: Aufzählungspunkte für beliebige Reihenfolge, Zahlen für Schritte, Begriffe für Definitionen."
+    },
+    "layers": {
+      "title": "Ebenenreihenfolge und die @apply-Regel",
+      "when": "Lesen Sie dies, bevor Sie ein Stylesheet schreiben, denn es entscheidet, welche Regel gewinnt."
+    },
+    "ownComponent": {
+      "title": "Eigene Komponente hinzufügen",
+      "when": "Folgen Sie diesen Schritten, wenn dem Starter eine Komponente fehlt, die Ihre Website braucht."
+    },
+    "breakpoints": {
+      "title": "Breakpoints und Rahmen-Tokens",
+      "when": "Nutzen Sie einen Breakpoint, wo sich das Layout ändert, und nehmen Sie jede Seitenbreite und jeden Rand aus den Rahmen-Tokens, nie aus einer eigenen Zahl."
+    },
+    "quotes": {
+      "title": "Zitate",
+      "when": "Nutzen Sie blockquote für Text aus einer anderen Quelle. Ihre eigene Antwort steht in Absätzen davor und danach."
+    }
+  },
+  "colors": {
+    "tableLabel": "Farbrollentabelle",
+    "caption": "Farbrollen mit Variable, Wert und Kontrast in Hell und Dunkel",
+    "role": "Rolle und Variable",
+    "variable": "Variable",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "contrast": "Kontrast",
+    "with": "mit",
+    "pass": "erfüllt, verlangt {{min}}:1",
+    "none": "keine geforderte Paarung",
+    "seed": "Ausgangsfarbe"
+  },
+  "type": {
+    "sample": "Klar und knapp",
+    "dense": "Dichte Skala des Admin-Bereichs",
+    "size": "Größe",
+    "lineHeight": "Zeilenhöhe",
+    "weight": "Gewicht",
+    "mobile": "Mobil"
+  },
+  "focus": {
+    "live": "Mit der Tabulatortaste fokussieren",
+    "shown": "Ring angezeigt",
+    "text": "Der Ring ist 2 px breit, liegt 2 px vom Element entfernt und verwendet die Rolle focus-ring."
+  },
+  "motion": {
+    "caption": "Bewegungsdauern",
+    "name": "Name",
+    "duration": "Dauer",
+    "use": "Verwendung",
+    "uses": {
+      "fast": "Hover, Fokus und andere schnelle Zustandswechsel",
+      "base": "Öffnen und Schließen von Menüs und Dialogen",
+      "reveal": "Buchstabenweises Einblenden des Hero-Namens"
+    },
+    "reduced": "Mit prefers-reduced-motion ist jede Bewegung aus, und der Endzustand erscheint sofort."
+  },
+  "textureGlass": {
+    "caption": "Deckkraft der Textur und die Grenzwerte des Designsystems",
+    "variable": "Variable",
+    "value": "Wert",
+    "limit": "Grenzwert",
+    "glass": "Glas",
+    "glassText": "Durchscheinende Füllung, unscharfer Hintergrund, Haarlinie und weicher Schatten (Utility glass).",
+    "solid": "Solider Ersatz",
+    "solidText": "Dieselbe Karte ohne Transparenz (Utility glass-solid).",
+    "reduced": "Wo backdrop-filter nicht unterstützt wird und bei prefers-reduced-transparency zeigt jede Glasfläche die solide Füllung; die Kontrastpaare werden auf dieser Füllung geprüft."
+  },
+  "typography": {
+    "smoothing": "Dokumentweite Darstellung für Website und Administration; auto behält die Browsereinstellung bei.",
+    "heading": "Überschrift Ebene {{level}}",
+    "lead": "Ein einleitender Absatz führt in die Seite ein und ist größer gesetzt als der Fließtext.",
+    "paragraph": "Fließtext füllt seinen Container. Eine begrenzte Lesebreite gilt nur für den Artikeltext von Blog- und Nachrichtenbeiträgen.",
+    "small": "Kleiner Text für Hinweise und Bildunterschriften.",
+    "quote": "Weniger, aber besser.",
+    "cite": "Dieter Rams",
+    "linkDefault": "Standard-Link",
+    "linkHover": "Hover",
+    "linkFocus": "Fokus",
+    "linkActive": "Aktiv",
+    "linkVisited": "Besucht",
+    "strong": "Starke Betonung",
+    "em": "Hervorhebung",
+    "code": "Code im Text",
+    "mark": "Hervorgehobener Text",
+    "abbrTitle": "HyperText Markup Language",
+    "del": "Entfernter Text",
+    "ins": "Hinzugefügter Text"
+  },
+  "lists": {
+    "item": "Eintrag {{n}}",
+    "nested": "Verschachtelter Eintrag {{n}}",
+    "step": "Schritt {{n}}",
+    "term": "Begriff {{n}}",
+    "description": "Beschreibung von Begriff {{n}}"
+  },
+  "layers": {
+    "order": "Jede App legt die Reihenfolge theme, base, components, utilities einmal fest, vor allen Importen. Spätere Ebenen gewinnen gegen frühere.",
+    "apply": "@apply schreibt seine Deklarationen direkt in Ihre Regel und bleibt außerhalb jeder Ebene, daher gewinnt eine Komponentenregel immer gegen die Basisstile in Ebenen. Das ist gewollt.",
+    "rule": "Ein Komponenten-Stylesheet beginnt mit @reference und enthält danach nur Selektoren mit @apply-Zeilen. Farben, Längen und beliebige Werte in eckigen Klammern sind nicht erlaubt; yarn lint:styles weist sie zurück."
+  },
+  "ownComponent": {
+    "steps": {
+      "folder": "Legen Sie pro Komponente einen Ordner mit vier Dateien an: name.ts, name.html, name.scss und name.spec.ts.",
+      "selector": "Geben Sie der Komponente den Selektor-Präfix bx-, Standalone, OnPush-Änderungserkennung und Signals.",
+      "stylesheet": "Beginnen Sie das Stylesheet mit @reference \"#basic.css\"; und gestalten Sie nur mit @apply, mit Rollen und Tokens.",
+      "texts": "Tragen Sie jeden sichtbaren Text und jedes aria-label in die Übersetzungsdateien aller sieben Sprachen ein.",
+      "spec": "Schreiben Sie einen Test, der jeden Zustand und den zugänglichen Namen abdeckt.",
+      "entry": "Ergänzen Sie den Styleguide-Eintrag im selben Pull Request, mit Überschrift, einer Zeile zur Verwendung, Beispiel und Code."
+    }
+  },
+  "notes": {
+    "title": "Tastatur und Screenreader"
+  },
+  "actions": {
+    "buttons": {
+      "title": "Schaltflächen",
+      "when": "Verwenden Sie eine Schaltfläche für eine Aktion auf dieser Seite und den Primär-Stil nur für die Hauptaktion."
+    },
+    "links": {
+      "title": "Links",
+      "when": "Verwenden Sie einen Link, um zu einer anderen Seite oder Stelle zu gelangen, und eine Schaltfläche, wenn etwas auf dieser Seite geschieht.",
+      "current": "Aktuelle Seite",
+      "external": "Externer Link"
+    },
+    "icons": {
+      "title": "Symbole",
+      "when": "Verwenden Sie ein Symbol als Ergänzung zu einer Beschriftung, nie als Ersatz dafür; ein Symbol ohne Text braucht einen zugänglichen Namen.",
+      "list": "Verfügbare Symbole",
+      "labelled": "Ein einzeln stehendes Symbol erhält einen Namen für Screenreader.",
+      "labelName": "Fehler"
+    },
+    "states": {
+      "caption": "Schaltflächen nach Variante und Status",
+      "variant": "Variante",
+      "normal": "Normal",
+      "hover": "Hover",
+      "focus": "Fokus",
+      "active": "Gedrückt",
+      "disabled": "Deaktiviert",
+      "loading": "Wird geladen",
+      "visited": "Besucht"
+    },
+    "variants": {
+      "primary": "Primär",
+      "secondary": "Sekundär",
+      "tertiary": "Tertiär",
+      "danger": "Gefahr"
+    },
+    "labels": {
+      "send": "Senden",
+      "save": "Speichern",
+      "skip": "Überspringen",
+      "delete": "Löschen"
+    },
+    "sizes": {
+      "title": "Größen",
+      "small": "Klein",
+      "medium": "Mittel",
+      "large": "Groß"
+    },
+    "withIcon": {
+      "title": "Mit Symbol",
+      "send": "Nachricht senden",
+      "download": "Herunterladen",
+      "next": "Weiter"
+    },
+    "iconOnly": {
+      "title": "Symbol-Schaltflächen",
+      "add": "Element hinzufügen",
+      "search": "Suchen",
+      "close": "Schließen",
+      "delete": "Element löschen"
+    },
+    "group": {
+      "title": "Schaltflächengruppe",
+      "name": "Nachrichtenaktionen"
+    },
+    "try": {
+      "title": "Ausprobieren",
+      "button": "Drücken",
+      "count": "Gedrückt: {{count}}",
+      "busy": "Ladezustand anzeigen"
+    },
+    "notes": {
+      "button": {
+        "tab": "Tab setzt den Fokus auf eine Schaltfläche, Eingabetaste oder Leertaste löst sie aus.",
+        "disabled": "Eine deaktivierte Schaltfläche wird von Tab übersprungen und als nicht verfügbar angekündigt.",
+        "loading": "Eine Schaltfläche im Ladezustand bleibt fokussierbar, wird als beschäftigt gemeldet und reagiert erst wieder, wenn der Vorgang abgeschlossen ist.",
+        "pressed": "Eine Umschaltfläche setzt pressed: Die native Schaltfläche trägt dann aria-pressed true oder false; ohne pressed wird kein Zustand angesagt.",
+        "iconOnly": "Eine Symbol-Schaltfläche wird mit ihrem Namen, z. B. „Element löschen“, vorgelesen; das Symbol selbst ist für Screenreader verborgen.",
+        "group": "Eine Schaltflächengruppe wird mit ihrem Namen vor der ersten Schaltfläche angekündigt, und jede Schaltfläche behält ihren eigenen Tab-Stop."
+      },
+      "link": {
+        "tab": "Tab setzt den Fokus auf einen Link, die Eingabetaste folgt ihm.",
+        "external": "Ein Link, der einen neuen Tab öffnet, informiert Screenreader entsprechend und zeigt ein Symbol an.",
+        "current": "Der Link zur aktuellen Seite trägt aria-current und ist farbig hinterlegt, nicht nur in einer anderen Textfarbe.",
+        "underline": "Die Unterstreichung kennzeichnet einen Link unabhängig von der Farbe."
+      },
+      "icon": {
+        "decorative": "Ein Symbol ist standardmäßig dekorativ und für Screenreader verborgen; der danebenstehende Text benennt die Aktion.",
+        "labelled": "Ein einzeln stehendes Symbol erhält eine Beschriftung und wird als Bild mit diesem Namen vorgelesen.",
+        "source": "Die Symbole sind Material Symbols Rounded, Strichstärke 300, als Inline-SVG im Code gespeichert; es gibt keine Schriftdatei und keine Anfrage an einen anderen Server. WhatsApp ist ein Markensymbol und darf gefüllt bleiben."
+      }
+    },
+    "bar": {
+      "title": "Aktionsleiste",
+      "when": "Über einer Liste: Suche, Filter, Statuszeile und Hauptaktionen teilen sich eine Unterkante und brechen auf kleinen Bildschirmen um.",
+      "search": "Suche",
+      "status": "Status",
+      "language": "Sprache",
+      "all": "Alle",
+      "matches": "12 Einträge",
+      "create": "Neuer Eintrag",
+      "navigationTitle": "Navigationsaktionen",
+      "navigationHint": "Verwenden Sie einen nativen Link im Schaltflächenformat neben Suche und Erstellungsaktion.",
+      "selectionTitle": "Auswahlaktionen",
+      "selectionHint": "Suche und Filter und die Sammelaktionen teilen sich eine Zeile. Sind Einträge ausgewählt, liegt die Leiste an derselben Stelle, und die Liste bewegt sich nicht. Was nicht hineinpasst, steht unter „Mehr“. Auf dem Telefon bleiben die Filter stehen, und die Leiste steht am unteren Rand.",
+      "summaryTitle": "Anzahl und Erläuterung",
+      "summaryHint": "Öffnen Sie optionale Erläuterungen unter der Anzahl über die gesamte Breite des Inhaltsbereichs."
+    },
+    "handles": {
+      "title": "Ziehgriffe",
+      "when": "Verwenden Sie den gemeinsamen Ziehgriff neben einem umbrechenden Namen und einem Zeilenmenü. Das Menü bietet die Tastaturalternative.",
+      "dragging": "Wird gezogen",
+      "rows": "Zeile mit Ziehgriff und Aktionen",
+      "drag": "{{name}} ziehen",
+      "actionsFor": "Aktionen für {{name}}",
+      "selected": "Ausgewählter Ordner",
+      "drop-target": "Ablageziel",
+      "spacer": "Reservierte Griffspalte",
+      "long": "Ein Ordner mit einem langen Namen, der über mehrere Zeilen umbricht",
+      "deep": "Tief verschachtelter Ordner"
+    }
+  },
+  "forms": {
+    "radioLayout": {
+      "title": "Anordnung der Radio-Auswahl",
+      "when": "Die Auswahl untereinander anordnen oder in einer Zeile umbrechen lassen."
+    },
+    "fields": {
+      "title": "Formularfelder",
+      "when": "Fassen Sie jedes Feld in einem Formularfeld, damit Beschriftung, Hilfetext und Fehlermeldung zum Feld gehören."
+    },
+    "choices": {
+      "title": "Kontrollkästchen, Optionsfeld und Schalter",
+      "when": "Verwenden Sie ein Kontrollkästchen für Ja-oder-Nein-Optionen, Optionsfelder, um eine von wenigen Möglichkeiten zu wählen, und einen Schalter für eine Einstellung, die sofort wirkt.",
+      "checkbox": "Kontrollkästchen",
+      "radio": "Optionsfelder",
+      "switch": "Schalter",
+      "newsletter": "Newsletter abonnieren",
+      "unchecked": "Kopie an mich senden",
+      "disabled": "Nicht verfügbar",
+      "terms": "Ich akzeptiere die Nutzungsbedingungen",
+      "termsError": "Akzeptieren Sie die Nutzungsbedingungen, um das Formular zu senden.",
+      "reply": "Antwort per",
+      "replyHint": "Verwenden Sie die Pfeiltasten, um die Auswahl zu ändern.",
+      "replies": {
+        "email": "E-Mail",
+        "phone": "Telefon",
+        "post": "Post"
+      },
+      "selected": "Ausgewählt: {{value}}",
+      "notifications": "E-Mail-Benachrichtigungen",
+      "off": "Wöchentliche Zusammenfassung",
+      "switchNote": "Ein Schalter wirkt sofort und hat darum keinen Zustand „erforderlich“ oder „Fehler“."
+    },
+    "search": {
+      "title": "Suchfeld",
+      "when": "Verwenden Sie ein Suchfeld, wenn Besucher Inhalte durch Eingabe von Wörtern finden sollen.",
+      "label": "Website durchsuchen",
+      "placeholder": "Suchen",
+      "result": "Sie haben gesucht nach: {{query}}",
+      "sample": "Öffnungszeiten"
+    },
+    "states": {
+      "title": "Zustände",
+      "normal": "Normal",
+      "hover": "Hover",
+      "focus": "Fokus",
+      "disabled": "Deaktiviert",
+      "readonly": "Schreibgeschützt",
+      "required": "Erforderlich",
+      "hint": "Hilfetext",
+      "error": "Fehler mit Nachricht",
+      "checked": "Ausgewählt"
+    },
+    "labels": {
+      "name": "Name",
+      "email": "E-Mail-Adresse",
+      "message": "Nachricht",
+      "topic": "Thema"
+    },
+    "hintText": "Wir nutzen dies, um Sie auf der Startseite zu begrüßen.",
+    "errorText": "Die E-Mail-Adresse muss ein @ enthalten.",
+    "sample": {
+      "name": "Ada Lovelace",
+      "message": "Hallo, ich habe eine Frage zu Ihrem Angebot."
+    },
+    "types": {
+      "title": "Eingabetypen",
+      "text": "Text",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "tel": "Telefon",
+      "url": "Webadresse",
+      "number": "Zahl",
+      "date": "Datum",
+      "time": "Uhrzeit"
+    },
+    "more": {
+      "messageHint": "Beschreiben Sie in wenigen Sätzen, was Sie benötigen.",
+      "choose": "Wählen Sie ein Thema"
+    },
+    "topics": {
+      "general": "Allgemeine Frage",
+      "support": "Support",
+      "press": "Presse"
+    },
+    "notes": {
+      "field": {
+        "label": "Die Beschriftung ist an das Feld gebunden: Ein Klick darauf fokussiert das Feld, und der Screenreader liest sie zusammen mit dem Feld vor.",
+        "description": "Der Hilfetext und die Fehlermeldung werden nach der Beschriftung vorgelesen, und ein ungültiges Feld wird als ungültig angekündigt.",
+        "live": "Eine neue Fehlermeldung wird angesagt, ohne den Fokus zu verschieben und ohne eine laufende Ansage zu unterbrechen.",
+        "required": "Ein erforderliches Feld trägt das required-Attribut; der Stern ist nur ein visueller Hinweis.",
+        "placeholder": "Ein Platzhalter ersetzt niemals die Beschriftung."
+      },
+      "choice": {
+        "toggle": "Tab bewegt sich zu einem Kontrollkästchen oder Schalter, und Leertaste schaltet ihn um.",
+        "radio": "Tab springt in eine Optionsgruppe zur ausgewählten Option, die Pfeiltasten bewegen und wählen aus, und Tab verlässt die Gruppe.",
+        "state": "Ein Kontrollkästchen wird als aktiviert oder nicht aktiviert angekündigt, ein Schalter als ein- oder ausgeschaltet.",
+        "error": "Eine Fehlermeldung gehört zum Feld und wird mit diesem vorgelesen."
+      },
+      "search": {
+        "enter": "Eingabetaste sendet die Suche ab; die Löschen-Schaltfläche erscheint, sobald Text vorhanden ist, und ist der nächste Tab-Stop.",
+        "clear": "Die Löschen-Schaltfläche bringt den Fokus zurück zum Feld.",
+        "region": "Das Feld wird als Suchregion mit ihrem Namen angekündigt."
+      }
+    },
+    "material": {
+      "title": "Material-Feld mit Umrandung",
+      "text": "Das Material-Formularfeld in der Variante „outline“ nutzt dieselben Farbrollen wie unser Feld. Material behält seine eigene Höhe und sein schwebendes Label."
+    },
+    "controls": {
+      "input": "Eingabefeld",
+      "textarea": "Mehrzeiliges Textfeld",
+      "select": "Auswahlliste",
+      "search": "Suchfeld"
+    },
+    "errors": {
+      "textarea": "Schreiben Sie mindestens einen Satz.",
+      "select": "Wählen Sie ein Thema, damit wir antworten können.",
+      "radio": "Wählen Sie, wie wir antworten sollen.",
+      "search": "Geben Sie einen Suchbegriff ein."
+    },
+    "hints": {
+      "select": "Wir leiten Ihre Nachricht an das passende Team weiter.",
+      "checkbox": "Sie können sich jederzeit abmelden.",
+      "switch": "Wir senden höchstens eine E-Mail pro Woche.",
+      "search": "Die Suche durchsucht Titel und Texte."
+    },
+    "examples": {
+      "state": "Zustand des Beispiels",
+      "states": {
+        "empty": "Leer",
+        "filled": "Ausgefüllt",
+        "invalid": "Feldfehler",
+        "submitting": "Wird gesendet",
+        "error": "Fehlermeldung"
+      },
+      "contact": {
+        "title": "Kontaktformular",
+        "when": "Nutzen Sie es als Vorlage für ein öffentliches Formular: wenige Felder, ein Datenschutzhinweis und eine klare Schaltfläche."
+      },
+      "signIn": {
+        "title": "Anmeldeformular",
+        "when": "Nehmen Sie es als Vorbild für ein Formular, mit dem sich eine Person anmeldet: zwei Felder, die Passwortmanager ausfüllen, und eine Meldung für jede Ablehnung.",
+        "email": "E-Mail-Adresse",
+        "password": "Passwort",
+        "submit": "Anmelden",
+        "error": {
+          "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+          "password": "Geben Sie Ihr Passwort ein."
+        },
+        "refused": {
+          "title": "Anmeldung fehlgeschlagen",
+          "text": "E-Mail-Adresse oder Passwort stimmen nicht, oder dieses Konto kann sich nicht anmelden. Bitte prüfen Sie Ihre Eingaben und versuchen Sie es erneut."
+        },
+        "forgot": "Passwort vergessen?"
+      },
+      "operator": {
+        "title": "Betreiberformular",
+        "when": "Nutzen Sie es als Vorbild eines langen Admin-Formulars: Abschnitte mit Überschrift, Feldgruppen mit Legende, Auswahllisten mit übersetzten Optionen und ab mittlerer Breite zwei Spalten.",
+        "note": "Der erfundene Datensatz ist eine GmbH mit Unternehmenswebsite: Deshalb sind die Registerangaben Pflicht, die inhaltlich verantwortliche Person ist ausgeblendet, und die Ansprechperson ist der Inhaber.",
+        "section": {
+          "company": "Unternehmen",
+          "people": "Personen und Rollen",
+          "address": "Anschrift",
+          "publicContacts": "Öffentliche Kontakte",
+          "internal": "Interne Empfänger",
+          "transport": "Mailversand",
+          "legal": "Rechtliche Angaben",
+          "developer": "Website-Entwicklung und Agentur"
+        },
+        "field": {
+          "legalName": "Rechtlicher Name",
+          "tradeName": "Handelsname",
+          "legalForm": "Rechtsform",
+          "offering": "Angebot",
+          "street": "Straße",
+          "houseNumber": "Hausnummer",
+          "addressSuffix": "Adresszusatz",
+          "postalCode": "Postleitzahl",
+          "city": "Ort",
+          "region": "Region",
+          "countryCode": "Ländercode (ISO, z. B. DE)",
+          "publicEmail": "Öffentliche E-Mail-Adresse",
+          "publicPhone": "Öffentliche Telefonnummer",
+          "mobile": "Mobil",
+          "whatsapp": "WhatsApp",
+          "fax": "Fax",
+          "website": "Website (https)",
+          "contactRecipients": "Empfänger von Kontaktanfragen",
+          "systemRecipients": "Empfänger von Systemhinweisen",
+          "moderationRecipients": "Empfänger von Moderationshinweisen",
+          "fromAddress": "Absenderadresse",
+          "bounceAddress": "Bounce-Adresse",
+          "publicReplyAddress": "Antwortadresse",
+          "registerCourt": "Registergericht",
+          "registerNumber": "Registernummer",
+          "vatId": "Umsatzsteuer-ID",
+          "economicId": "Wirtschafts-ID",
+          "supervisoryAuthority": "Aufsichtsbehörde",
+          "professionalInfo": "Berufsrechtliche Angaben",
+          "dpoName": "Datenschutzbeauftragte Person",
+          "dpoEmail": "E-Mail der datenschutzbeauftragten Person (intern)",
+          "responsibleAddress": "Anschrift der inhaltlich verantwortlichen Person",
+          "hostingProvider": "Hosting-Anbieter",
+          "hostingCountry": "Hosting-Land",
+          "developerCompany": "Firma",
+          "developerStreet": "Straße und Hausnummer",
+          "developerPostalCode": "Postleitzahl",
+          "developerCity": "Ort",
+          "developerCountryCode": "Ländercode (ISO, z. B. DE)",
+          "developerPhone": "Telefon",
+          "developerEmail": "E-Mail-Adresse",
+          "developerUrl": "Website (https)"
+        },
+        "legalForm": {
+          "sole_proprietor": "Einzelunternehmen",
+          "gbr": "Gesellschaft bürgerlichen Rechts (GbR)",
+          "partg": "Partnerschaftsgesellschaft (PartG)",
+          "ohg": "Offene Handelsgesellschaft (OHG)",
+          "kg": "Kommanditgesellschaft (KG)",
+          "gmbh": "Gesellschaft mit beschränkter Haftung (GmbH)",
+          "ug": "Unternehmergesellschaft (UG)",
+          "gmbh_co_kg": "GmbH & Co. KG",
+          "ag": "Aktiengesellschaft (AG)",
+          "se": "Europäische Gesellschaft (SE)",
+          "eg": "Eingetragene Genossenschaft (eG)",
+          "ev": "Eingetragener Verein (e. V.)",
+          "other": "Andere"
+        },
+        "offering": {
+          "company": "Unternehmenswebsite",
+          "freelance": "Freiberufliche Leistungen",
+          "editorial": "Redaktionelle Inhalte"
+        },
+        "person": {
+          "name": "Name",
+          "address": "Anschrift",
+          "email": "E-Mail-Adresse (intern)",
+          "phone": "Telefon (intern)"
+        },
+        "role": {
+          "owner": "Inhaber",
+          "representative": "Vertretung {{number}}",
+          "contactPerson": "Ansprechperson",
+          "responsiblePerson": "Inhaltlich verantwortliche Person"
+        },
+        "choose": "Auswählen",
+        "error": {
+          "required": "Dieses Feld ist erforderlich.",
+          "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+          "pattern": "Dieser Wert hat nicht das erwartete Format.",
+          "too_short": "Dieser Wert ist zu kurz.",
+          "too_long": "Dieser Wert ist zu lang.",
+          "invalid": "Dieser Wert ist nicht gültig."
+        },
+        "internalNote": "Intern: wird nie auf der Website gezeigt.",
+        "recipient": "Adresse {{number}}",
+        "sameAsOwner": "Wie Inhaber",
+        "invalid": "Bitte prüfen Sie die markierten Felder.",
+        "saveFailed": "Die Angaben konnten nicht gespeichert werden. Bitte versuchen Sie es gleich noch einmal.",
+        "save": "Speichern",
+        "values": {
+          "legalName": "Example Studio GmbH",
+          "tradeName": "Example Studio",
+          "owner": {
+            "name": "Erika Mustermann",
+            "address": "Meßweg 7, 41542 Dormagen",
+            "email": "alex@example.com",
+            "phone": "+49 221 4710100"
+          },
+          "street": "Meßweg",
+          "houseNumber": "7",
+          "postalCode": "41542",
+          "city": "Dormagen",
+          "countryCode": "DE",
+          "publicEmail": "hello@example.com",
+          "publicEmailWrong": "hello@example",
+          "publicPhone": "+49 221 4710142",
+          "website": "https://example.com",
+          "websiteWrong": "example.com",
+          "contactRecipients": "office@example.com",
+          "systemRecipients": "it@example.com",
+          "fromAddress": "noreply@example.com",
+          "bounceAddress": "bounce@example.com",
+          "publicReplyAddress": "hello@example.com",
+          "registerCourt": "Amtsgericht Neuss",
+          "registerNumber": "HRB 000000",
+          "vatId": "DE000000000",
+          "hostingProvider": "Example Hosting",
+          "hostingCountry": "DE"
+        },
+        "noteMore": "Hier fehlen die Live-Vorschau, die Buttons zum Hinzufügen oder Entfernen einer Vertretung oder eines Empfängers und der Speicherstatus.",
+        "developerNote": "Optional. Nennen Sie hier die Agentur, die diese Website entwickelt hat. Sobald Sie eine Firma eintragen, erscheinen die Angaben als eigener Abschnitt am Ende des Impressums und als Zeile „Entwickelt von …“ in der Fußzeile. Ohne Firma wird nichts angezeigt.",
+        "hint": {
+          "developerPhone": "Mit Ländervorwahl, zum Beispiel +49 für Deutschland.",
+          "developerUrl": "Vollständige Adresse mit https://. Die Zeile in der Fußzeile verlinkt darauf."
+        }
+      },
+      "notes": {
+        "inert": "Die Beispiele senden nichts: Sie haben keine Action; der Button sendet nichts ab, und jeder Wert ist erfunden.",
+        "real": "Namen, Autocomplete-Werte, Beschriftungen und Meldungen sind die des echten Formulars; das echte Formular liegt in seinem Feature und wird so eingebunden, wie der Code zeigt.",
+        "states": "Der Zustandsschalter zeigt das Formular leer, ausgefüllt, mit Feldfehlern, beim Senden und mit der Meldung einer Ablehnung."
+      },
+      "values": {
+        "name": "Erika Mustermann",
+        "email": "alex@example.com",
+        "emailWrong": "alex@example",
+        "subject": "Öffnungszeiten",
+        "message": "Hallo, haben Sie auch samstags geöffnet? Viele Grüße, Erika",
+        "password": "example-password-1"
+      }
+    },
+    "upload": {
+      "title": "Dateien hochladen",
+      "when": "Mit dieser Box Dateien auswählen oder ablegen. Das übergeordnete Formular prüft erlaubte Typen, Größen und Anzahl."
+    }
+  },
+  "navigation": {
+    "site": {
+      "title": "Navigation",
+      "when": "Nutzen Sie die Navigation für die wichtigsten Bereiche der Website: oben für wenige Abschnitte, seitlich für eine lange Liste.",
+      "top": "Obere Navigation",
+      "side": "Seitliche Navigation"
+    },
+    "menu": {
+      "title": "Menü-Schaltfläche",
+      "when": "Verwenden Sie eine Menü-Schaltfläche für eine kurze Liste von Aktionen für ein einzelnes Objekt; verwenden Sie Navigation für Links zu Seiten.",
+      "reason": "Die Startseite lässt sich nicht löschen."
+    },
+    "breadcrumbs": {
+      "title": "Brotkrumen-Navigation",
+      "when": "Verwenden Sie die Brotkrumen-Navigation auf Seiten, die zwei oder mehr Ebenen unter der Startseite liegen, damit der Besucher sieht, wo er sich befindet."
+    },
+    "breadcrumbsMuted": {
+      "title": "Brotkrumen-Navigation, gedämpft",
+      "when": "Verwenden Sie die gedämpfte Brotkrumen-Navigation, wenn die Links der übergeordneten Seiten zurücktreten sollen, etwa in einem kompakten Seitenkopf, auch auf einem dunklen Band."
+    },
+    "pagination": {
+      "columnWidth": "Spaltenbreite",
+      "title": "Seitennavigation",
+      "when": "Verwenden Sie die Seitennavigation, um eine lange Liste in Seiten aufzuteilen, die direkt aufgerufen werden können.",
+      "first": "Erste Seite",
+      "middle": "Mittlere Seite",
+      "last": "Letzte Seite"
+    },
+    "tabs": {
+      "title": "Registerkarten",
+      "when": "Verwenden Sie Registerkarten, um zwischen verschiedenen Ansichten desselben Inhalts auf einer Seite zu wechseln."
+    },
+    "accordion": {
+      "title": "Akkordeon",
+      "when": "Verwenden Sie ein Akkordeon für Antworten und Details, die die meisten Besucher nicht vollständig lesen müssen.",
+      "group": "Exklusive Gruppe: jeweils nur ein Element geöffnet"
+    },
+    "language": {
+      "title": "Sprachumschalter",
+      "when": "Verwenden Sie den großen Sprachumschalter dort, wo Platz ist, etwa im Footer, damit ein Besucher dieselbe Seite in einer anderen Sprache lesen kann.",
+      "live": "Der große Sprachumschalter befindet sich im Footer dieser Seite. Wechseln Sie dort die Sprache: die Adresse behält /styleguide und den Anker bei.",
+      "tableLabel": "Sprachlinks dieser Seite",
+      "caption": "Ziel des jeweiligen Sprachlinks des Umschalters von dieser Seite aus",
+      "language": "Sprache",
+      "target": "Link-Ziel"
+    },
+    "headerMenus": {
+      "title": "Menüs im Header",
+      "when": "Verwenden Sie die kompakten Menüs für Sprache und Erscheinungsbild in der Header-Leiste, wo die großen Umschalter zu viel Breite brauchen; die großen Umschalter bleiben im Footer und im Menü-Overlay kleiner Bildschirme.",
+      "live": "Dies sind die echten Menüs des Headers. Wählen Sie eine Sprache, um diese Seite in ihr zu öffnen, oder ein Erscheinungsbild, um Farbschema und Farbthema zu ändern."
+    },
+    "skip": {
+      "title": "Sprunglink",
+      "when": "Verwenden Sie einen Sprunglink als erstes Element jeder Seite, damit Tastaturnutzer den Header überspringen können.",
+      "try": "Der echte Sprunglink ist unsichtbar, solange er keinen Fokus hat. Laden Sie diese Seite neu und drücken Sie einmal Tab, um ihn oben links zu sehen. Hier steht er im Fluss der Seite."
+    },
+    "states": {
+      "title": "Zustände",
+      "normal": "Normal",
+      "hover": "Hover",
+      "focus": "Fokus",
+      "open": "Geöffnet"
+    },
+    "demo": {
+      "main": "Beispiel-Website",
+      "handbook": "Handbuch",
+      "breadcrumb": "Brotkrumen-Navigation",
+      "pagination": "Seitennavigation",
+      "home": "Startseite",
+      "services": "Dienstleistungen",
+      "consulting": "Beratung",
+      "training": "Schulung",
+      "support": "Support",
+      "projects": "Projekte",
+      "contact": "Kontakt",
+      "overview": "Übersicht",
+      "guides": "Anleitungen",
+      "start": "Erste Schritte",
+      "reference": "Referenz",
+      "actions": {
+        "label": "Aktionen",
+        "rename": "Umbenennen",
+        "duplicate": "Duplizieren",
+        "archive": "Archivieren",
+        "delete": "Löschen",
+        "none": "Noch keine Aktion gewählt.",
+        "last": "Letzte Aktion: {{action}}"
+      },
+      "tabs": {
+        "label": "Lieferung",
+        "overview": "Übersicht",
+        "details": "Details",
+        "reviews": "Bewertungen",
+        "overviewText": "Wir liefern innerhalb von zwei bis drei Werktagen.",
+        "detailsText": "Pakete bis 30 kg werden vor Ihre Haustür geliefert.",
+        "reviewsText": "Kunden bewerten die Lieferung mit 4,8 von 5."
+      },
+      "faq": {
+        "included": {
+          "question": "Was ist enthalten?",
+          "answer": "Der Preis umfasst das Produkt, die Lieferung und ein erstes Einrichtungsgespräch."
+        },
+        "duration": {
+          "question": "Wie lange dauert es?",
+          "answer": "Die meisten Bestellungen treffen innerhalb von drei Werktagen ein."
+        },
+        "cancel": {
+          "question": "Kann ich stornieren?",
+          "answer": "Ja. Sie können kostenlos stornieren, bis die Bestellung versandt wurde."
+        }
+      }
+    },
+    "notes": {
+      "site": {
+        "landmark": "Die Navigation ist ein Landmark mit Namen, sodass ein Screenreader-Nutzer sie in der Liste der Landmarks direkt ansteuern kann.",
+        "disclosure": "Eine Untermenü-Schaltfläche gibt an, ob sie erweitert ist; Enter oder Leertaste öffnet und schließt sie, und Tab führt weiter durch die Links.",
+        "escape": "Escape schließt das geöffnete Untermenü und setzt den Fokus zurück auf seine Schaltfläche.",
+        "current": "Der Link zur aktuellen Seite enthält aria-current und einen Hintergrund, nicht nur eine andere Textfarbe."
+      },
+      "menu": {
+        "open": "Enter, Leertaste oder die Pfeiltaste nach unten öffnet das Menü und verschiebt den Fokus auf das erste Element; die Pfeiltaste nach oben öffnet es beim letzten Element.",
+        "arrows": "Die Pfeiltasten nach oben und unten bewegen zwischen den Einträgen und springen am Ende zum anderen Ende; Home und End springen zum ersten und zum letzten Eintrag.",
+        "escape": "Escape schließt das Menü und gibt den Fokus an die Schaltfläche zurück; Tab schließt es und führt zum nächsten Element.",
+        "role": "Nur dieses Aktionsmenü verwendet die Rolle menu; eine Liste von Links bleibt eine Navigation.",
+        "disabled": "Ein deaktivierter Eintrag sieht aus wie eine deaktivierte Schaltfläche und die Pfeiltasten überspringen ihn; nennen Sie den Grund mit aria-describedby."
+      },
+      "breadcrumbs": {
+        "landmark": "Die Brotkrumen-Navigation ist ein Landmark mit Namen.",
+        "list": "Die Schritte sind eine geordnete Liste, sodass der Screenreader die Anzahl der Schritte ansagt.",
+        "current": "Der letzte Schritt ist die aktuelle Seite: Er ist Text, kein Link, und enthält aria-current=\"page\"."
+      },
+      "pagination": {
+        "landmark": "Die Seitennavigation ist ein Landmark mit Namen; jeder Seitenlink heißt „Seite 3“, nicht nur „3“.",
+        "current": "Die aktuelle Seite enthält aria-current=\"page\" und einen Hintergrund, nicht nur eine andere Textfarbe.",
+        "disabled": "Auf der ersten und letzten Seite bleiben „Zurück“ und „Weiter“ als nicht verfügbare Links an ihrem Platz; Tab überspringt sie."
+      },
+      "tabs": {
+        "tab": "Tab springt nur zum ausgewählten Tab der Tab-Liste; der nächste Tab führt zum Inhalt des Bereichs.",
+        "arrows": "Die Pfeiltasten nach links und rechts wechseln zum vorherigen und nächsten Tab und springen am Ende zum anderen Ende; Home und End springen zum ersten und zum letzten Tab.",
+        "panel": "Jeder Tab steuert einen Bereich, und der Bereich wird durch seinen Tab benannt.",
+        "activation": "Ein Tab wird ausgewählt, sobald er den Fokus erhält, sodass der Bereich immer zum fokussierten Tab passt."
+      },
+      "accordion": {
+        "native": "Ein Element ist ein natives details-Element: Enter oder Leertaste auf der Zusammenfassung öffnet und schließt es, und der Screenreader gibt an, ob es erweitert oder eingeklappt ist.",
+        "group": "Elemente mit demselben Namen gehören zu einer Gruppe: Das Öffnen eines Elements schließt die anderen.",
+        "motion": "Der Pfeil dreht sich mit einer kurzen Animation; wer reduzierte Bewegung eingestellt hat, sieht sie nicht."
+      },
+      "language": {
+        "path": "Jeder Link führt zur selben Seite in der anderen Sprache, mit denselben Abfrageparametern und demselben Anker.",
+        "cookie": "Ein Klick merkt die Auswahl im Sprach-Cookie, sodass beim nächsten Besuch der Root-Adresse diese Sprache geöffnet wird.",
+        "fallback": "Auf einer Seite, die nicht existiert, führen die Links zur Startseite jeder Sprache."
+      },
+      "headerMenus": {
+        "pattern": "Jede Menüschaltfläche kündigt ein Menü an (aria-haspopup und aria-expanded); ihre Einträge sind Menü-Optionsfelder, und aria-checked markiert die aktuelle Wahl.",
+        "keys": "Enter, Leertaste oder die Pfeil-nach-unten-Taste öffnet das Menü beim gewählten Eintrag; Pfeiltasten, Pos1 und Ende bewegen, Escape schließt es und gibt den Fokus an die Schaltfläche zurück, ein Klick außerhalb schließt es ebenfalls.",
+        "language": "Die Spracheinträge sind Links mit hreflang und lang; eine Wahl behält die Seite, die Query und den Anker bei.",
+        "appearance": "System folgt der Einstellung des Geräts; ein Farbschema oder Farbthema gilt sofort und wird in einem Cookie gemerkt."
+      },
+      "skip": {
+        "first": "Der Sprunglink ist das erste Element, das Tab auf jeder Seite erreicht.",
+        "visible": "Er ist nur sichtbar, solange er den Fokus hat, mit Fokusrahmen und einem Farbpaar, das die Kontrastprüfung besteht.",
+        "target": "Enter bringt den Fokus in den Hauptbereich, sodass der nächste Tab beim Inhalt beginnt."
+      }
+    }
+  },
+  "overlays": {
+    "dialog": {
+      "title": "Dialog",
+      "when": "Verwenden Sie einen Dialog für eine Entscheidung oder eine kurze Aufgabe, die abgeschlossen werden muss, bevor der Besucher fortfährt.",
+      "open": "Dialog öffnen",
+      "heading": "Nachricht löschen?",
+      "text": "Die Nachricht wird aus Ihrem Posteingang entfernt und kann nicht wiederhergestellt werden.",
+      "cancel": "Abbrechen",
+      "confirm": "Nachricht löschen",
+      "removed": "Die Nachricht wurde gelöscht.",
+      "openLong": "Langen Dialog öffnen",
+      "longHeading": "Den Ordner ProjectDocumentationForInternationalEditorialTeamsArchive2026 und seinen gesamten Inhalt löschen?",
+      "longText": "Alle Dateien in diesem Ordner und seinen Unterordnern werden in den Papierkorb verschoben. Die Ordnerstruktur wird aus der Medienbibliothek entfernt.",
+      "longDetails": "Dateien, die auf veröffentlichten Seiten verwendet werden, bleiben im Papierkorb, bis sie sicher entfernt werden können. Prüfen Sie die Dateien und ihre Verwendung, bevor Sie fortfahren.",
+      "longAdvice": "Sie können diesen Vorgang abbrechen und zur Bibliothek zurückkehren. Bestätigen Sie erst, wenn Sie den ausgewählten Ordner und seinen Inhalt geprüft haben.",
+      "longConfirm": "Ordner löschen"
+    },
+    "drawer": {
+      "title": "Seitenleiste",
+      "when": "Verwenden Sie eine Seitenleiste für ergänzende Inhalte neben der Seite, etwa Filter, die der Besucher einstellen und schließen kann.",
+      "open": "Filter öffnen",
+      "heading": "Filter",
+      "text": "Verengen Sie die Liste der Ergebnisse.",
+      "inStock": "Auf Lager",
+      "onSale": "Im Angebot",
+      "apply": "Ergebnisse anzeigen"
+    },
+    "lightbox": {
+      "title": "Lightbox",
+      "when": "Nutzen Sie die Lightbox, um die Bilder einer Galerie im ganzen Fenster nacheinander anzusehen.",
+      "open": "Betrachter öffnen",
+      "first": "Hochformat-Bild",
+      "second": "Zweites Bild"
+    },
+    "tooltip": {
+      "title": "Kurzhilfe",
+      "when": "Verwenden Sie eine Kurzhilfe für einen kurzen Hinweis zu einem Icon oder einer Kurzbezeichnung, niemals für Informationen, die zum Fortfahren erforderlich sind.",
+      "hidden": "Versteckt bis Hover oder Fokus",
+      "shown": "Angezeigt",
+      "price": "Der Preis enthält 19 % MwSt.",
+      "priceLabel": "Zum Preis",
+      "priceNote": "49,90 EUR"
+    },
+    "toast": {
+      "title": "Toast",
+      "when": "Verwenden Sie einen Toast, um eine abgeschlossene Aktion zu bestätigen, wenn keine Antwort des Besuchers erforderlich ist.",
+      "try": "Ausprobieren",
+      "kinds": "Arten",
+      "show": {
+        "info": "Information anzeigen",
+        "success": "Erfolg anzeigen",
+        "warning": "Warnung anzeigen",
+        "error": "Fehler anzeigen"
+      },
+      "messages": {
+        "info": "Ihr Entwurf ist zur Überprüfung bereit.",
+        "success": "Ihre Nachricht wurde gesendet.",
+        "warning": "Die Verbindung ist langsam.",
+        "error": "Die Nachricht konnte nicht gesendet werden. Versuchen Sie es erneut."
+      },
+      "undo": "Rückgängig",
+      "withAction": "Meldung mit Aktion anzeigen"
+    },
+    "notes": {
+      "dialog": {
+        "trap": "Tab und Umschalt+Tab wechseln nur zwischen den Elementen des Dialogs; die Seite dahinter ist nicht erreichbar.",
+        "escape": "Escape schließt den Dialog, ebenso die Schaltfläche zum Schließen.",
+        "focus": "Der Fokus wandert in den Dialog, sobald dieser geöffnet wird, und zurück zur Schaltfläche, die ihn geöffnet hat.",
+        "name": "Ein Screenreader gibt den Dialog mit seiner Überschrift als Namen aus.",
+        "scroll": "Eine Linie über den Aktionen zeigt unten verborgenen Inhalt an. Sie verschwindet, sobald Sie das Ende erreichen."
+      },
+      "drawer": {
+        "same": "Die Seitenleiste ist der Dialog am rechten Rand, daher wird sie genauso bedient und angekündigt.",
+        "trap": "Tab und Umschalt+Tab wechseln nur zwischen den Elementen der Seitenleiste; die Seite dahinter ist nicht erreichbar.",
+        "escape": "Escape schließt die Seitenleiste und bringt den Fokus zur Schaltfläche zurück, die sie geöffnet hat."
+      },
+      "tooltip": {
+        "trigger": "Die Kurzhilfe erscheint, wenn der Zeiger auf dem Steuerelement ist oder es per Tastatur den Fokus hat, und nimmt nie den Fokus an sich.",
+        "describedby": "Sie ist per aria-describedby mit dem Steuerelement verknüpft, sodass ein Screenreader sie nach dem Namen vorliest.",
+        "escape": "Escape blendet sie aus, ohne Zeiger oder Fokus zu bewegen; der Zeiger kann auf die Kurzhilfe wandern.",
+        "only": "Eine Kurzhilfe enthält nie allein eine Information: Touchscreens kennen kein Hover, daher muss dieselbe Aussage auch auf der Seite stehen."
+      },
+      "toast": {
+        "live": "Der Toast-Bereich ist eine Live-Region (polite), die von Anfang an auf der Seite ist; ein Screenreader kündigt jede neue Nachricht an.",
+        "focus": "Ein Toast verschiebt nie den Fokus; die Schaltfläche zum Schließen erreichen Sie mit Tab wie jedes andere Steuerelement.",
+        "time": "Ein Erfolg schließt nach fünf Sekunden; ein Hinweis oder eine Warnung bleibt fünf Sekunden plus 0,4 Sekunden pro Wort; ein Fehler bleibt, bis er geschlossen wird.",
+        "pause": "Ein Toast nimmt außerhalb seiner Schaltfläche keine Klicks an und blockiert so nie das Bedienelement darunter. Der Timer stoppt, solange der Zeiger auf der Schaltfläche ist oder der Fokus im Toast liegt.",
+        "place": "Toasts erscheinen unten rechts, auf kleinen Bildschirmen über die ganze Breite; in einem Formular bleiben sie über seiner mitlaufenden Aktionsleiste (bxToastClearance an der Leiste) und verdecken so nie Speichern."
+      },
+      "lightbox": {
+        "keys": "Pfeiltasten, Escape und Tab arbeiten wie in einem Dialog; die Pfeil-Schaltflächen haben Namen, und über das Ende hinaus wird umgeblättert.",
+        "phone": "Unter 768 px nutzt das Bild die volle Breite und die Pfeile liegen auf einer halbtransparenten Fläche an seinen Rändern, jeweils mindestens 44 px groß; ab 768 px stehen sie neben dem Bild.",
+        "original": "Auf dem Telefon öffnet Original ansehen das größte Bild im selben Tab; es ist ein einfacher Link und funktioniert ohne Skript."
+      }
+    },
+    "dialogForm": {
+      "title": "Dialog mit Formular",
+      "when": "Für eine kurze Aufgabe mit wenigen Feldern. Die Felder füllen die Breite, die Aktionen stehen in einer Zeile mit gleichem Abstand und brechen auf dem Smartphone um.",
+      "open": "Formulardialog öffnen",
+      "heading": "Kollegin oder Kollegen einladen",
+      "emailLabel": "E-Mail-Adresse der Person, die die Einladung zum Redaktionsteam erhalten soll",
+      "emailError": "Geben Sie eine Adresse wie name@example.org ein.",
+      "nameLabel": "Anzeigename (optional)",
+      "cancel": "Abbrechen",
+      "draft": "Entwurf speichern",
+      "send": "Einladung senden"
+    },
+    "snackbar": {
+      "title": "Rückmeldung (Snackbar)",
+      "when": "Bestätigt, dass ein Speichern abgeschlossen ist. Sie erscheint bei jeder Breite mittig am unteren Rand und bleibt über einer festen Formularleiste.",
+      "show": "Speicherbestätigung zeigen",
+      "message": "Ihr Profil wurde gespeichert."
+    }
+  },
+  "display": {
+    "postCards": {
+      "title": "Öffentliche Beitragskarten",
+      "when": "Verwenden Sie eine öffentliche Beitragskarte, um einen Artikel mit Datum, Bild oder Platzhalter und einer kurzen Vorschau zu verlinken.",
+      "outlined": "Umrandete Beitragskarte",
+      "filled": "Gefüllte Beitragskarte",
+      "excerpt": "Eine kurze Vorschau hilft Ihnen, den nächsten lesenswerten Artikel auszuwählen."
+    },
+    "cards": {
+      "title": "Karte und Liste",
+      "when": "Verwenden Sie eine Karte, um ein Thema mit seinen Aktionen zu gruppieren, und eine Liste für Zeilen desselben Typs.",
+      "variants": "Karten",
+      "outlined": "Umrandete Karte",
+      "filled": "Gefüllte Karte",
+      "plain": "Karte ohne Aktionen",
+      "text": "Eine Karte enthält ein Thema: eine Überschrift, einen kurzen Text und die zugehörigen Aktionen.",
+      "action": "Weiterlesen"
+    },
+    "lists": {
+      "title": "Listen",
+      "rows": "Neueste Nachrichten",
+      "steps": "Schritte zur Veröffentlichung",
+      "first": "Willkommen",
+      "firstText": "Erste Schritte mit dem Starter",
+      "second": "Sicherung abgeschlossen",
+      "secondText": "Alle Dateien sind gespeichert",
+      "step1": "Text verfassen",
+      "step2": "Vorschau prüfen",
+      "step3": "Seite veröffentlichen",
+      "emptyTitle": "Noch keine Nachrichten",
+      "emptyText": "Eine Liste ohne Zeilen zeigt stattdessen einen Leerzustand an."
+    },
+    "table": {
+      "title": "Tabelle",
+      "when": "Verwenden Sie eine Tabelle für Zeilen und Spalten zum Vergleich; ergänzen Sie Sortierung, Filter und Seiten bei vielen Zeilen.",
+      "simple": "Einfache Tabelle",
+      "zebra": "Zebrastreifen mit Fußzeile",
+      "interactive": "Sortierung, Filter und Seiten",
+      "empty": "Leere Tabelle",
+      "total": "Gesamt",
+      "captionSimple": "Große Städte (einfach)",
+      "captionZebra": "Große Städte (Zebrastreifen und Summen)",
+      "captionInteractive": "Große Städte (sortierbar, filterbar, seitenweise)",
+      "captionEmpty": "Große Städte (ohne Zeilen)",
+      "columns": {
+        "city": "Stadt",
+        "population": "Einwohner",
+        "area": "Fläche (km²)",
+        "updated": "Aktualisiert",
+        "nearby": "Nachbarstädte"
+      }
+    },
+    "status": {
+      "title": "Badge, Chip und Avatar",
+      "when": "Verwenden Sie ein Badge für einen Status, einen Chip für einen kurzen, entfernbaren Wert und einen Avatar für eine Person.",
+      "badges": "Badges",
+      "chips": "Chips",
+      "chipList": "Ausgewählte Farben",
+      "fixed": "Fester Wert",
+      "reset": "Chips zurücksetzen",
+      "avatars": "Avatare",
+      "tones": {
+        "neutral": "Entwurf",
+        "success": "Aktiv",
+        "warning": "Ausstehend",
+        "error": "Fehlgeschlagen",
+        "info": "Neu"
+      },
+      "chip": {
+        "red": "Rot",
+        "green": "Grün",
+        "blue": "Blau"
+      }
+    },
+    "format": {
+      "title": "Datumsangaben, Uhrzeiten und Zahlen",
+      "when": "Verwenden Sie diese für jedes Datum, jede Uhrzeit und jede Zahl, die ein Besucher liest, damit alle sieben Sprachen der europäischen Regel folgen.",
+      "input": "Zeitstempel der API in UTC:",
+      "caption": "Die gleichen Werte in den sieben Sprachen",
+      "language": "Sprache",
+      "date": "Datum",
+      "time": "Zeit (Berlin)",
+      "number": "Zahl",
+      "percent": "Prozent",
+      "wait": "Wartezeit",
+      "live": "In der Sprache der Seite:"
+    },
+    "trend": {
+      "title": "Verlaufsdiagramm",
+      "when": "Verwenden Sie ein Verlaufsdiagramm für einen oder zwei Werte je Tag über eine Woche bis zu einem Quartal; eine einzelne Kennzahl zeigen Sie als Zahl, einen Vergleich von Namen als Liste.",
+      "month": "30 Tage mit Vergleich",
+      "view": "Ansicht",
+      "chart": "Diagramm",
+      "table": "Tabelle",
+      "views": "Seitenaufrufe",
+      "visitors": "Besucher",
+      "before": "Seitenaufrufe davor, im Schnitt 84 am Tag",
+      "first": "Die ersten gezählten Tage"
+    },
+    "rank": {
+      "title": "Rangliste",
+      "when": "Verwenden Sie eine Rangliste für die wenigen größten von vielen Namen mit je einer Zahl; für Zeilen mit mehreren Werten nehmen Sie die Tabelle.",
+      "top": "Die ersten fünf",
+      "complete": "Alle zehn mit Anteil",
+      "name": "Seite",
+      "count": "Aufrufe",
+      "share": "Anteil",
+      "home": "Startseite"
+    },
+    "notes": {
+      "card": {
+        "heading": "Eine Karte ist ein Artikel, der durch ihre Überschrift benannt ist; die Überschriftenebene wird durch die Seite festgelegt, damit die Gliederung korrekt bleibt.",
+        "actions": "Die Schaltflächen einer Karte folgen nach dem Text, in der Lese- und Tab-Reihenfolge.",
+        "order": "Eine Karte ist nicht als Ganzes ein Link; jeder Link und jede Schaltfläche darin behält seinen eigenen Tab-Stopp.",
+        "listSemantics": "Eine Liste wird mit ihrer Anzahl von Elementen angekündigt, beispielsweise „Liste, 2 Elemente“.",
+        "listEmpty": "Eine Liste ohne Zeilen zeigt einen Leerzustand an, der als Überschrift mit kurzer Erklärung gelesen wird."
+      },
+      "table": {
+        "caption": "Eine Tabelle wird mit ihrem Namen und ihrer Größe angekündigt; die erste Spalte wird als Zeilenüberschrift vor jeder Zelle gelesen.",
+        "sort": "Eine sortierbare Spaltenüberschrift ist eine Schaltfläche: Tab erreicht sie, Eingabetaste oder Leertaste sortiert, und die Spalte wird als auf- oder absteigend sortiert angekündigt.",
+        "filter": "Die Eingabe im Filterfeld ändert die Zeilen; die Zahl der verbleibenden Zeilen wird ohne Unterbrechung angekündigt.",
+        "paging": "Vorherige und Nächste sind echte Schaltflächen in Tab-Reihenfolge; am Ende des Bereichs bleiben sie fokussierbar und werden als nicht verfügbar angekündigt.",
+        "scroll": "Auf einem schmalen Bildschirm behält die Tabelle ihre Spalten und scrollt seitlich in einem fokussierbaren Bereich, sodass die Pfeiltasten sie bewegen; die Seite selbst scrollt nicht seitlich."
+      },
+      "status": {
+        "text": "Ein Badge nennt seinen Status immer in Worten; die Form des Symbols und die Farbe unterstützen den Text nur.",
+        "chip": "Ein Chip mit Entfernen-Schaltfläche wird als „Rot entfernen, Schaltfläche“ gelesen; nach dem Entfernen eines Chips springt der Fokus zum nächsten Bedienelement.",
+        "avatar": "Ein Avatar wird als Bild mit dem Namen der Person gelesen, unabhängig davon, ob ein Foto oder die Initialen angezeigt werden."
+      },
+      "format": {
+        "zone": "Zeiten werden in UTC gespeichert und in der Zeitzone der Einstellungen angezeigt, standardmäßig Europe/Berlin.",
+        "clock": "Die Uhrzeit verwendet in jeder Sprache ein 24-Stunden-System; Englisch verwendet die britische Reihenfolge Tag/Monat.",
+        "live": "Die Zeile unter der Tabelle verwendet die Sprache der Seite und ändert sich bei Sprachwechsel."
+      },
+      "trend": {
+        "slider": "Das Diagramm ist ein einziger Tab-Stopp und wird als Schieberegler „Tag im Diagramm“ gelesen; die Pfeiltasten gehen einen Tag weiter, Bild auf und Bild ab eine Woche, Pos1 und Ende zum ersten und letzten Tag, Escape schließt die Werte.",
+        "pointer": "Die Maus zeigt den nächstgelegenen Tag, ohne dass jemand zielen muss; nach einem Tippen bleiben die Werte stehen, bis anderswo getippt wird, und die Seite lässt sich weiter scrollen.",
+        "table": "Die Tabelle enthält jeden Wert des Diagramms in derselben Höhe, der neueste Tag steht oben; beim Umschalten bewegt sich nichts auf der Seite.",
+        "colour": "Die zweite Reihe ist gestrichelt und hat Ringe statt gefüllter Punkte. So lassen sich beide auch dann unterscheiden, wenn die Farben einer Marke einander ähnlich sind; die Legende zeigt dieselben Zeichen."
+      },
+      "rank": {
+        "text": "Ein Name erscheint immer als Text und nie als Link, denn aufgerufene Adressen kann jeder erfinden.",
+        "bar": "Der Balken vergleicht jede Zeile mit der ersten und ist nur eine Hilfe für das Auge: Screenreader lesen Name und Zahl.",
+        "long": "Ein langer Name bleibt in einer Zeile und endet mit Auslassungspunkten; in einem Dialog darf er umbrechen und steht dann ganz da.",
+        "room": "Reservieren Sie die Höhe für alle Zeilen, damit eine kürzere Liste nichts auf der Seite verschiebt."
+      }
+    }
+  },
+  "feedback": {
+    "alerts": {
+      "title": "Hinweis und Banner",
+      "when": "Verwenden Sie einen Hinweis, um den Besucher über das Ergebnis einer Aktion zu informieren; platzieren Sie ihn oben als Banner.",
+      "tones": "Arten",
+      "withHeading": "Mit Überschrift und eine Warnung ohne Unterbrechung",
+      "messages": {
+        "info": "Die Öffnungszeiten ändern sich während der Ferienzeit.",
+        "success": "Ihre Änderungen wurden gespeichert.",
+        "warning": "Ihre Sitzung endet in fünf Minuten.",
+        "error": "Die Nachricht konnte nicht gesendet werden."
+      },
+      "tone": {
+        "info": "Information",
+        "success": "Erfolg",
+        "warning": "Warnung",
+        "error": "Fehler"
+      },
+      "savedTitle": "Profil gespeichert",
+      "savedText": "Die neue Adresse wird ab sofort verwendet.",
+      "failedTitle": "Zahlung fehlgeschlagen",
+      "failedText": "Bitte prüfen Sie die Kartennummer und versuchen Sie es erneut.",
+      "politeTitle": "Wartung heute Abend",
+      "politeText": "Die Seite ist von 02:00 bis 03:00 nicht verfügbar.",
+      "roles": {
+        "title": "Rolle und Live-Region",
+        "caption": "Rolle und Live-Region jeder Art",
+        "tone": "Art",
+        "role": "Rolle",
+        "live": "Live-Region"
+      },
+      "try": {
+        "title": "Ausprobieren",
+        "success": "Erfolgsmeldung hinzufügen",
+        "error": "Fehlermeldung hinzufügen",
+        "clear": "Nachrichten entfernen",
+        "added": {
+          "success": "Die Nachricht wurde hinzugefügt.",
+          "error": "Etwas ist schiefgelaufen."
+        }
+      }
+    },
+    "loading": {
+      "title": "Skeleton, Spinner und Fortschritt",
+      "when": "Verwenden Sie einen Skeleton für Inhalte bekannter Form, einen Spinner für kurze, unbekannte Wartezeiten, Fortschritt für bekannte Wartezeiten.",
+      "skeletons": "Skeletons",
+      "spinners": "Spinner",
+      "progress": "Fortschritt",
+      "messages": "Nachrichten werden geladen",
+      "upload": "Hochladen",
+      "unknown": "Datei wird vorbereitet",
+      "live": "Hochladen läuft",
+      "advance": "Um 20 % erhöhen",
+      "restart": "Erneut starten"
+    },
+    "states": {
+      "title": "Leerzustand, Fehlerzustand und Anfragelimit",
+      "when": "Verwenden Sie einen Leerzustand für fehlende Inhalte, einen Fehlerzustand für fehlgeschlagenes Laden und einen Anfragelimit-Hinweis für eine Wartezeit.",
+      "empty": {
+        "title": "Leerzustände",
+        "heading": "Noch keine Nachrichten",
+        "text": "Hier erscheinen die Nachrichten, die Sie erhalten.",
+        "action": "Nachricht schreiben",
+        "searchHeading": "Nichts gefunden",
+        "searchText": "Bitte versuchen Sie ein anderes Wort oder entfernen Sie den Filter."
+      },
+      "error": {
+        "title": "Fehlerzustände",
+        "retry": "Erneut versuchen",
+        "json": "Das Problem-JSON des ersten Beispiels (RFC 9457)"
+      },
+      "origin": {
+        "title": "Falsche Adresse für Formulare"
+      },
+      "rate": {
+        "title": "Zu viele Anfragen (429)",
+        "try": "Zu viele Anfragen senden",
+        "hide": "Hinweis ausblenden"
+      },
+      "problem": {
+        "title": "Der Dienst ist nicht verfügbar",
+        "detail": "Der Bestelldienst antwortet nicht. Ihre Daten sind sicher; versuchen Sie es in einigen Minuten erneut."
+      }
+    },
+    "notes": {
+      "alerts": {
+        "roles": "Information und Erfolg unterbrechen nicht (Rolle status) und werden gelesen, wenn der Screenreader frei ist; Warnung und Fehler unterbrechen (Rolle alert) und werden sofort gelesen.",
+        "tone": "Ein Hinweis nennt seine Art in Worten, zum Beispiel „Warnung“, und zeigt ein Symbol; die Farbe ist nie das einzige Zeichen.",
+        "dynamic": "Eine Meldung wird gelesen, wenn sie nach dem Laden der Seite erscheint oder sich ändert; eine schon vorhandene wird als Teil der Seite gelesen. Ein später hinzugefügter Hinweis, der nicht unterbricht, zeigt zuerst einen leeren Status-Bereich und erhält seinen Text einen Frame später, damit Screenreader ihn ansagen.",
+        "banner": "Ein Banner ist ein Hinweis am Anfang der Seite; er behält seine Rolle und hat keine Schaltfläche zum Schließen, außer der Besucher kann darauf reagieren."
+      },
+      "loading": {
+        "busy": "Ein Skeleton und ein Spinner sind als beschäftigt markiert und sagen einmal „Wird geladen“; die grauen Formen sind für Screenreader ausgeblendet.",
+        "motion": "Bei reduzierter Bewegung bleiben Skeleton und Spinner stehen, und der Text gibt weiterhin an, dass etwas geladen wird.",
+        "progress": "Fortschritt wird mit seinem Namen und Wert gelesen, beispielsweise „Hochladen, 65 %“; ein Fortschritt ohne Wert wird als „In Bearbeitung“ gelesen."
+      },
+      "states": {
+        "empty": "Ein Leerzustand ist eine Überschrift mit kurzer Erklärung und, sofern vorhanden, einer Schaltfläche für den nächsten Schritt.",
+        "error": "Ein Fehlerzustand ist ein Hinweis und wird sofort gelesen; er nennt, was fehlgeschlagen ist, und bietet eine Möglichkeit zum erneuten Versuch.",
+        "problem": "Status, Typ und Instanz des Problems werden als Begriffe und Werte aufgelistet; Titel und Detail sind die Nachricht.",
+        "rate": "Der Hinweis auf zu viele Anfragen unterbricht nicht, weil die Grenze erwartet wird; er nennt die Wartezeit einmal in Worten und zählt nicht herunter."
+      }
+    }
+  },
+  "templates": {
+    "hero": {
+      "title": "Hero-Bereich",
+      "when": "Der Hero-Bereich steht am Seitenanfang für die eine Hauptaussage; die Seite füllt die Slots, die Vorlage bringt keinen eigenen Inhalt mit.",
+      "short": "Kurzer Name",
+      "long": "Name mit 12 Zeichen",
+      "text": "Eine kurze Zeile unter der Überschrift.",
+      "action": "Hauptaktion"
+    },
+    "content": {
+      "title": "Inhaltsbereich",
+      "when": "Ein Inhaltsbereich trägt eine Aussage mit Überschrift, Text und Medium; die Textseite wechselt von Bereich zu Bereich.",
+      "left": "Text links",
+      "right": "Text rechts",
+      "heading": "Seiten sind Code",
+      "text": "Jede Seite ist eine Komponente, eine Änderung ist also eine Codeänderung, die sich prüfen und testen lässt.",
+      "media": "Medien-Slot"
+    },
+    "starterPictures": {
+      "title": "Diagramm und Illustration",
+      "when": "Ein Diagramm zeigt, wie Teile zusammengehören oder aufeinander folgen. Es entsteht aus seinen Beschriftungen, spricht also jede Sprache und folgt dem Farbthema. Eine Illustration steht einmal je Thema und sagt in einem Bild, worum es geht."
+    },
+    "tiles": {
+      "title": "Kachelraster",
+      "when": "Das Kachelraster zeigt wenige gleichrangige Themen, jedes mit Symbol, Überschrift, kurzem Text und, sobald die Seite existiert, einem Link.",
+      "news": "Neuigkeiten",
+      "newsText": "Die neuesten Beiträge der Website.",
+      "contact": "Kontakt",
+      "contactText": "Wege, um sich zu melden.",
+      "admin": "Verwaltung",
+      "adminText": "Inhalte und Einstellungen verwalten.",
+      "link": "Mehr erfahren"
+    },
+    "notes": {
+      "hero": {
+        "slots": "Die Slots sind Überschrift, Text, Aktionen und Medium; was die Seite dort einsetzt, wird in dieser Reihenfolge gelesen.",
+        "heading": "Der Überschrift-Slot ist eine Überschrift in der Ebene, die die Seite festlegt; pro Seite gibt es nur eine h1.",
+        "empty": "Ein Slot ohne Inhalt wird ausgeblendet und lässt keine Lücke."
+      },
+      "content": {
+        "order": "Auf jeder Bildschirmgröße kommt zuerst die Überschrift, dann der Text, dann das Medium; die Seite ändert nur die Lage des Bildes.",
+        "heading": "Die Überschrift hat die Ebene, die die Seite festlegt, eine unter der Überschrift der Seite.",
+        "media": "Das Medium ist Dekoration oder bringt seinen eigenen Alternativtext mit."
+      },
+      "tiles": {
+        "list": "Die Kacheln sind eine Liste; ein Screenreader nennt die Anzahl der Einträge.",
+        "link": "Eine Kachel mit Link hat genau einen Link mit sichtbarem Text; die Kachel als Ganzes ist kein Link.",
+        "hover": "Der Rand wird beim Überfahren primär gefärbt; der Fokus erscheint am Link selbst."
+      }
+    }
+  },
+  "shells": {
+    "example": "Beispiel",
+    "themes": "Beide Themes sind gestaltet: Der Themenschalter dieser Seite zeigt das Beispiel hell oder dunkel.",
+    "slots": {
+      "title": "Slots",
+      "auth": "Slots der Auth-Shell",
+      "slot": "Slot",
+      "selector": "Gekennzeichnet mit",
+      "content": "Was hineingehört",
+      "default": "nichts (der Standard-Slot)"
+    },
+    "auth": {
+      "title": "Auth-Shell",
+      "when": "Für Anmelde-, Einladungs- und Einrichtungsseiten: eine zentrierte Karte mit Marke, Überschrift, Inhalt und Links. Die App ergänzt Formularlogik und Routen.",
+      "brand": "basic",
+      "heading": "Anmelden",
+      "email": "E-Mail-Adresse",
+      "password": "Passwort",
+      "submit": "Anmelden",
+      "help": "Hilfe",
+      "privacy": "Datenschutz",
+      "slots": {
+        "brand": {
+          "name": "Marke",
+          "text": "Name oder Logo über der Karte."
+        },
+        "heading": {
+          "name": "Überschrift",
+          "text": "Das Erste in der Karte. Die App verwendet hier ein h1."
+        },
+        "body": {
+          "name": "Inhalt",
+          "text": "Das Formular, der Text einer Einladung oder ein Schritt der Einrichtung."
+        },
+        "links": {
+          "name": "Links",
+          "text": "Hilfe, Datenschutz oder ein Sprachwechsel unter der Karte."
+        }
+      }
+    },
+    "notes": {
+      "auth": {
+        "landmarks": "Die Shell hat keine eigenen Landmarken. Die App legt ihr main-Element darum und nimmt ein h1 als Überschrift; hier ist die Überschrift eine Ebene tiefer, weil diese Seite ihr eigenes h1 hat.",
+        "labels": "Jedes Feld hat eine sichtbare Beschriftung. Ein Fehler erscheint unter seinem Feld und wird angesagt, wie beim Formularfeld beschrieben.",
+        "order": "Die Tab-Reihenfolge ist Marke, Felder, Schaltfläche und die Links unter der Karte."
+      }
+    }
+  },
+  "shellsEmail": {
+    "title": "E-Mail-Layout",
+    "when": "Die Vorschau verwendet das produktive Twig-Layout und öffentliche Betreiberdaten.",
+    "frame": "Servervorschau der E-Mail",
+    "example": {
+      "title": "Beispiel",
+      "show": "Vorschau anzeigen"
+    },
+    "tokens": {
+      "title": "Token-Satz",
+      "text": "Die Werte stammen aus design/tokens.email.json, die yarn tokens:build aus der Token-Quelle erzeugt: feste Farben des hellen Schemas und Größen in Pixel, keine CSS-Variablen.",
+      "caption": "Farben des E-Mail-Token-Satzes",
+      "role": "Rolle",
+      "value": "Farbe",
+      "font": "Schriftliste, nur Systemschriften, weil Mail-Clients die Webschrift nicht laden:"
+    },
+    "limits": {
+      "title": "Grenzen",
+      "light": "Nur das helle Schema: eine dunkle Variante gibt es nicht.",
+      "dark": "Der Dunkelmodus eines Mail-Clients lässt sich nicht steuern; manche Clients kehren Farben von selbst um.",
+      "tables": "Das Layout ist eine Tabelle, 680 Pixel breit und darunter flexibel, weil ältere Clients modernes Layout nicht unterstützen.",
+      "resources": "Das öffentliche Markenbild ist die einzige externe Ressource; keine Webfonts und kein Tracking.",
+      "escape": "Twig maskiert Klartextfelder. Nur die gewählte Vorlage und Sprache werden gerendert."
+    },
+    "preview": {
+      "template": "Vorlage",
+      "language": "Sprache",
+      "loading": "Vorschau wird geladen…",
+      "error": "Die Vorschau konnte nicht geladen werden.",
+      "html": "HTML-Vorschau"
+    }
+  },
+  "site": {
+    "header": {
+      "title": "Kopfzeile",
+      "when": "Als Kopfzeile jeder öffentlichen Seite. Die Website legt ihre Optionen einmal fest (Navigation neben dem Logo, in der Mitte oder keine; Zugang zum Konto; Logo); die Beispiele unten schalten sie live um. Unter 1024 px behält die Leiste das Logo, den Kontozugang und einen Menüknopf.",
+      "choose": "Optionen der Beispiele",
+      "desktop": "Desktop-Leiste (ab 1024 px)",
+      "scroll": "Auf einem schmalen Bildschirm behalten die Beispiele ihre echte Breite: seitlich scrollen, um sie ganz zu sehen.",
+      "phone": "Telefon-Leiste und geöffnetes Menü (unter 1024 px)",
+      "options": {
+        "align": "Navigation",
+        "navigation": "Hauptnavigation",
+        "account": "Kontozugang",
+        "logo": "Logo",
+        "phoneHeight": "Höhe auf dem Smartphone"
+      },
+      "values": {
+        "start": "Neben dem Logo",
+        "center": "In der Mitte",
+        "true": "Sichtbar",
+        "false": "Ausgeblendet",
+        "full": "Markenlogo",
+        "wordmark": "Schriftzug",
+        "mark": "Bildmarke",
+        "default": "Standard",
+        "compact": "Kompakt"
+      },
+      "table": {
+        "title": "Optionen",
+        "caption": "Optionen der Kopfzeile",
+        "name": "Option",
+        "values": "Werte",
+        "default": "Standard",
+        "effect": "Wirkung"
+      },
+      "effects": {
+        "align": "Wo die Hauptnavigation in der Desktop-Leiste steht: neben dem Logo oder in der Mitte der Leiste. Ohne Navigation wirkungslos.",
+        "navigation": "false ergibt die fokussierte Kopfzeile für Anmeldung und ähnliche Seiten: Logo, Sprache, Darstellung, keine Hauptnavigation und kein Menüknopf.",
+        "account": "Zeigt den Kontozugang (Anmelden oder das Menü einer angemeldeten Person) am rechten Ende der Leiste, auch auf Telefonen; ausgeblendet hinterlässt er keine Lücke.",
+        "logo": "Das Logo aus dem Markenset: das ganze Logo, der Schriftzug oder die Bildmarke; seine Höhe ist das Token layout.logoHeight.",
+        "phoneHeight": "Kompakt nutzt layout.headerHeightPhoneCompact unterhalb von sm; ab sm gilt die normale Höhe. Vorschauen behalten eigene Abstände."
+      },
+      "taskPages": "Fokussiert (Aufgabenseiten)",
+      "signedInAccount": "Kontoeintrag nach Anmeldung"
+    },
+    "footer": {
+      "title": "Fußzeile",
+      "when": "Als Fußzeile jeder öffentlichen Seite: Kontaktkarte und rechtliche Links in Spalten und eine kompakte Zeile mit Copyright, Sprachen und Darstellungsmenü. Auf kleinen Bildschirmen stehen die Spalten untereinander."
+    },
+    "footerOptions": {
+      "title": "Footer-Optionen",
+      "when": "Wählen Sie Oberfläche, Spalten, Kontaktbeschriftungen und Sprachposition.",
+      "claim": "Ruhige Websites, gebaut für die Ewigkeit.",
+      "nav": {
+        "services": "Leistungen",
+        "about": "Über uns",
+        "journal": "Journal"
+      }
+    },
+    "contactCard": {
+      "title": "Kontaktkarte",
+      "when": "Für die öffentlichen Kontaktdaten des Betreibers: Name, Person, Adresse, Website und die Kontaktwerte, die der Browser nach der Hydration entschlüsselt. Das Beispiel zeigt einen erfundenen Betreiber."
+    },
+    "notes": {
+      "header": {
+        "landmark": "Die Kopfzeile ist eine Banner-Landmarke; der Logo-Link trägt den Namen der Website. In diesen Beispielen sind Logo und Navigation inert, weil sie die Seite verlassen würden.",
+        "menu": "Der Menüknopf öffnet einen Vollbild-Dialog mit Navigation, Sprachlinks und Darstellung; der Fokus bleibt darin, Escape schließt ihn.",
+        "focused": "Die fokussierte Kopfzeile behält Sprach- und Darstellungsmenü bei jeder Breite in der Leiste und hat keinen Menüknopf.",
+        "sizes": "Das Logo ist layout.logoHeight hoch und hält die Kopfzeile auf ihrer Höhe; der Menüknopf ist eine Touch-Fläche von 48 x 48 px mit Fokusring."
+      },
+      "footer": {
+        "landmark": "Die Fußzeile ist ein Contentinfo-Landmark; jede Spalte hat eine Überschrift.",
+        "language": "Die Sprachlinks sind einfache Textlinks; die aktuelle Sprache ist unterstrichen und mit aria-current markiert."
+      },
+      "card": {
+        "links": "E-Mail, Telefon und WhatsApp sind Links mit vollständigem Label; der Browser füllt sie ohne Klick ein.",
+        "noscript": "Ohne JavaScript erklärt ein Hinweis, warum die Kontaktwerte fehlen."
+      }
+    },
+    "phoneHeader": {
+      "title": "Header auf dem Smartphone",
+      "when": "Auf schmalen Bildschirmen einen niedrigeren Header verwenden.",
+      "room": "Der Inhalt entscheidet, wann die breite Leiste wechselt: Lassen der Button und die übrigen Werkzeuge weniger Platz, als die kürzeste Form der Navigation braucht, rückt die Navigation hinter den Menüknopf und die Werkzeuge bleiben stehen."
+    },
+    "developer": {
+      "when": "Verwenden Sie den Agenturhinweis in der Fußzeile und als letzten Impressumsabschnitt. Eine Firma aktiviert beide; Kontakte erscheinen nach der Hydrierung."
+    }
+  },
+  "contact": {
+    "title": "Kontakt-Link",
+    "when": "Einen Kontaktlink für eine E-Mail-Adresse oder eine Telefon-, Mobil- oder WhatsApp-Nummer des Betreibers verwenden: Der Wert kommt kodiert an, und der Browser zeigt ihn nach dem Laden der Seite ohne Klick als Link.",
+    "decoded": {
+      "title": "Im Browser dekodiert",
+      "hint": "Der Styleguide dekodiert erfundene Werte und sendet keine Anfrage."
+    },
+    "plain": {
+      "title": "Schlichte Links im Band",
+      "hint": "Verwenden Sie schlichte Links nur für eigenständige Kontaktwege in einem Band oder Footer, jeweils mit einem Symbol in einer eigenen Zeile. Bei Hover und Fokus werden sie unterstrichen; der sichtbare Fokusring bleibt erhalten. Behalten Sie für Links im Fließtext die standardmäßige Unterstreichung bei."
+    },
+    "noscript": {
+      "title": "Ohne JavaScript"
+    },
+    "notes": {
+      "server": "Das Server-HTML enthält nur das leere Element mit seiner Art: keinen Wert, keinen Link und keine Klartextadresse, ein Muster-Scraper findet nichts.",
+      "decoded": "Nach der Hydration dekodiert der Browser den Wert und zeigt einen mailto:-, tel:- oder wa.me-Link mit dem Wert als Text; ein WhatsApp-Link trägt das WhatsApp-Symbol.",
+      "name": "Der Link hat einen vollständigen Namen wie „+00 000 000 0000 anrufen“; die Nummer im Linkziel enthält nur Ziffern."
+    }
+  },
+  "richText": {
+    "title": "Rich Text",
+    "when": "Rich Text setzt den Text, den die API als HTML liefert, etwa eine Rechtsseite: Überschriften, Tabellen und Code erscheinen in der Typografie der Website, Kontakt-Platzhalter werden zu Kontaktlinks.",
+    "notes": {
+      "contact": "Ein Kontakt-Platzhalter wird zu einem Kontaktlink im Textfluss, nach dem Laden der Seite dekodiert, wie im Abschnitt Kontaktlink.",
+      "links": "Links sind unterstrichen und zeigen einen Fokusring; eine Tabelle behält ihre native Struktur, damit ein Screenreader die Kopfzellen ansagt.",
+      "structure": "Der Seitentitel ist die einzige Überschrift erster Ebene; die Überschriften des Textes beginnen eine Ebene darunter und behalten ihre Reihenfolge."
+    }
+  },
+  "contentPage": {
+    "compactCards": {
+      "title": "Kompakte Seitenkarten",
+      "when": "Navigieren Sie mit Titel, Kurzbeschreibung und Pfeil zu verwandten Bereichen, ohne Bild."
+    },
+    "compactHead": {
+      "title": "Kompakter Seitenkopf",
+      "when": "Die Abstände im Navigationspfad und die Höhe des gestapelten Bildes begrenzen."
+    },
+    "closingTitle": "Ein ausgewogener Abschlusstitel füllt seinen Bereich auf schmalen und breiten Bildschirmen",
+    "title": "Inhaltsseite",
+    "when": "Nutzen Sie die Vorlage der Inhaltsseite für jede verwaltete Seite, jede Gruppenübersicht und jeden Beitrag: ein Kopf mit Brotkrumen, Titel und Einleitung, eine zentrierte Lesespalte, Karten der Unterseiten und ein Kontaktband am Ende.",
+    "notes": {
+      "column": "Der Text steht in einer Lesespalte von etwa 46 rem; das Titelbild und das Kartenraster treten auf etwa 68 rem heraus.",
+      "cards": "Unterseiten erscheinen als Karten mit Bild, Titel und Teaser: dieselbe Karte für eine Gruppenübersicht und für die Unterseiten einer Seite.",
+      "cta": "Das Kontaktband am Ende bezieht seinen Text aus den Übersetzungen (page.cta) und verlinkt auf das Kontaktformular."
+    }
+  },
+  "brand": {
+    "title": "Marke",
+    "when": "Die Markenelemente zeigen, wem die Seite gehört: das Logo in der Kopfzeile, die beiden Markenfarben, die Symbole im Browser-Tab und auf dem Startbildschirm und das Banner über einer Seite.",
+    "logo": {
+      "title": "Logo",
+      "light": "Auf hellem Grund",
+      "dark": "Auf dunklem Grund"
+    },
+    "themes": {
+      "title": "Logo in jedem Thema",
+      "caption": "{{theme}}, {{scheme}}"
+    },
+    "colors": {
+      "title": "Markenfarben",
+      "orange": "Markenorange",
+      "blue": "Markenblau"
+    },
+    "favicons": {
+      "title": "Favicon-Satz",
+      "size": "{{size}} x {{size}} px"
+    },
+    "banner": {
+      "title": "Banner",
+      "alt": "Das basic-Logo als beleuchtete Beschriftung auf einer strukturierten Wand"
+    }
+  },
+  "admin": {
+    "example": "Beispiel",
+    "layout": {
+      "title": "Admin-Layout",
+      "when": "Für jede Seite der Admin-App: Seitenleiste mit den Bereichen, Kopfzeile mit Brotkrumen und Aktionen und die Seite unter ihrer Überschrift.",
+      "brand": "basic",
+      "signOut": "Abmelden",
+      "text": "Hier steht der Inhalt der Seite, unter ihrer Überschrift; seine Breite folgt dem Layout-Modus der Seite.",
+      "themes": "Das Beispiel folgt dem Theme und dem Farbschema dieser Seite; die Varianten darunter zeigen Hell und Dunkel nebeneinander.",
+      "nav": {
+        "styleguide": "Styleguide",
+        "start": "Startseite",
+        "contact": "Kontakt"
+      },
+      "notes": {
+        "landmarks": "In der Admin-App hat das Layout einen Sprunglink, eine Navigations-Landmarke, eine Kopfzeile und einen Hauptbereich mit der h1 der Seite. Hier eingebettet lässt es Sprunglink und Hauptbereich weg und nutzt eine h4, weil diese Seite eigene hat.",
+        "collapse": "Ab 1024 px klappt die Schaltfläche der Seitenleiste sie auf Symbole zusammen; die Beschriftungen bleiben die zugänglichen Namen. Beim Überfahren oder Fokussieren eines Symbols erscheinen Name und Zähler, und beim Aktivieren öffnet sich ein Flyout mit den Einträgen des Bereichs. Die App merkt sich den Zustand, dieses Beispiel nicht.",
+        "drawer": "Unter 1024 px öffnet eine Menüschaltfläche dieselbe Navigation als modale Schublade: Der Fokus bleibt darin, Escape schließt sie und der Fokus kehrt zur Schaltfläche zurück."
+      },
+      "modes": {
+        "choose": "Layout-Modus des Beispiels",
+        "title": "Layout-Modi",
+        "caption": "Layout-Modi des Admin-Rahmens",
+        "mode": "Modus",
+        "width": "Breite",
+        "pages": "Seiten",
+        "ruler": "Der Inhaltsbereich der Seite: so breit, wie der Layout-Modus erlaubt.",
+        "names": {
+          "reading": "Lesen",
+          "form": "Formular",
+          "workspace": "Arbeitsfläche"
+        },
+        "widths": {
+          "reading": "Die volle Breite der Admin-Spalte.",
+          "form": "Höchstens zwei Spalten und 960 px.",
+          "workspace": "Die ganze Spalte: der verfügbare Platz bis 2048 px, zentriert, nie weiter als 256 px von der Navigation abgerückt."
+        },
+        "uses": {
+          "reading": "Das Detail einer Kontaktanfrage; der Hinweis anstelle einer Seite, die das Konto nicht sehen darf.",
+          "form": "Einstellungen, Betreiber und Profil.",
+          "workspace": "Dashboard, Kontaktanfragen und Benutzer."
+        }
+      }
+    },
+    "tableHeader": {
+      "title": "Tabellenkopf",
+      "when": "Für Listen von Datensätzen wie Kontaktanfragen: sortierbare Spalten, und die erste Spalte verlinkt auf den Datensatz.",
+      "caption": "Kontaktanfragen",
+      "name": "Name",
+      "subject": "Betreff",
+      "received": "Eingegangen",
+      "subjectA": "Frage zum Angebot",
+      "subjectB": "Bitte um ein Angebot",
+      "note": "Die Kopfzellen sind th mit scope=\"col\"; eine sortierbare Spalte hat eine Schaltfläche in ihrer Zelle und aria-sort an der Zelle. Der Name in der ersten Spalte ist der Link, so ist jede Zeile mit Tab erreichbar.",
+      "cue": "Auf einem schmalen Bildschirm scrollt die Tabelle seitlich."
+    },
+    "formRow": {
+      "title": "Formularzeile",
+      "when": "Für jedes Feld der Admin-Formulare: Beschriftung über dem Feld, Hinweis und Fehler darunter.",
+      "name": "Name der Website",
+      "hint": "Erscheint in der Kopfzeile und im Titel jeder Seite.",
+      "days": "Aufbewahrung in Tagen",
+      "error": "Geben Sie eine ganze Zahl von mindestens 1 ein.",
+      "note": "Beschriftung, Hinweis und Fehler sind mit for und aria-describedby an das Feld gebunden; ein Fehler setzt aria-invalid und erscheint als Text mit Symbol, nicht nur als roter Rahmen."
+    },
+    "palette": {
+      "title": "Befehlspalette",
+      "when": "Verwaltungsseiten, Einstellungen und Einträge über die Kopfleiste suchen.",
+      "note": "Beim Durchlaufen der Ergebnisse bleibt der Fokus im Suchfeld."
+    },
+    "sidebarEntry": {
+      "moduleOn": "Modul aktiv",
+      "manageModule": "Modul verwalten",
+      "requiresMail": "benötigt E-Mail",
+      "title": "Eintrag der Seitenleiste",
+      "when": "Für die Bereiche des Admins in der Seitenleiste des Admin-Layouts.",
+      "label": "Einträge der Seitenleiste",
+      "current": "Übersicht",
+      "other": "Kontaktanfragen",
+      "compact": "Kommentare",
+      "contact": "Kontakt",
+      "content": "Inhalt",
+      "pages": "Seiten",
+      "posts": "Beiträge",
+      "countNew": "{{count}} neu",
+      "settings": "Einstellungen",
+      "legal": "Rechtliches und Datenschutz",
+      "security": "Sicherheit",
+      "regionFull": "Beispiel der vollen Seitenleiste",
+      "regionRail": "Beispiel der schmalen Leiste",
+      "note": "Das Beispiel ist die Navigationskomponente selbst, als volle Seitenleiste und als schmale Leiste. Ein Bereich ist eine Schaltfläche, die seine Einträge öffnet, oder ein Link. Die aktuelle Seite trägt aria-current=\"page\", einen gefüllten Hintergrund und einen Balken. Ein Zähler ist eine Zahl mit ihrem Wort in der Beschreibung (auf der schmalen Leiste eine Blase).",
+      "all": "Alle Einstellungen",
+      "website": "Website",
+      "design": "Design",
+      "protection": "Formularschutz"
+    },
+    "states": {
+      "title": "Einladungszustände",
+      "when": "Für den Zustand eines Mitarbeiterkontos und seiner neuesten Einladung in der Benutzerliste.",
+      "pending": "Ausstehend",
+      "expired": "Einladung abgelaufen",
+      "revoked": "Einladung widerrufen",
+      "invalidated": "Einladung ungültig geworden",
+      "deliveryFailed": "Zustellung fehlgeschlagen",
+      "active": "Aktiv",
+      "deactivated": "Deaktiviert",
+      "note": "Jeder Zustand ist ein Wort in einem Badge; der Ton und sein Symbol wiederholen es nur, so hängt der Zustand nie an der Farbe."
+    },
+    "profiles": {
+      "title": "Profilauswahl",
+      "when": "Im Einladungsdialog und im Profildialog: ein oder mehrere Profile für ein Mitarbeiterkonto.",
+      "legend": "Profile",
+      "admin": "Administration",
+      "editorial": "Redaktion",
+      "contact": "Kontaktservice",
+      "warning": "Achtung: Administratoren verwalten alle Konten, Einstellungen und Daten. Wählen Sie dieses Profil nur bewusst.",
+      "note": "Ein Kontrollkästchen je Profil in einer Feldgruppe mit Legende; die App wählt nichts vor, das Beispiel zeigt eine Auswahl. Das Profil Administration trägt seine Warnung als Hinweis."
+    },
+    "blocked": {
+      "title": "Gesperrte Aktion mit Begründung",
+      "when": "Wenn eine Aktion gerade nicht möglich ist, zum Beispiel das Deaktivieren des letzten Administrators.",
+      "action": "Deaktivieren",
+      "reason": "Mindestens ein aktiver Administrator muss bleiben, deshalb kann dieses Konto nicht deaktiviert werden.",
+      "note": "Die Aktion bleibt sichtbar, aber deaktiviert; der Grund steht als einfacher Text daneben, nicht als Tooltip, so wird er ohne Hovern und ohne Fokus auf einer deaktivierten Schaltfläche gelesen."
+    },
+    "forbidden": {
+      "title": "403-Hinweisseite",
+      "when": "Anstelle einer Seite oder eines Datensatzes, den das Konto nicht sehen darf.",
+      "heading": "Kein Zugriff",
+      "text": "Ihr Konto darf diesen Bereich oder diesen Inhalt nicht öffnen. Wenn das nicht stimmt, wenden Sie sich an eine Administratorin oder einen Administrator.",
+      "back": "Zur Übersicht",
+      "note": "Der Hinweis zeigt nur die Erklärung und einen Link zurück: keine Daten und keinen Platzhalter der abgelehnten Seite, deren Anfrage nie gesendet wird."
+    },
+    "hint": {
+      "title": "Einmaliger Hinweis",
+      "when": "Für optionale Erklärungen, die hinter einer Infotaste eingeklappt starten.",
+      "note": "Die Infotaste öffnet den Hinweis. Ein weiterer Klick oder Hinweis ausblenden schließt ihn. Sein Zustand bleibt pro Konto erhalten; aktuelle Zustände und Fehler bleiben sichtbar.",
+      "text": "Ein optionaler Hinweis startet eingeklappt. Öffnen Sie ihn, wenn Sie die Erklärung brauchen."
+    },
+    "media-detail": {
+      "title": "Mediendetail",
+      "when": "Für einen kompakten Vorschaustatus und optionale Erklärungen unter der Verwendungsliste.",
+      "note": "Statisches Beispiel mit den Mediendetail-Stilen, Status und Hinweisen; ohne API-Anfrage.",
+      "demo": {
+        "details": "Bilddetails",
+        "protectedPreview": "Nicht freigegeben",
+        "usedIn": "Verwendet in",
+        "unused": "Dieses Bild wird nicht verwendet",
+        "previewAccess": "Zugriff auf die Vorschau",
+        "previewAccessHelp": "Das Original bleibt privat. Nur eine ausdrücklich freigegebene Vorschau ist öffentlich verfügbar.",
+        "about": "Über {{topic}}",
+        "regeneration": {
+          "heading": "Vorschaubilder neu erzeugen",
+          "help": "Das gespeicherte Original verwenden. Bestehende Vorschauen bleiben verfügbar; die öffentliche Freigabe bleibt unverändert."
+        }
+      }
+    },
+    "visibility-period": {
+      "title": "Sichtbarkeitszeitraum",
+      "when": "Optional einen Sichtbarkeitszeitraum für Inhalte oder einen Block festlegen. Beispiele: eingeklappt, festgelegt und ungültig.",
+      "note": "Zeitraum festlegen fokussiert das erste Feld. Zeitraum entfernen leert beide Felder und setzt den Fokus zurück. Fehler sind ihrem Feld zugeordnet."
+    },
+    "sidePanel": {
+      "title": "Seitenbereich",
+      "when": "Halten Sie Navigation, eine Vorschau oder Details neben einem langen Arbeitsbereich sichtbar. Während die Liste scrollt, bleibt der Seitenbereich mit dem Sticky-Abstand unter der Seitenkopfzeile oder im eigenen Scrollbereich des Dialogs sichtbar. Die Ansicht Struktur zeigt die Varianten mit begrenzter Höhe.",
+      "page": "Arbeitsbereich der Seite",
+      "dialog": "In einem Dialog",
+      "narrow": "Schmales Layout",
+      "structure": "Struktur",
+      "details": "Seitendetails: Leistungen",
+      "start": "Startseite",
+      "services": "Leistungen",
+      "contact": "Kontakt",
+      "narrowCaption": "Der Seitenbereich folgt der Liste im normalen Dokumentfluss; nichts ist angeheftet.",
+      "published": "Veröffentlicht",
+      "draft": "Entwurf",
+      "name": "Titel",
+      "address": "Adresse",
+      "status": "Status",
+      "servicesPath": "/leistungen",
+      "open": "Öffnen",
+      "edit": "Bearbeiten",
+      "close": "Schließen"
+    }
+  },
+  "pages": {
+    "overview": {
+      "title": "Styleguide",
+      "lead": "Das Designsystem des Starters in sechs Ebenen, von den Prinzipien bis zu den Anwendungen. Jede Ebene hat ihre Seite; der Theme-Schalter im Kopf ändert das Theme aller Seiten."
+    },
+    "principles": {
+      "title": "Prinzipien",
+      "lead": "Die Haltung hinter jeder Entscheidung: die sieben Regeln aus design/principles.md und die Checkliste, die jede Änderung der Oberfläche besteht."
+    },
+    "basics": {
+      "title": "Grundlagen",
+      "lead": "Die Grundlagen aus design/tokens.json: Farbe und Themes, Marke, Schrift, Abstand, Form, Bewegung, Breakpoints und Icons. Ein Projekt ändert die Werte in dieser einen Datei."
+    },
+    "components": {
+      "title": "Komponenten",
+      "lead": "Bausteine ohne Fachlogik, in fünf Gruppen; die Formularelemente haben eine eigene Seite. Jeder zeigt seine Zustände in hell und dunkel, mit Hinweisen zu Tastatur und Screenreader."
+    },
+    "actions": {
+      "title": "Aktionen",
+      "lead": "Schaltflächen, die Icon-Schaltfläche, die Schaltflächengruppe und Links: alles, was man drückt oder dem man folgt."
+    },
+    "forms": {
+      "radioLayout": {
+        "title": "Anordnung der Radio-Auswahl",
+        "when": "Die Auswahl untereinander anordnen oder in einer Zeile umbrechen lassen."
+      },
+      "title": "Formulare",
+      "lead": "Die Formularelemente auf einer eigenen Seite: Felder, Auswahl und das Suchfeld, jeweils mit Beschriftung, Hinweis, Fehler und Zuständen."
+    },
+    "navigation": {
+      "title": "Navigation",
+      "lead": "Wege durch die Website: Navigation, Brotkrumen, Seitenwechsel, Tabs, Akkordeon, die Menüs für Sprache und Darstellung und der Sprunglink."
+    },
+    "feedback": {
+      "title": "Rückmeldung",
+      "lead": "Was die Website antwortet: Hinweise, Laden, leere und Fehlerzustände, der Hinweis zur Anfragegrenze und die Kurzmeldung."
+    },
+    "overlays": {
+      "title": "Overlays",
+      "lead": "Ebenen über der Seite: Dialog, Seitenleiste, Tooltip und das Menü einer Menüschaltfläche."
+    },
+    "data": {
+      "title": "Daten",
+      "lead": "Inhalte und Werte: Karten, Listen, die Tabelle, Badges und Chips, Formate, Fließtext und der maskierte Kontaktlink."
+    },
+    "templates": {
+      "title": "Templates",
+      "lead": "Seitengerüste ohne Fachlogik: der Seitenrahmen, die öffentliche Shell, Hero und Abschnitte, der Admin-Rahmen mit seinen Modi, die Auth-Shell und das E-Mail-Layout."
+    },
+    "features": {
+      "title": "Features",
+      "lead": "Fachliche Einheiten mit Zustand und API-Zugriff, jede in ihrem Ordner unter libs/core: was sie tun, wo sie laufen, welche E-Mails sie senden."
+    },
+    "applications": {
+      "title": "Anwendungen",
+      "lead": "Was der Starter aus den Ebenen zusammensetzt: die Website, den Admin und den E-Mail-Kanal, und den Kundenbereich, der als Nächstes kommt."
+    },
+    "email": {
+      "title": "E-Mail",
+      "lead": "Echte Server-Vorlagen in allen unterstützten Sprachen prüfen, mit der HTML- und der Klartext-Fassung jeder Mail. Auf breiten Bildschirmen stehen die beiden Fassungen nebeneinander, auf schmalen untereinander."
+    },
+    "cms": {
+      "title": "CMS-Komponenten",
+      "lead": "Wählen Sie einen Blocktyp, um ein Beispiel seiner Darstellung auf der Website zu sehen."
+    },
+    "formatting": {
+      "title": "Markdown",
+      "lead": "Jedes Beispiel zeigt das gerenderte Markdown und seinen Quelltext."
+    },
+    "media": {
+      "title": "Medien",
+      "lead": "Bilder und ihr Bildbetrachter."
+    },
+    "buildOuts": {
+      "title": "Build-outs",
+      "lead": "Ein Build-out ist Ihr Projekt auf Basis dieses Starters. Probieren Sie seine Erweiterungspunkte aus und sehen Sie, wohin Ihre Änderungen gehören. Dieser Styleguide ist für angemeldete Mitarbeitende bestimmt. Ein Build-out kann seinen eigenen Styleguide über Routen in libs/project/pages/routes.ts öffentlich zugänglich machen."
+    }
+  },
+  "overview": {
+    "layers": "Die Ebenen und ihre Seiten",
+    "direction": {
+      "title": "Richtung der Abhängigkeiten",
+      "text": "Eine Ebene importiert nur aus den Ebenen nach ihr, und die Prinzipien leiten alle. ESLint erzwingt zwei der Grenzen: Core-Bibliotheken importieren nie Projekt-Bibliotheken, und die beiden Apps importieren einander nie."
+    }
+  },
+  "components": {
+    "groups": "Komponentengruppen"
+  },
+  "principles": {
+    "rules": {
+      "title": "Die sieben Prinzipien",
+      "when": "Lesen Sie diese, bevor Sie eine Seite oder eine Komponente entwerfen; jede andere Regel des Styleguides folgt aus ihnen.",
+      "items": {
+        "scale": {
+          "title": "Hierarchie durch Größe",
+          "text": "Größe zeigt Bedeutung. Jede Schriftgröße kommt aus der Typoskala; Gewicht und Farbe unterstützen die Größe, sie ersetzen sie nie."
+        },
+        "space": {
+          "title": "Raum vor Linien",
+          "text": "Abschnitte trennt Raum, keine Linie. Eine 1-px-Kontur ist nur um Kopf, Karte, Tabelle oder Formularfeld erlaubt."
+        },
+        "statement": {
+          "title": "Eine Aussage je Abschnitt",
+          "text": "Ein Abschnitt macht eine Aussage; seine Überschrift hat höchstens 12 Wörter. Nur Blog- und News-Artikeltexte nutzen layout.readingWidth (72 Zeichen). Im Adminbereich und Styleguide füllt Text seinen Block vor dem Umbruch."
+        },
+        "color": {
+          "title": "Farbe ist eine Rolle, keine Dekoration",
+          "text": "Primary markiert die Aktion, Tertiary die Betonung, die Statusfarben einen Zustand; alles andere ist neutral. Ein Zustand steht immer auch als Text oder Icon da."
+        },
+        "motion": {
+          "title": "Bewegung mit Zweck",
+          "text": "Die Begrüßung erscheint einmal mit einer Buchstaben-Enthüllung von 500 ms; Zustandswechsel dauern höchstens 200 ms. Dauerhafte Bewegung veranschaulicht eine Idee in einer öffentlichen bx-motion-Szene, mit Pausentaste und Stopp außerhalb des Sichtfelds. Verwaltung und E-Mails bleiben still. Reduzierte Bewegung zeigt das vollständige Standbild."
+        },
+        "access": {
+          "title": "Barrierefreiheit gehört zur Definition",
+          "text": "Eine Komponente ist fertig, wenn sie WCAG AA erfüllt: Kontrast in hell und dunkel, ein sichtbarer Fokusring, volle Tastaturbedienung, Landmarks und aria-current."
+        },
+        "schemes": {
+          "title": "Hell und dunkel sind beide gestaltet",
+          "text": "Jedes Schema hat eigene Töne; dunkel ist nicht hell invertiert. Beide bestehen dieselben Kontrastpaare und erscheinen in jedem Beispiel."
+        }
+      }
+    },
+    "checklist": {
+      "title": "UI-Checkliste",
+      "when": "Prüfen Sie jede Änderung der Oberfläche vor dem Merge gegen diese Liste, bei 390, 1024 und 1440 px, hell und dunkel.",
+      "items": {
+        "edge": "Kopf, Inhalt und Fuß haben eine gemeinsame Kante (den Seitenrahmen); keine Komponente setzt eine eigene Seitenbreite oder einen eigenen Seitenrand.",
+        "sticky": "Mitlaufende Elemente halten einen sichtbaren Abstand unter dem mitlaufenden Kopf und berühren oder verdecken ihn nie.",
+        "documentNav": "Die Navigation eines Dokuments (Rechtsseiten, Hilfe) steht links, direkt neben dem Text.",
+        "close": "Was zusammengehört, steht nah beieinander; Spalten werden auf breiten Bildschirmen nie an die Ränder gedrückt.",
+        "urls": "Adressen sind in der Sprache der Seite (/de/impressum, nicht /de/legal-notice).",
+        "phone": "Bei 390 px: kein seitliches Scrollen, Menüs und Verzeichnisse eingeklappt, der Haupttext beginnt auf dem ersten Bildschirm.",
+        "labels": "Jeder Navigationseintrag zeigt seine Beschriftung, wo man sie braucht (Beschriftungen in der Seitenleiste, Tooltip an einer Leiste nur mit Icons).",
+        "values": "Werte für Menschen sind übersetzte Bezeichnungen, nie Enum-Werte oder ISO-Codes.",
+        "notes": "Hinweise beschreiben den tatsächlichen Zustand (kein „braucht JavaScript“, während JavaScript läuft).",
+        "passwords": "Anmelde- und Passwortformulare funktionieren mit Passwortmanagern (echte Feldnamen, Autovervollständigung, Honeypot nach den Zugangsdaten).",
+        "wide": "Breite Bildschirme behalten die Inhaltsbreite; 4K skaliert proportional, statt einen leeren Streifen zu lassen.",
+        "examples": "Beispiele im Styleguide erscheinen in der Breite, die sie zeigen; nichts überlappt.",
+        "hints": "Text im Adminbereich und Styleguide füllt seinen Block vor dem Umbruch; Seiten- und Formularbreiten bleiben begrenzt. Ein einmaliger Hinweis startet eingeklappt hinter seiner Infotaste und öffnet sich per Klick; sein Zustand wird pro Konto wiederhergestellt.",
+        "motion": "Dauerhafte Bewegung gibt es nur in öffentlichen bx-motion-Szenen: vollständiger Standbildinhalt, ein Pausenzeichen für die Seite, Tastaturpause für die ganze Seite. Reduzierte Bewegung, erzwungene Farben und Druck zeigen das Standbild; außerhalb des Sichtfelds und in verborgenen Tabs pausieren Szenen. Prüfen Sie expectMotionContract(page)."
+      }
+    }
+  },
+  "breakpoints": {
+    "caption": "Breakpoints",
+    "name": "Name",
+    "from": "Ab",
+    "changes": "Was sich ändert",
+    "uses": {
+      "sm": "Große Telefone: Listen kleiner Elemente wie die Icons bekommen eine zweite Spalte.",
+      "md": "Tablets hochkant: Kacheln und Karten stehen nebeneinander.",
+      "lg": "Tablets quer: die Navigation des Styleguides und die Leiste des Admins erscheinen.",
+      "xl": "Desktop: die volle Seitenleiste des Admins und das Abschnittsverzeichnis der Rechtsseiten.",
+      "2xl": "Die Inhaltsspalte wechselt zu ihrer großen Breite.",
+      "3xl": "Die Grundschrift beginnt zu wachsen, damit ein 4K-Bildschirm bei 100 % proportional wirkt, nicht leer."
+    },
+    "frameCaption": "Rahmen-Tokens",
+    "token": "Token",
+    "value": "Wert",
+    "meaning": "Bedeutung",
+    "measures": {
+      "headerHeight": "Höhe des mitlaufenden Kopfes; ein Sprung zu einem Anker hält diesen Abstand.",
+      "logoHeight": "Höhe des Logos im Kopf; die Breite folgt der Grafik, der Kopf behält seine Höhe.",
+      "gutter": "Raum links und rechts vom Inhalt; er wächst mit dem Fenster vom Minimum bis zum Maximum.",
+      "contentMaxWidth": "Breite der Inhaltsspalte von Kopf, Seite und Fuß.",
+      "contentMaxWidthLarge": "Breite der Inhaltsspalte ab dem Breakpoint 2xl.",
+      "readingMeasure": "Längste Zeile von Fließtext, in Zeichen, ab der Inhaltskante.",
+      "scale": "Fensterbreiten, über die die Grundschrift wächst, und ihre größte Größe."
+    }
+  },
+  "pageFrame": {
+    "title": "Seitenrahmen",
+    "when": "Jede Seite der Website sitzt in diesem Rahmen: Wählen Sie eine Spalte für Ihren Inhalt, setzen Sie nie eine eigene Seitenbreite oder einen eigenen Rand.",
+    "columns": {
+      "full": "Von Kante zu Kante: Banner und Bänder.",
+      "content": "Kopf, Seite und Fuß: dieselben Kanten auf jeder Seite.",
+      "reading": "Fließtext ab der Inhaltskante, höchstens das Lesemaß."
+    },
+    "example": "Das Beispiel ist der Rahmen selbst in der Breite dieser Spalte: Der Raum links und rechts der Bänder ist sein echter Rand.",
+    "notes": {
+      "edges": "Der Rahmen fügt keine Landmark und nichts hinzu, was ein Screenreader ansagt: Kopf, Hauptbereich und Fuß bleiben die Landmarks der Seite.",
+      "columns": "Eine Spalte ändert nur die Breite, nie die Reihenfolge: Der Inhalt wird in der Reihenfolge der Seite gelesen.",
+      "wide": "Auf 400 % vergrößert ist die Seite eine Spalte mit dem kleinsten Rand und scrollt nicht seitlich."
+    }
+  },
+  "features": {
+    "list": {
+      "title": "Features des Starters",
+      "when": "Schauen Sie hier, bevor Sie ein Feature bauen: was es gibt, welche Anwendung es nutzt und welche E-Mails es sendet.",
+      "caption": "Features mit Anwendung und E-Mails",
+      "feature": "Feature",
+      "purpose": "Was es tut",
+      "app": "Anwendung",
+      "mails": "E-Mails",
+      "folder": "Ordner unter libs/core/features"
+    },
+    "apps": {
+      "website": "Website",
+      "admin": "Admin"
+    },
+    "items": {
+      "contact": {
+        "name": "Kontakt",
+        "purpose": "Das Kontaktformular mit Spamschutz; die Nachricht geht per E-Mail an den Betreiber.",
+        "mails": "Benachrichtigung an den Betreiber, Bestätigung an den Absender"
+      },
+      "greeting": {
+        "name": "Begrüßung",
+        "purpose": "Der Willkommensgruß auf der Startseite mit einem Namen, den der Besucher wählt.",
+        "mails": "Keine"
+      },
+      "signIn": {
+        "name": "Anmeldung",
+        "purpose": "Anmeldung, vergessenes und neues Passwort, Einladung und Passwortwechsel für Mitarbeiterkonten.",
+        "mails": "Einladung, Passwort zurücksetzen"
+      },
+      "profile": {
+        "name": "Profil",
+        "purpose": "Name, E-Mail-Adresse und Passwort des eigenen Mitarbeiterkontos.",
+        "mails": "Keine"
+      },
+      "dashboard": {
+        "name": "Dashboard",
+        "purpose": "Die Startseite des Admins: Zustand der Website, neue Kontaktanfragen und Abkürzungen.",
+        "mails": "Keine"
+      },
+      "contactRequests": {
+        "name": "Kontaktanfragen",
+        "purpose": "Kontaktanfragen aus dem Kontaktformular mit den zugehörigen Details.",
+        "mails": "Keine"
+      },
+      "operator": {
+        "name": "Betreiber",
+        "purpose": "Die Betreiberdaten des Impressums und die Kontaktdaten der Website.",
+        "mails": "Keine"
+      },
+      "settings": {
+        "name": "Einstellungen",
+        "purpose": "Identität, Sicherheit und Inhalt der Website, etwa ihr Name und ihr Theme.",
+        "mails": "Keine"
+      },
+      "users": {
+        "name": "Benutzer",
+        "purpose": "Mitarbeiterkonten: Einladungen, Profile und Deaktivierung.",
+        "mails": "Keine; die Einladung gehört zur Anmeldung"
+      },
+      "media": {
+        "name": "Mediathek",
+        "purpose": "Mit diesem Dialog können Formulare Bilder suchen, hochladen und fertig verarbeitete Bilder auswählen.",
+        "mails": "Keine"
+      },
+      "customers": {
+        "name": "Kunden",
+        "purpose": "Kundenlisten, Details, Einladungen und Papierkorb; der Modulschalter ist unter Identität.",
+        "mails": "Einladungen und optionale Benachrichtigungen bei Reaktivierung."
+      },
+      "comments": {
+        "name": "Kommentare",
+        "purpose": "Freigegebene Diskussionen zu Beiträgen und Gastantworten zur Prüfung.",
+        "mails": "Neuer Kommentar"
+      },
+      "commentModeration": {
+        "purpose": "Mit den gemeinsamen Listenfunktionen prüfen und antworten; Kommentare in Inhaltseinstellungen und Beitragseditor steuern.",
+        "mails": "Neuer Kommentar",
+        "name": "Kommentarverwaltung"
+      }
+    },
+    "newsletter": {
+      "title": "Newsletter-Anmeldung",
+      "when": "Auf Start- und Kontaktseite bei verfügbarem Versand. Helle und dunkle Beispiele zeigen beide Boxbreiten."
+    },
+    "publishDialog": {
+      "title": "Mit Bildern veröffentlichen",
+      "when": "Verwenden Sie die gemeinsame Bestätigung zum Veröffentlichen oder Planen von Inhalten mit noch nicht freigegebenen Bildern.",
+      "ready": "Bereit",
+      "needsFix": "Korrektur nötig",
+      "forbidden": "Keine Berechtigung"
+    },
+    "mediaUploads": {
+      "title": "Uploads",
+      "when": "Uploads laufen beim Navigieren weiter. Prüfen Sie Duplikate, bevor Sie „Überspringen“ oder „Beide behalten“ wählen."
+    },
+    "campaignRecipients": {
+      "title": "Vorschau der Kampagnenempfänger",
+      "when": "Prüfen Sie freigegebene Empfängerdaten sowie Versand und Zustellmeldungen getrennt. Alle Beispiele verwenden lokale Testdaten; erneutes Senden verschickt nichts.",
+      "name": "Nachbarschaftsnachrichten — November",
+      "longName": "Nachbarschaftsnachrichten für Freiwillige und Vereine — Neuigkeiten im November 2026",
+      "outbox": "Postausgang · vollständige Namen und Adressen",
+      "anonymous": "Kampagne · anonym, ohne Suche",
+      "loading": "Wird geladen",
+      "empty": "Leere Kampagne",
+      "error": "Ladefehler · erneut versuchen",
+      "long": "Lange Namen, Adressen und Gründe",
+      "erased": "Gelöschte und interne Empfänger",
+      "confirmation": "Bestätigung · gesamte Kampagne"
+    },
+    "contentSection": {
+      "title": "Inhaltsabschnitt",
+      "when": "Stellen Sie eine Seite aus benannten Inhalten zusammen. Der Blockeditor erscheint nur im geöffneten Abschnitt; Änderungen geteilter Inhalte behalten ihre sichtbare Warnung.",
+      "states": {
+        "closed": "Geschlossen",
+        "open": "Geöffnet",
+        "shared": "Geteilt",
+        "changed": "Geändert"
+      },
+      "name": "Einführung in die Leistungen",
+      "body": "Beschreiben Sie die Leistungen für Ihre Besucher.",
+      "thisPage": "Startseite",
+      "otherPage": "Leistungen",
+      "reset": "Beispiel zurücksetzen"
+    },
+    "contentPicker": {
+      "title": "Inhaltsauswahl",
+      "when": "Wählen Sie einen vorhandenen Inhalt oder eine unabhängige Kopie. Dieses Beispiel verwendet einen kontrollierten, nur lesbaren Katalog mit zwei Ergebnisseiten."
+    },
+    "pageList": {
+      "parts": {
+        "languages": "Status je Sprache",
+        "create": "Neue Seite",
+        "selection": "Auswahl und Sammelaktion",
+        "result": "Ergebnis der Sammelaktion"
+      },
+      "title": "Bausteine der redaktionellen Listen",
+      "when": "Auswahlleiste und Ergebnis für redaktionelle Listen mit Seitennavigation wiederverwenden. Seiten und Struktur teilen den Erstellungsdialog; Seitenaktionen verwenden dieselben Bestätigungen.",
+      "states": "Sprachcodes nach Status gruppieren; Entwürfe verwenden warning. Jeder Code nennt seine Sprache."
+    },
+    "contentsWorkspace": {
+      "title": "Arbeitsbereich Inhalte",
+      "when": "Gemeinsame Lebenszyklusaktionen, Sprachstatus, Auswahl und Ergebnisse der Listen; der gemeinsame Inhaltseditor und der geschlossene Papierkorbabschnitt."
+    },
+    "comment": {
+      "title": "Kommentar",
+      "when": "Für einen freigegebenen Kommentar; nur Mitarbeitende erhalten das Team-Abzeichen."
+    },
+    "comments": {
+      "title": "Kommentare",
+      "when": "Unter einem Beitrag für freigegebene Diskussionen, Gastantworten und die Zustände offen, leer, geschlossen, Anmeldung und Fehler."
+    },
+    "saveRecovery": {
+      "title": "Speicherergebnis unbekannt",
+      "when": "Verwenden Sie diese Anzeige in jedem Admin-Editor, wenn die Antwort auf das Speichern nicht rechtzeitig eintrifft. Behalten Sie den Entwurf und die Rückfrage beim Verlassen bei, geben Sie die Bedienelemente frei und bieten Sie erneutes Speichern oder Neuladen an. Neuladen ersetzt den Entwurf; wiederholen Sie den Vorgang niemals automatisch."
+    }
+  },
+  "applications": {
+    "label": "Anwendungen des Starters",
+    "website": {
+      "title": "Website",
+      "text": "Die öffentliche Website: serverseitig gerenderte Seiten in sieben Sprachen, hell und dunkel, das Kontaktformular und dieser Styleguide.",
+      "link": "Startseite öffnen"
+    },
+    "admin": {
+      "title": "Admin",
+      "text": "Der Bereich für Mitarbeiter, mit Anmeldung und Konto: Dashboard, Kontaktanfragen, Betreiber, Einstellungen und Benutzer. Vor der Anmeldung ist nichts davon zu sehen.",
+      "link": "Anmeldung öffnen"
+    },
+    "email": {
+      "title": "E-Mail-Kanal",
+      "text": "Die Mails der Features, im Backend mit Twig aus den E-Mail-Tokens gerendert und mit den Absenderrollen des Betreibers versendet.",
+      "link": "E-Mail-Layout ansehen"
+    },
+    "customer": {
+      "title": "Kundenbereich",
+      "badge": "Geplant",
+      "text": "Als Nächstes: ein schlankes Konto für die Besucher der Website, im Rahmen der Website. Code gibt es dafür noch nicht.",
+      "scope": {
+        "register": "Registrieren mit E-Mail-Bestätigung (Double-Opt-in), anmelden und abmelden.",
+        "password": "Passwort vergessen und Passwort ändern.",
+        "profile": "Das eigene Profil: Name und E-Mail-Adresse.",
+        "privacy": "Das Konto löschen und die eigenen Daten exportieren (DSGVO)."
+      },
+      "limit": "Der Starter bleibt eine Website ohne Shop: kein Katalog, keine Bestellungen, keine Zahlungen. Alles über dieses Konto hinaus gehört nicht zu v1.0.0."
+    }
+  },
+  "library": {
+    "title": "Komponentenbibliothek",
+    "when": "Um eine Komponente zu finden, die Seite, die sie zeigt, und ob Website oder Admin sie schon verwenden.",
+    "note": "Aus den Imports erzeugt von yarn tokens:build (frontend/tools/component-library.mjs), damit die Tabelle nicht veraltet: Eine Komponente gilt als verwendet, wenn der Einstieg einer Anwendung sie erreicht; der Styleguide selbst zählt nicht.",
+    "caption": "Jede Komponente aus libs/core/components mit ihrer Gruppe und ihrer Verwendung",
+    "component": "Komponente",
+    "group": "Gruppe",
+    "usedIn": "Verwendet in",
+    "noGroup": "Auf keiner Seite gezeigt",
+    "apps": {
+      "both": "Website und Admin",
+      "website": "Website",
+      "admin": "Admin",
+      "none": "Nur im Styleguide"
+    },
+    "noteMore": "Die Gruppe ist die Seite, die die Komponente zeigt; eine, die keine Seite eigens zeigt, erhält die Gruppe einer Komponente, die auf ihr aufbaut."
+  },
+  "mails": {
+    "contact": {
+      "title": "Kontakt: seine E-Mails",
+      "when": "Nutzen Sie sie als Vorbild der Mails, die ein öffentliches Formular auslöst: eine vollständige Benachrichtigung für den Betreiber und eine kurze, neutrale Bestätigung für die Person, die schreibt."
+    },
+    "signIn": {
+      "title": "Anmeldung: ihre E-Mails",
+      "when": "Nutzen Sie sie als Vorbild einer Mail mit einem Einmal-Link: ein Button, der Link als Text darunter und was zu tun ist, wenn die Mail unerwartet kam."
+    },
+    "to": "An",
+    "subject": "Betreff",
+    "show": "E-Mail anzeigen",
+    "frame": "Vorschau des HTML-Teils der E-Mail",
+    "text": "Textteil",
+    "items": {
+      "contact-operator": {
+        "name": "Benachrichtigung über eine Kontaktanfrage",
+        "to": "Die Empfänger von Kontaktanfragen aus den Betreiberangaben; Reply-To ist die Person, die schreibt"
+      },
+      "contact-confirmation": {
+        "name": "Bestätigung für die Person, die schreibt",
+        "to": "Die Person, die schreibt, nur solange Bestätigungen eingeschaltet sind"
+      },
+      "invitation": {
+        "name": "Einladung",
+        "to": "Die eingeladene Person des Teams"
+      },
+      "password-reset": {
+        "name": "Passwort zurücksetzen",
+        "to": "Die Person, der das Konto gehört"
+      },
+      "password-reset-notice": {
+        "name": "Hinweis zur Passwortzurücksetzung",
+        "to": "Die Person, der das Konto gehört"
+      },
+      "password-changed": {
+        "name": "Passwort geändert",
+        "to": "Die Person, die ihr Passwort geändert hat"
+      },
+      "contact-reply": {
+        "name": "Antwort auf Kontaktanfrage (mit Zitat)",
+        "to": "Die Person, die die Kontaktanfrage gesendet hat"
+      },
+      "newsletter_confirm": {
+        "name": "Newsletter-Bestätigung",
+        "to": "Die Person, die sich für den Newsletter angemeldet hat"
+      },
+      "contact-assignment": {
+        "name": "Kontaktanfrage zugewiesen"
+      },
+      "password-reset-requests": {
+        "name": "Wiederholte Anfragen zum Zurücksetzen des Passworts"
+      },
+      "password-reset-requests-customer": {
+        "name": "Wiederholte Anfragen zum Zurücksetzen des Passworts (Kunde)"
+      },
+      "mail-account-test": {
+        "name": "E-Mail-Konto testen"
+      },
+      "newsletter": {
+        "name": "Newsletter-Kampagne"
+      },
+      "comment-notification": {
+        "name": "Neuer Kommentar",
+        "description": "Ein neuer Kommentar wartet auf Freigabe."
+      }
+    },
+    "notes": {
+      "rendered": "Die Vorschau verwendet das produktive Twig-Layout und öffentliche Betreiberdaten.",
+      "isolated": "Der HTML-Teil erscheint in einem Frame mit leerer Sandbox: Kein Skript läuft, und kein Link öffnet sich.",
+      "madeUp": "Besucherdaten und Aktionslinks auf example.invalid sind synthetisch."
+    }
+  },
+  "quotes": {
+    "emailLink": "Ein vollständiges Zitat einer Kontaktantwort in der echten HTML- und Textvorschau ansehen.",
+    "exampleHtml": "<p>Vielen Dank für Ihre Nachricht. Ich melde mich morgen wieder.</p><blockquote><p>Können Sie mir das überarbeitete Angebot bis Freitag schicken?</p></blockquote><p>Viele Grüße,<br />Alex</p>"
+  },
+  "blocks": {
+    "title": "Seitenblöcke",
+    "when": "Mit Blöcken bauen Sie eine verwaltete Seite: Redakteure wählen den Typ und füllen den Inhalt, nie das Layout. Jeder Typ ist eine Komponente des Designsystems gleichen Namens.",
+    "previewWidth": "Breite der Vorschau in Pixeln",
+    "notes": {
+      "catalog": "Sieben Typen: Text, Bild, Galerie, Text mit Bild, Zitat, Handlungsaufforderung und Video. Ein Projekt ergänzt eigene Typen mit dem Präfix x-.",
+      "language": "Reihenfolge und Aufbau gelten für alle Sprachen, die Texte je Sprache; ein Block kann in einzelnen Sprachen ausgeblendet werden.",
+      "embed": "Ein Video wird nur von YouTube (nocookie) oder Vimeo als Player-Adresse angenommen; der Frame ist abgeschottet und seine Herkunft muss in CSP_FRAME_SRC stehen.",
+      "preview": "Der Vorschaurahmen des Block-Editors ordnet die Blöcke für seine eigene Breite an, 390, 1024 oder 1440 px, unabhängig vom Fenster, und scrollt seitlich, wenn das Fenster schmaler ist.",
+      "project": "Der letzte Block, x-demo, ist das Beispiel für einen Projekttyp: backend/src/Project/Content/DemoBlock.php und frontend/libs/project/blocks/demo-block.ts. Für den ersten Typ eines Projekts kopieren und löschen, sobald das Projekt eigene hat."
+    },
+    "sample": {
+      "heading": "Eine kurze Überschrift",
+      "text": "Blöcke halten eine Seite einheitlich: Text, Bild und Aktionen stammen aus demselben Designsystem.",
+      "caption": "Eine Bildunterschrift",
+      "quote": "Gutes Design ist so wenig Design wie möglich.",
+      "author": "Dieter Rams",
+      "label": "Kontakt aufnehmen"
+    },
+    "width": {
+      "title": "Breite eines Blocks",
+      "when": "Bilder und Karten dürfen die breite Spalte der Seite nutzen. Der Text mit ihrer Überschrift bekommt dieselbe Breite, alles andere bleibt in der Lesespalte."
+    }
+  },
+  "blockExamples": {
+    "title": "Blockbeispiele",
+    "when": "Wählen Sie einen Blocktyp, um ein Beispiel seiner Darstellung auf der Website zu sehen."
+  },
+  "formatting": {
+    "title": "Markdown",
+    "when": "Jedes Beispiel zeigt das gerenderte Markdown und seinen Quelltext.",
+    "exampleWhen": "Übernehmen Sie den Quelltext in den Markdown-Editor.",
+    "examples": {
+      "headings": "Überschriften",
+      "paragraphs": "Absatz und Zeilenumbruch",
+      "emphasis": "Textauszeichnung",
+      "links": "Links",
+      "image": "Bild",
+      "unordered": "Ungeordnete Liste",
+      "ordered": "Geordnete Liste",
+      "tasks": "Aufgabenliste",
+      "quote": "Zitat",
+      "code": "Code",
+      "table": "Tabelle",
+      "rule": "Trennlinie",
+      "escaping": "Maskierung"
+    },
+    "samples": {
+      "headings": {
+        "source": "# Überschrift 1\n\n## Überschrift 2\n\n### Überschrift 3\n\n#### Überschrift 4\n\n##### Überschrift 5\n\n###### Überschrift 6",
+        "html": "<h1>Überschrift 1</h1>\n<h2>Überschrift 2</h2>\n<h3>Überschrift 3</h3>\n<h4>Überschrift 4</h4>\n<h5>Überschrift 5</h5>\n<h6>Überschrift 6</h6>\n"
+      },
+      "paragraphs": {
+        "source": "Ein Absatz ist normaler Fließtext. Eine Leerzeile beginnt einen neuen Absatz.\n\nDiese Zeile endet mit einem Backslash\\\nund erzeugt so einen harten Zeilenumbruch im selben Absatz.",
+        "html": "<p>Ein Absatz ist normaler Fließtext. Eine Leerzeile beginnt einen neuen Absatz.</p>\n<p>Diese Zeile endet mit einem Backslash<br />\nund erzeugt so einen harten Zeilenumbruch im selben Absatz.</p>\n"
+      },
+      "emphasis": {
+        "source": "Text kann **fett**, *kursiv*, ***fett und kursiv*** oder ~~durchgestrichen~~ sein.",
+        "html": "<p>Text kann <strong>fett</strong>, <em>kursiv</em>, <em><strong>fett und kursiv</strong></em> oder <del>durchgestrichen</del> sein.</p>\n"
+      },
+      "links": {
+        "source": "Ein [Link mit Text](https://example.com), ein [Link mit Titel](https://example.com \"Titel des Links\") und ein automatischer Link: <https://example.com>",
+        "html": "<p>Ein <a href=\"https://example.com\" rel=\"noopener noreferrer\">Link mit Text</a>, ein <a href=\"https://example.com\" title=\"Titel des Links\" rel=\"noopener noreferrer\">Link mit Titel</a> und ein automatischer Link: <a href=\"https://example.com\" rel=\"noopener noreferrer\">https://example.com</a></p>\n"
+      },
+      "image": {
+        "source": "![Alternativtext des Bildes](/assets/block-samples/entrance.svg \"Optionaler Bildtitel\")",
+        "html": "<p><img src=\"/assets/block-samples/entrance.svg\" alt=\"Alternativtext des Bildes\" title=\"Optionaler Bildtitel\" /></p>\n"
+      },
+      "unordered": {
+        "source": "- Erster Punkt\n- Zweiter Punkt\n  - Verschachtelter Punkt\n  - Noch ein verschachtelter Punkt\n- Dritter Punkt",
+        "html": "<ul>\n<li>Erster Punkt</li>\n<li>Zweiter Punkt\n<ul>\n<li>Verschachtelter Punkt</li>\n<li>Noch ein verschachtelter Punkt</li>\n</ul>\n</li>\n<li>Dritter Punkt</li>\n</ul>\n"
+      },
+      "ordered": {
+        "source": "1. Erster Schritt\n2. Zweiter Schritt\n   1. Unterschritt\n   2. Unterschritt\n3. Dritter Schritt",
+        "html": "<ol>\n<li>Erster Schritt</li>\n<li>Zweiter Schritt\n<ol>\n<li>Unterschritt</li>\n<li>Unterschritt</li>\n</ol>\n</li>\n<li>Dritter Schritt</li>\n</ol>\n"
+      },
+      "tasks": {
+        "source": "- [x] Erledigte Aufgabe\n- [ ] Offene Aufgabe",
+        "html": "<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input checked=\"\" disabled=\"\" type=\"checkbox\"> Erledigte Aufgabe</li>\n<li class=\"task-list-item\"><input disabled=\"\" type=\"checkbox\"> Offene Aufgabe</li>\n</ul>\n"
+      },
+      "quote": {
+        "source": "> Ein Zitat über eine oder mehrere Zeilen.\n>\n> > Ein verschachteltes Zitat.",
+        "html": "<blockquote>\n<p>Ein Zitat über eine oder mehrere Zeilen.</p>\n<blockquote>\n<p>Ein verschachteltes Zitat.</p>\n</blockquote>\n</blockquote>\n"
+      },
+      "code": {
+        "source": "Inline-Code steht im Fließtext: `const antwort = 42;`\n\n```js\n// Codeblock mit Sprachangabe\nfunction hallo(name) {\n  return `Hallo ${name}!`;\n}\n```",
+        "html": "<p>Inline-Code steht im Fließtext: <code>const antwort &#61; 42;</code></p>\n<pre><code class>// Codeblock mit Sprachangabe\nfunction hallo(name) {\n  return &#96;Hallo ${name}!&#96;;\n}\n</code></pre>\n"
+      },
+      "table": {
+        "source": "| Linksbündig | Zentriert | Rechtsbündig |\n| :---------- | :-------: | -----------: |\n| Apfel | Obst | 1,20 € |\n| Karotte | Gemüse | 0,80 € |",
+        "html": "<table>\n<thead>\n<tr>\n<th align=\"left\">Linksbündig</th>\n<th align=\"center\">Zentriert</th>\n<th align=\"right\">Rechtsbündig</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"left\">Apfel</td>\n<td align=\"center\">Obst</td>\n<td align=\"right\">1,20 €</td>\n</tr>\n<tr>\n<td align=\"left\">Karotte</td>\n<td align=\"center\">Gemüse</td>\n<td align=\"right\">0,80 €</td>\n</tr>\n</tbody>\n</table>\n"
+      },
+      "rule": {
+        "source": "Text vor der Trennlinie.\n\n---\n\nText nach der Trennlinie.",
+        "html": "<p>Text vor der Trennlinie.</p>\n<hr />\n<p>Text nach der Trennlinie.</p>\n"
+      },
+      "escaping": {
+        "source": "Sonderzeichen werden mit Backslash maskiert: \\*kein kursiv\\*, \\# keine Überschrift.",
+        "html": "<p>Sonderzeichen werden mit Backslash maskiert: *kein kursiv*, # keine Überschrift.</p>\n"
+      }
+    }
+  },
+  "imageCarousel": {
+    "title": "Bilderkarussell",
+    "when": "Bilder auf einer quadratischen Fläche mit einer horizontalen Vorschaubildleiste ansehen.",
+    "one": "Ein Bild",
+    "five": "Fünf Bilder mit unterschiedlichen Seitenverhältnissen",
+    "forty": "Vierzig Bilder",
+    "failed": "Ein Bild mit Ladefehler",
+    "alt": "Beispielbild {{position}}"
+  },
+  "buildOuts": {
+    "guide": "Build-out-Leitfaden lesen",
+    "fixture": "Nur ein Beispiel. Änderungen bleiben in dieser Vorschau.",
+    "reset": "Beispiel zurücksetzen",
+    "noScript": "Aktivieren Sie JavaScript, um die Bedienelemente auszuprobieren. Beispiele und Code bleiben lesbar.",
+    "motion": {
+      "title": "Bewegung",
+      "when": "Erklären Sie mit Bewegung eine Idee in öffentlichen Inhalten. Navigation, Formulare und Verwaltungsseiten bleiben ruhig.",
+      "doc": "Bewegungsvertrag lesen"
+    },
+    "palette": {
+      "title": "Kategorische Palette",
+      "when": "Unterscheiden Sie Kategorien durch benannte Farben. Kombinieren Sie jeden Hintergrund mit seiner erzeugten Textfarbe.",
+      "doc": "Über kategorische Farben lesen",
+      "names": {
+        "blue": "Blau",
+        "violet": "Violett",
+        "pink": "Rosa",
+        "orange": "Orange",
+        "yellow": "Gelb",
+        "mint": "Mint"
+      },
+      "background": "Hintergrund",
+      "text": "Textfarbe",
+      "contrast": "Kontrast",
+      "note": "Nur eine Beispielpalette. Der Starter definiert keine kategorischen Farben."
+    },
+    "module": {
+      "title": "Ein Projektmodul",
+      "when": "Ergänzen Sie projektspezifische Verwaltungsfunktionen nach den Regeln des Starters für Berechtigungen, Modulschalter und Updates.",
+      "doc": "Über Projektmodule lesen",
+      "settings": "Module",
+      "name": "Dienste",
+      "adminPage": "Verwaltungsseite",
+      "purpose": "Die Dienste, die die Agentur betreibt, gelesen aus einer Datei des Projekts.",
+      "facts": {
+        "website": "Nichts.",
+        "websiteOn": "Die Seite Leistungen und ihr Navigationseintrag.",
+        "admin": "Die Seite „Dienste“, für jedes Konto, das sie lesen darf.",
+        "mail": "Keine E-Mails und keine geplanten Aufgaben.",
+        "data": "Keine: Die Liste ist eine Datei des Projekts."
+      }
+    },
+    "consent": {
+      "title": "Cookie-Hinweis und Videoeinwilligung",
+      "when": "Fragen Sie vor dem Laden externer Videos. Bieten Sie vor der Einwilligung einen hilfreichen Platzhalter und einen Link an.",
+      "doc": "Über Einwilligung und externe Medien lesen",
+      "video": "Videovorschau",
+      "local": "Diese Vorschau lädt keine externen Medien.",
+      "permitted": "Video in diesem Beispiel erlaubt."
+    },
+    "deferred": {
+      "title": "Frühe Interaktion mit verzögerten Inhalten",
+      "when": "Nutzen Sie Interaktionshydration, wenn serverseitig gerenderte Bedienelemente auf den ersten Klick oder Tastendruck reagieren müssen.",
+      "doc": "Regel für verzögerte Blöcke lesen",
+      "overview": "Übersicht",
+      "details": "Details",
+      "before": "Die Bedienelemente sind vor der Hydration vorhanden.",
+      "after": "Ihre erste Aktion hat diesen Tab geöffnet.",
+      "rule": "Serverseitig gerenderte Bedienelemente nutzen Interaktionshydration. Für rein clientseitige und selbststartende Blöcke gelten andere Regeln."
+    },
+    "language": {
+      "title": "Eine öffentliche Sprache",
+      "when": "Bieten Sie eine öffentliche Sprache mit eigenen Rechtstexten an. Behalten Sie Sprachalternativen und die sieben Verwaltungssprachen bei.",
+      "doc": "Über Website-Sprachen lesen",
+      "public": "Öffentliche Sprache: Englisch",
+      "legal": "Projekt-Impressum",
+      "body": "Dieses Beispiel nutzt projekteigene Rechtstexte.",
+      "switcher": "Keine Sprachauswahl",
+      "alternates": "Alternative Links für Englisch und die Standardsprache bleiben erhalten",
+      "admin": "Verwaltung in sieben Sprachen verfügbar",
+      "note": "Diese Vorschau ändert die Sprachen des Styleguides nicht.",
+      "legalDoc": "Über Projekt-Rechtstexte lesen"
+    },
+    "services": {
+      "filter": {
+        "area": "Bereich",
+        "status": "Status",
+        "all": "Alle"
+      },
+      "column": {
+        "name": "Dienst",
+        "area": "Bereich",
+        "purpose": "Zweck",
+        "status": "Status",
+        "place": "Läuft auf",
+        "address": "Adresse",
+        "documentation": "Dokumentation",
+        "nextStep": "Nächster Schritt"
+      },
+      "count": {
+        "one": "{{count}} Dienst",
+        "few": "{{count}} Dienste",
+        "many": "{{count}} Dienste",
+        "other": "{{count}} Dienste"
+      },
+      "empty": "Kein Dienst passt zu den Filtern",
+      "retry": "Erneut versuchen",
+      "unavailable": {
+        "title": "Die Dienste konnten nicht geladen werden",
+        "text": "Bitte versuchen Sie es gleich noch einmal."
+      },
+      "rows": {
+        "website": {
+          "name": "Website",
+          "area": "Web",
+          "purpose": "Die öffentliche Website mit Verwaltung.",
+          "status": "Live",
+          "place": "Beispiel-Arbeitsbereich",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "Die nächste Starter-Version übernehmen."
+        },
+        "newsletter": {
+          "name": "Newsletter",
+          "area": "Web",
+          "purpose": "Der monatliche Newsletter der Agentur.",
+          "status": "Geplant",
+          "place": "Beispiel-Arbeitsbereich",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "Die erste Ausgabe schreiben."
+        },
+        "backups": {
+          "name": "Backups",
+          "area": "Betrieb",
+          "purpose": "Nächtliche Sicherungen von Datenbank und Medien.",
+          "status": "Live",
+          "place": "Beispielarchiv",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "Eine Wiederherstellung testen."
+        }
+      }
+    }
+  }
+}

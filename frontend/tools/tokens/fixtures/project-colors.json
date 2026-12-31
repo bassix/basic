@@ -1,0 +1,14 @@
+{
+  "colors": {
+    "soft-tint": {
+      "light": "#f0f5ff",
+      "dark": "#182030",
+      "on": { "light": "#111111", "dark": "#eeeeee" }
+    },
+    "diagram-line": {
+      "light": "#777777",
+      "dark": "#999999",
+      "use": "graphic"
+    }
+  }
+}

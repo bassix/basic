@@ -1,0 +1,13 @@
+<a
+  class="link"
+  [attr.href]="href()"
+  [attr.target]="external() ? '_blank' : null"
+  [attr.rel]="external() ? 'noopener noreferrer' : null"
+  [attr.aria-current]="current() ? 'page' : null"
+  ><ng-content />
+  @if (external()) {
+    <bx-icon name="open_in_new" /><span class="visually-hidden">{{
+      'link.external' | transloco
+    }}</span>
+  }
+</a>

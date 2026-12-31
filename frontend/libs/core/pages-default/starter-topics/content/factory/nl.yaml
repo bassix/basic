@@ -1,0 +1,51 @@
+title: De AI-softwarefabriek
+description: 'Zo komt iets wat u vraagt op de website, stap voor stap gecontroleerd.'
+sections:
+  - heading: Van idee tot nieuwe versie
+    paragraphs:
+      - 'Neem een voorbeeld. Bezoekers bellen om te vragen of hun bericht via het contactformulier is aangekomen. U wilt dat er direct na het verzenden een duidelijk antwoord verschijnt. Met die ene zin kan de fabriek beginnen.'
+      - 'Daaruit ontstaat een taak met twee gevallen. In het ene komt het bericht aan, in het andere mislukt het verzenden. Een ontwerp laat beide antwoorden zien, ook op het kleine scherm van een telefoon. Daarna wordt er gebouwd, gecontroleerd en uitgebracht.'
+    picture:
+      alt: 'Links staat het contactformulier vóór de wijziging, zonder antwoord na het verzenden. Vijf stappen lopen omlaag van de taak via ontwerp, bouw en controle naar de nieuwe versie. Vindt de controle iets, dan gaat het terug naar de bouw. Rechts staat het formulier na de wijziging. Het meldt of het bericht is aangekomen of niet is verzonden.'
+      caption: 'Het voorbeeld uit de tekst. Na het verzenden meldt het formulier of het bericht is aangekomen.'
+      labels:
+        before: Voor
+        nothing: geen antwoord
+        after: Na
+        sent: Aangekomen
+        failed: Niet verzonden
+        task: [Taak, bezoekers zien of hun bericht aankwam]
+        draft: [Ontwerp, 'toont het antwoord, ook op de telefoon']
+        build: [Bouw, code en tests voor beide gevallen]
+        check: [Controle, 'review, tests, ronde in de browser']
+        publish: [Nieuwe versie, het antwoord hoort erbij]
+        fix: verbeteren
+  - heading: Wie doet wat
+    paragraphs:
+      - 'De opdrachtgever bent u. U beslist wat er wordt gebouwd en bekijkt het resultaat. De product owner plant het werk, verdeelt het en keurt het goed. Die rol en de ontwikkeling zijn in handen van AI-agents. Elke agent krijgt één afgebakende taak.'
+      - 'Niemand beoordeelt zijn eigen werk. De review gaat naar een andere agent, meestal met het AI-model van een andere aanbieder. Weer een ander loopt in de browser de route van uw bezoekers. Die stuurt bijvoorbeeld na een fout een tweede bericht en kijkt welk bericht aankomt.'
+      - 'Het resultaat probeert u zelf uit in de browser. Code hoeft u daarvoor niet te lezen. Bevalt iets u niet, zeg het dan in uw eigen woorden en de fabriek past het aan.'
+  - heading: Regels, hulpmiddelen en controles
+    paragraphs:
+      - 'Alle regels staan uitgeschreven in het project. Mensen en AI lezen dezelfde pagina’s. Ze zien daar welke onderdelen al bestaan en hoe een formulier omgaat met wat iemand invult. De regels zeggen ook wanneer een taak klaar is.'
+      - 'Bij elke wijziging starten de tests vanzelf. Ze controleren de code en zoeken naar wachtwoorden die per ongeluk zijn opgeslagen. Vóór elke nieuwe versie klikken ze ook door de belangrijkste pagina’s. Een wijziging gaat pas mee als de review akkoord is en alle tests slagen.'
+  - heading: 'Acht patronen, elk met een beveiliging'
+    paragraphs:
+      - 'Voor werken met AI-agents bestaan bekende patronen. De fabriek gebruikt er acht en vertrouwt op geen enkel patroon alleen. Elk heeft een beveiliging, namelijk een grens, een stopvoorwaarde of een onafhankelijke beoordelaar.'
+    items:
+      - 'Stap voor stap. Een taak doorloopt vaste stations en elk station eindigt met een meetbare controle.'
+      - 'De juiste plek. Regels leggen vast welk model bouwt en welk controleert. Een mislukte poging wordt niet ongewijzigd herhaald.'
+      - 'Naast elkaar. Meerdere agents bouwen tegelijk, zo mogelijk in verschillende onderdelen. Elk heeft een eigen werkkopie.'
+      - 'Denken, doen, nakijken. De agent meet zijn voortgang aan de tests. Een tijdslimiet stopt werk dat in kringetjes draait.'
+      - 'Eerst plannen, dan bouwen. Na elk deel wordt gevraagd of de rest van het plan nog klopt.'
+      - 'Leren van kritiek. Het oordeel komt altijd van buiten, want een model ziet zijn eigen fouten slecht.'
+      - 'Eén heeft de leiding. De product owner plant en keurt goed. De uitvoering ligt bij agents met een afgebakende opdracht.'
+      - 'De mens beslist. Een korte lijst noemt wat op die beslissing wacht. Verder houdt niets het werk op.'
+  - heading: Na de publicatie
+    paragraphs:
+      - 'Elke week verschijnt er een nieuwe versie. Daarin zit alles wat op dat moment klaar en gecontroleerd is. Een lijst beschrijft in woorden wat er is veranderd en waar u bij het bijwerken op let. U kunt die altijd nalezen.'
+      - 'Komt er later een fout aan het licht, dan wordt dat de volgende taak. Die volgt dezelfde weg als alle andere. Ook over een jaar staat in de taak nog wat er is besloten en waarom.'
+  - heading: De fabriek in uw project
+    paragraphs:
+      - 'Uw eigen project krijgt de regels en controles bij het aanmaken mee. Uw team kan ermee werken of blijven ontwikkelen zoals het gewend is. Een handleiding volgt één voorbeeld van begin tot eind en laat zien hoe de fabriek de eerste wijziging levert.'
+      - 'De website zelf werkt zonder AI. De fabriek komt in beeld als u iets wilt veranderen of toevoegen. De fabriek draait niet op de server van uw website.'

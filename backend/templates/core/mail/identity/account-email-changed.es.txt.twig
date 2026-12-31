@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Se ha cambiado su dirección de correo electrónico – {{ branding.siteName }}{% endblock %}
+{% block content %}La dirección de inicio de sesión de su cuenta en {{ branding.siteName }} se cambió el {{ fields.date }}. Esta dirección ya no permite iniciar sesión.
+
+{% if fields.customerOnly|default('') == '1' %}Si no ha sido usted, póngase en contacto de inmediato con {{ branding.siteName }}.{% else %}Si no ha sido usted, póngase en contacto de inmediato con un administrador de {{ branding.siteName }}.{% endif %}
+{% endblock %}

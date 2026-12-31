@@ -1,0 +1,53 @@
+<bx-styleguide-section
+  anchor="overlays-toast"
+  titleKey="styleguide.overlays.toast.title"
+  whenKey="styleguide.overlays.toast.when"
+  [code]="toastCode"
+>
+  <div class="part">
+    <h3>{{ 'styleguide.overlays.toast.try' | transloco }}</h3>
+    <div class="row" data-testid="toast-buttons">
+      @for (kind of kinds; track kind) {
+        <bx-button variant="secondary" (click)="show(kind)">{{
+          'styleguide.overlays.toast.show.' + kind | transloco
+        }}</bx-button>
+      }
+      <bx-button variant="secondary" (click)="showAction()">{{
+        'styleguide.overlays.toast.withAction' | transloco
+      }}</bx-button>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.overlays.toast.kinds' | transloco }}</h3>
+    <div class="stack" data-testid="toast-kinds">
+      @for (kind of kinds; track kind) {
+        @if (!dismissed().includes(kind)) {
+          <bx-toast
+            [toast]="{
+              id: $index,
+              kind: kind,
+              message: 'styleguide.overlays.toast.messages.' + kind | transloco,
+              duration: 0,
+            }"
+            (dismissed)="dismiss(kind)"
+          />
+        }
+      }
+    </div>
+  </div>
+  <bx-styleguide-notes [keys]="toastNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="feedback-snackbar"
+  titleKey="styleguide.overlays.snackbar.title"
+  whenKey="styleguide.overlays.snackbar.when"
+  [code]="snackbarCode"
+>
+  <div class="row">
+    <bx-button data-testid="show-snackbar" variant="secondary" (click)="saved()">{{
+      'styleguide.overlays.snackbar.show' | transloco
+    }}</bx-button>
+  </div>
+</bx-styleguide-section>

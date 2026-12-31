@@ -1,0 +1,85 @@
+[
+  {
+    "ids": ["G1"],
+    "status": "implemented",
+    "contract": "Root redirects to English; production SSR content and masked contacts hydrate cleanly.",
+    "file": "home.spec.ts",
+    "title": "G1 English home redirects, renders masked SSR content and hydrates cleanly",
+    "budgetMs": 8000,
+    "measured": false
+  },
+  {
+    "ids": ["G2"],
+    "status": "implemented",
+    "contract": "English legal notice and privacy SSR documents remain readable after hydration.",
+    "file": "public-contact.spec.ts",
+    "title": "G2 English footer opens masked legal SSR documents with readable hydrated contacts",
+    "budgetMs": 10000,
+    "measured": false
+  },
+  {
+    "ids": ["G3"],
+    "status": "implemented",
+    "contract": "Successful administrator login opens the dashboard and logout ends the session.",
+    "file": "admin.spec.ts",
+    "title": "G3 Public sign-in opens the dashboard and logout restores anonymous access",
+    "budgetMs": 12000,
+    "measured": false
+  },
+  {
+    "ids": ["G4"],
+    "status": "implemented",
+    "contract": "Contact role cannot open settings, load its component/data or bypass API 403.",
+    "file": "admin.spec.ts",
+    "title": "G4 Contact role cannot mount or request security settings and its API refuses data",
+    "budgetMs": 10000,
+    "measured": false
+  },
+  {
+    "ids": ["G5"],
+    "status": "implemented",
+    "module": "contact",
+    "contract": "Real contact form persists a request, opens thanks and delivers one operator SMTP message.",
+    "file": "public-contact.spec.ts",
+    "title": "G5 Real contact form persists one request, focuses thanks and delivers one operator mail",
+    "budgetMs": 30000,
+    "measured": false
+  },
+  {
+    "ids": ["G6"],
+    "status": "implemented",
+    "contract": "Create, save and publish nested page content and read it on the public website.",
+    "file": "pages.spec.ts",
+    "title": "G6 Structure saves a Group and child content, publishes and opens its nested SSR address",
+    "budgetMs": 20000,
+    "measured": false
+  },
+  {
+    "ids": ["G7", "G8"],
+    "status": "implemented",
+    "contract": "One real browser upload reaches ready state, is selected in the editor and released by publication, and decodes as public media.",
+    "file": "media-publication.spec.ts",
+    "title": "G7/G8 One browser upload becomes ready, is selected and published, and decodes as public media",
+    "budgetMs": 45000,
+    "measured": false
+  },
+  {
+    "ids": ["G9"],
+    "status": "implemented",
+    "module": "newsletter",
+    "contract": "Newsletter signup delivers one confirmation link; GET alone does not confirm, explicit POST records consent.",
+    "file": "newsletter.spec.ts",
+    "title": "G9 Delivered newsletter link stays pending on GET and confirms consent only through its button",
+    "budgetMs": 15000,
+    "measured": false
+  },
+  {
+    "ids": ["G10"],
+    "status": "implemented",
+    "contract": "Administrator terms toggle controls the public link/document and disabled 404.",
+    "file": "admin.spec.ts",
+    "title": "G10 Admin terms switch controls the English public document and disabled noindex 404",
+    "budgetMs": 10000,
+    "measured": false
+  }
+]

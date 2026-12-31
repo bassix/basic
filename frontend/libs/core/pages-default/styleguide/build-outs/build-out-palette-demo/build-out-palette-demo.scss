@@ -1,0 +1,29 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  .category {
+    @apply rounded-md p-2 text-title;
+  }
+
+  ul {
+    @apply grid grid-cols-1 gap-4 md:grid-cols-2;
+  }
+
+  li {
+    @apply flex min-w-0 flex-col gap-2;
+  }
+
+  .swatch {
+    @apply block h-12 rounded-md bg-current;
+  }
+
+  dl {
+    @apply grid grid-cols-2 gap-2 text-body-2;
+  }
+
+  dd {
+    @apply break-all;
+  }
+}

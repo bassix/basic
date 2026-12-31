@@ -1,0 +1,45 @@
+{
+ "backend": "mflux",
+ "format": "jpeg",
+ "height": 896,
+ "max_bytes": 2000000,
+ "model": "Tongyi-MAI/Z-Image-Turbo",
+ "name": "version-3-5",
+ "prompt": "three identical large plain rocker switches mounted in one straight horizontal row on a brushed aluminium control panel, the first switch is orange, the other two are light grey, evenly spaced, simple geometry, front view slightly from the side, no labels, no text, no people, photorealistic industrial still life photograph, crisp focus, clean uncluttered composition, soft daylight from the side, neutral light grey tones with a small orange accent, shot on a full-frame camera, 50mm lens, high detail. Avoid: people, hands, faces, logos, brand names, watermarks, readable text, letters, numbers, signage, clocks, cartoon, illustration, 3d render, oversaturated, clutter",
+ "quality": 88,
+ "quantize": 8,
+ "seed": 2362876102,
+ "steps": 9,
+ "tool": "mflux",
+ "tool_version": "unknown",
+ "width": 1600,
+ "metadata": {
+  "title": {
+   "de": "Drei Kippschalter",
+   "en": "Three toggle switches",
+   "pl": "Trzy przełączniki",
+   "fr": "Trois interrupteurs",
+   "es": "Tres interruptores",
+   "nl": "Drie tuimelschakelaars",
+   "it": "Tre interruttori"
+  },
+  "alt": {
+   "de": "Drei gleiche Kippschalter nebeneinander auf einer Aluminiumplatte, der erste ist orange.",
+   "en": "Three identical toggle switches sit side by side on an aluminium plate. The first is orange.",
+   "pl": "Trzy identyczne przełączniki dźwigniowe obok siebie na aluminiowej płytce. Pierwszy jest pomarańczowy.",
+   "fr": "Trois interrupteurs à levier identiques sont alignés sur une plaque en aluminium. Le premier est orange.",
+   "es": "Tres interruptores de palanca idénticos en fila sobre una placa de aluminio. El primero es naranja.",
+   "nl": "Drie gelijke tuimelschakelaars naast elkaar op een aluminium plaat. De eerste is oranje.",
+   "it": "Tre interruttori a leva identici affiancati su una piastra di alluminio. Il primo è arancione."
+  },
+  "caption": {
+   "de": "Der erste Schalter ist orange.",
+   "en": "The orange switch comes first.",
+   "pl": "Pierwsza dźwignia wyróżnia się pomarańczowym kolorem.",
+   "fr": "Le premier levier se distingue par sa couleur orange.",
+   "es": "La primera palanca destaca por su color naranja.",
+   "nl": "De oranje schakelaar staat vooraan.",
+   "it": "La prima leva si distingue per il colore arancione."
+  }
+ }
+}

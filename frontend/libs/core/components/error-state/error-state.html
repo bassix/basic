@@ -1,0 +1,22 @@
+<div class="error" role="alert">
+  <bx-icon name="error" />
+  <div class="content">
+    <div class="heading" role="heading" [attr.aria-level]="level()">{{ problem().title }}</div>
+    @if (problem().detail; as detail) {
+      <p class="detail">{{ detail }}</p>
+    }
+    @if (facts().length > 0) {
+      <dl class="facts">
+        @for (fact of facts(); track fact.key) {
+          <div class="fact">
+            <dt>{{ 'errorState.' + fact.key | transloco }}</dt>
+            <dd>
+              <code>{{ fact.value }}</code>
+            </dd>
+          </div>
+        }
+      </dl>
+    }
+    <div class="actions"><ng-content select="[actions]" /></div>
+  </div>
+</div>

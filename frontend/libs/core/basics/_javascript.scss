@@ -1,0 +1,14 @@
+// Scripting is known before first paint: no hydration marker or inline script is needed.
+html .bx-no-js {
+  display: none;
+}
+
+@media (scripting: none) {
+  html .bx-needs-js {
+    display: none;
+  }
+
+  html .bx-no-js {
+    display: block;
+  }
+}

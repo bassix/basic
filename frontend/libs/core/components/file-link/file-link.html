@@ -1,0 +1,7 @@
+@if (file(); as document) {
+  <a class="link" [attr.href]="document.url" download>
+    <bx-icon name="download" /><span class="text"
+      ><ng-content>{{ document.title }}</ng-content></span
+    ><span class="meta">{{ document.meta }}</span>
+  </a>
+}

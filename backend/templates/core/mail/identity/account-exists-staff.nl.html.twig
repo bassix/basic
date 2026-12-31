@@ -1,0 +1,5 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Iemand heeft met dit adres geprobeerd een account bij ' ~ branding.siteName ~ ' aan te maken. Uw account heeft geen toegang tot ‘Mijn account’.'} %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Een beheerder van ' ~ branding.siteName ~ ' kan deze toegang toevoegen. Was u dit niet, dan hoeft u niets te doen.'} %}
+{% endblock %}

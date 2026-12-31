@@ -1,0 +1,24 @@
+@reference "#basic.css";
+
+:host {
+  @apply contents;
+
+  p,
+  dl,
+  ul {
+    @apply mb-4 text-body-2;
+  }
+
+  .fact {
+    @apply flex flex-wrap gap-x-2;
+  }
+
+  dt {
+    @apply text-on-surface-variant;
+  }
+
+  dd,
+  li {
+    @apply wrap-anywhere;
+  }
+}

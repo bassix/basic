@@ -1,0 +1,45 @@
+# GET /api/session: who is signed in, for the website header (R-32-15). Name only, never an address. Always 200, never cached, no cookie for a visitor.
+
+### [smoke] Session
+GET {{base}}/api/session
+Accept: application/json
+
+> {%
+    client.test("[smoke] the session endpoint always returns 200", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the session endpoint always returns 200");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the session endpoint always returns 200");
+            throw error;
+        }
+    });
+    client.test("[smoke] the session response is never cached", () => {
+        try {
+            client.assert(response.headers.valueOf("Cache-Control").includes("no-store"), String(response.headers.valueOf("Cache-Control")));
+            client.log("HTTP-CHECK PASS [smoke] the session response is never cached");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the session response is never cached");
+            throw error;
+        }
+    });
+    client.test("[smoke] states whether someone is signed in", () => {
+        try {
+            client.assert(typeof response.body.authenticated === "boolean", String(JSON.stringify(response.body)));
+            client.log("HTTP-CHECK PASS [smoke] states whether someone is signed in");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] states whether someone is signed in");
+            throw error;
+        }
+    });
+    client.log("authenticated: " + response.body.authenticated);
+    client.test("[smoke] the session never exposes an address", () => {
+        try {
+            client.assert(!Object.prototype.hasOwnProperty.call(response.body, "email"), "No address in the public session");
+            client.log("HTTP-CHECK PASS [smoke] the session never exposes an address");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the session never exposes an address");
+            throw error;
+        }
+    });
+%}

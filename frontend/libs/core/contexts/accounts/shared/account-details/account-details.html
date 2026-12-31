@@ -1,0 +1,207 @@
+@if (staff) {
+  <bx-section-nav [sections]="sections()" [label]="'account.area.sections' | transloco" />
+}
+<div class="column">
+  <section id="profile" tabindex="-1">
+    <h2 [class.hidden-title]="!staff">
+      {{ (staff ? 'account.area.nav.profile' : 'account.register.name') | transloco }}
+    </h2>
+    <form
+      method="post"
+      action="#"
+      novalidate
+      [attr.aria-busy]="busy() && nameDirty()"
+      (submit)="step() === null && save($event)"
+    >
+      <bx-form-field
+        [label]="'account.register.name' | transloco"
+        [hint]="'account.area.details.nameHint' | transloco"
+        [error]="error()"
+      >
+        <bx-input
+          name="name"
+          [readonly]="!can('me.update') || locked() || step() !== null"
+          (focusin)="open(null)"
+          autocomplete="name"
+          [value]="fields.displayName().value()"
+          (valueChange)="fields.displayName().value.set($event)"
+          (touch)="fields.displayName().markAsTouched()"
+        />
+      </bx-form-field>
+
+      @if (nameDirty() && !staff) {
+        <div class="actions">
+          <bx-button type="submit" [loading]="busy()" [disabled]="failure() === 'conflict'">{{
+            'account.area.saveName' | transloco
+          }}</bx-button>
+          <bx-button variant="tertiary" [disabled]="busy()" (click)="cancel()">{{
+            'account.area.details.discard' | transloco
+          }}</bx-button>
+        </div>
+      }
+    </form>
+    <section class="subject">
+      <h2 id="email">{{ 'account.area.email.title' | transloco }}</h2>
+      <div class="row">
+        <span>{{ original()?.email }}</span>
+        @if (can('me.email') && step() !== 'email') {
+          <bx-button
+            class="change-email"
+            variant="secondary"
+            [label]="'account.area.changeEmail' | transloco"
+            [disabled]="locked()"
+            (click)="open('email')"
+            >{{ 'account.area.change' | transloco }}</bx-button
+          >
+        }
+      </div>
+      <p class="note">{{ 'account.area.addressHint' | transloco }}</p>
+      @if (pending()) {
+        <div class="pending" tabindex="-1" role="status">
+          <bx-badge tone="warning">{{ 'account.area.awaiting' | transloco }}</bx-badge>
+          <h3>{{ 'account.area.email.pendingTitle' | transloco }}</h3>
+          <p>{{ 'account.area.email.pending' | transloco }}</p>
+        </div>
+      } @else if (invalidated()) {
+        <p role="status">{{ 'account.area.invalidated' | transloco }}</p>
+      }
+      @if (step() === 'email') {
+        @if (pending()) {
+          <p>{{ 'account.area.replacement' | transloco }}</p>
+        }
+        <bx-email-change-form
+          [entry]="staff ? 'admin' : 'account'"
+          [generation]="generation"
+          (expired)="expired()"
+          (completed)="requested()"
+          (cancelled)="cancel()"
+        />
+      }
+    </section>
+  </section>
+  <section>
+    <h2 id="language" tabindex="-1">{{ 'account.area.details.language' | transloco }}</h2>
+    @if (step() === 'language') {
+      <form method="post" action="#" novalidate [attr.aria-busy]="busy()" (submit)="save($event)">
+        <fieldset [bxBusyFields]="busy()">
+          <bx-form-field
+            [label]="'account.area.details.language' | transloco"
+            [hint]="'account.area.details.languageHint' | transloco"
+          >
+            <bx-select [options]="languages()" [formField]="fields.locale" />
+          </bx-form-field>
+        </fieldset>
+        <div class="actions">
+          @if (!staff) {
+            <bx-button
+              type="submit"
+              [disabled]="!languageDirty() || failure() === 'conflict'"
+              [loading]="busy()"
+              >{{ 'account.area.saveLanguage' | transloco }}</bx-button
+            >
+          }
+          @if (!staff || !languageDirty()) {
+            <bx-button variant="tertiary" [disabled]="busy()" (click)="cancel()">{{
+              'account.area.cancel' | transloco
+            }}</bx-button>
+          }
+        </div>
+      </form>
+    } @else {
+      <div class="row">
+        <span
+          >{{ following() ? ('admin.profile.languageWebsite' | transloco) : language() }}
+          @if (following()) {
+            <p class="note">{{ 'account.area.effective' | transloco: { language: language() } }}</p>
+          }
+        </span>
+        @if (can('me.update') && languages().length > 1) {
+          <bx-button
+            variant="secondary"
+            class="change-language"
+            [label]="'account.area.changeLanguage' | transloco"
+            [disabled]="locked() || dirty()"
+            [describedBy]="dirty() ? 'clean-draft' : undefined"
+            (click)="open('language')"
+            >{{ 'account.area.change' | transloco }}</bx-button
+          >
+        }
+      </div>
+      @if (dirty()) {
+        <p id="clean-draft" class="note">{{ 'account.area.clean' | transloco }}</p>
+      }
+    }
+  </section>
+  <section>
+    <h2 id="password" tabindex="-1">{{ 'account.area.password.title' | transloco }}</h2>
+    <div class="row">
+      <span>{{ 'account.area.password.intro' | transloco }}</span>
+      @if (can('me.password') && step() !== 'password') {
+        <bx-button
+          class="change-password"
+          variant="secondary"
+          [disabled]="locked()"
+          (click)="open('password')"
+          >{{ 'account.area.password.submit' | transloco }}</bx-button
+        >
+      }
+    </div>
+    @if (step() === 'password') {
+      <bx-account-password
+        [generation]="generation"
+        (completed)="changedPassword()"
+        (expired)="expired()"
+        (cancelled)="cancel()"
+      />
+    }
+  </section>
+  @if (staff) {
+    <section id="security" tabindex="-1">
+      <bx-signed-in-devices
+        [confirmLocally]="false"
+        [revision]="revision()"
+        [generation]="generation"
+        [beforeEndCurrent]="beforeEnd"
+        (currentEnded)="expired(true)"
+        (expired)="expired()"
+      />
+    </section>
+    <ng-content />
+  }
+  <div class="outcome">
+    @if (failure() === 'conflict') {
+      <bx-alert tone="error" [heading]="'account.area.details.conflict' | transloco" />
+      <bx-button variant="secondary" (click)="reload()">{{
+        'account.area.details.reload' | transloco
+      }}</bx-button>
+    } @else if (failure() === 'failed') {
+      <bx-alert tone="error" [heading]="'account.area.details.failed' | transloco" />
+    }
+  </div>
+
+  @if (staff && (nameDirty() || languageDirty())) {
+    <bx-profile-save-bar
+      [lastSaved]="lastSaved()"
+      [label]="(nameDirty() ? 'account.area.saveName' : 'account.area.saveLanguage') | transloco"
+      [busy]="busy()"
+      [blocked]="failure() === 'conflict'"
+      (discard)="cancel()"
+      (save)="save($event)"
+    />
+  }
+</div>
+<bx-dialog
+  [heading]="'account.area.details.leaveTitle' | transloco"
+  [open]="leaving()"
+  (openChange)="$event || answer(false)"
+>
+  <p>{{ 'account.area.details.leave' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="answer(false)">{{
+      'account.area.details.stay' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="answer(true)">{{
+      'account.area.details.discard' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>

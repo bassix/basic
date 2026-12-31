@@ -1,0 +1,168 @@
+@switch (page.state()) {
+  @case ('loading') {
+    <div class="loading" [attr.aria-label]="'admin.settings.loading' | transloco" role="status">
+      <bx-skeleton />
+    </div>
+  }
+  @case ('failed') {
+    <bx-alert tone="error" [heading]="'admin.settings.loadFailed' | transloco">
+      <bx-button variant="secondary" icon="refresh" (click)="page.load()">{{
+        'admin.settings.retry' | transloco
+      }}</bx-button>
+    </bx-alert>
+  }
+  @default {
+    @if (modules.active(module)) {
+      <bx-module-settings-header [module]="module" />
+    }
+    <div class="settings-body">
+      <bx-section-nav [sections]="sections()" [label]="'admin.nav.settings' | transloco" />
+      <div class="cards">
+        @if (content) {
+          <form class="form" novalidate (submit)="page.submit(form, $event)">
+            @if (!page.canWrite) {
+              <bx-alert tone="info" [heading]="'admin.settings.readOnly' | transloco" />
+            }
+            <section
+              class="section"
+              aria-labelledby="settings-contact"
+              data-section="settings-contact"
+            >
+              <h2 tabindex="-1" class="heading" id="settings-contact">
+                {{ 'admin.moduleSettings.notifications' | transloco }}
+              </h2>
+              @if (modules.active('contact')) {
+                <bx-checkbox [formField]="form.contact.confirmation">{{
+                  'admin.settings.content.confirmation' | transloco
+                }}</bx-checkbox>
+                <p class="note">{{ 'admin.settings.content.confirmationHint' | transloco }}</p>
+                <bx-checkbox [formField]="form.contact.notifyOperator">{{
+                  'admin.settings.content.notifyOperator' | transloco
+                }}</bx-checkbox>
+                @if (page.canWrite) {
+                  <bx-section-footer
+                    [saving]="page.saving() && page.active() === 'settings-contact'"
+                    [error]="page.message('settings-contact')"
+                    [changes]="page.count('settings-contact')"
+                    [busy]="page.saving()"
+                    (discard)="page.discard('settings-contact')"
+                    (save)="page.submit(form, $event, 'settings-contact')"
+                  />
+                }
+              } @else {
+                <p>
+                  {{ 'admin.settings.off' | transloco }}
+                  @if (session.can('modules.read')) {
+                    <a routerLink="/modules">{{ 'admin.nav.modules' | transloco }}</a>
+                  }
+                </p>
+              }
+            </section>
+
+            @if (modules.active('contact')) {
+              <section class="section" data-section="settings-retention">
+                <h2 class="heading" tabindex="-1" id="settings-retention">
+                  {{ 'admin.settings.content.retentionDays' | transloco }}
+                </h2>
+                <div class="fields">
+                  <bx-form-field
+                    [label]="'admin.settings.content.retentionDays' | transloco"
+                    [hint]="'admin.settings.content.retentionDaysHint' | transloco"
+                    [required]="true"
+                    [error]="page.error(form.legal.retentionDays())"
+                  >
+                    <bx-input [formField]="form.legal.retentionDays" type="number" [step]="1" />
+                  </bx-form-field>
+                </div>
+                @if (page.canWrite) {
+                  <bx-section-footer
+                    [saving]="page.saving() && page.active() === 'settings-retention'"
+                    [error]="page.message('settings-retention')"
+                    [changes]="page.count('settings-retention')"
+                    [busy]="page.saving()"
+                    (discard)="page.discard('settings-retention')"
+                    (save)="page.submit(form, $event, 'settings-retention')"
+                  />
+                }
+              </section>
+              <section class="section" aria-labelledby="mail-policy-preview">
+                <h2 id="mail-policy-preview" tabindex="-1">
+                  {{ 'mail.policyPreview' | transloco }}
+                </h2>
+                <p class="note">{{ 'mail.previewSavedPolicy' | transloco }}</p>
+                <p class="note">
+                  <a class="link" routerLink="/settings/operator">{{
+                    'mail.operatorFooter' | transloco
+                  }}</a>
+                </p>
+                <div class="fields">
+                  <label class="native-field"
+                    ><span>{{ 'mail.template' | transloco }}</span>
+                    <select [value]="previewTemplate()" (change)="choosePreviewTemplate($event)">
+                      <option value="contact-confirmation">
+                        {{ 'mail.templateConfirmation' | transloco }}
+                      </option>
+                      <option value="contact-reply">
+                        {{ 'mail.templateReply' | transloco }}
+                      </option>
+                    </select>
+                  </label>
+                  <label class="native-field"
+                    ><span>{{ 'mail.previewLocale' | transloco }}</span>
+                    <select [value]="previewLocale()" (change)="choosePreviewLocale($event)">
+                      @for (locale of locales; track locale) {
+                        <option [value]="locale">{{ languageNames[locale] }}</option>
+                      }
+                    </select>
+                  </label>
+                </div>
+                <bx-button
+                  variant="secondary"
+                  [loading]="templatePreviewBusy()"
+                  (click)="showTemplatePreview()"
+                  >{{ 'mail.preview' | transloco }}</bx-button
+                >
+                @if (templatePreviewError()) {
+                  <p role="alert">{{ 'mail.previewFailed' | transloco }}</p>
+                }
+                @if (templatePreview(); as preview) {
+                  <h3>{{ preview.subject }}</h3>
+                  <bx-mail-preview
+                    [html]="preview.html"
+                    [text]="preview.text"
+                    [htmlHeading]="'mail.html' | transloco"
+                    [textHeading]="'mail.text' | transloco"
+                  />
+                }
+              </section>
+              <p class="note">
+                {{ 'admin.moduleSettings.protection' | transloco }}
+                <a routerLink="/settings/form-protection"
+                  >{{ 'admin.nav.settings' | transloco }} ›
+                  {{ 'admin.settings.area.protection' | transloco }}</a
+                >
+              </p>
+            }
+            <bx-admin-save-recovery [failure]="page.saveFailure" />
+          </form>
+        }
+      </div>
+    </div>
+  }
+}
+
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="page.leaving()"
+  (openChange)="$event || page.answer(false)"
+>
+  <p>{{ 'admin.settings.leave.text' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="page.answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="page.answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>

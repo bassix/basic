@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Media\Domain\MediaAsset" table="media_asset">
+        <indexes>
+            <index name="idx_media_hash" columns="hash"/>
+            <index name="idx_media_uploaded_at" columns="uploaded_at"/>
+            <index name="idx_media_name_sort" columns="name_sort"/>
+            <index name="idx_media_original_bytes" columns="original_bytes"/>
+        </indexes>
+        <unique-constraints>
+            <unique-constraint name="uniq_media_upload_operation" columns="upload_operation"/>
+            <unique-constraint name="uniq_media_asset_key" columns="asset_key"/>
+        </unique-constraints>
+        <id name="id" type="string" length="36"/>
+        <field name="origin" type="string" length="32" nullable="true"/>
+        <field name="kind" type="string" length="16"/>
+        <field name="key" column="asset_key" type="string" length="100" nullable="true"/>
+        <field name="alt" type="json"/>
+        <field name="title" type="json"/>
+        <field name="caption" type="json"/>
+        <field name="filename" type="string" length="255" nullable="true"/>
+        <field name="originalBytes" column="original_bytes" type="integer" nullable="true"/>
+        <field name="mime" type="string" length="100" nullable="true"/>
+        <field name="uploadedAt" column="uploaded_at" type="datetime_immutable" nullable="true"/>
+        <field name="searchText" column="search_text" type="text"/>
+        <field name="nameSort" column="name_sort" type="string" length="500"/>
+        <field name="status" type="string" length="16"/>
+        <field name="formerFolderName" type="string" length="100" nullable="true"/>
+        <field name="trashed" type="boolean"><options><option name="default">0</option></options></field>
+        <field name="errorCode" column="error_code" type="string" length="64" nullable="true"/>
+        <field name="width" type="integer"/>
+        <field name="height" type="integer"/>
+        <field name="variants" type="json"/>
+        <field name="version" type="integer"/>
+        <field name="releasedProfile" column="released_profile" type="string" length="67" nullable="true"/>
+        <field name="releasedVariants" column="released_variants" type="json" nullable="true"/>
+        <field name="releaseRevision" column="release_revision" type="integer"><options><option name="default">0</option></options></field>
+        <field name="releaseEvidence" column="release_evidence" type="json" nullable="true"/>
+        <field name="publicName" column="public_name" type="string" length="80" nullable="true"/>
+        <field name="regeneration" type="json" nullable="true"/>
+        <field name="uploadOperation" column="upload_operation" type="string" length="64" nullable="true"/>
+        <field name="hash" type="string" length="64"/>
+        <many-to-one field="folder" target-entity="App\Core\Media\Domain\MediaFolder">
+            <join-column name="folder_id" referenced-column-name="id" nullable="true"/>
+        </many-to-one>
+    </entity>
+</doctrine-mapping>

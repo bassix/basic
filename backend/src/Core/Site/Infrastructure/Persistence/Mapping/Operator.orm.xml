@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Site\Domain\Operator" table="operators">
+        <id name="id" type="smallint" column="id"/>
+        <field name="legalName" type="string" column="legal_name" length="255"/>
+        <field name="tradeName" type="string" column="trade_name" length="255" nullable="true"/>
+        <field name="legalForm" type="string" column="legal_form" length="32"/>
+        <field name="offering" type="string" column="offering" length="16"/>
+        <field name="owner" type="json" column="owner"/>
+        <field name="representatives" type="json" column="representatives"/>
+        <field name="contactPerson" type="json" column="contact_person"/>
+        <field name="responsiblePerson" type="json" column="responsible_person" nullable="true"/>
+        <field name="street" type="string" column="street" length="255"/>
+        <field name="houseNumber" type="string" column="house_number" length="32"/>
+        <field name="addressSuffix" type="string" column="address_suffix" length="255" nullable="true"/>
+        <field name="postalCode" type="string" column="postal_code" length="32"/>
+        <field name="city" type="string" column="city" length="255"/>
+        <field name="region" type="string" column="region" length="255" nullable="true"/>
+        <field name="countryCode" type="string" column="country_code" length="2"/>
+        <field name="publicEmail" type="string" column="public_email" length="255"/>
+        <field name="publicPhone" type="string" column="public_phone" length="64"/>
+        <field name="mobile" type="string" column="mobile" length="64" nullable="true"/>
+        <field name="whatsapp" type="string" column="whatsapp" length="64" nullable="true"/>
+        <field name="fax" type="string" column="fax" length="64" nullable="true"/>
+        <field name="website" type="string" column="website" length="255" nullable="true"/>
+        <field name="contactRecipients" type="json" column="contact_recipients"/>
+        <field name="systemRecipients" type="json" column="system_recipients"/>
+        <field name="moderationRecipients" type="json" column="moderation_recipients"/>
+        <field name="fromAddress" type="string" column="from_address" length="255"/>
+        <field name="bounceAddress" type="string" column="bounce_address" length="255"/>
+        <field name="publicReplyAddress" type="string" column="public_reply_address" length="255"/>
+        <field name="registerCourt" type="string" column="register_court" length="255" nullable="true"/>
+        <field name="registerNumber" type="string" column="register_number" length="64" nullable="true"/>
+        <field name="vatId" type="string" column="vat_id" length="32" nullable="true"/>
+        <field name="economicId" type="string" column="economic_id" length="32" nullable="true"/>
+        <field name="supervisoryAuthority" type="string" column="supervisory_authority" length="255" nullable="true"/>
+        <field name="professionalInfo" type="text" column="professional_info" nullable="true"/>
+        <field name="dpoName" type="string" column="dpo_name" length="255" nullable="true"/>
+        <field name="dpoEmail" type="string" column="dpo_email" length="255" nullable="true"/>
+        <field name="responsibleAddress" type="text" column="responsible_address" nullable="true"/>
+        <field name="hostingProvider" type="string" column="hosting_provider" length="255"/>
+        <field name="hostingCountry" type="string" column="hosting_country" length="2"/>
+        <field name="developerCompany" type="string" column="developer_company" length="255" nullable="true"/>
+        <field name="developerStreet" type="string" column="developer_street" length="255" nullable="true"/>
+        <field name="developerPostalCode" type="string" column="developer_postal_code" length="32" nullable="true"/>
+        <field name="developerCity" type="string" column="developer_city" length="255" nullable="true"/>
+        <field name="developerCountryCode" type="string" column="developer_country_code" length="2" nullable="true"/>
+        <field name="developerPhone" type="string" column="developer_phone" length="64" nullable="true"/>
+        <field name="developerEmail" type="string" column="developer_email" length="254" nullable="true"/>
+        <field name="developerUrl" type="string" column="developer_url" length="255" nullable="true"/>
+    </entity>
+</doctrine-mapping>

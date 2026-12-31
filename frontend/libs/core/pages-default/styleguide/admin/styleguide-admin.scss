@@ -1,0 +1,120 @@
+@reference "#basic.css";
+
+// host, .part, .text and .theme come from the shells part (styleguide-shells.scss)
+:host {
+  .module-header {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  .brand {
+    @apply text-label text-on-surface;
+  }
+
+  // the content area of the layout example: as wide as the mode allows, so the switch shows the width
+  .ruler {
+    @apply rounded-md border border-dashed border-outline bg-surface-container p-4 text-dense text-on-surface-variant;
+  }
+
+  // every variant twice, light and dark, in the dense admin scale: side by side from md, one below the other before
+  .stages {
+    @apply m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2;
+
+    &.stacked {
+      @apply md:grid-cols-1;
+    }
+  }
+
+  // the real navigation of the layout: the full sidebar and the rail side by side, each on the chrome surface
+  .nav-pair {
+    @apply flex min-w-0 flex-wrap items-start gap-4;
+  }
+
+  // a frame keeps the width of its navigation and scrolls sideways inside itself where the page is narrower, at large
+  // text and on a phone: it is a focusable region (always a tab stop: whether it scrolls depends on the text size, which changes without a reload), so the page does not scroll sideways and nothing is squeezed
+  .nav-full,
+  .nav-rail {
+    @apply box-content flex max-w-full min-w-0 flex-col overflow-x-auto rounded-md border border-admin-line bg-admin-chrome focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+
+    bx-admin-nav {
+      @apply shrink-0;
+    }
+  }
+
+  .nav-full {
+    @apply w-admin-sidebar;
+
+    bx-admin-nav {
+      @apply w-admin-sidebar;
+    }
+  }
+
+  .nav-rail {
+    @apply w-admin-rail;
+
+    bx-admin-nav {
+      @apply w-admin-rail;
+    }
+  }
+
+  // below md the table is wider than its card and scrolls sideways inside it; the cue says so
+  .cue {
+    @apply text-dense text-on-surface-variant md:hidden;
+  }
+
+  .stage {
+    @apply flex min-w-0 flex-col gap-4 rounded-md border border-outline-variant p-4 text-dense;
+  }
+
+  .scheme {
+    @apply text-dense-eyebrow uppercase text-on-surface-variant;
+  }
+
+  .states {
+    @apply m-0 flex list-none flex-wrap gap-2 p-0;
+  }
+
+  .profiles {
+    @apply m-0 flex flex-col gap-3 rounded-lg border border-outline-variant p-4;
+
+    legend {
+      @apply px-1 text-label text-on-surface;
+    }
+
+    .marker {
+      @apply text-error;
+    }
+  }
+
+  .sign-out {
+    @apply min-h-admin-control rounded-sm px-3 text-left text-dense-label hover:bg-admin-hover;
+  }
+
+  .blocked,
+  .forbidden {
+    @apply rounded-md bg-admin-canvas p-admin-gutter text-dense;
+  }
+
+  .blocked {
+    @apply flex flex-col items-start gap-2;
+  }
+
+  .reason {
+    @apply flex items-start gap-1 text-dense-label text-on-surface-variant;
+
+    bx-icon {
+      @apply size-5 shrink-0;
+    }
+  }
+
+  .forbidden {
+    @apply flex flex-col items-start gap-3;
+
+    h3 {
+      @apply text-dense-title text-on-surface;
+    }
+
+    p {
+      @apply text-on-surface-variant;
+    }
+  }
+}

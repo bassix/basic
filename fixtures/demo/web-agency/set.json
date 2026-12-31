@@ -1,0 +1,895 @@
+{
+ "name": "web-agency",
+ "receipt": "demo-web-agency-v1",
+ "contents": [
+  {
+   "id": "start",
+   "kind": "page",
+   "status": "published",
+   "daysAgo": 120,
+   "image": "start",
+   "folder": "Agentur"
+  },
+  {
+   "id": "leistungen",
+   "kind": "page",
+   "status": "published",
+   "daysAgo": 120,
+   "image": "leistungen",
+   "folder": "Leistungen"
+  },
+  {
+   "id": "webdesign",
+   "kind": "page",
+   "status": "published",
+   "daysAgo": 120,
+   "image": "webdesign",
+   "folder": "Leistungen"
+  },
+  {
+   "id": "hosting",
+   "kind": "page",
+   "status": "published",
+   "daysAgo": 120,
+   "image": "hosting",
+   "folder": "Leistungen/Hosting"
+  },
+  {
+   "id": "seo",
+   "kind": "page",
+   "status": "published",
+   "daysAgo": 120,
+   "image": "seo",
+   "folder": "Leistungen"
+  },
+  {
+   "id": "team",
+   "kind": "page",
+   "status": "published",
+   "daysAgo": 120,
+   "image": "team",
+   "folder": "Team"
+  },
+  {
+   "id": "geschichte",
+   "kind": "page",
+   "status": "published",
+   "daysAgo": 120,
+   "image": "geschichte",
+   "folder": "Agentur"
+  },
+  {
+   "id": "karriere",
+   "kind": "page",
+   "status": "published",
+   "daysAgo": 120,
+   "image": "karriere",
+   "folder": "Team"
+  },
+  {
+   "id": "einblicke",
+   "kind": "page",
+   "status": "published",
+   "daysAgo": 120,
+   "image": "einblicke",
+   "folder": "Über uns/Einblicke"
+  },
+  {
+   "id": "bausteine",
+   "kind": "page",
+   "status": "published",
+   "daysAgo": 120
+  },
+  {
+   "id": "sommeraktion",
+   "kind": "page",
+   "status": "draft",
+   "daysAgo": 0,
+   "image": "sommeraktion",
+   "folder": "Agentur"
+  },
+  {
+   "id": "news-1",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 3,
+   "image": "news-1",
+   "folder": "News/2026",
+   "categories": [
+    "agency-news"
+   ],
+   "tags": [
+    "relaunch",
+    "performance",
+    "accessibility"
+   ]
+  },
+  {
+   "id": "blog-1",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 9,
+   "image": "blog-1",
+   "folder": "Blog/2026",
+   "listing": "blog",
+   "categories": [
+    "know-how"
+   ],
+   "tags": [
+    "accessibility",
+    "data-protection",
+    "checklist"
+   ],
+   "visibleFromDays": -30,
+   "visibleUntilDays": 3650
+  },
+  {
+   "id": "news-3",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 17,
+   "image": "news-3",
+   "folder": "News/2026",
+   "categories": [
+    "agency-news"
+   ],
+   "tags": [
+    "team-life",
+    "events"
+   ]
+  },
+  {
+   "id": "blog-2",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 26,
+   "image": "blog-2",
+   "folder": "Blog/2026",
+   "listing": "blog",
+   "categories": [
+    "know-how"
+   ],
+   "tags": [
+    "performance",
+    "seo",
+    "hosting"
+   ]
+  },
+  {
+   "id": "news-5",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 38,
+   "image": "news-5",
+   "folder": "News",
+   "categories": [
+    "agency-news",
+    "projects"
+   ],
+   "tags": [
+    "case-study",
+    "design-systems",
+    "accessibility"
+   ]
+  },
+  {
+   "id": "news-6",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 52,
+   "image": "news-6",
+   "folder": "News",
+   "categories": [
+    "agency-news"
+   ],
+   "tags": [
+    "hosting",
+    "sustainability",
+    "data-protection"
+   ]
+  },
+  {
+   "id": "news-7",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 68,
+   "image": "news-7",
+   "folder": "News",
+   "categories": [
+    "agency-news"
+   ],
+   "tags": [
+    "design-systems",
+    "events",
+    "team-life"
+   ]
+  },
+  {
+   "id": "blog-3",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 85,
+   "image": "blog-3",
+   "folder": "Blog/2026",
+   "listing": "blog",
+   "categories": [
+    "know-how"
+   ],
+   "tags": [
+    "checklist",
+    "relaunch",
+    "case-study"
+   ]
+  },
+  {
+   "id": "blog-4",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 5,
+   "image": "blog-4",
+   "folder": "Blog/2026",
+   "listing": "blog",
+   "categories": [
+    "know-how"
+   ],
+   "tags": [
+    "accessibility",
+    "checklist"
+   ]
+  },
+  {
+   "id": "blog-5",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 13,
+   "image": "blog-5",
+   "folder": "Blog/2026",
+   "listing": "blog",
+   "categories": [
+    "know-how"
+   ],
+   "tags": [
+    "relaunch",
+    "seo",
+    "performance"
+   ]
+  },
+  {
+   "id": "blog-6",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 31,
+   "image": "blog-6",
+   "folder": "Blog/2026",
+   "listing": "blog",
+   "categories": [
+    "know-how"
+   ],
+   "tags": [
+    "data-protection",
+    "hosting",
+    "checklist",
+    "sustainability"
+   ]
+  },
+  {
+   "id": "blog-7",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 46,
+   "image": "blog-7",
+   "folder": "Blog/2026",
+   "listing": "blog",
+   "categories": [
+    "know-how"
+   ],
+   "tags": [
+    "seo",
+    "performance"
+   ]
+  },
+  {
+   "id": "blog-8",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 60,
+   "image": "blog-8",
+   "folder": "Blog/2026",
+   "listing": "blog",
+   "categories": [
+    "know-how"
+   ],
+   "tags": [
+    "design-systems",
+    "accessibility"
+   ]
+  },
+  {
+   "id": "developer-1",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 4,
+   "listing": "developers",
+   "categories": [
+    "know-how"
+   ],
+   "tags": [
+    "hosting",
+    "performance"
+   ]
+  },
+  {
+   "id": "developer-2",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 8,
+   "listing": "developers",
+   "categories": [
+    "know-how"
+   ],
+   "tags": [
+    "hosting",
+    "performance"
+   ]
+  },
+  {
+   "id": "developer-3",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 12,
+   "listing": "developers",
+   "categories": [
+    "know-how"
+   ],
+   "tags": [
+    "hosting",
+    "performance"
+   ]
+  },
+  {
+   "id": "developer-4",
+   "kind": "post",
+   "status": "published",
+   "daysAgo": 2,
+   "listing": "developers",
+   "categories": [
+    "know-how"
+   ],
+   "tags": [
+    "design-systems",
+    "accessibility"
+   ]
+  }
+ ],
+ "terms": {
+  "categories": {
+   "agency-news": [
+    "Agency news",
+    "Aus der Agentur",
+    "Wiadomości z agencji",
+    "Actualités de l’agence",
+    "Noticias de la agencia",
+    "Nieuws uit het bureau",
+    "Novità dall'agenzia"
+   ],
+   "know-how": [
+    "Know-how",
+    "Praxiswissen",
+    "Wiedza w praktyce",
+    "Savoir-faire",
+    "Conocimiento práctico",
+    "Praktijkkennis",
+    "Know-how pratico"
+   ],
+   "projects": [
+    "Projects",
+    "Projekte",
+    "Projekty",
+    "Projets",
+    "Proyectos",
+    "Projecten",
+    "Progetti"
+   ]
+  },
+  "tags": {
+   "accessibility": [
+    "Accessibility",
+    "Barrierefreiheit",
+    "Dostępność",
+    "Accessibilité",
+    "Accesibilidad",
+    "Toegankelijkheid",
+    "Accessibilità"
+   ],
+   "seo": [
+    "SEO",
+    "SEO",
+    "SEO",
+    "SEO",
+    "SEO",
+    "SEO",
+    "SEO"
+   ],
+   "performance": [
+    "Performance",
+    "Ladezeit",
+    "Wydajność",
+    "Performance",
+    "Rendimiento",
+    "Prestaties",
+    "Prestazioni"
+   ],
+   "hosting": [
+    "Hosting",
+    "Hosting",
+    "Hosting",
+    "Hébergement",
+    "Alojamiento",
+    "Hosting",
+    "Hosting"
+   ],
+   "sustainability": [
+    "Sustainability",
+    "Nachhaltigkeit",
+    "Zrównoważony rozwój",
+    "Durabilité",
+    "Sostenibilidad",
+    "Duurzaamheid",
+    "Sostenibilità"
+   ],
+   "data-protection": [
+    "Data protection",
+    "Datenschutz",
+    "Ochrona danych",
+    "Protection des données",
+    "Protección de datos",
+    "Gegevensbescherming",
+    "Protezione dei dati"
+   ],
+   "design-systems": [
+    "Design systems",
+    "Designsysteme",
+    "Systemy projektowe",
+    "Systèmes de design",
+    "Sistemas de diseño",
+    "Ontwerpsystemen",
+    "Sistemi di design"
+   ],
+   "relaunch": [
+    "Relaunch",
+    "Relaunch",
+    "Relaunch",
+    "Refonte",
+    "Rediseño",
+    "Herlancering",
+    "Rilancio"
+   ],
+   "case-study": [
+    "Case study",
+    "Fallstudie",
+    "Studium przypadku",
+    "Étude de cas",
+    "Caso de estudio",
+    "Casestudy",
+    "Caso di studio"
+   ],
+   "team-life": [
+    "Team life",
+    "Teamleben",
+    "Życie zespołu",
+    "Vie d’équipe",
+    "Vida de equipo",
+    "Teamleven",
+    "Vita di squadra"
+   ],
+   "checklist": [
+    "Checklist",
+    "Checkliste",
+    "Lista kontrolna",
+    "Liste de contrôle",
+    "Lista de comprobación",
+    "Checklist",
+    "Checklist"
+   ],
+   "events": [
+    "Events",
+    "Veranstaltungen",
+    "Wydarzenia",
+    "Événements",
+    "Eventos",
+    "Evenementen",
+    "Eventi"
+   ]
+  }
+ },
+ "header": [
+  {
+   "id": "leistungen",
+   "type": "page",
+   "content": "leistungen",
+   "labels": {
+    "de": "Leistungen",
+    "en": "Services",
+    "fr": "Prestations",
+    "es": "Servicios",
+    "it": "Servizi",
+    "nl": "Diensten",
+    "pl": "Usługi"
+   },
+   "children": [
+    {
+     "id": "webdesign",
+     "type": "page",
+     "content": "webdesign",
+     "labels": {
+      "de": "Webdesign",
+      "en": "Web design",
+      "fr": "Conception web",
+      "es": "Diseño web",
+      "it": "Progettazione web",
+      "nl": "Webontwerp",
+      "pl": "Projektowanie stron"
+     }
+    },
+    {
+     "id": "hosting",
+     "type": "page",
+     "content": "hosting",
+     "labels": {
+      "de": "Hosting",
+      "en": "Hosting",
+      "fr": "Hébergement",
+      "es": "Alojamiento web",
+      "it": "Hosting web",
+      "nl": "Webhosting",
+      "pl": "Hosting stron"
+     }
+    },
+    {
+     "id": "seo",
+     "type": "page",
+     "content": "seo",
+     "labels": {
+      "de": "SEO",
+      "en": "SEO",
+      "fr": "Référencement",
+      "es": "Posicionamiento SEO",
+      "it": "Ottimizzazione SEO",
+      "nl": "Zoekmachineoptimalisatie",
+      "pl": "Pozycjonowanie"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ueber-uns",
+   "type": "group",
+   "labels": {
+    "de": "Über uns",
+    "en": "About us",
+    "pl": "O nas",
+    "fr": "À propos",
+    "es": "Nosotros",
+    "nl": "Over ons",
+    "it": "Chi siamo"
+   },
+   "children": [
+    {
+     "id": "team",
+     "type": "page",
+     "content": "team",
+     "labels": {
+      "de": "Team",
+      "en": "Team",
+      "fr": "Équipe",
+      "es": "Equipo",
+      "it": "Squadra",
+      "nl": "Ons team",
+      "pl": "Zespół"
+     }
+    },
+    {
+     "id": "geschichte",
+     "type": "page",
+     "content": "geschichte",
+     "labels": {
+      "de": "Geschichte",
+      "en": "History",
+      "fr": "Histoire",
+      "es": "Historia",
+      "it": "Storia",
+      "nl": "Geschiedenis",
+      "pl": "Historia"
+     }
+    },
+    {
+     "id": "karriere",
+     "type": "page",
+     "content": "karriere",
+     "labels": {
+      "de": "Karriere",
+      "en": "Careers",
+      "fr": "Carrières",
+      "es": "Empleo",
+      "it": "Carriere",
+      "nl": "Vacatures",
+      "pl": "Kariera"
+     }
+    },
+    {
+     "id": "einblicke",
+     "type": "page",
+     "content": "einblicke",
+     "labels": {
+      "de": "Einblicke",
+      "en": "Insights",
+      "fr": "Coulisses",
+      "es": "Entre bastidores",
+      "it": "Dietro le quinte",
+      "nl": "Achter de schermen",
+      "pl": "Kulisy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "blog",
+   "eyebrow": {
+    "en": "Ideas and insights",
+    "de": "Ideen und Einblicke",
+    "pl": "Pomysły i inspiracje",
+    "fr": "Idées et perspectives",
+    "es": "Ideas y perspectivas",
+    "nl": "Ideeën en inzichten",
+    "it": "Idee e approfondimenti"
+   },
+   "type": "listing",
+   "listing": "blog",
+   "labels": {
+    "de": "Blog",
+    "en": "Blog",
+    "fr": "Conseils",
+    "es": "Consejos",
+    "it": "Consigli",
+    "nl": "Kennis",
+    "pl": "Porady"
+   },
+   "slugs": {
+    "de": "wissen",
+    "en": "insights",
+    "fr": "conseils",
+    "es": "consejos",
+    "it": "consigli",
+    "nl": "kennis",
+    "pl": "porady"
+   }
+  },
+  {
+   "id": "developers",
+   "type": "listing",
+   "listing": "blog",
+   "section": "developers",
+   "labels": {
+    "en": "Developer corner",
+    "de": "Entwickler-Ecke",
+    "fr": "Coin des développeurs",
+    "es": "Rincón de desarrollo",
+    "it": "Angolo degli sviluppatori",
+    "nl": "Ontwikkelaarshoek",
+    "pl": "Kącik programistyczny"
+   },
+   "slugs": {
+    "en": "developer-corner",
+    "de": "entwickler-ecke",
+    "fr": "coin-developpeurs",
+    "es": "rincon-desarrollo",
+    "it": "angolo-sviluppatori",
+    "nl": "ontwikkelaarshoek",
+    "pl": "kacik-programistyczny"
+   }
+  },
+  {
+   "id": "news",
+   "type": "listing",
+   "listing": "news",
+   "labels": {
+    "de": "News",
+    "en": "News",
+    "fr": "Actualités",
+    "es": "Noticias",
+    "it": "Notizie",
+    "nl": "Nieuws",
+    "pl": "Aktualności"
+   }
+  },
+  {
+   "id": "start",
+   "type": "page",
+   "content": "start",
+   "labels": {
+    "de": "Willkommen",
+    "en": "Welcome",
+    "fr": "Bienvenue",
+    "es": "Bienvenida",
+    "it": "Benvenuti",
+    "nl": "Welkom",
+    "pl": "Witamy"
+   },
+   "visible": false
+  },
+  {
+   "id": "bausteine",
+   "type": "page",
+   "content": "bausteine",
+   "labels": {
+    "de": "Bausteine im Einsatz",
+    "en": "Building blocks at work",
+    "fr": "Les blocs à l’œuvre",
+    "es": "Bloques en acción",
+    "it": "Blocchi all’opera",
+    "nl": "Blokken aan het werk",
+    "pl": "Bloki w praktyce"
+   },
+   "visible": false
+  }
+ ],
+ "footer": [
+  {
+   "id": "karriere-footer",
+   "type": "page",
+   "content": "karriere",
+   "labels": {
+    "de": "Karriere",
+    "en": "Careers",
+    "fr": "Carrières",
+    "es": "Empleo",
+    "it": "Carriere",
+    "nl": "Vacatures",
+    "pl": "Kariera"
+   }
+  }
+ ],
+ "home": "start",
+ "hideSeeded": [
+  "home",
+  "blog"
+ ],
+ "operator": {
+  "legalName": "Lichtfeld Webagentur GmbH",
+  "tradeName": "Lichtfeld Webagentur",
+  "legalForm": "gmbh",
+  "offering": "company",
+  "contactPerson": { "sameAs": "owner" },
+  "contactRecipients": ["contact@lichtfeld.example"],
+  "systemRecipients": ["system@lichtfeld.example"],
+  "fromAddress": "sender@lichtfeld.example",
+  "bounceAddress": "bounce@lichtfeld.example",
+  "publicReplyAddress": "hallo@lichtfeld.example",
+  "hostingProvider": "Lichtfeld Hosting (fictional)",
+  "hostingCountry": "DE",
+  "registerCourt": "Amtsgericht Neuss",
+  "registerNumber": "DEMO-HRB",
+  "owner": {
+   "name": "Mara Lichtfeld",
+   "email": "mara@lichtfeld.example",
+   "phone": "+49 221 4710001"
+  },
+  "representatives": [
+   {
+    "name": "Mara Lichtfeld"
+   }
+  ],
+  "street": "Meßweg",
+  "houseNumber": "7",
+  "addressSuffix": "Hinterhaus",
+  "postalCode": "41542",
+  "city": "Dormagen",
+  "region": "Nordrhein-Westfalen",
+  "countryCode": "DE",
+  "publicEmail": "hallo@lichtfeld.example",
+  "publicPhone": "+49 221 4710000",
+  "mobile": null,
+  "whatsapp": null,
+  "website": "https://lichtfeld.example",
+  "responsibleAddress": "Meßweg 7, 41542 Dormagen, DE (fictional company, real office address)"
+ },
+ "gallery": [
+  {
+   "id": "sommerfest-1",
+   "folder": "News/2026/Sommerfest"
+  },
+  {
+   "id": "sommerfest-2",
+   "folder": "News/2026/Sommerfest"
+  },
+  {
+   "id": "sommerfest-3",
+   "folder": "News/2026/Sommerfest"
+  },
+  {
+   "id": "sommerfest-4",
+   "folder": "News/2026/Sommerfest"
+  },
+  {
+   "id": "sommerfest-5",
+   "folder": "News/2026/Sommerfest"
+  },
+  {
+   "id": "sommerfest-6",
+   "folder": "News/2026/Sommerfest"
+  },
+  {
+   "id": "einblicke-1",
+   "folder": "Über uns/Einblicke"
+  },
+  {
+   "id": "einblicke-2",
+   "folder": "Über uns/Einblicke"
+  },
+  {
+   "id": "einblicke-3",
+   "folder": "Über uns/Einblicke"
+  },
+  {
+   "id": "einblicke-4",
+   "folder": "Über uns/Einblicke"
+  },
+  {
+   "id": "einblicke-5",
+   "folder": "Über uns/Einblicke"
+  },
+  {
+   "id": "einblicke-6",
+   "folder": "Über uns/Einblicke"
+  },
+  {
+   "id": "einblicke-7",
+   "folder": "Über uns/Einblicke"
+  },
+  {
+   "id": "einblicke-8",
+   "folder": "Über uns/Einblicke"
+  }
+ ],
+ "archives": [
+  {
+   "id": "headless-example",
+   "titles": {
+    "en": "Symfony and Angular: one headless contract",
+    "de": "Symfony und Angular: ein Headless-Vertrag",
+    "fr": "Symfony et Angular : un contrat headless",
+    "es": "Symfony y Angular: un contrato headless",
+    "it": "Symfony e Angular: un contratto headless",
+    "nl": "Symfony en Angular: één headless-contract",
+    "pl": "Symfony i Angular: kontrakt headless"
+   }
+  },
+  {
+   "id": "compose-example",
+   "titles": {
+    "en": "A read-only Docker Compose service",
+    "de": "Ein schreibgeschützter Docker-Compose-Dienst",
+    "fr": "Un service Docker Compose en lecture seule",
+    "es": "Un servicio Docker Compose de solo lectura",
+    "it": "Un servizio Docker Compose in sola lettura",
+    "nl": "Een Docker Compose-dienst met alleen-lezen toegang",
+    "pl": "Usługa Docker Compose tylko do odczytu"
+   }
+  },
+  {
+   "id": "api-example",
+   "titles": {
+    "en": "Read the public API with curl and TypeScript",
+    "de": "Die öffentliche API mit curl und TypeScript lesen",
+    "fr": "Lire l’API publique avec curl et TypeScript",
+    "es": "Leer la API pública con curl y TypeScript",
+    "it": "Leggere l’API pubblica con curl e TypeScript",
+    "nl": "De openbare API lezen met curl en TypeScript",
+    "pl": "Odczyt publicznego API przez curl i TypeScript"
+   }
+  }
+ ],
+ "settings": {
+  "cookieNoticeEnabled": true
+ }
+}

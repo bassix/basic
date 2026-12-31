@@ -1,0 +1,4 @@
+---
+{"title":"Abrimos nuestro cuaderno de trabajo","slug":"abrimos-nuestro-cuaderno-de-trabajo","excerpt":"Demo Studio abre un cuaderno público sobre cómo crear un sitio útil."}
+---
+Demo Studio abre un cuaderno público sobre cómo crear un sitio útil. Somos un equipo editorial ficticio y todas estas historias son material de demostración. Empezamos con unas pocas páginas claras: una presentación, un formulario de contacto accesible y un blog cómodo de leer. Una portada bonita sirve de poco si cuesta encontrar el siguiente paso. En este cuaderno explicaremos decisiones, compartiremos notas de versión y contaremos lo que aprendemos al usar dispositivos corrientes. Habrá noticias breves y guías prácticas. Las categorías ayudarán a elegir el recorrido. Quien utilice esta base podrá sustituir los ejemplos por sus propias historias o borrarlos por completo.

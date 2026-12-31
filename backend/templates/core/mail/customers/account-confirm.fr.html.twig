@@ -1,0 +1,6 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Vous avez demandé un compte sur ' ~ branding.siteName ~ '. Confirmez votre adresse et choisissez votre mot de passe avec le lien ci-dessous ; il fonctionne une seule fois et expire le ' ~ fields.expiresAt ~ '.'} %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Confirmer et choisir le mot de passe'} %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Si vous n’avez pas fait cette demande, ignorez ce message ; aucun compte ne devient utilisable sans le lien.'} %}
+{% endblock %}

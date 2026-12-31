@@ -1,0 +1,80 @@
+# POST /api/admin/users/{id}/revoke-invitation: the link dies at once. Uses an account of its own.
+# Needs a signed-in session: run auth/login.http first, the HTTP client keeps the cookie.
+
+### [write] An account to revoke
+POST {{base}}/api/admin/users/invitations
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "email": "qa-http-revoke-{{$timestamp}}@example.org",
+  "profiles": ["ROLE_EDITORIAL"]
+}
+
+> {%
+    client.test("[write] the revocation fixture account is created with 201", () => {
+        try {
+            client.assert(response.status === 201, String(response.status));
+            client.log("HTTP-CHECK PASS [write] the revocation fixture account is created with 201");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the revocation fixture account is created with 201");
+            throw error;
+        }
+    });
+    client.global.set("revoke_id", response.body.id);
+%}
+
+### [write] Read account created for revocation
+GET {{base}}/api/admin/users
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("revoke_id"));
+    client.test("[write] GET proves the revocation fixture account was created", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined && member.status === "pending", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the revocation fixture account was created");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the revocation fixture account was created");
+            throw error;
+        }
+    });
+%}
+
+### [write] Revoke
+POST {{base}}/api/admin/users/{{revoke_id}}/revoke-invitation
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] the invitation is revoked", () => {
+        try {
+            client.assert(response.status === 200 && response.body.invitation.state === "revoked", String(JSON.stringify(response.body)));
+            client.log("HTTP-CHECK PASS [write] the invitation is revoked");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] the invitation is revoked");
+            throw error;
+        }
+    });
+%}
+### [write] Read persisted account state
+GET {{base}}/api/admin/users
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("revoke_id"));
+    client.test("[write] GET proves the invitation is revoked", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined && member.invitation.state === "revoked", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the invitation is revoked");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the invitation is revoked");
+            throw error;
+        }
+    });
+%}
+

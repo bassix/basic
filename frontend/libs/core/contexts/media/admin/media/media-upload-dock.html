@@ -1,0 +1,122 @@
+@if (visible()) {
+  <aside
+    #dockElement
+    class="dock"
+    [class.inline]="dock() === 'inline'"
+    [class.collapsed]="collapsed()"
+    [attr.aria-label]="'media.dock.title' | transloco"
+  >
+    <header class="dock-head">
+      <h2>{{ 'media.dock.title' | transloco }}</h2>
+      <p class="queue-summary" aria-live="polite">
+        {{
+          (failed() > 0 ? 'media.dock.summaryFailed' : 'media.dock.summary')
+            | transloco
+              : { done: count(done()), total: count(items().length), failed: count(failed()) }
+        }}
+      </p>
+      <div class="dock-actions">
+        <bx-button
+          class="dock-toggle"
+          variant="tertiary"
+          size="sm"
+          [expanded]="!collapsed()"
+          [controls]="listId"
+          (click)="toggle()"
+          >{{ (collapsed() ? 'media.dock.expand' : 'media.dock.collapse') | transloco }}</bx-button
+        >
+        <bx-button
+          variant="tertiary"
+          size="sm"
+          [disabled]="queue.active() > 0"
+          (click)="dismiss()"
+          >{{ 'media.bulk.close' | transloco }}</bx-button
+        >
+      </div>
+    </header>
+    <ul class="queue" [id]="listId" [hidden]="collapsed()">
+      @for (item of items(); track item.key) {
+        <li>
+          <div class="main">
+            @if (item.state === 'uploading' || item.state === 'processing') {
+              <bx-progress
+                [label]="item.file.name"
+                [value]="item.state === 'processing' ? undefined : item.progress"
+              />
+            } @else {
+              @if (mode() === 'library' && item.state === 'ready' && item.asset; as asset) {
+                <bx-button
+                  variant="tertiary"
+                  size="sm"
+                  class="name open-upload"
+                  (click)="openAsset(asset)"
+                >
+                  {{ item.file.name }}
+                </bx-button>
+              } @else {
+                <strong class="name">{{ item.file.name }}</strong>
+              }
+              <bx-badge class="state" [tone]="tones[item.state]" aria-live="polite">{{
+                itemText(item, 'media.queue.' + item.state) | transloco
+              }}</bx-badge>
+            }
+          </div>
+          @if (item.error) {
+            <p class="problem" role="alert">{{ itemText(item, item.error) | transloco }}</p>
+          }
+          @if (queue.cooldown(item); as seconds) {
+            <p>{{ 'media.retryIn' | transloco: { wait: retryWait(seconds) } }}</p>
+          }
+          <div class="buttons">
+            @if (dock() === 'fixed' && item.state === 'decision') {
+              <bx-button
+                variant="secondary"
+                size="sm"
+                [disabled]="reviewing()"
+                (click)="review()"
+                >{{ 'media.duplicate.review' | transloco }}</bx-button
+              >
+            }
+            @if (mode() !== 'library' && item.state === 'ready' && item.asset; as asset) {
+              @if (
+                !asset.trashed && asset.kind === (kind() ?? 'image') && asset.status === 'ready'
+              ) {
+                <bx-button
+                  size="sm"
+                  [variant]="mode() === 'pickMany' ? 'secondary' : 'primary'"
+                  [label]="(selectText() | transloco) + ': ' + item.file.name"
+                  [pressed]="mode() === 'pickMany' ? isPicked(asset) : undefined"
+                  (click)="selected.emit(asset)"
+                  >{{ selectText() | transloco }}</bx-button
+                >
+              }
+            }
+            @if (item.state === 'failed' && item.retryable !== false) {
+              <bx-button
+                variant="secondary"
+                size="sm"
+                [disabled]="(item.retryAt ?? 0) > queue.now()"
+                (click)="queue.retry(item.key)"
+                >{{ 'media.retry' | transloco }}</bx-button
+              >
+            }
+            @if (item.state !== 'ready' && item.state !== 'skipped') {
+              <bx-button variant="secondary" size="sm" (click)="queue.cancel(item.key)">{{
+                'media.cancel' | transloco
+              }}</bx-button>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  </aside>
+}
+@if (dock() === 'fixed') {
+  <bx-media-duplicate-dialog
+    [item]="candidate()"
+    [(open)]="dialogOpen"
+    [(applyBatch)]="applyBatch"
+    (chosen)="resolve($event)"
+    (closed)="restoreFocus()"
+  />
+}

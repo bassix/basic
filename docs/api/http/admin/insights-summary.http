@@ -1,0 +1,104 @@
+# GET /api/admin/insights/summary: the usage statistics of the dashboard (insights.visitors). `enabled` is false while they are switched off.
+# Sign in first.
+
+### [smoke] Read the usage statistics of the last 7 days
+GET {{base}}/api/admin/insights/summary?range=7d
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read the usage statistics of the last 7 days", () => {
+        try {
+            client.assert(response.status === 200 && typeof response.body.enabled === "boolean" && typeof response.body.visitors === "number" && Array.isArray(response.body.daily), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read the usage statistics of the last 7 days");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the usage statistics of the last 7 days");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Read 90 days with the period before
+GET {{base}}/api/admin/insights/summary?range=90d
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read 90 days with the period before", () => {
+        try {
+            client.assert(response.status === 200 && response.body.daily.length === 90 && typeof response.body.notFoundTotal === "number" && "previous" in response.body && "since" in response.body, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read 90 days with the period before");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read 90 days with the period before");
+            throw error;
+        }
+    });
+%}
+
+### [negative] An unknown range is refused
+GET {{base}}/api/admin/insights/summary?range=1y
+Accept: application/json
+
+> {%
+    client.test("[negative] An unknown range is refused", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] An unknown range is refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] An unknown range is refused");
+            throw error;
+        }
+    });
+%}
+
+
+### [smoke] Read the module manifest states
+GET {{base}}/api/admin/modules
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read the module manifest states", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read the module manifest states");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the module manifest states");
+            throw error;
+        }
+    });
+%}
+
+### [write] Store an explicit newsletter choice
+PUT {{base}}/api/admin/modules/newsletter
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"active": true, "confirmed": true}
+
+> {%
+    client.test("[write] Store an explicit newsletter choice", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Store an explicit newsletter choice");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Store an explicit newsletter choice");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read back the explicit newsletter choice
+GET {{base}}/api/admin/modules
+Accept: application/json
+
+> {%
+    client.test("[write] Read back the explicit newsletter choice", () => {
+        try {
+            client.assert(response.status === 200 && response.body.some(module => module.id === "newsletter" && module.active === true), String(response.status));
+            client.log("HTTP-CHECK PASS [write] Read back the explicit newsletter choice");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] Read back the explicit newsletter choice");
+            throw error;
+        }
+    });
+%}
+

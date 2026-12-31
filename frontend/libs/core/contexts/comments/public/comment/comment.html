@@ -1,0 +1,14 @@
+@let row = comment();
+<article>
+  <header>
+    <span class="name">{{ row.name }}</span>
+    @if (row.kind === 'team') {
+      <bx-badge>{{ 'comments.team' | transloco }}</bx-badge>
+    }
+    <time [attr.datetime]="row.createdAt">{{ date(row.createdAt) }}</time>
+  </header>
+  <p class="message">{{ row.message }}</p>
+  @if (row.edited) {
+    <p class="edited">{{ 'comments.edited' | transloco }}</p>
+  }
+</article>

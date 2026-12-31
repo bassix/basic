@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Invitación a {{ branding.siteName }}{% endblock %}
+{% block content %}Le han invitado a la administración de {{ branding.siteName }}. Use el enlace siguiente para elegir su propia contraseña; funciona una sola vez y caduca el {{ fields.expiresAt }}.
+
+Elegir contraseña: {{ fields.link }}
+
+Si no esperaba esta invitación, ignore este mensaje; ninguna cuenta se puede usar sin el enlace.
+
+Este mensaje se ha enviado automáticamente.
+{% endblock %}

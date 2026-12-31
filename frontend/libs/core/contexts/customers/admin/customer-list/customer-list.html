@@ -1,0 +1,226 @@
+<div *bxAdminPageActions class="page-actions">
+  @if (session.can('customers.invite')) {
+    <bx-button
+      [disabled]="!invitationsAllowed()"
+      [describedBy]="!modules.active('customers') ? 'customer-module-off' : undefined"
+      (click)="inviting.set(true)"
+      >{{ 'admin.customers.invite.title' | transloco }}</bx-button
+    >
+  }
+</div>
+<bx-customer-module-notice id="customer-module-off" />
+@if (modules.active('customers') && !invitationsAllowed()) {
+  <bx-alert tone="info">{{ 'admin.customers.invite.off' | transloco }}</bx-alert>
+}
+<bx-list-toolbar
+  [selected]="selection.selectedIds().length"
+  [actions]="bulkChoices()"
+  [busy]="!ready()"
+  [result]="result()"
+  [changedLabel]="changedLabel()"
+  (acted)="confirm($event)"
+  (cleared)="selection.clear()"
+>
+  <bx-action-bar>
+    <bx-list-filters [count]="activeFilters().length" (cleared)="clearFilters()">
+      <bx-search-field
+        filter-search
+        [label]="'admin.customers.search' | transloco"
+        [value]="search()"
+        [maxlength]="200"
+        (valueChange)="search.set($event)"
+      />
+      <bx-form-field [label]="'admin.users.field.locale' | transloco"
+        ><bx-select
+          [options]="languages()"
+          [value]="state().query.locale ?? ''"
+          (valueChange)="filter({ locale: $event })"
+      /></bx-form-field>
+      <bx-form-field [label]="'admin.users.sort.label' | transloco"
+        ><bx-select
+          [options]="sorts()"
+          [value]="state().query.sort ?? 'created'"
+          (valueChange)="filter({ sort: $event })"
+      /></bx-form-field>
+      <bx-form-field [label]="'admin.users.sort.direction' | transloco"
+        ><bx-select
+          [options]="directions()"
+          [value]="state().query.direction ?? 'asc'"
+          (valueChange)="filter({ direction: $event })"
+      /></bx-form-field>
+    </bx-list-filters>
+    @if (page.hasValue()) {
+      <p bar-status aria-live="polite">
+        {{ matching() | transloco: { count: page.value().total } }}
+      </p>
+    }
+  </bx-action-bar>
+</bx-list-toolbar>
+<bx-active-filters
+  [filters]="activeFilters()"
+  (removed)="clearFilter($event)"
+  (cleared)="clearFilters()"
+/>
+<bx-tabs
+  [label]="'admin.users.views' | transloco"
+  [selected]="viewIndex()"
+  (selectedChange)="filter({ view: tabs()[$event]?.view ?? 'all' })"
+>
+  @for (tab of tabs(); track tab.view) {
+    <bx-tab [label]="tab.label">
+      @if (tab.view === state().view) {
+        <ng-container [ngTemplateOutlet]="workspace" />
+      }
+    </bx-tab>
+  }
+</bx-tabs>
+<ng-template #workspace>
+  <bx-list-rows [of]="page" [lines]="6">
+    @if (page.error()) {
+      <bx-error-state [problem]="problem()" [level]="2"
+        ><bx-button actions variant="secondary" (click)="page.reload()">{{
+          'admin.users.retry' | transloco
+        }}</bx-button></bx-error-state
+      >
+    } @else if (page.hasValue() && accounts().length === 0) {
+      <bx-empty-state
+        icon="group"
+        [level]="2"
+        [heading]="
+          (activeFilters().length
+            ? 'admin.customers.noMatch'
+            : state().view === 'trash'
+              ? 'admin.trash.empty'
+              : state().view === 'all'
+                ? 'admin.customers.empty'
+                : 'admin.list.emptyView'
+          ) | transloco
+        "
+      >
+        @if (activeFilters().length) {
+          <bx-button actions variant="secondary" (click)="clearFilters()">{{
+            'admin.users.reset' | transloco
+          }}</bx-button>
+        } @else if (state().view === 'all') {
+          <p>{{ 'admin.customers.emptyHint' | transloco }}</p>
+        }
+        <!-- A block of its own: next to the sentence the button would not get to the place of the actions. -->
+        @if (
+          !activeFilters().length &&
+          state().view === 'all' &&
+          session.can('customers.invite') &&
+          invitationsAllowed()
+        ) {
+          <bx-button actions variant="secondary" (click)="inviting.set(true)">{{
+            'admin.customers.invite.title' | transloco
+          }}</bx-button>
+        }
+      </bx-empty-state>
+    } @else if (page.hasValue()) {
+      <bx-table
+        [caption]="'admin.customers.title' | transloco"
+        [columns]="columns()"
+        [rows]="rows()"
+        [cards]="true"
+        cardBreakpoint="lg"
+        [cardSort]="false"
+        [linkQueryParams]="state().params"
+        [serverSort]="sort()"
+        (sortChange)="changeSort($event)"
+        [selectable]="bulkActions().length > 0"
+        [selectionDisabled]="!ready()"
+        [selectedIds]="selection.selectedIds()"
+        (selectedIdsChange)="selection.select($event)"
+        [cellTemplates]="{
+          customer: identity,
+          status: status,
+          lastLogin: lastLogin,
+          actions: actionsCell,
+        }"
+      />
+    }
+  </bx-list-rows>
+  <bx-pagination
+    [label]="'admin.customers.title' | transloco"
+    [page]="state().query.page"
+    [pages]="page.hasValue() ? page.value().pages : 1"
+    [size]="state().query.size"
+    [sizeChoices]="sizes"
+    [total]="page.hasValue() ? page.value().total : null"
+    [state]="page.state()"
+    (paginationChange)="navigate({ page: $event.page, size: $event.size })"
+  />
+</ng-template>
+<ng-template #identity let-row>
+  @let person = account(row);
+  <span class="customer-identity">
+    <a [routerLink]="['/customers', person.id]" [queryParams]="state().params">{{
+      name(person)
+    }}</a>
+    @if (person.displayName) {
+      <span class="address">{{ person.email }}</span>
+    }
+  </span>
+</ng-template>
+<ng-template #status let-row>
+  @let person = account(row);
+  <span class="status">
+    <bx-badge [tone]="tones[person.status]">{{
+      (person.status === 'trash' ? 'admin.trash.label' : 'admin.users.state.' + person.status)
+        | transloco
+    }}</bx-badge>
+    @if (staff(person)) {
+      <bx-chip [label]="'admin.customers.alsoStaff' | transloco" />
+    }
+    @if (person.registrationExpired || (person.status === 'pending' && person.registered)) {
+      <span>{{ 'admin.customers.registered' | transloco }}</span>
+    } @else if (person.status === 'pending' && !person.invitation) {
+      <span>{{ 'admin.customers.invited' | transloco }}</span>
+    }
+    @if (person.invitation; as invitation) {
+      <span class="invitation-fact">{{
+        'admin.customers.invitationDelivery.' + (invitation.delivery ?? 'none') | transloco
+      }}</span>
+    }
+  </span>
+</ng-template>
+<ng-template #lastLogin let-row>
+  @if (account(row).lastLoginAt; as date) {
+    {{ date | bxDate }}
+  } @else {
+    {{ 'admin.users.never' | transloco }}
+  }
+</ng-template>
+<ng-template #actionsCell let-row>
+  <bx-menu-button
+    icon="more_vert"
+    [label]="'admin.customers.actions' | transloco"
+    placement="auto"
+    align="end"
+  >
+    @for (action of actions(account(row)); track action) {
+      <button
+        type="button"
+        role="menuitem"
+        tabindex="-1"
+        [disabled]="!ready() || disabled(action)"
+        [attr.aria-describedby]="disabled(action) ? 'customer-module-off' : null"
+        (click)="confirm(action, account(row))"
+      >
+        {{ actionLabel(action) | transloco }}
+      </button>
+    }
+  </bx-menu-button>
+</ng-template>
+<bx-customer-invite [(open)]="inviting" (invited)="page.reload()" />
+@if (operation(); as operation) {
+  <bx-customer-operations
+    [open]="confirming()"
+    (openChange)="confirmationClosed()"
+    [action]="operation.action"
+    [accounts]="operation.accounts"
+    [bulk]="operation.bulk"
+    (changed)="changed($event.result)"
+    (reloaded)="reload()"
+  />
+}

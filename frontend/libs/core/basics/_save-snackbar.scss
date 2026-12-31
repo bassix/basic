@@ -1,0 +1,15 @@
+// The constant offset above the page bottom: clears the standard sticky action bar (py-4 and a 44 px button, 78 px) with
+// a gap, on every admin page, with or without a bar and while scrolling. It is never measured. The floating upload dock
+// (`--bx-dock-inset`, its height plus gap) raises it above the dock when both show. The offset is inside the CDK pane,
+// whose invisible space would otherwise intercept clicks on Save.
+.cdk-overlay-pane:has(.bx-save-snackbar) {
+  pointer-events: none;
+}
+
+.mat-mdc-snack-bar-container.bx-save-snackbar {
+  pointer-events: auto;
+  margin-bottom: max(
+    calc(var(--bx-space-unit) * 24),
+    calc(var(--bx-dock-inset, 0px) + var(--bx-space-unit) * 4)
+  );
+}

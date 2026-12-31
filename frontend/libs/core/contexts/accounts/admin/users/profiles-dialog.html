@@ -1,0 +1,120 @@
+<bx-dialog
+  [heading]="'admin.users.profilesDialog.title' | transloco: { name: name() }"
+  [(open)]="open"
+  [locked]="busy()"
+>
+  <bx-admin-save-recovery [failure]="saveFailure" />
+  @if (step() === 'invalidated') {
+    <div class="content">
+      <bx-alert
+        tone="warning"
+        live="polite"
+        [heading]="'admin.users.profilesDialog.invalidatedTitle' | transloco"
+        >{{ 'admin.users.profilesDialog.invalidatedText' | transloco: { name: name() } }}</bx-alert
+      >
+      @if (refusal() === 'failed') {
+        <bx-alert tone="error" [heading]="'admin.users.failed' | transloco">{{
+          'admin.users.retryLater' | transloco
+        }}</bx-alert>
+      }
+      <div class="buttons">
+        <bx-button variant="secondary" [disabled]="busy()" (click)="open.set(false)">{{
+          'admin.users.close' | transloco
+        }}</bx-button>
+        @if (session.can('users.invite')) {
+          <bx-button icon="send" [loading]="busy()" (click)="inviteAgain()">{{
+            'admin.users.action.reinvite' | transloco
+          }}</bx-button>
+        }
+      </div>
+    </div>
+  } @else if (step() === 'removal') {
+    <div class="content" [attr.aria-busy]="busy() ? 'true' : null">
+      <bx-alert
+        class="question"
+        tone="warning"
+        live="assertive"
+        [heading]="'admin.users.customerRemoval.title' | transloco: { name: name() }"
+        >{{ 'admin.users.customerRemoval.text' | transloco }}</bx-alert
+      >
+      @if (refusal() === 'failed') {
+        <bx-alert tone="error" [heading]="'admin.users.failed' | transloco">{{
+          'admin.users.retryLater' | transloco
+        }}</bx-alert>
+      } @else if (refusal() === 'unknown') {
+        <bx-alert tone="error">{{ 'admin.selection.reason.unknown' | transloco }}</bx-alert>
+      }
+      <div class="buttons">
+        <bx-button variant="secondary" [disabled]="busy()" (click)="cancelRemoval()">{{
+          'admin.users.cancel' | transloco
+        }}</bx-button>
+        <bx-button variant="danger" [loading]="busy()" (click)="confirmRemoval()">{{
+          'admin.users.customerRemoval.confirm' | transloco
+        }}</bx-button>
+      </div>
+    </div>
+  } @else {
+    <form
+      class="form"
+      novalidate
+      [attr.aria-busy]="busy() ? 'true' : null"
+      (submit)="onSubmit($event)"
+    >
+      @if (invitationOpen()) {
+        <bx-alert
+          tone="warning"
+          [heading]="'admin.users.profilesDialog.warningTitle' | transloco"
+          >{{ 'admin.users.profilesDialog.warningText' | transloco }}</bx-alert
+        >
+      }
+      @if (self()) {
+        <bx-alert tone="info">{{ 'admin.users.selfNotice' | transloco }}</bx-alert>
+      }
+      <fieldset [bxBusyFields]="busy()">
+        <bx-admin-profile-choice
+          [customer]="modules.active('customers')"
+          [staffLocked]="self()"
+          [error]="error()"
+          [selected]="form.profiles().value()"
+          (selectedChange)="form.profiles().value.set($event); form.profiles().markAsDirty()"
+          (touch)="form.profiles().markAsTouched()"
+        />
+      </fieldset>
+      @if (customerOnly()) {
+        <p>{{ 'admin.customers.staffConfirmation' | transloco }}</p>
+      }
+      @if (refusal() === 'last_admin') {
+        <bx-alert
+          class="refused"
+          tone="error"
+          live="assertive"
+          [heading]="'admin.users.lastAdmin.title' | transloco"
+          >{{ 'admin.users.lastAdmin.profiles' | transloco }}</bx-alert
+        >
+      } @else if (refusal() === 'own_account') {
+        <bx-alert
+          class="refused"
+          tone="error"
+          [heading]="'admin.users.ownAccount.title' | transloco"
+          >{{ 'admin.users.ownAccount.text' | transloco }}</bx-alert
+        >
+      } @else if (refusal() === 'customers_module_off') {
+        <bx-alert class="module-off" tone="error" live="assertive">{{
+          'admin.users.customerRemoval.moduleOff' | transloco
+        }}</bx-alert>
+      } @else if (refusal() === 'failed') {
+        <bx-alert tone="error" [heading]="'admin.users.failed' | transloco">{{
+          'admin.users.retryLater' | transloco
+        }}</bx-alert>
+      }
+      <div class="buttons">
+        <bx-button variant="secondary" [disabled]="busy()" (click)="open.set(false)">{{
+          'admin.users.cancel' | transloco
+        }}</bx-button>
+        <bx-button type="submit" [loading]="busy()">{{
+          'admin.users.profilesDialog.submit' | transloco
+        }}</bx-button>
+      </div>
+    </form>
+  }
+</bx-dialog>

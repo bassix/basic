@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Confirme su suscripción al boletín – {{ branding.siteName }}{% endblock %}
+{% block content %}Alguien, probablemente usted, ha pedido el boletín de {{ branding.siteName }} para esta dirección. Confirme con el botón de abajo en un plazo de 7 días; el boletín solo empieza después, y el enlace funciona una sola vez.
+
+Confirmar suscripción: {{ fields.link }}
+
+Si no se ha suscrito, ignore este mensaje: no ocurre nada y esta dirección no queda suscrita.
+
+Este mensaje se ha enviado automáticamente.
+{% endblock %}

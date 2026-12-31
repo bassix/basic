@@ -1,0 +1,51 @@
+@reference "#basic.css";
+
+// Below md the figure uses the whole stage and the arrows overlay the middle of its left and right edges on a
+// translucent scrim (44 px targets at least, 3:1 against any image); from md the arrows stand beside the figure.
+:host {
+  @apply contents;
+
+  .stage {
+    @apply relative flex h-full items-center justify-center gap-2 max-md:gap-0;
+  }
+
+  .arrow {
+    @apply max-md:absolute max-md:top-1/2 max-md:z-10 max-md:-translate-y-1/2 max-md:rounded-full max-md:bg-surface/80;
+  }
+
+  // the arrow button grows to the large size below md only (48 px, the touch target of an overlaid control)
+  @media (width < 48rem) {
+    .arrow {
+      --bx-button-md-min-height: var(--bx-button-lg-min-height);
+    }
+  }
+
+  .previous {
+    @apply max-md:left-2;
+  }
+
+  .next {
+    @apply max-md:right-2;
+  }
+
+  figure {
+    @apply flex h-full min-h-0 min-w-0 flex-1 flex-col items-center justify-center gap-3;
+  }
+
+  img {
+    @apply max-h-full min-h-0 max-w-full object-contain;
+  }
+
+  .live {
+    @apply sr-only;
+  }
+
+  figcaption {
+    @apply text-center text-body-2 text-on-surface-variant;
+  }
+
+  // the link to the largest rendition, for a phone where the figure is shown small; works without script
+  .original {
+    @apply inline-flex min-h-12 items-center text-body-2 text-link underline md:hidden;
+  }
+}

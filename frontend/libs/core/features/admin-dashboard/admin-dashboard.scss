@@ -1,0 +1,9 @@
+@reference "#basic.css";
+
+:host {
+  @apply grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-6;
+
+  &.empty {
+    @apply block;
+  }
+}

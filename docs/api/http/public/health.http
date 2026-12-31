@@ -1,0 +1,27 @@
+# GET /api/health: state of the stack; version and commit of the release.
+
+### [smoke] Health
+GET {{base}}/api/health
+Accept: application/json
+
+> {%
+    client.test("[smoke] the stack answers", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the stack answers");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the stack answers");
+            throw error;
+        }
+    });
+    client.test("[smoke] database and queue are named", () => {
+        try {
+            client.assert(response.body.database === "ok", String(response.body.database));
+            client.log("HTTP-CHECK PASS [smoke] database and queue are named");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] database and queue are named");
+            throw error;
+        }
+    });
+    client.log("version " + response.body.version + ", commit " + response.body.commit);
+%}

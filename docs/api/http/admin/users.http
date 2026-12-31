@@ -1,0 +1,119 @@
+# GET /api/admin/users: normal accounts with status, profiles and invitation; includeTrash=1 explicitly includes the trash.
+# Needs a signed-in session: run auth/login.http first, the HTTP client keeps the cookie.
+
+### [smoke] Search staff by name or address, with users.read
+GET {{base}}/api/admin/search/users?q=example
+Accept: application/json
+
+> {%
+    client.test("[smoke] Search returns at most five private destinations", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.length <= 5);
+            client.assert(response.headers.valueOf("Cache-Control").includes("no-store"));
+            client.log("HTTP-CHECK PASS [smoke] Search returns at most five private destinations");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Search returns at most five private destinations");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Users
+GET {{base}}/api/admin/users
+Accept: application/json
+
+> {%
+    client.test("[smoke] the list answers", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.items), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the list answers");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the list answers");
+            throw error;
+        }
+    });
+%}
+
+### Inspect an existing account before assigning staff profiles (users.profiles)
+GET {{base}}/api/admin/users/{{userId}}/profiles
+Accept: application/json
+
+### [smoke] Customers access-request directory stays bounded while off
+GET {{base}}/api/admin/customers?page=1&size=25
+Accept: application/json
+
+> {%
+    client.test("[smoke] Customers access-request directory is bounded", () => {
+        try {
+            client.assert(response.status === 200 && response.body.size === 25 && response.body.items.length <= 25);
+            client.log("HTTP-CHECK PASS [smoke] Customers access-request directory is bounded");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Customers access-request directory is bounded");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Unknown customer detail has no data
+GET {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066
+Accept: application/json
+
+> {%
+    client.test("[negative] Unknown customer detail has no data", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Unknown customer detail has no data");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Unknown customer detail has no data");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Unknown customer export has no data
+GET {{base}}/api/admin/customers/00000000-0000-7000-8000-000000000066/export?version=1&scope=person
+Accept: application/json
+
+> {%
+    client.test("[negative] Unknown customer export has no data", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] Unknown customer export has no data");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Unknown customer export has no data");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Users flat window is bounded
+GET {{base}}/api/admin/users?page=1&size=20
+Accept: application/json
+
+> {%
+    client.test("[smoke] Users flat window is bounded", () => {
+        try {
+            client.assert(response.status === 200 && response.body.page === 1 && response.body.items.length <= 20 && Number.isInteger(response.body.total) && Number.isInteger(response.body.pages), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Users flat window is bounded");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Users flat window is bounded");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Users rejects an unsupported flat size
+GET {{base}}/api/admin/users?size=101
+Accept: application/json
+
+> {%
+    client.test("[negative] Users rejects an unsupported flat size", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "validation", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] Users rejects an unsupported flat size");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] Users rejects an unsupported flat size");
+            throw error;
+        }
+    });
+%}

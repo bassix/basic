@@ -1,0 +1,45 @@
+{
+ "backend": "mflux",
+ "format": "jpeg",
+ "height": 896,
+ "max_bytes": 2000000,
+ "model": "Tongyi-MAI/Z-Image-Turbo",
+ "name": "version-3-8",
+ "prompt": "bright modern shopping centre with a glass roof on a sunny summer day, looking right into a dense lively crowd of visitors filling the picture, mostly young adults in their twenties from Central Europe, groups of friends, students and young couples, varied hair, blonde, light brown, red and dark, laughing and talking, fresh and joyful mood, light summer clothing, T-shirts, summer dresses, shorts, sunglasses, camera just above head height, plain paper shopping bags, two bright orange bags, shop windows glowing softly on both sides, people further back softly out of focus, sunlight falling through the glass roof, photorealistic documentary photograph of everyday life, fresh bright summer colours with a small orange accent, authentic candid moment, warm sunlight, shot on a full-frame camera, 50mm lens, high detail. Avoid: winter clothing, jackets, coats, scarves, grey sky, sad faces, empty floor, empty space, few people, wide empty hall, close-up portrait, deformed hands, extra fingers, distorted faces, deformed bodies, logos, brand names, watermarks, readable text, letters, numbers, signage, clocks, cartoon, illustration, 3d render, oversaturated",
+ "quality": 88,
+ "quantize": 8,
+ "seed": 3127917201,
+ "steps": 9,
+ "tool": "mflux",
+ "tool_version": "unknown",
+ "width": 1600,
+ "metadata": {
+  "title": {
+   "de": "Besucher im Einkaufszentrum",
+   "en": "Visitors in a shopping centre",
+   "pl": "Odwiedzający w centrum handlowym",
+   "fr": "Visiteurs dans un centre commercial",
+   "es": "Visitantes en un centro comercial",
+   "nl": "Bezoekers in een winkelcentrum",
+   "it": "Visitatori in un centro commerciale"
+  },
+  "alt": {
+   "de": "Viele junge Menschen in Sommerkleidung gehen durch ein helles Einkaufszentrum mit Glasdach, zwei tragen orangefarbene Einkaufstaschen.",
+   "en": "Many young people in summer clothes walk through a bright shopping centre with a glass roof; two carry orange shopping bags.",
+   "pl": "Wielu młodych ludzi w letnich ubraniach idzie przez jasne centrum handlowe ze szklanym dachem, dwie osoby niosą pomarańczowe torby.",
+   "fr": "De nombreux jeunes en tenue d’été traversent un centre commercial lumineux sous une verrière ; deux d’entre eux portent un sac orange.",
+   "es": "Muchos jóvenes con ropa de verano recorren un centro comercial luminoso con techo de cristal; dos llevan bolsas naranjas.",
+   "nl": "Veel jonge mensen in zomerkleding lopen door een licht winkelcentrum met een glazen dak; twee dragen een oranje tas.",
+   "it": "Molti giovani in abiti estivi attraversano un centro commerciale luminoso con il tetto in vetro; due portano borse arancioni."
+  },
+  "caption": {
+   "de": "Die neue Statistik zeigt, wie viele Menschen Ihre Website besuchen.",
+   "en": "The new statistics show how many people visit your website.",
+   "pl": "Nowe statystyki pokazują, ile osób odwiedza Państwa witrynę.",
+   "fr": "Les nouvelles statistiques montrent combien de personnes visitent votre site.",
+   "es": "Las nuevas estadísticas muestran cuántas personas visitan su sitio web.",
+   "nl": "De nieuwe statistieken laten zien hoeveel mensen uw website bezoeken.",
+   "it": "Le nuove statistiche mostrano quante persone visitano il suo sito."
+  }
+ }
+}

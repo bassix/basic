@@ -1,0 +1,115 @@
+@reference "#basic.css";
+
+:host {
+  @apply contents;
+
+  dialog {
+    @apply m-auto w-11/12 max-w-128 rounded-lg bg-surface p-0 text-on-surface shadow-high @container/dialog;
+
+    &::backdrop {
+      @apply bg-scrim/40;
+    }
+  }
+
+  // a long word without spaces (a name, an address) breaks inside the panel instead of running out of the dialog
+  .panel {
+    @apply flex h-full max-h-full min-w-0 flex-col gap-4 p-6 wrap-break-word;
+  }
+
+  // The title and body scroll together; the footer keeps its place even when the title fills the viewport.
+  .scroll-region {
+    @apply -mx-2 -my-1 flex min-h-0 min-w-0 flex-auto flex-col gap-4 overflow-auto px-2 py-1;
+  }
+
+  header {
+    @apply flex shrink-0 items-start justify-between gap-4;
+
+    h2 {
+      @apply min-w-0 hyphens-none text-headline-5 text-on-surface wrap-break-word;
+    }
+  }
+
+  // Horizontal padding on the scroll region leaves room for field focus rings without moving the panel grid.
+  .body {
+    @apply min-w-0 flex-auto shrink-0 py-1 text-body-1 text-on-surface;
+  }
+
+  // Actions sit on one line, wrap on a phone and keep one gap; a projected wrapper div gets the same (basics/_dialog.scss).
+  footer {
+    @apply flex shrink-0 flex-wrap justify-end gap-3 border-t border-transparent empty:hidden;
+
+    &.content-below {
+      @apply border-outline;
+    }
+  }
+}
+
+// the drawer: full height at the right edge
+:host dialog[data-placement='end'] {
+  @apply mr-0 ml-auto h-full max-h-none w-full max-w-96 rounded-none rounded-l-lg;
+}
+
+// the drawer at the left edge, such as the admin navigation on small screens: 86 % of the width, at most 304 px (spec 4.2)
+:host dialog[data-placement='start'] {
+  @apply mr-auto ml-0 h-full max-h-none w-86/100 max-w-76 rounded-none rounded-r-lg;
+
+  header:has([dialog-brand]:not(:empty)) h2 {
+    @apply sr-only;
+  }
+}
+
+// the full-screen overlay, such as the menu of the header on small screens
+:host dialog[data-placement='fullscreen'] {
+  @apply m-0 h-full max-h-none w-full max-w-none rounded-none;
+
+  > .panel > .scroll-region {
+    @apply side-panel-dialog-scrollport;
+  }
+}
+
+:host dialog[data-size='large'] {
+  @apply h-5/6 max-w-240;
+}
+
+:host dialog[data-size='content'] {
+  @apply max-h-dvh max-w-240;
+}
+
+:host dialog[data-placement='center'][data-size='default'],
+:host dialog[data-size='content'] {
+  @apply h-fit overflow-hidden;
+
+  &[open] {
+    @apply flex flex-col;
+  }
+
+  .panel {
+    @apply h-auto min-h-0 flex-1;
+  }
+}
+
+// Container rem units follow enlarged text; a normal phone keeps the original padding and title row.
+@container dialog (width < 16rem) {
+  :host {
+    .panel {
+      @apply gap-3 p-2;
+    }
+
+    .scroll-region {
+      @apply gap-3;
+    }
+
+    header {
+      @apply flex-col gap-2;
+
+      h2 {
+        @apply w-full;
+      }
+
+      // Close keeps its first keyboard stop while giving the title the whole row below it.
+      bx-icon-button {
+        @apply order-first self-end;
+      }
+    }
+  }
+}

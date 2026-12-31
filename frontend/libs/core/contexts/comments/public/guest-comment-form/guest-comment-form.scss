@@ -1,0 +1,57 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  form,
+  .placeholder,
+  .success {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  h3 {
+    @apply text-headline-3 text-heading;
+  }
+
+  .identity {
+    @apply grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2;
+  }
+
+  .identity bx-form-field {
+    @apply min-w-0;
+  }
+
+  .identity bx-input {
+    @apply min-h-12;
+  }
+
+  .message-control {
+    @apply min-h-32;
+  }
+
+  .counter {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .account-name {
+    @apply wrap-anywhere;
+  }
+
+  .honeypot {
+    @apply hidden;
+  }
+
+  .actions {
+    @apply grid min-h-button-md sm:flex;
+  }
+
+  a {
+    @apply underline underline-offset-2;
+  }
+
+  @media (scripting: none) {
+    .placeholder {
+      @apply hidden;
+    }
+  }
+}

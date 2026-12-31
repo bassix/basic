@@ -1,0 +1,25 @@
+<div class="tile" [class.linked]="!!href()">
+  <div class="media"><ng-content select="[media]" /></div>
+  <bx-icon class="icon" [name]="icon()" />
+  <div class="heading" role="heading" [attr.aria-level]="level()">{{ heading() }}</div>
+  <div class="text"><ng-content /></div>
+  @if (href(); as target) {
+    @if (external()) {
+      <a class="link" [href]="target" [attr.aria-label]="linkLabel() || heading()">
+        {{ linkLabel() }}
+        <bx-icon name="arrow_forward" />
+      </a>
+    } @else {
+      <a
+        class="link"
+        [attr.aria-label]="linkLabel() || heading()"
+        [routerLink]="target"
+        [fragment]="fragment()"
+        [queryParamsHandling]="preserveQuery() ? 'preserve' : null"
+      >
+        {{ linkLabel() }}
+        <bx-icon name="arrow_forward" />
+      </a>
+    }
+  }
+</div>

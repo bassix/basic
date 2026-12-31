@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "blog-7",
+  "prompt": "a very attractive German woman of Central European appearance in her late twenties with shoulder-length light brown hair and natural make-up, a creative freelancer, laughing outdoors on a sunny street in a Rhineland town at golden hour, holding a takeaway coffee cup in one hand, a canvas tote bag over her shoulder, casual stylish jacket and jeans, relaxed after-work mood, nothing hanging around her neck, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 3643726607,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Selbstständig sichtbar",
+      "en": "A freelancer's presence",
+      "fr": "La présence en ligne d’une indépendante",
+      "es": "La presencia digital de una profesional autónoma",
+      "it": "La presenza online di una libera professionista",
+      "nl": "Een zelfstandige in beeld",
+      "pl": "Wizerunek freelancerki w sieci"
+    },
+    "alt": {
+      "de": "Eine Frau mit Kaffeebecher und Stofftasche steht auf einer sonnigen Straße.",
+      "en": "A woman with a coffee cup and canvas bag stands on a sunny street.",
+      "fr": "Une femme avec un gobelet de café et un sac en toile se tient dans une rue ensoleillée.",
+      "es": "Una mujer con un vaso de café y una bolsa de tela está de pie en una calle soleada.",
+      "it": "Una donna con un bicchiere di caffè e una borsa di tela è in piedi in una strada soleggiata.",
+      "nl": "Een vrouw met een beker koffie en een stoffen tas staat in een zonnige straat.",
+      "pl": "Kobieta z kubkiem kawy i płócienną torbą stoi na słonecznej ulicy."
+    },
+    "caption": {
+      "de": "Fiktives Freelancer-Porträt aus dem Agenturblog.",
+      "en": "A fictional freelancer portrait from the agency blog.",
+      "fr": "Le portrait fictif d’une indépendante présenté sur le blog de l’agence.",
+      "es": "El retrato ficticio de una profesional autónoma en el blog de la agencia.",
+      "it": "Il ritratto immaginario di una libera professionista dal blog dell’agenzia.",
+      "nl": "Een fictief portret van een freelancer op het blog van het bureau.",
+      "pl": "Fikcyjny portret freelancerki z bloga agencji."
+    }
+  }
+}

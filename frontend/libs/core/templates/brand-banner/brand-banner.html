@@ -1,0 +1,30 @@
+<picture>
+  @if (chosen(); as banner) {
+    <source [srcset]="source(banner, 'webp')" [attr.sizes]="sizes()" type="image/webp" />
+  } @else {
+    <source
+      media="(prefers-color-scheme: dark)"
+      [srcset]="source(dark, 'webp')"
+      [attr.sizes]="sizes()"
+      type="image/webp"
+    />
+    <source
+      media="(prefers-color-scheme: dark)"
+      [srcset]="source(dark, 'jpg')"
+      [attr.sizes]="sizes()"
+      type="image/jpeg"
+    />
+    <source [srcset]="source(light, 'webp')" [attr.sizes]="sizes()" type="image/webp" />
+  }
+  <img
+    [src]="(chosen() ?? light) + '.jpg'"
+    [attr.srcset]="source(chosen() ?? light, 'jpg')"
+    [attr.sizes]="sizes()"
+    [attr.width]="width"
+    [attr.height]="height"
+    [attr.loading]="priority() ? null : 'lazy'"
+    [attr.fetchpriority]="priority() ? 'high' : null"
+    decoding="async"
+    [alt]="alt()"
+  />
+</picture>

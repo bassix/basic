@@ -1,0 +1,3262 @@
+{
+  "customers": [
+    {
+      "id": "tischlerei-varenkamp",
+      "kind": "company",
+      "companyName": "Tischlerei Varenkamp GmbH",
+      "vatId": "DE812345676",
+      "shared": true,
+      "daysAgo": 705,
+      "persons": [
+        {
+          "email": "henrik.varenkamp@tischlerei-varenkamp.example",
+          "firstName": "Henrik",
+          "lastName": "Varenkamp",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 700,
+            "acceptedDaysAgo": 698,
+            "lastLoginDaysAgo": 2
+          },
+          "contacts": [
+            {
+              "kind": "mobile",
+              "value": "+49 171 39200 03",
+              "shared": true
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 104",
+          "label": "Büro",
+          "shared": true
+        },
+        {
+          "kind": "fax",
+          "value": "+49 221 4710 105",
+          "shared": true
+        },
+        {
+          "kind": "email",
+          "value": "info@tischlerei-varenkamp.example",
+          "label": "Allgemein",
+          "shared": true
+        },
+        {
+          "kind": "email",
+          "value": "rechnung@tischlerei-varenkamp.example",
+          "label": "Rechnungen",
+          "entered": "customer"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "office",
+          "company": "Tischlerei Varenkamp GmbH",
+          "street": "Venloer Straße 318",
+          "postalCode": "50823",
+          "city": "Köln",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing"]
+        },
+        {
+          "id": "workshop",
+          "firstName": "Henrik",
+          "lastName": "Varenkamp",
+          "company": "Tischlerei Varenkamp GmbH",
+          "street": "Vogelsanger Straße 291",
+          "line2": "Werkstatt, Tor 2",
+          "postalCode": "50825",
+          "city": "Köln",
+          "country": "DE",
+          "entered": "customer",
+          "defaultFor": ["shipping"]
+        }
+      ]
+    },
+    {
+      "id": "physio-wintermoor",
+      "kind": "company",
+      "companyName": "Physiotherapie Wintermoor & Thielenberg GbR",
+      "daysAgo": 380,
+      "persons": [
+        {
+          "email": "svenja.wintermoor@physio-wintermoor.example",
+          "firstName": "Svenja",
+          "lastName": "Wintermoor",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "invited",
+            "daysAgo": 1,
+            "mail": "accepted"
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 106",
+          "label": "Anmeldung",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "practice",
+          "company": "Physiotherapie Wintermoor & Thielenberg GbR",
+          "street": "Bonner Straße 87",
+          "postalCode": "50677",
+          "city": "Köln",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "ellerbruch-gartenbau",
+      "kind": "company",
+      "companyName": "Ellerbruch Garten- und Landschaftsbau GmbH & Co. KG",
+      "vatId": "DE298765438",
+      "shared": true,
+      "daysAgo": 640,
+      "persons": [
+        {
+          "email": "matthias@ellerbruch-gartenbau.example",
+          "firstName": "Matthias",
+          "lastName": "Ellerbruch",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 636,
+            "acceptedDaysAgo": 630,
+            "lastLoginDaysAgo": 11
+          },
+          "contacts": [
+            {
+              "kind": "mobile",
+              "value": "+49 176 040690 04",
+              "label": "Baustelle",
+              "shared": true
+            },
+            {
+              "kind": "mobile",
+              "value": "+49 171 39200 05",
+              "label": "privat"
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "email",
+          "value": "buero@ellerbruch-gartenbau.example",
+          "label": "Büro",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "office",
+          "company": "Ellerbruch Garten- und Landschaftsbau GmbH & Co. KG",
+          "street": "Neusser Straße 54",
+          "postalCode": "41541",
+          "city": "Dormagen",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing"]
+        },
+        {
+          "id": "yard",
+          "company": "Ellerbruch Garten- und Landschaftsbau",
+          "street": "Industriestraße 7",
+          "line2": "Betriebshof",
+          "postalCode": "41541",
+          "city": "Dormagen",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["shipping"]
+        }
+      ]
+    },
+    {
+      "id": "buchhandlung-zollernfeld",
+      "kind": "company",
+      "companyName": "Buchhandlung Zollernfeld e. K.",
+      "daysAgo": 720,
+      "persons": [
+        {
+          "email": "irene.zollernfeld@example.org",
+          "firstName": "Irene",
+          "lastName": "Zollernfeld",
+          "locale": "de",
+          "function": "Geschäftsführung"
+        },
+        {
+          "id": "team0",
+          "lastName": "Henke",
+          "email": "henke@zollernfeld.example",
+          "locale": "de",
+          "function": "Einkauf",
+          "contacts": [
+            {
+              "kind": "phone",
+              "value": "+49 221 4710 180"
+            }
+          ]
+        },
+        {
+          "id": "team1",
+          "lastName": "Merten",
+          "email": "merten@zollernfeld.example",
+          "locale": "de",
+          "function": "Buchhaltung",
+          "contacts": [
+            {
+              "kind": "phone",
+              "value": "+49 221 4710 181"
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "fax",
+          "value": "+49 221 4710 301"
+        },
+        {
+          "kind": "fax",
+          "value": "+49 221 4710 190",
+          "label": "Lager 1"
+        },
+        {
+          "kind": "fax",
+          "value": "+49 221 4710 191",
+          "label": "Lager 2"
+        },
+        {
+          "kind": "fax",
+          "value": "+49 221 4710 192",
+          "label": "Lager 3"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "shop",
+          "company": "Buchhandlung Zollernfeld",
+          "street": "Oberstraße 31",
+          "postalCode": "41460",
+          "city": "Neuss",
+          "country": "DE",
+          "defaultFor": [
+            "billing",
+            "shipping"
+          ]
+        },
+        {
+          "id": "lager0",
+          "company": "Buchhandlung Zollernfeld e. K.",
+          "street": "Hauptstraße 45",
+          "postalCode": "50667",
+          "city": "Köln",
+          "country": "DE"
+        },
+        {
+          "id": "lager1",
+          "company": "Buchhandlung Zollernfeld e. K.",
+          "street": "Hauptstraße 46",
+          "postalCode": "50667",
+          "city": "Köln",
+          "country": "DE"
+        }
+      ]
+    },
+    {
+      "id": "roesterei-nordholtz",
+      "kind": "company",
+      "companyName": "Kaffeerösterei Nordholtz UG (haftungsbeschränkt)",
+      "vatId": "DE314159265",
+      "entered": "customer",
+      "daysAgo": 210,
+      "persons": [
+        {
+          "email": "jannik@roesterei-nordholtz.example",
+          "firstName": "Jannik",
+          "lastName": "Nordholtz",
+          "locale": "de",
+          "entered": "customer",
+          "account": {
+            "state": "active",
+            "daysAgo": 210,
+            "lastLoginDaysAgo": 0
+          },
+          "contacts": [
+            {
+              "kind": "mobile",
+              "value": "+49 176 040690 06",
+              "entered": "customer"
+            }
+          ]
+        }
+      ],
+      "addresses": [
+        {
+          "id": "roastery",
+          "company": "Kaffeerösterei Nordholtz",
+          "street": "Ackerstraße 119",
+          "postalCode": "40233",
+          "city": "Düsseldorf",
+          "country": "DE",
+          "entered": "customer",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "kanzlei-sandforth",
+      "kind": "company",
+      "companyName": "Sandforth & Kröning Partnerschaft von Rechtsanwälten mbB",
+      "vatId": "DE271828183",
+      "shared": true,
+      "daysAgo": 560,
+      "persons": [
+        {
+          "email": "f.sandforth@kanzlei-sandforth.example",
+          "firstName": "Friederike",
+          "lastName": "Sandforth",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "deactivated",
+            "daysAgo": 556,
+            "from": "active",
+            "acceptedDaysAgo": 551,
+            "lastLoginDaysAgo": 96
+          },
+          "contacts": [
+            {
+              "kind": "phone",
+              "value": "+49 221 4710 331",
+              "shared": true
+            },
+            {
+              "kind": "fax",
+              "value": "+49 221 4710 332",
+              "label": "Sekretariat"
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 302",
+          "label": "Sekretariat",
+          "shared": true
+        },
+        {
+          "kind": "fax",
+          "value": "+49 221 4710 303",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "office",
+          "company": "Sandforth & Kröning PartG mbB",
+          "street": "Kasernenstraße 14",
+          "postalCode": "40213",
+          "city": "Düsseldorf",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "radwerk-speichenhof",
+      "kind": "company",
+      "companyName": "Radwerk Speichenhof GmbH",
+      "vatId": "DE161803391",
+      "shared": true,
+      "daysAgo": 455,
+      "persons": [
+        {
+          "email": "deniz.arslan@radwerk-speichenhof.example",
+          "firstName": "Deniz",
+          "lastName": "Arslan",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 452,
+            "acceptedDaysAgo": 449,
+            "lastLoginDaysAgo": 5
+          },
+          "contacts": [
+            {
+              "kind": "mobile",
+              "value": "+49 171 39200 07",
+              "shared": true
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 107",
+          "label": "Laden",
+          "shared": true
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 108",
+          "label": "Werkstatt",
+          "shared": true
+        },
+        {
+          "kind": "email",
+          "value": "werkstatt@radwerk-speichenhof.example",
+          "entered": "customer"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "shop",
+          "company": "Radwerk Speichenhof GmbH",
+          "street": "Neusser Straße 244",
+          "postalCode": "50733",
+          "city": "Köln",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "steuerberatung-muehlenkord",
+      "kind": "company",
+      "companyName": "Mühlenkord & Partner Steuerberatungsgesellschaft mbH",
+      "vatId": "DE141421351",
+      "daysAgo": 300,
+      "persons": [
+        {
+          "email": "annette.muehlenkord@stb-muehlenkord.example",
+          "firstName": "Annette",
+          "lastName": "Mühlenkord",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "invited",
+            "daysAgo": 34,
+            "mail": "accepted"
+          },
+          "contacts": [
+            {
+              "kind": "fax",
+              "value": "+49 221 4710 333"
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 304",
+          "label": "Zentrale"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "office",
+          "company": "Mühlenkord & Partner Steuerberatungsgesellschaft mbH",
+          "street": "Dönhoffstraße 22",
+          "postalCode": "51373",
+          "city": "Leverkusen",
+          "country": "DE",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "hofladen-erlenbroich",
+      "kind": "company",
+      "companyName": "Hofladen Erlenbroich GbR",
+      "daysAgo": 150,
+      "contacts": [
+        {
+          "kind": "mobile",
+          "value": "+49 176 040690 08"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "farm",
+          "company": "Hofladen Erlenbroich",
+          "street": "Dorfstraße 8",
+          "postalCode": "41516",
+          "city": "Grevenbroich",
+          "country": "DE",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "zahnarztpraxis-brelling",
+      "kind": "company",
+      "companyName": "Zahnarztpraxis Dr. Brelling & Kollegen",
+      "shared": true,
+      "daysAgo": 610,
+      "persons": [
+        {
+          "email": "tobias.brelling@praxis-brelling.example",
+          "firstName": "Tobias",
+          "lastName": "Brelling",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 604,
+            "acceptedDaysAgo": 600,
+            "lastLoginDaysAgo": 33
+          },
+          "contacts": [
+            {
+              "kind": "email",
+              "value": "praxisleitung@praxis-brelling.example"
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 109",
+          "label": "Anmeldung",
+          "shared": true
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 110",
+          "label": "Labor"
+        },
+        {
+          "kind": "fax",
+          "value": "+49 221 4710 111",
+          "shared": true
+        },
+        {
+          "kind": "email",
+          "value": "anmeldung@praxis-brelling.example",
+          "label": "Anmeldung",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "practice",
+          "company": "Zahnarztpraxis Dr. Brelling & Kollegen",
+          "street": "Dürener Straße 201",
+          "line2": "2. Obergeschoss",
+          "postalCode": "50931",
+          "city": "Köln",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "uferkrone-dormagen",
+      "kind": "company",
+      "companyName": "Hotel und Restaurant Uferkrone Dormagen Betriebs- und Verwaltungsgesellschaft mbH & Co. KG",
+      "vatId": "DE577215662",
+      "shared": true,
+      "daysAgo": 530,
+      "persons": [
+        {
+          "email": "claudia.ferndahl@uferkrone-dormagen.example",
+          "firstName": "Claudia",
+          "lastName": "Ferndahl",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 524,
+            "acceptedDaysAgo": 520,
+            "lastLoginDaysAgo": 61
+          },
+          "contacts": [
+            {
+              "kind": "phone",
+              "value": "+49 221 4710 818",
+              "label": "Durchwahl",
+              "shared": true
+            },
+            {
+              "kind": "mobile",
+              "value": "+49 171 39200 61",
+              "entered": "customer"
+            },
+            {
+              "kind": "email",
+              "value": "c.ferndahl@example.org",
+              "label": "privat"
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "email",
+          "value": "empfang@uferkrone-dormagen.example",
+          "label": "Empfang",
+          "shared": true
+        },
+        {
+          "kind": "email",
+          "value": "bankett@uferkrone-dormagen.example",
+          "label": "Bankett und Tagungen",
+          "shared": true
+        },
+        {
+          "kind": "mobile",
+          "value": "+49 171 39200 09",
+          "label": "Geschäftsführung"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 810",
+          "label": "Rezeption",
+          "shared": true
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 811",
+          "label": "Reservierung",
+          "shared": true
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 812",
+          "label": "Restaurant",
+          "shared": true
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 813",
+          "label": "Bankett und Tagungen",
+          "shared": true
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 814",
+          "label": "Küche"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 815",
+          "label": "Haustechnik"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 816",
+          "label": "Buchhaltung",
+          "shared": true
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 817",
+          "label": "Nachtportier"
+        },
+        {
+          "kind": "fax",
+          "value": "+49 221 4710 820",
+          "label": "Rezeption",
+          "shared": true
+        },
+        {
+          "kind": "fax",
+          "value": "+49 221 4710 821",
+          "label": "Buchhaltung"
+        },
+        {
+          "kind": "email",
+          "value": "reservierung@uferkrone-dormagen.example",
+          "label": "Reservierung",
+          "shared": true
+        },
+        {
+          "kind": "email",
+          "value": "rechnung@uferkrone-dormagen.example",
+          "label": "Rechnungen",
+          "entered": "customer"
+        },
+        {
+          "kind": "email",
+          "value": "technik@uferkrone-dormagen.example",
+          "label": "Haustechnik"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 700",
+          "label": "Zimmer 100"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 701",
+          "label": "Zimmer 101"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 702",
+          "label": "Zimmer 102"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 703",
+          "label": "Zimmer 103"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 704",
+          "label": "Zimmer 104"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 705",
+          "label": "Zimmer 105"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 706",
+          "label": "Zimmer 106"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 707",
+          "label": "Zimmer 107"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 708",
+          "label": "Zimmer 108"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 709",
+          "label": "Zimmer 109"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 710",
+          "label": "Zimmer 110"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 711",
+          "label": "Zimmer 111"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 712",
+          "label": "Zimmer 112"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 713",
+          "label": "Zimmer 113"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 714",
+          "label": "Zimmer 114"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 715",
+          "label": "Zimmer 115"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 716",
+          "label": "Zimmer 116"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 717",
+          "label": "Zimmer 117"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 718",
+          "label": "Zimmer 118"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 719",
+          "label": "Zimmer 119"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 720",
+          "label": "Zimmer 120"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 721",
+          "label": "Zimmer 121"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 722",
+          "label": "Zimmer 122"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 723",
+          "label": "Zimmer 123"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 724",
+          "label": "Zimmer 124"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 725",
+          "label": "Zimmer 125"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 726",
+          "label": "Zimmer 126"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 727",
+          "label": "Zimmer 127"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 728",
+          "label": "Zimmer 128"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 729",
+          "label": "Zimmer 129"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 730",
+          "label": "Zimmer 130"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 731",
+          "label": "Zimmer 131"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 732",
+          "label": "Zimmer 132"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 733",
+          "label": "Zimmer 133"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 734",
+          "label": "Zimmer 134"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 735",
+          "label": "Zimmer 135"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 736",
+          "label": "Zimmer 136"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 737",
+          "label": "Zimmer 137"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 738",
+          "label": "Zimmer 138"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 739",
+          "label": "Zimmer 139"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 740",
+          "label": "Zimmer 140"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 741",
+          "label": "Zimmer 141"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 742",
+          "label": "Zimmer 142"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 743",
+          "label": "Zimmer 143"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 744",
+          "label": "Zimmer 144"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 745",
+          "label": "Zimmer 145"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 746",
+          "label": "Zimmer 146"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 747",
+          "label": "Zimmer 147"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 748",
+          "label": "Zimmer 148"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 749",
+          "label": "Zimmer 149"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 750",
+          "label": "Zimmer 150"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 751",
+          "label": "Zimmer 151"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 752",
+          "label": "Zimmer 152"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 753",
+          "label": "Zimmer 153"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 754",
+          "label": "Zimmer 154"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 755",
+          "label": "Zimmer 155"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 756",
+          "label": "Zimmer 156"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 757",
+          "label": "Zimmer 157"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 758",
+          "label": "Zimmer 158"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 759",
+          "label": "Zimmer 159"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 760",
+          "label": "Zimmer 160"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 761",
+          "label": "Zimmer 161"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 762",
+          "label": "Zimmer 162"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 763",
+          "label": "Zimmer 163"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 764",
+          "label": "Zimmer 164"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 765",
+          "label": "Zimmer 165"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 766",
+          "label": "Zimmer 166"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 767",
+          "label": "Zimmer 167"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 768",
+          "label": "Zimmer 168"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 769",
+          "label": "Zimmer 169"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 770",
+          "label": "Zimmer 170"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 771",
+          "label": "Zimmer 171"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 772",
+          "label": "Zimmer 172"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 773",
+          "label": "Zimmer 173"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 774",
+          "label": "Zimmer 174"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 775",
+          "label": "Zimmer 175"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 776",
+          "label": "Zimmer 176"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 777",
+          "label": "Zimmer 177"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 778",
+          "label": "Zimmer 178"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 779",
+          "label": "Zimmer 179"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "hotel",
+          "company": "Hotel und Restaurant Uferkrone Dormagen",
+          "street": "Rheinstraße 3",
+          "postalCode": "41541",
+          "city": "Dormagen",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": [
+            "shipping"
+          ]
+        },
+        {
+          "id": "accounts",
+          "company": "Uferkrone Betriebs- und Verwaltungsgesellschaft mbH & Co. KG",
+          "street": "Kölner Straße 96",
+          "line2": "Buchhaltung",
+          "postalCode": "41539",
+          "city": "Dormagen",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": [
+            "billing"
+          ]
+        },
+        {
+          "id": "storage",
+          "company": "Uferkrone Dormagen",
+          "street": "Hamburger Straße 12",
+          "line2": "Lager, Rampe 4",
+          "postalCode": "41540",
+          "city": "Dormagen",
+          "country": "DE"
+        }
+      ]
+    },
+    {
+      "id": "malerbetrieb-brueggenhorst-koeln",
+      "kind": "company",
+      "companyName": "Malerbetrieb Brüggenhorst GmbH",
+      "vatId": "DE265358977",
+      "daysAgo": 500,
+      "persons": [
+        {
+          "email": "ralf@maler-brueggenhorst.example",
+          "firstName": "Ralf",
+          "lastName": "Brüggenhorst",
+          "locale": "de"
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 112"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "office",
+          "company": "Malerbetrieb Brüggenhorst GmbH",
+          "street": "Berliner Straße 77",
+          "postalCode": "51063",
+          "city": "Köln",
+          "country": "DE",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "malerbetrieb-brueggenhorst-langenfeld",
+      "kind": "company",
+      "companyName": "Malerbetrieb Brueggenhorst e. K.",
+      "shared": true,
+      "daysAgo": 95,
+      "persons": [
+        {
+          "email": "uwe@malerbetrieb-brueggenhorst.example",
+          "firstName": "Uwe",
+          "lastName": "Brueggenhorst",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 93,
+            "acceptedDaysAgo": 90,
+            "lastLoginDaysAgo": 8
+          }
+        }
+      ],
+      "addresses": [
+        {
+          "id": "office",
+          "company": "Malerbetrieb Brueggenhorst",
+          "street": "Hauptstraße 131",
+          "postalCode": "40764",
+          "city": "Langenfeld (Rheinland)",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "yogaloft-elbkiesel",
+      "kind": "company",
+      "companyName": "Yogaloft Elbkiesel UG (haftungsbeschränkt)",
+      "entered": "customer",
+      "daysAgo": 330,
+      "persons": [
+        {
+          "email": "lena@yogaloft-elbkiesel.example",
+          "firstName": "Lena",
+          "lastName": "Petersen",
+          "locale": "de",
+          "entered": "customer",
+          "account": {
+            "state": "active",
+            "daysAgo": 330,
+            "lastLoginDaysAgo": 19
+          },
+          "contacts": [
+            {
+              "kind": "mobile",
+              "value": "+49 176 040690 10",
+              "entered": "customer"
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 40 66969 331",
+          "label": "Studio",
+          "entered": "customer"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "studio",
+          "company": "Yogaloft Elbkiesel",
+          "street": "Bahrenfelder Straße 201",
+          "line2": "Hinterhof, 3. Etage",
+          "postalCode": "22765",
+          "city": "Hamburg",
+          "country": "DE",
+          "entered": "customer",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "quandelbach-software",
+      "kind": "company",
+      "companyName": "Quandelbach Software GmbH",
+      "vatId": "DE 707 106 785",
+      "daysAgo": 420,
+      "persons": [
+        {
+          "email": "mirko@quandelbach.example",
+          "firstName": "Mirko",
+          "lastName": "Quandelbach",
+          "locale": "en",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 415,
+            "acceptedDaysAgo": 411,
+            "lastLoginDaysAgo": 1
+          },
+          "contacts": [
+            {
+              "kind": "mobile",
+              "value": "+49 171 39200 11",
+              "shared": true
+            },
+            {
+              "kind": "email",
+              "value": "mirko.quandelbach@example.net",
+              "label": "privat"
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 30 23125 212",
+          "label": "Office",
+          "shared": true
+        },
+        {
+          "kind": "email",
+          "value": "billing@quandelbach.example",
+          "label": "Invoices",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "office",
+          "company": "Quandelbach Software GmbH",
+          "street": "Oranienstraße 164",
+          "postalCode": "10999",
+          "city": "Berlin",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing"]
+        },
+        {
+          "id": "home",
+          "firstName": "Mirko",
+          "lastName": "Quandelbach",
+          "street": "Gneisenaustraße 52",
+          "line2": "c/o Quandelbach",
+          "postalCode": "10961",
+          "city": "Berlin",
+          "country": "DE",
+          "defaultFor": ["shipping"]
+        }
+      ]
+    },
+    {
+      "id": "naturkost-mohnwiese",
+      "kind": "company",
+      "companyName": "Naturkost Mohnwiese eG",
+      "vatId": "DE112358132",
+      "shared": true,
+      "daysAgo": 520,
+      "persons": [
+        {
+          "email": "nadine.hellwig@naturkost-mohnwiese.example",
+          "firstName": "Nadine",
+          "lastName": "Hellwig",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 516,
+            "acceptedDaysAgo": 512,
+            "lastLoginDaysAgo": 140
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 69 90009 417",
+          "shared": true
+        },
+        {
+          "kind": "fax",
+          "value": "+49 69 90009 418"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "shop",
+          "company": "Naturkost Mohnwiese eG",
+          "street": "Berger Straße 188",
+          "postalCode": "60385",
+          "city": "Frankfurt am Main",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "hasselkamp-hausverwaltung",
+      "kind": "company",
+      "companyName": "Hasselkamp Hausverwaltung GmbH",
+      "vatId": "DE223606793",
+      "daysAgo": 665,
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 69 90009 419",
+          "label": "Zentrale"
+        },
+        {
+          "kind": "phone",
+          "value": "+49 69 90009 420",
+          "label": "Notdienst"
+        },
+        {
+          "kind": "fax",
+          "value": "+49 69 90009 421"
+        },
+        {
+          "kind": "email",
+          "value": "info@hasselkamp-hausverwaltung.example"
+        },
+        {
+          "kind": "email",
+          "value": "buchhaltung@hasselkamp-hausverwaltung.example",
+          "label": "Buchhaltung"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "office",
+          "company": "Hasselkamp Hausverwaltung GmbH",
+          "street": "Oeder Weg 71",
+          "postalCode": "60318",
+          "city": "Frankfurt am Main",
+          "country": "DE",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "brauwerkstatt-hopfenlaube",
+      "kind": "company",
+      "companyName": "Brauwerkstatt Hopfenlaube GmbH",
+      "vatId": "DE173205082",
+      "shared": true,
+      "daysAgo": 240,
+      "persons": [
+        {
+          "email": "korbinian@brauwerkstatt-hopfenlaube.example",
+          "firstName": "Korbinian",
+          "lastName": "Hollerauer",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 236,
+            "acceptedDaysAgo": 232,
+            "lastLoginDaysAgo": 3
+          },
+          "contacts": [
+            {
+              "kind": "mobile",
+              "value": "+49 176 040690 12",
+              "shared": true
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 89 99998 508",
+          "label": "Ausschank",
+          "shared": true
+        },
+        {
+          "kind": "fax",
+          "value": "+49 89 99998 509",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "brewery",
+          "company": "Brauwerkstatt Hopfenlaube GmbH",
+          "street": "Wörthstraße 23",
+          "postalCode": "81667",
+          "city": "München",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing"]
+        },
+        {
+          "id": "depot",
+          "company": "Brauwerkstatt Hopfenlaube",
+          "street": "Linzer Bundesstraße 44",
+          "line2": "Auslieferungslager",
+          "postalCode": "5023",
+          "city": "Salzburg",
+          "country": "AT",
+          "phone": "+43 662 000 00 12",
+          "shared": true,
+          "defaultFor": ["shipping"]
+        }
+      ]
+    },
+    {
+      "id": "tanzschule-pannhoff",
+      "kind": "company",
+      "companyName": "Tanzschule Pannhoff e. K.",
+      "daysAgo": 690,
+      "trashedDaysAgo": 31,
+      "persons": [
+        {
+          "email": "beate@tanzschule-pannhoff.example",
+          "firstName": "Beate",
+          "lastName": "Pannhoff",
+          "locale": "de"
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 89 99998 510"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "school",
+          "company": "Tanzschule Pannhoff",
+          "street": "Hohenzollernstraße 88",
+          "postalCode": "80796",
+          "city": "München",
+          "country": "DE",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "lesegarten-horrem",
+      "kind": "company",
+      "companyName": "Förderverein Lesegarten Horrem e. V.",
+      "shared": true,
+      "daysAgo": 350,
+      "persons": [
+        {
+          "email": "gisela.marquardt@example.org",
+          "firstName": "Gisela",
+          "lastName": "Marquardt",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 345,
+            "acceptedDaysAgo": 341,
+            "lastLoginDaysAgo": 47
+          },
+          "contacts": [
+            {
+              "kind": "phone",
+              "value": "+49 221 4710 305",
+              "label": "abends",
+              "shared": true
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "email",
+          "value": "vorstand@lesegarten-horrem.example",
+          "label": "Vorstand",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "club",
+          "firstName": "Gisela",
+          "lastName": "Marquardt",
+          "company": "Förderverein Lesegarten Horrem e. V.",
+          "street": "Knechtstedener Straße 20",
+          "line2": "c/o Marquardt",
+          "postalCode": "41540",
+          "city": "Dormagen",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "kurierdienst-wesselborn",
+      "kind": "company",
+      "companyName": "Kurierdienst Wesselborn",
+      "daysAgo": 45,
+      "persons": [
+        {
+          "email": "dirk.wesselborn@example.com",
+          "firstName": "Dirk",
+          "lastName": "Wesselborn",
+          "locale": "de"
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "mobile",
+          "value": "+49 171 39200 13",
+          "label": "Fahrzeug 1"
+        },
+        {
+          "kind": "mobile",
+          "value": "+49 176 040690 14",
+          "label": "Fahrzeug 2"
+        }
+      ]
+    },
+    {
+      "id": "osteria-fontevecchia",
+      "kind": "company",
+      "companyName": "Osteria Fontevecchia GmbH",
+      "vatId": "DE466920164",
+      "shared": true,
+      "daysAgo": 20,
+      "persons": [
+        {
+          "email": "giancarlo@osteria-fontevecchia.example",
+          "firstName": "Giancarlo",
+          "lastName": "Moretti",
+          "locale": "it",
+          "shared": true,
+          "account": {
+            "state": "invited",
+            "daysAgo": 0,
+            "mail": "accepted"
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "mobile",
+          "value": "+49 171 39200 15",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "restaurant",
+          "company": "Osteria Fontevecchia GmbH",
+          "street": "Luegallee 55",
+          "postalCode": "40545",
+          "city": "Düsseldorf",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "salzachbluete-naturkosmetik",
+      "kind": "company",
+      "companyName": "Salzachblüte Naturkosmetik GmbH",
+      "vatId": "ATU31415922",
+      "shared": true,
+      "daysAgo": 480,
+      "persons": [
+        {
+          "email": "theresa@salzachbluete.example",
+          "firstName": "Theresa",
+          "lastName": "Gruber",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 474,
+            "acceptedDaysAgo": 470,
+            "lastLoginDaysAgo": 14
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+43 662 000 00 13",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "office",
+          "company": "Salzachblüte Naturkosmetik GmbH",
+          "street": "Linzer Gasse 41",
+          "postalCode": "5020",
+          "city": "Salzburg",
+          "country": "AT",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "buchbinderei-fadenheft",
+      "kind": "company",
+      "companyName": "Buchbinderei Fadenheft e.U.",
+      "vatId": "ATU27182814",
+      "daysAgo": 400,
+      "persons": [
+        {
+          "email": "florian.haidinger@buchbinderei-fadenheft.example",
+          "firstName": "Florian",
+          "lastName": "Haidinger",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "invited",
+            "daysAgo": 12,
+            "mail": "accepted"
+          }
+        }
+      ],
+      "addresses": [
+        {
+          "id": "workshop",
+          "company": "Buchbinderei Fadenheft",
+          "street": "Neubaugasse 36",
+          "line2": "Stiege 2, Tür 5",
+          "postalCode": "1070",
+          "city": "Wien",
+          "country": "AT",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "limmatbogen-treuhand",
+      "kind": "company",
+      "companyName": "Limmatbogen Treuhand AG",
+      "vatId": "CHE-316.227.762 MWST",
+      "shared": true,
+      "daysAgo": 570,
+      "persons": [
+        {
+          "email": "reto.ammann@limmatbogen-treuhand.example",
+          "firstName": "Reto",
+          "lastName": "Ammann",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 566,
+            "acceptedDaysAgo": 561,
+            "lastLoginDaysAgo": 22
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+41 44 000 00 12",
+          "label": "Empfang",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "office",
+          "company": "Limmatbogen Treuhand AG",
+          "street": "Josefstrasse 92",
+          "postalCode": "8005",
+          "city": "Zürich",
+          "country": "CH",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "atelier-eclat-de-quai",
+      "kind": "company",
+      "companyName": "Atelier Éclat de Quai Sàrl",
+      "vatId": "CHE-244.948.977 TVA",
+      "daysAgo": 310,
+      "persons": [
+        {
+          "email": "elodie.favre@eclat-de-quai.example",
+          "firstName": "Élodie",
+          "lastName": "Favre",
+          "locale": "fr"
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "mobile",
+          "value": "+41 79 000 00 12"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "studio",
+          "company": "Atelier Éclat de Quai Sàrl",
+          "street": "Rue de Bourg 18",
+          "postalCode": "1003",
+          "city": "Lausanne",
+          "country": "CH",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "pracownia-zolty-dzban",
+      "kind": "company",
+      "companyName": "Pracownia Ceramiki Żółty Dzban Sp. z o.o.",
+      "vatId": "PL5261040821",
+      "shared": true,
+      "daysAgo": 265,
+      "persons": [
+        {
+          "email": "lukasz.wisniewski@zolty-dzban.example",
+          "firstName": "Łukasz",
+          "lastName": "Wiśniewski",
+          "locale": "pl",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 260,
+            "acceptedDaysAgo": 255,
+            "lastLoginDaysAgo": 6
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+48 12 000 00 12",
+          "label": "Biuro",
+          "shared": true
+        },
+        {
+          "kind": "email",
+          "value": "zamowienia@zolty-dzban.example",
+          "label": "Zamówienia",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "studio",
+          "company": "Pracownia Ceramiki Żółty Dzban Sp. z o.o.",
+          "street": "ul. Długa 42",
+          "postalCode": "31-147",
+          "city": "Kraków",
+          "country": "PL",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "atelier-lumenne",
+      "kind": "company",
+      "companyName": "Atelier Lumenne SARL",
+      "vatId": "FR34271828180",
+      "shared": true,
+      "daysAgo": 180,
+      "persons": [
+        {
+          "email": "camille@example.org",
+          "firstName": "Camille",
+          "lastName": "Rivière",
+          "locale": "fr",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 175,
+            "acceptedDaysAgo": 171,
+            "lastLoginDaysAgo": 9
+          },
+          "contacts": [
+            {
+              "kind": "mobile",
+              "value": "+33 6 39 98 00 21",
+              "shared": true
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+33 4 65 71 00 21",
+          "label": "Atelier",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "studio",
+          "company": "Atelier Lumenne SARL",
+          "street": "28 rue Pasteur",
+          "postalCode": "69007",
+          "city": "Lyon",
+          "country": "FR",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "het-scheve-spatbord",
+      "kind": "company",
+      "companyName": "Fietsenwerkplaats Het Scheve Spatbord B.V.",
+      "vatId": "NL812345671B01",
+      "daysAgo": 75,
+      "persons": [
+        {
+          "email": "noor@example.invalid",
+          "firstName": "Noor",
+          "lastName": "van Dijk",
+          "locale": "nl",
+          "shared": true,
+          "account": {
+            "state": "invited",
+            "daysAgo": 1,
+            "mail": "failed"
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+31 77 000 00 12",
+          "label": "Winkel"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "shop",
+          "company": "Het Scheve Spatbord B.V.",
+          "street": "Parade 61",
+          "postalCode": "5911 CB",
+          "city": "Venlo",
+          "country": "NL",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "officina-portavento",
+      "kind": "company",
+      "companyName": "Officina Grafica Portavento S.r.l.",
+      "vatId": "IT02635890113",
+      "daysAgo": 12,
+      "persons": [
+        {
+          "email": "luca@example.org",
+          "firstName": "Luca",
+          "lastName": "Esempiovalle",
+          "locale": "it"
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+39 0471 000 00 12"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "office",
+          "company": "Officina Grafica Portavento S.r.l.",
+          "street": "Via Dante 14",
+          "postalCode": "39100",
+          "city": "Bolzano",
+          "region": "BZ",
+          "country": "IT",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "almazara-sierra-clarilla",
+      "kind": "company",
+      "companyName": "Almazara Sierra Clarilla S.L.",
+      "vatId": "ESB46273515",
+      "shared": true,
+      "daysAgo": 225,
+      "persons": [
+        {
+          "email": "ines.carrasco@sierra-clarilla.example",
+          "firstName": "Inés",
+          "lastName": "Carrasco",
+          "locale": "es",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 220,
+            "acceptedDaysAgo": 214,
+            "lastLoginDaysAgo": 27
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+34 96 000 00 12",
+          "label": "Oficina",
+          "shared": true
+        },
+        {
+          "kind": "fax",
+          "value": "+34 96 000 00 13"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "office",
+          "company": "Almazara Sierra Clarilla S.L.",
+          "street": "Calle de la Paz 17",
+          "postalCode": "46003",
+          "city": "Valencia",
+          "region": "Valencia",
+          "country": "ES",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "mara-feld",
+      "kind": "person",
+      "daysAgo": 9,
+      "persons": [
+        {
+          "email": "mara@example.invalid",
+          "firstName": "Mara",
+          "lastName": "Feld",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "invited",
+            "daysAgo": 1,
+            "mail": "accepted"
+          }
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Mara",
+          "lastName": "Feld",
+          "street": "Florastraße 9",
+          "postalCode": "41539",
+          "city": "Dormagen",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "olin-fablebrook",
+      "kind": "person",
+      "daysAgo": 140,
+      "persons": [
+        {
+          "email": "olin@example.org",
+          "firstName": "Olin",
+          "lastName": "Fablebrook",
+          "locale": "en",
+          "entered": "customer",
+          "account": {
+            "state": "active",
+            "daysAgo": 140,
+            "lastLoginDaysAgo": 1
+          },
+          "contacts": [
+            {
+              "kind": "mobile",
+              "value": "+49 176 040690 16",
+              "entered": "customer"
+            }
+          ]
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Olin",
+          "lastName": "Fablebrook",
+          "street": "Brüsseler Straße 64",
+          "postalCode": "50672",
+          "city": "Köln",
+          "country": "DE",
+          "entered": "customer",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "zofia-nowak",
+      "kind": "person",
+      "daysAgo": 88,
+      "persons": [
+        {
+          "email": "zofia@example.invalid",
+          "firstName": "Zofia",
+          "lastName": "Nowak",
+          "locale": "pl",
+          "entered": "customer",
+          "account": {
+            "state": "active",
+            "daysAgo": 88,
+            "lastLoginDaysAgo": 30
+          }
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Zofia",
+          "lastName": "Nowak",
+          "street": "ul. Ogrodowa 15",
+          "postalCode": "51-180",
+          "city": "Wrocław",
+          "country": "PL",
+          "entered": "customer",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "elaine-whitcombe",
+      "kind": "person",
+      "daysAgo": 200,
+      "persons": [
+        {
+          "email": "confirmed-reader@example.invalid",
+          "firstName": "Elaine",
+          "lastName": "Whitcombe",
+          "locale": "en",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 195,
+            "acceptedDaysAgo": 191,
+            "lastLoginDaysAgo": 12
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "mobile",
+          "value": "+49 171 39200 17",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Elaine",
+          "lastName": "Whitcombe",
+          "street": "Brunnenstraße 27",
+          "postalCode": "40223",
+          "city": "Düsseldorf",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "bartlomiej-golebiowski",
+      "kind": "person",
+      "daysAgo": 31,
+      "persons": [
+        {
+          "email": "bounced-reader@example.invalid",
+          "firstName": "Bartłomiej",
+          "lastName": "Gołębiowski",
+          "locale": "pl",
+          "account": {
+            "state": "invited",
+            "daysAgo": 0,
+            "mail": "failed"
+          }
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Bartłomiej",
+          "lastName": "Gołębiowski",
+          "street": "ul. Polna 8",
+          "postalCode": "60-535",
+          "city": "Poznań",
+          "country": "PL",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "sabine-hasselkamp",
+      "kind": "person",
+      "daysAgo": 58,
+      "persons": [
+        {
+          "email": "info@hasselkamp-hausverwaltung.example",
+          "firstName": "Sabine",
+          "lastName": "Hasselkamp",
+          "locale": "de",
+          "entered": "customer",
+          "account": {
+            "state": "active",
+            "daysAgo": 58,
+            "lastLoginDaysAgo": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "annegret-kuehn-westerholt",
+      "kind": "person",
+      "daysAgo": 610,
+      "persons": [
+        {
+          "email": "annegret.kuehn-westerholt@example.org",
+          "firstName": "Annegret",
+          "lastName": "Kühn-Westerholt",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 606,
+            "acceptedDaysAgo": 603,
+            "lastLoginDaysAgo": 4
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 306",
+          "shared": true
+        },
+        {
+          "kind": "mobile",
+          "value": "+49 176 040690 18",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Annegret",
+          "lastName": "Kühn-Westerholt",
+          "street": "Jülicher Landstraße 112",
+          "postalCode": "41464",
+          "city": "Neuss",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing"]
+        },
+        {
+          "id": "parents",
+          "firstName": "Hildegard",
+          "lastName": "Kühn",
+          "street": "Mühlenweg 3",
+          "line2": "bei Kühn",
+          "postalCode": "41472",
+          "city": "Neuss",
+          "country": "DE",
+          "entered": "customer",
+          "defaultFor": ["shipping"]
+        }
+      ]
+    },
+    {
+      "id": "karl-heinz-broemmelkamp",
+      "kind": "person",
+      "daysAgo": 700,
+      "persons": [
+        {
+          "email": "kh.broemmelkamp@example.net",
+          "firstName": "Karl-Heinz",
+          "lastName": "Brömmelkamp",
+          "locale": "de"
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "mobile",
+          "value": "+49 171 39200 19",
+          "label": "nur vormittags"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Karl-Heinz",
+          "lastName": "Brömmelkamp",
+          "street": "Schloßstraße 21",
+          "postalCode": "41541",
+          "city": "Dormagen",
+          "country": "DE",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "ohne-namen",
+      "kind": "person",
+      "daysAgo": 402,
+      "persons": [
+        {
+          "email": "rk1987@example.com",
+          "locale": "de"
+        }
+      ]
+    },
+    {
+      "id": "katrin-brandes",
+      "kind": "person",
+      "daysAgo": 470,
+      "persons": [
+        {
+          "email": "katrin.brandes@example.org",
+          "firstName": "Katrin",
+          "lastName": "Brandes",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 466,
+            "acceptedDaysAgo": 461,
+            "lastLoginDaysAgo": 75
+          }
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Katrin",
+          "lastName": "Brandes",
+          "street": "Zülpicher Straße 233",
+          "postalCode": "50937",
+          "city": "Köln",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "kathrin-brandes",
+      "kind": "person",
+      "daysAgo": 123,
+      "persons": [
+        {
+          "email": "kathrin.brandes@example.com",
+          "firstName": "Kathrin",
+          "lastName": "Brandes",
+          "locale": "de"
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "mobile",
+          "value": "+49 176 040690 20"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Kathrin",
+          "lastName": "Brandes",
+          "street": "Kölner Straße 58",
+          "postalCode": "51379",
+          "city": "Leverkusen",
+          "country": "DE",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "susanne-achterfeld",
+      "kind": "person",
+      "daysAgo": 540,
+      "persons": [
+        {
+          "email": "susanne.achterfeld@example.org",
+          "firstName": "Susanne",
+          "lastName": "Achterfeld",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 536,
+            "acceptedDaysAgo": 533,
+            "lastLoginDaysAgo": 205
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 307",
+          "label": "Praxis",
+          "shared": true
+        },
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 308",
+          "label": "privat"
+        },
+        {
+          "kind": "fax",
+          "value": "+49 221 4710 309"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Susanne",
+          "lastName": "Achterfeld",
+          "street": "Brehmstraße 40",
+          "line2": "Dr. med.",
+          "postalCode": "40239",
+          "city": "Düsseldorf",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "mehmet-yildirim",
+      "kind": "person",
+      "daysAgo": 285,
+      "persons": [
+        {
+          "email": "mehmet.yildirim@example.org",
+          "firstName": "Mehmet",
+          "lastName": "Yıldırım",
+          "locale": "de",
+          "entered": "customer",
+          "account": {
+            "state": "active",
+            "daysAgo": 285,
+            "lastLoginDaysAgo": 7
+          },
+          "contacts": [
+            {
+              "kind": "mobile",
+              "value": "+49 171 39200 21",
+              "entered": "customer"
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 113",
+          "entered": "customer"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Mehmet",
+          "lastName": "Yıldırım",
+          "street": "Kalker Hauptstraße 145",
+          "postalCode": "51103",
+          "city": "Köln",
+          "country": "DE",
+          "entered": "customer",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "agnieszka-wroblewska",
+      "kind": "person",
+      "daysAgo": 196,
+      "persons": [
+        {
+          "email": "agnieszka.wroblewska@example.net",
+          "firstName": "Agnieszka",
+          "lastName": "Wróblewska",
+          "locale": "pl"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Agnieszka",
+          "lastName": "Wróblewska",
+          "street": "Bismarckstraße 71",
+          "postalCode": "51373",
+          "city": "Leverkusen",
+          "country": "DE",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "jean-baptiste-lefevre",
+      "kind": "person",
+      "daysAgo": 55,
+      "persons": [
+        {
+          "email": "jb.lefevre@example.org",
+          "firstName": "Jean-Baptiste",
+          "lastName": "Lefèvre",
+          "locale": "fr",
+          "shared": true,
+          "account": {
+            "state": "invited",
+            "daysAgo": 1,
+            "mail": "accepted"
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "mobile",
+          "value": "+33 6 39 98 00 22",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Jean-Baptiste",
+          "lastName": "Lefèvre",
+          "street": "7 rue des Vosges",
+          "postalCode": "67000",
+          "city": "Strasbourg",
+          "country": "FR",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "sanne-de-vries",
+      "kind": "person",
+      "daysAgo": 170,
+      "persons": [
+        {
+          "email": "sanne.devries@example.com",
+          "firstName": "Sanne",
+          "lastName": "de Vries",
+          "locale": "nl",
+          "entered": "customer",
+          "account": {
+            "state": "active",
+            "daysAgo": 170,
+            "lastLoginDaysAgo": 2
+          }
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Sanne",
+          "lastName": "de Vries",
+          "street": "Biltstraat 133",
+          "postalCode": "3572 AP",
+          "city": "Utrecht",
+          "country": "NL",
+          "entered": "customer",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "chiara-bellandi",
+      "kind": "person",
+      "daysAgo": 290,
+      "persons": [
+        {
+          "email": "chiara.bellandi@example.net",
+          "firstName": "Chiara",
+          "lastName": "Bellandi",
+          "locale": "it"
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+39 02 000 00 12"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Chiara",
+          "lastName": "Bellandi",
+          "street": "Via Mazzini 22",
+          "postalCode": "20123",
+          "city": "Milano",
+          "region": "MI",
+          "country": "IT",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "alvaro-quintanilla",
+      "kind": "person",
+      "daysAgo": 365,
+      "persons": [
+        {
+          "email": "alvaro.quintanilla@example.org",
+          "firstName": "Álvaro",
+          "lastName": "Quintanilla",
+          "locale": "es",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 361,
+            "acceptedDaysAgo": 357,
+            "lastLoginDaysAgo": 52
+          }
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Álvaro",
+          "lastName": "Quintanilla",
+          "street": "Calle Mayor 41",
+          "line2": "3º B",
+          "postalCode": "28013",
+          "city": "Madrid",
+          "region": "Madrid",
+          "country": "ES",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "hannelore-petzold",
+      "kind": "person",
+      "daysAgo": 650,
+      "persons": [
+        {
+          "email": "hannelore.petzold@example.org",
+          "firstName": "Hannelore",
+          "lastName": "Petzold",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "deactivated",
+            "daysAgo": 645,
+            "from": "active",
+            "acceptedDaysAgo": 640,
+            "lastLoginDaysAgo": 310
+          }
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Hannelore",
+          "lastName": "Petzold",
+          "street": "Karl-Liebknecht-Straße 96",
+          "postalCode": "04275",
+          "city": "Leipzig",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "tim-oltmanns",
+      "kind": "person",
+      "daysAgo": 15,
+      "persons": [
+        {
+          "email": "tim.oltmanns@example.com",
+          "firstName": "Tim",
+          "lastName": "Oltmanns",
+          "locale": "de",
+          "entered": "customer",
+          "account": {
+            "state": "active",
+            "daysAgo": 15,
+            "lastLoginDaysAgo": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "greta-sommerfeld",
+      "kind": "person",
+      "daysAgo": 260,
+      "persons": [
+        {
+          "email": "greta.sommerfeld@example.org",
+          "firstName": "Greta",
+          "lastName": "Sommerfeld",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 256,
+            "acceptedDaysAgo": 252,
+            "lastLoginDaysAgo": 18
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 30 23125 213",
+          "shared": true
+        },
+        {
+          "kind": "mobile",
+          "value": "+49 176 040690 22",
+          "shared": true
+        },
+        {
+          "kind": "email",
+          "value": "greta@sommerfeld-illustration.example",
+          "label": "Atelier",
+          "entered": "customer"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Greta",
+          "lastName": "Sommerfeld",
+          "street": "Kollwitzstraße 77",
+          "postalCode": "10435",
+          "city": "Berlin",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing"]
+        },
+        {
+          "id": "studio",
+          "firstName": "Greta",
+          "lastName": "Sommerfeld",
+          "company": "Sommerfeld Illustration",
+          "street": "Pappelallee 24",
+          "line2": "Atelier im Hof",
+          "postalCode": "10437",
+          "city": "Berlin",
+          "country": "DE",
+          "entered": "customer",
+          "defaultFor": ["shipping"]
+        },
+        {
+          "id": "old",
+          "firstName": "Greta",
+          "lastName": "Sommerfeld",
+          "street": "Gartenstraße 5",
+          "postalCode": "14482",
+          "city": "Potsdam",
+          "country": "DE"
+        }
+      ]
+    },
+    {
+      "id": "yusuf-demirci",
+      "kind": "person",
+      "daysAgo": 110,
+      "persons": [
+        {
+          "email": "yusuf.demirci@example.net",
+          "firstName": "Yusuf",
+          "lastName": "Demirci",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "invited",
+            "daysAgo": 58,
+            "mail": "accepted"
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 40 66969 332"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Yusuf",
+          "lastName": "Demirci",
+          "street": "Grindelallee 91",
+          "postalCode": "20146",
+          "city": "Hamburg",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "marlene-huebscher",
+      "kind": "person",
+      "daysAgo": 445,
+      "persons": [
+        {
+          "email": "marlene.huebscher@example.org",
+          "firstName": "Marlene",
+          "lastName": "Hübscher",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 441,
+            "acceptedDaysAgo": 437,
+            "lastLoginDaysAgo": 25
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "mobile",
+          "value": "+41 78 000 00 12",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Marlene",
+          "lastName": "Hübscher",
+          "street": "Gerbergasse 30",
+          "postalCode": "4001",
+          "city": "Basel",
+          "country": "CH",
+          "shared": true,
+          "defaultFor": ["billing"]
+        },
+        {
+          "id": "weekend",
+          "firstName": "Marlene",
+          "lastName": "Hübscher",
+          "street": "Hauptstraße 44",
+          "line2": "Paketannahme",
+          "postalCode": "79576",
+          "city": "Weil am Rhein",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["shipping"]
+        }
+      ]
+    },
+    {
+      "id": "lukas-brandstaetter",
+      "kind": "person",
+      "daysAgo": 505,
+      "persons": [
+        {
+          "email": "lukas.brandstaetter@example.com",
+          "firstName": "Lukas",
+          "lastName": "Brandstätter",
+          "locale": "de"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Lukas",
+          "lastName": "Brandstätter",
+          "street": "Sporgasse 19",
+          "postalCode": "8010",
+          "city": "Graz",
+          "country": "AT",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "wolfgang-kessenich",
+      "kind": "person",
+      "daysAgo": 715,
+      "trashedDaysAgo": 204,
+      "persons": [
+        {
+          "email": "w.kessenich@example.org",
+          "firstName": "Wolfgang",
+          "lastName": "Kessenich",
+          "locale": "de"
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 114"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Wolfgang",
+          "lastName": "Kessenich",
+          "street": "Siegburger Straße 215",
+          "postalCode": "50679",
+          "city": "Köln",
+          "country": "DE",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "paula-engbers",
+      "kind": "person",
+      "daysAgo": 330,
+      "trashedDaysAgo": 6,
+      "persons": [
+        {
+          "email": "paula.engbers@example.net",
+          "firstName": "Paula",
+          "lastName": "Engbers",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "deactivated",
+            "daysAgo": 326,
+            "from": "active",
+            "acceptedDaysAgo": 322,
+            "lastLoginDaysAgo": 40
+          }
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Paula",
+          "lastName": "Engbers",
+          "street": "Wolbecker Straße 58",
+          "postalCode": "48155",
+          "city": "Münster",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "selin-kaya",
+      "kind": "person",
+      "daysAgo": 75,
+      "persons": [
+        {
+          "email": "selin.kaya@example.org",
+          "firstName": "Selin",
+          "lastName": "Kaya",
+          "locale": "de",
+          "entered": "customer",
+          "account": {
+            "state": "active",
+            "daysAgo": 75,
+            "lastLoginDaysAgo": 3
+          },
+          "contacts": [
+            {
+              "kind": "mobile",
+              "value": "+49 171 39200 23",
+              "entered": "customer"
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 69 90009 422",
+          "label": "Büro",
+          "entered": "customer"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Selin",
+          "lastName": "Kaya",
+          "street": "Schweizer Straße 63",
+          "postalCode": "60594",
+          "city": "Frankfurt am Main",
+          "country": "DE",
+          "entered": "customer",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "bernd-hagemeister",
+      "kind": "person",
+      "daysAgo": 185,
+      "persons": [
+        {
+          "email": "bernd.hagemeister@example.com",
+          "firstName": "Bernd",
+          "lastName": "Hagemeister",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "deactivated",
+            "daysAgo": 180,
+            "from": "invited",
+            "mail": "accepted"
+          }
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Bernd",
+          "lastName": "Hagemeister",
+          "street": "Bahnhofstraße 37",
+          "postalCode": "41539",
+          "city": "Dormagen",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "constanze-von-hohenlinden",
+      "kind": "person",
+      "daysAgo": 590,
+      "persons": [
+        {
+          "email": "c.hohenlinden@example.org",
+          "firstName": "Constanze",
+          "lastName": "von Hohenlinden",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 585,
+            "acceptedDaysAgo": 581,
+            "lastLoginDaysAgo": 13
+          }
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 310",
+          "shared": true
+        },
+        {
+          "kind": "fax",
+          "value": "+49 221 4710 311",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Constanze",
+          "lastName": "von Hohenlinden",
+          "street": "Adenauerallee 131",
+          "postalCode": "53113",
+          "city": "Bonn",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "lea-sophie-kraemer",
+      "kind": "person",
+      "daysAgo": 3,
+      "persons": [
+        {
+          "email": "lea-sophie.kraemer@example.net",
+          "firstName": "Lea-Sophie",
+          "lastName": "Krämer",
+          "locale": "de"
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "mobile",
+          "value": "+49 176 040690 24"
+        }
+      ]
+    },
+    {
+      "id": "dachdeckerei-lattenkamp",
+      "kind": "company",
+      "companyName": "Dachdeckerei Lattenkamp GmbH",
+      "vatId": "DE301029991",
+      "daysAgo": 130,
+      "persons": [
+        {
+          "lastName": "Lattenkamp",
+          "locale": "de",
+          "contacts": [
+            {
+              "kind": "mobile",
+              "value": "+49 171 39200 62",
+              "label": "Baustelle"
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 221 4710 312",
+          "label": "Büro"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "office",
+          "company": "Dachdeckerei Lattenkamp GmbH",
+          "street": "Bergheimer Straße 212",
+          "postalCode": "41464",
+          "city": "Neuss",
+          "country": "DE",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "weinkontor-sao-leandro",
+      "kind": "company",
+      "companyName": "Weinkontor São Leandro GmbH",
+      "vatId": "DE414213566",
+      "shared": true,
+      "daysAgo": 160,
+      "persons": [
+        {
+          "email": "ines@weinkontor-sao-leandro.example",
+          "firstName": "Inês",
+          "lastName": "Carvalhal",
+          "locale": "de",
+          "shared": true,
+          "account": {
+            "state": "active",
+            "daysAgo": 156,
+            "acceptedDaysAgo": 150,
+            "lastLoginDaysAgo": 5
+          },
+          "contacts": [
+            {
+              "kind": "mobile",
+              "value": "+49 171 39200 63",
+              "shared": true
+            }
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 40 66969 333",
+          "label": "Laden",
+          "shared": true
+        },
+        {
+          "kind": "fax",
+          "value": "+49 40 66969 334"
+        },
+        {
+          "kind": "email",
+          "value": "bestellung@weinkontor-sao-leandro.example",
+          "label": "Bestellungen",
+          "shared": true
+        }
+      ],
+      "addresses": [
+        {
+          "id": "shop",
+          "company": "Weinkontor São Leandro GmbH",
+          "street": "Eppendorfer Weg 187",
+          "postalCode": "20253",
+          "city": "Hamburg",
+          "country": "DE",
+          "shared": true,
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    },
+    {
+      "id": "linnea-aberg",
+      "kind": "person",
+      "daysAgo": 77,
+      "persons": [
+        {
+          "email": "linnea.aberg@example.org",
+          "firstName": "Linnea",
+          "lastName": "Åberg",
+          "locale": "de"
+        }
+      ],
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+49 40 66969 335"
+        }
+      ],
+      "addresses": [
+        {
+          "id": "home",
+          "firstName": "Linnea",
+          "lastName": "Åberg",
+          "street": "Marienhölzungsweg 28",
+          "postalCode": "24939",
+          "city": "Flensburg",
+          "country": "DE",
+          "defaultFor": ["billing", "shipping"]
+        }
+      ]
+    }
+  ],
+  "registrations": [
+    {
+      "id": "nele-asbeck",
+      "email": "nele.asbeck@example.com",
+      "firstName": "Nele",
+      "lastName": "Asbeck",
+      "locale": "de",
+      "state": "pending",
+      "daysAgo": 2
+    },
+    {
+      "id": "tomasz-kurek",
+      "email": "tomasz.kurek@example.org",
+      "firstName": "Tomasz",
+      "lastName": "Kurek",
+      "locale": "pl",
+      "state": "pending",
+      "daysAgo": 9
+    },
+    {
+      "id": "pending-reader",
+      "email": "pending-reader@example.invalid",
+      "locale": "de",
+      "state": "pending",
+      "daysAgo": 0
+    },
+    {
+      "id": "oliver-hanbury",
+      "email": "oliver.hanbury@example.net",
+      "firstName": "Oliver",
+      "lastName": "Hanbury",
+      "locale": "en",
+      "state": "expired",
+      "daysAgo": 41
+    },
+    {
+      "id": "maelle-garnier",
+      "email": "maelle.garnier@example.org",
+      "firstName": "Maëlle",
+      "lastName": "Garnier",
+      "locale": "fr",
+      "state": "expired",
+      "daysAgo": 298
+    },
+    {
+      "id": "pieter-jansen",
+      "email": "pieter.jansen@example.com",
+      "firstName": "Pieter",
+      "lastName": "Jansen",
+      "locale": "nl",
+      "state": "trash",
+      "daysAgo": 66
+    }
+  ]
+}

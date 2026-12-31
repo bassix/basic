@@ -1,0 +1,68 @@
+@reference "#basic.css";
+
+// the markup comes from the API, so the rules start at the component tag (see rich-text.scss)
+bx-rich-text .body.responsive-media {
+  img.scheme-image {
+    @apply aspect-(--bx-image-ratio) object-contain;
+  }
+
+  // The editorial rhythm of a content page and a post: room above each section, a bold lead-in marked by a
+  // rule and a quote with weight. Lists keep the shared default rhythm from rich-text.scss.
+  h2 {
+    @apply mt-12 text-headline-3-m md:mt-16 md:text-headline-3;
+  }
+
+  h3 {
+    @apply mt-8 text-headline-4;
+  }
+
+  h2 + p {
+    @apply mt-4;
+  }
+
+  strong {
+    @apply text-heading;
+  }
+
+  // a paragraph that opens with bold text names its point first
+  p.bx-content-lead {
+    @apply border-l-4 border-primary pl-4;
+  }
+
+  blockquote {
+    @apply border-primary type-editorial-quote-m text-on-surface md:type-editorial-quote;
+  }
+}
+
+// Editorial HTML can opt into numbered steps; plain Markdown lists retain native decimal markers.
+bx-rich-text .body ol.bx-content-steps {
+  @apply flex list-none flex-col gap-4 p-0;
+
+  > li {
+    @apply relative rounded-md border border-outline-variant bg-surface-container-lowest py-4 pr-5 pl-16;
+    @apply before:absolute before:top-3.5 before:left-4 before:flex before:size-9 before:items-center before:justify-center before:rounded-full;
+    @apply before:bg-primary-container before:text-on-primary-container before:content-list-number;
+    @apply before:type-reading-button-m md:before:type-reading-button;
+  }
+}
+
+// A legal text keeps the plain rhythm (no steps, no lead-in rule), with the room of the editorial pages between the
+// sections, calm lists and an address block that stands out by a rule at its side.
+bx-legal-layout bx-rich-text .body {
+  h2 {
+    @apply mt-10 text-headline-3-m md:mt-14 md:text-headline-3;
+  }
+
+  h3 {
+    @apply mt-6 text-headline-5;
+  }
+
+  ul,
+  ol {
+    @apply gap-2.5;
+  }
+
+  address {
+    @apply border-l-4 border-primary-container pl-4 not-italic;
+  }
+}

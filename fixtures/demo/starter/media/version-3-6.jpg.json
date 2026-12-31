@@ -1,0 +1,45 @@
+{
+ "backend": "mflux",
+ "format": "jpeg",
+ "height": 896,
+ "max_bytes": 2000000,
+ "model": "Tongyi-MAI/Z-Image-Turbo",
+ "name": "version-3-6",
+ "prompt": "a modular wall made of slim aluminium profile frames with interchangeable square panels in light grey and white, one single orange panel is being the only coloured one near the centre, visible precise corner joints and screws, bright workshop, no people, photorealistic industrial still life photograph, crisp focus, clean uncluttered composition, soft daylight from the side, neutral light grey tones with a small orange accent, shot on a full-frame camera, 50mm lens, high detail. Avoid: people, hands, faces, logos, brand names, watermarks, readable text, letters, numbers, signage, clocks, cartoon, illustration, 3d render, oversaturated, clutter",
+ "quality": 88,
+ "quantize": 8,
+ "seed": 3027817901,
+ "steps": 9,
+ "tool": "mflux",
+ "tool_version": "unknown",
+ "width": 1600,
+ "metadata": {
+  "title": {
+   "de": "Wand aus Platten",
+   "en": "Framed wall panels",
+   "pl": "Panele w ramach",
+   "fr": "Panneaux encadrés",
+   "es": "Paneles enmarcados",
+   "nl": "Ingelijste panelen",
+   "it": "Pannelli con cornice"
+  },
+  "alt": {
+   "de": "Wand aus Aluminiumrahmen mit hellen Platten, eine Platte ist orange.",
+   "en": "A wall of pale panels in aluminium frames with one orange panel.",
+   "pl": "Ściana z jasnych paneli w aluminiowych ramach, wśród nich jeden pomarańczowy panel.",
+   "fr": "Un mur de panneaux clairs dans des cadres en aluminium, avec un seul panneau orange.",
+   "es": "Una pared de paneles claros con marcos de aluminio y un solo panel naranja.",
+   "nl": "Een wand van lichte panelen in aluminium frames met één oranje paneel.",
+   "it": "Una parete di pannelli chiari con cornici in alluminio e un unico pannello arancione."
+  },
+  "caption": {
+   "de": "Eine orangefarbene Platte hebt sich von den hellen Platten ab.",
+   "en": "One panel breaks the pattern of pale colours.",
+   "pl": "Pomarańczowy panel wyróżnia się na jasnym tle.",
+   "fr": "Un panneau orange tranche sur le fond clair.",
+   "es": "Un panel naranja destaca sobre el fondo claro.",
+   "nl": "Eén oranje paneel valt op in de lichte wand.",
+   "it": "Un pannello arancione spicca tra quelli chiari."
+  }
+ }
+}

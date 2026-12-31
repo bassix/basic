@@ -1,0 +1,13 @@
+<picture>
+  @if (system()) {
+    <source media="(prefers-color-scheme: dark)" [srcset]="dark()" type="image/webp" />
+  }
+  <img
+    [src]="file()"
+    [width]="size()[0]"
+    [height]="size()[1]"
+    loading="lazy"
+    decoding="async"
+    [alt]="alt()"
+  />
+</picture>

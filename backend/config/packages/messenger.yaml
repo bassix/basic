@@ -1,0 +1,73 @@
+framework:
+    messenger:
+        failure_transport: failed
+
+        # Domain events (ContactRequestReceived, R-31-03) travel synchronously on `event.bus`, inside the transaction of
+        # the dispatching use case; a bus without a handler for an event is fine until the consuming package arrives.
+        default_bus: messenger.bus.default
+        buses:
+            # The media bus has no mail restart middleware or scheduler consumers.
+            # WorkerTransactionGuard stands first on every bus: after a failed message the connection counts no
+            # transaction, before the retry is stored (#3082). A worker hands a message to the bus its stamp names, so
+            # every bus can be the one that brings a message back from a queue: MediaProcessed is sent with the name of
+            # `event.bus` and routed to async. MessengerConfigTest asks it of each bus that is configured here.
+            media.bus:
+                middleware:
+                    - App\Core\Shared\Infrastructure\WorkerTransactionGuard
+                    - App\Core\Shared\Infrastructure\ModuleJobGate
+            messenger.bus.default:
+                middleware:
+                    - App\Core\Shared\Infrastructure\WorkerTransactionGuard
+                    - App\Core\Shared\Infrastructure\ModuleJobGate
+                    # Restarts a failed MailIntent only for a message that comes back from the failure transport (R-95-51).
+                    - App\Core\Mail\Infrastructure\Messenger\RestartFailedMailIntentMiddleware
+            event.bus:
+                middleware:
+                    - App\Core\Shared\Infrastructure\WorkerTransactionGuard
+                    - App\Core\Shared\Infrastructure\ModuleJobGate
+                default_middleware:
+                    enabled: true
+                    allow_no_handlers: true
+
+        transports:
+            media:
+                dsn: 'doctrine://default'
+                options:
+                    queue_name: '%app.media_queue_name%'
+                    auto_setup: false
+                    redeliver_timeout: '%app.media_redeliver_timeout%'
+                retry_strategy:
+                    service: App\Core\Media\Infrastructure\RegenerationRetryStrategy
+            # Doctrine transport on the application connection (R-95-51): a dispatch inside a transaction commits with
+            # the record. The table messenger_messages is created by messenger:setup-transports (bin/db-migrate.sh,
+            # tests/bootstrap.php), never on demand; schema_filter in doctrine.yaml keeps schema diffs away from it.
+            # redeliver_timeout (parameter app.messenger_redeliver_timeout, services.yaml) must stay above MAIL_CLAIM_TIMEOUT,
+            # otherwise Messenger redelivers a message while its worker still holds a valid claim; MailConfiguration
+            # refuses a claim timeout at or above it (MessengerConfigTest).
+            async:
+                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                options:
+                    auto_setup: false
+                    redeliver_timeout: '%app.messenger_redeliver_timeout%'
+                retry_strategy:
+                    max_retries: 3
+                    delay: 5000
+                    multiplier: 4
+            failed:
+                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                options:
+                    queue_name: failed
+                    auto_setup: false
+
+        # Mail delivery sends inside the worker through MailIntent (step 31): SendMailIntent is queued on `async` within the
+        # record's transaction (R-95-51). Symfony\Component\Mailer\Messenger\SendEmailMessage is deliberately not routed,
+        # so Mailer::send() delivers synchronously in the process that calls it.
+        routing:
+            App\Core\Media\Application\ProcessMedia: media
+            App\Core\Media\Application\RegenerateImage: media
+            App\Core\Media\Application\MediaProcessed: async
+            App\Core\Mail\Application\SendMailIntent: async
+            App\Core\Mail\Application\ArchiveMailIntent: async
+            App\Core\Shared\Application\EraseModuleBatch: async
+            # "Forgot password" of the customer area does the same work for every address; the worker decides (R-31-56).
+            App\Core\CustomerAccount\Application\CustomerResetRequested: async

@@ -1,0 +1,37 @@
+<fieldset [disabled]="disabled()">
+  <legend>{{ 'admin.blog.period.legend' | transloco }}</legend>
+  @if (!open()) {
+    <div class="folded">
+      <span>{{ 'admin.blog.period.unlimited' | transloco }}</span>
+      <bx-button variant="secondary" size="sm" [disabled]="disabled()" (click)="toggle()">{{
+        'admin.blog.period.set' | transloco
+      }}</bx-button>
+    </div>
+  } @else {
+    <div class="fields">
+      @for (side of sides; track side) {
+        @let message = error(side);
+        <bx-form-field
+          [class]="side"
+          [label]="'admin.blog.period.' + side | transloco"
+          [error]="message ? (message | transloco) : undefined"
+        >
+          <bx-input
+            type="datetime-local"
+            [step]="60"
+            [value]="time(side === 'from' ? from() : until())"
+            [disabled]="disabled()"
+            (input)="set(side, $event)"
+          />
+        </bx-form-field>
+      }
+    </div>
+    <p class="note">{{ 'admin.blog.period.hint.' + subject() | transloco: { zone: zone } }}</p>
+    @if (past()) {
+      <bx-alert tone="warning">{{ 'admin.blog.period.warning.' + subject() | transloco }}</bx-alert>
+    }
+    <bx-button variant="secondary" size="sm" [disabled]="disabled()" (click)="toggle(true)">{{
+      'admin.blog.period.remove' | transloco
+    }}</bx-button>
+  }
+</fieldset>

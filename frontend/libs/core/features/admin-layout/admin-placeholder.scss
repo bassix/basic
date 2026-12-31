@@ -1,0 +1,9 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .note {
+    @apply text-on-surface-variant;
+  }
+}

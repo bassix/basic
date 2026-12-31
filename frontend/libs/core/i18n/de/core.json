@@ -1,0 +1,1630 @@
+{
+  "palette": {
+    "search": "Suchen oder springen zu …",
+    "cancel": "Abbrechen",
+    "admin": "Verwaltung",
+    "settings": "Einstellungen",
+    "content": "Seiten und Beiträge",
+    "enquiries": "Kontaktanfragen",
+    "actions": "Aktionen",
+    "recent": "Zuletzt geöffnet",
+    "page": "Verwaltungsseite",
+    "upload": "Medien hochladen",
+    "invite": "Mitarbeiter einladen",
+    "form": "Kontaktformular auf der Website ansehen",
+    "publicContact": "Öffentliche Kontaktdaten",
+    "languages": {
+      "one": "{{count}} Sprache",
+      "few": "{{count}} Sprachen",
+      "many": "{{count}} Sprachen",
+      "other": "{{count}} Sprachen"
+    },
+    "searching": "Suche läuft …",
+    "failed": "{{group}} konnten nicht durchsucht werden.",
+    "deep": "In {{group}} nach „{{q}}“ suchen",
+    "full": "Volltext der Kontaktanfragen durchsuchen",
+    "none": "Nichts gefunden für „{{q}}“",
+    "searched": "Durchsucht wurden {{scopes}}.",
+    "nothing": "Nichts gefunden",
+    "count": "{{count}} Ergebnisse",
+    "keys": "↑↓ auswählen · ↵ öffnen · Esc schließen",
+    "shortcut": "Strg K",
+    "adminScope": "die Verwaltung",
+    "settingsScope": "die Einstellungen",
+    "titles": "die Titel in {{names}}",
+    "one": "1 Ergebnis"
+  },
+  "motion": {
+    "pause": "Animationen pausieren"
+  },
+  "language": {
+    "label": "Sprache"
+  },
+  "appearance": {
+    "label": "Erscheinungsbild",
+    "scheme": "Farbschema",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel"
+  },
+  "theme": {
+    "label": "Dunkles Design",
+    "on": "An",
+    "off": "Aus",
+    "switcher": {
+      "label": "Farbthema",
+      "basic": "Basic",
+      "indigo": "Indigo",
+      "terracotta": "Terracotta",
+      "sunset": "Sunset"
+    }
+  },
+  "nav": {
+    "skipToContent": "Zum Inhalt springen"
+  },
+  "shell": {
+    "home": "Start",
+    "breadcrumb": "Brotkrumen-Navigation",
+    "homeLabel": "{{name}} - Startseite",
+    "navLabel": "Hauptnavigation",
+    "navMore": "Mehr",
+    "navSubmenu": "Untermenü öffnen",
+    "menuOpen": "Menü öffnen",
+    "menuTitle": "Menü",
+    "operatorTitle": "Betreiber",
+    "operatorPlaceholder": "Hier stehen später die Angaben zum Betreiber.",
+    "operatorPerson": "Ansprechperson: {{name}}",
+    "operatorContacts": "Kontaktangaben",
+    "legalTitle": "Rechtliches",
+    "quickLinksTitle": "Schnellzugriff",
+    "footerLanguage": "Sprache, Seitenende",
+    "copyright": "© {{year}} {{name}}",
+    "legalNotice": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "AGB",
+    "contact": "Kontakt",
+    "account": {
+      "signIn": "Anmelden",
+      "menu": "Kontomenü, angemeldet",
+      "profile": "Mein Profil",
+      "administration": "Zur Verwaltung",
+      "signOut": "Abmelden",
+      "signOutFailed": "Die Abmeldung hat den Server nicht erreicht, Sie sind weiterhin angemeldet. Bitte versuchen Sie es erneut.",
+      "styleGuide": "Styleguide",
+      "menuNamed": "Kontomenü, angemeldet als {{name}}",
+      "signedIn": "Angemeldet",
+      "sheet": "Konto"
+    },
+    "contactTitle": "Kontakt",
+    "contactFields": {
+      "website": "Internet:",
+      "email": "E-Mail:",
+      "phone": "Tel.:",
+      "mobile": "Handy:",
+      "whatsapp": "WhatsApp:",
+      "fax": "Fax:",
+      "phoneMobile": "Tel. / Handy:"
+    },
+    "whatsappChat": "WhatsApp-Chat öffnen",
+    "contactForm": "Kontaktformular",
+    "footerNav": "Fußzeile",
+    "developedBy": "Entwickelt von",
+    "editPage": "Diese Seite bearbeiten"
+  },
+  "error": {
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "text": "Die gesuchte Seite existiert nicht.",
+      "description": "Diese Seite gibt es nicht oder nicht mehr. Über die Startseite und die Navigation erreichen Sie alle Inhalte.",
+      "home": "Zurück zur Startseite",
+      "contact": "Kontakt aufnehmen"
+    }
+  },
+  "button": {
+    "loading": "Wird geladen"
+  },
+  "link": {
+    "external": "(öffnet in einem neuen Tab)"
+  },
+  "search": {
+    "clear": "Suchtext löschen",
+    "submit": "Suchen"
+  },
+  "pagination": {
+    "back": "Zurück",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "page": "Seite {{number}}",
+    "pageSize": "Einträge pro Seite",
+    "range": "{{from}}–{{to}} von {{total}}",
+    "pageStatus": "Seite {{page}} von {{pages}}"
+  },
+  "dialog": {
+    "close": "Schließen"
+  },
+  "lightbox": {
+    "previous": "Vorheriges Bild",
+    "next": "Nächstes Bild",
+    "original": "Original ansehen",
+    "position": "Bild {{position}} von {{total}}"
+  },
+  "toast": {
+    "dismiss": "Nachricht schließen",
+    "info": "Information",
+    "success": "Erfolg",
+    "warning": "Warnung",
+    "error": "Fehler"
+  },
+  "alert": {
+    "tone": {
+      "info": "Information",
+      "success": "Erfolg",
+      "warning": "Warnung",
+      "error": "Fehler"
+    }
+  },
+  "chip": {
+    "remove": "{{label}} entfernen",
+    "count": "{{name}}, Beiträge: {{count}}"
+  },
+  "spinner": {
+    "loading": "Wird geladen"
+  },
+  "skeleton": {
+    "loading": "Inhalte werden geladen"
+  },
+  "progress": {
+    "working": "In Bearbeitung"
+  },
+  "errorState": {
+    "status": "Status",
+    "type": "Typ",
+    "instance": "Instanz"
+  },
+  "rateLimit": {
+    "title": "Zu viele Anfragen",
+    "text": "Bitte versuchen Sie es in {{wait}} erneut."
+  },
+  "loadFailure": {
+    "message": "Dieser Teil der Seite konnte nicht geladen werden.",
+    "reload": "Seite neu laden"
+  },
+  "originRefusal": {
+    "title": "Formulare funktionieren unter dieser Adresse nicht",
+    "text": "Öffnen Sie die Website unter dieser Adresse und versuchen Sie es erneut.",
+    "textNoAddress": "Öffnen Sie die Website unter ihrer offiziellen Adresse und versuchen Sie es erneut."
+  },
+  "table": {
+    "filter": "{{caption}} filtern",
+    "placeholder": "Zeilen filtern",
+    "pagination": "Seiten von {{caption}}",
+    "previous": "Vorherige",
+    "next": "Nächste",
+    "position": "Seite {{page}} von {{pages}}",
+    "sortBy": "Sortieren nach",
+    "selectAll": "Alle auf dieser Seite auswählen",
+    "sorted": "Sortiert nach {{column}}, {{direction}}",
+    "ascending": "aufsteigend",
+    "descending": "absteigend",
+    "shown": "{{count}} von {{total}} Zeilen angezeigt",
+    "noMatch": "Keine Zeilen vorhanden."
+  },
+  "trend": {
+    "today": "heute",
+    "pick": "Tag im Diagramm",
+    "day": "Tag",
+    "soFar": "{{day}}, bis jetzt",
+    "since": "Gezählt wird seit dem {{day}}",
+    "nothing": "Nichts gezählt",
+    "notYet": "Noch nicht gezählt"
+  },
+  "contact": {
+    "label": {
+      "email": "E-Mail senden an {{value}}",
+      "phone": "{{value}} anrufen",
+      "mobile": "Handy {{value}} anrufen",
+      "whatsapp": "WhatsApp-Chat mit {{value}} öffnen",
+      "fax": "Fax: {{value}}"
+    },
+    "noscript": "Kontaktdaten erfordern JavaScript.",
+    "noscriptLink": "Zum Kontaktformular.",
+    "form": {
+      "name": "Name",
+      "email": "E-Mail-Adresse",
+      "subject": "Betreff (optional)",
+      "message": "Nachricht",
+      "consent": "Ich habe die Datenschutzhinweise zur Kenntnis genommen.",
+      "privacyNotice": "Ihre Angaben werden verwendet, um Ihre Anfrage zu beantworten. Einzelheiten:",
+      "privacy": "Datenschutzerklärung",
+      "submit": "Nachricht senden",
+      "requiredNote": "* Pflichtfeld"
+    },
+    "attachments": {
+      "label": "Anhänge (optional)",
+      "hint": "Erlaubt: {{types}}, bis zu {{count}} Dateien mit je {{size}}.",
+      "needsJs": "Dateien anhängen braucht JavaScript. Sie können Ihre Nachricht auch ohne Dateien senden.",
+      "done": "Angehängt",
+      "notAttached": "Nicht angehängt",
+      "remove": "{{name}} entfernen",
+      "progress": "Fortschritt des Hochladens von {{name}}",
+      "error": {
+        "tooMany": "Es sind schon genug Dateien angehängt.",
+        "tooLarge": "Die Datei ist zu groß.",
+        "type": "Diese Datei wird nicht akzeptiert.",
+        "empty": "Die Datei ist leer.",
+        "failed": "Das Hochladen ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+        "limited": "Zu viele Uploads. Bitte versuchen Sie es später erneut.",
+        "busy": "Für ein paar Minuten können keine Dateien hochgeladen werden. Bitte versuchen Sie es gleich noch einmal oder senden Sie Ihre Nachricht ohne die Datei."
+      },
+      "lost": {
+        "title": "Die Dateien wurden nicht angehängt",
+        "text": "Wählen Sie die Dateien erneut aus und senden Sie Ihre Nachricht noch einmal."
+      },
+      "choose": "Dateien auswählen",
+      "drop": "oder hier ablegen",
+      "dropActive": "Dateien zum Anhängen ablegen"
+    },
+    "error": {
+      "required": "Bitte füllen Sie dieses Feld aus.",
+      "tooShort": "Bitte geben Sie mindestens {{min}} Zeichen ein.",
+      "tooLong": "Bitte verwenden Sie höchstens {{max}} Zeichen.",
+      "invalid": "Bitte prüfen Sie dieses Feld.",
+      "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      "consent": "Bitte bestätigen Sie die Datenschutzhinweise vor dem Senden.",
+      "failed": {
+        "title": "Die Nachricht konnte nicht gesendet werden",
+        "text": "Die Zustellung konnte nicht bestätigt werden. Bitte versuchen Sie es gleich noch einmal."
+      },
+      "expired": {
+        "title": "Das Formular ist abgelaufen",
+        "text": "Bitte laden Sie die Seite neu und senden Sie Ihre Nachricht erneut."
+      }
+    },
+    "thanks": {
+      "title": "Vielen Dank!",
+      "text": "Ihre Nachricht wurde gesendet. Wir antworten an die angegebene E-Mail-Adresse.",
+      "home": "Zurück zur Startseite"
+    },
+    "channel": {
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "whatsapp": "WhatsApp",
+      "mobile": "Handy"
+    }
+  },
+  "newsletter": {
+    "home": "Zurück zur Startseite",
+    "error": {
+      "failed": "Etwas ist schiefgegangen. Bitte versuchen Sie es gleich noch einmal."
+    },
+    "signup": {
+      "email": "E-Mail-Adresse",
+      "emailLabel": "E-Mail-Adresse für den Newsletter",
+      "consent": "Ich möchte den Newsletter per E-Mail erhalten. Ich kann mich jederzeit mit einem Klick abmelden. Meine E-Mail-Adresse und, falls angegeben, mein Name werden zu diesem Zweck gespeichert.",
+      "privacy": "Datenschutzerklärung",
+      "submit": "Anmelden",
+      "needsJs": "Die Newsletter-Anmeldung benötigt JavaScript. Bitte aktivieren Sie es oder kontaktieren Sie uns direkt.",
+      "done": {
+        "title": "Bitte prüfen Sie Ihr Postfach",
+        "text": "Wenn diese Adresse den Newsletter empfangen kann, haben wir eine Nachricht mit einem Bestätigungslink gesendet. Der Newsletter beginnt erst nach Ihrer Bestätigung. Wenn Sie bereits angemeldet sind, ändert sich nichts."
+      },
+      "error": {
+        "required": "Bitte füllen Sie dieses Feld aus.",
+        "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+        "consent": "Bitte setzen Sie das Häkchen, um sich anzumelden.",
+        "failed": {
+          "title": "Die Anmeldung hat nicht funktioniert",
+          "text": "Bitte versuchen Sie es in einem Moment erneut."
+        },
+        "expired": {
+          "title": "Das Formular ist abgelaufen",
+          "text": "Bitte senden Sie das Formular noch einmal."
+        },
+        "name": "Geben Sie einen Namen mit höchstens 120 Zeichen ohne Zeilenumbrüche oder Steuerzeichen ein."
+      },
+      "lists": "Themen, die Sie interessieren (optional)",
+      "name": "Name (freiwillig)",
+      "nameHint": "Bis zu 120 Zeichen. Sie können dieses Feld leer lassen."
+    },
+    "confirm": {
+      "title": "Anmeldung bestätigen",
+      "text": "Drücken Sie die Schaltfläche, um zu bestätigen, dass Sie den Newsletter erhalten möchten. Bis dahin wird nichts versendet.",
+      "button": "Anmeldung bestätigen",
+      "done": "Danke. Ihre Adresse ist bestätigt, und Sie erhalten den Newsletter.",
+      "invalid": "Dieser Link ist nicht mehr gültig: Er ist abgelaufen oder wurde schon benutzt. Bitte melden Sie sich erneut an."
+    },
+    "unsubscribe": {
+      "invalid": "Bitte verwenden Sie den Abmeldelink in einer Newsletter-E-Mail.",
+      "title": "Vom Newsletter abmelden",
+      "text": "Drücken Sie die Schaltfläche, um den Newsletter nicht mehr zu erhalten.",
+      "button": "Abmelden",
+      "done": "Sie sind abgemeldet und erhalten den Newsletter nicht mehr."
+    },
+    "preferences": {
+      "name": "Name (freiwillig)",
+      "nameInvalid": "Geben Sie einen Namen mit höchstens 120 Zeichen ohne Zeilenumbrüche oder Steuerzeichen ein.",
+      "title": "Ihre Newsletter-Einstellungen",
+      "text": "Wählen Sie Ihre Sprache und die Themen, die Sie erhalten möchten, und speichern Sie. Um den Newsletter ganz abzubestellen, nutzen Sie den Abmelde-Link am Ende jeder Mail.",
+      "address": "Adresse: {{address}}",
+      "language": "Sprache",
+      "lists": "Themen",
+      "save": "Einstellungen speichern",
+      "saved": "Ihre Einstellungen sind gespeichert.",
+      "invalid": "Dieser Link öffnet keine Einstellungen. Nutzen Sie den Link in der neuesten Newsletter-Mail.",
+      "expired": "Dieser Link ist abgelaufen. Öffnen Sie Ihre Einstellungen über den Link in der neuesten Newsletter-Mail.",
+      "unsubscribe": "Newsletter abbestellen",
+      "left": "Sie haben den Newsletter derzeit nicht abonniert, daher gibt es nichts zu ändern."
+    },
+    "section": {
+      "title": "Newsletter abonnieren",
+      "text": "Erhalten Sie unsere Neuigkeiten per E-Mail. Geben Sie Ihre Adresse ein und bestätigen Sie sie über den Link, den wir Ihnen senden."
+    }
+  },
+  "legal": {
+    "updated": "Zuletzt aktualisiert:",
+    "index": "Auf dieser Seite",
+    "templateNotice": "Vorlage, vor der Veröffentlichung rechtlich prüfen lassen.",
+    "retry": "Erneut versuchen",
+    "error": {
+      "title": "Die Seite konnte nicht geladen werden",
+      "text": "Beim Laden dieser Seite ist etwas schiefgegangen. Laden Sie sie neu oder versuchen Sie es gleich noch einmal."
+    },
+    "developerHeading": "Website-Entwicklung und Agentur"
+  },
+  "adminLayout": {
+    "navLabel": "Navigation",
+    "sidebar": "Seitenleiste",
+    "menuOpen": "Navigation öffnen",
+    "breadcrumb": "Brotkrumen-Navigation"
+  },
+  "media": {
+    "tree": {
+      "loading": "Ordner werden geladen",
+      "error": "Ordner konnten nicht geladen werden.",
+      "noResults": "Keine Ordner entsprechen dieser Suche.",
+      "expand": "{{name}} aufklappen",
+      "collapse": "{{name}} zuklappen",
+      "empty": "Keine Unterordner"
+    },
+    "title": "Medien",
+    "search": "Bilder suchen",
+    "view": "Ansicht",
+    "grid": "Raster",
+    "list": "Liste",
+    "upload": "Dateien hochladen",
+    "uploadHelp": "JPEG-, PNG- oder WebP-Bilder (werden vor der Auswahl verarbeitet) und PDF-Dokumente.",
+    "uploading": "Bild wird hochgeladen",
+    "empty": "Noch keine Bilder",
+    "noResults": "Keine passenden Bilder",
+    "emptyHelp": "Laden Sie ein Bild hoch oder ändern Sie die Suche.",
+    "untitled": "Ohne Titel",
+    "select": "Bild verwenden",
+    "replaceFile": "Datei ersetzen",
+    "replaceHelp": "Wählen Sie eine Datei desselben Typs.",
+    "fileReplaced": "Datei ersetzt.",
+    "documentWaiting": "Bis zur Freigabe der neuen Datei bleibt die bisherige Datei öffentlich.",
+    "selectDocument": "Dokument verwenden",
+    "document": {
+      "search": "Dokumente suchen",
+      "upload": "Dokumente hochladen",
+      "uploadHelp": "PDF-Dateien.",
+      "drop": "Dokumente hier ablegen oder Dateien auswählen.",
+      "uploaded": "Dokument hochgeladen.",
+      "duplicate": {
+        "heading": "Dokument bereits vorhanden",
+        "skipHelp": "Überspringen behält das vorhandene Dokument.",
+        "inTrash": "Dieses Dokument liegt im Papierkorb. Stellen Sie es in der Mediathek wieder her, bevor Sie es verwenden."
+      },
+      "empty": "Noch keine Dokumente",
+      "emptyHelp": "Laden Sie ein Dokument hoch oder ändern Sie die Suche.",
+      "emptyFolderHelp": "Laden Sie hier Dokumente hoch oder öffnen Sie einen anderen Ordner.",
+      "noResults": "Keine passenden Dokumente",
+      "readyOnly": "Nur fertige Dokumente können ausgewählt werden. Wählen Sie ein anderes Dokument.",
+      "releaseOption": {
+        "all": "Alle Dokumente",
+        "unreleased": "Nicht freigegeben",
+        "released": "Freigegeben"
+      },
+      "pick": {
+        "unreleasedHint": "Dokumente mit dem Status „Nicht freigegeben“ erscheinen erst auf der Website, wenn jemand mit dem Recht dazu sie freigegeben hat."
+      },
+      "status": {
+        "processing": "Dokument wird verarbeitet",
+        "ready": "Bereit"
+      },
+      "error": {
+        "load": "Dokumente konnten nicht geladen werden.",
+        "type": "Wählen Sie ein PDF-Dokument.",
+        "invalid": "Das Dokument konnte nicht angenommen werden."
+      },
+      "details": "Dokumentdetails",
+      "saved": "Dokumentdetails gespeichert.",
+      "unused": "Dieses Dokument wird nicht verwendet",
+      "move": "Dokument verschieben",
+      "moved": "Dokument verschoben.",
+      "copyPublicUrl": "Öffentliche Adresse kopieren",
+      "copied": "Adresse des Dokuments kopiert.",
+      "previewAccess": "Öffentlicher Zugriff",
+      "previewAccessHelp": "Das Dokument bleibt privat, bis es freigegeben wird. Danach kann es jeder unter seiner öffentlichen Adresse herunterladen.",
+      "releasePreview": "Dokument freigeben",
+      "revokePreview": "Freigabe widerrufen",
+      "previewReleased": "Dokument freigegeben.",
+      "previewRevoked": "Freigabe widerrufen.",
+      "releaseDirtyHelp": "Speichern Sie Ihre Änderungen, bevor Sie das Dokument freigeben.",
+      "revokePreviewHelp": "Öffentliche Seiten bieten dieses Dokument nicht mehr an. Sie können die Freigabe auch bei bestehender Verwendung widerrufen.",
+      "releaseConflictHelp": "Der öffentliche Zugriff hat sich geändert. Ihre Eingaben bleiben erhalten. Laden Sie den aktuellen Zugriffsstatus und bestätigen Sie Ihre Entscheidung erneut.",
+      "confirmDelete": "„{{title}}“ wird endgültig gelöscht. Dies kann nicht rückgängig gemacht werden. Verweise im Inhalt bleiben erhalten und zeigen keine Datei.",
+      "imageDeleted": "Dokument endgültig gelöscht.",
+      "deleteChanged": "Das Löschen konnte nicht abgeschlossen werden. Laden Sie Dokument und Verwendung vor der erneuten Bestätigung neu.",
+      "viewer": {
+        "close": "Dokumentansicht schließen",
+        "previous": "Vorherige Datei",
+        "next": "Nächste Datei",
+        "loading": "Dokument wird geladen"
+      },
+      "publicPreview": "Freigegeben",
+      "protectedPreview": "Nicht freigegeben",
+      "queue": {
+        "ready": "Bereit"
+      },
+      "usedIn": "Verwendet in",
+      "caption": "Beschreibung",
+      "captionHelp": "Dieser Text bleibt in der Mediathek. Besucher sehen ihn nicht."
+    },
+    "image": {
+      "upload": "Bilder hochladen",
+      "uploadHelp": "JPEG-, PNG- oder WebP-Bilder (werden vor der Auswahl verarbeitet).",
+      "drop": "Bilder hier ablegen oder Dateien auswählen.",
+      "error": {
+        "type": "Wählen Sie ein JPEG-, PNG- oder WebP-Bild."
+      }
+    },
+    "edit": "Alternativtext bearbeiten",
+    "language": "Sprache",
+    "alt": "Alternativtext",
+    "altHelp": "Beschreiben Sie in dieser Sprache, was das Bild zeigt. Ein Bild braucht in mindestens einer Sprache einen Alternativtext, bevor es freigegeben werden kann.",
+    "altSuggestion": "Vorschlag: „{{text}}“",
+    "useAltSuggestion": "Vorschlag übernehmen",
+    "altIsFileName": "Dieser Alternativtext ist der Dateiname. Beschreiben Sie, was das Bild zeigt.",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "saved": "Bilddetails gespeichert.",
+    "deleteTitle": "Dieses Bild löschen?",
+    "deleteHelp": "Das Bild und seine Varianten werden endgültig gelöscht. Prüfen Sie vor der Bestätigung, wo das Bild verwendet wird.",
+    "choose": "Bild auswählen",
+    "linkUnavailable": "Sie können den Link zu „{{name}}“ speichern. Er erscheint auf der Website, sobald Sie das Dokument unter Medien freigeben.",
+    "linkTrash": "„{{name}}“ liegt im Papierkorb. Bestehende Links können Sie behalten. Stellen Sie das Dokument unter Medien wieder her, um es erneut zu verwenden.",
+    "linkRefused": "Sie können „{{name}}“ nicht hinzufügen. Stellen Sie das Dokument unter Medien wieder her oder wählen Sie ein anderes aus.",
+    "linkPrivate": "nicht öffentlich",
+    "linkTrashed": "im Papierkorb",
+    "linkUnknown": "Dokument nicht verfügbar",
+    "linkHelp": "Wählen Sie neben der Adresse ein Dokument aus. Der Link bleibt beim Umbenennen gültig. Sie können den Link vor der Freigabe speichern. Die Website verlinkt nur öffentliche Dokumente.",
+    "chooseDocument": "Dokument auswählen",
+    "selected": "Ausgewähltes Bild",
+    "uploaded": "Bild hochgeladen.",
+    "filesUploaded": "Dateien hochgeladen.",
+    "processingLater": "Die Verarbeitung dauert länger. Prüfen Sie den Status mit „Erneut versuchen“; die Datei wird nicht doppelt hochgeladen.",
+    "retry": "Erneut versuchen",
+    "pages": "Seiten",
+    "page": "Seite {{page}} von {{pages}}",
+    "demoTitle": "Wiederverwendbare Bildauswahl",
+    "demoWhen": "Mit diesem Dialog können Formulare Bilder suchen, hochladen und fertig verarbeitete Bilder auswählen.",
+    "demoAccess": "Melden Sie sich mit Medienzugriff an, um dieses Beispiel zu nutzen.",
+    "status": {
+      "processing": "Bild wird verarbeitet",
+      "ready": "Bereit",
+      "failed": "Verarbeitung fehlgeschlagen"
+    },
+    "error": {
+      "forbidden": "Sie haben keinen Zugriff auf Medien.",
+      "load": "Bilder konnten nicht geladen werden.",
+      "generic": "Die Aktion konnte nicht abgeschlossen werden. Versuchen Sie es erneut.",
+      "inUse": "Die Verwendung hat sich geändert. Prüfen Sie die aktuellen Verknüpfungen und bestätigen Sie erneut.",
+      "conflict": "Dieser Eintrag wurde geändert. Ihre Eingaben bleiben erhalten. Laden Sie neu oder wenden Sie sie erneut an.",
+      "tooLarge": "Die Datei ist zu groß.",
+      "type": "Wählen Sie ein JPEG-, PNG- oder WebP-Bild oder ein PDF-Dokument.",
+      "invalid": "Das Bild konnte nicht angenommen werden.",
+      "limited": "Zu viele Anfragen. Versuchen Sie es später erneut.",
+      "capacity": "Nicht genügend Speicherplatz. Versuchen Sie es später erneut.",
+      "processing": "Die Bildverarbeitung ist fehlgeschlagen. Wählen Sie ein anderes Bild.",
+      "processingUnavailable": "Die Bildverarbeitung ist wegen eines Serverfehlers fehlgeschlagen. Bitte versuchen Sie es erneut.",
+      "treeRepair": "Die Ordnerstruktur muss repariert werden. Es wurde nichts geändert; bitte die Administration kontaktieren.",
+      "retry": "Der Dienst ist ausgelastet. Die Auswahl bleibt erhalten; bitte gleich erneut versuchen.",
+      "storageBusy": "Die Website wird gerade gesichert, deshalb lässt sich im Moment nichts speichern. Ihre Eingaben bleiben hier stehen; versuchen Sie es in ein paar Minuten erneut."
+    },
+    "fieldTitle": "Titel",
+    "caption": "Bildunterschrift",
+    "captionHelp": "Dieser Text bleibt in der Mediathek. Besucher sehen ihn nicht, auch nicht in einem Beitrag mit diesem Bild.",
+    "details": "Bilddetails",
+    "back": "Zurück zur Mediathek",
+    "filename": "Dateiname",
+    "publicName": {
+      "label": "Öffentlicher Dateiname",
+      "help": "Buchstaben a bis z, Ziffern und Bindestriche, höchstens 80 Zeichen. Anderer Text wird beim Verlassen des Feldes umgewandelt: Aus „Unser Team 2026“ wird „unser-team-2026“.",
+      "proposed": "Dieser Name ist ein Vorschlag. Er wird mit der Freigabe der Datei gesetzt. Tragen Sie einen anderen ein, wenn Sie ihn selbst bestimmen möchten.",
+      "unnamed": "Diese Datei ist ohne Namen öffentlich.",
+      "useProposal": "„{{name}}“ übernehmen",
+      "invalid": "Aus diesem Text lässt sich kein Name bilden. Verwenden Sie die Buchstaben a bis z ohne Umlaute und Akzente, Ziffern und Bindestriche.",
+      "contact": "Ein öffentlicher Dateiname darf keine E-Mail-Adresse und keine Telefonnummer enthalten.",
+      "address": "Öffentliche Adresse:",
+      "redirectHelp": "Die bisherige Adresse funktioniert weiter und führt zur neuen.",
+      "atRelease": "Mit der Freigabe wird die Datei unter dem Namen „{{name}}“ öffentlich."
+    },
+    "type": "Dateityp",
+    "dimensions": "Abmessungen",
+    "size": "Größe in Byte",
+    "uploadDate": "Hochgeladen am",
+    "sourceModule": "Quellmodul",
+    "usedIn": "Verwendet in",
+    "usagesFailed": "Die Verwendungen konnten nicht geladen werden.",
+    "unused": "Dieses Bild wird nicht verwendet",
+    "copyUrl": "Bild-URL kopieren",
+    "copied": "Bild-URL kopiert.",
+    "copyFailed": "Kopieren fehlgeschlagen. Erneut versuchen oder Zwischenablage erlauben.",
+    "reload": "Aktuelle Version laden",
+    "reapply": "Meine Änderungen erneut anwenden",
+    "conflictHelp": "Ihre Eingaben bleiben erhalten. Neuladen verwirft sie; erneutes Anwenden speichert die geänderten Felder auf der aktuellen Version.",
+    "unsaved": "Ungespeicherte Änderungen",
+    "unsavedHelp": "Weiter bearbeiten oder Änderungen verwerfen, um zur Mediathek zurückzukehren.",
+    "discard": "Änderungen verwerfen",
+    "folder": "Ordner",
+    "folderActions": "Ordneraktionen",
+    "folderActionsFor": "Aktionen für {{name}}",
+    "folders": "Ordner",
+    "root": "Dateien",
+    "findFolder": "Ordner suchen",
+    "folderName": "Ordnername",
+    "createFolder": "Ordner erstellen",
+    "renameFolder": "Ordner umbenennen",
+    "deleteFolder": "Ordner löschen",
+    "folderConflict": "Hier gibt es bereits einen Ordner mit diesem Namen. Wählen Sie einen anderen Namen.",
+    "folderDeleteHelp": "Diesen Ordner löschen?",
+    "promoteCount": "{{count}} Bilder werden nach oben verschoben. Unterordner und neue Namen stehen unten.",
+    "move": "Bilder verschieben",
+    "moveHere": "Hierher verschieben",
+    "moved": "Bilder verschoben.",
+    "undo": "Verschieben rückgängig",
+    "undone": "Verschieben rückgängig gemacht.",
+    "selectItem": "Bild auswählen",
+    "selectedCount": "{{count}} ausgewählt",
+    "searchScope": "Suchbereich",
+    "sortBy": "Sortieren nach",
+    "direction": "Sortierrichtung",
+    "scope": {
+      "folder": "Dieser Ordner",
+      "all": "Alle Ordner",
+      "subtree": "Unterordner einbeziehen"
+    },
+    "sort": {
+      "date": "Upload-Datum",
+      "name": "Name",
+      "size": "Größe"
+    },
+    "order": {
+      "asc": "Aufsteigend",
+      "desc": "Absteigend"
+    },
+    "clearSearch": "Suche löschen",
+    "emptyFolderHelp": "Laden Sie hier Bilder hoch oder wählen Sie Bilder in einem anderen Ordner aus und verschieben Sie sie hierher.",
+    "confirm": "Bestätigen",
+    "confirmDelete": "„{{title}}“ und seine Vorschaubilder werden endgültig gelöscht. Dies kann nicht rückgängig gemacht werden. Verweise im Inhalt bleiben erhalten und zeigen keine Datei.",
+    "folderCreated": "Ordner erstellt.",
+    "folderRenamed": "Ordner umbenannt.",
+    "folderDeleted": "Ordner gelöscht.",
+    "folderTrashBlocked": "Dieser Ordner enthält noch Dateien im Papierkorb. Stellen Sie sie wieder her oder löschen Sie sie endgültig, bevor Sie den Ordner löschen.",
+    "imageDeleted": "Bild endgültig gelöscht.",
+    "imagesDeleted": "Bilder gelöscht.",
+    "deleted": "Gelöscht.",
+    "drop": "Bilder oder PDF-Dokumente hier ablegen oder Dateien auswählen.",
+    "queueSummary": "{{ready}} von {{total}} hochgeladen",
+    "queue": {
+      "waiting": "Wartet",
+      "uploading": "Wird hochgeladen",
+      "processing": "Wird verarbeitet",
+      "ready": "Bereit",
+      "failed": "Fehlgeschlagen",
+      "decision": "Entscheidung erforderlich",
+      "skipped": "Übersprungen"
+    },
+    "folderInvalid": "Geben Sie einen Ordnernamen mit 1–100 Zeichen ein.",
+    "deleteMany": "Bilder löschen",
+    "retryIn": "Erneut versuchen in {{wait}}.",
+    "deleteChanged": "Das Löschen konnte nicht abgeschlossen werden. Laden Sie Bild und Verwendung vor der erneuten Bestätigung neu.",
+    "chooseMany": "Bilder auswählen",
+    "selectedMany": "Ausgewählte Bilder",
+    "selectionLimit": "Wählen Sie höchstens {{max}} Bilder aus. Entfernen Sie eines, bevor Sie ein weiteres auswählen.",
+    "selectionOrder": "Auswahlposition {{order}}",
+    "readyOnly": "Nur fertige Bilder können ausgewählt werden. Warten Sie auf die Verarbeitung oder wählen Sie ein anderes Bild.",
+    "demoManyTitle": "Mehrere Bilder auswählen",
+    "demoManyWhen": "Wählen Sie bis zu {{max}} Bilder für eine Galerie aus. Die Auswahlreihenfolge wird zur Galeriereihenfolge; bestätigen Sie zum Übernehmen.",
+    "previewAccess": "Zugriff auf die Vorschau",
+    "protectedPreview": "Nicht freigegeben",
+    "publicPreview": "Freigegeben",
+    "previewAccessHelp": "Das Original bleibt privat. Nur eine ausdrücklich freigegebene Vorschau ist öffentlich verfügbar.",
+    "releasePreview": "Vorschau freigeben",
+    "revokePreview": "Freigabe widerrufen",
+    "downloadOriginal": "Original herunterladen",
+    "copyPublicUrl": "Öffentliche Vorschau-URL kopieren",
+    "copyTextLink": "Link für Texte kopieren",
+    "publicTitleAtRelease": "Die Freigabe macht den Titel „{{title}}“ mit der Datei öffentlich.",
+    "textLinkCopied": "Link kopiert. Fügen Sie ihn in einen Text oder einen Newsletter ein.",
+    "previewReleased": "Vorschau freigegeben.",
+    "previewRevoked": "Freigabe widerrufen.",
+    "releaseDirtyHelp": "Speichern Sie Ihre Änderungen, bevor Sie das Bild freigeben.",
+    "releaseNeedsAlt": "Tragen Sie einen Alternativtext ein und speichern Sie. Ohne ihn kann ein Bild nicht freigegeben werden.",
+    "revokePreviewHelp": "Öffentliche Seiten mit diesem Bild verlieren ihre Vorschau. Sie können die Freigabe auch bei bestehender Verwendung widerrufen.",
+    "revokeCacheHelp": "Der Widerruf stoppt neue öffentliche Anfragen. Downloads, laufende Übertragungen und nach der bisherigen Regel zwischengespeicherte Kopien lassen sich nicht zurückrufen.",
+    "confirmRevoke": "Widerruf bestätigen",
+    "releaseConflictHelp": "Der Zugriff auf die Vorschau hat sich geändert. Ihre Eingaben bleiben erhalten. Laden Sie den aktuellen Zugriffsstatus und bestätigen Sie Ihre Entscheidung erneut.",
+    "reloadAccess": "Zugriffsstatus neu laden",
+    "explorer": {
+      "all": "Alle Medien",
+      "browse": "Ordner durchsuchen",
+      "uploadTo": "Upload-Ziel",
+      "changeDestination": "Ziel ändern",
+      "useDestination": "Diesen Ordner verwenden"
+    },
+    "viewer": {
+      "open": "{{name}} ansehen",
+      "close": "Bildbetrachter schließen",
+      "details": "Details anzeigen",
+      "previous": "Vorheriges Bild",
+      "next": "Nächstes Bild",
+      "position": "{{position}} von {{total}} · aktuelle Ergebnisse",
+      "shortcuts": "← → Blättern · Esc Schließen",
+      "loading": "Bild wird geladen",
+      "imageFailed": "Dieses Bild konnte nicht geladen werden.",
+      "resultsChanged": "Die Ergebnisse haben sich geändert. Laden Sie die aktuelle Seite erneut.",
+      "hideDetails": "Details ausblenden"
+    },
+    "regeneration": {
+      "action": "Vorschaubilder neu erzeugen",
+      "heading": "Vorschaubilder neu erzeugen",
+      "help": "Das gespeicherte Original verwenden. Bestehende Vorschauen bleiben verfügbar; die öffentliche Freigabe bleibt unverändert.",
+      "queued": "Zur Neuerzeugung vorgemerkt.",
+      "processing": "Vorschaubilder werden neu erzeugt.",
+      "succeeded": "Vorschaubilder neu erzeugt.",
+      "failed": "Neuerzeugung fehlgeschlagen. Bestehende Vorschauen bleiben unverändert.",
+      "originalMissing": "Das Original fehlt. Stellen Sie es wieder her und versuchen Sie es erneut. Bestehende Vorschauen bleiben verfügbar.",
+      "originalInvalid": "Das Original ist beschädigt oder verändert. Stellen Sie vor einem erneuten Versuch das unveränderte Original wieder her.",
+      "profileConflict": "Vorhandene Vorschaudaten weichen ab. Sie wurden beibehalten. Wenden Sie sich an die Administration.",
+      "altMissing": "Die neue Datei wurde nicht übernommen: Das Bild ist öffentlich und hat keinen Alternativtext. Die bisherige Datei bleibt öffentlich. Tragen Sie einen Alternativtext ein, speichern Sie und erzeugen Sie die Vorschaubilder neu.",
+      "diskFull": "Nicht genügend Speicherplatz. Bestehende Vorschauen bleiben verfügbar.",
+      "failedHelp": "Umwandlung nach höchstens drei Versuchen beendet. Beheben Sie die Ursache und versuchen Sie es erneut.",
+      "loadFailed": "Der aktuelle Status konnte nicht geladen werden.",
+      "dirtyHelp": "Speichern oder verwerfen Sie Ihre Änderungen vor der Neuerzeugung.",
+      "replaceRelease": "Neue Vorschaubilder freigeben",
+      "releaseHelp": "Öffentlich wird weiterhin das zuvor freigegebene Bild verwendet. Geben Sie diese Vorschauen ausdrücklich frei, um es zu ersetzen.",
+      "interrupted": "Die Verarbeitung wurde möglicherweise unterbrochen. Sie können sicher erneut starten; bestehende Vorschauen bleiben verfügbar."
+    },
+    "folderMove": {
+      "action": "Ordner verschieben…",
+      "help": "„{{name}}“ mit allen Unterordnern verschieben. Ziel und Position auswählen.",
+      "inside": "Innerhalb",
+      "before": "Davor",
+      "after": "Danach",
+      "position": "Position",
+      "invalidTarget": "Ein Ziel außerhalb dieses Ordners und seiner Unterordner auswählen.",
+      "done": "Ordner verschoben.",
+      "filtered": "Ziehen ist in Suchergebnissen nicht verfügbar. Mit „Ordner verschieben…“ ein Ziel auswählen.",
+      "drag": "{{name}} ziehen",
+      "confirm": "Verschieben"
+    },
+    "releaseFilter": "Freigabestatus",
+    "releaseOption": {
+      "all": "Alle Bilder",
+      "unreleased": "Nicht freigegeben",
+      "released": "Freigegeben"
+    },
+    "bulk": {
+      "selected": {
+        "one": "{{count}} ausgewählt",
+        "few": "{{count}} ausgewählt",
+        "many": "{{count}} ausgewählt",
+        "other": "{{count}} ausgewählt"
+      },
+      "selectAllMatching": "Alle {{count}} in dieser Ansicht auswählen",
+      "limit": "Eine Massenaktion umfasst maximal {{max}} Bilder. Die ersten {{max}} werden ausgewählt.",
+      "release": "Freigeben",
+      "releaseTitle": "Bilder freigeben",
+      "releaseHelp": "Die ausgewählten Vorschaubilder werden öffentlich zugänglich. Bilder ohne Alternativtext werden nicht freigegeben und anschließend aufgelistet.",
+      "releaseNames": "Jede Datei wird unter dem hier gezeigten Namen öffentlich. Um einen Namen zu ändern, öffnen Sie vorher die Datei und bearbeiten „Öffentlicher Dateiname“.",
+      "releasePlain": "bereits öffentlich, ohne Namen",
+      "releaseUnnamed": "Eine Datei, die bereits öffentlich ist, erhält durch diese Freigabe keinen Namen. Um solche Dateien zu benennen, markieren Sie sie und wählen „Namen vergeben“.",
+      "assignNames": "Namen vergeben",
+      "assignNamesHelp": "Jede Datei erhält den hier gezeigten öffentlichen Namen. Eine bereits öffentliche Datei ist danach unter der neuen Adresse erreichbar, die bisherige Adresse führt dorthin. Für einen anderen Namen öffnen Sie die Datei und bearbeiten „Öffentlicher Dateiname“.",
+      "alreadyNamed": "{{count}} der ausgewählten Dateien haben bereits einen Namen und behalten ihn.",
+      "named": "{{count}} Dateien benannt.",
+      "namesList": "Dateien und ihre öffentlichen Namen",
+      "released": "{{count}} Bilder freigegeben.",
+      "deleted": "{{count}} Bilder gelöscht.",
+      "resultTitle": "Ergebnis",
+      "failures": "Diese Bilder wurden nicht geändert:",
+      "close": "Schließen",
+      "code": {
+        "forbidden": "Sie dürfen dies nicht tun.",
+        "not_found": "Nicht mehr gefunden.",
+        "folder_not_found": "Der Ordner existiert nicht mehr.",
+        "not_ready": "Noch in Verarbeitung.",
+        "alt_missing": "Alternativtext fehlt. Fügen Sie ihn in den Bilddetails hinzu und geben Sie das Bild erneut frei.",
+        "version_conflict": "Von jemand anderem geändert. Bitte neu laden und erneut versuchen.",
+        "in_use": "Noch in Verwendung.",
+        "invalid": "Abgelehnt.",
+        "name_invalid": "Der vorgeschlagene Name ist nicht gültig. Öffnen Sie die Datei und tragen Sie einen Namen ein.",
+        "name_contact_data": "Der Name würde eine Telefonnummer enthalten. Öffnen Sie die Datei und tragen Sie einen Namen ein.",
+        "store_unavailable": "Vorübergehend nicht verfügbar. Bitte erneut versuchen.",
+        "gone": "Bereits gelöscht.",
+        "state_conflict": "Die Datei befindet sich nicht im erforderlichen Zustand. Laden Sie die Mediathek neu."
+      },
+      "alreadyReleased": "{{count}} bereits freigegeben."
+    },
+    "dock": {
+      "title": "Uploads",
+      "summary": "{{done}} von {{total}} abgeschlossen",
+      "summaryFailed": "{{done}} von {{total}} abgeschlossen, {{failed}} fehlgeschlagen",
+      "collapse": "Upload-Liste zusammenklappen",
+      "expand": "Upload-Liste ausklappen",
+      "placeholder": "Datei wird vorbereitet"
+    },
+    "pick": {
+      "releaseLabel": "Freigeben: {{name}}",
+      "unreleasedHint": "Bilder mit dem Status „Nicht freigegeben“ erscheinen erst auf der Website, wenn jemand mit dem Recht zur Bildfreigabe sie freigegeben hat."
+    },
+    "duplicate": {
+      "review": "Duplikat prüfen",
+      "heading": "Datei bereits vorhanden",
+      "match": "„{{incoming}}“ hat denselben Inhalt wie „{{existing}}“.",
+      "skipHelp": "Überspringen behält die vorhandene Datei.",
+      "keepBothHelp": "Beide behalten erstellt einen separaten Eintrag in Ihrem gewählten Ordner.",
+      "batch": "Diese Auswahl auf weitere Duplikate dieses Stapels anwenden",
+      "replace": "Ersetzen",
+      "skip": "Überspringen",
+      "keepBoth": "Beide behalten",
+      "replaceHelp": "Ersetzen aktualisiert das vorhandene Bild und behält Verknüpfungen, Beschreibungen und Ordner bei. Ein öffentliches Bild bleibt verfügbar, während die neuen Vorschauen erstellt werden.",
+      "inTrash": "Diese Datei liegt im Papierkorb. Stellen Sie sie in der Mediathek wieder her, bevor Sie sie verwenden oder ersetzen."
+    },
+    "trash": {
+      "view": "Bibliotheksansicht",
+      "normal": "Mediathek",
+      "label": "Papierkorb",
+      "state": "Im Papierkorb",
+      "count": "Papierkorb ({{count}})",
+      "move": "In den Papierkorb legen",
+      "restore": "Wiederherstellen",
+      "purge": "Endgültig löschen",
+      "confirmTrash": "{{count}} Dateien in den Papierkorb legen? Sie können dies rückgängig machen. Bei einer Sammelaktion bleiben verwendete Dateien erhalten und werden anschließend aufgelistet.",
+      "confirmRestore": "{{count}} Dateien wiederherstellen? Sie kehren in ihre Ordner zurück. Es wird nichts freigegeben.",
+      "confirmPurge": "{{count}} Dateien und ihre Vorschaubilder endgültig löschen? Dies kann nicht rückgängig gemacht werden. Bei einer Sammelaktion bleiben verwendete Dateien erhalten und werden anschließend aufgelistet.",
+      "empty": "Der Papierkorb ist leer",
+      "emptyHelp": "Verschobene Dateien bleiben hier, bis Sie sie wiederherstellen oder endgültig löschen.",
+      "confirmSingle": "„{{title}}“ in den Papierkorb legen? Dies kann rückgängig gemacht werden. Verwendende Inhalte zeigen keine Datei, bis sie wiederhergestellt und erneut freigegeben wird. Die Verwendungen bleiben erhalten.",
+      "moved": "Datei in den Papierkorb gelegt.",
+      "confirmMoveTitle": "„{{title}}“ in den Papierkorb legen?",
+      "confirmPurgeTitle": "„{{title}}“ endgültig löschen?",
+      "confirmRestoreTitle": "„{{title}}“ wiederherstellen?",
+      "confirmRestoreSingle": "„{{title}}“ kehrt in seinen Ordner zurück. Die Datei bleibt geschützt, bis sie ausdrücklich erneut freigegeben wird.",
+      "confirmRestoreRoot": "„{{title}}“ kehrt in den Stammordner zurück, weil der Ordner „{{folder}}“ nicht mehr existiert. Die Datei bleibt geschützt, bis sie ausdrücklich erneut freigegeben wird.",
+      "restored": "Datei wiederhergestellt.",
+      "reference": "Diese Datei liegt im Papierkorb. Stellen Sie sie in der Mediathek wieder her oder entfernen Sie sie aus dem Inhalt. Der Inhalt kann nicht gespeichert werden, solange er diese Datei verwendet."
+    },
+    "folderRemoval": {
+      "title": "„{{name}}“ mit allem Inhalt löschen?",
+      "foldersOne": "{{count}} Ordner wird entfernt.",
+      "foldersMany": "{{count}} Ordner werden entfernt.",
+      "filesOne": "{{count}} Datei wird in den Papierkorb gelegt.",
+      "filesMany": "{{count}} Dateien werden in den Papierkorb gelegt.",
+      "usedOne": "{{count}} davon wird in Inhalten verwendet und zeigt dort keine Datei, bis sie wiederhergestellt und erneut freigegeben wird.",
+      "usedMany": "{{count}} davon werden in Inhalten verwendet und zeigen dort keine Datei, bis sie wiederhergestellt und erneut freigegeben werden.",
+      "permanent": "Es wird nichts endgültig gelöscht.",
+      "trashedOne": "{{count}} Datei dieses Ordners liegt bereits im Papierkorb und bleibt dort.",
+      "trashedMany": "{{count}} Dateien dieses Ordners liegen bereits im Papierkorb und bleiben dort.",
+      "done": "Ordner „{{name}}“ gelöscht: {{folders}}, {{files}}.",
+      "foldersDoneOne": "{{count}} Ordner entfernt",
+      "foldersDoneMany": "{{count}} Ordner entfernt",
+      "filesDoneOne": "{{count}} Datei in den Papierkorb gelegt",
+      "filesDoneMany": "{{count}} Dateien in den Papierkorb gelegt",
+      "wasIn": "War in: {{folder}}",
+      "loading": "Inhalt des Ordners wird gezählt …",
+      "missing": "Dieser Ordner existiert nicht mehr.",
+      "reloadTree": "Ordner neu laden"
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Geschichten, Neuigkeiten und Anleitungen. Entdecken Sie die neuesten Beiträge oder eine Kategorie.",
+    "all": "Alle",
+    "empty": "Keine Beiträge gefunden",
+    "error": "Der Blog konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "pagination": "Blogseiten",
+    "viewLabel": "Darstellung",
+    "viewList": "Listenansicht",
+    "viewGrid": "Rasteransicht",
+    "breadcrumb": "Brotkrumennavigation",
+    "filterTopics": "Beiträge nach Thema filtern",
+    "topicCount": "Beiträge zu diesem Thema: {{count}}",
+    "topics": "Themen",
+    "moreTopicsLabel": {
+      "one": "und {{count}} weiteres Thema",
+      "other": "und {{count}} weitere Themen"
+    },
+    "topicTitle": "{{tag}} – {{listing}}",
+    "topicDescription": "Beiträge zum Thema {{tag}} in {{listing}}.",
+    "moreTopics": "+{{count}}"
+  },
+  "page": {
+    "children": "In diesem Bereich",
+    "more": "Mehr erfahren",
+    "cta": {
+      "title": "Sprechen wir darüber",
+      "text": "Schreiben Sie uns, wir melden uns bei Ihnen.",
+      "action": "Kontakt aufnehmen"
+    }
+  },
+  "adminHint": {
+    "hide": "Hinweis ausblenden",
+    "about": "Über {{topic}}"
+  },
+  "blockEmbed": {
+    "open": "Video ansehen bei {{provider}}"
+  },
+  "mailPreview": {
+    "inbox": "Im Posteingang",
+    "noSubject": "Noch kein Betreff",
+    "title": "E-Mail-Vorschau",
+    "when": "Zeigt die E-Mail mit optionaler Posteingangszeile. Die Farbauswahl gilt nur für die Vorschau; schmale und breite Rahmen passen sich ihrem Container an.",
+    "previewText": "Vorschautext im Posteingang"
+  },
+  "dateField": {
+    "placeholder": "TT.MM.JJJJ",
+    "calendarLabel": "Kalender",
+    "openCalendarLabel": "Kalender öffnen",
+    "closeCalendarLabel": "Kalender schließen",
+    "prevMonthLabel": "Vorheriger Monat",
+    "nextMonthLabel": "Nächster Monat",
+    "prevYearLabel": "Vorheriges Jahr",
+    "nextYearLabel": "Nächstes Jahr",
+    "prevMultiYearLabel": "Vorherige 24 Jahre",
+    "nextMultiYearLabel": "Nächste 24 Jahre",
+    "switchToMonthViewLabel": "Monat auswählen",
+    "switchToMultiYearViewLabel": "Jahr auswählen",
+    "yearRange": "{{start}} bis {{end}}",
+    "format": "Format: {{format}}",
+    "invalidDate": "Geben Sie ein gültiges Datum im angegebenen Format ein.",
+    "invalidRange": "Das Anfangsdatum muss vor oder am Enddatum liegen."
+  },
+  "richText": {
+    "tableRegion": "Tabelle, scrollbar"
+  },
+  "blockExamples": {
+    "section": "CMS-Komponenten",
+    "disclosure": "Blockbeispiele",
+    "select": "Blocktyp",
+    "formattingReference": "Referenz für Textformatierungen",
+    "introduction": "Wählen Sie einen Blocktyp, um ein Beispiel seiner Darstellung auf der Website zu sehen.",
+    "empty": "Es sind keine Blockbeispiele verfügbar.",
+    "failure": "Dieses Beispiel konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "embedNote": "Dieses synthetische Video wird mit dem Starter mitgeliefert.",
+    "openVideo": "Beispielvideo öffnen",
+    "projectType": "Projektbeispiel",
+    "descriptions": {
+      "text": "Erläutern Sie ein Thema mit Absätzen und Listen.",
+      "image": "Zeigen Sie ein Bild mit einer optionalen Bildunterschrift.",
+      "gallery": "Zeigen Sie mehrere zusammengehörige Bilder.",
+      "textImage": "Erläutern Sie ein Thema neben einem passenden Bild.",
+      "quote": "Heben Sie ein Zitat mit Quellenangabe hervor.",
+      "cta": "Führen Sie zu einem klaren nächsten Schritt.",
+      "embed": "Ergänzen Sie Ihren Text durch ein eingebettetes Video.",
+      "x-demo": "Zeigen Sie projektspezifische Inhalte mit verlinkten Karten."
+    },
+    "sample": {
+      "heading": "Besuchen Sie unsere Werkstatt",
+      "body": "Samstags können Sie unsere Werkstatt besuchen. Bitte buchen Sie Ihren Besuch im Voraus.",
+      "quotation": "Jetzt verstehe ich, wie aus Holz ein Stuhl entsteht.",
+      "cta": "Besuch planen",
+      "entrance": "Eingang der Werkstatt",
+      "workbench": "Werkbank in der Werkstatt",
+      "chair": "Fertiger Holzstuhl",
+      "visiting": "Samstags geöffnet",
+      "booking": "Besuch bitte im Voraus buchen"
+    }
+  },
+  "admin": {
+    "blocks": {
+      "types": {
+        "text": "Text",
+        "image": "Bild",
+        "gallery": "Galerie",
+        "textImage": "Text mit Bild",
+        "quote": "Zitat",
+        "cta": "Handlungsaufforderung",
+        "embed": "Video"
+      }
+    }
+  },
+  "seo": {
+    "contact": {
+      "title": "Kontakt",
+      "description": "Schreiben Sie uns: Das Formular sendet Ihre Nachricht per E-Mail an den Betreiber, der an die angegebene Adresse antwortet."
+    },
+    "legalNotice": {
+      "title": "Impressum",
+      "description": "Impressum und Angaben zum Betreiber, einschließlich Kontaktdaten und der für diese Website verantwortlichen Personen."
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "description": "Erfahren Sie, wie diese Website personenbezogene Daten verarbeitet, Ihre Privatsphäre schützt und Ihre Rechte erläutert."
+    },
+    "terms": {
+      "title": "AGB",
+      "description": "Lesen Sie die Bedingungen für die Leistungen, Vereinbarungen und die Nutzung dieser Website."
+    }
+  },
+  "topics": {
+    "explore": "Themen entdecken",
+    "back": "Zurück zur Startseite",
+    "on": "Ein",
+    "off": "Aus",
+    "unavailable": "Nicht verfügbar",
+    "error": "Die Modulliste konnte nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "loading": "Die Modulliste wird geladen.",
+    "ready": "Die Modulliste ist bereit.",
+    "when": "Für Artikel des Starters mit Themenverzeichnis und aktueller Modulliste.",
+    "links": {
+      "factory": "Die KI-Softwarefabrik entdecken",
+      "foundation": "Das Website-Fundament kennenlernen",
+      "modules": "Verfügbare Module ansehen",
+      "project": "Schritt für Schritt zum eigenen Projekt",
+      "outlook": "Geplante Funktionen entdecken"
+    },
+    "names": {
+      "website": "Website",
+      "admin": "Verwaltung",
+      "email": "E-Mail",
+      "customers": "Kunden",
+      "contact": "Kontakt",
+      "pages": "Seiten",
+      "blog": "Blog",
+      "comments": "Kommentare",
+      "media": "Medien",
+      "newsletter": "Newsletter",
+      "statistics": "Statistik"
+    },
+    "visit": {
+      "website": "Zur Startseite",
+      "admin": "In der Verwaltung anmelden",
+      "customers": "Ihr Konto öffnen",
+      "contact": "Kontaktformular öffnen",
+      "pages": "Datenschutzerklärung lesen",
+      "blog": "Zum Blog",
+      "comments": "Kommentare lesen",
+      "newsletter": "Newsletter abonnieren"
+    },
+    "fallback": {
+      "email": "Die Website versendet Nachrichten über die eingerichteten E-Mail-Konten.",
+      "media": "Bilder und Dokumente erscheinen dort, wo die Website sie verwendet.",
+      "statistics": "Administratoren sehen die Besuchsstatistik in der Verwaltung.",
+      "blog": "Hier erscheinen Blogbeiträge nach der Veröffentlichung.",
+      "comments": "Sie können Kommentare zu Beiträgen lesen, die Kommentare zulassen.",
+      "newsletter": "Das Anmeldeformular erscheint dort, wo ein Administrator es platziert."
+    },
+    "activate": "Ein Administrator kann in der Verwaltung unter Module für „{{module}}“ die Option Einschalten wählen.",
+    "enableFirst": "Ein Administrator muss zuerst „{{prerequisite}}“ einschalten, damit „{{module}}“ funktioniert.",
+    "needFirst": "Diese Website benötigt „{{prerequisite}}“, um „{{module}}“ zu nutzen.",
+    "install": "Die technische Betreuung muss „{{module}}“ bereitstellen, bevor ein Administrator das Modul einschalten kann."
+  },
+  "starter": {
+    "meta": {
+      "title": "basic: Website-Fundament und KI-Softwarefabrik",
+      "description": "Eine fertige Website mit Verwaltung und die Regeln, nach denen KI sie weiterbaut und prüft. Sie ergänzen Inhalte, Farben und eigene Funktionen."
+    },
+    "hero": {
+      "title": "Ihre Website beginnt mit einem fertigen Fundament",
+      "text": "basic ist eine funktionierende Website mit eigener Verwaltung. Dazu gehört eine KI-Softwarefabrik, die nach festen Regeln daran weiterbaut und jede Änderung prüft. Sie ergänzen, was nur zu Ihnen gehört.",
+      "signIn": "In der Verwaltung anmelden",
+      "how": "So greift alles ineinander"
+    },
+    "factory": {
+      "title": "Die KI-Softwarefabrik",
+      "text": "In der Fabrik arbeiten KI-Agenten nach aufgeschriebenen Regeln. Jede Änderung nimmt denselben Weg, vom Wunsch bis zur neuen Version.",
+      "a": "Sie entscheiden, was gebaut wird. Planung, Entwurf und Umsetzung übernimmt die Fabrik.",
+      "b": "Wer eine Änderung schreibt, prüft sie nie selbst.",
+      "c": "Die Tests starten bei jeder Änderung von allein. Schlägt einer fehl, geht es nicht weiter.",
+      "d": "Zu jeder Änderung steht im Projekt, warum es sie gibt und wie sie geprüft wurde.",
+      "alt": "Vier Stationen auf einer Werkbank. Aus einer Skizze wird eine halb fertige Seite, sie geht durch ein Tor mit drei Prüfzeichen und steht am Ende fertig da."
+    },
+    "foundation": {
+      "title": "Das Website-Fundament",
+      "text": "Nach dem ersten Start läuft schon eine vollständige Website. Sie füllen sie mit Ihren Inhalten und schalten dazu, was Sie brauchen.",
+      "a": "Besucher lesen sie in bis zu sieben Sprachen: Deutsch, Englisch, Französisch, Spanisch, Italienisch, Niederländisch und Polnisch.",
+      "b": "In der Verwaltung pflegt Ihr Team Seiten, Bilder, Zugänge und Einstellungen.",
+      "c": "Blog, Kontaktformular, Newsletter und weitere Module lassen sich einzeln ein- und ausschalten.",
+      "d": "Farben und Schrift legen Sie an einer Stelle fest. Die helle und die dunkle Ansicht entstehen daraus.",
+      "alt": "Eine Website steht auf einem Fundament aus drei Schichten, daneben dieselbe Seite auf einem Telefon. Ein orangefarbener Baustein wird gerade an seinen freien Platz gesetzt."
+    },
+    "goal": {
+      "label": "Unser Ziel",
+      "text": "Fabrik und Fundament gehören zusammen. So arbeiten Sie schon am ersten Tag an dem, was Ihre Website ausmacht."
+    },
+    "how": {
+      "title": "So greift alles ineinander",
+      "text": "Sie sagen, was Sie brauchen. Danach geht jede Änderung denselben Weg, mit sechs Übergaben. An jeder steht fest, was erfüllt sein muss, bevor es weitergeht.",
+      "caption": "Die Nummern stehen an den Übergaben. Was an jeder geschieht, lesen Sie unter dem Bild.",
+      "alt": "Der Weg einer Änderung in sechs Schritten. Der Auftraggeber entscheidet, was gebaut wird. Der Product Owner plant, verteilt Aufgaben und nimmt ab. Die Entwicklung mit KI arbeitet an Backend, Frontend, Design und Dokumentation. Daraus wird ein Änderungsvorschlag. Review, Tests, Sicherheit und ein QA-Durchgang prüfen ihn, und was nicht passt, geht zurück. Freigegebenes nimmt die Merge-Regel auf, und jede Woche erscheint ein Release. Es erweitert das Website-Fundament, auf dem Ihr Projekt steht.",
+      "steps": {
+        "title": "Die sechs Übergaben",
+        "s1": {
+          "title": "Aus dem Wunsch wird eine Aufgabe.",
+          "text": "Ein Satz von Ihnen genügt. Der Product Owner schreibt auf, was entstehen soll und woran man erkennt, dass es fertig ist. Geld, Recht, Zugangsdaten und der Start Ihrer Website bleiben Ihre Entscheidung. Ohne diese Klärung baut KI schnell etwas, das niemand gebraucht hat."
+        },
+        "s2": {
+          "title": "Die Aufgabe geht an einen Agenten.",
+          "text": "Er bekommt einen klar begrenzten Auftrag und eine eigene Arbeitskopie, damit niemand fremde Arbeit überschreibt. In jedem Bereich arbeitet möglichst nur einer. Angefangenes geht vor Neuem. Einmal waren 24 Änderungen zugleich offen, und die ganze Arbeit geriet ins Stocken."
+        },
+        "s3": {
+          "title": "Die Arbeit kommt als Vorschlag zurück.",
+          "text": "Programmcode, Tests, Texte in allen Sprachen und die Anleitung gehören in ein Paket. Zu jedem Punkt der Aufgabe liegt ein Nachweis bei. Eine Behauptung der KI zählt nicht als Nachweis, denn ein Modell klingt auch dann überzeugt, wenn es sich irrt."
+        },
+        "s4": {
+          "title": "Andere prüfen den Vorschlag.",
+          "text": "Ein zweiter Agent liest ihn, meist mit dem KI-Modell eines anderen Herstellers. Die Tests laufen auf einem frischen Rechner. Beides ist nötig. Bei einer Änderung am Blog hatte das Review schon zugestimmt, und erst die Tests fanden einen Fehler an ganz anderer Stelle."
+        },
+        "s5": {
+          "title": "Eine feste Regel nimmt die Änderung auf.",
+          "text": "Kein Agent kann seine eigene Arbeit durchwinken. Aufgenommen wird genau der Stand, der freigegeben und getestet ist. Ändert sich danach eine einzige Zeile, beginnt die Prüfung von vorn."
+        },
+        "s6": {
+          "title": "Aus allem Fertigen wird eine Version.",
+          "text": "Das geschieht einmal in der Woche. Vorher läuft ein großer Test durch die ganze Website. Was bis dahin nicht fertig ist, kommt in die nächste Version. Sie lesen nach, was sich geändert hat, und übernehmen es, wenn es für Sie passt."
+        }
+      },
+      "back": {
+        "title": "Der Rückweg gehört dazu",
+        "text": "Der orangefarbene Pfeil im Bild ist der wichtigste. Die Fabrik rechnet damit, dass etwas nicht auf Anhieb stimmt. Im Dezember 2026 ging fast jede dritte Änderung mindestens einmal zurück. Nach drei Runden wird nicht weiter geflickt. Dann entscheidet der Product Owner den Ansatz neu."
+      },
+      "special": {
+        "title": "Was daran besonders ist",
+        "a": {
+          "title": "KI prüft KI, aber nie sich selbst.",
+          "text": "Was einem Modell entgeht, kann dem eines anderen Herstellers auffallen."
+        },
+        "b": {
+          "title": "Viele Regeln sind zugleich Tests.",
+          "text": "Einer misst den Kontrast der Farben, ein anderer sucht im Code nach Passwörtern."
+        },
+        "c": {
+          "title": "Die Fabrik lässt sich anhalten.",
+          "text": "Ein Befehl genügt, und ihre Werkzeuge starten keine neue Arbeit mehr."
+        },
+        "d": {
+          "title": "Jede Entscheidung bleibt nachlesbar.",
+          "text": "Auch in einem Jahr steht dort, warum es eine Änderung gibt und was bei der Prüfung auffiel."
+        },
+        "e": {
+          "title": "Sie baut an sich selbst.",
+          "text": "basic entsteht mit dieser Fabrik, auch die Seite, die Sie gerade lesen."
+        }
+      }
+    },
+    "flow": {
+      "client": "Auftraggeber",
+      "clientText": "entscheidet, was gebaut wird",
+      "owner": "Product Owner",
+      "ownerText": "plant, verteilt Aufgaben, nimmt ab",
+      "build": "Entwicklung mit KI",
+      "backend": "Backend",
+      "backendText": "Daten und Abläufe",
+      "frontend": "Frontend",
+      "frontendText": "Seiten und Formulare",
+      "design": "Design",
+      "designText": "Entwürfe",
+      "docs": "Dokumentation",
+      "docsText": "Anleitungen",
+      "change": "Änderungsvorschlag",
+      "changeText": "als Pull Request, mit Nachweisen",
+      "checks": "Prüfungen",
+      "review": "Review",
+      "reviewText": "nie vom Autor selbst",
+      "tests": "Tests",
+      "testsText": "laufen automatisch",
+      "security": "Sicherheit",
+      "securityText": "keine Passwörter im Code",
+      "walk": "QA-Durchgang",
+      "walkText": "im Browser, wie Besucher",
+      "merge": "Merge-Regel",
+      "mergeText": "freigegeben und alle Tests grün",
+      "release": "Release",
+      "releaseText": "jede Woche eine neue Version",
+      "approve": "Freigaben",
+      "fix": "nachbessern",
+      "status": "Status",
+      "foundation": "Website-Fundament",
+      "site": "Öffentliche Website",
+      "admin": "Verwaltung",
+      "api": "API",
+      "modules": "Module",
+      "system": "Designsystem",
+      "project": "Ihr Projekt",
+      "projectText": "Ihre Inhalte, Ihr Aussehen"
+    },
+    "asText": "Das Bild als Text",
+    "outlook": {
+      "title": "Was als Nächstes kommt",
+      "text": "basic soll über die Website hinauswachsen. Drei Bereiche sind geplant, und jeden davon nehmen Sie nur, wenn Sie ihn brauchen.",
+      "planned": "Geplant",
+      "shop": {
+        "title": "Shop",
+        "text": "Kunden wählen Produkte im Katalog, legen sie in den Warenkorb und bestellen."
+      },
+      "portal": {
+        "title": "Kundenportal",
+        "text": "Kunden finden ihre Bestellungen, Dokumente und Nachrichten an einem Ort."
+      },
+      "business": {
+        "title": "Unternehmenssoftware",
+        "text": "Ihr Team erledigt tägliche Abläufe auf derselben Plattform."
+      },
+      "alt": "Die Website steht fertig auf ihrem Fundament. Um sie herum sind ein Laden, eine Tür und ein Arbeitsplatz nur gestrichelt eingezeichnet."
+    },
+    "closing": {
+      "title": "Ein Blick hinein",
+      "text": "Melden Sie sich in der Verwaltung an, ändern Sie eine Seite oder laden Sie ein Bild hoch. Alles, was Sie dort sehen, gehört zum Starter, und Ihr Projekt kann damit beginnen.",
+      "action": "In der Verwaltung anmelden"
+    }
+  },
+  "styleguide": {
+    "navigation": {
+      "pagination": {
+        "sized": "Seitengröße und Gesamtzahl",
+        "oneItem": "Ein Eintrag",
+        "empty": "Keine Einträge",
+        "loading": "Wird geladen",
+        "error": "Ladefehler",
+        "local": "Lokale Seitennavigation",
+        "independent": "Unabhängige Listen"
+      },
+      "notes": {
+        "pagination": {
+          "sizing": "Wählen Sie eine Seitengröße, ohne Ihre Filter zu ändern.",
+          "local": "Die Seitennavigation im Auswahldialog lässt die übergeordnete Seite unverändert."
+        }
+      }
+    }
+  },
+  "imageCarousel": {
+    "role": "Karussell",
+    "images": "Bilder",
+    "open": "Bildbetrachter öffnen",
+    "empty": "Kein Bild verfügbar.",
+    "failed": "Dieses Bild konnte nicht geladen werden.",
+    "larger": "Größer ansehen"
+  },
+  "auth": {
+    "login": {
+      "title": "Anmelden",
+      "email": "E-Mail-Adresse",
+      "password": "Passwort",
+      "submit": "Anmelden",
+      "error": {
+        "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "password": "Geben Sie Ihr Passwort ein."
+      },
+      "refused": {
+        "title": "Anmeldung fehlgeschlagen",
+        "text": "E-Mail-Adresse oder Passwort stimmen nicht, oder dieses Konto kann sich nicht anmelden. Bitte prüfen Sie Ihre Eingaben und versuchen Sie es erneut."
+      },
+      "unavailable": {
+        "title": "Anmeldung nicht erreichbar",
+        "text": "Die Anmeldung ist gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal."
+      },
+      "notice": {
+        "ended": "Ihre Sitzung ist beendet. Bitte melden Sie sich erneut an.",
+        "signedOut": "Sie haben sich abgemeldet.",
+        "passwordSet": "Ihr Passwort ist gesetzt. Bitte melden Sie sich an.",
+        "emailChanged": "Ihre E-Mail-Adresse ist geändert. Bitte melden Sie sich mit der neuen Adresse an."
+      },
+      "forgot": "Passwort vergessen?"
+    },
+    "forgot": {
+      "title": "Passwort vergessen",
+      "intro": "Geben Sie die E-Mail-Adresse Ihres Kontos ein. Wir senden einen Link, mit dem Sie ein neues Passwort festlegen.",
+      "submit": "Link senden",
+      "sent": {
+        "title": "Bitte prüfen Sie Ihr Postfach",
+        "text": "Wenn die Adresse zu einem aktiven Konto gehört, ist ein Link zum Festlegen eines neuen Passworts unterwegs. Der Link ist 60 Minuten gültig."
+      }
+    },
+    "password": {
+      "new": "Neues Passwort",
+      "hint": "{{min}} bis {{max}} Zeichen; Leerzeichen und alle Zeichen sind erlaubt.",
+      "error": {
+        "required": "Geben Sie ein Passwort ein.",
+        "tooShort": "Verwenden Sie mindestens {{min}} Zeichen.",
+        "tooLong": "Verwenden Sie höchstens {{max}} Zeichen.",
+        "compromised": "Dieses Passwort taucht in bekannten Datenlecks auf. Bitte wählen Sie ein anderes.",
+        "current": "Das aktuelle Passwort ist nicht korrekt."
+      },
+      "unchecked": {
+        "title": "Passwort konnte nicht geprüft werden",
+        "text": "Die Prüfung gegen bekannte Datenlecks ist gerade nicht erreichbar. Ihre Eingabe bleibt erhalten; bitte versuchen Sie es gleich noch einmal."
+      }
+    },
+    "link": {
+      "reset": {
+        "title": "Neues Passwort festlegen",
+        "intro": "Wählen Sie ein neues Passwort für Ihr Konto. Danach melden Sie sich auf allen Geräten neu an.",
+        "submit": "Passwort speichern",
+        "invalidTitle": "Link ungültig oder abgelaufen",
+        "invalidText": "Dieser Link ist ungültig oder abgelaufen. Fordern Sie einen neuen Link an, um Ihr Passwort festzulegen.",
+        "requestNew": "Neuen Link anfordern"
+      },
+      "invite": {
+        "title": "Einladung annehmen",
+        "intro": "Wählen Sie das Passwort für Ihr neues Konto. Danach melden Sie sich mit Ihrer E-Mail-Adresse an.",
+        "submit": "Passwort festlegen",
+        "invalidTitle": "Einladung ungültig oder abgelaufen",
+        "invalidText": "Diese Einladung ist ungültig oder abgelaufen. Bitten Sie Ihre Administration um eine neue Einladung."
+      }
+    },
+    "backToSignIn": "Zurück zur Anmeldung",
+    "backToWebsite": "Zurück zur Website",
+    "failed": {
+      "title": "Nicht gesendet",
+      "text": "Die Anfrage konnte nicht abgeschlossen werden. Bitte versuchen Sie es gleich noch einmal."
+    },
+    "devices": {
+      "remember": "Angemeldet bleiben",
+      "rememberHint": "Nur auf einem eigenen Gerät verwenden.",
+      "title": "Angemeldete Geräte",
+      "current": "Dieses Gerät",
+      "created": "Angemeldet seit:",
+      "lastUsed": "Zuletzt aktiv:",
+      "until": "Angemeldet bleiben bis:",
+      "sessionOnly": "Nur diese Sitzung",
+      "end": "Abmelden",
+      "endOthers": "Auf allen anderen Geräten abmelden",
+      "loadFailed": "Geräte konnten nicht geladen oder geändert werden.",
+      "endTitle": "Auf {{device}} abmelden?",
+      "endHint": "Das ausgewählte Gerät oder alle anderen Geräte müssen sich erneut anmelden. Konto und Berechtigungen bleiben erhalten.",
+      "confirmTitle": "Passwort bestätigen",
+      "confirmHint": "Bestätigen Sie Ihr Passwort einmal für diese wiederhergestellte Sitzung, um diese sensible Aktion fortzusetzen.",
+      "confirmFailed": "Bestätigung fehlgeschlagen. Prüfen Sie Ihr Passwort oder versuchen Sie es später erneut, falls das Versuchslimit erreicht ist.",
+      "confirm": "Passwort bestätigen",
+      "cancel": "Abbrechen",
+      "unknown": "Browser",
+      "ended": "Geräteabmeldungen gespeichert.",
+      "row": "Auf {{device}} abmelden",
+      "here": "Auf diesem Gerät abmelden?",
+      "group": "Auf allen anderen Geräten abmelden?",
+      "oneHint": "Sie müssen sich auf diesem Gerät erneut anmelden.",
+      "hereHint": "Sie verlassen Ihr Konto auf diesem Gerät.",
+      "groupHint": "Hier bleiben Sie angemeldet. Auf den anderen Geräten müssen Sie sich erneut anmelden.",
+      "confirmOthers": "Auf anderen Geräten abmelden",
+      "otherSuccess": "Ihre anderen Geräte wurden abgemeldet.",
+      "already": "Diese Sitzung ist bereits beendet.",
+      "actionFailed": "Das Gerät konnte nicht abgemeldet werden. Bitte versuchen Sie es erneut."
+    }
+  },
+  "addresses": {
+    "count": {
+      "few": "{{count}} Adressen",
+      "many": "{{count}} Adressen",
+      "one": "{{count}} Adresse",
+      "other": "{{count}} Adressen"
+    },
+    "empty": "Noch keine Adressen",
+    "add": "Adresse hinzufügen",
+    "editTitle": "Adresse bearbeiten",
+    "default": "Standardadresse",
+    "edit": "Bearbeiten",
+    "make": "Als Standard festlegen",
+    "remove": "Entfernen",
+    "save": "Adresse speichern",
+    "confirm": "Adresse entfernen?",
+    "keep": "Adresse behalten",
+    "delete": "Adresse entfernen",
+    "newDefault": "Neue Standardadresse",
+    "linked": "Verknüpfter Benutzer",
+    "view": "In Benutzerverwaltung öffnen",
+    "readOnly": "Schreibgeschützt",
+    "reload": "Adressen neu laden",
+    "limit": "Sie können bis zu {{max}} Adressen speichern. Entfernen Sie eine, um eine weitere hinzuzufügen.",
+    "editFor": "Adresse bearbeiten für {{name}}, {{street}}",
+    "makeFor": "Als Standardadresse festlegen für {{name}}, {{street}}",
+    "removeFor": "Adresse entfernen für {{name}}, {{street}}",
+    "fields": {
+      "name": "Name",
+      "company": "Firma (optional)",
+      "street": "Straße und Hausnummer",
+      "line2": "Adresszusatz (optional)",
+      "postalCode": "Postleitzahl",
+      "city": "Ort",
+      "region": "Region (optional)",
+      "country": "Land",
+      "phone": "Telefon (optional)"
+    },
+    "required": {
+      "name": "Geben Sie einen Namen ein.",
+      "street": "Geben Sie Straße und Hausnummer ein.",
+      "postalCode": "Geben Sie eine Postleitzahl ein.",
+      "city": "Geben Sie einen Ort ein.",
+      "country": "Wählen Sie ein Land."
+    },
+    "tooLong": "Verwenden Sie höchstens {{max}} Zeichen.",
+    "control": "Entfernen Sie Zeilenumbrüche und Steuerzeichen.",
+    "invalidCountry": "Wählen Sie ein Land aus der Liste.",
+    "invalidPhone": "Verwenden Sie Ziffern, Leerzeichen, Klammern, Schrägstriche, Punkte, Bindestriche oder ein Pluszeichen am Anfang.",
+    "digits": "Geben Sie eine Telefonnummer mit Ziffern ein.",
+    "hint": "Ihre erste Adresse wird Ihre Standardadresse.",
+    "adminEmpty": "Dieser Kunde hat keine gespeicherten Adressen.",
+    "loading": "Adressen werden geladen…",
+    "saving": "Adresse wird gespeichert…",
+    "changing": "Standardadresse wird geändert…",
+    "removing": "Adresse wird entfernt…",
+    "added": "Adresse hinzugefügt.",
+    "first": "Adresse hinzugefügt und als Standard festgelegt.",
+    "edited": "Adresse gespeichert.",
+    "changed": "Standardadresse geändert.",
+    "question": "Diese Adresse aus Ihrem Adressbuch entfernen?",
+    "replacement": "Ihre älteste verbleibende Adresse wird Ihre Standardadresse.",
+    "last": "Ihr Adressbuch wird leer sein.",
+    "removed": "Adresse entfernt.",
+    "promoted": "Adresse entfernt. Ihre älteste verbleibende Adresse ist jetzt Ihre Standardadresse.",
+    "loadFailed": "Adressen konnten nicht geladen werden. Versuchen Sie es erneut.",
+    "savingFailed": "Ihre Adresse konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+    "changingFailed": "Ihre Standardadresse konnte nicht geändert werden. Versuchen Sie es erneut.",
+    "removingFailed": "Die Adresse konnte nicht entfernt werden. Versuchen Sie es erneut.",
+    "conflict": "Ihr Adressbuch wurde an anderer Stelle geändert. Laden Sie es vor einem neuen Versuch neu.",
+    "denied": "Sie haben keine Berechtigung für diesen Bereich.",
+    "download": "Ihr Download enthält Ihre Kundendaten, gespeicherten Adressen und eingegebenen Telefonnummern.",
+    "close": "Ihr Konto wird in den Papierkorb verschoben. Unser Team kann es wiederherstellen. Gespeicherte Adressen werden endgültig gelöscht. Newsletter-Abos und Kommentare bleiben unverändert.",
+    "end": "Ihr Kundenprofil wird entfernt. Alle Sitzungen als Kunde enden. Gespeicherte Adressen werden endgültig gelöscht. Newsletter-Abos und Kommentare bleiben unverändert. Ihr Mitarbeiterzugang bleibt erhalten."
+  },
+  "account": {
+    "signIn": {
+      "register": "Neu hier? Konto erstellen",
+      "administration": "Für Mitarbeitende · An der Verwaltung anmelden",
+      "confirmed": "Ihre Adresse ist bestätigt und Ihr Passwort ist gesetzt. Bitte melden Sie sich an.",
+      "required": "Melden Sie sich an, um Ihr Konto zu sehen.",
+      "emailChanged": "Ihre E-Mail-Adresse ist geändert. Bitte melden Sie sich mit der neuen Adresse an."
+    },
+    "register": {
+      "title": "Konto erstellen",
+      "intro": "Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link, um sie zu bestätigen und Ihr Passwort zu wählen.",
+      "name": "Name (freiwillig)",
+      "nameHint": "Sie können dieses Feld leer lassen. Bis zu 100 Zeichen.",
+      "language": "Ihr Konto verwendet {{language}}. Sie können dies später unter Mein Konto ändern.",
+      "privacy": "Lesen Sie in der Datenschutzerklärung, wie wir Ihre Profilangaben verwenden.",
+      "submit": "Bestätigungslink senden",
+      "signIn": "Sie haben bereits ein Konto? Anmelden",
+      "error": {
+        "name": "Verwenden Sie höchstens 100 Zeichen.",
+        "email": "Verwenden Sie eine E-Mail-Adresse mit höchstens 254 Zeichen."
+      },
+      "sent": {
+        "title": "Prüfen Sie Ihr Postfach",
+        "text": "Eine Nachricht mit dem nächsten Schritt ist auf dem Weg an {{address}}. Wenn Sie bereits ein Konto haben, erklärt die Nachricht, was Sie tun können.",
+        "spam": "Prüfen Sie auch Ihren Spamordner. Nachrichten können einige Minuten benötigen.",
+        "again": "Adresse erneut eingeben"
+      },
+      "closed": {
+        "title": "Registrierung geschlossen",
+        "invitation": "Sie benötigen eine Einladung, um ein Konto zu erstellen. Öffnen Sie den Link in Ihrer Einladungsnachricht. Wenn Ihre Einladung abgelaufen ist, bitten Sie uns um eine neue.",
+        "off": "Neue Konten können derzeit nicht erstellt werden. Wenn Sie bereits ein Konto haben, können Sie sich weiterhin anmelden."
+      }
+    },
+    "link": {
+      "checking": "Ihr Link wird geprüft…",
+      "failed": {
+        "title": "Der Link konnte nicht geprüft werden",
+        "text": "Bitte versuchen Sie es erneut."
+      },
+      "retry": "Erneut versuchen",
+      "confirm": {
+        "title": "E-Mail-Adresse bestätigen",
+        "intro": "Wählen Sie Ihr Passwort, um Ihre Adresse zu bestätigen und Ihr Konto fertigzustellen.",
+        "submit": "Bestätigen und Konto erstellen",
+        "invalidTitle": "Link ungültig oder abgelaufen",
+        "invalidText": "Dieser Link ist ungültig oder abgelaufen. Registrieren Sie sich erneut, um einen neuen zu erhalten.",
+        "requestNew": "Erneut registrieren"
+      },
+      "email": {
+        "title": "Neue E-Mail-Adresse bestätigen",
+        "intro": "Ab jetzt melden Sie sich mit dieser Adresse an und erhalten dort unsere Nachrichten.",
+        "submit": "E-Mail-Änderung bestätigen",
+        "invalidTitle": "Link ungültig oder abgelaufen",
+        "invalidText": "Dieser Link ist ungültig oder abgelaufen. Fordern Sie die Änderung unter Mein Konto erneut an.",
+        "staffInvalidText": "Dieser Link ist ungültig oder abgelaufen. Fordern Sie die Änderung in Ihrem Profil erneut an.",
+        "back": "Zu Mein Konto",
+        "staffBack": "Zu meinem Profil"
+      }
+    },
+    "area": {
+      "title": "Mein Konto",
+      "navigation": "Kontobereiche",
+      "nav": {
+        "addresses": "Adressen",
+        "profile": "Profil",
+        "security": "Sicherheit",
+        "privacy": "Datenschutz"
+      },
+      "loadFailed": "Ihr Konto konnte nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "noAccess": {
+        "title": "Mein Konto",
+        "text": "Sie haben keinen Zugriff auf diesen Bereich."
+      },
+      "details": {
+        "nameHint": "Erscheint in der Kopfzeile und in unseren Nachrichten, bis zu 100 Zeichen. Bereits geschriebene Kommentare behalten den alten Namen.",
+        "language": "Sprache",
+        "languageHint": "Die Sprache Ihres Kontos und unserer Nachrichten an Sie.",
+        "leaveTitle": "Ungespeicherte Änderungen verwerfen?",
+        "leave": "Ihre Profiländerungen sind noch nicht gespeichert.",
+        "stay": "Weiter bearbeiten",
+        "discard": "Änderungen verwerfen",
+        "failed": "Ihre Änderungen konnten nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+        "conflict": "Ihr Konto wurde an anderer Stelle geändert. Laden Sie es vor dem erneuten Speichern neu.",
+        "reload": "Neu laden"
+      },
+      "email": {
+        "title": "E-Mail-Adresse",
+        "new": "Neue E-Mail-Adresse",
+        "newHint": "Wir senden einen Bestätigungslink an die neue Adresse. Ihre bisherige Adresse funktioniert bis zur Bestätigung weiter.",
+        "password": "Aktuelles Passwort",
+        "passwordHint": "Geben Sie Ihr aktuelles Passwort ein, um diese Änderung anzufordern.",
+        "submit": "Bestätigungslink senden",
+        "own": "Dies ist bereits Ihre E-Mail-Adresse.",
+        "pendingTitle": "Prüfen Sie Ihr neues Postfach",
+        "pending": "Wenn Sie einen Bestätigungslink erhalten, öffnen Sie ihn innerhalb von 48 Stunden nach Ihrer Anfrage. Ihre bisherige Adresse funktioniert weiterhin.",
+        "confirmed": "Ihre E-Mail-Adresse ist geändert. Andere Geräte wurden abgemeldet."
+      },
+      "password": {
+        "title": "Passwort",
+        "intro": "Wenn Sie Ihr Passwort ändern, werden Ihre anderen Geräte abgemeldet. Hier bleiben Sie angemeldet.",
+        "submit": "Passwort ändern",
+        "saved": "Ihr Passwort ist geändert. Andere Geräte wurden abgemeldet."
+      },
+      "profileWhen": "Jeweils eine Profilangabe ändern. Mitarbeitende speichern Änderungen in der Leiste unter dem Formular.",
+      "styleguideWhen": "Für die Seiten von Mein Konto: seitliche Navigation auf breiten Bildschirmen, eingeklappte Navigation auf kleinen Bildschirmen.",
+      "titles": {
+        "addresses": "Adressen · Mein Konto",
+        "profile": "Profil · Mein Konto",
+        "security": "Sicherheit · Mein Konto",
+        "privacy": "Datenschutz · Mein Konto"
+      },
+      "change": "Ändern",
+      "changeEmail": "E-Mail-Adresse ändern",
+      "changeLanguage": "Sprache ändern",
+      "saveName": "Name speichern",
+      "saveLanguage": "Sprache speichern",
+      "nameSaved": "Ihr Name wurde gespeichert.",
+      "nameRemoved": "Ihr Name wurde entfernt.",
+      "languageSaved": "Ihre Sprache wurde gespeichert.",
+      "addressHint": "Mit dieser Adresse melden Sie sich an.",
+      "awaiting": "Bestätigung ausstehend",
+      "replacement": "Ein neuer Link macht den vorherigen ungültig.",
+      "invalidated": "Ihr Profil hat sich geändert. Fordern Sie einen neuen Bestätigungslink an, um Ihre E-Mail-Adresse zu ändern.",
+      "clean": "Speichern oder verwerfen Sie zuerst Ihre Änderungen.",
+      "effective": "Derzeit {{language}}.",
+      "unnamed": "Kein Name festgelegt",
+      "contactAdmin": "Wenden Sie sich an die Administration, um Ihr Mitarbeiterkonto zu schließen.",
+      "only": "Sie sind nur auf diesem Gerät angemeldet.",
+      "empty": "Keine angemeldeten Geräte",
+      "refresh": "Geräte aktualisieren",
+      "shortcut": "Strg S",
+      "cancel": "Abbrechen",
+      "sections": "Profilbereiche"
+    },
+    "data": {
+      "title": "Datenschutz",
+      "download": {
+        "title": "Daten herunterladen",
+        "text": "Sie erhalten eine JSON-Datei mit Ihren Profilangaben, Ihren angemeldeten Geräten und den Nachrichten, die wir Ihnen gesendet haben.",
+        "submit": "Meine Daten herunterladen",
+        "preparing": "Ihr Download wird vorbereitet…",
+        "done": "Ihr Download wurde gestartet.",
+        "failed": "Der Download ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+      },
+      "close": {
+        "title": "Ihr Konto schließen",
+        "text": "Ihr Konto wird geschlossen und kann nicht mehr verwendet werden. Sie werden auf allen Geräten abgemeldet. Wenn Sie Ihre Daten löschen lassen möchten,",
+        "contact": "kontaktieren Sie uns",
+        "afterContact": ".",
+        "submit": "Mein Konto schließen",
+        "dialogTitle": "Ihr Konto schließen?",
+        "hint": "Geben Sie zur Bestätigung Ihr Passwort ein. Ihr Konto wird sofort geschlossen.",
+        "keep": "Mein Konto behalten"
+      },
+      "staff": {
+        "title": "Ihren Kundenzugang beenden",
+        "text": "Ihr Kundenzugang endet und Sie werden hier abgemeldet. Ihr Zugang zur Verwaltung bleibt erhalten.",
+        "submit": "Kundenzugang beenden",
+        "dialogTitle": "Ihren Kundenzugang beenden?",
+        "hint": "Geben Sie zur Bestätigung Ihr Passwort ein.",
+        "keep": "Kundenzugang behalten"
+      }
+    },
+    "closed": {
+      "title": "Ihr Konto ist geschlossen",
+      "text": "Es kann nicht mehr verwendet werden. Wenn Sie es wieder nutzen oder Ihre Daten löschen lassen möchten, kontaktieren Sie uns.",
+      "staffTitle": "Ihr Kundenzugang wurde beendet",
+      "staffText": "Ihr Zugang zur Administration bleibt bestehen.",
+      "contact": "Kontakt aufnehmen",
+      "home": "Zur Startseite"
+    }
+  },
+  "consent": {
+    "title": "Cookie-Hinweis",
+    "text": "Wir verwenden technisch notwendigen Speicher. Externe Videos werden nur mit Ihrer Zustimmung geladen. Sie können Ihre Auswahl jederzeit unter „Cookie-Einstellungen“ ändern.",
+    "necessaryOnly": "Nur notwendige",
+    "acceptAll": "Alle akzeptieren",
+    "choose": "Auswählen",
+    "necessary": "Notwendig",
+    "necessaryText": "Bei der Anmeldung werden Sitzungscookies verwendet. Cookies für Erscheinungsbild und Sprache werden gespeichert, nachdem Sie diese Funktionen gewählt haben.",
+    "external": "Externe Medien",
+    "externalText": "Videos von YouTube und Vimeo. Die Anbieter erhalten Ihre IP-Adresse.",
+    "save": "Auswahl speichern",
+    "load": "Video laden",
+    "always": "Externe Medien immer laden",
+    "placeholder": "Um dieses Video von {{provider}} anzuzeigen, benötigen wir Ihre Zustimmung.",
+    "settings": "Cookie-Einstellungen"
+  },
+  "comments": {
+    "heading": "Kommentare ({{count}})",
+    "team": "Team",
+    "edited": "Vom Team bearbeitet",
+    "write": "Kommentar schreiben",
+    "name": "Name",
+    "nickname": "Ein Spitzname genügt.",
+    "email": "E-Mail-Adresse",
+    "privateEmail": "Sie wird nicht veröffentlicht.",
+    "message": "Kommentar",
+    "counter": "{{count}} / {{max}} Zeichen",
+    "privacy": "Wir prüfen Kommentare vor der Veröffentlichung. Ihre Angaben verwenden wir nur dafür.",
+    "privacyLink": "Datenschutzerklärung",
+    "send": "Kommentar senden",
+    "account": "Haben Sie ein Konto?",
+    "signIn": "Anmelden",
+    "noScript": "Um einen Kommentar zu schreiben, benötigen Sie JavaScript.",
+    "sent": "Vielen Dank. Wir veröffentlichen Ihren Kommentar nach einer Prüfung.",
+    "another": "Weiteren Kommentar schreiben",
+    "failed": "Ihr Kommentar konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+    "session": "Sie sind abgemeldet. Melden Sie sich erneut an oder kommentieren Sie als Gast.",
+    "reply": "Antworten",
+    "cancel": "Abbrechen",
+    "pagination": "Kommentarseiten",
+    "closed": "Die Kommentare zu diesem Beitrag sind geschlossen.",
+    "pageEmpty": "Auf dieser Seite gibt es keine Kommentare.",
+    "firstPage": "Zur ersten Kommentarseite",
+    "customersOnly": "Melden Sie sich an, um einen Kommentar zu schreiben.",
+    "asCustomer": "Sie kommentieren als {{name}}",
+    "changeName": "Namen ändern",
+    "empty": "Noch keine Kommentare. Schreiben Sie den ersten.",
+    "loadError": "Die Kommentare konnten nicht geladen werden.",
+    "tryAgain": "Erneut versuchen",
+    "report": "Kommentar melden",
+    "adminReply": "In der Verwaltung antworten",
+    "honeypot": "Lassen Sie dieses Feld leer",
+    "error": {
+      "required": "Füllen Sie dieses Feld aus.",
+      "too_short": "Schreiben Sie mindestens {{min}} Zeichen.",
+      "too_long": "Verwenden Sie höchstens {{max}} Zeichen.",
+      "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "invalid": "Prüfen Sie dieses Feld."
+    }
+  },
+  "saveRecovery": {
+    "unknown": "Der Ausgang des Speicherns ist unbekannt.",
+    "unknownDetail": "Es ist nicht rechtzeitig eine Antwort eingegangen. Ihre Eingaben sind noch vorhanden. Speichern Sie erneut oder laden Sie die gespeicherten Angaben zur Prüfung neu. Das Neuladen ersetzt Ihren Entwurf.",
+    "retry": "Erneut speichern",
+    "reload": "Gespeicherte Angaben neu laden"
+  },
+  "sectionFooter": {
+    "unchanged": "Keine Änderungen",
+    "changes": "{{count}} ungespeicherte Änderungen",
+    "lastSaved": "Zuletzt gespeichert {{time}}",
+    "oneChange": "1 ungespeicherte Änderung",
+    "discard": "Verwerfen",
+    "save": "Speichern"
+  }
+}

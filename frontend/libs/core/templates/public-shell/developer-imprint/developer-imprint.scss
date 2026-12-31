@@ -1,0 +1,21 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0 pb-4 wrap-anywhere;
+
+  h2 {
+    @apply mt-10 text-title text-heading md:mt-14;
+  }
+
+  address {
+    @apply mt-4 text-body-2 text-on-surface-variant not-italic wrap-anywhere;
+  }
+
+  .first-contact {
+    @apply mt-2;
+  }
+
+  a {
+    @apply rounded-sm text-link underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+}

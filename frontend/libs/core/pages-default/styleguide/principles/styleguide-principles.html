@@ -1,0 +1,28 @@
+<bx-styleguide-section
+  anchor="principles"
+  titleKey="styleguide.principles.rules.title"
+  whenKey="styleguide.principles.rules.when"
+  [code]="principlesCode"
+>
+  <ol class="rules">
+    @for (key of principles; track key) {
+      <li>
+        <strong>{{ 'styleguide.principles.rules.items.' + key + '.title' | transloco }}</strong>
+        <span>{{ 'styleguide.principles.rules.items.' + key + '.text' | transloco }}</span>
+      </li>
+    }
+  </ol>
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="principles-checklist"
+  titleKey="styleguide.principles.checklist.title"
+  whenKey="styleguide.principles.checklist.when"
+  [code]="checklistCode"
+>
+  <ol class="checklist">
+    @for (key of checklist; track key) {
+      <li>{{ 'styleguide.principles.checklist.items.' + key | transloco }}</li>
+    }
+  </ol>
+</bx-styleguide-section>

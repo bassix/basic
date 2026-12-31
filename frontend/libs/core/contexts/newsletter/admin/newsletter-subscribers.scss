@@ -1,0 +1,116 @@
+@use '../../../templates/admin-layout/editor-shell';
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-6;
+
+  .dialog-text {
+    @apply mb-4;
+  }
+
+  .dialog-actions {
+    @apply justify-end;
+  }
+
+  .subscriber-list,
+  .rows,
+  .bulk-form,
+  .add-form,
+  .import-form,
+  .memberships,
+  .timeline {
+    @apply flex min-w-0 flex-col gap-6;
+  }
+
+  // on a phone the people come before the numbers about them (issue 2640)
+  .tiles {
+    @apply grid grid-cols-1 gap-6 max-md:order-last md:grid-cols-2;
+  }
+
+  .tiles bx-admin-kpi-tile {
+    @apply h-full;
+  }
+
+  .detail-grid {
+    @apply grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2;
+  }
+
+  .history {
+    @apply lg:col-span-2;
+  }
+
+  .subscriber-actions,
+  .identity {
+    @apply flex min-w-0 flex-wrap items-center gap-3;
+  }
+
+  .address {
+    @apply min-w-0 wrap-anywhere;
+  }
+
+  .subscriber-identity {
+    @apply flex min-w-0 flex-col gap-1;
+  }
+
+  .subscriber-name {
+    @apply min-w-0 break-all text-body-1;
+  }
+
+  .menu-action {
+    @apply min-h-10 rounded-sm px-3 py-2 text-start text-label;
+
+    &.danger {
+      @apply text-error;
+    }
+
+    &:hover {
+      @apply bg-surface-variant;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .link {
+    @apply text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+
+  bx-action-bar bx-form-field {
+    @apply w-full min-w-0 md:w-44;
+  }
+
+  bx-action-bar .registration-dates {
+    @apply grid w-full min-w-0 grid-cols-1 gap-3 md:w-auto md:min-w-68 md:grid-cols-2 md:gap-y-0;
+
+    bx-form-field {
+      // Share the label, editor and error rows even when only one label wraps.
+      @apply w-full min-w-0 md:row-span-3 md:grid md:min-w-32 md:grid-rows-subgrid;
+    }
+  }
+
+  .facts {
+    @apply grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2;
+  }
+
+  dt,
+  legend {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  dd {
+    @apply break-words text-body-1;
+  }
+
+  fieldset {
+    @apply flex min-w-0 flex-col gap-3 border-0 p-0;
+  }
+
+  .timeline li {
+    @apply flex min-w-0 flex-col gap-2 break-words;
+  }
+
+  .customer-link {
+    @apply text-link underline underline-offset-4;
+  }
+}

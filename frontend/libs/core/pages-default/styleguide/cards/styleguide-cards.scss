@@ -1,0 +1,31 @@
+@reference "#basic.css";
+
+// cards like the tiles of the start page (glass surface with a 1 px line that turns primary under the pointer); the
+// link of the heading covers the whole card
+:host {
+  @apply block;
+
+  .cards {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3;
+  }
+
+  .card {
+    @apply relative flex flex-col gap-2 rounded-lg glass p-6 transition-colors duration-150 hover:border-primary motion-reduce:transition-none;
+
+    &:has(a:focus-visible) {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  h2 {
+    @apply text-headline-5 text-heading;
+  }
+
+  a {
+    @apply text-link underline underline-offset-4 after:absolute after:inset-0 focus-visible:outline-none;
+  }
+
+  p {
+    @apply text-body-1 text-on-surface-variant;
+  }
+}

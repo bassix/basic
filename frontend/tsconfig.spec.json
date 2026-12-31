@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/spec",
+    "esModuleInterop": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "module": "esnext",
+    "types": ["jest", "node"]
+  },
+  "include": ["apps/**/*.ts", "libs/**/*.ts", "setup-jest.ts"]
+}

@@ -1,0 +1,11 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}{% if fields.customerAccessOnly|default('0') == '1' %}Su acceso de cliente ha finalizado{% elseif fields.closedAt is defined %}Su cuenta se ha cerrado{% else %}Sobre su solicitud{% endif %} – {{ branding.siteName }}{% endblock %}
+{% block content %}{% if fields.customerAccessOnly|default('0') == '1' %}Su acceso de cliente ha finalizado. Su acceso a la administración se mantiene.{% elseif fields.closedAt is defined %}Su cuenta en {{ branding.siteName }} se cerró el {{ fields.closedAt }} y ya no se puede utilizar.{% else %}Alguien, probablemente usted, acaba de introducir esta dirección de correo en {{ branding.siteName }}. No hemos podido completar la solicitud con esta dirección.{% endif %}
+
+{% if footer.links.contactForm is defined %}Contactar: {{ footer.links.contactForm }}
+
+{% endif -%}
+
+{% if fields.customerAccessOnly|default('0') != '1' %}{% if fields.closedAt is defined %}Para volver a utilizarla o solicitar la supresión de sus datos, póngase en contacto con nosotros.{% else %}Para utilizar esta dirección con nosotros o solicitar la supresión de sus datos, póngase en contacto con nosotros. Si no ha sido usted, no tiene que hacer nada.{% endif %}
+{% endif %}
+{% endblock %}

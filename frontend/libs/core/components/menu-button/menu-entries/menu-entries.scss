@@ -1,0 +1,10 @@
+@reference "#basic.css";
+
+bx-menu-entries {
+  // A disabled entry looks as a disabled button does (button.scss), and the pointer does not mark it as a choice. The
+  // selector names the attributes that every button of a menu has, so it is stronger than the hover rule of a page.
+  [role='menuitem'][type][tabindex]:is(:disabled, [aria-disabled='true']),
+  [role='menuitemradio'][type][tabindex]:is(:disabled, [aria-disabled='true']) {
+    @apply cursor-not-allowed bg-transparent opacity-50;
+  }
+}

@@ -1,0 +1,58 @@
+<form
+  class="form"
+  method="post"
+  action="#"
+  novalidate
+  [attr.aria-busy]="busy()"
+  (submit)="save($event)"
+>
+  <fieldset [bxBusyFields]="busy()">
+    <bx-form-field
+      [label]="'account.area.email.new' | transloco"
+      [hint]="'account.area.email.newHint' | transloco"
+      [error]="error('newEmail')"
+      [required]="true"
+    >
+      <bx-input
+        name="email"
+        type="email"
+        autocomplete="email"
+        [value]="fields.newEmail().value()"
+        (valueChange)="fields.newEmail().value.set($event)"
+        (touch)="fields.newEmail().markAsTouched()"
+      />
+    </bx-form-field>
+    <bx-form-field
+      [label]="'account.area.email.password' | transloco"
+      [hint]="'account.area.email.passwordHint' | transloco"
+      [error]="error('password')"
+      [required]="true"
+    >
+      <bx-input
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        [value]="fields.password().value()"
+        (valueChange)="fields.password().value.set($event)"
+        (touch)="fields.password().markAsTouched()"
+      />
+    </bx-form-field>
+  </fieldset>
+  <div class="outcome">
+    @if (failure() === 'limited') {
+      <bx-rate-limit-notice [retryAfter]="wait()" />
+    } @else if (failure() === 'failed') {
+      <bx-alert tone="error" [heading]="'auth.failed.title' | transloco">{{
+        'auth.failed.text' | transloco
+      }}</bx-alert>
+    }
+  </div>
+  <div class="actions">
+    <bx-button type="submit" [loading]="busy()">{{
+      'account.area.email.submit' | transloco
+    }}</bx-button>
+    <bx-button variant="tertiary" [disabled]="busy()" (click)="cancelled.emit()">{{
+      'account.area.cancel' | transloco
+    }}</bx-button>
+  </div>
+</form>

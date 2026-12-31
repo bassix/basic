@@ -1,0 +1,61 @@
+# E-mail changes are core operations. These probes cannot send mail or change the shared QA account.
+
+### [negative] Address change refuses a wrong password
+POST {{base}}/api/me/email
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"newEmail":"address-change-probe@example.invalid","password":"incorrect password","entry":"admin"}
+
+> {%
+    client.test("[negative] address change refuses a wrong password", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "validation");
+            client.log("HTTP-CHECK PASS [negative] address change refuses a wrong password");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] address change refuses a wrong password");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Check needs a signed form token
+POST {{base}}/api/account/email/admin/check
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"token":"unknown"}
+
+> {%
+    client.test("[negative] address check needs a form token", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "token_invalid");
+            client.log("HTTP-CHECK PASS [negative] address check needs a form token");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] address check needs a form token");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Confirmation needs a signed form token
+POST {{base}}/api/account/email/admin/confirm
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"token":"unknown"}
+
+> {%
+    client.test("[negative] address confirmation needs a form token", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "token_invalid");
+            client.log("HTTP-CHECK PASS [negative] address confirmation needs a form token");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] address confirmation needs a form token");
+            throw error;
+        }
+    });
+%}

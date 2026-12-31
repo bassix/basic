@@ -1,0 +1,86 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-4;
+
+  .view,
+  .rows {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .shared-page {
+    @apply min-w-0 wrap-anywhere;
+  }
+
+  .image-row {
+    @apply flex items-start gap-4;
+  }
+
+  .thumbnail {
+    @apply flex size-16 shrink-0 items-center justify-center rounded-lg border border-outline bg-surface-variant object-cover;
+  }
+
+  .details {
+    @apply flex min-w-0 flex-1 flex-col items-start gap-1;
+  }
+
+  .name {
+    @apply wrap-anywhere font-heading text-body-1;
+  }
+
+  .actions,
+  .row-actions {
+    @apply flex min-w-0 flex-wrap items-center gap-2;
+  }
+
+  .count-line {
+    @apply flex min-w-0 flex-wrap items-center gap-2;
+  }
+
+  .grow {
+    @apply flex max-w-full min-w-0 basis-full flex-col gap-1 xl:basis-72 xl:flex-1 xl:pt-6;
+  }
+
+  .hint,
+  .address,
+  .count {
+    @apply m-0 text-body-2 text-on-surface-variant;
+  }
+
+  .address {
+    @apply block wrap-anywhere;
+  }
+
+  .link {
+    @apply text-primary underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+
+  .count {
+    @apply min-h-5;
+  }
+
+  .title {
+    @apply block min-w-0 wrap-anywhere text-title text-primary underline underline-offset-4;
+  }
+
+  .menu-action {
+    @apply min-h-10 rounded-sm px-3 py-2 text-start text-label;
+  }
+
+  .danger {
+    @apply text-error;
+  }
+
+  .title:focus-visible,
+  .menu-action:focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
+
+  .menu-action:hover {
+    @apply bg-surface-variant;
+  }
+
+  .table-wrap {
+    @apply min-w-0;
+  }
+}

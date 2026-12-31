@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}You are invited to {{ branding.siteName }}{% endblock %}
+{% block content %}You have been invited to the admin of {{ branding.siteName }}. Use the link below to choose your own password; it works once and expires on {{ fields.expiresAt }}.
+
+Choose your password: {{ fields.link }}
+
+If you did not expect this invitation, ignore this message; no account becomes usable without the link.
+
+This message was sent automatically.
+{% endblock %}

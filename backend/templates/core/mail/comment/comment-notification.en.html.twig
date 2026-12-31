@@ -1,0 +1,14 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'A new comment is waiting for moderation.'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text %}Post: {{ fields.post }}{% endblock %}
+  {% endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text %}Name: {{ fields.name }}{% endblock %}
+  {% endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text %}{{ fields.message }}{% endblock %}
+  {% endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: publicOrigin ~ fields.path, label: 'Check comment'} %}
+{% endblock %}

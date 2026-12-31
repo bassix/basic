@@ -1,0 +1,17 @@
+{
+  "page": {
+    "title": "Kontakt",
+    "description": "Schreiben Sie uns: Das Formular sendet Ihre Nachricht per E-Mail an den Betreiber, der an die angegebene Adresse antwortet.",
+    "intro": "Haben Sie eine Frage oder ein Anliegen? Schreiben Sie uns – wir antworten per E-Mail.",
+    "details": "Weitere Kontaktmöglichkeiten",
+    "write": "Schreiben Sie uns",
+    "mail": "Ihre Nachricht wird per E-Mail an den Betreiber gesendet. Die angegebene Adresse wird nur für die Antwort verwendet."
+  },
+  "summary": {
+    "title": "Ihre Anfrage",
+    "site": "Website",
+    "sentAt": "Gesendet am",
+    "print": "Drucken",
+    "subject": "Betreff"
+  }
+}

@@ -1,0 +1,31 @@
+@reference "#basic.css";
+
+:host {
+  // not on paper (R-23-37)
+  @apply contents print:hidden;
+
+  // the region lies over the page: a click outside the buttons of a toast goes through to what is below it (issue 455;
+  // the buttons take clicks again, toast-item.scss). It ends above a form's sticky action bar, lifted by the space the
+  // bar takes (`--bx-toast-lift`, set from ToastClearance), so no toast covers its Save button (issue 462). It is as
+  // high as the viewport above that space: the newest toast sits at the bottom, and a stack too high for it is cut at
+  // the top edge of the viewport instead of leaving it; the padding keeps the 16 px to the edges and room for shadows
+  .region {
+    @apply pointer-events-none fixed inset-0 z-toast mb-(--bx-toast-lift) flex flex-col items-end justify-end gap-2 overflow-hidden p-4 sm:left-auto sm:w-104;
+  }
+
+  .fallback {
+    @apply flex w-full items-start gap-3 rounded-md bg-surface px-4 py-3 text-body-2 text-on-surface shadow-medium;
+
+    p {
+      @apply flex-1;
+    }
+
+    button {
+      @apply pointer-events-auto min-h-11 cursor-pointer rounded-md px-3 text-label;
+
+      &:focus-visible {
+        @apply outline-2 outline-offset-2 outline-focus-ring;
+      }
+    }
+  }
+}

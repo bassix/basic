@@ -1,0 +1,97 @@
+doctrine:
+    dbal:
+        # No `resolve:` (#2283): it reads the percent signs of an encoded password as parameter names. The project directory of the
+        # SQLite form is replaced by DatabaseSelection before the container reads the value.
+        url: '%env(DATABASE_URL)%'
+        # lock_keys (symfony/lock's DBAL store), rate_limit_states, messenger_messages (messenger:setup-transports) and
+        # app_session and customer_session (PdoSessionHandler), customer_registration (DBAL, Core/CustomerAccount) insights_daily (DBAL counters, Core/Insights) and content_block, content_block_text, content_language_state, content_snapshot, content_setting, content_upgrade_item (DBAL, Core/Blog) are not ORM metadata: keep schema diffs from dropping or re-creating them.
+        schema_filter: '~^(?!(customer|customer_number|customer_number_counter|customer_number_change|customer_person|customer_contact|customer_address|customer_account|customer_registration|customer_session|legacy_customer|legacy_customer_address|lock_keys|rate_limit_states|messenger_messages|app_session|insights_daily|content_block|content_block_text|content_language_state|content_snapshot|content_setting|content_upgrade_item|page|page_translation|page_path|page_content|page_public_content|page_language_state|page_snapshot|page_category|page_tag|content)$)~'
+
+        # DATABASE_URL is derived from DB=mariadb|postgres|sqlite (App\Core\Shared\Infrastructure\Config\DatabaseSelection);
+        # the server version is part of the URL.
+        # MariaDB: new tables never inherit the server default collation (utf8mb4_uca1400_ai_ci on a stock mariadb:11.4, #1011).
+        default_table_options:
+            charset: utf8mb4
+            collation: utf8mb4_unicode_ci
+        # MariaDB/MySQL: report matched rows, not changed rows, like PostgreSQL and SQLite (Pdo\Mysql::ATTR_FOUND_ROWS). The
+        # conditional claim and fence UPDATEs count 1 row when they matched, also when they rewrite identical values (#1345).
+        options:
+            !php/const Pdo\Mysql::ATTR_FOUND_ROWS: true
+        profiling_collect_backtrace: '%kernel.debug%'
+    orm:
+        dql:
+            numeric_functions:
+                CUSTOMER_MATCH: App\Core\Shared\Infrastructure\Persistence\CustomerMatchFunction
+        validate_xml_mapping: true
+        naming_strategy: doctrine.orm.naming_strategy.underscore
+        auto_mapping: false
+        mappings:
+            Shared:
+                type: xml
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Core/Shared/Infrastructure/Persistence/Mapping'
+                prefix: 'App\Core\Shared\Domain'
+            Site:
+                type: xml
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Core/Site/Infrastructure/Persistence/Mapping'
+                prefix: 'App\Core\Site\Domain'
+            Identity:
+                type: xml
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Core/Identity/Infrastructure/Persistence/Mapping'
+                prefix: 'App\Core\Identity\Domain'
+            Media:
+                type: xml
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Core/Media/Infrastructure/Persistence/Mapping'
+                prefix: 'App\Core\Media\Domain'
+            Blog:
+                type: xml
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Core/Blog/Infrastructure/Persistence/Mapping'
+                prefix: 'App\Core\Blog\Domain'
+            Contact:
+                type: xml
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Core/Contact/Infrastructure/Persistence/Mapping'
+                prefix: 'App\Core\Contact\Domain'
+            Comment:
+                type: xml
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Core/Comment/Infrastructure/Persistence/Mapping'
+                prefix: 'App\Core\Comment\Domain'
+            Newsletter:
+                type: xml
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Core/Newsletter/Infrastructure/Persistence/Mapping'
+                prefix: 'App\Core\Newsletter\Domain'
+            Mail:
+                type: xml
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Core/Mail/Infrastructure/Persistence/Mapping'
+                prefix: 'App\Core\Mail\Domain'
+
+# The profiler's query log keeps a backtrace per statement: a 1,000 row import test (#1248) would exhaust the memory of the run.
+when@test:
+    doctrine:
+        dbal:
+            profiling: false
+
+when@prod:
+    doctrine:
+        orm:
+            query_cache_driver:
+                type: pool
+                pool: doctrine.system_cache_pool
+            result_cache_driver:
+                type: pool
+                pool: doctrine.result_cache_pool
+
+    framework:
+        cache:
+            pools:
+                doctrine.result_cache_pool:
+                    adapter: cache.app
+                doctrine.system_cache_pool:
+                    adapter: cache.system

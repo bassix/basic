@@ -1,0 +1,36 @@
+{
+  "services": {
+    "name": "Servizi",
+    "title": "Servizi",
+    "purpose": "I servizi gestiti dall’agenzia, letti da un file del progetto.",
+    "facts": {
+      "website": "Nessuna modifica.",
+      "admin": "La pagina Servizi, per ogni account autorizzato a leggerla.",
+      "mail": "Nessuna e-mail e nessuna attività pianificata.",
+      "data": "Indirizzi email per le richieste di assistenza."
+    },
+    "filter": { "area": "Area", "status": "Stato", "all": "Tutti" },
+    "column": {
+      "name": "Servizio",
+      "area": "Area",
+      "purpose": "Scopo",
+      "status": "Stato",
+      "place": "In esecuzione su",
+      "address": "Indirizzo",
+      "documentation": "Documentazione",
+      "nextStep": "Prossimo passo"
+    },
+    "count": {
+      "one": "{{count}} servizio",
+      "few": "{{count}} servizi",
+      "many": "{{count}} servizi",
+      "other": "{{count}} servizi"
+    },
+    "empty": "Nessun servizio corrisponde ai filtri",
+    "retry": "Riprovare",
+    "unavailable": {
+      "title": "Impossibile caricare i servizi",
+      "text": "Si prega di riprovare tra un momento."
+    }
+  }
+}

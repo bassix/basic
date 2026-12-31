@@ -1,0 +1,116 @@
+# Run after admin/content.http (uses its blog fixture, a post). The language states are per page and per blog post (R-32-30, #1180): the fixture
+# proves the read shape and the refusals without changing any state. A state change of a page or a post looks like this:
+#   POST {{base}}/api/admin/content/{id}/languages/fr/state   {"to": "published"}                              (needs content.publish)
+#   POST {{base}}/api/admin/content/{id}/languages/fr/state   {"to": "scheduled", "publishAt": "2031-03-05T10:00:00Z"}
+#   POST {{base}}/api/admin/content/{id}/languages/pl/state   {"to": "not_planned"}                            (needs content.language.manage)
+# Optional member "version": the language state version the client saw; another one answers 409 version_conflict.
+# Optional "releaseMedia": [{"id": "<image UUID>", "version": 1}] with published or scheduled only.
+# Each image requires media.publish; scheduling validates now and releases at T. Refusals answer 422 with references.
+
+### [smoke] Check unresolved publication image references without changing content
+GET {{base}}/api/admin/content/{{blog_post_id}}/publication-check?locale=en
+Accept: application/json
+
+> {%
+    client.test("[smoke] Check unresolved publication image references without changing content", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.references) && Array.isArray(response.body.releasableBy) && response.body.limit === 200 && typeof response.body.truncated === "boolean", String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Check unresolved publication image references without changing content");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Check unresolved publication image references without changing content");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Read the language states of the fixture content
+GET {{base}}/api/admin/content/{{blog_post_id}}/languages
+Accept: application/json
+
+> {%
+    client.test("[smoke] Read the language states of the fixture content", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.languages) && response.body.languages.length === 7 && response.body.languages.every(item => typeof item.state === "string" && Array.isArray(item.transitions)), String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] Read the language states of the fixture content");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] Read the language states of the fixture content");
+            throw error;
+        }
+    });
+%}
+
+### [negative] A transition outside the table answers exactly 422
+POST {{base}}/api/admin/content/{{blog_post_id}}/languages/en/state
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"to": "absent"}
+
+> {%
+    client.test("[negative] A transition outside the table answers exactly 422", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.violations[0].code === "transition_not_allowed", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] A transition outside the table answers exactly 422");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] A transition outside the table answers exactly 422");
+            throw error;
+        }
+    });
+%}
+
+### [negative] An unknown target state answers exactly 422
+POST {{base}}/api/admin/content/{{blog_post_id}}/languages/en/state
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"to": "archived"}
+
+> {%
+    client.test("[negative] An unknown target state answers exactly 422", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] An unknown target state answers exactly 422");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] An unknown target state answers exactly 422");
+            throw error;
+        }
+    });
+%}
+
+### [negative] An unknown language answers exactly 404
+POST {{base}}/api/admin/content/{{blog_post_id}}/languages/xx/state
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"to": "draft"}
+
+> {%
+    client.test("[negative] An unknown language answers exactly 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] An unknown language answers exactly 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] An unknown language answers exactly 404");
+            throw error;
+        }
+    });
+%}
+
+### [negative] The language states of an unknown content answer exactly 404
+GET {{base}}/api/admin/content/00000000-0000-7000-8000-000000000000/languages
+Accept: application/json
+
+> {%
+    client.test("[negative] The language states of an unknown content answer exactly 404", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] The language states of an unknown content answer exactly 404");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] The language states of an unknown content answer exactly 404");
+            throw error;
+        }
+    });
+%}

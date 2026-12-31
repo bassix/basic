@@ -1,0 +1,30 @@
+@switch (guide()) {
+  @case ('layers') {
+    <bx-styleguide-section
+      anchor="basics-layers"
+      titleKey="styleguide.sections.layers.title"
+      whenKey="styleguide.sections.layers.when"
+      [code]="layersCode"
+    >
+      <div class="prose">
+        <p>{{ 'styleguide.layers.order' | transloco }}</p>
+        <p>{{ 'styleguide.layers.apply' | transloco }}</p>
+        <p>{{ 'styleguide.layers.rule' | transloco }}</p>
+      </div>
+    </bx-styleguide-section>
+  }
+  @case ('ownComponent') {
+    <bx-styleguide-section
+      anchor="basics-own-component"
+      titleKey="styleguide.sections.ownComponent.title"
+      whenKey="styleguide.sections.ownComponent.when"
+      [code]="componentCode"
+    >
+      <ol class="prose">
+        @for (step of steps; track step) {
+          <li>{{ 'styleguide.ownComponent.steps.' + step | transloco }}</li>
+        }
+      </ol>
+    </bx-styleguide-section>
+  }
+}

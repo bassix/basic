@@ -1,0 +1,101 @@
+# The signed-in customer's address book (module `customer_account`). The module is not available in the stock starter, so
+# every path answers 404 before a session is read. Where it is on: at most 50 addresses; every write names the `version`
+# of the list and is 409 when it is stale; `{"version":1,"for":["billing","shipping"]}` chooses the defaults.
+
+### [negative] GET own addresses stays hidden or absent
+GET {{base}}/api/customer/addresses
+Accept: application/json
+
+> {%
+    // No address exists where the area is absent; the next requests name a placeholder.
+    client.global.set("customerAddressId", "00000000-0000-7000-8000-000000000066");
+    client.test("[negative] GET own addresses stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] GET own addresses stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] GET own addresses stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST own address stays hidden or absent
+POST {{base}}/api/customer/addresses
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1,"lastName":"Example","street":"Example Street 1","postalCode":"41542","city":"Dormagen","country":"DE"}
+
+> {%
+    client.test("[negative] POST own address stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST own address stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST own address stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] PATCH own address stays hidden or absent
+PATCH {{base}}/api/customer/addresses/{{customerAddressId}}
+Content-Type: application/merge-patch+json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1,"city":"Neuss"}
+
+> {%
+    client.test("[negative] PATCH own address stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] PATCH own address stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] PATCH own address stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] DELETE own address stays hidden or absent
+DELETE {{base}}/api/customer/addresses/{{customerAddressId}}
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1}
+
+> {%
+    client.test("[negative] DELETE own address stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] DELETE own address stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] DELETE own address stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST own default address stays hidden or absent
+POST {{base}}/api/customer/addresses/{{customerAddressId}}/default
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"version":1,"for":["billing"]}
+
+> {%
+    client.test("[negative] POST own default address stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST own default address stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST own default address stays hidden or absent");
+            throw error;
+        }
+    });
+%}

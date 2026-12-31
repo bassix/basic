@@ -1,0 +1,1630 @@
+{
+  "palette": {
+    "search": "Search or jump to…",
+    "cancel": "Cancel",
+    "admin": "Admin",
+    "settings": "Settings",
+    "content": "Pages and posts",
+    "enquiries": "Contact requests",
+    "actions": "Actions",
+    "recent": "Recently opened",
+    "page": "Admin page",
+    "upload": "Upload media",
+    "invite": "Invite staff member",
+    "form": "View the contact form on the website",
+    "publicContact": "Public contact details",
+    "languages": {
+      "one": "{{count}} language",
+      "few": "{{count}} languages",
+      "many": "{{count}} languages",
+      "other": "{{count}} languages"
+    },
+    "searching": "Searching…",
+    "failed": "{{group}} could not be searched.",
+    "deep": "Search {{group}} for '{{q}}'",
+    "full": "Search the full text of contact requests",
+    "none": "Nothing found for “{{q}}”",
+    "searched": "Searched {{scopes}}.",
+    "nothing": "Nothing found",
+    "count": "{{count}} results",
+    "keys": "↑↓ select · ↵ open · Esc close",
+    "shortcut": "Ctrl K",
+    "adminScope": "the admin",
+    "settingsScope": "the settings",
+    "titles": "the titles of {{names}}",
+    "one": "1 result"
+  },
+  "motion": {
+    "pause": "Pause animations"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "appearance": {
+    "label": "Appearance",
+    "scheme": "Colour scheme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "theme": {
+    "label": "Dark theme",
+    "on": "On",
+    "off": "Off",
+    "switcher": {
+      "label": "Theme",
+      "basic": "Basic",
+      "indigo": "Indigo",
+      "terracotta": "Terracotta",
+      "sunset": "Sunset"
+    }
+  },
+  "nav": {
+    "skipToContent": "Skip to content"
+  },
+  "shell": {
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "homeLabel": "{{name}} - start page",
+    "navLabel": "Main",
+    "navMore": "More",
+    "navSubmenu": "Open submenu",
+    "menuOpen": "Open menu",
+    "menuTitle": "Menu",
+    "operatorTitle": "Operator",
+    "operatorPlaceholder": "Operator details are added here.",
+    "operatorPerson": "Contact: {{name}}",
+    "operatorContacts": "Contact details",
+    "legalTitle": "Legal",
+    "quickLinksTitle": "Quick links",
+    "footerLanguage": "Language, page footer",
+    "copyright": "© {{year}} {{name}}",
+    "legalNotice": "Legal notice",
+    "privacy": "Privacy policy",
+    "terms": "Terms and conditions",
+    "contact": "Contact",
+    "account": {
+      "signIn": "Sign in",
+      "menu": "Account menu, signed in",
+      "profile": "My profile",
+      "administration": "To the administration",
+      "signOut": "Sign out",
+      "signOutFailed": "The sign-out did not reach the server, so you are still signed in. Please try again.",
+      "styleGuide": "Style guide",
+      "menuNamed": "Account menu, signed in as {{name}}",
+      "signedIn": "Signed in",
+      "sheet": "Account"
+    },
+    "contactTitle": "Contact",
+    "contactFields": {
+      "website": "Website:",
+      "email": "E-mail:",
+      "phone": "Tel.:",
+      "mobile": "Mobile:",
+      "whatsapp": "WhatsApp:",
+      "fax": "Fax:",
+      "phoneMobile": "Tel. / Mobile:"
+    },
+    "whatsappChat": "Open WhatsApp chat",
+    "contactForm": "Contact form",
+    "footerNav": "Footer",
+    "developedBy": "Developed by",
+    "editPage": "Edit this page"
+  },
+  "error": {
+    "notFound": {
+      "title": "Page not found",
+      "text": "The page you are looking for does not exist.",
+      "description": "This page does not exist or is no longer available. You can find all our content through the home page and navigation.",
+      "home": "Back to the home page",
+      "contact": "Contact us"
+    }
+  },
+  "button": {
+    "loading": "Loading"
+  },
+  "link": {
+    "external": "(opens in a new tab)"
+  },
+  "search": {
+    "clear": "Clear search text",
+    "submit": "Search"
+  },
+  "pagination": {
+    "back": "Back",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{number}}",
+    "pageSize": "Items per page",
+    "range": "{{from}}–{{to}} of {{total}}",
+    "pageStatus": "Page {{page}} of {{pages}}"
+  },
+  "dialog": {
+    "close": "Close"
+  },
+  "lightbox": {
+    "previous": "Previous image",
+    "next": "Next image",
+    "original": "View original",
+    "position": "Image {{position}} of {{total}}"
+  },
+  "toast": {
+    "dismiss": "Dismiss message",
+    "info": "Information",
+    "success": "Success",
+    "warning": "Warning",
+    "error": "Error"
+  },
+  "alert": {
+    "tone": {
+      "info": "Information",
+      "success": "Success",
+      "warning": "Warning",
+      "error": "Error"
+    }
+  },
+  "chip": {
+    "remove": "Remove {{label}}",
+    "count": "{{name}}, posts: {{count}}"
+  },
+  "spinner": {
+    "loading": "Loading"
+  },
+  "skeleton": {
+    "loading": "Loading content"
+  },
+  "progress": {
+    "working": "In progress"
+  },
+  "errorState": {
+    "status": "Status",
+    "type": "Type",
+    "instance": "Instance"
+  },
+  "rateLimit": {
+    "title": "Too many requests",
+    "text": "Please try again in {{wait}}."
+  },
+  "loadFailure": {
+    "message": "This part of the page could not load.",
+    "reload": "Reload page"
+  },
+  "originRefusal": {
+    "title": "Forms do not work at this address",
+    "text": "Open the site at this address and try again.",
+    "textNoAddress": "Open the site at its official address and try again."
+  },
+  "table": {
+    "filter": "Filter {{caption}}",
+    "placeholder": "Filter rows",
+    "pagination": "Pages of {{caption}}",
+    "previous": "Previous",
+    "next": "Next",
+    "position": "Page {{page}} of {{pages}}",
+    "sortBy": "Sort by",
+    "selectAll": "Select all on this page",
+    "sorted": "Sorted by {{column}}, {{direction}}",
+    "ascending": "ascending",
+    "descending": "descending",
+    "shown": "{{count}} of {{total}} rows shown",
+    "noMatch": "No rows to show."
+  },
+  "trend": {
+    "today": "today",
+    "pick": "Day in the chart",
+    "day": "Day",
+    "soFar": "{{day}}, so far",
+    "since": "Counted since {{day}}",
+    "nothing": "Nothing counted",
+    "notYet": "Not counted yet"
+  },
+  "contact": {
+    "label": {
+      "email": "Send e-mail to {{value}}",
+      "phone": "Call {{value}}",
+      "mobile": "Call mobile {{value}}",
+      "whatsapp": "Open WhatsApp chat with {{value}}",
+      "fax": "Fax: {{value}}"
+    },
+    "noscript": "Contact details require JavaScript.",
+    "noscriptLink": "Use the contact form.",
+    "form": {
+      "name": "Name",
+      "email": "E-mail address",
+      "subject": "Subject (optional)",
+      "message": "Message",
+      "consent": "I acknowledge the privacy notice.",
+      "privacyNotice": "Your details are used to answer your request. Details:",
+      "privacy": "Privacy policy",
+      "submit": "Send message",
+      "requiredNote": "* Required field"
+    },
+    "attachments": {
+      "label": "Attachments (optional)",
+      "hint": "Allowed: {{types}}, up to {{count}} files of {{size}} each.",
+      "needsJs": "Attaching files needs JavaScript. You can send your message without files.",
+      "done": "Attached",
+      "notAttached": "Not attached",
+      "remove": "Remove {{name}}",
+      "progress": "Upload progress of {{name}}",
+      "error": {
+        "tooMany": "There are already enough files.",
+        "tooLarge": "The file is too large.",
+        "type": "This file is not accepted.",
+        "empty": "The file is empty.",
+        "failed": "The upload failed. Please try again.",
+        "limited": "Too many uploads. Please try again later.",
+        "busy": "Files cannot be uploaded for a few minutes. Please try again shortly, or send your message without the file."
+      },
+      "lost": {
+        "title": "The files were not attached",
+        "text": "Choose the files again and send your message again."
+      },
+      "choose": "Choose files",
+      "drop": "or drop them here",
+      "dropActive": "Drop the files to attach them"
+    },
+    "error": {
+      "required": "Please fill in this field.",
+      "tooShort": "Please enter at least {{min}} characters.",
+      "tooLong": "Please use at most {{max}} characters.",
+      "invalid": "Please check this field.",
+      "email": "Please enter a valid e-mail address.",
+      "consent": "Please acknowledge the privacy notice before sending.",
+      "failed": {
+        "title": "The message could not be sent",
+        "text": "The delivery could not be confirmed. Please try again in a moment."
+      },
+      "expired": {
+        "title": "The form has expired",
+        "text": "Please reload the page and send your message again."
+      }
+    },
+    "thanks": {
+      "title": "Thank you!",
+      "text": "Your message has been sent. We reply to the e-mail address you provided.",
+      "home": "Back to the home page"
+    },
+    "channel": {
+      "email": "E-mail",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "mobile": "Mobile"
+    }
+  },
+  "newsletter": {
+    "home": "Back to the home page",
+    "error": {
+      "failed": "Something went wrong. Please try again in a moment."
+    },
+    "signup": {
+      "email": "E-mail address",
+      "emailLabel": "E-mail address for the newsletter",
+      "consent": "I would like to receive the newsletter by e-mail. I can unsubscribe at any time with one click. My e-mail address and, if provided, my name are stored for this purpose.",
+      "privacy": "Privacy policy",
+      "submit": "Subscribe",
+      "needsJs": "The newsletter sign-up needs JavaScript. Please enable it or contact us directly.",
+      "done": {
+        "title": "Check your mail",
+        "text": "If this address can receive the newsletter, we have sent a message with a confirmation link. The newsletter starts only after you confirm. If you are already subscribed, nothing changes."
+      },
+      "error": {
+        "required": "Please fill in this field.",
+        "email": "Please enter a valid e-mail address.",
+        "consent": "Please tick the box to subscribe.",
+        "failed": {
+          "title": "The sign-up did not work",
+          "text": "Please try again in a moment."
+        },
+        "expired": {
+          "title": "The form has expired",
+          "text": "Please send the form once more."
+        },
+        "name": "Enter a name of at most 120 characters, without line breaks or control characters."
+      },
+      "lists": "Topics you are interested in (optional)",
+      "name": "Name (optional)",
+      "nameHint": "Up to 120 characters. You can leave this field empty."
+    },
+    "confirm": {
+      "title": "Confirm your sign-up",
+      "text": "Press the button to confirm that you want to receive the newsletter. Until then nothing is sent.",
+      "button": "Confirm sign-up",
+      "done": "Thank you. Your address is confirmed and you will receive the newsletter.",
+      "invalid": "This link is no longer valid: it has expired or was already used. Please sign up again."
+    },
+    "unsubscribe": {
+      "invalid": "Use the unsubscribe link in a newsletter mail.",
+      "title": "Unsubscribe from the newsletter",
+      "text": "Press the button to stop receiving the newsletter.",
+      "button": "Unsubscribe",
+      "done": "You are unsubscribed and will not receive the newsletter any more."
+    },
+    "preferences": {
+      "name": "Name (optional)",
+      "nameInvalid": "Enter a name of at most 120 characters, without line breaks or control characters.",
+      "title": "Your newsletter settings",
+      "text": "Choose your language and the topics you want to receive, then save. To stop the newsletter altogether, use the unsubscribe link at the end of any mail.",
+      "address": "Address: {{address}}",
+      "language": "Language",
+      "lists": "Topics",
+      "save": "Save settings",
+      "saved": "Your settings are saved.",
+      "invalid": "This link does not open any settings. Use the link in the latest newsletter mail.",
+      "expired": "This link has expired. Use the link in the latest newsletter mail to open your settings.",
+      "unsubscribe": "Unsubscribe from the newsletter",
+      "left": "You are not subscribed to the newsletter at the moment, so there is nothing to change."
+    },
+    "section": {
+      "title": "Subscribe to the newsletter",
+      "text": "Get our news by e-mail. Enter your address, then confirm it with the link we send you."
+    }
+  },
+  "legal": {
+    "updated": "Last updated:",
+    "index": "On this page",
+    "templateNotice": "Template, have it reviewed by a lawyer before going live.",
+    "retry": "Try again",
+    "error": {
+      "title": "The page could not be loaded",
+      "text": "Something went wrong while loading this page. Reload it or try again in a moment."
+    },
+    "developerHeading": "Website development and agency"
+  },
+  "adminLayout": {
+    "navLabel": "Navigation",
+    "sidebar": "Sidebar",
+    "menuOpen": "Open navigation",
+    "breadcrumb": "Breadcrumb"
+  },
+  "media": {
+    "tree": {
+      "loading": "Loading folders",
+      "error": "Folders could not be loaded.",
+      "noResults": "No folders match this search.",
+      "expand": "Expand {{name}}",
+      "collapse": "Collapse {{name}}",
+      "empty": "No subfolders"
+    },
+    "title": "Media",
+    "search": "Search images",
+    "view": "View",
+    "grid": "Grid",
+    "list": "List",
+    "upload": "Upload files",
+    "uploadHelp": "JPEG, PNG or WebP images (processed before selection) and PDF documents.",
+    "uploading": "Uploading image",
+    "empty": "No images yet",
+    "noResults": "No matching images",
+    "emptyHelp": "Upload an image or try another search.",
+    "untitled": "Untitled",
+    "select": "Use image",
+    "replaceFile": "Replace file",
+    "replaceHelp": "Choose one file of the same type.",
+    "fileReplaced": "File replaced.",
+    "documentWaiting": "The previous file stays public until you release the new file.",
+    "selectDocument": "Use document",
+    "document": {
+      "search": "Search documents",
+      "upload": "Upload documents",
+      "uploadHelp": "PDF files.",
+      "drop": "Drop documents here or choose files.",
+      "uploaded": "Document uploaded.",
+      "duplicate": {
+        "heading": "Document already exists",
+        "skipHelp": "Skip keeps the existing document.",
+        "inTrash": "This document is in Trash. Restore it in the Media library before using it."
+      },
+      "empty": "No documents yet",
+      "emptyHelp": "Upload a document or try another search.",
+      "emptyFolderHelp": "Upload documents here, or open another folder.",
+      "noResults": "No matching documents",
+      "readyOnly": "Only ready documents can be selected. Choose another document.",
+      "releaseOption": {
+        "all": "All documents",
+        "unreleased": "Not released",
+        "released": "Released"
+      },
+      "pick": {
+        "unreleasedHint": "Documents marked \"Not released\" appear on the website only after someone with the right to release them has done so."
+      },
+      "status": {
+        "processing": "Processing document",
+        "ready": "Ready"
+      },
+      "error": {
+        "load": "Documents could not be loaded.",
+        "type": "Choose a PDF document.",
+        "invalid": "The document could not be accepted."
+      },
+      "details": "Document details",
+      "saved": "Document details saved.",
+      "unused": "This document is not in use",
+      "move": "Move document",
+      "moved": "Document moved.",
+      "copyPublicUrl": "Copy public address",
+      "copied": "Document address copied.",
+      "previewAccess": "Public access",
+      "previewAccessHelp": "The document stays private until it is released. After that, everybody can download it at its public address.",
+      "releasePreview": "Release document",
+      "revokePreview": "Revoke release",
+      "previewReleased": "Document released.",
+      "previewRevoked": "Release revoked.",
+      "releaseDirtyHelp": "Save your changes before releasing this document.",
+      "revokePreviewHelp": "Public pages no longer offer this document. You can revoke the release even while the document is in use.",
+      "releaseConflictHelp": "Public access changed. Your edits are kept. Reload the latest access state, then retry your decision explicitly.",
+      "confirmDelete": "\"{{title}}\" is permanently deleted. This cannot be undone. Content references stay and show no file.",
+      "imageDeleted": "Document permanently deleted.",
+      "deleteChanged": "Deletion could not be completed. Reload the document and its uses before confirming again.",
+      "viewer": {
+        "close": "Close document view",
+        "previous": "Previous file",
+        "next": "Next file",
+        "loading": "Loading document"
+      },
+      "publicPreview": "Released",
+      "protectedPreview": "Not released",
+      "queue": {
+        "ready": "Ready"
+      },
+      "usedIn": "Used in",
+      "caption": "Description",
+      "captionHelp": "This text stays in the media library. Visitors do not see it."
+    },
+    "image": {
+      "upload": "Upload images",
+      "uploadHelp": "JPEG, PNG or WebP images (processed before selection).",
+      "drop": "Drop images here or choose files.",
+      "error": {
+        "type": "Choose a JPEG, PNG or WebP image."
+      }
+    },
+    "edit": "Edit alternative text",
+    "language": "Language",
+    "alt": "Alt text",
+    "altHelp": "Describe what the image shows, in this language. An image needs an alt text in at least one language before it can be released.",
+    "altSuggestion": "Suggestion: “{{text}}”",
+    "useAltSuggestion": "Use suggestion",
+    "altIsFileName": "This alt text is the file name. Describe what the image shows.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Image details saved.",
+    "deleteTitle": "Delete this image?",
+    "deleteHelp": "This permanently removes the image and its variants. Review where the image is used before confirming.",
+    "choose": "Choose an image",
+    "linkUnavailable": "You can save the link to “{{name}}”. It will appear on the website once you release the document in Media.",
+    "linkTrash": "“{{name}}” is in Trash. You can keep an existing link. Restore the document in Media to use it again.",
+    "linkRefused": "You cannot add “{{name}}”. Restore it in Media or choose another document.",
+    "linkPrivate": "not public",
+    "linkTrashed": "in Trash",
+    "linkUnknown": "Document unavailable",
+    "linkHelp": "Choose a document beside the address. The link follows the document when you rename it. You can save a link before release. Only public documents appear as links on the website.",
+    "chooseDocument": "Choose a document",
+    "selected": "Selected image",
+    "uploaded": "Image uploaded.",
+    "filesUploaded": "Files uploaded.",
+    "processingLater": "Processing is taking longer. Retry to check again; the file will not be uploaded twice.",
+    "retry": "Retry",
+    "pages": "Pages",
+    "page": "Page {{page}} of {{pages}}",
+    "demoTitle": "Reusable media picker",
+    "demoWhen": "Use this dialog in forms to search for an image, upload one and select a ready image.",
+    "demoAccess": "Sign in with media access to use this example.",
+    "status": {
+      "processing": "Processing image",
+      "ready": "Ready",
+      "failed": "Processing failed"
+    },
+    "error": {
+      "forbidden": "You do not have access to media.",
+      "load": "Images could not be loaded.",
+      "generic": "The action could not be completed. Try again.",
+      "inUse": "Usage changed. Review where the file is used and confirm again.",
+      "conflict": "This item has changed. Your edits are kept. Reload or reapply to continue.",
+      "tooLarge": "The file is too large.",
+      "type": "Choose a JPEG, PNG or WebP image or a PDF document.",
+      "invalid": "The image could not be accepted.",
+      "limited": "Too many requests. Try again later.",
+      "capacity": "Not enough storage space. Try again later.",
+      "processing": "Image processing failed. Choose another image.",
+      "processingUnavailable": "Image processing failed because of a server error. Please try again.",
+      "treeRepair": "The folder structure needs repair. No changes were made; contact an administrator.",
+      "retry": "The service is busy. Your selection is retained; please retry shortly.",
+      "storageBusy": "The site is being backed up, so nothing can be saved right now. Your input stays here; try again in a few minutes."
+    },
+    "fieldTitle": "Title",
+    "caption": "Caption",
+    "captionHelp": "This text stays in the media library. Visitors do not see it, not even in a post with this image.",
+    "details": "Image details",
+    "back": "Back to media library",
+    "filename": "Filename",
+    "publicName": {
+      "label": "Public file name",
+      "help": "Letters a to z, digits and hyphens, at most 80 characters. Other text is converted when you leave the field: “Our Team 2026” becomes “our-team-2026”.",
+      "proposed": "This name is a proposal. It becomes the name when the file is released. Type another one to choose it yourself.",
+      "unnamed": "This file is public without a name.",
+      "useProposal": "Use “{{name}}”",
+      "invalid": "This text cannot be turned into a name. Use the letters a to z, without umlauts or accents, digits and hyphens.",
+      "contact": "A public file name must not contain an e-mail address or a telephone number.",
+      "address": "Public address:",
+      "redirectHelp": "The address used so far keeps working and leads to the new one.",
+      "atRelease": "The release makes the file public under the name “{{name}}”."
+    },
+    "type": "File type",
+    "dimensions": "Dimensions",
+    "size": "Size in bytes",
+    "uploadDate": "Upload date",
+    "sourceModule": "Source module",
+    "usedIn": "Used in",
+    "usagesFailed": "The uses could not be loaded.",
+    "unused": "This image is not in use",
+    "copyUrl": "Copy image URL",
+    "copied": "Image URL copied.",
+    "copyFailed": "Copy failed. Try again or check clipboard permission.",
+    "reload": "Reload latest version",
+    "reapply": "Reapply my changes",
+    "conflictHelp": "Your edits are kept. Reload discards them; reapply saves your changed fields over the latest version.",
+    "unsaved": "Unsaved changes",
+    "unsavedHelp": "Keep editing or discard your changes to return to the library.",
+    "discard": "Discard changes",
+    "folder": "Folder",
+    "folderActions": "Folder actions",
+    "folderActionsFor": "Actions for {{name}}",
+    "folders": "Folders",
+    "root": "Files",
+    "findFolder": "Find a folder",
+    "folderName": "Folder name",
+    "createFolder": "Create folder",
+    "renameFolder": "Rename folder",
+    "deleteFolder": "Delete folder",
+    "folderConflict": "A folder with this name already exists here. Choose another name.",
+    "folderDeleteHelp": "Delete this folder?",
+    "promoteCount": "{{count}} images will move up. Subfolders and any new names are listed below.",
+    "move": "Move images",
+    "moveHere": "Move here",
+    "moved": "Images moved.",
+    "undo": "Undo move",
+    "undone": "Move undone.",
+    "selectItem": "Select image",
+    "selectedCount": "{{count}} selected",
+    "searchScope": "Search scope",
+    "sortBy": "Sort by",
+    "direction": "Sort direction",
+    "scope": {
+      "folder": "This folder",
+      "all": "All folders",
+      "subtree": "Include subfolders"
+    },
+    "sort": {
+      "date": "Upload date",
+      "name": "Name",
+      "size": "Size"
+    },
+    "order": {
+      "asc": "Ascending",
+      "desc": "Descending"
+    },
+    "clearSearch": "Clear search",
+    "emptyFolderHelp": "Upload images here, or open another folder and move selected images here.",
+    "confirm": "Confirm",
+    "confirmDelete": "\"{{title}}\" and its previews are permanently deleted. This cannot be undone. Content references stay and show no file.",
+    "folderCreated": "Folder created.",
+    "folderRenamed": "Folder renamed.",
+    "folderDeleted": "Folder deleted.",
+    "folderTrashBlocked": "This folder still holds files in the trash. Restore them or delete them permanently first, then delete the folder.",
+    "imageDeleted": "Image permanently deleted.",
+    "imagesDeleted": "Images deleted.",
+    "deleted": "Deleted.",
+    "drop": "Drop images or PDF documents here or choose files.",
+    "queueSummary": "{{ready}} of {{total}} uploaded",
+    "queue": {
+      "waiting": "Waiting",
+      "uploading": "Uploading",
+      "processing": "Processing",
+      "ready": "Ready",
+      "failed": "Failed",
+      "decision": "Decision needed",
+      "skipped": "Skipped"
+    },
+    "folderInvalid": "Enter a folder name with 1–100 characters.",
+    "deleteMany": "Delete images",
+    "retryIn": "Retry available in {{wait}}.",
+    "deleteChanged": "Deletion could not be completed. Reload the image and its uses before confirming again.",
+    "chooseMany": "Choose images",
+    "selectedMany": "Selected images",
+    "selectionLimit": "Choose up to {{max}} images. Remove one before choosing another.",
+    "selectionOrder": "Selection position {{order}}",
+    "readyOnly": "Only ready images can be selected. Wait for processing or choose another image.",
+    "demoManyTitle": "Multiple image picker",
+    "demoManyWhen": "Choose up to {{max}} images for a gallery. Selection order becomes gallery order; confirm to apply.",
+    "previewAccess": "Preview access",
+    "protectedPreview": "Not released",
+    "publicPreview": "Released",
+    "previewAccessHelp": "The original stays private. Only an explicitly released preview is publicly available.",
+    "releasePreview": "Release preview",
+    "revokePreview": "Revoke preview",
+    "downloadOriginal": "Download original",
+    "copyPublicUrl": "Copy public preview URL",
+    "copyTextLink": "Copy link for texts",
+    "publicTitleAtRelease": "The release makes the title “{{title}}” public with the file.",
+    "textLinkCopied": "Link copied. Paste it into a text or a newsletter.",
+    "previewReleased": "Preview released.",
+    "previewRevoked": "Preview revoked.",
+    "releaseDirtyHelp": "Save your changes before releasing this preview.",
+    "releaseNeedsAlt": "Write an alt text and save it. An image without one cannot be released.",
+    "revokePreviewHelp": "Public pages using this image will lose their preview. You can revoke it even while it is in use.",
+    "revokeCacheHelp": "Revocation stops new public requests. Downloads, active streams and copies cached under the previous policy cannot be recalled.",
+    "confirmRevoke": "Confirm revocation",
+    "releaseConflictHelp": "Preview access changed. Your edits are kept. Reload the latest access state, then retry your decision explicitly.",
+    "reloadAccess": "Reload access state",
+    "explorer": {
+      "all": "All Media",
+      "browse": "Browse folders",
+      "uploadTo": "Upload destination",
+      "changeDestination": "Change destination",
+      "useDestination": "Use this folder"
+    },
+    "viewer": {
+      "open": "View {{name}}",
+      "close": "Close image viewer",
+      "details": "Show details",
+      "previous": "Previous image",
+      "next": "Next image",
+      "position": "{{position}} of {{total}} · current results",
+      "shortcuts": "← → Browse · Esc Close",
+      "loading": "Loading image",
+      "imageFailed": "This image could not be loaded.",
+      "resultsChanged": "The results have changed. Retry to load the current page.",
+      "hideDetails": "Hide details"
+    },
+    "regeneration": {
+      "action": "Regenerate previews",
+      "heading": "Regenerate previews",
+      "help": "Use the retained original. Existing previews stay available; public approval is unchanged.",
+      "queued": "Queued for regeneration.",
+      "processing": "Regenerating previews.",
+      "succeeded": "Previews regenerated.",
+      "failed": "Regeneration failed. Existing previews are unchanged.",
+      "originalMissing": "The original is missing. Restore it, then retry. Existing previews remain available.",
+      "originalInvalid": "The original is damaged or changed. Restore the exact original before retrying.",
+      "profileConflict": "Existing preview bytes differ. They were preserved. Contact the administrator.",
+      "altMissing": "The new file was not put in place: this image is public and has no alt text. The previous file stays public. Write an alt text, save, then regenerate the previews.",
+      "diskFull": "Not enough disk space. Existing previews remain available.",
+      "failedHelp": "Conversion stopped after at most three attempts. Resolve the cause, then retry.",
+      "loadFailed": "The latest status could not be loaded.",
+      "dirtyHelp": "Save or discard your changes before regenerating.",
+      "replaceRelease": "Release regenerated previews",
+      "releaseHelp": "The public preview still uses the previously approved image. Release these previews explicitly to replace it.",
+      "interrupted": "Processing may have been interrupted. You can retry safely; existing previews remain available."
+    },
+    "folderMove": {
+      "action": "Move folder…",
+      "help": "Move “{{name}}” and all its subfolders. Choose a destination and position.",
+      "inside": "Inside",
+      "before": "Before",
+      "after": "After",
+      "position": "Position",
+      "invalidTarget": "Choose a destination outside this folder and its descendants.",
+      "done": "Folder moved.",
+      "filtered": "Dragging is unavailable in search results. Use Move folder… to choose a destination.",
+      "drag": "Drag {{name}}",
+      "confirm": "Move"
+    },
+    "releaseFilter": "Release status",
+    "releaseOption": {
+      "all": "All images",
+      "unreleased": "Not released",
+      "released": "Released"
+    },
+    "bulk": {
+      "selected": {
+        "one": "{{count}} selected",
+        "few": "{{count}} selected",
+        "many": "{{count}} selected",
+        "other": "{{count}} selected"
+      },
+      "selectAllMatching": "Select all {{count}} in this view",
+      "limit": "A bulk action covers at most {{max}} images. The first {{max}} are selected.",
+      "release": "Release",
+      "releaseTitle": "Release images",
+      "releaseHelp": "The selected previews will become publicly accessible. Images without alternative text are not released and are listed afterwards.",
+      "releaseNames": "Each file becomes public under the name shown here. To change a name, open the file and edit “Public file name” first.",
+      "releasePlain": "already public, without a name",
+      "releaseUnnamed": "This release gives no name to a file that is public already. To name such files, select them and choose “Assign names”.",
+      "assignNames": "Assign names",
+      "assignNamesHelp": "Each file gets the public name shown here. A file that is public already is then reached under the new address, and its present address leads there. To choose another name, open the file and edit “Public file name”.",
+      "alreadyNamed": "{{count}} of the selected files already have a name and keep it.",
+      "named": "{{count}} files named.",
+      "namesList": "Files and their public names",
+      "released": "{{count}} images released.",
+      "deleted": "{{count}} images deleted.",
+      "resultTitle": "Result",
+      "failures": "These images were not changed:",
+      "close": "Close",
+      "code": {
+        "forbidden": "You may not do this.",
+        "not_found": "Not found any more.",
+        "folder_not_found": "The folder no longer exists.",
+        "not_ready": "Still processing.",
+        "alt_missing": "Alternative text is missing. Add it in the image details, then release again.",
+        "version_conflict": "Changed by someone else. Reload and try again.",
+        "in_use": "Still in use.",
+        "invalid": "Rejected.",
+        "name_invalid": "The proposed name is not valid. Open the file and enter a name.",
+        "name_contact_data": "The name would contain a telephone number. Open the file and enter a name.",
+        "store_unavailable": "Temporarily unavailable. Try again.",
+        "gone": "Already deleted.",
+        "state_conflict": "The file is not in the required state. Reload the library."
+      },
+      "alreadyReleased": "{{count}} already released."
+    },
+    "dock": {
+      "title": "Uploads",
+      "summary": "{{done}} of {{total}} finished",
+      "summaryFailed": "{{done}} of {{total}} finished, {{failed}} failed",
+      "collapse": "Collapse upload list",
+      "expand": "Expand upload list",
+      "placeholder": "File is being prepared"
+    },
+    "pick": {
+      "releaseLabel": "Release: {{name}}",
+      "unreleasedHint": "Images marked \"Not released\" appear on the website only after someone with the right to release images has released them."
+    },
+    "duplicate": {
+      "review": "Review duplicate",
+      "heading": "File already exists",
+      "match": "“{{incoming}}” has the same content as “{{existing}}”.",
+      "skipHelp": "Skip keeps the existing file.",
+      "keepBothHelp": "Keep both creates a separate item in your chosen folder.",
+      "batch": "Apply this choice to remaining duplicates in this batch",
+      "replace": "Replace",
+      "skip": "Skip",
+      "keepBoth": "Keep both",
+      "replaceHelp": "Replace updates the existing image and keeps its links, descriptions and folder. A public image stays available while the new previews are prepared.",
+      "inTrash": "This file is in Trash. Restore it in the Media library before using or replacing it."
+    },
+    "trash": {
+      "view": "Library view",
+      "normal": "Media library",
+      "label": "Trash",
+      "state": "In the trash",
+      "count": "Trash ({{count}})",
+      "move": "Move to trash",
+      "restore": "Restore",
+      "purge": "Delete permanently",
+      "confirmTrash": "Move {{count}} files to the trash? This can be undone. In a bulk action, files still in use stay and are listed afterwards.",
+      "confirmRestore": "Restore {{count}} files? They return to their folders. Nothing is released.",
+      "confirmPurge": "Permanently delete {{count}} files and their previews? This cannot be undone. In a bulk action, files still in use stay and are listed afterwards.",
+      "empty": "The trash is empty",
+      "emptyHelp": "Files moved to the trash appear here until you restore or permanently delete them.",
+      "confirmSingle": "Move \"{{title}}\" to trash? This can be undone. Content using it will show no file until it is restored and released again. Its usages stay intact.",
+      "moved": "File moved to the trash.",
+      "confirmMoveTitle": "Move \"{{title}}\" to trash?",
+      "confirmPurgeTitle": "Delete \"{{title}}\" permanently?",
+      "confirmRestoreTitle": "Restore \"{{title}}\"?",
+      "confirmRestoreSingle": "\"{{title}}\" returns to its folder. It stays protected until it is explicitly released again.",
+      "confirmRestoreRoot": "\"{{title}}\" returns to the root because its folder (\"{{folder}}\") no longer exists. It stays protected until it is explicitly released again.",
+      "restored": "File restored.",
+      "reference": "This file is in the trash. Restore it in the Media library or remove it from the content. The content cannot be saved while it uses this file."
+    },
+    "folderRemoval": {
+      "title": "Delete \"{{name}}\" with everything in it?",
+      "foldersOne": "{{count}} folder is removed.",
+      "foldersMany": "{{count}} folders are removed.",
+      "filesOne": "{{count}} file moves to the trash.",
+      "filesMany": "{{count}} files move to the trash.",
+      "usedOne": "{{count}} of them is used in content and will show no file there until it is restored and released again.",
+      "usedMany": "{{count}} of them are used in content and will show no file there until they are restored and released again.",
+      "permanent": "Nothing is deleted permanently.",
+      "trashedOne": "{{count}} file of this folder is already in the trash and stays there.",
+      "trashedMany": "{{count}} files of this folder are already in the trash and stay there.",
+      "done": "Folder \"{{name}}\" deleted: {{folders}}, {{files}}.",
+      "foldersDoneOne": "{{count}} folder removed",
+      "foldersDoneMany": "{{count}} folders removed",
+      "filesDoneOne": "{{count}} file moved to the trash",
+      "filesDoneMany": "{{count}} files moved to the trash",
+      "wasIn": "Was in: {{folder}}",
+      "loading": "Counting folder contents…",
+      "missing": "This folder no longer exists.",
+      "reloadTree": "Reload folders"
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Stories, updates and guides. Browse the latest posts or explore a category.",
+    "all": "All",
+    "empty": "No posts found",
+    "error": "The blog could not be loaded. Please try again.",
+    "pagination": "Blog pages",
+    "viewLabel": "Layout",
+    "viewList": "List view",
+    "viewGrid": "Grid view",
+    "breadcrumb": "Breadcrumb",
+    "filterTopics": "Filter posts by topic",
+    "topicCount": "Posts on this topic: {{count}}",
+    "topics": "Topics",
+    "moreTopicsLabel": {
+      "one": "and {{count}} more topic",
+      "other": "and {{count}} more topics"
+    },
+    "topicTitle": "{{tag}} – {{listing}}",
+    "topicDescription": "Posts on {{tag}} in {{listing}}.",
+    "moreTopics": "+{{count}}"
+  },
+  "page": {
+    "children": "In this section",
+    "more": "Read more",
+    "cta": {
+      "title": "Let's talk",
+      "text": "Send us a message and we will get back to you.",
+      "action": "Get in touch"
+    }
+  },
+  "adminHint": {
+    "hide": "Hide hint",
+    "about": "About {{topic}}"
+  },
+  "blockEmbed": {
+    "open": "Watch the video at {{provider}}"
+  },
+  "mailPreview": {
+    "inbox": "In the inbox",
+    "noSubject": "No subject yet",
+    "title": "Mail preview",
+    "when": "Show rendered mail with an optional inbox line. The colour choice affects only the preview; narrow and wide frames fit their container.",
+    "previewText": "Inbox preview text"
+  },
+  "dateField": {
+    "placeholder": "dd/mm/yyyy",
+    "calendarLabel": "Calendar",
+    "openCalendarLabel": "Open calendar",
+    "closeCalendarLabel": "Close calendar",
+    "prevMonthLabel": "Previous month",
+    "nextMonthLabel": "Next month",
+    "prevYearLabel": "Previous year",
+    "nextYearLabel": "Next year",
+    "prevMultiYearLabel": "Previous 24 years",
+    "nextMultiYearLabel": "Next 24 years",
+    "switchToMonthViewLabel": "Choose month",
+    "switchToMultiYearViewLabel": "Choose year",
+    "yearRange": "{{start}} to {{end}}",
+    "format": "Format: {{format}}",
+    "invalidDate": "Enter a valid date in the indicated format.",
+    "invalidRange": "The start date must be on or before the end date."
+  },
+  "richText": {
+    "tableRegion": "Table, scrollable"
+  },
+  "blockExamples": {
+    "section": "CMS components",
+    "disclosure": "Block examples",
+    "select": "Block type",
+    "formattingReference": "Content formatting reference",
+    "introduction": "Choose a block type to see an example of its website appearance.",
+    "empty": "No block examples are available.",
+    "failure": "This example could not be loaded. Please try again.",
+    "embedNote": "This synthetic video is bundled with the starter.",
+    "openVideo": "Open sample video",
+    "projectType": "Project example",
+    "descriptions": {
+      "text": "Explain a topic with paragraphs and lists.",
+      "image": "Show one image with an optional caption.",
+      "gallery": "Show several related images.",
+      "textImage": "Explain a topic beside a related image.",
+      "quote": "Highlight a quotation with attribution.",
+      "cta": "Offer one clear next step.",
+      "embed": "Support your text with an embedded video.",
+      "x-demo": "Show project-specific content with linked cards."
+    },
+    "sample": {
+      "heading": "Visit our workshop",
+      "body": "You can visit our workshop on Saturdays. Please book your visit in advance.",
+      "quotation": "Now I understand how wood becomes a chair.",
+      "cta": "Plan your visit",
+      "entrance": "Workshop entrance",
+      "workbench": "Workshop workbench",
+      "chair": "Finished wooden chair",
+      "visiting": "Open on Saturdays",
+      "booking": "Please book in advance"
+    }
+  },
+  "admin": {
+    "blocks": {
+      "types": {
+        "text": "Text",
+        "image": "Image",
+        "gallery": "Gallery",
+        "textImage": "Text with image",
+        "quote": "Quote",
+        "cta": "Call to action",
+        "embed": "Video"
+      }
+    }
+  },
+  "seo": {
+    "contact": {
+      "title": "Contact",
+      "description": "Write to us: the form sends your message by e-mail to the operator, who replies to the address you give."
+    },
+    "legalNotice": {
+      "title": "Legal notice",
+      "description": "Legal notice and operator information, including contact details and the people responsible for this website."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "Read how this website handles personal data, protects your privacy and explains your rights and contact options."
+    },
+    "terms": {
+      "title": "Terms and conditions",
+      "description": "Read the terms and conditions that apply to the services, agreements and use of this website."
+    }
+  },
+  "topics": {
+    "explore": "Explore topics",
+    "back": "Back to the start page",
+    "on": "On",
+    "off": "Off",
+    "unavailable": "Not available",
+    "error": "We couldn’t load the module list.",
+    "retry": "Try again",
+    "loading": "Loading the module list.",
+    "ready": "The module list is ready.",
+    "when": "For starter articles with a topic index and a live module list.",
+    "links": {
+      "factory": "Explore the AI software factory",
+      "foundation": "Explore the website foundation",
+      "modules": "See which modules are available",
+      "project": "Start your own project step by step",
+      "outlook": "Explore what is planned"
+    },
+    "names": {
+      "website": "Website",
+      "admin": "Admin area",
+      "email": "E-mail",
+      "customers": "Customers",
+      "contact": "Contact",
+      "pages": "Pages",
+      "blog": "Blog",
+      "comments": "Comments",
+      "media": "Media",
+      "newsletter": "Newsletter",
+      "statistics": "Statistics"
+    },
+    "visit": {
+      "website": "Visit the start page",
+      "admin": "Sign in to the admin area",
+      "customers": "Open your account",
+      "contact": "Open the contact form",
+      "pages": "Read the privacy policy",
+      "blog": "Visit the blog",
+      "comments": "Read the comments",
+      "newsletter": "Sign up for the newsletter"
+    },
+    "fallback": {
+      "email": "The website sends messages through the configured e-mail accounts.",
+      "media": "Images and documents appear where the website uses them.",
+      "statistics": "Administrators can view visit statistics in the admin area.",
+      "blog": "Blog posts will appear here when they are published.",
+      "comments": "You can read comments on posts that allow them.",
+      "newsletter": "The newsletter sign-up form appears where an administrator places it."
+    },
+    "activate": "An administrator can open Modules in the admin area and select Switch on for {{module}}.",
+    "enableFirst": "An administrator must switch on {{prerequisite}} before {{module}} can work.",
+    "needFirst": "This website needs {{prerequisite}} before it can use {{module}}.",
+    "install": "Whoever maintains this website must make {{module}} available before an administrator can switch it on."
+  },
+  "starter": {
+    "meta": {
+      "title": "basic: website foundation and AI software factory",
+      "description": "A working website with its own admin area, and the rules by which AI extends and checks it. You add your content, your colours and your own features."
+    },
+    "hero": {
+      "title": "Your website starts on a finished foundation",
+      "text": "basic is a working website with its own admin area. It comes with an AI software factory that keeps building on it by written rules and checks every change. You add what is yours alone.",
+      "signIn": "Sign in to the admin area",
+      "how": "How it fits together"
+    },
+    "factory": {
+      "title": "The AI software factory",
+      "text": "In the factory, AI agents work by written rules. Every change takes the same path, from the request to the new version.",
+      "a": "You decide what gets built. The factory plans it, drafts it and builds it.",
+      "b": "Whoever writes a change never reviews it.",
+      "c": "Tests start by themselves for every change. If one fails, the change goes no further.",
+      "d": "The project records why each change exists and how it was checked.",
+      "alt": "Four stations on a workbench. A sketch becomes a half-finished page, passes through a gate with three check marks and stands complete at the end."
+    },
+    "foundation": {
+      "title": "The website foundation",
+      "text": "After the first start, a complete website is already running. You fill it with your content and switch on what you need.",
+      "a": "Visitors read it in up to seven languages: English, German, French, Spanish, Italian, Dutch and Polish.",
+      "b": "In the admin area your team looks after pages, pictures, accounts and settings.",
+      "c": "Blog, contact form, newsletter and other modules can be switched on and off one by one.",
+      "d": "You set the colours and the typeface in one place. The light and the dark view follow from them.",
+      "alt": "A website stands on a foundation of three layers, with the same page on a phone beside it. One orange block is just being set into its free place."
+    },
+    "goal": {
+      "label": "Our goal",
+      "text": "The factory and the foundation belong together. So on the very first day you work on what makes your website your own."
+    },
+    "how": {
+      "title": "How it fits together",
+      "text": "You say what you need. From there every change takes the same path, with six hand-overs. At each one it is settled what must be true before the work goes on.",
+      "caption": "The numbers stand at the hand-overs. Below the picture you can read what happens at each of them.",
+      "alt": "The path of a change in six steps. The client decides what gets built. The product owner plans, hands out tasks and accepts the work. Development with AI works on backend, frontend, design and documentation. The result is a change proposal. Review, tests, security and a QA walk check it, and what does not fit goes back. The merge rule takes in what is approved, and a release comes out every week. It extends the website foundation that your project stands on.",
+      "steps": {
+        "title": "The six hand-overs",
+        "s1": {
+          "title": "A wish becomes a task.",
+          "text": "One sentence from you is enough. The product owner writes down what should come out of it and how to tell that it is done. Money, legal questions, credentials and the launch of your website remain your decision. Without this step, AI quickly builds something nobody needed."
+        },
+        "s2": {
+          "title": "The task goes to one agent.",
+          "text": "It gets an assignment with clear limits and a working copy of its own, so nobody overwrites the work of others. Each area has only one agent at a time where possible. Work in progress comes before new work. Once, 24 changes were open at the same time, and all the work faltered."
+        },
+        "s3": {
+          "title": "The work comes back as a proposal.",
+          "text": "Code, tests, texts in every language and the guide belong in one package. Each point of the task comes with evidence. A claim made by the AI does not count as evidence, because a model sounds convinced even when it is wrong."
+        },
+        "s4": {
+          "title": "Others check the proposal.",
+          "text": "A second agent reads it, usually with an AI model from a different maker. The tests run on a clean machine. Both are needed. For one change to the blog the review had already agreed, and only the tests found a fault in quite another place."
+        },
+        "s5": {
+          "title": "A fixed rule takes the change in.",
+          "text": "No agent can wave its own work through. Only the exact state that was approved and tested gets in. If a single line changes after that, the checks start again."
+        },
+        "s6": {
+          "title": "Everything finished becomes a version.",
+          "text": "This happens once a week. A large test goes through the whole website first. What is not finished by then goes into the next version. You read what has changed and take it over when it suits you."
+        }
+      },
+      "back": {
+        "title": "The way back is part of it",
+        "text": "The orange arrow in the picture is the most important one. The factory expects that something is not right at the first attempt. In December 2026 almost every third change went back at least once. After three rounds nobody keeps patching. The product owner then decides the approach anew."
+      },
+      "special": {
+        "title": "What makes it special",
+        "a": {
+          "title": "AI checks AI, but never itself.",
+          "text": "What escapes one model may catch the eye of another maker’s model."
+        },
+        "b": {
+          "title": "Many rules are tests as well.",
+          "text": "One measures the contrast of the colours, another searches the code for passwords."
+        },
+        "c": {
+          "title": "The factory can be stopped.",
+          "text": "One command is enough, and its tools start no new work."
+        },
+        "d": {
+          "title": "Every decision stays on record.",
+          "text": "A year from now you can still read why a change exists and what the checks found."
+        },
+        "e": {
+          "title": "It builds itself.",
+          "text": "basic is made with this factory, and so is the page you are reading."
+        }
+      }
+    },
+    "flow": {
+      "client": "Client",
+      "clientText": "decides what gets built",
+      "owner": "Product owner",
+      "ownerText": "plans, hands out tasks, accepts",
+      "build": "Development with AI",
+      "backend": "Backend",
+      "backendText": "data and processes",
+      "frontend": "Frontend",
+      "frontendText": "pages and forms",
+      "design": "Design",
+      "designText": "drafts",
+      "docs": "Documentation",
+      "docsText": "guides",
+      "change": "Change proposal",
+      "changeText": "a pull request with evidence",
+      "checks": "Checks",
+      "review": "Review",
+      "reviewText": "never by the author",
+      "tests": "Tests",
+      "testsText": "run automatically",
+      "security": "Security",
+      "securityText": "no passwords in the code",
+      "walk": "QA walk",
+      "walkText": "in the browser, as a visitor",
+      "merge": "Merge rule",
+      "mergeText": "approved, and all tests green",
+      "release": "Release",
+      "releaseText": "a new version every week",
+      "approve": "approvals",
+      "fix": "fix",
+      "status": "status",
+      "foundation": "Website foundation",
+      "site": "Public website",
+      "admin": "Admin area",
+      "api": "API",
+      "modules": "Modules",
+      "system": "Design system",
+      "project": "Your project",
+      "projectText": "your content, your look"
+    },
+    "asText": "This picture as text",
+    "outlook": {
+      "title": "What comes next",
+      "text": "basic is meant to grow beyond the website. Three areas are planned, and you take each of them only if you need it.",
+      "planned": "Planned",
+      "shop": {
+        "title": "Shop",
+        "text": "Customers choose products from a catalogue, put them in a cart and order."
+      },
+      "portal": {
+        "title": "Customer portal",
+        "text": "Customers find their orders, documents and messages in one place."
+      },
+      "business": {
+        "title": "Business software",
+        "text": "Your team handles its daily work on the same platform."
+      },
+      "alt": "The website stands finished on its foundation. Around it a shop, a door and a workplace are drawn in dashed lines only."
+    },
+    "closing": {
+      "title": "Take a look inside",
+      "text": "Sign in to the admin area, change a page or upload a picture. Everything you see there is part of the starter, and your project can begin with it.",
+      "action": "Sign in to the admin area"
+    }
+  },
+  "styleguide": {
+    "navigation": {
+      "pagination": {
+        "sized": "Page size and totals",
+        "oneItem": "One item",
+        "empty": "No items",
+        "loading": "Loading",
+        "error": "Load error",
+        "local": "Local pagination",
+        "independent": "Independent lists"
+      },
+      "notes": {
+        "pagination": {
+          "sizing": "Choose a page size without changing your filters.",
+          "local": "Picker pagination leaves the containing page unchanged."
+        }
+      }
+    }
+  },
+  "imageCarousel": {
+    "role": "carousel",
+    "images": "Images",
+    "open": "Open image viewer",
+    "empty": "No image available.",
+    "failed": "This image could not load.",
+    "larger": "View larger"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "email": "E-mail address",
+      "password": "Password",
+      "submit": "Sign in",
+      "error": {
+        "email": "Enter a valid e-mail address.",
+        "password": "Enter your password."
+      },
+      "refused": {
+        "title": "Sign-in failed",
+        "text": "The e-mail address or the password is not correct, or this account cannot sign in. Please check your entries and try again."
+      },
+      "unavailable": {
+        "title": "Sign-in not available",
+        "text": "The sign-in cannot be reached right now. Please try again in a moment."
+      },
+      "notice": {
+        "ended": "Your session has ended. Please sign in again.",
+        "signedOut": "You have signed out.",
+        "passwordSet": "Your password is set. Please sign in.",
+        "emailChanged": "Your e-mail address is changed. Please sign in with the new address."
+      },
+      "forgot": "Forgot your password?"
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "intro": "Enter the e-mail address of your account. We will send a link to set a new password.",
+      "submit": "Send link",
+      "sent": {
+        "title": "Check your inbox",
+        "text": "If the address belongs to an active account, a link to set a new password is on its way. The link is valid for 60 minutes."
+      }
+    },
+    "password": {
+      "new": "New password",
+      "hint": "{{min}} to {{max}} characters; spaces and all characters are allowed.",
+      "error": {
+        "required": "Enter a password.",
+        "tooShort": "Use at least {{min}} characters.",
+        "tooLong": "Use at most {{max}} characters.",
+        "compromised": "This password appears in known data leaks. Please choose another one.",
+        "current": "The current password is not correct."
+      },
+      "unchecked": {
+        "title": "Password could not be checked",
+        "text": "The check against known data leaks is not reachable right now. Your input is kept; please try again in a moment."
+      }
+    },
+    "link": {
+      "reset": {
+        "title": "Set a new password",
+        "intro": "Choose a new password for your account. Afterwards you sign in again on every device.",
+        "submit": "Save password",
+        "invalidTitle": "Link invalid or expired",
+        "invalidText": "This link is invalid or has expired. Request a new link to set your password.",
+        "requestNew": "Request a new link"
+      },
+      "invite": {
+        "title": "Accept invitation",
+        "intro": "Choose the password for your new account. Then sign in with your e-mail address.",
+        "submit": "Set password",
+        "invalidTitle": "Invitation invalid or expired",
+        "invalidText": "This invitation is invalid or has expired. Ask your administrator for a new invitation."
+      }
+    },
+    "backToSignIn": "Back to sign-in",
+    "backToWebsite": "Back to the website",
+    "failed": {
+      "title": "Not sent",
+      "text": "The request could not be completed. Please try again in a moment."
+    },
+    "devices": {
+      "remember": "Stay signed in",
+      "rememberHint": "Only on a device that is yours.",
+      "title": "Signed-in devices",
+      "current": "This device",
+      "created": "Signed in:",
+      "lastUsed": "Last active:",
+      "until": "Remembered until:",
+      "sessionOnly": "This session only",
+      "end": "Sign out",
+      "endOthers": "Sign out on all other devices",
+      "loadFailed": "Devices could not be loaded or changed.",
+      "endTitle": "Sign out on {{device}}?",
+      "endHint": "The selected device or all other devices will need to sign in again. This does not change the account or its permissions.",
+      "confirmTitle": "Confirm your password",
+      "confirmHint": "Enter your password once for this remembered session to continue with this sensitive action.",
+      "confirmFailed": "Confirmation failed. Check your password, or try again later if you have reached the attempt limit.",
+      "confirm": "Confirm password",
+      "cancel": "Cancel",
+      "unknown": "Browser",
+      "ended": "Device sign-outs saved.",
+      "row": "Sign out on {{device}}",
+      "here": "Sign out on this device?",
+      "group": "Sign out on all other devices?",
+      "oneHint": "You will need to sign in again on this device.",
+      "hereHint": "You will leave your account on this device.",
+      "groupHint": "You stay signed in here. You will need to sign in again on your other devices.",
+      "confirmOthers": "Sign out on other devices",
+      "otherSuccess": "Your other devices have been signed out.",
+      "already": "This session has already ended.",
+      "actionFailed": "The device could not be signed out. Please try again."
+    }
+  },
+  "addresses": {
+    "count": {
+      "few": "{{count}} addresses",
+      "many": "{{count}} addresses",
+      "one": "{{count}} address",
+      "other": "{{count}} addresses"
+    },
+    "empty": "No addresses yet",
+    "add": "Add address",
+    "editTitle": "Edit address",
+    "default": "Default",
+    "edit": "Edit",
+    "make": "Make default",
+    "remove": "Remove",
+    "save": "Save address",
+    "confirm": "Remove address?",
+    "keep": "Keep address",
+    "delete": "Remove address",
+    "newDefault": "New default address",
+    "linked": "Linked user",
+    "view": "View in Users",
+    "readOnly": "Read only",
+    "reload": "Reload addresses",
+    "limit": "You can save up to {{max}} addresses. Remove one to add another.",
+    "editFor": "Edit address for {{name}}, {{street}}",
+    "makeFor": "Make default address for {{name}}, {{street}}",
+    "removeFor": "Remove address for {{name}}, {{street}}",
+    "fields": {
+      "name": "Name",
+      "company": "Company (optional)",
+      "street": "Street address",
+      "line2": "Address line 2 (optional)",
+      "postalCode": "Postal code",
+      "city": "City",
+      "region": "Region (optional)",
+      "country": "Country",
+      "phone": "Phone (optional)"
+    },
+    "required": {
+      "name": "Enter a name.",
+      "street": "Enter a street address.",
+      "postalCode": "Enter a postal code.",
+      "city": "Enter a city.",
+      "country": "Choose a country."
+    },
+    "tooLong": "Use no more than {{max}} characters.",
+    "control": "Remove line breaks and control characters.",
+    "invalidCountry": "Choose a country from the list.",
+    "invalidPhone": "Use digits, spaces, parentheses, slashes, periods, hyphens or a leading plus sign.",
+    "digits": "Enter a phone number containing digits.",
+    "hint": "Your first address becomes your default address.",
+    "adminEmpty": "This customer has no saved addresses.",
+    "loading": "Loading addresses…",
+    "saving": "Saving address…",
+    "changing": "Changing default address…",
+    "removing": "Removing address…",
+    "added": "Address added.",
+    "first": "Address added and set as default.",
+    "edited": "Address saved.",
+    "changed": "Default address changed.",
+    "question": "Remove this address from your address book?",
+    "replacement": "Your oldest remaining address will become your default address.",
+    "last": "Your address book will be empty.",
+    "removed": "Address removed.",
+    "promoted": "Address removed. Your oldest remaining address is now your default.",
+    "loadFailed": "Addresses could not be loaded. Please try again.",
+    "savingFailed": "Your address could not be saved. Please try again.",
+    "changingFailed": "Your default address could not be changed. Please try again.",
+    "removingFailed": "The address could not be removed. Please try again.",
+    "conflict": "Your address book changed elsewhere. Reload it before trying again.",
+    "denied": "You do not have permission to use this section.",
+    "download": "Your download includes your customer details, saved addresses and any phone numbers you entered.",
+    "close": "Your account moves to the trash. Staff can restore it. Saved addresses are permanently deleted. Newsletter subscriptions and comments stay unchanged.",
+    "end": "Your customer profile is removed. All customer sessions end. Saved addresses are permanently deleted. Newsletter subscriptions and comments stay unchanged. Your staff access remains."
+  },
+  "account": {
+    "signIn": {
+      "register": "New here? Create an account",
+      "administration": "Staff · Sign in to the administration",
+      "confirmed": "Your address is confirmed and your password is set. Please sign in.",
+      "required": "Sign in to see your account.",
+      "emailChanged": "Your e-mail address is changed. Please sign in with the new address."
+    },
+    "register": {
+      "title": "Create your account",
+      "intro": "Enter your e-mail address. We will send you a link to confirm it and choose your password.",
+      "name": "Name (optional)",
+      "nameHint": "You can leave this empty. Up to 100 characters.",
+      "language": "Your account uses {{language}}. You can change this later in My account.",
+      "privacy": "Read how we use your account data in the privacy policy.",
+      "submit": "Send confirmation link",
+      "signIn": "Already have an account? Sign in",
+      "error": {
+        "name": "Use at most 100 characters.",
+        "email": "Use an e-mail address with at most 254 characters."
+      },
+      "sent": {
+        "title": "Check your mail",
+        "text": "A message with the next step is on its way to {{address}}. If you already have an account, the message tells you what to do.",
+        "spam": "Check your spam folder too. Messages may take a few minutes.",
+        "again": "Enter your address again"
+      },
+      "closed": {
+        "title": "Registration is closed",
+        "invitation": "You need an invitation to create an account. Open the link in your invitation mail. If your invitation has expired, ask us to send another one.",
+        "off": "New accounts are closed at the moment. If you already have an account, you can still sign in."
+      }
+    },
+    "link": {
+      "checking": "Checking your link…",
+      "failed": {
+        "title": "The link could not be checked",
+        "text": "Please try again."
+      },
+      "retry": "Try again",
+      "confirm": {
+        "title": "Confirm your e-mail address",
+        "intro": "Choose your password to confirm your address and finish creating your account.",
+        "submit": "Confirm and create account",
+        "invalidTitle": "Link invalid or expired",
+        "invalidText": "This link is invalid or has expired. Register again to get a new one.",
+        "requestNew": "Register again"
+      },
+      "email": {
+        "title": "Confirm your new e-mail address",
+        "intro": "From now on you sign in with this address and receive our messages there.",
+        "submit": "Confirm e-mail change",
+        "invalidTitle": "Link invalid or expired",
+        "invalidText": "This link is invalid or has expired. Request the change again in My account.",
+        "staffInvalidText": "This link is invalid or has expired. Request the change again in your profile.",
+        "back": "Go to My account",
+        "staffBack": "Go to my profile"
+      }
+    },
+    "area": {
+      "title": "My account",
+      "navigation": "Account sections",
+      "nav": {
+        "addresses": "Addresses",
+        "profile": "Profile",
+        "security": "Security",
+        "privacy": "Privacy"
+      },
+      "loadFailed": "Your account could not be loaded.",
+      "retry": "Try again",
+      "noAccess": {
+        "title": "My account",
+        "text": "You do not have permission to use this section."
+      },
+      "details": {
+        "nameHint": "Shown in the header and in our messages, up to 100 characters. Comments you already wrote keep the old name.",
+        "language": "Language",
+        "languageHint": "Choose the language of your account and our messages to you.",
+        "leaveTitle": "Discard unsaved changes?",
+        "leave": "Your changes have not been saved.",
+        "stay": "Keep editing",
+        "discard": "Discard changes",
+        "failed": "Your changes could not be saved. Please try again.",
+        "conflict": "Your account changed elsewhere. Reload it before saving again.",
+        "reload": "Reload"
+      },
+      "email": {
+        "title": "E-mail address",
+        "new": "New e-mail address",
+        "newHint": "We send a confirmation link to the new address. Your current address works until you confirm.",
+        "password": "Current password",
+        "passwordHint": "Enter your current password to request this change.",
+        "submit": "Send confirmation link",
+        "own": "This is already your e-mail address. Enter a different one.",
+        "pendingTitle": "Check your new inbox",
+        "pending": "If a confirmation link arrives, open it within 48 hours of your request. Your current address still works.",
+        "confirmed": "Your e-mail address is changed. Other devices are signed out."
+      },
+      "password": {
+        "title": "Password",
+        "intro": "Changing your password signs you out on your other devices. You stay signed in here.",
+        "submit": "Change password",
+        "saved": "Your password has changed. Other devices have been signed out."
+      },
+      "profileWhen": "Show one profile change at a time. Staff save changes in the bar below the form.",
+      "styleguideWhen": "Use for the routed sections of My account: side navigation on wide screens, folded navigation on small screens.",
+      "titles": {
+        "addresses": "Addresses · My account",
+        "profile": "Profile · My account",
+        "security": "Security · My account",
+        "privacy": "Privacy · My account"
+      },
+      "change": "Change",
+      "changeEmail": "Change e-mail address",
+      "changeLanguage": "Change language",
+      "saveName": "Save name",
+      "saveLanguage": "Save language",
+      "nameSaved": "Your name has been saved.",
+      "nameRemoved": "Your name has been removed.",
+      "languageSaved": "Your language has been saved.",
+      "addressHint": "You use this address to sign in.",
+      "awaiting": "Awaiting confirmation",
+      "replacement": "Requesting another link cancels the previous one.",
+      "invalidated": "Your profile has changed. Request a new confirmation link to change your e-mail address.",
+      "clean": "Save or discard your changes first.",
+      "effective": "Currently {{language}}.",
+      "unnamed": "No name set",
+      "contactAdmin": "Contact your administrator to change your staff access.",
+      "only": "You are signed in only on this device.",
+      "empty": "No signed-in devices are listed.",
+      "refresh": "Refresh devices",
+      "shortcut": "Ctrl S",
+      "cancel": "Cancel",
+      "sections": "Profile sections"
+    },
+    "data": {
+      "title": "Privacy",
+      "download": {
+        "title": "Download your data",
+        "text": "You get one JSON file with your account details, your signed-in devices and the messages we sent you.",
+        "submit": "Download my data",
+        "preparing": "Preparing your download…",
+        "done": "Your download has started.",
+        "failed": "Your data could not be downloaded. Please try again."
+      },
+      "close": {
+        "title": "Close your account",
+        "text": "Your account will be closed and can no longer be used. You are signed out on every device. To have your data erased,",
+        "contact": "contact us",
+        "afterContact": ".",
+        "submit": "Close my account",
+        "dialogTitle": "Close your account?",
+        "hint": "Enter your password to confirm. Your account is closed at once.",
+        "keep": "Keep my account"
+      },
+      "staff": {
+        "title": "End your customer access",
+        "text": "Customer access ends and you sign out here. Your access to the administration stays.",
+        "submit": "End customer access",
+        "dialogTitle": "End your customer access?",
+        "hint": "Enter your password to confirm.",
+        "keep": "Keep customer access"
+      }
+    },
+    "closed": {
+      "title": "Your account is closed",
+      "text": "It can no longer be used. To use it again, or to have your data erased, contact us.",
+      "staffTitle": "Your customer access has ended",
+      "staffText": "Your access to the administration stays.",
+      "contact": "Contact us",
+      "home": "Go to the home page"
+    }
+  },
+  "consent": {
+    "title": "Cookie notice",
+    "text": "We use technically necessary storage. External videos load only if you agree. You can change your choice at any time under \"Cookie settings\".",
+    "necessaryOnly": "Necessary only",
+    "acceptAll": "Accept all",
+    "choose": "Choose",
+    "necessary": "Necessary",
+    "necessaryText": "Sign-in uses session cookies. Your appearance and language choices set cookies.",
+    "external": "External media",
+    "externalText": "Videos from YouTube and Vimeo. The providers receive your IP address.",
+    "save": "Save choice",
+    "load": "Load video",
+    "always": "Always load external media",
+    "placeholder": "To show this video from {{provider}} we need your consent.",
+    "settings": "Cookie settings"
+  },
+  "comments": {
+    "heading": "Comments ({{count}})",
+    "team": "Team",
+    "edited": "Edited by the team",
+    "write": "Write a comment",
+    "name": "Name",
+    "nickname": "A nickname is fine.",
+    "email": "E-mail address",
+    "privateEmail": "It is not published.",
+    "message": "Comment",
+    "counter": "{{count}} / {{max}} characters",
+    "privacy": "We check comments before we publish them. Your details are used only for this.",
+    "privacyLink": "Privacy policy",
+    "send": "Send comment",
+    "account": "Have an account?",
+    "signIn": "Sign in",
+    "noScript": "Writing a comment needs JavaScript.",
+    "sent": "Thank you. We publish your comment after a check.",
+    "another": "Write another comment",
+    "failed": "Your comment could not be sent. Please try again.",
+    "session": "You are signed out. Sign in again or comment as a guest.",
+    "reply": "Reply",
+    "cancel": "Cancel",
+    "pagination": "Comment pages",
+    "closed": "Comments on this post are closed.",
+    "pageEmpty": "There are no comments on this page.",
+    "firstPage": "Back to the first page of comments",
+    "customersOnly": "Sign in to write a comment.",
+    "asCustomer": "Commenting as {{name}}",
+    "changeName": "Change name",
+    "empty": "No comments yet. Write the first one.",
+    "loadError": "Comments could not be loaded.",
+    "tryAgain": "Try again",
+    "report": "Report a comment",
+    "adminReply": "Reply in the admin area",
+    "honeypot": "Leave this field empty",
+    "error": {
+      "required": "Complete this field.",
+      "too_short": "Write at least {{min}} characters.",
+      "too_long": "Use no more than {{max}} characters.",
+      "email": "Enter a valid e-mail address.",
+      "invalid": "Check this field."
+    }
+  },
+  "saveRecovery": {
+    "unknown": "The save outcome is unknown.",
+    "unknownDetail": "No response arrived in time. Your edits are still here. Retry saving, or reload the saved details to check. Reloading replaces your draft.",
+    "retry": "Retry save",
+    "reload": "Reload saved details"
+  },
+  "sectionFooter": {
+    "unchanged": "No changes",
+    "changes": "{{count}} unsaved changes",
+    "lastSaved": "Last saved {{time}}",
+    "oneChange": "1 unsaved change",
+    "discard": "Discard",
+    "save": "Save"
+  }
+}

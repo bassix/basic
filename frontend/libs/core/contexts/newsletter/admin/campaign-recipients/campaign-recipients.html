@@ -1,0 +1,238 @@
+@if (stage) {
+  <h3>{{ 'mail.campaignRecipients.title' | transloco }}</h3>
+  <ng-container [ngTemplateOutlet]="body" />
+  <div class="stage-actions"><ng-container [ngTemplateOutlet]="actions" /></div>
+  @if (confirmation()) {
+    <section class="confirmation">
+      <h4>{{ 'mail.campaignRecipients.retryTitle' | transloco: { name: campaignName() } }}</h4>
+      <ng-container [ngTemplateOutlet]="confirmBody" />
+      <div class="stage-actions"><ng-container [ngTemplateOutlet]="confirmActions" /></div>
+    </section>
+  }
+} @else {
+  <bx-dialog
+    size="large"
+    [heading]="'mail.campaignRecipients.title' | transloco"
+    [open]="open()"
+    (openChange)="$event ? open.set(true) : close()"
+    (closed)="closed.emit()"
+  >
+    <ng-container [ngTemplateOutlet]="body" />
+    <div dialog-actions><ng-container [ngTemplateOutlet]="actions" /></div>
+  </bx-dialog>
+  <bx-dialog
+    [heading]="'mail.campaignRecipients.retryTitle' | transloco: { name: campaignName() }"
+    [(open)]="confirmation"
+  >
+    <ng-container [ngTemplateOutlet]="confirmBody" />
+    <div dialog-actions><ng-container [ngTemplateOutlet]="confirmActions" /></div>
+  </bx-dialog>
+}
+
+<ng-template #body>
+  @if (open()) {
+    @if (forbidden()) {
+      <bx-empty-state [heading]="'mail.campaignRecipients.forbidden' | transloco" />
+    } @else {
+      <div class="inspection" [attr.aria-busy]="loading()">
+        <div class="context">
+          <p class="campaign">{{ campaignName() }}</p>
+          <p>{{ aggregateText() }}</p>
+        </div>
+        <bx-action-bar layout="grouped">
+          <bx-list-filters [count]="activeFilters().length" (cleared)="reset()">
+            @if (canSearch()) {
+              <bx-form-field
+                class="control"
+                filter-search
+                [label]="'mail.campaignRecipients.search' | transloco"
+                [error]="
+                  problem()?.status === 422 ? ('admin.operator.error.too_long' | transloco) : ''
+                "
+              >
+                <bx-search-field
+                  [label]="'mail.campaignRecipients.search' | transloco"
+                  [maxlength]="120"
+                  [(value)]="draft"
+                  (submitted)="search($event)"
+                />
+              </bx-form-field>
+            }
+            <bx-form-field class="control" [label]="'mail.sending' | transloco"
+              ><bx-select
+                [options]="sendingOptions()"
+                [value]="state().sending"
+                (valueChange)="filterSending($event)"
+            /></bx-form-field>
+            <bx-form-field class="control" [label]="'mail.delivery' | transloco"
+              ><bx-select
+                [options]="reportOptions()"
+                [value]="state().report"
+                (valueChange)="filterReport($event)"
+            /></bx-form-field>
+          </bx-list-filters>
+          @if (filtered()) {
+            <bx-button class="reset" variant="tertiary" (click)="reset()">{{
+              'mail.reset' | transloco
+            }}</bx-button>
+          }
+          <div class="inspection-actions">
+            <bx-icon-button
+              icon="refresh"
+              [label]="'mail.refresh' | transloco"
+              [disabled]="loading()"
+              (click)="refresh()"
+            />
+            @if (access().export) {
+              <bx-button
+                variant="secondary"
+                [disabled]="exporting() || !exportable()"
+                (click)="exportCsv()"
+                >{{ 'mail.campaignRecipients.export' | transloco }}</bx-button
+              >
+              <bx-admin-hint
+                compact
+                hintId="mail.recipient-export"
+                [label]="'mail.campaignRecipients.exportHintTitle' | transloco"
+              >
+                {{ 'mail.campaignRecipients.exportHint' | transloco }}
+              </bx-admin-hint>
+            }
+          </div>
+          <div bar-summary class="summary">
+            <span aria-live="polite" aria-atomic="true">{{ summary() }}</span>
+            @if (summary()) {
+              <bx-admin-hint
+                compact
+                hintId="mail.recipients"
+                [label]="'mail.campaignRecipients.hintTitle' | transloco"
+                >{{ 'mail.campaignRecipients.scope' | transloco }}
+                {{ 'mail.acceptedNote' | transloco }}</bx-admin-hint
+              >
+            }
+          </div>
+        </bx-action-bar>
+        <bx-active-filters
+          [filters]="activeFilters()"
+          (removed)="clearFilter($event)"
+          (cleared)="reset()"
+        />
+        @if (exportFailed()) {
+          <bx-alert tone="error">{{ 'admin.newsletter.exportFailed' | transloco }}</bx-alert>
+        }
+        @if (loading()) {
+          <bx-skeleton [lines]="3" />
+        } @else if (problem()?.status === 429) {
+          <bx-rate-limit-notice [retryAfter]="problem()?.retryAfter ?? 60" />
+        } @else if (recipients.error() || outOfRange()) {
+          <bx-error-state [problem]="{ title: ('mail.recipientList.failed' | transloco) }"
+            ><bx-button actions variant="secondary" (click)="refresh()">{{
+              'mail.retry' | transloco
+            }}</bx-button></bx-error-state
+          >
+        } @else if (result()) {
+          @if (rows().length) {
+            <bx-table
+              [columns]="columns()"
+              [rows]="rows()"
+              [caption]="'mail.campaignRecipients.caption' | transloco"
+              [cards]="true"
+              columnSizing="content"
+              [compact]="true"
+              [wrap]="true"
+              [striped]="true"
+              link="href"
+              [cellTemplates]="{ recipient, sending: sendingCell, report, reason }"
+            />
+          } @else {
+            <bx-empty-state
+              [heading]="
+                (filtered() ? 'mail.campaignRecipients.noMatch' : 'mail.recipientList.empty')
+                  | transloco
+              "
+            >
+              @if (filtered()) {
+                <bx-button actions variant="secondary" (click)="reset()">{{
+                  'mail.reset' | transloco
+                }}</bx-button>
+              }
+            </bx-empty-state>
+          }
+        }
+        <bx-pagination
+          mode="local"
+          [label]="'mail.recipientList.pages' | transloco"
+          [page]="state().page"
+          [pages]="pages()"
+          [size]="state().size"
+          [sizeChoices]="sizes"
+          [total]="result()?.total ?? null"
+          [state]="footerState()"
+          (paginationChange)="paginate($event)"
+        />
+      </div>
+    }
+  }
+</ng-template>
+<ng-template #recipient let-row>
+  <span class="identity">
+    @if (row.name) {
+      <span class="name">{{ row.name }}</span>
+    }
+    <!-- prettier-ignore -->
+    <span class="address">@for (part of parts(row.recipient); track $index) {<ng-container>{{ part }}</ng-container><wbr />}</span>
+  </span>
+</ng-template>
+<ng-template #sendingCell let-row let-card="card">
+  <bx-badge [wrap]="card === true" [tone]="row.sendingTone"
+    ><span class="status-label">{{ row.sending }}</span></bx-badge
+  >
+  @if (row.acceptedAt) {
+    <time [attr.datetime]="row.acceptedAt">{{ row.acceptedLabel }}</time>
+  }
+</ng-template>
+<ng-template #report let-row let-card="card">
+  @if (row.reportTone) {
+    <bx-badge [wrap]="card === true" [tone]="row.reportTone"
+      ><span class="status-label">{{ row.report }}</span></bx-badge
+    >
+  } @else {
+    <span class="muted">{{ row.report }}</span>
+  }
+  @if (row.reportAt) {
+    <time [attr.datetime]="row.reportAt">{{ row.reportLabel }}</time>
+  }
+</ng-template>
+<ng-template #reason let-row>
+  <p>{{ row.reason }}</p>
+  @if (row.next) {
+    <p>{{ row.next }}</p>
+  }
+  @if (row.attempts) {
+    <span class="attempts">{{ row.attempts }}</span>
+  }
+</ng-template>
+<ng-template #actions>
+  @if (canRetry()) {
+    <bx-button variant="secondary" (click)="askRetry()">{{
+      'mail.campaignRecipients.retryCampaign' | transloco
+    }}</bx-button>
+  }
+  <bx-button variant="tertiary" (click)="close()">{{ 'dialog.close' | transloco }}</bx-button>
+</ng-template>
+<ng-template #confirmBody>
+  <p>{{ 'mail.campaignRecipients.retryScope' | transloco }}</p>
+  @if (retryProblem()?.status === 429) {
+    <bx-rate-limit-notice [retryAfter]="retryProblem()?.retryAfter ?? 60" />
+  } @else if (retryFailed()) {
+    <bx-alert tone="error">{{ 'admin.campaign.problem.failed' | transloco }}</bx-alert>
+  }
+</ng-template>
+<ng-template #confirmActions>
+  <bx-button variant="tertiary" [disabled]="retrying()" (click)="confirmation.set(false)">{{
+    'mail.cancel' | transloco
+  }}</bx-button>
+  <bx-button [disabled]="!canRetry() || retrying()" (click)="retry()">{{
+    'mail.retry' | transloco
+  }}</bx-button>
+</ng-template>

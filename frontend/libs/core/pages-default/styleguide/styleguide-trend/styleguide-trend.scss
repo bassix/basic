@@ -1,0 +1,22 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .part {
+    @apply flex min-w-0 flex-col gap-2;
+
+    h3 {
+      @apply text-title text-on-surface;
+    }
+  }
+
+  .head {
+    @apply flex flex-wrap items-center justify-between gap-3;
+  }
+
+  // the card surface of the admin area, on which the contrast of the two chart roles is checked
+  .surface {
+    @apply rounded-md border border-admin-line bg-admin-card p-4;
+  }
+}

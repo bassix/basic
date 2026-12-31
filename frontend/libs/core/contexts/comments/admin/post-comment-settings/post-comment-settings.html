@@ -1,0 +1,14 @@
+@if (modules.active('comments')) {
+  <section class="section" aria-labelledby="post-comments-heading">
+    <h2 id="post-comments-heading">{{ 'admin.comments.title' | transloco }}</h2>
+    <bx-switch [checked]="open()" [disabled]="disabled()" (checkedChange)="open.set($event)">
+      {{ 'admin.commentsSettings.allow' | transloco }}
+    </bx-switch>
+    <p>{{ 'admin.commentsSettings.existing' | transloco }}</p>
+    @if (post() && summary.hasValue()) {
+      <a [routerLink]="['/comments']" [queryParams]="{ post: post(), view: 'all' }">
+        {{ 'admin.comments.count' | transloco: { count: count() } }}
+      </a>
+    }
+  </section>
+}

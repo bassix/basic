@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}U hebt nu toegang tot het beheer – {{ branding.siteName }}{% endblock %}
+{% block content %}Een beheerder heeft uw account bij {{ branding.siteName }} toegang tot het beheer gegeven.
+
+Beheer openen: {{ fields.link }}
+
+Log opnieuw in op uw apparaten. Als u dit niet verwachtte, neemt u meteen contact op met {{ branding.siteName }}.
+{% endblock %}

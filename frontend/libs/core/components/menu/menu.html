@@ -1,0 +1,29 @@
+<button
+  #trigger
+  type="button"
+  class="trigger"
+  aria-haspopup="menu"
+  [id]="uid + '-button'"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="uid + '-menu'"
+  (click)="toggle()"
+  (keydown)="triggerKey($event)"
+>
+  {{ label() }}
+  <bx-icon name="keyboard_arrow_down" />
+</button>
+<ul
+  role="menu"
+  class="list"
+  [id]="uid + '-menu'"
+  [attr.aria-labelledby]="uid + '-button'"
+  [hidden]="!open()"
+>
+  @for (item of items(); track item.id) {
+    <li role="none">
+      <button #entry type="button" role="menuitem" tabindex="-1" (click)="choose(item.id)">
+        {{ item.label }}
+      </button>
+    </li>
+  }
+</ul>

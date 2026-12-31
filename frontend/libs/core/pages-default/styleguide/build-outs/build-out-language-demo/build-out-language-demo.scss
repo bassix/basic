@@ -1,0 +1,13 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  section {
+    @apply min-w-0;
+  }
+
+  .legal {
+    @apply flex flex-col gap-4 p-4;
+  }
+}

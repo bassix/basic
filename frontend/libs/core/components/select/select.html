@@ -1,0 +1,32 @@
+<div class="wrap">
+  <select
+    #field
+    class="control"
+    [id]="binding.id"
+    [attr.autocomplete]="autocomplete() ?? null"
+    [attr.name]="name() || null"
+    [disabled]="disabled()"
+    [required]="binding.required()"
+    [attr.title]="selectedLabel()"
+    [attr.aria-invalid]="binding.invalid() ? 'true' : null"
+    [attr.aria-describedby]="binding.describedBy()"
+    (change)="update($event)"
+    (blur)="touch.emit()"
+  >
+    @if (placeholder() || unselected()) {
+      <option value="" [disabled]="!placeholder()" [selected]="unselected()">
+        {{ placeholder() }}
+      </option>
+    }
+    @for (option of options(); track option.value) {
+      <option
+        [value]="option.value"
+        [disabled]="option.disabled"
+        [selected]="option.value === value()"
+      >
+        {{ option.label }}
+      </option>
+    }
+  </select>
+  <bx-icon class="chevron" name="keyboard_arrow_down" />
+</div>

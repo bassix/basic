@@ -1,0 +1,101 @@
+<section class="devices-section" aria-labelledby="devices-title">
+  <h2 class="heading" id="devices-title">{{ 'auth.devices.title' | transloco }}</h2>
+  @if (failed() && !ending()) {
+    <bx-alert tone="error" [heading]="'auth.devices.loadFailed' | transloco" />
+    <bx-button variant="secondary" (click)="load()">{{
+      'account.area.retry' | transloco
+    }}</bx-button>
+  }
+  @if (list(); as list) {
+    @if (list.total === 0) {
+      <bx-empty-state [heading]="'account.area.empty' | transloco"
+        ><bx-button actions variant="secondary" (click)="load()">{{
+          'account.area.refresh' | transloco
+        }}</bx-button></bx-empty-state
+      >
+    } @else {
+      <ul class="devices">
+        @for (device of list.items; track device.id) {
+          <li class="device" [attr.data-device-id]="device.id">
+            <div class="who">
+              <strong>{{
+                device.label === 'Browser' ? ('auth.devices.unknown' | transloco) : device.label
+              }}</strong>
+              @if (device.current) {
+                <bx-badge>{{ 'auth.devices.current' | transloco }}</bx-badge>
+              }
+              <span>{{ 'auth.devices.created' | transloco }} {{ date(device.createdAt) }}</span>
+              <span>{{ 'auth.devices.lastUsed' | transloco }} {{ date(device.lastUsedAt) }}</span>
+              <span>
+                @if (device.rememberedUntil) {
+                  {{ 'auth.devices.until' | transloco }} {{ date(device.rememberedUntil) }}
+                } @else {
+                  {{ 'auth.devices.sessionOnly' | transloco }}
+                }
+              </span>
+            </div>
+            <bx-button
+              [label]="deviceAction(device)"
+              variant="tertiary"
+              [disabled]="busy()"
+              (click)="ending.set(device)"
+              >{{ 'auth.devices.end' | transloco }}</bx-button
+            >
+          </li>
+        }
+      </ul>
+      @if (list.pages > 1) {
+        <bx-pagination
+          [page]="list.page"
+          [pages]="list.pages"
+          mode="local"
+          [label]="'auth.devices.title' | transloco"
+          (pageChange)="load($event)"
+        />
+      }
+      @if (list.total > 1 || !list.items[0]?.current) {
+        <bx-button variant="secondary" [disabled]="busy()" (click)="ending.set('others')">{{
+          'auth.devices.endOthers' | transloco
+        }}</bx-button>
+      } @else {
+        <p>{{ 'account.area.only' | transloco }}</p>
+      }
+    }
+  } @else if (!failed()) {
+    <div role="status" aria-busy="true" [attr.aria-label]="'auth.devices.title' | transloco">
+      <bx-skeleton [lines]="3" />
+    </div>
+  }
+</section>
+<bx-dialog
+  [heading]="confirmationTitle()"
+  initialFocus=".safe button"
+  [open]="ending() !== null"
+  (openChange)="$event || busy() || ending.set(null)"
+  [locked]="busy()"
+  (closed)="restoreFocus()"
+>
+  @if (ending(); as device) {
+    <p>
+      {{
+        (device === 'others'
+          ? 'auth.devices.groupHint'
+          : device.current
+            ? 'auth.devices.hereHint'
+            : 'auth.devices.oneHint'
+        ) | transloco
+      }}
+    </p>
+  }
+  @if (failed()) {
+    <bx-alert tone="error" [heading]="'auth.devices.actionFailed' | transloco" />
+  }
+  <ng-container dialog-actions>
+    <bx-button class="safe" variant="secondary" [disabled]="busy()" (click)="ending.set(null)">{{
+      'auth.devices.cancel' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" [loading]="busy()" (click)="end()">{{
+      (ending() === 'others' ? 'auth.devices.confirmOthers' : 'auth.devices.end') | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>

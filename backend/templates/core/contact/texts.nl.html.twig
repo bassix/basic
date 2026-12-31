@@ -1,0 +1,38 @@
+{#
+  Dutch texts of the no-JS contact pages (R-31-11): the same wording as frontend/libs/core/i18n/nl/core.json. A key that is
+  missing here fails the render in tests (strict variables), so every page is covered in every language.
+#}
+{% macro t(key, args = {}) %}
+{%-
+  set texts = {
+      'title': 'Contact',
+      'check': 'Controleer de gemarkeerde velden en verzend uw bericht opnieuw.',
+      'expired.title': 'Het formulier is verlopen.',
+      'expired.text': 'Uw invoer is bewaard; verzend uw bericht opnieuw.',
+      'limited.title': 'Te veel verzoeken',
+      'limited.text': 'Wacht ongeveer {{minutes}} minuten en verzend uw bericht daarna opnieuw.',
+      'forbidden.title': 'Het formulier kon niet worden aangenomen',
+      'forbidden.text': 'Het verzoek kwam niet van de contactpagina van deze website. Open het contactformulier en verzend uw bericht opnieuw.',
+      'unsupported.title': 'Het verzoek kon niet worden verwerkt',
+      'unsupported.text': 'Open het contactformulier en verzend uw bericht opnieuw.',
+      'failed.title': 'Het bericht kon niet worden verzonden',
+      'failed.text': 'De bezorging kon niet worden bevestigd. Probeer het zo meteen opnieuw.',
+      'back': 'Terug naar het contactformulier',
+      'form.name': 'Naam',
+      'form.email': 'E-mailadres',
+      'form.subject': 'Onderwerp (optioneel)',
+      'form.message': 'Bericht',
+      'form.consent': 'Ik heb kennisgenomen van de privacyverklaring.',
+      'form.privacyNotice': 'Uw gegevens worden gebruikt om uw vraag te beantwoorden. Meer informatie:',
+      'form.privacy': 'Privacyverklaring',
+      'form.submit': 'Bericht verzenden',
+      'error.required': 'Vul dit veld in.',
+      'error.too_short': 'Voer minstens {{min}} tekens in.',
+      'error.too_long': 'Gebruik hoogstens {{max}} tekens.',
+      'error.invalid': 'Controleer dit veld.',
+      'error.email': 'Voer een geldig e-mailadres in.',
+      'error.consent': 'Bevestig vóór het verzenden dat u kennis hebt genomen van de privacyverklaring.',
+  }
+-%}
+{{- texts[key]|replace(args) -}}
+{% endmacro %}

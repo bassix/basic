@@ -1,0 +1,98 @@
+@let name = card().name | transloco;
+<bx-dialog
+  initialFocus="bx-button[autofocus] button"
+  [heading]="
+    (turningOn() ? 'admin.modules.dialog.onTitle' : 'admin.modules.dialog.offTitle')
+      | transloco: { name: cascade()?.names ?? name }
+  "
+  [describedBy]="leadId"
+  [(open)]="open"
+>
+  <div class="content">
+    <p [id]="leadId">
+      @if (cascade(); as group) {
+        <strong aria-live="polite">{{
+          (group.multiple ? 'admin.modules.dialog.dependants' : 'admin.modules.dialog.dependant')
+            | transloco: { name, dependants: group.dependants }
+        }}</strong>
+      } @else {
+        {{
+          (turningOn() ? 'admin.modules.dialog.onLead' : 'admin.modules.dialog.offLead') | transloco
+        }}
+      }
+    </p>
+    <dl class="facts" [class.cascade]="cascade() !== null">
+      @if (cascade(); as group) {
+        @for (label of ['leavesSite', 'leavesAdmin', 'kept']; track label) {
+          <div class="fact">
+            <dt>{{ 'admin.modules.' + label | transloco }}</dt>
+            <dd>
+              @if (group.blog) {
+                @switch (label) {
+                  @case ('leavesSite') {
+                    {{ 'admin.modules.details.blog.website' | transloco }},
+                    {{ 'admin.modules.details.comments.website' | transloco }}
+                  }
+                  @case ('leavesAdmin') {
+                    {{ 'admin.modules.details.blog.navigation' | transloco }},
+                    {{ 'admin.moduleNames.comments' | transloco }} ({{
+                      'admin.modules.details.comments.navigation' | transloco
+                    }})
+                  }
+                  @default {
+                    {{ 'admin.modules.restore' | transloco }}
+                  }
+                }
+              } @else {
+                {{ group.names }}
+                @if (label === 'kept') {
+                  {{ 'admin.modules.starter.data' | transloco }}
+                }
+              }
+            </dd>
+          </div>
+        }
+      } @else {
+        @for (fact of facts(); track fact.label) {
+          <div class="fact">
+            <dt>{{ fact.label | transloco }}</dt>
+            <dd>{{ fact.literal ?? (fact.text | transloco) }}</dd>
+          </div>
+        }
+      }
+    </dl>
+    @switch (refusal()) {
+      @case ('conflict') {
+        <bx-alert tone="error">{{ conflictText() | transloco }}</bx-alert>
+      }
+      @case ('unconfirmed') {
+        <bx-alert tone="error">{{ 'admin.modules.dialog.unconfirmed' | transloco }}</bx-alert>
+      }
+      @case ('gone') {
+        <bx-alert tone="error">{{ 'admin.modules.dialog.gone' | transloco: { name } }}</bx-alert>
+      }
+      @case ('forbidden') {
+        <bx-alert tone="error">{{ 'admin.modules.dialog.forbidden' | transloco }}</bx-alert>
+      }
+      @case ('rateLimited') {
+        <bx-rate-limit-notice [retryAfter]="retryAfter()" />
+      }
+    }
+  </div>
+  <bx-button data-touch autofocus dialog-actions variant="secondary" (click)="open.set(false)">
+    {{ 'admin.modules.cancel' | transloco }}
+  </bx-button>
+  @if (confirmable()) {
+    <bx-button data-touch dialog-actions [loading]="busy()" (click)="confirm()">
+      @if (cascade(); as group) {
+        {{ 'admin.modules.switchCount' | transloco: { count: group.count } }}
+      } @else {
+        {{ (turningOn() ? 'admin.modules.switchOn' : 'admin.modules.switchOff') | transloco }}
+      }
+    </bx-button>
+  } @else if (refusal() === 'unconfirmed') {
+    <bx-button data-touch dialog-actions icon="refresh" (click)="open.set(false)">
+      {{ 'admin.modules.reload' | transloco }}
+    </bx-button>
+  }
+</bx-dialog>

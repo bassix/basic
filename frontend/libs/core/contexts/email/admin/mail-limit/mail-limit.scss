@@ -1,0 +1,14 @@
+@use '../../../../features/admin-settings/settings-form';
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-4;
+
+  h2 {
+    @apply mt-4 text-dense-section text-heading;
+  }
+
+  .heading {
+    @apply text-dense-section;
+  }
+}

@@ -1,0 +1,5 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Ktoś próbował utworzyć konto w ' ~ branding.siteName ~ ' z tym adresem. Państwa konto nie ma dostępu do „Moje konto“.'} %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Administrator ' ~ branding.siteName ~ ' może go dodać. Jeśli to nie Państwo, nie trzeba nic robić.'} %}
+{% endblock %}

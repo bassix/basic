@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Contact\Domain\ContactAttachment" table="contact_attachment">
+        <indexes>
+            <index name="idx_contact_attachment_contact" columns="contact_id"/>
+            <index name="idx_contact_attachment_created" columns="created_at"/>
+        </indexes>
+        <unique-constraints>
+            <unique-constraint name="uniq_contact_attachment_token" columns="token_hash"/>
+        </unique-constraints>
+        <id name="id" type="string" length="36"/>
+        <field name="tokenHash" column="token_hash" type="string" length="64"/>
+        <field name="ownerHash" column="owner_hash" type="string" length="64"/>
+        <field name="name" type="string" length="255"/>
+        <field name="mime" type="string" length="255"/>
+        <field name="bytes" type="integer"/>
+        <field name="createdAt" column="created_at" type="datetime_immutable"/>
+        <field name="contactId" column="contact_id" type="string" length="36" nullable="true"/>
+    </entity>
+</doctrine-mapping>

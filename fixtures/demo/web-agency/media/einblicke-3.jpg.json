@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "einblicke-3",
+  "prompt": "a young female painter of Central European appearance in her late twenties with a messy blonde bun and a paint-spattered denim shirt, laughing in her sunny studio in front of a large abstract canvas in blue and ochre, brushes and jars on a table, candid moment, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 2623146185,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Zu Besuch im Kunstatelier",
+      "en": "Visiting the artist's studio",
+      "fr": "Visite à l’atelier d’artiste",
+      "es": "Visita al taller de una artista",
+      "it": "Visita all’atelier di un’artista",
+      "nl": "Op bezoek in het kunstenaarsatelier",
+      "pl": "Wizyta w pracowni artystycznej"
+    },
+    "alt": {
+      "de": "Eine Malerin steht lachend vor einer abstrakten Leinwand in Blau und Ocker.",
+      "en": "A painter laughs in front of an abstract canvas in blue and ochre.",
+      "fr": "Une peintre rit devant une toile abstraite aux tons bleus et ocre.",
+      "es": "Una pintora ríe delante de un lienzo abstracto en tonos azules y ocres.",
+      "it": "Una pittrice ride davanti a una tela astratta nei toni del blu e dell’ocra.",
+      "nl": "Een schilderes lacht voor een abstract doek in blauw en oker.",
+      "pl": "Malarka śmieje się na tle abstrakcyjnego obrazu w odcieniach błękitu i ochry."
+    },
+    "caption": {
+      "de": "Fiktiver Kundenbesuch der Webagentur bei einer Künstlerin.",
+      "en": "A fictional agency client visit to an artist.",
+      "fr": "Une visite fictive de l’agence chez une artiste cliente.",
+      "es": "Una visita ficticia de la agencia a una artista que es clienta suya.",
+      "it": "Una visita immaginaria dell’agenzia a un’artista sua cliente.",
+      "nl": "Een fictief klantbezoek van het bureau aan een kunstenares.",
+      "pl": "Fikcyjna wizyta agencji u klientki prowadzącej pracownię artystyczną."
+    }
+  }
+}

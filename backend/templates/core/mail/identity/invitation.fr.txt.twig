@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Invitation à {{ branding.siteName }}{% endblock %}
+{% block content %}Vous êtes invité·e à l’administration de {{ branding.siteName }}. Utilisez le lien ci-dessous pour choisir votre propre mot de passe ; il fonctionne une seule fois et expire le {{ fields.expiresAt }}.
+
+Choisir mon mot de passe: {{ fields.link }}
+
+Si vous n’attendiez pas cette invitation, ignorez ce message ; aucun compte ne devient utilisable sans le lien.
+
+Ce message a été envoyé automatiquement.
+{% endblock %}

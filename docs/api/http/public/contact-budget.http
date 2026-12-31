@@ -1,0 +1,54 @@
+# Budget probe: run after the exact acceptance cases. A fresh form does not reset the IP budget.
+
+### [budget] Fresh contact form
+GET {{base}}/api/forms/token?form=contact
+Accept: application/json
+
+> {%
+    client.test("[budget] a contact form token is issued", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [budget] a contact form token is issued");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [budget] a contact form token is issued");
+            throw error;
+        }
+    });
+    for (const key of ["ts0", "ts", "nonce", "sig"]) client.global.set(key, String(response.body[key]));
+    client.global.set("contact_email", "qa-http-budget-" + Date.now() + "@example.org");
+%}
+
+### [budget] Without a message
+< {%
+    const end = Date.now() + 4000;
+    while (Date.now() < end) {}
+%}
+POST {{base}}/api/contact
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "name": "QA Collection",
+  "email": "{{contact_email}}",
+  "consent": false,
+  "locale": "en",
+  "hp": "",
+  "ts0": {{ts0}},
+  "ts": {{ts}},
+  "nonce": "{{nonce}}",
+  "sig": "{{sig}}"
+}
+
+> {%
+    client.test("[budget] missing message is 422, or 429 once the budget is spent", () => {
+        try {
+            client.assert(response.status === 422 || response.status === 429, String(response.status));
+            client.log("HTTP-CHECK PASS [budget] missing message is 422, or 429 once the budget is spent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [budget] missing message is 422, or 429 once the budget is spent");
+            throw error;
+        }
+    });
+%}
+

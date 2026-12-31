@@ -1,0 +1,33 @@
+<ng-template #heading><ng-content select="[heading]" /></ng-template>
+<section class="hero">
+  <div class="backdrop"><ng-content select="[background]" /></div>
+  <div class="badge"><ng-content select="[badge]" /></div>
+  <div class="eyebrow"><ng-content select="[eyebrow]" /></div>
+  @switch (level()) {
+    @case (2) {
+      <h2 class="heading" [attr.aria-label]="headingLabel() || null">
+        <ng-container [ngTemplateOutlet]="heading" />
+      </h2>
+    }
+    @case (3) {
+      <h3 class="heading" [attr.aria-label]="headingLabel() || null">
+        <ng-container [ngTemplateOutlet]="heading" />
+      </h3>
+    }
+    @default {
+      <h1 class="heading" [attr.aria-label]="headingLabel() || null">
+        <ng-container [ngTemplateOutlet]="heading" />
+      </h1>
+    }
+  }
+  <div class="text"><ng-content select="[text]" /></div>
+  @if (checklist().length > 0) {
+    <ul class="checklist">
+      @for (item of checklist(); track item.label) {
+        <li><bx-icon [name]="item.icon ?? 'check_circle'" />{{ item.label }}</li>
+      }
+    </ul>
+  }
+  <div class="actions"><ng-content select="[actions]" /></div>
+  <div class="media"><ng-content select="[media]" /></div>
+</section>

@@ -1,0 +1,104 @@
+<bx-styleguide-section
+  anchor="basics-color-roles"
+  titleKey="styleguide.sections.colorRoles.title"
+  whenKey="styleguide.sections.colorRoles.when"
+  [code]="rolesCode"
+>
+  <div
+    class="scroll"
+    role="region"
+    tabindex="0"
+    [attr.aria-label]="'styleguide.colors.tableLabel' | transloco"
+  >
+    <table>
+      <caption>
+        {{
+          'styleguide.colors.caption' | transloco
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'styleguide.colors.role' | transloco }}</th>
+          @for (scheme of schemes; track scheme) {
+            <th scope="col">{{ 'styleguide.colors.' + scheme | transloco }}</th>
+            <th scope="col">
+              {{ 'styleguide.colors.contrast' | transloco }} ({{
+                'styleguide.colors.' + scheme | transloco
+              }})
+            </th>
+          }
+        </tr>
+      </thead>
+      @for (group of roleGroups(); track group.name) {
+        <tbody>
+          @if (group.name !== 'roles') {
+            <tr>
+              <th scope="rowgroup" colspan="5">
+                <code>{{ group.name }}</code>
+              </th>
+            </tr>
+          }
+          @for (row of group.rows; track row.role) {
+            <tr>
+              <th scope="row">
+                @if (row.category) {
+                  <code class="variable">{{ row.category }}</code>
+                }
+                <code>{{ row.role }}</code
+                ><code class="variable">{{ row.variable }}</code>
+              </th>
+              @for (scheme of schemes; track scheme) {
+                <td>
+                  <span class="value"
+                    ><span class="swatch" [bxSwatch]="row[scheme].hex"></span
+                    ><code>{{ row[scheme].hex }}</code></span
+                  >
+                </td>
+                <td>
+                  @for (item of row.contrast[scheme]; track item.other) {
+                    <p class="contrast">
+                      <strong>{{ item.ratio }}</strong>
+                      {{ 'styleguide.colors.with' | transloco }} <code>{{ item.other }}</code
+                      >, {{ 'styleguide.colors.pass' | transloco: { min: number(item.minRatio) } }}
+                    </p>
+                  } @empty {
+                    {{ 'styleguide.colors.none' | transloco }}
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      }
+    </table>
+  </div>
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="basics-color-palettes"
+  titleKey="styleguide.sections.colorPalettes.title"
+  whenKey="styleguide.sections.colorPalettes.when"
+  [code]="palettesCode"
+>
+  @for (palette of palettes(); track palette.name) {
+    <section class="palette" [attr.aria-labelledby]="'palette-' + palette.name">
+      <h3 [id]="'palette-' + palette.name">
+        <code>{{ palette.name }}</code>
+        @if (palette.seed) {
+          <span class="seed"
+            >{{ 'styleguide.colors.seed' | transloco }} <code>{{ palette.seed }}</code></span
+          >
+        }
+      </h3>
+      <ol class="tones">
+        @for (hex of palette.tones; track $index) {
+          <li>
+            <span class="swatch" [bxSwatch]="hex"></span>
+            <span class="tone">{{ tones[$index] }}</span>
+            <code>{{ hex }}</code>
+          </li>
+        }
+      </ol>
+    </section>
+  }
+</bx-styleguide-section>

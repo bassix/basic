@@ -1,0 +1,4 @@
+<div #body class="body" [class.responsive-media]="responsiveMedia()" [innerHTML]="content()"></div>
+@if (viewerItems().length > 0) {
+  <bx-lightbox [items]="viewerItems()" [(index)]="viewerIndex" [(open)]="viewerOpen" />
+}

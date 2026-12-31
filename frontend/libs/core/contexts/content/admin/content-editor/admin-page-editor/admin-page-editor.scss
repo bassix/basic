@@ -1,0 +1,91 @@
+@use '../../../../../templates/admin-layout/editor-shell';
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-4;
+
+  .listing-members {
+    @apply flex max-h-80 flex-col gap-3 overflow-auto;
+  }
+
+  .member-row {
+    @apply flex min-w-0 items-center gap-2;
+
+    bx-checkbox {
+      @apply min-w-0 flex-1 wrap-anywhere;
+    }
+  }
+
+  .editor-toolbar {
+    @apply flex min-w-0 flex-wrap justify-between gap-3;
+  }
+
+  .lifecycle-actions {
+    @apply ml-auto flex flex-wrap items-center gap-3;
+  }
+
+  .workspace {
+    @apply xl:grid-cols-3;
+  }
+
+  .main-column {
+    @apply min-w-0 xl:col-span-2;
+  }
+
+  .translation,
+  .inspector,
+  .seo-fields,
+  .add-content {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .translation {
+    @apply pt-4;
+  }
+
+  .inspector {
+    @apply xl:side-panel;
+  }
+
+  .section {
+    @apply max-sm:min-w-0 max-sm:max-w-full max-sm:hyphens-auto max-sm:wrap-break-word md:p-6;
+  }
+
+  .website-status {
+    @apply flex min-w-0 max-w-full flex-wrap items-center gap-2 text-body-2 max-sm:hyphens-auto max-sm:wrap-break-word;
+  }
+
+  // On a narrow page the content sections own the card; an extra padded frame costs two text columns.
+  .section[aria-labelledby='page-contents-heading'] {
+    @apply max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:p-0;
+  }
+
+  .content-list {
+    @apply flex min-w-0 list-none flex-col gap-4 p-0;
+  }
+
+  .address {
+    @apply wrap-anywhere text-body-2 text-on-surface-variant;
+  }
+
+  .link,
+  .back {
+    @apply text-body-2 text-primary underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+
+  .save-bar {
+    @apply sticky bottom-0 z-raised flex min-w-0 flex-wrap items-center justify-between gap-4 border-t border-outline-variant bg-surface py-4;
+  }
+
+  .save-status {
+    @apply flex min-w-0 flex-col gap-2 text-body-2 text-on-surface-variant;
+  }
+
+  .page-image {
+    @apply h-auto w-full rounded-md object-contain;
+  }
+
+  .visually-hidden {
+    @apply sr-only;
+  }
+}

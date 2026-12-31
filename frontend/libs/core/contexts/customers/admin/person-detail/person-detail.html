@@ -1,0 +1,496 @@
+@let customer = !page.isLoading() && !page.error() ? person() : null;
+<ng-template
+  bxAdminPageActions
+  [bxAdminPageStatus]="
+    customer && (customerModel.accounts() || customer.status === 'trash')
+      ? { tone: tones[stateOf(customer)], label: (stateLabel(customer) | transloco) }
+      : null
+  "
+>
+  <a class="back" routerLink="/customers" [queryParams]="back.params">{{
+    'admin.customers.back' | transloco
+  }}</a>
+  @if (customer) {
+    <div class="actions">
+      @for (action of invitations(); track action) {
+        <ng-container
+          [ngTemplateOutlet]="offer"
+          [ngTemplateOutletContext]="{ $implicit: action }"
+        />
+      }
+      @if (customer.kind === 'person' && endable(customer)) {
+        <bx-button variant="secondary" [disabled]="writing()" (click)="ending.set(true)">{{
+          'admin.people.endSessions.action' | transloco
+        }}</bx-button>
+      }
+      @if (customerModel.accounts() && editable() && addresses()?.shareable()) {
+        <bx-button variant="secondary" [disabled]="writing()" (click)="addresses()?.openShare()">{{
+          'admin.people.addresses.share' | transloco
+        }}</bx-button>
+      }
+      <bx-button variant="secondary" [loading]="exporting()" (click)="askExport(customer)">{{
+        'admin.customers.export' | transloco
+      }}</bx-button>
+      @for (action of endings(); track action) {
+        <ng-container
+          [ngTemplateOutlet]="offer"
+          [ngTemplateOutletContext]="{ $implicit: action }"
+        />
+      }
+    </div>
+  }
+</ng-template>
+<ng-template #offer let-action>
+  <bx-button
+    variant="secondary"
+    [disabled]="writing() || disabled(action)"
+    [describedBy]="disabled(action) ? 'customer-module-off' : undefined"
+    (click)="confirm(action)"
+  >
+    @if (action === 'reactivate' && customer && customer.kind === 'company') {
+      {{
+        'admin.people.reactivate.button' | transloco: { name: holder(accountTarget() ?? customer) }
+      }}
+    } @else {
+      {{ actionLabel(action) | transloco }}
+    }
+  </bx-button>
+</ng-template>
+<bx-customer-module-notice id="customer-module-off" />
+@if (exportMissing(); as rest) {
+  <bx-alert tone="warning">{{
+    'admin.people.leftOut' | transloco: { count: rest.records, date: (rest.before | bxDate) }
+  }}</bx-alert>
+}
+@if (exportRefused(); as refused) {
+  <div class="export-refused">
+    @if (refused === 'failed') {
+      <bx-alert tone="error">{{ 'admin.customers.exportFailed' | transloco }}</bx-alert>
+    } @else {
+      <bx-rate-limit-notice [retryAfter]="refused" />
+    }
+  </div>
+}
+@if (page.isLoading()) {
+  <bx-skeleton [lines]="6" />
+} @else if (page.error()) {
+  <bx-alert tone="error">{{
+    (missing() ? 'admin.customers.missing' : 'admin.customers.loadTitle') | transloco
+  }}</bx-alert>
+  <bx-button variant="secondary" (click)="reload()">{{
+    'admin.users.retry' | transloco
+  }}</bx-button>
+} @else if (person(); as shown) {
+  @if (area() && customerModel.explainInvitations()) {
+    <bx-alert tone="info">{{ 'admin.people.noPages' | transloco }}</bx-alert>
+  }
+  <section class="identity">
+    <p class="kind">{{ kindLabels[shown.kind] | transloco }}</p>
+    @if (shown.customerNumber; as number) {
+      <p>{{ 'admin.people.number.label' | transloco }} · {{ number }}</p>
+    }
+    @if (shown.customerNumber && editable()) {
+      <bx-customer-number
+        [customer]="shown"
+        [legacy]="false"
+        [disabled]="dirty() || writing() || outdated()"
+        [discard]="discardNumber"
+        (refresh)="reload()"
+      />
+    }
+  </section>
+  <div class="facts">
+    <dl>
+      @if (shown.kind === 'person') {
+        @if (
+          (!editable() || (shown.mainPerson?.account && shown.mainPerson?.account !== 'invited')) &&
+            shown.mainPerson?.email;
+          as email
+        ) {
+          <div class="fact">
+            <dt>{{ 'admin.users.field.email' | transloco }}</dt>
+            <dd>{{ email }}</dd>
+          </div>
+        }
+        @if (customerModel.accounts()) {
+          <div class="fact">
+            <dt>{{ 'admin.people.accountState' | transloco }}</dt>
+            <dd>{{ stateLabel(shown) | transloco }}</dd>
+          </div>
+        }
+        @if (!editable() && shown.mainPerson; as person) {
+          <div class="fact">
+            <dt>{{ 'admin.users.field.locale' | transloco }}</dt>
+            <dd>{{ language.name(person.locale) }}</dd>
+          </div>
+        }
+      } @else {
+        @if (!editable() && shown.vatId; as value) {
+          <div class="fact">
+            <dt>{{ 'admin.people.company.vatId' | transloco }}</dt>
+            <dd>{{ value }}</dd>
+          </div>
+        }
+        @if (customerModel.accounts()) {
+          <div class="fact">
+            <dt>{{ 'admin.people.source.label' | transloco }}</dt>
+            <dd>
+              {{ 'admin.people.source.' + shown.source | transloco }}
+              @if (shown.source === 'staff' && !shown.sharedAt) {
+                <bx-badge tone="warning">{{
+                  'admin.people.addresses.unshared' | transloco
+                }}</bx-badge>
+              }
+            </dd>
+          </div>
+        }
+      }
+      <div class="fact">
+        <dt>{{ 'admin.users.sort.created' | transloco }}</dt>
+        <dd>{{ shown.createdAt | bxDate }}</dd>
+      </div>
+      @if (shown.kind === 'person') {
+        <ng-container
+          [ngTemplateOutlet]="personFacts"
+          [ngTemplateOutletContext]="{ $implicit: shown }"
+        />
+      }
+      @if (shown.trashedAt; as date) {
+        <div class="fact">
+          <dt>{{ 'admin.people.trashedAt' | transloco }}</dt>
+          <dd>{{ date | bxDate }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+  @if (editable()) {
+    <form class="form" novalidate (submit)="save($event)">
+      <fieldset [bxBusyFields]="busy()">
+        <bx-form-field
+          class="wide kind-field"
+          [label]="'admin.people.kind.label' | transloco"
+          [hint]="
+            kindLocked()
+              ? ((shown.mainPerson
+                  ? 'admin.people.contactPerson.needsOne'
+                  : 'admin.people.kind.needsPerson'
+                ) | transloco)
+              : undefined
+          "
+          ><bx-select [options]="kinds()" [formField]="fields.kind"
+        /></bx-form-field>
+        @if (company()) {
+          <bx-form-field
+            [label]="'admin.people.company.name' | transloco"
+            [required]="true"
+            [error]="fieldError('companyName')"
+            ><bx-input autocomplete="off" [formField]="fields.companyName"
+          /></bx-form-field>
+          <bx-form-field
+            [label]="'admin.people.company.vatIdOptional' | transloco"
+            [error]="fieldError('vatId')"
+            ><bx-input autocomplete="off" [formField]="fields.vatId"
+          /></bx-form-field>
+        }
+        @if (personShown()) {
+          @if (shown.mainPerson?.account && shown.mainPerson.account !== 'invited') {
+            @if (customerModel.accounts()) {
+              <p class="wide">
+                {{
+                  (shown.kind === 'company'
+                    ? 'admin.people.contactPerson.hasAccount'
+                    : 'admin.people.hasAccount'
+                  ) | transloco
+                }}
+              </p>
+            }
+          } @else {
+            <bx-form-field
+              class="wide"
+              [label]="'admin.users.field.email' | transloco"
+              [required]="fields.email().required()"
+              [hint]="
+                customerModel.accounts() && shown.mainPerson?.account
+                  ? ('admin.people.invitedAddress' | transloco)
+                  : undefined
+              "
+              [error]="fieldError('email')"
+              ><bx-input type="email" autocomplete="off" [formField]="fields.email"
+            /></bx-form-field>
+          }
+          <bx-form-field
+            [label]="'admin.people.field.firstName' | transloco"
+            [error]="fieldError('firstName')"
+            ><bx-input autocomplete="off" [formField]="fields.firstName"
+          /></bx-form-field>
+          <bx-form-field
+            [label]="
+              (fields.lastName().required()
+                ? 'admin.people.fact.lastName'
+                : 'admin.people.field.lastName'
+              ) | transloco
+            "
+            [required]="fields.lastName().required()"
+            [error]="fieldError('lastName')"
+            ><bx-input autocomplete="off" [formField]="fields.lastName"
+          /></bx-form-field>
+          <bx-form-field
+            [label]="'admin.users.field.locale' | transloco"
+            [error]="fieldError('locale')"
+            ><bx-select
+              [options]="language.options()"
+              [formField]="fields.locale"
+              [placeholder]="'admin.users.invite.siteDefault' | transloco"
+          /></bx-form-field>
+        }
+      </fieldset>
+      <bx-button
+        type="submit"
+        [loading]="busy()"
+        [disabled]="!dirty() || outdated() || writing()"
+        >{{ 'admin.customers.save' | transloco }}</bx-button
+      >
+      <bx-admin-save-recovery class="wide" [failure]="saveFailure" />
+    </form>
+  } @else if (shown.kind === 'person' && shown.mainPerson; as person) {
+    <dl>
+      @if (person.firstName; as value) {
+        <div class="fact">
+          <dt>{{ 'admin.people.fact.firstName' | transloco }}</dt>
+          <dd>{{ value }}</dd>
+        </div>
+      }
+      @if (person.lastName; as value) {
+        <div class="fact">
+          <dt>{{ 'admin.people.fact.lastName' | transloco }}</dt>
+          <dd>{{ value }}</dd>
+        </div>
+      }
+    </dl>
+  }
+  @if (taken()?.text ?? failure(); as error) {
+    <bx-alert tone="error"
+      >{{ error | transloco }}
+      @if (taken()?.customer; as id) {
+        <a
+          [queryParams]="taken()?.legacy || customerModel.accounts() ? {} : { owner: 'record' }"
+          [routerLink]="[taken()?.legacy ? '/customers/legacy' : '/customers', id]"
+          >{{ 'admin.customers.invite.open' | transloco }}</a
+        >
+      }
+    </bx-alert>
+    @if (outdated()) {
+      <bx-button variant="secondary" (click)="reload()">{{
+        'account.area.details.reload' | transloco
+      }}</bx-button>
+    } @else if (!taken() && editable() && dirty()) {
+      <bx-button variant="secondary" [disabled]="writing()" (click)="save($event)">{{
+        'admin.users.retry' | transloco
+      }}</bx-button>
+    }
+  }
+  @if (shown.kind === 'company') {
+    <div class="contact">
+      <bx-company-people
+        [customer]="shown"
+        [active]="modules.active('customers')"
+        [editable]="editable()"
+        [accounts]="customerModel.accounts()"
+        [locked]="busy() || dirty() || outdated() || !!addresses()?.busy() || !!contacts()?.busy()"
+        [discard]="discardNumber"
+        (changed)="shared($event)"
+        (revised)="revised($event)"
+        (reload)="reload()"
+        (exportTurned)="askAnew(shown)"
+      />
+      @if (modules.active('customers') && customerModel.accounts() && accountTarget(); as target) {
+        @if (target.mainPerson) {
+          <dl>
+            <div class="fact">
+              <dt>{{ 'admin.people.contactPerson.label' | transloco }}</dt>
+              <dd>{{ holder(target) }}</dd>
+            </div>
+            <div class="fact">
+              <dt>{{ 'admin.people.accountState' | transloco }}</dt>
+              <dd>{{ stateLabel(target) | transloco }}</dd>
+            </div>
+            <ng-container
+              [ngTemplateOutlet]="personFacts"
+              [ngTemplateOutletContext]="{ $implicit: target }"
+            />
+          </dl>
+          <ng-container
+            [ngTemplateOutlet]="personActions"
+            [ngTemplateOutletContext]="{ $implicit: target }"
+          />
+        }
+      }
+    </div>
+  }
+  @if (modules.active('customers')) {
+    <bx-person-contacts
+      [discard]="discardNumber"
+      [persons]="colleagues()?.entries() ?? []"
+      [accounts]="customerModel.accounts()"
+      #contactList
+      [person]="shown"
+      [editable]="editable()"
+      [locked]="busy() || book.busy() || !!colleagues()?.busy()"
+      (revised)="revised($event)"
+      (reload)="reload()"
+    />
+    <bx-person-addresses
+      [discard]="discardNumber"
+      [accounts]="customerModel.accounts()"
+      #book
+      [person]="accountTarget() ?? shown"
+      [contacts]="shareContacts()"
+      [editable]="editable()"
+      [locked]="busy() || contactList.busy() || !!colleagues()?.busy()"
+      (revised)="revised($event)"
+      (shared)="shared($event)"
+      (contactShared)="contactList.focusContact($event)"
+      (reload)="reload()"
+    />
+    <bx-person-related [person]="shown" />
+  }
+  <bx-person-operations
+    [accounts]="customerModel.accounts()"
+    [(open)]="confirming"
+    [action]="action()"
+    [people]="[accountTarget() ?? shown]"
+    (changed)="changed($event)"
+    (reloaded)="reload()"
+  />
+  @if (customerModel.accounts()) {
+    <bx-person-end-sessions [(open)]="ending" [person]="accountTarget() ?? shown" />
+  }
+  @if (customerModel.accounts()) {
+    <bx-person-invite
+      [(open)]="inviting"
+      [person]="shown"
+      (invited)="acted()"
+      (reloaded)="reload()"
+    />
+  }
+}
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="leaving()"
+  (openChange)="$event || answer(false)"
+  (closed)="leaveClosed()"
+>
+  <p>{{ 'admin.people.leave' | transloco }}</p>
+  <ng-container dialog-actions
+    ><bx-button variant="secondary" (click)="answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button
+    ><bx-button variant="danger" (click)="answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button></ng-container
+  >
+</bx-dialog>
+<ng-template #personActions let-shown>
+  <div class="actions">
+    @for (action of accountActions(); track action) {
+      <ng-container [ngTemplateOutlet]="offer" [ngTemplateOutletContext]="{ $implicit: action }" />
+    }
+    @if (endable(shown)) {
+      <bx-button variant="secondary" [disabled]="writing()" (click)="ending.set(true)">{{
+        'admin.people.endSessions.action' | transloco
+      }}</bx-button>
+    }
+  </div>
+</ng-template>
+<ng-template #personFacts let-shown>
+  @if (customerModel.accounts()) {
+    <div class="fact">
+      <dt>{{ 'admin.customers.confirmed' | transloco }}</dt>
+      <dd>
+        @if (shown.mainPerson?.verifiedAt; as date) {
+          {{ date | bxDate }}
+        } @else {
+          {{ 'admin.customers.notConfirmed' | transloco }}
+        }
+      </dd>
+    </div>
+    <div class="fact">
+      <dt>{{ 'admin.people.source.label' | transloco }}</dt>
+      <dd>
+        {{ 'admin.people.source.' + shown.mainPerson?.profileSource | transloco }}
+        @if (shown.mainPerson?.profileSource === 'staff' && !shown.mainPerson?.sharedAt) {
+          <bx-badge tone="warning">{{ 'admin.people.addresses.unshared' | transloco }}</bx-badge>
+        }
+      </dd>
+    </div>
+    @if (shown.mainPerson?.account) {
+      <div class="fact">
+        <dt>{{ 'admin.users.sort.lastLogin' | transloco }}</dt>
+        <dd>
+          @if (shown.mainPerson?.lastLoginAt; as date) {
+            {{ date | bxDate }}
+          } @else {
+            {{ 'admin.users.never' | transloco }}
+          }
+        </dd>
+      </div>
+    }
+    @if (invitation(shown); as state) {
+      <div class="fact">
+        <dt>{{ 'admin.customers.invitationMail' | transloco }}</dt>
+        <dd>{{ 'admin.users.delivery.' + state | transloco }}</dd>
+      </div>
+    }
+    @if (invitedAt(shown); as date) {
+      <div class="fact">
+        <dt>{{ 'admin.people.invitedAt' | transloco }}</dt>
+        <dd>{{ date | bxDate }}</dd>
+      </div>
+    }
+  }
+</ng-template>
+@if (exportQuestion(); as question) {
+  <bx-dialog
+    [heading]="
+      'admin.people.contactPerson.exportTitle' | transloco: { name: name(question.customer) }
+    "
+    [open]="exportAsked()"
+    (openChange)="exportAsked.set($event)"
+  >
+    @if (exportChanged()) {
+      <bx-alert tone="warning">{{ 'admin.people.changedMeanwhile' | transloco }}</bx-alert>
+    }
+    @if (question.customer.kind === 'company') {
+      <p>{{ exportText(question.count) }}</p>
+    } @else {
+      <p>{{ 'admin.people.exportPrivate' | transloco: { name: name(question.customer) } }}</p>
+      @if (question.customer.mainPerson?.email; as email) {
+        <p>{{ 'admin.users.field.email' | transloco }}: {{ email }}</p>
+      }
+    }
+    <ng-container dialog-actions
+      ><bx-button variant="secondary" (click)="exportAsked.set(false)">{{
+        'admin.users.cancel' | transloco
+      }}</bx-button
+      ><bx-button (click)="download(question.customer)">{{
+        'admin.customers.export' | transloco
+      }}</bx-button></ng-container
+    >
+  </bx-dialog>
+}
+<bx-dialog
+  [heading]="'admin.people.kind.toPersonTitle' | transloco"
+  [open]="turning()"
+  (openChange)="$event || keepCompany()"
+>
+  <p>{{ 'admin.people.kind.toPerson' | transloco }}</p>
+  <p>{{ 'admin.people.contactPerson.review' | transloco }}</p>
+  <ng-container dialog-actions
+    ><bx-button variant="secondary" (click)="keepCompany()">{{
+      'admin.users.cancel' | transloco
+    }}</bx-button
+    ><bx-button (click)="turnPrivate()">{{
+      'admin.people.kind.toPersonConfirm' | transloco
+    }}</bx-button></ng-container
+  >
+</bx-dialog>

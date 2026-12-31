@@ -1,0 +1,85 @@
+# Measured shell suite durations for bin/tests/parts.sh. Columns are suite, run 7352 seconds and optional run 7991 seconds.
+# Run 7352 covered ten parts on four runner hosts on 2026-12-25. Parts 2 and 6 shared one.
+# Use the complete run to balance loads and the longer measurement to order suites. No scaling.
+# Suites below ten seconds need no entry. A missing entry counts as five seconds. Removed suites are ignored.
+deploy-fail-copy 466
+deploy-killed 461 172
+deploy-stopped 372
+deploy-listener 308 331
+deploy-power-host 263
+deploy-stopped-ill-listed 262
+deploy-fail-listed 260
+deploy-admin-fail-adopt 255 177
+deploy-fail 250
+deploy-killed-listed 243 654
+storage-fail-backup-container 241
+storage-swap-restore 225 173
+storage-swap-backup 219
+deploy-admin-killed 209
+storage-swap-restore-mail 209 409
+backup-copy-fail 206 524
+deploy-fail-prod-listed 206
+backup-copy 191 152
+deploy-stopped-ill 191
+backup-retention 182
+deploy-fail-prod-ordinary 180
+storage-fail-backup-sqlite 177
+storage-fail-restore 177
+deploy-fail-ordinary 176 454
+deploy-listener-fail 176 551
+deploy-root-fail 176
+deploy-admin-fail 173
+storage-copies 172
+ai-codex 171
+storage-fail-backup 163
+deploy-killed-back 154
+deploy-power-host-listed 149
+backup-killed 147
+deploy-fail-prod 128 340
+backup 118 162
+media-restore 118
+git-isolation 110
+dev-native 108
+deploy-power-host-back 99
+deploy-stopped-listed 98
+deploy 96
+ai-codex-develop 89
+deploy-maintenance 85
+pr-merge 82
+deploy-backup-copy 78
+review-dispatch 74
+storage-objects-backup 72
+storage-objects-restore 71
+deploy-admin-fail-back 61
+deploy-prod 57
+ai-log-hostile 56
+deploy-power 55
+deploy-switch 43
+deploy-notes 42
+deploy-power-adopt 39
+docker-up-fail 39
+docker-scripts 37
+deploy-admin 31
+deploy-notes-root 28
+release-prepare 28
+deploy-root 27
+review-authors 24
+deploy-root-killed 23
+storage-names 22
+ci-scope 20
+no-binaries 17
+gitea-bootstrap 16
+node-launchers 15
+review-independent 15
+build-out-simulation 14
+demo-fresh-volumes 14
+fixtures-size 14
+starter-update 14
+review-codex-session 13
+starter-update-project-exports 13
+factory-stop 11
+release 11
+stack-refresh 11
+ai-claude-review 10
+ai-log 10
+deploy-progress 1

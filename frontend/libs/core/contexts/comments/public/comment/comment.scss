@@ -1,0 +1,29 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  article {
+    @apply flex min-w-0 flex-col gap-3;
+  }
+
+  header {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1;
+  }
+
+  .name {
+    @apply text-label wrap-anywhere;
+  }
+
+  time {
+    @apply basis-full text-body-2 text-on-surface-variant sm:basis-auto;
+  }
+
+  .message {
+    @apply whitespace-pre-line text-body-1 wrap-anywhere;
+  }
+
+  .edited {
+    @apply text-body-2 text-on-surface-variant;
+  }
+}

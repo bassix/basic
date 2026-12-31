@@ -1,0 +1,83 @@
+<bx-styleguide-section
+  anchor="brand"
+  titleKey="styleguide.brand.title"
+  whenKey="styleguide.brand.when"
+  [code]="code"
+>
+  <div class="part">
+    <h3>{{ 'styleguide.brand.logo.title' | transloco }}</h3>
+    <div class="surfaces">
+      <figure class="surface light">
+        <bx-logo />
+        <figcaption>{{ 'styleguide.brand.logo.light' | transloco }}</figcaption>
+      </figure>
+      <figure class="surface dark">
+        <bx-logo />
+        <figcaption>{{ 'styleguide.brand.logo.dark' | transloco }}</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.brand.themes.title' | transloco }}</h3>
+    <ul class="themes">
+      @for (variant of variants; track variant.theme + variant.scheme) {
+        <li>
+          <figure class="theme" [bxThemeStage]="variant.theme" [bxThemeScheme]="variant.scheme">
+            <bx-logo />
+            <figcaption>
+              {{
+                'styleguide.brand.themes.caption'
+                  | transloco
+                    : {
+                        theme: ('styleguide.presets.' + variant.theme | transloco),
+                        scheme: ('styleguide.themes.' + variant.scheme | transloco),
+                      }
+              }}
+            </figcaption>
+          </figure>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.brand.colors.title' | transloco }}</h3>
+    <ul class="colors">
+      @for (color of colors; track color.key) {
+        <li>
+          <span class="swatch" [bxSwatch]="color.hex"></span>
+          <span class="name">{{
+            color.label ?? ('styleguide.brand.colors.' + color.key | transloco)
+          }}</span>
+          <code>{{ color.hex }}</code>
+          <code class="variable">--bx-brand-{{ color.key }}</code>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.brand.favicons.title' | transloco }}</h3>
+    <ul class="favicons">
+      @for (size of sizes; track size) {
+        <li>
+          <figure>
+            <img
+              [src]="'/assets/brand/favicon/favicon-' + size + '.png'"
+              [attr.width]="size"
+              [attr.height]="size"
+              alt=""
+            />
+            <figcaption>{{ 'styleguide.brand.favicons.size' | transloco: { size } }}</figcaption>
+          </figure>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.brand.banner.title' | transloco }}</h3>
+    <bx-brand-banner [alt]="'styleguide.brand.banner.alt' | transloco" />
+  </div>
+</bx-styleguide-section>

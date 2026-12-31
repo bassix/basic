@@ -1,0 +1,7 @@
+# Blog category roots
+
+`GET /api/admin/blog/category-roots` returns the Blog-owned taxonomy catalog (empty roots, localized labels, order, compare-and-set revision). Mutations need `blog.write`, removal previews and confirmations `blog.delete`; all endpoints are stateful and private. Clients cannot choose consumer, purpose or technical key. The reserved `blog:categories` and `nav:main` descriptors are metadata. Categories accept an explicit `root` query; unfiltered reads are a union; creation without `root` uses the default root; parents and sibling anchors stay inside one root. Root labels never enter public URLs: all roots share the localized category path and alias namespace.
+
+Root removal reads `/{key}/removal`, then posts `revision`, `treeRevision`, `usageRevision`, `confirm: true` and `acknowledgeLinks: true` to `/{key}/remove`. Clearing the reserved root keeps the default category and its ancestor path, and atomically moves the other live categories to Trash without changing assignments or post versions. The preview reports preserved identities, live moves and total/trashed occupancy. An ordinary root can be deleted only when no live or trashed category remains; `reassignTo` is not a root-removal input. Trashed category targets disappear from public menus while stored menu entries remain for restoration. Navigation reference counts are disclosed only with independent `navigation.write`.
+
+Rollback refuses custom roots before any DDL: use a forward fix, or restore the matching application and database backup together.

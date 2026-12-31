@@ -1,0 +1,25 @@
+@if (error(); as message) {
+  <bx-alert tone="error" [heading]="message" />
+}
+<div class="status" aria-live="polite">
+  @if (changes()) {
+    <bx-badge tone="warning">{{
+      (changes() === 1 ? 'sectionFooter.oneChange' : 'sectionFooter.changes')
+        | transloco: { count: changes() }
+    }}</bx-badge>
+  } @else {
+    {{ 'sectionFooter.unchanged' | transloco }}
+  }
+</div>
+@if (changes()) {
+  <bx-button variant="tertiary" [disabled]="busy()" (click)="discard.emit()">{{
+    'sectionFooter.discard' | transloco
+  }}</bx-button>
+}
+<bx-button
+  [loading]="saving()"
+  [variant]="changes() ? 'primary' : 'secondary'"
+  [disabled]="busy() || !changes()"
+  (click)="save.emit($event)"
+  >{{ 'sectionFooter.save' | transloco }}</bx-button
+>

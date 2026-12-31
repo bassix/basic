@@ -1,0 +1,212 @@
+{
+  "moderation": [
+    "Könnten Sie dazu auch ein Beispiel für ein sehr kleines Team zeigen?",
+    "Ein vollständiger Ablauf würde mir helfen, das auf unsere Website zu übertragen.",
+    "Garantiert über Nacht auf Platz eins! Sichern Sie sich jetzt unser unschlagbares Werbeangebot."
+  ],
+  "references": [
+    "Lässt sich derselbe Abschnitt auf zwei Seiten verwenden?",
+    "Ja. Startseite und Referenzen teilen sich hier einen Abschnitt. Eine Änderung am Entwurf gilt für beide Verwendungen; veröffentlicht wird weiterhin jede Seite einzeln.",
+    "Damit ist auch klar, weshalb Speichern allein die zweite Seite noch nicht ändert."
+  ],
+  "01-open-notebook": [
+    "Werden Sie auch verworfene Entwürfe zeigen?",
+    "Gerne. Gerade an einer verworfenen Fassung lässt sich oft gut erkennen, welche Frage noch unbeantwortet war.",
+    "Solche Zwischenschritte würden mich mehr interessieren als eine Sammlung fertiger Ansichten."
+  ],
+  "02-first-pages": [
+    "Unsere Besucher suchen sehr unterschiedliche Dinge. Wie finden wir einen gemeinsamen Einstieg?",
+    "Notieren Sie zunächst die Aufgaben, mit denen Menschen auf Ihre Website kommen. Erst danach zeigt sich, welche Einstiege tatsächlich getrennt werden müssen.",
+    "Wir haben das mit unserem Team ausprobiert. Zwei vermeintlich verschiedene Zielgruppen hatten dieselbe erste Frage."
+  ],
+  "03-small-release": [
+    "Bleiben die bisherigen Artikeladressen erhalten?",
+    "Ja. Die Überarbeitung betrifft die Darstellung und die Wege zwischen den Seiten. Bestehende Verweise führen weiter zu ihren Artikeln.",
+    "Den deutlicheren Rückweg zur Übersicht habe ich gleich bemerkt."
+  ],
+  "04-editorial-checklist": [
+    "Welcher Punkt hilft bei einem fast fertigen Text am meisten?",
+    "Bitten Sie eine Person ohne Vorwissen, nur Überschrift und Einstieg zu lesen. Kann sie sagen, was sie von dem Artikel erwarten darf? Prüfen Sie danach die Verweise und Bildbeschreibungen.",
+    "Bei uns fiel dabei eine Abkürzung auf, die intern längst selbstverständlich geworden war."
+  ],
+  "05-reading-hour": [
+    "Darf ich zur Lesestunde einen unfertigen Einstieg mitbringen?",
+    "Sehr gerne. Wir möchten hören, wo Leserinnen und Leser stocken. Ein offener Entwurf liefert dafür oft die besten Fragen.",
+    "Dann bringe ich einen Absatz mit, bei dem wir uns schon lange im Kreis drehen."
+  ],
+  "06-photo-choice": [
+    "Wann ist ein Foto mehr als bloße Dekoration?",
+    "Wenn es etwas zum Verständnis beiträgt: etwa eine Handlung zeigt oder ein Detail sichtbar macht, auf das der Text eingeht.",
+    "Wir haben unser allgemeines Titelbild gegen eine Nahaufnahme ausgetauscht. Nun erklärt auch die Bildunterschrift etwas."
+  ],
+  "07-translation-notes": [
+    "Muss eine deutsche Überschrift genauso kurz sein wie die englische?",
+    "Nein. Entscheidend ist, dass beide Fassungen ein verlässliches Versprechen geben. Prüfen Sie Verständlichkeit und Ton jeweils in der Zielsprache.",
+    "Das Vorlesen hat uns beim deutschen Einstieg mehr geholfen als der direkte Satzvergleich."
+  ],
+  "08-navigation-update": [
+    "Wo finde ich von einem Beitrag aus weitere Anleitungen?",
+    "Über die Themen am Artikel gelangen Sie zur passenden Sammlung. Der Pfad oberhalb des Beitrags führt Sie außerdem zurück zur Übersicht.",
+    "So konnte ich beim Lesen im Thema bleiben, ohne erneut auf der Startseite zu suchen."
+  ],
+  "09-workshop-notes": [
+    "Wie verhindern Sie, dass die Verfasser den Entwurf sofort erklären?",
+    "Wir sammeln erst die Erwartungen der Lesenden. Rückfragen beantworten wir anschließend, sonst verschwinden die unklaren Stellen im Gespräch.",
+    "Wir halten inzwischen zuerst alle Fragen schriftlich fest. Das bremst unseren Erklärungsdrang etwas."
+  ],
+  "10-accessible-links": [
+    "Reicht bei einem Link die Beschriftung ‚Checkliste herunterladen‘?",
+    "Die Handlung ist damit klar. Bei einer Datei helfen zusätzlich Format und Größe, damit Lesende vor dem Öffnen entscheiden können.",
+    "Unsere mehrfachen ‚Mehr erfahren‘ haben jetzt konkrete Ziele. Die Linkliste ist endlich verständlich."
+  ],
+  "11-lighter-pages": [
+    "Wo ist die ausführliche Einführung geblieben?",
+    "Die Hintergrundinformationen stehen nun bei den Beispielen, zu denen sie gehören. Der Einstieg benennt zunächst nur, was Sie auf der Seite finden.",
+    "Das liest sich angenehmer. Die Erläuterung habe ich trotzdem schnell gefunden."
+  ],
+  "12-content-table": [
+    "Lohnt sich eine Tabelle schon für zwei Möglichkeiten?",
+    "Wenn sich beide anhand derselben Fragen vergleichen lassen, durchaus. Jede Zeile sollte einen echten Unterschied oder eine relevante Gemeinsamkeit zeigen.",
+    "Wir haben ‚flexibel‘ aus beiden Spalten gestrichen. Diese Zeile hatte keinerlei Aussagewert."
+  ],
+  "13-editing-pairs": [
+    "Überarbeitet die zweite Person den Text direkt?",
+    "Zuerst besprechen wir den Zweck und die erwarteten Leser. Erst danach geht es um Stellen, die diesen Zweck noch nicht erfüllen.",
+    "Seit wir so beginnen, sprechen wir mehr über Verständlichkeit und weniger über persönlichen Geschmack."
+  ],
+  "14-calendar-review": [
+    "Was machen Sie mit einem Beitrag, dessen Termin nicht mehr passt?",
+    "Wir prüfen zuerst, ob das Thema noch gebraucht wird. Ein freier Platz im Kalender ist besser als ein eiliger Beitrag ohne klaren Nutzen.",
+    "Wir haben diesen Monat bewusst Platz für eine aktuelle Kundenfrage gelassen."
+  ],
+  "15-preview-release": [
+    "Ändert ‚Speichern‘ bereits die öffentliche Seite?",
+    "Nein. Sie sichern damit den Entwurf. Erst die Veröffentlichung stellt die geprüfte Fassung öffentlich bereit.",
+    "So konnte ich zwei Einstiege vergleichen, ohne dass unsere Besucher die Zwischenfassung gesehen haben."
+  ],
+  "16-markdown-tip": [
+    "Soll ein Beispiel auch alle optionalen Angaben enthalten?",
+    "Beginnen Sie mit dem kleinsten nachvollziehbaren Fall. Zusätzliche Angaben gehören erst hinein, wenn der Text ihre Wirkung erklärt.",
+    "Unser Beispiel wurde deutlich kürzer. Den entscheidenden Wert findet man jetzt sofort."
+  ],
+  "17-listening-round": [
+    "Welche Rückmeldung hat Sie überrascht?",
+    "Die Frage nach dem Rückweg zur Liste. Für uns war die Navigation selbstverständlich; für neue Leser endete der Artikel in einer Sackgasse.",
+    "Ein Rückweg am Ende hilft besonders nach längeren Beiträgen. Dafür möchte ich nicht wieder nach oben scrollen."
+  ],
+  "18-quiet-layout": [
+    "Warum bleibt auf großen Bildschirmen so viel Platz neben dem Text?",
+    "Die begrenzte Zeilenlänge erleichtert das Lesen. Auf schmalen Geräten wird daraus ein kleiner Seitenabstand; der Text behält seinen ruhigen Rhythmus.",
+    "Gerade bei den Beispielen hilft mir dieser Freiraum sehr."
+  ],
+  "19-phone-review": [
+    "Prüfen Sie auf dem Telefon auch Formulare und lange Überschriften?",
+    "Ja. Wir gehen die Aufgabe bis zum Ende durch: lesen, einen Verweis öffnen und zurückkehren. Probleme liegen oft weit unterhalb des ersten Bildschirms.",
+    "Bei uns wurde erst dabei sichtbar, dass die längste Überschrift einen Knopf verdrängte."
+  ],
+  "20-studio-tour": [
+    "Zeigt der Rundgang auch die Prüfung vor der Veröffentlichung?",
+    "Ja. Besonders die Übergabe an eine zweite lesende Person gehört dazu. Dort entstehen häufig die Fragen, die den Text weiterbringen.",
+    "Mich interessiert vor allem der Weg von der ersten Notiz bis zum fertigen Beitrag."
+  ],
+  "21-category-cleanup": [
+    "Sind durch die neuen Kategorien alte Artikel verschwunden?",
+    "Nein. Wir haben die Bezeichnungen und Zuordnungen geprüft; die Beiträge behalten ihre Adressen. Die Sammlung soll dadurch leichter durchsuchbar werden.",
+    "Anleitung und Versionshinweis lassen sich jetzt viel besser auseinanderhalten."
+  ],
+  "22-fresh-start": [
+    "Wo steige ich nach einer längeren Pause am besten wieder ein?",
+    "Bei den jüngeren Notizen oder direkt bei Ihrem Thema. Das Archiv muss nicht der Reihe nach gelesen werden.",
+    "Über die Vorschau-Erklärung bin ich gleich noch zur Redaktionscheckliste gekommen."
+  ],
+  "23-review-habit": [
+    "Wie bleibt eine Textprüfung auch in vollen Wochen machbar?",
+    "Halten Sie den ersten Durchgang klein: ein Entwurf, eine lesende Person, eine konkrete Frage. Ein kurzes Gespräch lässt sich leichter beibehalten als eine große Besprechung.",
+    "Wir schreiben die Leserfrage inzwischen ganz oben in den Entwurf. Das hält die Rückmeldungen beim Thema."
+  ],
+  "24-next-chapter": [
+    "Könnten Sie einmal einen Beitrag von der Idee bis zur Veröffentlichung begleiten?",
+    "Das würde viele Themen verbinden: Zielgruppe, Entwurf, Sprachfassungen und die abschließende Prüfung. Wir sammeln dafür gerade geeignete Beispiele.",
+    "Bitte zeigen Sie dabei auch eine Entscheidung, die sich nach einer Rückmeldung geändert hat."
+  ],
+  "web-agency/blog-1": [
+    "Kann ich mit einer Tastaturprüfung sinnvoll anfangen?",
+    "Ja. Versuchen Sie zuerst Navigation und Hauptformular ohne Maus zu bedienen. Halten Sie Hindernisse fest und lassen Sie anschließend auch Inhalte und weitere Bedienwege prüfen.",
+    "Unser Kontaktformular hatte keinen erkennbaren Fokus. Schon diese Korrektur hat viel verbessert."
+  ],
+  "web-agency/blog-2": [
+    "Soll ein großes Bild unterhalb des Einstiegs sofort geladen werden?",
+    "Vorrang hat das zuerst sichtbare Bild. Spätere Bilder können nachladen; feste Bildabmessungen verhindern dabei, dass der Text nach unten springt.",
+    "Eine passend verkleinerte Startseitengrafik hat auf meinem älteren Telefon deutlich geholfen."
+  ],
+  "web-agency/blog-3": [
+    "Wir sind uns beim Ziel der neuen Website uneinig. Hilft zuerst ein Gestaltungsentwurf?",
+    "Klären Sie zunächst die wichtigste Besucheraufgabe. Eine Terminbuchung verlangt andere Informationen als die Auswahl eines Referenzprojekts.",
+    "‚Beratung anfragen‘ steht jetzt in unserem Briefing. Damit konnten wir zwei unnötige Funktionen streichen."
+  ],
+  "web-agency/blog-4": [
+    "Brauchen rein dekorative Bilder einen beschreibenden Alternativtext?",
+    "Eine Dekoration sollte den Lesefluss nicht unterbrechen. Beschreiben Sie Bilder, deren Information ohne die Darstellung fehlen würde.",
+    "Damit konnten wir Hintergrundmuster und erklärende Leistungsfotos endlich sauber unterscheiden."
+  ],
+  "web-agency/blog-5": [
+    "Können wir alle alten Adressen auf die neue Startseite umleiten?",
+    "Suchen Sie für jede Adresse ein inhaltlich passendes Ziel. Eine pauschale Weiterleitung zwingt Besucher zur erneuten Suche und verdeckt fehlende Inhalte.",
+    "Dabei haben wir zwei ältere Angebotsseiten mit regelmäßigen Aufrufen entdeckt und passende Nachfolger angelegt."
+  ],
+  "web-agency/blog-6": [
+    "Genügt ein Serverstandort in der EU für die Auswahl des Hosters?",
+    "Der Standort ist ein Teil der Prüfung. Fragen Sie auch nach Auftragsverarbeitern, Supportzugriffen und Sicherungskopien und halten Sie die Antworten beim Vertrag fest.",
+    "An den Speicherort der Backups hatten wir bisher gar nicht gedacht."
+  ],
+  "web-agency/blog-7": [
+    "Hilft es, den Ortsnamen möglichst oft im Text zu wiederholen?",
+    "Nützlicher sind konkrete Angaben für Ihre Kundschaft: Einzugsgebiet, Leistungen und erreichbare Kontaktwege. Der Text sollte zuerst gut lesbar bleiben.",
+    "Wir haben die lange Ortsliste durch Lieferinformationen ersetzt. Seitdem gibt es weniger Rückfragen."
+  ],
+  "web-agency/blog-8": [
+    "Wie klein darf ein erstes Designsystem sein?",
+    "Beginnen Sie mit wiederkehrenden Dingen: Schrift, Abstände, Knöpfe und Formularfelder. Ein funktionierendes Beispiel ist mehr wert als viele ungenutzte Varianten.",
+    "Wir haben zuerst die Anfrageformulare vereinheitlicht. Das Ergebnis ist sofort im Alltag nützlich."
+  ],
+  "web-agency/news-1": [
+    "Finden Besucher die Abholzeiten auch ohne eine Bestellung zu beginnen?",
+    "Ja. Öffnungszeiten und Abholhinweise stehen vor dem Bestellschritt. So lässt sich zuerst prüfen, ob der Besuch in den Tagesablauf passt.",
+    "Auf dem Weg zur Arbeit ist das genau die Information, die ich zuerst suche."
+  ],
+  "web-agency/news-3": [
+    "Nutzen Sie die Terrasse auch für Projektgespräche?",
+    "Für einen kurzen Austausch gerne. Konzentrierte Prüfungen mit Bildschirm finden drinnen statt; draußen steht die gemeinsame Pause im Vordergrund.",
+    "Ein paar Minuten an der Luft klingen besser als der nächste Kaffee am Schreibtisch."
+  ],
+  "web-agency/news-5": [
+    "Wie bleiben die Architekturbilder scharf, ohne die Seite schwer zu machen?",
+    "Wir liefern zur verfügbaren Fläche passende Bildgrößen. Der Einstieg zeigt eine bewusste Auswahl; die ausführliche Bildfolge steht im jeweiligen Projekt.",
+    "Auch auf dem Telefon wirken die Gebäude großzügig. Das ist gut gelungen."
+  ],
+  "web-agency/news-6": [
+    "Müssen Kunden für die Hosting-Umstellung selbst etwas ändern?",
+    "Die Infrastrukturumstellung erfolgt beim Hosting. Falls für eine einzelne Installation Schritte nötig sind, werden diese vorher abgestimmt.",
+    "Gut, dass Energieversorgung, Standort und Ansprechpartner gemeinsam beschrieben werden."
+  ],
+  "web-agency/news-7": [
+    "Was war das kleinste brauchbare Ergebnis des Workshops?",
+    "Ein Team hat gemeinsame Felder und Knöpfe festgelegt und direkt in einem echten Formular eingesetzt. Ein genutztes Muster hilft mehr als ein unfertiger Katalog.",
+    "Bei unserer Buchungsmaske zeigte derselbe Versuch sofort den fehlenden Fehlerzustand."
+  ],
+  "web-agency/developer-1": [
+    "Muss das Frontend das Datenbankschema kennen?",
+    "Nein. Es arbeitet mit den zugesagten Antwortfeldern und deren Bedeutung. Die Speicherung bleibt hinter der Schnittstelle; gemeinsame Entity-Klassen sind dafür nicht nötig.",
+    "Mit dem typisierten Beispiel konnte ich diese Grenze einem neuen Kollegen gut erklären."
+  ],
+  "web-agency/developer-2": [
+    "Wie schreibt ein Dienst temporäre Dateien bei schreibgeschütztem Wurzelverzeichnis?",
+    "Geben Sie nur das benötigte temporäre Verzeichnis über einen beschreibbaren Mount frei. Die Ausnahme bleibt damit überprüfbar und eng begrenzt.",
+    "Die benannten Schreibpfade haben unsere Bereitstellungsprüfung deutlich konkreter gemacht."
+  ],
+  "web-agency/developer-3": [
+    "Ist eine erfolgreiche Antwort mit leerer Ergebnisliste ein Fehler?",
+    "Nein. Eine Sammlung darf leer sein. Werten Sie Status und Seitenangaben aus, bevor Sie zwischen Fehlermeldung und Leerzustand entscheiden.",
+    "Unser neuer Blog zeigt dadurch beim ersten Aufruf endlich einen passenden Hinweis."
+  ]
+}

@@ -1,0 +1,24 @@
+{%
+  set sentences = {
+      en: 'If the button does not work, copy this address into your browser:',
+      de: 'Falls die Schaltfläche nicht funktioniert, kopieren Sie diese Adresse in Ihren Browser:',
+      pl: 'Jeśli przycisk nie działa, skopiuj ten adres do przeglądarki:',
+      fr: 'Si le bouton ne fonctionne pas, copiez cette adresse dans votre navigateur :',
+      es: 'Si el botón no funciona, copie esta dirección en su navegador:',
+      nl: 'Als de knop niet werkt, kopieer dit adres dan naar uw browser:',
+      it: 'Se il pulsante non funziona, copia questo indirizzo nel browser:'
+  }
+%}
+<p
+  class="mail-note"
+  style="margin:0 0 24px;font-size:14px;line-height:22px;color:{{ mail.colors.on_surface_variant }}"
+>
+  {{- sentences[locale]|default(sentences.en) -}}
+  <br>
+  <a
+    href="{{ url }}"
+    style="color:{{ mail.colors.on_surface }};text-decoration:underline;word-break:break-all;overflow-wrap:anywhere"
+  >
+    {{- url -}}
+  </a></p
+>

@@ -1,0 +1,40 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  .sr-only {
+    @apply sr-only;
+  }
+
+  .error {
+    @apply mt-1 text-body-2 text-error;
+  }
+
+  .editor {
+    @apply flex min-h-10 items-center rounded-sm border border-outline bg-transparent text-on-surface;
+
+    &:focus-within {
+      @apply border-primary outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  mat-datepicker-toggle {
+    @apply size-10 min-h-admin-control-small min-w-admin-control-small shrink-0;
+
+    --mat-icon-button-state-layer-size: max(--spacing(10), var(--bx-layout-admin-control-small));
+    --mat-icon-button-touch-target-display: none;
+  }
+
+  .control {
+    @apply min-h-10 min-w-0 flex-1 bg-transparent px-3 text-body-1 text-on-surface outline-none;
+
+    &::placeholder {
+      @apply text-on-surface-variant;
+    }
+
+    &:disabled {
+      @apply cursor-not-allowed opacity-50;
+    }
+  }
+}

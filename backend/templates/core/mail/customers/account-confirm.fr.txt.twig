@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Confirmez votre adresse e-mail – {{ branding.siteName }}{% endblock %}
+{% block content %}Vous avez demandé un compte sur {{ branding.siteName }}. Confirmez votre adresse et choisissez votre mot de passe avec le lien ci-dessous ; il fonctionne une seule fois et expire le {{ fields.expiresAt }}.
+
+Confirmer et choisir le mot de passe: {{ fields.link }}
+
+Si vous n’avez pas fait cette demande, ignorez ce message ; aucun compte ne devient utilisable sans le lien.
+{% endblock %}

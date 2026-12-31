@@ -1,0 +1,71 @@
+# Development overlay for the node service: extras on top of docker-compose.node.yml.
+services:
+  node:
+    image: ${IMAGE_REPOSITORY:-basic}/node:${IMAGE_TAG:-dev}-dev
+    build:
+      context: .
+      dockerfile: docker/node/Dockerfile
+      target: dev
+    user: node
+    # Reap orphaned helpers when a dev watcher exits.
+    init: true
+    deploy:
+      resources:
+        limits:
+          # Both Angular watchers, their helper processes and rebuild headroom (#2259).
+          memory: 10g
+    working_dir: /app
+    command: ["start-dev"]
+    environment:
+      SSR_PORT: "4000"
+      DEV_PUBLIC_HEAP_MB: ${DEV_PUBLIC_HEAP_MB:-2560}
+      DEV_ADMIN_HEAP_MB: ${DEV_ADMIN_HEAP_MB:-2048}
+      # Angular CLI gives PORT precedence over --port, including a later admin server.
+      PORT: ""
+      NGINX_PUBLIC_MODE: ${NGINX_PUBLIC_MODE:-ssr}
+      PUBLIC_RENDER_MODE: ${PUBLIC_RENDER_MODE:-server}
+      SSR_API_BASE_URL: ${SSR_API_BASE_URL_DOCKER:-http://nginx:8081}
+      # authorized media only (docker/nginx/ssr-media.inc); the API listener above denies media
+      SSR_MEDIA_BASE_URL: ${SSR_MEDIA_BASE_URL_DOCKER:-http://nginx:8082}
+      NG_ALLOWED_HOSTS: ${NG_ALLOWED_HOSTS:-localhost,127.0.0.1,nginx,node}
+      CSP_FRAME_SRC: ${CSP_FRAME_SRC:-}
+      # the SSR port is published on the host: forwarded headers of a direct client are not trusted
+      NG_TRUST_PROXY_HEADERS: ""
+      ADMIN_API_PROXY_TARGET: http://nginx
+    volumes:
+      - type: bind
+        source: ./frontend
+        target: /app
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./docs/handbook
+        target: /docs/handbook
+        read_only: true
+        bind:
+          create_host_path: false
+      # The token pipeline reads ../design/tokens.json relative to the frontend root (/app).
+      - type: bind
+        source: ./design
+        target: /design
+        read_only: true
+        bind:
+          create_host_path: false
+      - node_modules:/app/node_modules
+      - yarn_cache:/var/cache/yarn
+    # Public SSR and watch share one Angular server; both host ports reach it.
+    ports:
+      - 127.0.0.1:${SSR_PORT:-10240}:4000
+      - 127.0.0.1:${PUBLIC_DEV_PORT:-10242}:4000
+      - 127.0.0.1:${ADMIN_DEV_PORT:-10243}:4201
+    networks:
+      - external
+    healthcheck:
+      # healthz of the public server plus a TCP connect to every other dev server (docker/node/healthcheck-dev.sh)
+      test: ["CMD", "healthcheck-dev"]
+      # The first start of a new stack compiles with an empty yarn cache and outlasts two minutes (#1030).
+      start_period: 300s
+
+volumes:
+  node_modules:
+  yarn_cache:

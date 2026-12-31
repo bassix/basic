@@ -1,0 +1,52 @@
+<section class="view" hidden="" id="view-machine">
+  <!-- Block: machine | owner: views/machine.js | live data (package 51); host resources are not measured -->
+  <article class="panel">
+    <div class="section-top">
+      <div>
+        <h2>Sources</h2>
+        <p>State, last success and data age per source. A failed fetch does not make the data any younger.</p>
+      </div>
+    </div>
+    <p class="table-note" id="machine-summary" role="status"></p>
+    <div class="diagnostic-grid" id="source-table" aria-label="Source state"></div>
+  </article>
+  <article class="panel">
+    <details id="usage-details">
+      <summary class="section-top"><strong>Usage per work package</strong><span id="usage-coverage-summary" class="muted"></span></summary>
+      <details class="diagnostic-note"><summary>Coverage and calculation</summary><p id="usage-history" class="table-note"></p><p id="usage-cache" class="table-note"></p><p>Uncached input + output + cache creation. Missing usage is not estimated; active time sums gaps under fifteen minutes.</p></details>
+      <div class="planning-list" id="machine-usage"></div>
+    </details>
+  </article>
+  <div class="machine-grid">
+    <article class="panel">
+      <div class="section-top">
+        <div>
+          <h2>Recent collector quality</h2>
+          <p id="machine-quality-summary"></p>
+          <p>Quality counters for the recent collector window (up to 5,000 files), not archive totals.</p>
+        </div>
+      </div>
+      <details class="diagnostic-note"><summary>All quality counters</summary><dl class="data-list" id="log-quality"></dl></details>
+    </article>
+    <article class="panel">
+      <div class="section-top">
+        <div>
+          <h2>Not measured</h2>
+          <p>Without a source, a value stays unknown.</p>
+        </div>
+      </div>
+      <details class="diagnostic-note"><summary>Unmeasured capabilities and causes</summary><dl class="data-list" id="unknown-metrics"></dl></details>
+    </article>
+  </div>
+  <article class="panel">
+    <details>
+      <summary class="section-top">
+        <span>
+          <strong>Statistics (cross-check)</strong>
+          <span class="muted"> · output of bin/ai-log-stats.sh --no-gitea, not authoritative; it still counts Codex input including its cache reads</span>
+        </span>
+      </summary>
+      <pre class="stats-output" id="stats-output">Loading data …</pre>
+    </details>
+  </article>
+</section>

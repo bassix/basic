@@ -1,0 +1,10 @@
+@reference "#basic.css";
+
+:host {
+  @apply relative block min-w-0;
+
+  // no room of its own: the rows below stay where they are
+  .sign {
+    @apply absolute inset-x-0 -top-1 h-0.5 rounded-full bg-primary;
+  }
+}

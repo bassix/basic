@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "sommerfest-3",
+  "prompt": "two German men of Central European appearance in their thirties and forties in clean plain summer shirts grilling vegetable skewers on a tidy barbecue on a rooftop terrace, smiling, light smoke, warm evening light, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 3825747842,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Gemüsespieße auf dem Grill",
+      "en": "Vegetable skewers on the grill",
+      "fr": "Brochettes de légumes sur le gril",
+      "es": "Brochetas de verduras a la parrilla",
+      "it": "Spiedini di verdure alla griglia",
+      "nl": "Groentespiesen op de barbecue",
+      "pl": "Warzywne szaszłyki na grillu"
+    },
+    "alt": {
+      "de": "Zwei Männer grillen Gemüsespieße auf einer Dachterrasse.",
+      "en": "Two men grill vegetable skewers on a rooftop terrace.",
+      "fr": "Deux hommes font griller des brochettes de légumes sur un toit-terrasse.",
+      "es": "Dos hombres asan brochetas de verduras en una azotea.",
+      "it": "Due uomini grigliano spiedini di verdure su una terrazza sul tetto.",
+      "nl": "Twee mannen grillen groentespiesen op een dakterras.",
+      "pl": "Dwaj mężczyźni grillują warzywne szaszłyki na tarasie na dachu."
+    },
+    "caption": {
+      "de": "Grillabend beim Sommerfest der fiktiven Agentur.",
+      "en": "A barbecue at the fictional agency's summer party.",
+      "fr": "Un barbecue lors de la fête d’été de l’agence fictive.",
+      "es": "Una barbacoa en la fiesta de verano de la agencia ficticia.",
+      "it": "Una grigliata alla festa estiva dell’agenzia immaginaria.",
+      "nl": "Een barbecue op het zomerfeest van het fictieve bureau.",
+      "pl": "Grill podczas letniej imprezy fikcyjnej agencji."
+    }
+  }
+}

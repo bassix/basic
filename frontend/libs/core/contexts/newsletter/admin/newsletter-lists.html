@@ -1,0 +1,246 @@
+<ng-template bxAdminPageActions>
+  @if (session.can('newsletter.subscribers.write')) {
+    <bx-button
+      class="new-entry"
+      [loading]="busy()"
+      (click)="section() === 'lists' ? newList() : newSegment()"
+      >{{ area() + 'new' | transloco }}</bx-button
+    >
+  }
+</ng-template>
+<bx-list-toolbar
+  [selected]="selection.selectedIds().length"
+  [actions]="bulkActions()"
+  [busy]="selection.busy()"
+  [status]="selectionStatus()"
+  [result]="bulkResult()"
+  changedLabel="deleted"
+  (acted)="prepareBulk()"
+  (cleared)="selection.clear()"
+>
+  <bx-action-bar layout="stacked">
+    <div bar-summary class="list-summary">
+      <p aria-live="polite">
+        @if (overview.hasValue()) {
+          {{ area() + 'count' | transloco: { count: count() } }}
+        }
+      </p>
+      <bx-admin-hint
+        compact
+        [hintId]="section() === 'lists' ? 'newsletter.lists' : 'newsletter.segments'"
+        [label]="area() + 'about' | transloco"
+        >{{ area() + 'help' | transloco }}</bx-admin-hint
+      >
+    </div>
+  </bx-action-bar>
+</bx-list-toolbar>
+<bx-list-rows [of]="overview">
+  @if (overview.error()) {
+    <bx-error-state [problem]="{ title: text('admin.lists.loadFailed') }" [level]="2">
+      <bx-button actions variant="secondary" (click)="overview.reload()">{{
+        'admin.newsletter.retry' | transloco
+      }}</bx-button>
+    </bx-error-state>
+  } @else if (overview.hasValue()) {
+    @if (!rows().length) {
+      <bx-empty-state [heading]="area() + 'empty' | transloco" [level]="2">{{
+        area() + 'emptyHelp' | transloco
+      }}</bx-empty-state>
+    } @else {
+      <ng-template #actions let-row
+        ><div class="actions">
+          <bx-icon-button
+            icon="edit_note"
+            [label]="area() + 'editLabel' | transloco: { name: row['name'] }"
+            (click)="edit(row['id'])"
+          />
+          <bx-icon-button
+            icon="delete"
+            [label]="area() + 'deleteLabel' | transloco: { name: row['name'] }"
+            (click)="ask(section() === 'lists' ? 'delete-list' : 'delete-segment', row['id'])"
+          /></div
+      ></ng-template>
+      <ng-template #nameCell let-row
+        ><span class="cell-copy">{{ row['name'] }}</span></ng-template
+      >
+      <ng-template #filterCell let-row
+        ><span class="cell-copy">{{ row['filter'] }}</span></ng-template
+      >
+      <bx-table
+        [selectable]="session.can('newsletter.subscribers.write')"
+        [selectionDisabled]="selection.busy()"
+        [selectedIds]="selection.selectedIds()"
+        (selectedIdsChange)="selectRows($event)"
+        [cards]="true"
+        [wrap]="true"
+        [caption]="area() + 'caption' | transloco"
+        [columns]="columns()"
+        [rows]="rows()"
+        [cellTemplates]="{ name: nameCell, filter: filterCell, actions: actions }"
+      />
+    }
+  }
+</bx-list-rows>
+@if (session.can('newsletter.subscribers.write')) {
+  <bx-dialog
+    [heading]="
+      area() + (deleting() ? 'deleteTitle' : editing()?.id ? 'edit' : 'new')
+        | transloco: { name: objectName() }
+    "
+    [open]="open()"
+    (openChange)="$event || close()"
+  >
+    <bx-admin-save-recovery [failure]="saveFailure" />
+
+    @if (editing(); as mode) {
+      @if (deleting()) {
+        <p>{{ area() + 'deleteText' | transloco }}</p>
+      } @else if (mode.kind === 'list') {
+        <form id="list-form" (submit)="$event.preventDefault(); saveList()">
+          <bx-form-field
+            [label]="'admin.lists.key' | transloco"
+            [hint]="'admin.lists.keyHelp' | transloco"
+            [error]="
+              field() === 'key' && problem() ? text('admin.lists.problem.' + problem()) : undefined
+            "
+          >
+            <bx-input
+              name="key"
+              [characterLimit]="40"
+              [required]="true"
+              [value]="draft().key"
+              (valueChange)="setKey($event)"
+            />
+          </bx-form-field>
+          <fieldset>
+            <legend>{{ 'admin.lists.names' | transloco }}</legend>
+            <p class="note">{{ 'admin.lists.namesHint' | transloco }}</p>
+            @for (locale of locales; track locale) {
+              <bx-form-field
+                [label]="names[locale]"
+                [error]="
+                  $first && field() === 'name' && problem()
+                    ? text('admin.lists.problem.' + problem())
+                    : undefined
+                "
+              >
+                <bx-input
+                  [name]="locale"
+                  [attr.lang]="locale"
+                  [characterLimit]="80"
+                  [value]="draft().names[locale] ?? ''"
+                  (valueChange)="setName(locale, $event)"
+                />
+              </bx-form-field>
+            }
+          </fieldset>
+          <bx-checkbox [checked]="draft().public" (checkedChange)="setPublic($event)">{{
+            'admin.lists.publicHelp' | transloco
+          }}</bx-checkbox>
+        </form>
+      } @else {
+        <form id="segment-form" (submit)="$event.preventDefault(); saveSegment()">
+          <bx-form-field
+            [label]="'admin.lists.name' | transloco"
+            [error]="
+              field() === 'name' && problem() ? text('admin.lists.problem.' + problem()) : undefined
+            "
+          >
+            <bx-input
+              name="name"
+              [characterLimit]="120"
+              [required]="true"
+              [value]="segment().name"
+              (valueChange)="setSegmentName($event)"
+            />
+          </bx-form-field>
+          <p class="note">{{ 'admin.segments.statusNote' | transloco }}</p>
+          <bx-form-field [label]="'admin.segments.list' | transloco"
+            ><bx-select
+              [value]="segment().criteria.list"
+              [options]="listOptions()"
+              (valueChange)="setCriterion('list', $event)"
+          /></bx-form-field>
+          <bx-form-field [label]="'admin.segments.locale' | transloco"
+            ><bx-select
+              [value]="segment().criteria.locale"
+              [options]="languageOptions()"
+              (valueChange)="setCriterion('locale', $event)"
+          /></bx-form-field>
+          <bx-form-field [label]="'admin.segments.source' | transloco"
+            ><bx-select
+              [value]="segment().criteria.source"
+              [options]="sourceOptions()"
+              (valueChange)="setCriterion('source', $event)"
+          /></bx-form-field>
+          @for (key of ['from', 'to']; track key) {
+            <bx-form-field
+              [label]="'admin.segments.' + key | transloco"
+              [error]="
+                field() === key && problem() ? text('admin.lists.problem.' + problem()) : undefined
+              "
+            >
+              @if (key === 'from') {
+                <bx-date-field
+                  #fromDate
+                  [max]="segment().criteria.to"
+                  [value]="segment().criteria.from"
+                  (valueChange)="setCriterion('from', $event)"
+                />
+              } @else {
+                <bx-date-field
+                  #toDate
+                  [min]="segment().criteria.from"
+                  [value]="segment().criteria.to"
+                  (valueChange)="setCriterion('to', $event)"
+                />
+              }
+            </bx-form-field>
+          }
+        </form>
+      }
+      @if (problem() && !field()) {
+        <bx-alert tone="error">{{ 'admin.lists.problem.' + problem() | transloco }}</bx-alert>
+      }
+    }
+    <bx-button dialog-actions variant="secondary" [disabled]="busy()" (click)="close()">{{
+      'admin.newsletter.cancel' | transloco
+    }}</bx-button>
+    <bx-button
+      dialog-actions
+      [variant]="deleting() ? 'danger' : 'primary'"
+      [loading]="busy()"
+      [disabled]="editing()?.kind === 'segment' && !datesValid()"
+      (click)="deleting() ? remove() : section() === 'lists' ? saveList() : saveSegment()"
+      >{{ area() + (deleting() ? 'deleteConfirm' : 'save') | transloco }}</bx-button
+    >
+  </bx-dialog>
+}
+
+@if (session.can('newsletter.subscribers.write')) {
+  <bx-dialog
+    [open]="selection.pending() !== null"
+    [heading]="
+      countKey((selection.pending()?.rows.length ?? 0) + (selection.pending()?.skipped ?? 0))
+        | transloco
+          : {
+              count: (selection.pending()?.rows.length ?? 0) + (selection.pending()?.skipped ?? 0),
+              action: (area() + 'deleteConfirm' | transloco),
+            }
+    "
+    (openChange)="$event || selection.cancel()"
+    (closed)="selection.selectedIds().length === 0 && focusSelection()"
+  >
+    <p>{{ area() + 'bulkDeleteText' | transloco }}</p>
+    <bx-button dialog-actions variant="secondary" (click)="selection.cancel()">{{
+      'admin.newsletter.cancel' | transloco
+    }}</bx-button>
+    <bx-button
+      dialog-actions
+      variant="danger"
+      [disabled]="selection.busy()"
+      (click)="deleteSelected()"
+      >{{ area() + 'deleteConfirm' | transloco }}</bx-button
+    >
+  </bx-dialog>
+}

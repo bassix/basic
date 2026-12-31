@@ -1,0 +1,6 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Poprosili Państwo o utworzenie konta w ' ~ branding.siteName ~ '. Proszę potwierdzić adres i wybrać hasło za pomocą poniższego linku; działa on jeden raz i wygasa ' ~ fields.expiresAt ~ '.'} %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Potwierdź i wybierz hasło'} %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Jeśli nie prosili Państwo o to, proszę zignorować tę wiadomość; bez linku żadne konto nie zostanie aktywowane.'} %}
+{% endblock %}

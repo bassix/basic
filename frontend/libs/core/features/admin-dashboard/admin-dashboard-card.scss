@@ -1,0 +1,67 @@
+@reference "#basic.css";
+
+:host {
+  @apply col-span-full grid min-w-0;
+
+  .placeholder {
+    @apply relative;
+
+    bx-skeleton {
+      @apply absolute inset-0 overflow-hidden;
+    }
+  }
+
+  .measure {
+    @apply invisible;
+  }
+
+  .status,
+  .facts {
+    @apply flex flex-wrap items-center gap-x-8 gap-y-2 text-body-2;
+  }
+
+  .fact {
+    @apply flex flex-wrap gap-2;
+
+    dt {
+      @apply text-on-surface-variant;
+    }
+
+    dd {
+      @apply text-on-surface;
+    }
+  }
+
+  // The length of the version is unknown while the card loads: on a line of its own it cannot change the height.
+  .fact:last-child {
+    @apply max-md:basis-full;
+  }
+
+  .refresh {
+    @apply ml-auto;
+  }
+
+  bx-accordion-item {
+    @apply mt-4;
+  }
+
+  .jobs {
+    @apply grid list-none gap-3 p-0 text-body-2;
+
+    li {
+      @apply flex flex-col items-start gap-x-4 gap-y-1 border-t border-outline-variant pt-3 md:flex-row md:flex-wrap md:items-center;
+    }
+
+    .name {
+      @apply min-w-0 wrap-anywhere md:flex-1;
+    }
+
+    .when {
+      @apply flex flex-wrap gap-x-4 gap-y-1 text-on-surface-variant md:w-full;
+    }
+
+    code {
+      @apply wrap-anywhere;
+    }
+  }
+}

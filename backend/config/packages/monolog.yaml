@@ -1,0 +1,72 @@
+monolog:
+    channels: # To see all channels, run bin/console debug:autowiring logger
+        - deprecation # Deprecations are logged in the dedicated "deprecation" channel when it exists
+        - abuse # Counter records of guarded public endpoints; never values, tokens or addresses
+        - security # Sign-in, logout and session ends with the user id or `unknown`; never passwords, tokens, session ids (R-32-36)
+
+when@dev:
+    monolog:
+        handlers:
+            main:
+                type: stream
+                path: "%kernel.logs_dir%/%kernel.environment%.log"
+                level: debug
+                # DBAL statements are logged with their parameters in debug mode: operator contacts and routing
+                # addresses must not reach a log file (R-95-07). The profiler still shows queries.
+                channels: ["!event", "!doctrine"]
+            console:
+                type: console
+                process_psr_3_messages: false
+                channels: ["!event", "!doctrine", "!console"]
+
+when@test:
+    monolog:
+        handlers:
+            # Monolog\Handler\TestHandler keeps the processed records in memory; tests read them from monolog.handler.main
+            # (log canary test, R-95-70) and no log file is written. Like in dev, DBAL statements (with their
+            # parameters, e.g. operator contacts) are not recorded: the seed log regression relies on it.
+            main:
+                type: test
+                level: debug
+                channels: ["!event", "!doctrine"]
+
+when@prod:
+    monolog:
+        handlers:
+            main:
+                type: fingers_crossed
+                action_level: error
+                handler: nested
+                excluded_http_codes: [404, 405]
+                channels: ["!deprecation", "!abuse", "!security"]
+                buffer_size: 50 # How many messages should be saved? Prevent memory leaks
+            nested:
+                type: stream
+                path: php://stderr
+                level: debug
+                formatter: monolog.formatter.json
+            console:
+                type: console
+                process_psr_3_messages: false
+                channels: ["!event", "!doctrine", "!deprecation"]
+            # The counters are the audit trail of guarded endpoints: written at info level, not only after an error.
+            abuse:
+                type: stream
+                channels: [abuse]
+                path: php://stderr
+                level: info
+                formatter: monolog.formatter.json
+            # Security events (R-32-36) at info level as well; Symfony's own debug records of the channel stay out.
+            security:
+                type: stream
+                channels: [security]
+                path: php://stderr
+                level: info
+                formatter: monolog.formatter.json
+            deprecation:
+                type: rotating_file
+                channels: [deprecation]
+                # Only deprecations rotate here. Container retention by age is external (R-94-01).
+                path: "%kernel.logs_dir%/%kernel.environment%.deprecations.log"
+                max_files: 30
+                formatter: monolog.formatter.json

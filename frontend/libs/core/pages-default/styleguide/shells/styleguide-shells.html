@@ -1,0 +1,73 @@
+<bx-styleguide-section
+  anchor="shells-auth"
+  titleKey="styleguide.shells.auth.title"
+  whenKey="styleguide.shells.auth.when"
+  [code]="authCode"
+>
+  <div class="part">
+    <h3>{{ 'styleguide.shells.example' | transloco }}</h3>
+    <bx-auth-shell data-testid="auth-shell">
+      <bx-link brand [href]="anchors.href('shells-auth')">{{
+        'styleguide.shells.auth.brand' | transloco
+      }}</bx-link>
+      <h4 heading>{{ 'styleguide.shells.auth.heading' | transloco }}</h4>
+      <bx-form-field [label]="'styleguide.shells.auth.email' | transloco" [required]="true">
+        <bx-input type="email" autocomplete="username" />
+      </bx-form-field>
+      <bx-form-field [label]="'styleguide.shells.auth.password' | transloco" [required]="true">
+        <bx-input type="password" autocomplete="current-password" />
+      </bx-form-field>
+      <bx-button>{{ 'styleguide.shells.auth.submit' | transloco }}</bx-button>
+      <bx-link links [href]="anchors.href('shells-auth')">{{
+        'styleguide.shells.auth.help' | transloco
+      }}</bx-link>
+      <bx-link links [href]="anchors.href('shells-auth')">{{
+        'styleguide.shells.auth.privacy' | transloco
+      }}</bx-link>
+    </bx-auth-shell>
+    <p class="theme">{{ 'styleguide.shells.themes' | transloco }}</p>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.shells.slots.title' | transloco }}</h3>
+    <div
+      class="scroll"
+      role="region"
+      tabindex="0"
+      [attr.aria-label]="'styleguide.shells.slots.auth' | transloco"
+    >
+      <table data-testid="auth-slots">
+        <caption>
+          {{
+            'styleguide.shells.slots.auth' | transloco
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'styleguide.shells.slots.slot' | transloco }}</th>
+            <th scope="col">{{ 'styleguide.shells.slots.selector' | transloco }}</th>
+            <th scope="col">{{ 'styleguide.shells.slots.content' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (slot of authSlots; track slot.id) {
+            <tr>
+              <th scope="row">
+                {{ 'styleguide.shells.auth.slots.' + slot.id + '.name' | transloco }}
+              </th>
+              <td>
+                @if (slot.selector; as selector) {
+                  <code>{{ selector }}</code>
+                } @else {
+                  {{ 'styleguide.shells.slots.default' | transloco }}
+                }
+              </td>
+              <td>{{ 'styleguide.shells.auth.slots.' + slot.id + '.text' | transloco }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <bx-styleguide-notes [keys]="authNotes" />
+</bx-styleguide-section>

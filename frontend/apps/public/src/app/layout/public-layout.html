@@ -1,0 +1,15 @@
+<bx-skip-link />
+
+<bx-public-shell
+  [siteName]="siteName"
+  [locale]="active()"
+  [navItems]="navItems"
+  [navigationItems]="navigationItems()"
+  [footerItems]="footerItems()"
+  [legalLinks]="legalLinks()"
+  [focused]="focused()"
+>
+  <router-outlet />
+</bx-public-shell>
+
+<bx-toast-region />

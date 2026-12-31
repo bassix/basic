@@ -1,0 +1,51 @@
+title: Fabryka oprogramowania z AI
+description: 'Tak Państwa życzenie trafia do witryny, sprawdzone krok po kroku.'
+sections:
+  - heading: Od pomysłu do nowej wersji
+    paragraphs:
+      - 'Weźmy przykład. Osoby odwiedzające witrynę dzwonią i pytają, czy dotarła wiadomość wysłana przez formularz kontaktowy. Chcą Państwo, aby zaraz po wysłaniu pojawiała się na stronie jasna odpowiedź. To jedno zdanie wystarczy, żeby fabryka zaczęła pracę.'
+      - 'Powstaje z niego zadanie z dwoma przypadkami. W pierwszym wiadomość dociera, w drugim wysyłka się nie udaje. Projekt pokazuje obie odpowiedzi, także na małym ekranie telefonu. Potem zmianę się buduje, sprawdza i publikuje.'
+    picture:
+      alt: 'Po lewej stronie jest formularz kontaktowy przed zmianą, bez odpowiedzi po wysłaniu. Pięć kroków prowadzi w dół od zadania przez projekt, budowę i kontrolę do nowej wersji. Jeśli kontrola coś znajdzie, praca wraca do budowy. Po prawej stronie jest formularz po zmianie. Informuje, czy wiadomość dotarła, czy nie została wysłana.'
+      caption: 'Przykład z tekstu. Po wysłaniu formularz informuje, czy wiadomość dotarła.'
+      labels:
+        before: Przed
+        nothing: brak odpowiedzi
+        after: Po
+        sent: Dotarła
+        failed: Nie wysłano
+        task: [Zadanie, 'widać, czy wiadomość dotarła']
+        draft: [Projekt, 'pokazuje odpowiedź, także w telefonie']
+        build: [Budowa, kod i testy dla obu przypadków]
+        check: [Kontrola, 'przegląd, testy, próba w przeglądarce']
+        publish: [Nowa wersja, zawiera już tę odpowiedź]
+        fix: poprawić
+  - heading: Kto za co odpowiada
+    paragraphs:
+      - 'Zleceniodawcą są Państwo. To Państwo decydują, co powstanie, i oglądają wynik. Product owner planuje pracę, rozdziela ją i odbiera. Tę rolę i programowanie przejmują agenci AI. Każdy agent dostaje jedno zadanie z wyraźnymi granicami.'
+      - 'Nikt nie ocenia własnej pracy. Przegląd wykonuje inny agent, zwykle z modelem AI innego producenta. Jeszcze inny przechodzi w przeglądarce drogę odwiedzającego. Po błędzie wysyła na przykład drugą wiadomość i patrzy, która z nich dotarła.'
+      - 'Gotowy wynik wypróbowują Państwo sami w przeglądarce. Nie trzeba przy tym czytać kodu. Jeśli coś się Państwu nie podoba, wystarczy powiedzieć to własnymi słowami, a fabryka to poprawi.'
+  - heading: Zasady, narzędzia i kontrole
+    paragraphs:
+      - 'Wszystkie zasady są zapisane w projekcie. Ludzie i AI czytają te same strony. Dowiadują się z nich, jakie elementy już istnieją i co formularz robi z wpisanymi danymi. Zasady mówią też, kiedy zadanie jest skończone.'
+      - 'Przy każdej zmianie testy uruchamiają się same. Badają kod i szukają haseł zapisanych przez pomyłkę. Przed każdą nową wersją przechodzą też przez najważniejsze strony. Zmiana wchodzi do projektu dopiero wtedy, gdy przegląd ją zaakceptuje, a wszystkie testy się powiodą.'
+  - heading: 'Osiem wzorców, każdy z zabezpieczeniem'
+    paragraphs:
+      - 'Do pracy z agentami AI istnieją znane wzorce. Fabryka stosuje osiem i nie polega na żadnym z osobna. Każdy ma zabezpieczenie, czyli granicę, warunek przerwania albo niezależnego sędziego.'
+    items:
+      - 'Krok po kroku. Zadanie przechodzi przez stałe etapy, a każdy kończy się mierzalnym sprawdzeniem.'
+      - 'Właściwe miejsce. Reguły określają, który model buduje, a który sprawdza. Nieudanej próby nie powtarza się bez zmian.'
+      - 'Obok siebie. Kilku agentów buduje jednocześnie, w miarę możliwości w różnych obszarach. Każdy ma własną kopię roboczą.'
+      - 'Myśleć, działać, sprawdzić. Agent mierzy postępy testami. Limit czasu kończy pracę, która kręci się w kółko.'
+      - 'Najpierw plan, potem budowa. Po każdej części pada pytanie, czy reszta planu nadal się zgadza.'
+      - 'Uczyć się z krytyki. Ocena zawsze przychodzi z zewnątrz, bo model słabo widzi własne błędy.'
+      - 'Jeden prowadzi. Product owner planuje i odbiera wyniki. Wykonanie należy do agentów z ograniczonym zleceniem.'
+      - 'Człowiek decyduje. Krótka lista wymienia, co czeka na jego decyzję. Nic innego nie wstrzymuje pracy.'
+  - heading: Po publikacji
+    paragraphs:
+      - 'Co tydzień ukazuje się nowa wersja. Zawiera to, co jest do tego czasu gotowe i sprawdzone. Do każdej wersji jest lista. Opisuje słowami, co się zmieniło i na co uważać przy aktualizacji. Można do niej zajrzeć w każdej chwili.'
+      - 'Jeśli później wyjdzie na jaw błąd, staje się on następnym zadaniem i idzie tą samą drogą co inne. Także za rok będzie w nim można przeczytać, co wtedy postanowiono i dlaczego.'
+  - heading: Fabryka w Państwa projekcie
+    paragraphs:
+      - 'Państwa projekt otrzymuje zasady i kontrole już przy utworzeniu. Zespół może z nich korzystać albo programować tak, jak jest przyzwyczajony. Przewodnik prowadzi przez jeden przykład od początku do końca i pokazuje, jak fabryka dostarcza pierwszą zmianę.'
+      - 'Sama witryna działa bez AI. Fabryka jest potrzebna wtedy, gdy chcą Państwo coś zmienić lub dodać. Nie działa na serwerze Państwa witryny.'

@@ -1,0 +1,9 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  p {
+    @apply mb-4 text-body-2;
+  }
+}

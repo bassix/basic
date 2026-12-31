@@ -1,0 +1,104 @@
+@if (compact()) {
+  <span class="desktop">
+    <bx-menu-button
+      icon="account_circle"
+      align="end"
+      touch
+      square
+      [label]="
+        account.name()
+          ? ('shell.account.menuNamed' | transloco: { name: account.name() })
+          : ('shell.account.menu' | transloco)
+      "
+    >
+      <span
+        menu-trigger
+        aria-hidden="true"
+        class="identity"
+        [class.unnamed]="account.name() === null"
+      >
+        @if (account.name(); as name) {
+          <bx-avatar size="sm" [name]="name" />
+        } @else {
+          <bx-icon name="account_circle_filled" />
+        }
+      </span>
+      <ng-container [ngTemplateOutlet]="entryList" />
+    </bx-menu-button>
+  </span>
+  <button
+    class="mobile trigger"
+    type="button"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="drawerOpen()"
+    [attr.aria-label]="
+      account.name()
+        ? ('shell.account.menuNamed' | transloco: { name: account.name() })
+        : ('shell.account.menu' | transloco)
+    "
+    (click)="drawerOpen.set(true)"
+  >
+    <span class="identity" aria-hidden="true" [class.unnamed]="account.name() === null">
+      @if (account.name(); as name) {
+        <bx-avatar size="sm" [name]="name" />
+      } @else {
+        <bx-icon name="account_circle_filled" />
+      }
+    </span>
+  </button>
+  @defer (when drawerOpen()) {
+    <bx-drawer
+      [heading]="account.name() ?? ('shell.account.sheet' | transloco)"
+      [(open)]="drawerOpen"
+      (closed)="drawerClosed()"
+    >
+      <bx-navigation
+        orientation="side"
+        [label]="'account.area.navigation' | transloco"
+        [items]="entries()"
+      />
+      <bx-button variant="secondary" (click)="signOutRequested.emit()">{{
+        'shell.account.signOut' | transloco
+      }}</bx-button>
+    </bx-drawer>
+  }
+} @else {
+  <ng-container [ngTemplateOutlet]="entryList" />
+}
+
+<ng-template #entryList>
+  <div role="group" class="group" [attr.aria-labelledby]="uid">
+    <span class="name" [id]="uid">{{
+      account.name() ?? ('shell.account.signedIn' | transloco)
+    }}</span>
+    @if (editHref(); as href) {
+      <a class="item" role="menuitem" tabindex="-1" [href]="href"
+        ><bx-icon name="edit_note" />{{ 'shell.editPage' | transloco }}</a
+      >
+    }
+    @for (entry of entries(); track entry.href) {
+      <a
+        class="item"
+        [attr.role]="compact() ? 'menuitem' : null"
+        [attr.tabindex]="compact() ? -1 : null"
+        [class.styleguide]="entry.href.endsWith('/styleguide')"
+        [href]="entry.href"
+        [attr.target]="entry.newTab ? '_blank' : null"
+        [attr.rel]="entry.newTab ? 'noopener' : null"
+        >{{ entry.label }}
+        @if (entry.newTab) {
+          <span class="visually-hidden">{{ 'link.external' | transloco }}</span>
+        }
+      </a>
+    }
+    <button
+      type="button"
+      class="item sign-out"
+      [attr.role]="compact() ? 'menuitem' : null"
+      [attr.tabindex]="compact() ? -1 : null"
+      (click)="signOutRequested.emit()"
+    >
+      {{ 'shell.account.signOut' | transloco }}
+    </button>
+  </div>
+</ng-template>

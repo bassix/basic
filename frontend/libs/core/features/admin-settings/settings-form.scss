@@ -1,0 +1,162 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .settings-body {
+    @apply flex min-w-0 flex-col gap-4 lg:flex-row;
+  }
+
+  .cards {
+    @apply min-w-0 flex-1;
+  }
+
+  .heading,
+  .section {
+    @apply scroll-mt-20;
+  }
+
+  .cards,
+  .form {
+    @apply flex flex-col gap-4;
+  }
+
+  .section {
+    @apply flex flex-col gap-4 rounded-md border border-outline-variant bg-surface p-4 md:p-6;
+  }
+
+  .heading {
+    @apply text-title text-heading;
+  }
+
+  h2 + .note,
+  h3 + .note,
+  .heading + .note {
+    @apply -mt-2;
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  // the active logo next to the hint how to replace it
+  .logo {
+    @apply flex flex-wrap items-center gap-4;
+
+    bx-logo {
+      @apply w-40 shrink-0;
+    }
+  }
+
+  .share-key {
+    @apply min-w-0 break-all text-body-2;
+  }
+
+  .fields {
+    @apply grid gap-4 md:grid-cols-2;
+  }
+
+  .native-field {
+    @apply flex min-w-0 flex-col gap-1 text-label text-on-surface-variant;
+  }
+
+  .native-field select {
+    @apply min-h-10 w-full min-w-0 rounded-md border border-outline bg-surface px-3 py-2 text-body-2 text-on-surface;
+  }
+
+  .native-field select:focus-visible,
+  .link:focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
+
+  .link {
+    @apply text-primary underline;
+  }
+
+  // the name of a page ("E-mail › Settings") does not break at its hyphen
+  .place {
+    @apply whitespace-nowrap;
+  }
+
+  .group {
+    @apply flex flex-col gap-2;
+  }
+
+  .legend {
+    @apply text-label;
+  }
+
+  .options,
+  .words {
+    @apply flex flex-wrap gap-4;
+  }
+
+  .word {
+    @apply flex items-end gap-2;
+  }
+
+  .seed {
+    @apply flex items-start gap-2;
+
+    bx-form-field {
+      @apply flex-1;
+    }
+  }
+
+  .picker {
+    @apply mt-6 h-10 w-10 cursor-pointer rounded-sm border border-outline bg-surface;
+  }
+
+  .previews {
+    @apply grid gap-4 md:grid-cols-2;
+  }
+
+  .preview {
+    @apply flex flex-col gap-3 rounded-md border border-outline-variant bg-surface p-4 text-on-surface;
+  }
+
+  .caption {
+    @apply text-label text-on-surface-variant;
+  }
+
+  .sample-heading {
+    @apply font-heading text-headline-6 text-heading;
+  }
+
+  .sample-text {
+    @apply font-body text-body-1;
+  }
+
+  .swatches {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .swatch {
+    @apply rounded-sm px-3 py-2 text-label;
+  }
+
+  .swatch-primary {
+    @apply bg-primary text-on-primary;
+  }
+
+  .swatch-secondary {
+    @apply bg-secondary text-on-secondary;
+  }
+
+  .swatch-tertiary {
+    @apply bg-tertiary text-on-tertiary;
+  }
+
+  .contrasts,
+  .corrections {
+    @apply flex flex-col gap-1 text-body-2;
+  }
+
+  .fail {
+    @apply text-error;
+  }
+
+  .usage-copy {
+    @apply my-4 max-h-80 overflow-y-auto whitespace-pre-wrap break-words rounded-sm border border-outline-variant p-4 text-body-2;
+  }
+}

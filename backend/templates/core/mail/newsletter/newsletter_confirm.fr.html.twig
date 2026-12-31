@@ -1,0 +1,20 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Quelqu'un, probablement vous, a demandé la newsletter de {{ branding.siteName }} pour cette
+    adresse. Confirmez avec le bouton ci-dessous dans les 7 jours ; la newsletter ne commence
+    qu'ensuite, et le lien ne fonctionne qu'une fois.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: "Confirmer l'inscription"} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Si vous ne vous êtes pas inscrit, ignorez ce message : il ne se passe rien et cette adresse
+    n'est pas inscrite.
+  {%- endblock -%}
+  {%- endembed %}
+  {% embed 'mail/_partials/note.html.twig' -%}
+  {%- block text %}Ce message a été envoyé automatiquement.{% endblock -%}
+  {%- endembed %}
+{% endblock %}

@@ -1,0 +1,50 @@
+@reference "#basic.css";
+
+:host {
+  // a parent is one pill around the link and its chevron: they share the hover and the active background, only the
+  // outer corners are rounded, and each part keeps its own focus ring
+  .parent {
+    @apply flex min-w-0 items-center rounded-md;
+  }
+
+  .linked {
+    &:hover {
+      @apply bg-surface-variant;
+    }
+
+    &:has(> a[aria-current='page']) {
+      @apply bg-primary-container;
+
+      > a,
+      > .toggle {
+        @apply text-on-primary-container;
+      }
+    }
+
+    > a,
+    > .toggle {
+      @apply rounded-none bg-transparent;
+    }
+
+    > a {
+      @apply min-w-0 flex-1 rounded-s-md pe-1;
+    }
+
+    > .toggle {
+      @apply w-auto shrink-0 justify-center rounded-e-md ps-1 pe-2;
+    }
+  }
+
+  .submenu.nested {
+    @apply static mt-0 min-w-0 rounded-none border-0 bg-transparent ps-4 shadow-none;
+  }
+
+  .submenu a {
+    @apply break-words;
+  }
+}
+
+// the header centres its navigation in the middle column
+:host-context([data-nav='center']) .items {
+  @apply justify-center-safe;
+}

@@ -1,0 +1,19 @@
+// A short list of links, one per line, each a touch target over its whole width (dashboard, the page of a customer).
+@mixin entry-links {
+  .entries {
+    @apply flex flex-col gap-1;
+  }
+
+  .entry {
+    // Stretch each line across the touch link so long names and topics have a width to truncate to.
+    @apply flex min-h-11 min-w-0 flex-col items-stretch justify-center rounded-sm -mx-2 px-2 py-1 text-on-surface no-underline;
+
+    &:hover {
+      @apply bg-surface-container-high;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+}

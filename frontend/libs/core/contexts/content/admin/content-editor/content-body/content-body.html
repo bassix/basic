@@ -1,0 +1,27 @@
+<bx-form-field
+  [label]="'admin.content.section.name' | transloco"
+  [hint]="'admin.content.section.nameHint' | transloco"
+  [error]="error() || undefined"
+  [required]="true"
+>
+  <bx-input
+    [value]="name()"
+    (valueChange)="disabled() || nameChange.emit($event)"
+    [disabled]="disabled()"
+  />
+</bx-form-field>
+<bx-block-editor
+  [blocks]="blocks()"
+  (blocksChange)="disabled() || blocksChange.emit($event)"
+  [types]="types()"
+  [locale]="locale()"
+  [disabled]="disabled()"
+  [pages]="pages()"
+  [permissions]="permissions()"
+  [userId]="userId()"
+  [errors]="blockErrors()"
+  [showHint]="false"
+  [showPreview]="false"
+  [headingLevel]="headingLevel()"
+  [contentMode]="true"
+/>

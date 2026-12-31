@@ -1,0 +1,16 @@
+@if (session.me(); as me) {
+  <header class="identity">
+    <bx-avatar size="lg" [name]="me.displayName" />
+    <div class="who">
+      <p class="name">{{ me.displayName || ('account.area.unnamed' | transloco) }}</p>
+      <ul class="roles" [attr.aria-label]="'admin.users.profiles' | transloco">
+        @for (role of me.profiles; track role) {
+          <li>
+            <bx-badge wrap>{{ 'admin.users.profile.' + role | transloco }}</bx-badge>
+          </li>
+        }
+      </ul>
+    </div>
+  </header>
+  <bx-account-details><bx-admin-save-recovery [failure]="recovery" /></bx-account-details>
+}

@@ -1,0 +1,15 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  // the artwork keeps its 3:1 ratio at every width and is never cropped, so the logo stays whole
+  img {
+    @apply block h-auto w-full max-w-full rounded-lg;
+  }
+}
+
+// the band spans the full column: its edges are the edges of the viewport
+:host(.bleed) img {
+  @apply rounded-none;
+}

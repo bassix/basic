@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "geschichte",
+  "prompt": "a small backyard office in an old brick courtyard building at golden hour, brick wall, two desks visible through a large window, bicycles leaning outside, nostalgic warm tone, no people, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 4115758555,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Das erste Büro",
+      "en": "The first office",
+      "fr": "Le premier bureau",
+      "es": "La primera oficina",
+      "it": "Il primo ufficio",
+      "nl": "Het eerste kantoor",
+      "pl": "Pierwsze biuro"
+    },
+    "alt": {
+      "de": "Ein kleines Büro mit zwei Schreibtischen liegt in einem Backsteinhof.",
+      "en": "A small office with two desks opens onto a brick courtyard.",
+      "fr": "Un petit bureau avec deux postes de travail donne sur une cour en briques.",
+      "es": "Una pequeña oficina con dos escritorios da a un patio de ladrillo.",
+      "it": "Un piccolo ufficio con due scrivanie si affaccia su un cortile in mattoni.",
+      "nl": "Een klein kantoor met twee bureaus komt uit op een bakstenen binnenplaats.",
+      "pl": "Niewielkie biuro z dwoma biurkami wychodzi na ceglany dziedziniec."
+    },
+    "caption": {
+      "de": "Illustration der Anfänge des fiktiven Studios.",
+      "en": "Illustration of the fictional studio's early days.",
+      "fr": "Illustration des débuts du studio fictif.",
+      "es": "Ilustración de los primeros días del estudio ficticio.",
+      "it": "Immagine degli inizi dello studio immaginario.",
+      "nl": "Illustratie van de begindagen van de fictieve studio.",
+      "pl": "Ilustracja początków fikcyjnego studia."
+    }
+  }
+}

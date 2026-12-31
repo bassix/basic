@@ -1,0 +1,19 @@
+<div>
+  @if (always()) {
+    <bx-badge tone="neutral">{{ 'admin.settings.always' | transloco }}</bx-badge>
+  } @else {
+    <bx-badge tone="success">{{ 'admin.moduleSettings.on' | transloco }}</bx-badge>
+  }
+  @for (id of dependencies(); track id) {
+    <span>{{ 'admin.moduleSettings.requires' | transloco: { name: name(id) | transloco } }}</span>
+  }
+</div>
+@if (manage) {
+  <bx-button
+    routerLink="/modules"
+    [fragment]="'m-' + module()"
+    variant="secondary"
+    icon="grid_view"
+    >{{ 'admin.moduleSettings.manage' | transloco }}</bx-button
+  >
+}

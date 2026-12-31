@@ -1,0 +1,289 @@
+@let state = view(); @let frame = frameOptions; @let head = frame.head ?? {};
+@if (state.status === 404 || state.status === 410) {
+  <bx-not-found-page />
+} @else if (state.status !== 200) {
+  <bx-error-state [problem]="{ title: ('blog.error' | transloco) }" [level]="2" />
+} @else if (state.data; as page) {
+  @if (page.content; as post) {
+    @let heads = headBlocks(post.blocks ?? []);
+    <article class="article" [attr.data-article-measure]="post.kind === 'post' ? '' : null">
+      <!-- the reading measure of the lead belongs to posts only (text-measure rule of issue 1355), read from the public kind -->
+      <bx-page-head
+        [heading]="post.title"
+        [lead]="post.excerpt"
+        [articleMeasure]="post.kind === 'post'"
+        [breadcrumbs]="crumbs()"
+        [breadcrumbDensity]="head.breadcrumbDensity ?? 'default'"
+        [breadcrumbTone]="head.breadcrumbTone ?? 'default'"
+        [breadcrumbLabel]="'blog.breadcrumb' | transloco"
+        [tone]="head.tone ?? 'default'"
+        [align]="head.align ?? 'column'"
+        [media]="head.media === 'beside' ? 'beside' : 'below'"
+        [leadStyle]="head.lead ?? 'default'"
+        [dateStyle]="head.dateStyle ?? 'default'"
+        [eyebrowTone]="head.eyebrowTone ?? 'default'"
+        [mediaSpan]="head.mediaSpan ?? 6"
+        [mediaBreakpoint]="head.mediaBreakpoint ?? 'md'"
+        [mediaStackedHeight]="head.mediaStackedHeight ?? 'default'"
+        mediaFrame="rounded"
+        [actions]="heads.length > 0"
+      >
+        @if (eyebrow(); as line) {
+          <span eyebrow>{{ line }}</span>
+        }
+        @if (heads.length > 0) {
+          <bx-blocks actions [blocks]="heads" />
+        }
+        @if (post.publishedAt) {
+          <time [attr.datetime]="post.publishedAt">{{ date(post.publishedAt) }}</time>
+        }
+        @if (post.teaserMedia && head.media !== 'none') {
+          <figure hero>
+            <bx-blog-teaser
+              hero
+              [media]="post.teaserMedia"
+              [eager]="true"
+              [ratio]="head.mediaRatio ?? '16/9'"
+              [sizes]="headSizes()"
+            />
+            @if (
+              post.kind === 'post' &&
+                post.teaserMedia.variants.length &&
+                post.teaserCaption?.trim();
+              as caption
+            ) {
+              <figcaption>{{ caption }}</figcaption>
+            }
+          </figure>
+        }
+      </bx-page-head>
+      @if (frame.childTiles === 'under-head') {
+        <ng-container [ngTemplateOutlet]="children" />
+      }
+      @let body = bodyBlocks(post.blocks ?? []);
+      @if (body.length > 0) {
+        @if (spans(body) || frame.bodyAlign === 'content') {
+          <bx-blocks
+            class="body"
+            [blocks]="body"
+            [framed]="true"
+            [edge]="frame.bodyAlign ?? 'column'"
+            [spacing]="frame.bandSpacing ?? 'default'"
+          />
+        } @else {
+          <bx-blocks class="column body" [blocks]="body" />
+        }
+      } @else {
+        <div class="column body" [class.edge]="frame.bodyAlign === 'content'">
+          <bx-rich-text [html]="post.bodyHtml" [responsiveMedia]="true" />
+        </div>
+      }
+      @if (articleTopics(post).length) {
+        <footer
+          class="column topics"
+          [class.edge]="frame.bodyAlign === 'content'"
+          aria-labelledby="article-topics"
+        >
+          <h2 id="article-topics">{{ 'blog.topics' | transloco }}</h2>
+          <ul class="topic-chips">
+            @for (tag of articleTopics(post); track tag.id) {
+              <li><bx-chip [label]="tag.name" [href]="tag.href" /></li>
+            }
+          </ul>
+        </footer>
+      }
+    </article>
+    @if (post.kind === 'post' && page.contentModel === 'v4' && commentsActive()) {
+      <div class="column comments">
+        @defer (on idle; hydrate on viewport) {
+          <bx-comments [post]="page.id" />
+        }
+      </div>
+    }
+    @if (frame.childTiles !== 'under-head' && frame.childTiles !== 'none') {
+      <ng-container [ngTemplateOutlet]="children" />
+    }
+    @if (newsletter && atHome()) {
+      <div class="column newsletter" [class.edge]="frame.bodyAlign === 'content'">
+        @defer (on idle; hydrate on viewport) {
+          <bx-newsletter-section />
+        }
+      </div>
+    }
+    <bx-contact-cta [pageType]="post.kind" [class.column]="!frame.closing" class="cta" />
+    <ng-template #children>
+      @if (page.children.length > 0) {
+        <section class="wide" aria-labelledby="page-children">
+          <h2 id="page-children">{{ 'page.children' | transloco }}</h2>
+          <ul class="cards">
+            @for (item of page.children; track item.id) {
+              <li>
+                <bx-page-card
+                  [heading]="item.title"
+                  [href]="item.path"
+                  [teaser]="item.teaser"
+                  [level]="3"
+                >
+                  @if (item.teaserMedia) {
+                    <bx-blog-teaser
+                      image
+                      [media]="item.teaserMedia"
+                      sizes="(min-width: 68rem) 22rem, 100vw"
+                    />
+                  }
+                </bx-page-card>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </ng-template>
+  } @else if (page.kind === 'group') {
+    <bx-page-head
+      [heading]="page.name"
+      [breadcrumbs]="crumbs()"
+      [breadcrumbDensity]="head.breadcrumbDensity ?? 'default'"
+      [breadcrumbTone]="head.breadcrumbTone ?? 'default'"
+      [breadcrumbLabel]="'blog.breadcrumb' | transloco"
+      [tone]="head.tone ?? 'default'"
+      align="content"
+      [eyebrowTone]="head.eyebrowTone ?? 'default'"
+    >
+      @if (eyebrow(); as line) {
+        <span eyebrow>{{ line }}</span>
+      }
+    </bx-page-head>
+    <div class="wide listing">
+      @if (page.items.length === 0) {
+        <bx-empty-state [heading]="'blog.empty' | transloco" [level]="2" />
+      } @else {
+        <section aria-labelledby="page-children">
+          <h2 id="page-children">{{ 'page.children' | transloco }}</h2>
+          <ul class="cards">
+            @for (item of page.items; track item.id) {
+              <li>
+                <bx-page-card
+                  [heading]="item.title"
+                  [href]="item.path"
+                  [teaser]="item.teaser"
+                  [level]="3"
+                >
+                  @if (item.teaserMedia) {
+                    <bx-blog-teaser
+                      image
+                      [media]="item.teaserMedia"
+                      sizes="(min-width: 68rem) 22rem, 100vw"
+                    />
+                  }
+                </bx-page-card>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+      @if (page.pages > 1) {
+        <bx-pagination
+          [label]="'blog.pagination' | transloco"
+          [page]="page.page"
+          [pages]="page.pages"
+        />
+      }
+    </div>
+    @if (newsletter && atHome()) {
+      <div class="column newsletter" [class.edge]="frame.bodyAlign === 'content'">
+        @defer (on idle; hydrate on viewport) {
+          <bx-newsletter-section />
+        }
+      </div>
+    }
+    <bx-contact-cta [class.column]="!frame.closing" class="cta" />
+  } @else {
+    <bx-page-head
+      [heading]="page.tag?.name ?? page.name"
+      [lead]="
+        page.tag ? ('blog.topicCount' | transloco: { count: page.total }) : (page.excerpt ?? '')
+      "
+      [breadcrumbs]="crumbs()"
+      [breadcrumbDensity]="head.breadcrumbDensity ?? 'default'"
+      [breadcrumbTone]="head.breadcrumbTone ?? 'default'"
+      [breadcrumbLabel]="'blog.breadcrumb' | transloco"
+      [tone]="head.tone ?? 'default'"
+      align="content"
+      [eyebrowTone]="head.eyebrowTone ?? 'default'"
+    >
+      @if (eyebrow(); as line) {
+        <span eyebrow>{{ line }}</span>
+      }
+    </bx-page-head>
+    @if (page.intro?.length) {
+      @if (hasWide(page.intro ?? [])) {
+        <bx-blocks class="body" [blocks]="page.intro ?? []" [framed]="true" edge="content" />
+      } @else {
+        <bx-blocks class="column edge body" [blocks]="page.intro ?? []" />
+      }
+    }
+    <div class="wide listing">
+      @if (page.items.length === 0) {
+        <bx-empty-state [heading]="'blog.empty' | transloco" [level]="2" />
+      } @else {
+        <div class="listing-controls">
+          @if (filters().length) {
+            <nav [attr.aria-label]="'blog.filterTopics' | transloco">
+              <ul class="topic-chips">
+                <li>
+                  <bx-chip
+                    [label]="'blog.all' | transloco"
+                    [href]="listingHref()"
+                    [current]="!page.tag"
+                  />
+                </li>
+                @for (row of filters(); track row.tag.id) {
+                  <li [class.desktop-topic]="!row.mobile">
+                    <bx-chip
+                      [label]="row.tag.name"
+                      [href]="row.tag.href"
+                      [count]="row.tag.count"
+                      [current]="row.tag.id === page.tag?.id"
+                    />
+                  </li>
+                }
+              </ul>
+            </nav>
+          }
+          <bx-view-switch [value]="display()" (changed)="preference.set($event)" />
+        </div>
+        <div class="post-grid" [class.post-list]="display() === 'list'">
+          @for (post of page.items; track post.pageId) {
+            <bx-post-card
+              [heading]="post.title"
+              [href]="post.path"
+              [excerpt]="post.excerpt"
+              [publishedAt]="post.publishedAt"
+              [media]="post.teaserMedia"
+              [tags]="post.tags ?? []"
+              [currentTopic]="page.tag?.id"
+              [view]="display()"
+            />
+          }
+        </div>
+      }
+      @if (page.pages > 1) {
+        <bx-pagination
+          [label]="'blog.pagination' | transloco"
+          [page]="page.page"
+          [pages]="page.pages"
+        />
+      }
+    </div>
+    @if (newsletter && atHome()) {
+      <div class="column newsletter" [class.edge]="frame.bodyAlign === 'content'">
+        @defer (on idle; hydrate on viewport) {
+          <bx-newsletter-section />
+        }
+      </div>
+    }
+    @if (listingClosingVisible()) {
+      <bx-contact-cta [pageType]="page.tag ? 'topic' : 'listing'" [fallback]="false" class="cta" />
+    }
+  }
+}

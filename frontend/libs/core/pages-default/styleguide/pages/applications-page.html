@@ -1,0 +1,35 @@
+<bx-styleguide-layout page="applications">
+  <ul class="apps" [attr.aria-label]="'styleguide.applications.label' | transloco">
+    <li class="app">
+      <h2>{{ 'styleguide.applications.website.title' | transloco }}</h2>
+      <p>{{ 'styleguide.applications.website.text' | transloco }}</p>
+      <p class="where"><code>frontend/apps/public</code></p>
+      <a [routerLink]="['/', locale()]">{{ 'styleguide.applications.website.link' | transloco }}</a>
+    </li>
+    <li class="app">
+      <h2>{{ 'styleguide.applications.admin.title' | transloco }}</h2>
+      <p>{{ 'styleguide.applications.admin.text' | transloco }}</p>
+      <p class="where"><code>frontend/apps/admin</code></p>
+      <a [href]="signIn()">{{ 'styleguide.applications.admin.link' | transloco }}</a>
+    </li>
+    <li class="app">
+      <h2>{{ 'styleguide.applications.email.title' | transloco }}</h2>
+      <p>{{ 'styleguide.applications.email.text' | transloco }}</p>
+      <p class="where"><code>backend/templates/core/mail</code></p>
+      <a [routerLink]="['/', locale(), 'styleguide', 'email']" fragment="shells-email">{{
+        'styleguide.applications.email.link' | transloco
+      }}</a>
+    </li>
+    <li class="app planned" data-testid="customer-area">
+      <h2>{{ 'styleguide.applications.customer.title' | transloco }}</h2>
+      <bx-badge tone="info">{{ 'styleguide.applications.customer.badge' | transloco }}</bx-badge>
+      <p>{{ 'styleguide.applications.customer.text' | transloco }}</p>
+      <ul class="scope">
+        @for (item of customerScope; track item) {
+          <li>{{ 'styleguide.applications.customer.scope.' + item | transloco }}</li>
+        }
+      </ul>
+      <p class="limit">{{ 'styleguide.applications.customer.limit' | transloco }}</p>
+    </li>
+  </ul>
+</bx-styleguide-layout>

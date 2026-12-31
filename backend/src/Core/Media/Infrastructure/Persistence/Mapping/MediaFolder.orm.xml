@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Media\Domain\MediaFolder" table="media_folder">
+        <unique-constraints><unique-constraint name="uniq_media_folder_sibling" columns="parent_scope,name_lower"/></unique-constraints>
+        <id name="id" type="string" length="36"/>
+        <field name="name" type="string" length="100"/>
+        <field name="nameLower" column="name_lower" type="string" length="300"/>
+        <field name="parentScope" column="parent_scope" type="string" length="36"/>
+        <field name="version" type="integer"/>
+        <field name="createdAt" column="created_at" type="datetime_immutable"/>
+        <many-to-one field="parent" target-entity="App\Core\Media\Domain\MediaFolder">
+            <join-column name="parent_id" referenced-column-name="id" nullable="true"/>
+        </many-to-one>
+    </entity>
+</doctrine-mapping>

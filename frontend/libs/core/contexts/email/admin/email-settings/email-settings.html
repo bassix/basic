@@ -1,0 +1,12 @@
+<bx-module-settings-header module="email" [always]="true" />
+<div class="settings-body">
+  <bx-section-nav [sections]="sections()" [label]="'admin.nav.settings' | transloco" />
+  <div class="cards">
+    @if (readsAccount) {
+      <bx-admin-mail-account />
+    }
+    @if (readsLimit) {
+      <bx-mail-limit />
+    }
+  </div>
+</div>

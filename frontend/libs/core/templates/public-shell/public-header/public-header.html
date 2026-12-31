@@ -1,0 +1,183 @@
+<header>
+  <bx-page-frame class="frame">
+    <div #bar class="bar">
+      <a
+        class="brand"
+        [routerLink]="['/', locale()]"
+        [attr.aria-label]="'shell.homeLabel' | transloco: { name: siteName() }"
+        [attr.inert]="preview() === undefined ? null : ''"
+      >
+        <bx-logo
+          [compact]="preview() === 'desktop' ? null : logoCompact()"
+          [compactOnly]="preview() === 'phone' || preview() === 'menu'"
+          fit="height"
+          [variant]="logo()"
+          [override]="localeLogo()"
+          [label]="siteName()"
+        />
+      </a>
+      @if (claimKey() !== null) {
+        <p class="claim">{{ claimKey() ?? '' | transloco }}</p>
+      } @else if (claimComponent(); as claim) {
+        <div class="claim"><ng-container [ngComponentOutlet]="claim" /></div>
+      }
+      @if (navigation() && layout() === 'single') {
+        <ng-container [ngTemplateOutlet]="mainNav" />
+      }
+      <div #tools class="tools">
+        @if (editHref(); as href) {
+          @if (!editInMenu()) {
+            <a
+              class="edit-tool"
+              [href]="href"
+              [title]="'shell.editPage' | transloco"
+              [attr.aria-label]="'shell.editPage' | transloco"
+              [attr.inert]="preview() === undefined ? null : ''"
+            >
+              <bx-icon name="edit_note" />
+            </a>
+          }
+        }
+        @if (multilingual && languageSwitch() === 'inline') {
+          <bx-language-switch
+            [disabledHint]="profileEditing.blocked() ? 'header-language-hint' : undefined"
+            class="wide"
+            inline
+            nowrap
+            [active]="locale()"
+            [order]="languageOrder()"
+          />
+        } @else if (multilingual) {
+          <bx-language-menu
+            [disabledHint]="profileEditing.blocked() ? 'header-language-hint' : undefined"
+            class="wide"
+            [active]="locale()"
+            [order]="languageOrder()"
+          />
+        }
+        @if (showAppearance()) {
+          <bx-appearance-menu class="wide" />
+        }
+        @if (ctaCommands() !== null) {
+          <div class="wide"><ng-container [ngTemplateOutlet]="ctaLink" /></div>
+        }
+        @if (account()) {
+          <bx-account-entry
+            compact
+            [locale]="locale()"
+            [editHref]="editInMenu() ? editHref() : null"
+          />
+        }
+        @if (cart(); as content) {
+          <ng-container [ngComponentOutlet]="content" />
+        }
+      </div>
+      @if (navigation()) {
+        <bx-icon-button
+          #menuButton
+          class="menu-button"
+          icon="menu"
+          size="lg"
+          [label]="'shell.menuOpen' | transloco"
+          [attr.inert]="preview() === 'menu' ? '' : null"
+          (click)="openMenu()"
+        />
+      }
+    </div>
+    @if (navigation() && layout() === 'two-row' && rowBand() === 'none') {
+      <div class="row wide"><ng-container [ngTemplateOutlet]="mainNav" /></div>
+    }
+  </bx-page-frame>
+  @if (navigation() && layout() === 'two-row' && rowBand() === 'muted') {
+    <div class="band wide">
+      <bx-page-frame
+        ><div class="row"><ng-container [ngTemplateOutlet]="mainNav" /></div
+      ></bx-page-frame>
+    </div>
+  }
+  @if (multilingual && profileEditing.blocked()) {
+    <p class="wide language-hint" id="header-language-hint">
+      {{ 'account.area.clean' | transloco }}
+    </p>
+  }
+</header>
+
+@if (preview() === 'menu') {
+  <div class="open-menu" inert>
+    <p class="menu-title">{{ 'shell.menuTitle' | transloco }}</p>
+    <ng-container [ngTemplateOutlet]="menu" />
+  </div>
+} @else if (navigation()) {
+  <bx-navigation-overlay [items]="links()" [(open)]="menuOpen">
+    <ng-container [ngTemplateOutlet]="menuTools" />
+  </bx-navigation-overlay>
+}
+
+<ng-template #menu>
+  <div class="menu">
+    <bx-navigation
+      orientation="side"
+      [label]="'shell.navLabel' | transloco"
+      [submenuLabel]="'shell.navSubmenu' | transloco"
+      [items]="links()"
+    />
+    <ng-container [ngTemplateOutlet]="menuTools" />
+  </div>
+</ng-template>
+
+<ng-template #menuTools>
+  @if (ctaCommands() !== null) {
+    <ng-container [ngTemplateOutlet]="ctaLink" />
+  }
+  @if (multilingual) {
+    <bx-language-switch
+      [disabledHint]="profileEditing.blocked() ? 'drawer-language-hint' : undefined"
+      [active]="locale()"
+      [order]="languageOrder()"
+    />
+    @if (profileEditing.blocked()) {
+      <p id="drawer-language-hint">{{ 'account.area.clean' | transloco }}</p>
+    }
+  }
+  @if (showAppearance()) {
+    <bx-theme-toggle />
+    <bx-theme-switcher />
+  }
+</ng-template>
+
+<ng-template #mainNav>
+  <bx-navigation
+    class="nav"
+    [class.wide]="layout() === 'single'"
+    overflow
+    [measureRow]="layout() === 'two-row' && rowAlign() === 'center'"
+    [moreLabel]="'shell.navMore' | transloco"
+    [submenuLabel]="'shell.navSubmenu' | transloco"
+    [label]="'shell.navLabel' | transloco"
+    [items]="links()"
+    [attr.inert]="preview() === undefined ? null : ''"
+    (shortage)="makeRoom($event)"
+  />
+</ng-template>
+
+<ng-template #ctaLink>
+  <a
+    class="cta"
+    [routerLink]="ctaCommands()"
+    [queryParams]="cta()?.query"
+    routerLinkActive=""
+    [routerLinkActiveOptions]="{
+      paths: 'exact',
+      queryParams: 'ignored',
+      fragment: 'ignored',
+      matrixParams: 'ignored',
+    }"
+    ariaCurrentWhenActive="page"
+    [attr.inert]="preview() === undefined ? null : ''"
+  >
+    {{ cta()?.labelKey ?? '' | transloco }}
+    @if (cta()?.icon; as icon) {
+      <bx-icon [name]="icon" />
+    }
+  </a>
+</ng-template>

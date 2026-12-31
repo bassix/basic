@@ -1,0 +1,20 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    L’adresse de connexion de votre compte sur {{ branding.siteName }} a été modifiée le
+    {{ fields.date }}. Cette adresse ne permet plus de vous connecter.
+  {%- endblock %}
+  {% endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    {%- if fields.customerOnly|default('') == '1' -%}
+      Si vous n’êtes pas à l’origine de cette action, contactez immédiatement
+      {{ branding.siteName }}.
+    {%- else -%}
+      Si vous n’êtes pas à l’origine de cette action, contactez immédiatement un administrateur de
+      {{ branding.siteName }}.
+    {%- endif -%}
+  {%- endblock %}
+  {% endembed %}
+{% endblock %}

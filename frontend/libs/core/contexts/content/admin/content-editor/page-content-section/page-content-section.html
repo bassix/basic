@@ -1,0 +1,189 @@
+<section [attr.aria-labelledby]="uid + '-heading'">
+  <header>
+    <div class="title">
+      @if (!isPost()) {
+        <p class="note">
+          {{
+            'admin.content.section.position' | transloco: { position: position(), count: count() }
+          }}
+        </p>
+      }
+      <h3 [id]="uid + '-heading'" tabindex="-1" data-focus="heading">{{ name() }}</h3>
+      <div class="badges">
+        <bx-badge [tone]="state().tone" wrap>{{
+          (row().trashed ? 'admin.blog.trash.label' : 'admin.languageStrip.state.' + state().state)
+            | transloco
+        }}</bx-badge>
+        @if (unpublished()) {
+          <bx-badge tone="warning" wrap>{{
+            'admin.languageStrip.unpublishedChanges' | transloco
+          }}</bx-badge>
+        }
+        <bx-chip wrap [label]="used()" size="sm" />
+      </div>
+      <p class="note">{{ summary() }}</p>
+    </div>
+    @if (!isPost() && canArrange()) {
+      <div class="controls">
+        @if (canEdit()) {
+          <bx-button
+            variant="secondary"
+            [disabled]="busy()"
+            [expanded]="expanded()"
+            [controls]="uid + '-body'"
+            [label]="
+              expanded()
+                ? ('admin.content.section.close' | transloco) + ': ' + name()
+                : ('admin.content.section.openLabel' | transloco: params())
+            "
+            (click)="toggleRequested.emit()"
+            >{{
+              (expanded() ? 'admin.content.section.close' : 'admin.content.section.open')
+                | transloco
+            }}</bx-button
+          >
+        }
+        <bx-icon-button
+          data-focus="up"
+          class="move-up"
+          icon="arrow_forward"
+          variant="secondary"
+          touch
+          [label]="'admin.content.section.moveUp' | transloco: params()"
+          [disabled]="busy() || position() <= 1"
+          (click)="move(-1)"
+        />
+        <bx-icon-button
+          data-focus="down"
+          class="move-down"
+          icon="arrow_forward"
+          variant="secondary"
+          touch
+          [label]="'admin.content.section.moveDown' | transloco: params()"
+          [disabled]="busy() || position() >= count()"
+          (click)="move(1)"
+        />
+        <bx-menu-button
+          icon="more_vert"
+          touch
+          placement="auto"
+          align="end"
+          [label]="'admin.content.section.more' | transloco: { name: name() }"
+        >
+          @if (row().mode === 'existing' && permissions().includes('content.read')) {
+            <a role="menuitem" tabindex="-1" [routerLink]="['/content/blocks', row().contentId]">{{
+              'admin.content.section.openInContents' | transloco
+            }}</a>
+          }
+          @if (canEdit() && others().length > 0) {
+            <button
+              type="button"
+              role="menuitem"
+              tabindex="-1"
+              [disabled]="busy()"
+              (click)="copyHere()"
+            >
+              {{ 'admin.content.section.makeCopy' | transloco }}
+            </button>
+          }
+          <button
+            class="danger"
+            type="button"
+            role="menuitem"
+            tabindex="-1"
+            [disabled]="busy()"
+            (click)="detach()"
+          >
+            {{ 'admin.content.section.remove' | transloco }}
+          </button>
+        </bx-menu-button>
+      </div>
+    }
+  </header>
+  @if (row().trashed) {
+    <bx-alert tone="warning">
+      <p>{{ 'admin.content.section.trashed' | transloco }}</p>
+      <p>{{ 'admin.content.section.restoreHint' | transloco }}</p>
+      @if (permissions().includes('content.delete')) {
+        <bx-button variant="secondary" [disabled]="busy()" (click)="restoreRequested.emit()">{{
+          'admin.content.section.restore' | transloco
+        }}</bx-button>
+      }
+    </bx-alert>
+  }
+  @if (!row().trashed && others().length > 0) {
+    @if (expanded() || dirty()) {
+      <bx-alert
+        [tone]="dirty() ? 'warning' : 'info'"
+        [heading]="'admin.content.section.alsoShownOn' | transloco: { pages: pageNames() }"
+      >
+        @if (expanded()) {
+          @for (page of others(); track page.pageId) {
+            <p>
+              {{
+                (page.publishedLanguages.length > 0
+                  ? 'admin.content.section.sharedPage'
+                  : 'admin.content.section.sharedPageDraft'
+                )
+                  | transloco
+                    : { page: page.title, languages: publicLanguages(page.publishedLanguages) }
+              }}
+            </p>
+          }
+        }
+        <p>
+          {{
+            (dirty() ? 'admin.content.section.sharedChanged' : 'admin.content.section.sharedHint')
+              | transloco
+          }}
+        </p>
+        @if (canEdit()) {
+          <bx-button
+            variant="secondary"
+            [disabled]="busy() || row().blocks === null"
+            (click)="copyHere()"
+            >{{ 'admin.content.section.makeCopy' | transloco }}</bx-button
+          >
+        }
+      </bx-alert>
+    } @else {
+      <p class="note">
+        {{ 'admin.content.section.alsoShownOn' | transloco: { pages: pageNames() } }}
+      </p>
+    }
+  }
+  @if (conflict()) {
+    <div #conflictNotice tabindex="-1" class="conflict">
+      <bx-error-state [problem]="conflictProblem()" [level]="4">
+        <bx-button actions variant="secondary" [disabled]="busy()" (click)="loadCurrent.emit()">{{
+          'admin.content.section.conflict.reload' | transloco
+        }}</bx-button>
+      </bx-error-state>
+    </div>
+  }
+  @if (expanded()) {
+    <div class="body" [id]="uid + '-body'">
+      @if (row().blocks; as blocks) {
+        <bx-content-body
+          [name]="row().name"
+          (nameChange)="rename($event)"
+          [blocks]="blocks"
+          (blocksChange)="editBlocks($event)"
+          [types]="types()"
+          [locale]="locale()"
+          [disabled]="disabled()"
+          [pages]="pages()"
+          [permissions]="permissions()"
+          [userId]="userId()"
+          [error]="error()"
+          [blockErrors]="blockErrors()"
+        />
+      } @else {
+        @if (error()) {
+          <bx-alert tone="error">{{ error() }}</bx-alert>
+        }
+        <bx-skeleton [lines]="3" />
+      }
+    </div>
+  }
+</section>

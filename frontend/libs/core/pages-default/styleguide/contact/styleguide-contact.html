@@ -1,0 +1,41 @@
+<bx-styleguide-section
+  anchor="contact"
+  titleKey="styleguide.contact.title"
+  whenKey="styleguide.contact.when"
+  [code]="code"
+>
+  <div class="part">
+    <h3>{{ 'styleguide.contact.decoded.title' | transloco }}</h3>
+    <p>{{ 'styleguide.contact.decoded.hint' | transloco }}</p>
+    <ul class="row" data-testid="contact-default">
+      @for (kind of kinds; track kind) {
+        <li>
+          <span class="channel">{{ 'contact.channel.' + kind | transloco }}</span>
+          <bx-contact-link [kind]="kind" />
+        </li>
+      }
+    </ul>
+    <bx-public-contacts />
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.contact.plain.title' | transloco }}</h3>
+    <p>{{ 'styleguide.contact.plain.hint' | transloco }}</p>
+    <ul class="plain-list" data-surface="band-dark" data-testid="contact-plain">
+      <li>
+        <bx-icon name="mail" />
+        <bx-contact-link kind="email" linkStyle="plain" />
+      </li>
+      <li>
+        <bx-icon name="call" />
+        <bx-contact-link kind="phone" linkStyle="plain" />
+      </li>
+    </ul>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.contact.noscript.title' | transloco }}</h3>
+    <p class="cell">{{ 'contact.noscript' | transloco }}</p>
+  </div>
+  <bx-styleguide-notes [keys]="notes" />
+</bx-styleguide-section>

@@ -1,0 +1,24 @@
+@reference "#basic.css";
+
+:host {
+  bx-icon {
+    @apply size-5 shrink-0;
+  }
+
+  // under the clear button of the bulk bar; on a phone the text needs the room
+  > .sign {
+    @apply mx-2 max-sm:hidden;
+  }
+
+  .summary {
+    @apply me-1 max-sm:ms-2 min-w-0 flex-1 basis-32 text-dense-label weight-semibold hyphens-auto wrap-anywhere tabular-nums;
+  }
+
+  .details {
+    @apply shrink-0 whitespace-nowrap;
+  }
+
+  .lines {
+    @apply flex flex-col gap-3 text-body-2 text-on-surface;
+  }
+}

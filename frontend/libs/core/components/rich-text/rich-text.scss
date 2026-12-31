@@ -1,0 +1,171 @@
+@reference "#basic.css";
+
+bx-legal-layout .small-body bx-rich-text {
+  @apply text-body-2;
+}
+
+// The markup comes from the API as a string, so the elements carry no Angular attribute: this component is not
+// encapsulated and every rule starts at the tag of the component.
+bx-rich-text {
+  @apply block min-w-0 max-w-full type-reading-m text-on-surface md:type-reading;
+
+  .body {
+    @apply flex min-w-0 max-w-full flex-col gap-4;
+
+    > :first-child {
+      @apply mt-0;
+    }
+
+    h1 {
+      @apply mt-8 text-headline-2 text-heading;
+    }
+
+    // a section starts closer to the text before it on a phone, so the first screen shows content
+    h2 {
+      @apply mt-4 text-headline-3 text-heading md:mt-8;
+    }
+
+    h3 {
+      @apply mt-6 text-headline-4 text-heading;
+    }
+
+    h4 {
+      @apply mt-6 text-headline-5 text-heading;
+    }
+
+    h5,
+    h6 {
+      @apply mt-4 text-headline-6 text-heading;
+    }
+
+    ul,
+    ol {
+      @apply flex flex-col gap-2 pl-6;
+    }
+
+    ul {
+      @apply list-disc;
+    }
+
+    ol {
+      @apply list-decimal;
+    }
+
+    // Only lists explicitly placed in navigation suppress hyphenation; prose links inherit it.
+    nav > :is(ul, ol) > li > a {
+      @apply hyphens-label;
+    }
+
+    // a task list: the checkbox stands in the margin instead of a bullet
+    li:has(> input[type='checkbox']) {
+      @apply -ml-6 list-none;
+
+      > input {
+        @apply mr-2 size-4 align-middle accent-primary;
+      }
+    }
+
+    // a link marked as a button by the backend (`a.bx-button`, `a.bx-button-secondary`): tokens only
+    a.bx-button {
+      @apply inline-flex min-h-10 items-center justify-center rounded-md bg-primary px-6 text-on-primary no-underline hover:opacity-90;
+      @apply type-reading-button-m md:type-reading-button;
+      @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+
+      &:visited {
+        @apply text-on-primary;
+      }
+    }
+
+    a.bx-button-secondary {
+      @apply bg-secondary-container text-on-secondary-container;
+
+      &:visited {
+        @apply text-on-secondary-container;
+      }
+    }
+
+    a {
+      @apply rounded-sm text-link underline decoration-1 underline-offset-4;
+
+      &:visited {
+        @apply text-secondary;
+      }
+
+      &:hover {
+        @apply decoration-2;
+      }
+
+      &:focus-visible {
+        @apply outline-2 outline-offset-2 outline-focus-ring;
+      }
+    }
+
+    blockquote {
+      @apply border-l-4 border-outline pl-4 text-on-surface-variant italic type-reading-quote-m md:type-reading-quote;
+    }
+
+    hr {
+      @apply my-4 border-outline-variant;
+    }
+
+    figure {
+      @apply flex flex-col gap-2;
+
+      img {
+        @apply h-auto max-w-full rounded-md;
+      }
+    }
+
+    figcaption {
+      @apply text-body-2 text-on-surface-variant;
+    }
+
+    img {
+      @apply h-auto max-w-full;
+    }
+  }
+
+  .body.responsive-media {
+    @apply flow-root;
+
+    // the body of a blog or news article keeps the reading measure; everywhere else the text fills its container
+    [data-article-measure] & {
+      @apply max-w-measure;
+    }
+
+    > * {
+      @apply mb-4 last:mb-0;
+    }
+
+    .bx-post-image {
+      :is(picture, img) {
+        @apply block w-full;
+      }
+    }
+
+    .bx-post-image-full {
+      @apply clear-both;
+    }
+
+    .bx-post-image-left {
+      @apply md:float-left md:mr-6 md:w-1/2;
+    }
+
+    .bx-post-image-right {
+      @apply md:float-right md:ml-6 md:w-1/2;
+    }
+
+    .bx-post-gallery {
+      @apply clear-both grid items-start gap-4 md:grid-cols-2;
+    }
+
+    .bx-post-image-lightbox > a {
+      @apply block cursor-zoom-in;
+    }
+  }
+}
+
+// Admin previews and style guide specimens fill their block, including editorial markup.
+:is(bx-blog-body-editor, bx-styleguide-content-page) bx-rich-text .body.responsive-media {
+  @apply max-w-none;
+}

@@ -1,0 +1,31 @@
+@if (filters().length) {
+  <div role="group" [attr.aria-label]="'admin.pages.area.active' | transloco">
+    <ul>
+      @for (filter of filters(); track filter.key; let index = $index) {
+        @if (filter.loading || filter.label) {
+          <li [class.narrow]="!wide() && !filter.wide">
+            @if (filter.loading) {
+              <bx-skeleton [lines]="1" />
+            } @else {
+              <bx-chip
+                wrap
+                [label]="
+                  filter.name
+                    ? ('admin.list.chip' | transloco: { name: filter.name, value: filter.label })
+                    : filter.label
+                "
+                [removable]="true"
+                (removed)="remove(filter.key, index)"
+              />
+            }
+          </li>
+        }
+      }
+      <li [class.narrow]="!wide()">
+        <bx-button variant="secondary" (click)="clear()">{{
+          'admin.pages.area.reset' | transloco
+        }}</bx-button>
+      </li>
+    </ul>
+  </div>
+}

@@ -1,0 +1,45 @@
+@if (flow().state() === 'checking') {
+  <div role="status" aria-busy="true" [attr.aria-label]="'account.link.checking' | transloco">
+    <bx-skeleton [lines]="3" />
+  </div>
+} @else if (flow().state() === 'invalid') {
+  <p class="intro">{{ flow().invalidText | transloco }}</p>
+  <bx-button variant="secondary" [routerLink]="flow().back">{{
+    flow().backLabel | transloco
+  }}</bx-button>
+} @else if (flow().state() === 'check-failed' || flow().state() === 'limited') {
+  <div class="outcome">
+    @if (flow().state() === 'limited') {
+      <bx-rate-limit-notice [retryAfter]="flow().wait()" />
+    } @else {
+      <bx-alert tone="error" [heading]="'account.link.failed.title' | transloco">{{
+        'account.link.failed.text' | transloco
+      }}</bx-alert>
+    }
+  </div>
+  <bx-button variant="secondary" (click)="flow().check()">{{
+    'account.link.retry' | transloco
+  }}</bx-button>
+} @else if (flow().state() !== 'origin-refused') {
+  <form
+    method="post"
+    action="#"
+    class="form"
+    [attr.aria-busy]="flow().state() === 'sending'"
+    (submit)="flow().confirm($event)"
+  >
+    <p class="address">{{ flow().address() }}</p>
+    <p class="intro">{{ 'account.link.email.intro' | transloco }}</p>
+    <bx-auth-form-trap [token]="flow().guard.current()" [(hp)]="flow().hp" />
+    @if (flow().state() === 'failed') {
+      <div class="outcome">
+        <bx-alert tone="error" [heading]="'auth.failed.title' | transloco">{{
+          'auth.failed.text' | transloco
+        }}</bx-alert>
+      </div>
+    }
+    <bx-button type="submit" [loading]="flow().state() === 'sending'">{{
+      'account.link.email.submit' | transloco
+    }}</bx-button>
+  </form>
+}

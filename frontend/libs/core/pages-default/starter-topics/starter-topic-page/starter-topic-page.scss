@@ -1,0 +1,107 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0 frame-full wrap-anywhere;
+
+  .layout {
+    @apply mt-8 frame-page-column pb-16 md:mt-10 md:pb-24 xl:grid xl:w-full xl:grid-cols-page-index xl:px-gutter;
+  }
+
+  article {
+    @apply flex min-w-0 flex-col gap-section-mobile md:gap-section-md lg:gap-section xl:col-start-2;
+  }
+
+  article > a,
+  .modules a {
+    @apply rounded-sm text-link underline decoration-1 underline-offset-4;
+
+    &:hover {
+      @apply decoration-2;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  section {
+    @apply flex flex-col gap-4 text-body-1 text-on-surface-variant;
+  }
+
+  h2 {
+    @apply text-headline-2-m font-heading text-heading hyphens-auto md:hyphens-manual md:text-headline-2;
+  }
+
+  strong {
+    @apply text-on-surface;
+  }
+
+  section > ul:not(.modules) {
+    @apply flex list-disc flex-col gap-1 pl-5 marker:text-primary;
+  }
+
+  .picture {
+    @apply mt-4;
+  }
+
+  [role='status'] {
+    @apply text-error;
+  }
+
+  .hidden-message {
+    @apply sr-only;
+  }
+
+  .modules {
+    @apply flex list-none flex-col gap-3 p-0;
+
+    li {
+      @apply flex flex-wrap items-center gap-x-2 gap-y-1 border-l-2 border-primary pl-4;
+    }
+
+    a,
+    span {
+      @apply basis-full;
+    }
+  }
+
+  // from xl: the column on the left, sticky below the header
+  .aside {
+    @apply sticky top-sticky-offset hidden max-h-below-sticky-offset self-start justify-self-end overflow-y-auto overscroll-contain print:hidden xl:col-start-1 xl:row-start-1 xl:block xl:w-full xl:pe-8 xl:max-w-aside;
+  }
+
+  .aside-title {
+    @apply mb-3 text-label text-on-surface-variant;
+  }
+
+  // below xl: a closed disclosure above the text
+  .disclosure {
+    @apply block xl:hidden print:hidden;
+  }
+
+  // the entries on a line on the left, the current page marked on it in the primary colour
+  .entries {
+    @apply flex flex-col border-l border-outline-variant;
+
+    li {
+      @apply min-w-0;
+    }
+
+    a {
+      @apply -ml-px block min-w-0 border-l-2 border-transparent py-1.5 pr-2 pl-4 text-body-2;
+      @apply hyphens-label text-on-surface-variant no-underline;
+
+      &:hover {
+        @apply border-outline text-heading underline decoration-1 underline-offset-4;
+      }
+
+      &:focus-visible {
+        @apply rounded-sm outline-2 -outline-offset-2 outline-focus-ring;
+      }
+
+      &[aria-current='page'] {
+        @apply border-primary text-primary;
+      }
+    }
+  }
+}

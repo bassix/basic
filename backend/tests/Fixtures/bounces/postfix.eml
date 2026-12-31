@@ -1,0 +1,56 @@
+Return-Path: <>
+Date: Sun, 02 Mar 2031 10:00:05 +0000 (UTC)
+From: MAILER-DAEMON@mail.example.net (Mail Delivery System)
+Subject: Undelivered Mail Returned to Sender
+To: bounce@example.com
+Auto-Submitted: auto-replied
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status;
+	boundary="4Bk7Qx1Zz1z9rxT.1930212005/mail.example.net"
+Message-Id: <{{report}}@mail.example.net>
+
+This is a MIME-encapsulated message.
+
+--4Bk7Qx1Zz1z9rxT.1930212005/mail.example.net
+Content-Description: Notification
+Content-Type: text/plain; charset=utf-8
+
+This is the mail system at host mail.example.net.
+
+I'm sorry to have to inform you that your message could not
+be delivered to one or more recipients. It's attached below.
+
+                   The mail system
+
+<{{recipient}}>: host mx.example.org[192.0.2.10] said: 550 5.1.1
+    <{{recipient}}>: Recipient address rejected: User unknown in virtual
+    mailbox table (in reply to RCPT TO command)
+
+--4Bk7Qx1Zz1z9rxT.1930212005/mail.example.net
+Content-Description: Delivery report
+Content-Type: message/delivery-status
+
+Reporting-MTA: dns; mail.example.net
+X-Postfix-Queue-ID: 4Bk7Qx1Zz1z9rxT
+X-Postfix-Sender: rfc822; bounce@example.com
+Arrival-Date: Sun, 02 Mar 2031 10:00:01 +0000 (UTC)
+
+Final-Recipient: rfc822; {{recipient}}
+Original-Recipient: rfc822;{{recipient}}
+Action: failed
+Status: 5.1.1
+Remote-MTA: dns; mx.example.org
+Diagnostic-Code: smtp; 550 5.1.1 <{{recipient}}>: Recipient address rejected:
+    User unknown in virtual mailbox table
+
+--4Bk7Qx1Zz1z9rxT.1930212005/mail.example.net
+Content-Description: Undelivered Message Headers
+Content-Type: text/rfc822-headers
+
+Return-Path: <bounce@example.com>
+Received: from web.example.com (web.example.com [192.0.2.20])
+	by mail.example.net (Postfix) with ESMTPS id 4Bk7Qx1Zz1z9rxT
+	for <{{recipient}}>; Sun, 02 Mar 2031 10:00:01 +0000 (UTC)
+{{headers}}
+
+--4Bk7Qx1Zz1z9rxT.1930212005/mail.example.net--

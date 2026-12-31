@@ -1,0 +1,6 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Alguien ha solicitado usar esta dirección para una cuenta en ' ~ branding.siteName ~ '. Ya tiene una cuenta.'} %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Iniciar sesión'} %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: '¿Ha olvidado su contraseña? Solicite una nueva en la página de inicio de sesión. Si no ha sido usted, no tiene que hacer nada.'} %}
+{% endblock %}

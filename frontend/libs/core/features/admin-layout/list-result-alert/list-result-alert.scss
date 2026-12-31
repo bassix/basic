@@ -1,0 +1,5 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0 wrap-anywhere;
+}

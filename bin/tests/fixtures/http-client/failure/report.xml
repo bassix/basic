@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites tests="1" name="IntelliJ IDEA HTTP Client">
+  <testsuite tests="1" name="operator" failures="1" errors="0" skip="0">
+    <testcase classname="http._write__Save_controlled_operator_change" name="[write] operator save returns exactly 200 with the changed field" time="0.013">
+      <failure message="422" />
+    </testcase>
+  </testsuite>
+</testsuites>

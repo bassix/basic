@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}{{ newsletter.subject }}{% endblock %}
+{% block salutation %}{% endblock %}
+{% block content %}{{ newsletter.text }}
+{% endblock %}
+{% block footerIntro %}Sie erhalten diesen Newsletter, weil Sie ihn abonniert haben. Abmelden: {{ fields.unsubscribeUrl }}{% endblock %}

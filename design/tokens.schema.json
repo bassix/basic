@@ -1,0 +1,1092 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:basic:design:tokens.schema",
+  "title": "basic design tokens",
+  "description": "Schema of design/tokens.json (R-93-01, R-93-08). Its $defs/contrastPairs entry validates design/contrast-pairs.json (R-93-02). Units: px unless stated; durations in ms; letter spacing in em; space.scale entries are multiples of space.unit.",
+  "type": "object",
+  "properties": {
+    "typography": {
+      "description": "Document-wide font rendering, shared by website and admin. Omitted smoothing uses browser auto rendering.",
+      "type": "object",
+      "properties": {
+        "smoothing": { "enum": ["auto", "antialiased"] }
+      },
+      "additionalProperties": false
+    },
+    "project": {
+      "type": "object",
+      "description": "Optional project colour roles, fixed across themes with a value per scheme.",
+      "properties": {
+        "colors": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$", "maxLength": 48 },
+          "additionalProperties": { "$ref": "#/$defs/projectColor" }
+        }
+      },
+      "required": ["colors"],
+      "additionalProperties": false
+    },
+    "$schema": { "type": "string" },
+    "$comment": { "type": "string" },
+    "categorical": {
+      "description": "Optional ordered category colours, shared by themes. Labelled grounds by default; graphic use enforces 3:1 against the surface. Entries override the group use. Never state or action.",
+      "oneOf": [
+        { "$ref": "#/$defs/categoricalColors" },
+        {
+          "type": "object",
+          "properties": {
+            "use": { "enum": ["ground", "graphic"], "default": "ground" },
+            "colors": { "$ref": "#/$defs/categoricalColors" }
+          },
+          "required": ["colors"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "color": {
+      "type": "object",
+      "properties": {
+        "brand": {
+          "description": "The two colours of the starter's inline logo (the slots keep their names). A build-out sets any colours; they only have to pass the logo pairs of contrast-pairs.json (3:1 on the backgrounds, a logotype may be exempt on light). A build-out that ships its own logo image (frontend/libs/project/brand) leaves them as they are.",
+          "type": "object",
+          "properties": {
+            "orange": { "$ref": "#/$defs/hex" },
+            "blue": { "$ref": "#/$defs/hex" }
+          },
+          "required": ["orange", "blue"],
+          "additionalProperties": false
+        },
+        "brandLabels": {
+          "description": "Optional names of the two brand slots in the style guide (Brand colours). The slots keep their keys; without a label the style guide uses its own translated texts (Brand orange, Brand blue). A build-out names what the colours are, for example Brand light blue.",
+          "type": "object",
+          "properties": {
+            "orange": { "type": "string", "minLength": 1, "maxLength": 40 },
+            "blue": { "type": "string", "minLength": 1, "maxLength": 40 }
+          },
+          "additionalProperties": false
+        },
+        "seed": {
+          "type": "object",
+          "properties": {
+            "primary": { "$ref": "#/$defs/hex" },
+            "secondary": { "$ref": "#/$defs/hex" },
+            "tertiary": { "$ref": "#/$defs/hex" },
+            "neutral": { "$ref": "#/$defs/hex" },
+            "error": { "$ref": "#/$defs/hex" },
+            "success": { "$ref": "#/$defs/hex" },
+            "warning": { "$ref": "#/$defs/hex" },
+            "info": { "$ref": "#/$defs/hex" }
+          },
+          "required": ["primary", "secondary", "tertiary", "neutral", "error", "success", "warning", "info"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["seed"],
+      "additionalProperties": false
+    },
+    "themes": {
+      "description": "The complete named theme variants (R-21-60 to R-21-62) the project ships. basic is required: it is the default theme and its seeds equal color.seed (tools/tokens/check.mjs). indigo, terracotta and sunset are optional: a theme that is not declared is not built, checked, emitted or offered to visitors (a build-out keeps its brand as basic and deletes the others). Every declared theme passes every contrast pair.",
+      "type": "object",
+      "properties": {
+        "basic": { "$ref": "#/$defs/theme" },
+        "indigo": { "$ref": "#/$defs/theme" },
+        "terracotta": { "$ref": "#/$defs/theme" },
+        "sunset": { "$ref": "#/$defs/theme" }
+      },
+      "required": ["basic"],
+      "additionalProperties": false
+    },
+    "roles": {
+      "type": "object",
+      "properties": {
+        "light": { "$ref": "#/$defs/scheme" },
+        "dark": { "$ref": "#/$defs/scheme" }
+      },
+      "required": ["light", "dark"],
+      "additionalProperties": false
+    },
+    "font": {
+      "type": "object",
+      "properties": {
+        "sans": { "$ref": "#/$defs/font" },
+        "heading": { "oneOf": [{ "$ref": "#/$defs/font" }, { "$ref": "#/$defs/fontAlias" }] },
+        "body": { "oneOf": [{ "$ref": "#/$defs/font" }, { "$ref": "#/$defs/fontAlias" }] },
+        "mono": { "oneOf": [{ "$ref": "#/$defs/font" }, { "$ref": "#/$defs/fontAlias" }] },
+        "accent": {
+          "description": "Optional third family (a script or display face), self-hosted through frontend/libs/project/brand/brand.json. Used by the Tailwind utility font-accent and the variable --bx-font-accent; without it the heading face is used.",
+          "$ref": "#/$defs/font"
+        }
+      },
+      "required": ["sans", "heading", "body", "mono"],
+      "additionalProperties": false
+    },
+    "type": {
+      "type": "object",
+      "properties": {
+        "scale": {
+          "type": "object",
+          "properties": {
+            "display": {
+              "type": "object",
+              "properties": {
+                "base": {
+                  "type": "integer",
+                  "description": "Base size in px (body-1).",
+                  "minimum": 8,
+                  "maximum": 32
+                },
+                "ratio": {
+                  "type": "number",
+                  "description": "Modular scale ratio between steps.",
+                  "exclusiveMinimum": 1,
+                  "maximum": 2
+                },
+                "lineHeight": {
+                  "type": "number",
+                  "description": "Line height of body text (unitless).",
+                  "minimum": 1,
+                  "maximum": 2.5
+                },
+                "headingLineHeight": {
+                  "type": "number",
+                  "description": "Line height of headings (unitless).",
+                  "minimum": 0.8,
+                  "maximum": 2
+                },
+                "styles": {
+                  "type": "object",
+                  "properties": {
+                    "display-1": { "$ref": "#/$defs/displayStyle" },
+                    "headline-1": { "$ref": "#/$defs/displayStyle" },
+                    "headline-2": { "$ref": "#/$defs/displayStyle" },
+                    "headline-3": { "$ref": "#/$defs/displayStyle" },
+                    "headline-4": { "$ref": "#/$defs/displayStyle" },
+                    "headline-5": { "$ref": "#/$defs/displayStyle" },
+                    "headline-6": { "$ref": "#/$defs/displayStyle" },
+                    "title": { "$ref": "#/$defs/displayStyle" },
+                    "body-1": { "$ref": "#/$defs/displayStyle" },
+                    "body-2": { "$ref": "#/$defs/displayStyle" },
+                    "label": { "$ref": "#/$defs/displayStyle" },
+                    "reading": { "$ref": "#/$defs/displayStyle" },
+                    "reading-quote": { "$ref": "#/$defs/displayStyle" },
+                    "band-heading": { "$ref": "#/$defs/displayStyle" },
+                    "mark": { "$ref": "#/$defs/displayStyle" },
+                    "lead": {
+                      "$ref": "#/$defs/displayStyle",
+                      "description": "Optional. Without it text-lead is step 0.5, weight 400, body face and body line height."
+                    }
+                  },
+                  "required": [
+                    "display-1",
+                    "headline-1",
+                    "headline-2",
+                    "headline-3",
+                    "headline-4",
+                    "headline-5",
+                    "headline-6",
+                    "title",
+                    "body-1",
+                    "body-2",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": ["base", "ratio", "lineHeight", "headingLineHeight", "styles"],
+              "additionalProperties": false
+            },
+            "dense": {
+              "type": "object",
+              "properties": {
+                "base": { "type": "integer", "description": "Body size in px.", "minimum": 8, "maximum": 24 },
+                "baseWide": {
+                  "type": "integer",
+                  "description": "Body size in px from wideFrom upwards.",
+                  "minimum": 8,
+                  "maximum": 24
+                },
+                "wideFrom": {
+                  "type": "integer",
+                  "description": "Viewport width in px from which baseWide applies.",
+                  "minimum": 1
+                },
+                "lineHeight": {
+                  "type": "number",
+                  "description": "Line height of body text (unitless).",
+                  "minimum": 1,
+                  "maximum": 2.5
+                },
+                "bodyLetterSpacing": {
+                  "type": "number",
+                  "description": "Body letter spacing in em.",
+                  "minimum": -0.2,
+                  "maximum": 0.5
+                },
+                "styles": {
+                  "type": "object",
+                  "properties": {
+                    "h1": { "$ref": "#/$defs/denseStyle" },
+                    "h2": { "$ref": "#/$defs/denseStyle" },
+                    "h3": { "$ref": "#/$defs/denseStyle" },
+                    "small": { "$ref": "#/$defs/denseStyle" },
+                    "eyebrow": { "$ref": "#/$defs/denseStyle" },
+                    "mono": { "$ref": "#/$defs/denseStyle" },
+                    "title": { "$ref": "#/$defs/denseStyle" },
+                    "section": { "$ref": "#/$defs/denseStyle" },
+                    "table": { "$ref": "#/$defs/denseStyle" },
+                    "label": { "$ref": "#/$defs/denseStyle" },
+                    "meta": { "$ref": "#/$defs/denseStyle" },
+                    "figure": { "$ref": "#/$defs/denseStyle" }
+                  },
+                  "required": ["h1", "h2", "h3", "small", "eyebrow", "mono"],
+                  "additionalProperties": false
+                }
+              },
+              "required": ["base", "baseWide", "wideFrom", "lineHeight", "bodyLetterSpacing", "styles"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["display", "dense"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["scale"],
+      "additionalProperties": false
+    },
+    "space": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "type": "integer",
+          "description": "Base unit in px; Tailwind spacing = unit times the number.",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "scale": {
+          "type": "array",
+          "description": "Allowed multiples of unit.",
+          "items": { "type": "number", "description": "Multiple of unit.", "minimum": 0 },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["unit", "scale"],
+      "additionalProperties": false
+    },
+    "radius": {
+      "type": "object",
+      "properties": {
+        "none": { "type": "integer", "description": "Corner radius in px; 0 for square corners.", "minimum": 0 },
+        "sm": { "type": "integer", "description": "Corner radius in px.", "minimum": 0 },
+        "md": { "type": "integer", "description": "Corner radius in px.", "minimum": 0 },
+        "lg": { "type": "integer", "description": "Corner radius in px.", "minimum": 0 },
+        "full": { "type": "integer", "description": "Corner radius in px for pill shapes; larger than any element.", "minimum": 0 }
+      },
+      "required": ["none", "sm", "md", "lg", "full"],
+      "additionalProperties": false
+    },
+    "elevation": {
+      "type": "object",
+      "properties": {
+        "none": { "$ref": "#/$defs/elevationLevel" },
+        "0": { "$ref": "#/$defs/elevationLevel" },
+        "1": { "$ref": "#/$defs/elevationLevel" },
+        "2": { "$ref": "#/$defs/elevationLevel" },
+        "3": { "$ref": "#/$defs/elevationLevel" },
+        "low": { "$ref": "#/$defs/elevationLevel" },
+        "medium": { "$ref": "#/$defs/elevationLevel" },
+        "high": { "$ref": "#/$defs/elevationLevel" }
+      },
+      "required": ["none", "low", "medium", "high"],
+      "additionalProperties": false
+    },
+    "blur": {
+      "description": "Optional blur scale in px, emitted as blur-* and backdrop-blur-* utilities.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 128 }
+    },
+    "effects": {
+      "description": "Opt in to coloured elevation shadows and elevation-based filter shadows.",
+      "type": "object",
+      "properties": {
+        "coloredShadows": { "type": "boolean" },
+        "dropShadows": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "headingAccent": {
+      "description": "Optional heading accent: one colour role or an ordered gradient. Every stop passes AA on every declared ground.",
+      "type": "object",
+      "properties": {
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+        },
+        "backgrounds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+        }
+      },
+      "required": ["roles", "backgrounds"],
+      "additionalProperties": false
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "duration": {
+          "type": "object",
+          "properties": {
+            "fast": {
+              "type": "integer",
+              "description": "Hover and focus changes in ms; state changes take at most 200 ms (principle 5).",
+              "minimum": 0,
+              "maximum": 200
+            },
+            "base": {
+              "type": "integer",
+              "description": "Other state changes in ms; at most 200 ms (principle 5).",
+              "minimum": 0,
+              "maximum": 200
+            },
+            "reveal": {
+              "type": "integer",
+              "description": "One-time letter reveal of the hero name in ms.",
+              "minimum": 100,
+              "maximum": 1000
+            }
+          },
+          "required": ["fast", "base", "reveal"],
+          "additionalProperties": false
+        },
+        "curve": {
+          "type": "object",
+          "properties": {
+            "standard": { "$ref": "#/$defs/curve" },
+            "decelerate": { "$ref": "#/$defs/curve" },
+            "accelerate": { "$ref": "#/$defs/curve" },
+            "linear": { "$ref": "#/$defs/curve" }
+          },
+          "required": ["standard", "decelerate", "accelerate", "linear"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["duration", "curve"],
+      "additionalProperties": false
+    },
+    "breakpoints": {
+      "type": "object",
+      "properties": {
+        "sm": { "type": "integer", "description": "Minimum viewport width in px.", "minimum": 1 },
+        "md": { "type": "integer", "description": "Minimum viewport width in px.", "minimum": 1 },
+        "lg": { "type": "integer", "description": "Minimum viewport width in px.", "minimum": 1 },
+        "xl": { "type": "integer", "description": "Minimum viewport width in px.", "minimum": 1 },
+        "2xl": { "type": "integer", "description": "Minimum viewport width in px.", "minimum": 1 },
+        "3xl": { "type": "integer", "description": "Minimum viewport width in px.", "minimum": 1 }
+      },
+      "required": ["sm", "md", "lg", "xl", "2xl"],
+      "additionalProperties": false
+    },
+    "z": {
+      "type": "object",
+      "properties": {
+        "base": { "type": "integer", "description": "Stacking level.", "minimum": 0 },
+        "raised": { "type": "integer", "description": "Stacking level.", "minimum": 0 },
+        "header": { "type": "integer", "description": "Stacking level.", "minimum": 0 },
+        "dropdown": { "type": "integer", "description": "Stacking level.", "minimum": 0 },
+        "overlay": { "type": "integer", "description": "Stacking level.", "minimum": 0 },
+        "dialog": { "type": "integer", "description": "Stacking level.", "minimum": 0 },
+        "toast": { "type": "integer", "description": "Stacking level.", "minimum": 0 },
+        "skip": { "type": "integer", "description": "Stacking level.", "minimum": 0 }
+      },
+      "required": ["base", "raised", "header", "dropdown", "overlay", "dialog", "toast", "skip"],
+      "additionalProperties": false
+    },
+    "texture": {
+      "description": "Background texture of the page (R-21-70): opacities of two radial glows, the SVG grain and a dot grid. The maximum is the limit of the requirement; the build fails above it.",
+      "type": "object",
+      "properties": {
+        "bandDark": {
+          "type": "object",
+          "properties": {
+            "glow": {
+              "type": "object",
+              "properties": {
+                "primary": { "type": "number", "minimum": 0, "maximum": 0.5 },
+                "secondary": { "type": "number", "minimum": 0, "maximum": 0.5 }
+              },
+              "required": ["primary", "secondary"],
+              "additionalProperties": false
+            },
+            "grid": {
+              "type": "object",
+              "properties": {
+                "opacity": { "type": "number", "minimum": 0, "maximum": 0.5 },
+                "size": { "type": "integer", "minimum": 8, "maximum": 128 }
+              },
+              "required": ["opacity", "size"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["glow", "grid"],
+          "additionalProperties": false
+        },
+        "glow": {
+          "type": "object",
+          "properties": {
+            "primary": { "type": "number", "description": "Opacity of the glow in the tint colour (texture.tint).", "minimum": 0, "maximum": 0.06 },
+            "secondary": { "type": "number", "description": "Opacity of the glow in the secondary colour.", "minimum": 0, "maximum": 0.06 }
+          },
+          "required": ["primary", "secondary"],
+          "additionalProperties": false
+        },
+        "grain": {
+          "type": "object",
+          "properties": {
+            "opacity": { "type": "number", "description": "Opacity of the feTurbulence grain.", "minimum": 0, "maximum": 0.03 },
+            "baseFrequency": { "type": "number", "description": "feTurbulence baseFrequency.", "exclusiveMinimum": 0, "maximum": 2 },
+            "octaves": { "type": "integer", "description": "feTurbulence numOctaves.", "minimum": 1, "maximum": 4 },
+            "size": { "type": "integer", "description": "Edge length of the repeating grain tile in px.", "minimum": 32, "maximum": 512 }
+          },
+          "required": ["opacity", "baseFrequency", "octaves", "size"],
+          "additionalProperties": false
+        },
+        "grid": {
+          "type": "object",
+          "properties": {
+            "opacity": { "type": "number", "description": "Opacity of the dot grid.", "minimum": 0, "maximum": 0.02 },
+            "size": { "type": "integer", "description": "Distance between two dots in px.", "minimum": 8, "maximum": 128 }
+          },
+          "required": ["opacity", "size"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["glow", "grain", "grid"],
+      "additionalProperties": false
+    },
+    "button": {
+      "description": "Optional sizes of bx-button per size (sm, md, lg): minimum height and horizontal padding in px. Without it the starter values apply: sm 32/12, md 40/16, lg 48/24. An icon-only button is a square of the minimum height.",
+      "type": "object",
+      "properties": {
+        "sm": { "$ref": "#/$defs/buttonSize" },
+        "md": { "$ref": "#/$defs/buttonSize" },
+        "lg": { "$ref": "#/$defs/buttonSize" }
+      },
+      "additionalProperties": false
+    },
+    "glass": {
+      "description": "Glass surface of cards and the header (R-21-71). The solid fallback fill is the colour role glass.",
+      "type": "object",
+      "properties": {
+        "alpha": { "type": "number", "description": "Alpha of the translucent fill, 0 transparent to 1 opaque.", "minimum": 0.5, "maximum": 1 },
+        "bandDark": {
+          "type": "object",
+          "properties": {
+            "alpha": { "type": "number", "minimum": 0, "maximum": 0.5 },
+            "blur": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+          },
+          "required": ["alpha", "blur"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["alpha"],
+      "additionalProperties": false
+    },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "headerHeight": { "type": "integer", "description": "Header height in px.", "minimum": 1 },
+        "headerHeightPhoneCompact": { "type": "integer", "description": "Optional compact phone header height in px; defaults to 64 (4 rem) for older token files. Must exceed logoHeight and retain the 48 px menu target.", "minimum": 48 },
+        "logoHeight": { "type": "integer", "description": "Height of the logo in the page header in px; the width follows the artwork (28 px makes the 1300 x 306 brand mark 119 px wide). It must stay below headerHeight, so the header never grows (issue 425).", "minimum": 1 },
+        "contentsBarHeight": { "type": "integer", "description": "Height of the sticky Contents bar of the style guide below the lg breakpoint in px (R-22-23).", "minimum": 1 },
+        "headerBlur": { "type": "integer", "description": "Backdrop blur of the translucent header in px.", "minimum": 0 },
+        "contentMaxWidth": { "type": "integer", "description": "Maximum content width in px below the 2xl breakpoint (the content column of bx-page-frame).", "minimum": 1 },
+        "contentMaxWidthLarge": { "type": "integer", "description": "Maximum content width in px from the 2xl breakpoint.", "minimum": 1 },
+        "gutter": {
+          "type": "object",
+          "description": "Page gutter, fluid: min px, fluid vw, max px (clamp(min, fluid vw, max)).",
+          "properties": {
+            "min": { "type": "integer", "minimum": 0 },
+            "fluid": { "type": "number", "minimum": 0 },
+            "max": { "type": "integer", "minimum": 0 }
+          },
+          "required": ["min", "fluid", "max"],
+          "additionalProperties": false
+        },
+        "admin": {
+          "type": "object",
+          "description": "Widths of the admin frame (issue 560), in px at the base font size (they scale with it from layout.scale.from). The header row and the content of every admin page share one column beside the sidebar: as wide as the room, at most workspaceWidth, centred; where that would set it in by more than insetMax on each side, it grows, so the gap between the navigation and the content stays at most the gutter plus insetMax. The page mode sets the width of the content on the column's left edge: a workspace (lists, dashboard) takes the column, a form at most formWidth (two columns), reading at most readingMeasure.",
+          "properties": {
+            "formWidth": { "type": "integer", "minimum": 1 },
+            "workspaceWidth": { "type": "integer", "minimum": 1 },
+            "insetMax": { "type": "integer", "minimum": 0 },
+            "appBarHeight": { "type": "integer", "minimum": 1, "description": "Height in px of the app bar and of the brand row of the sidebar." },
+            "sidebarWidth": { "type": "integer", "minimum": 1, "description": "Width in px of the full sidebar (from xl)." },
+            "railWidth": { "type": "integer", "minimum": 1, "description": "Width in px of the rail (lg to xl, or the collapsed sidebar)." },
+            "sideColumnWidth": { "type": "integer", "minimum": 1, "description": "Width in px of the side column of an editor." },
+            "sectionNavWidth": { "type": "integer", "minimum": 1, "description": "Width in px of the section navigation of a settings page." },
+            "control": { "$ref": "#/$defs/touchSize", "description": "Height in px of a control; touch below lg and with a coarse pointer." },
+            "controlSmall": { "$ref": "#/$defs/touchSize", "description": "Height in px of a small control (row icon buttons, chips, pager); touch below md and with a coarse pointer." },
+            "navItem": { "$ref": "#/$defs/touchSize", "description": "Height in px of a navigation home; touch below lg and with a coarse pointer." },
+            "navSubItem": { "$ref": "#/$defs/touchSize", "description": "Height in px of a navigation entry below a home; touch below lg and with a coarse pointer." },
+            "row": {
+              "type": "object",
+              "properties": { "comfortable": { "type": "integer", "minimum": 1 }, "compact": { "type": "integer", "minimum": 1 } },
+              "required": ["comfortable", "compact"],
+              "additionalProperties": false
+            },
+            "gutter": {
+              "type": "object",
+              "description": "Page gutter in px: compact below md, default from md.",
+              "properties": { "compact": { "type": "integer", "minimum": 0 }, "default": { "type": "integer", "minimum": 0 } },
+              "required": ["compact", "default"],
+              "additionalProperties": false
+            },
+            "saveBarHeight": { "type": "integer", "minimum": 1 }
+          },
+          "required": ["formWidth", "workspaceWidth", "insetMax"],
+          "additionalProperties": false
+        },
+        "readingMeasure": { "type": "integer", "description": "Width of the reading column of bx-page-frame in ch.", "minimum": 20, "maximum": 100 },
+        "asideWidth": { "type": "integer", "description": "Width in px of a column beside the reading column at the content edge (the section index of a legal page from the xl breakpoint, utility grid-cols-aside).", "minimum": 1 },
+        "pageColumnWidth": { "type": "integer", "description": "Width in px of the reading column of a content page (bx-managed-page): head, text and contact band.", "minimum": 320 },
+        "pageHeadMediaStackedMaxHeight": { "type": "integer", "description": "Optional stacked page-head picture cap in px; defaults to 288 (18 rem) for older token files.", "minimum": 1 },
+        "pageWideWidth": { "type": "integer", "description": "Width in px to which the hero image and the card grid of a content page break out of the reading column.", "minimum": 320 },
+        "stickyGap": { "type": "integer", "description": "Space between the sticky header and an element that sticks below it (the section index of a legal page), and below that element, as a multiple of space.unit; it must be a step of space.scale. 12 x 4 px = 48 px.", "minimum": 1 },
+        "scale": {
+          "type": "object",
+          "description": "Large-screen scale: from viewport width `from` px the root font size grows linearly to `max` percent at width `to` px (4K at 100 % scaling).",
+          "properties": {
+            "from": { "type": "integer", "minimum": 1 },
+            "to": { "type": "integer", "minimum": 2 },
+            "max": { "type": "integer", "minimum": 100, "maximum": 200 }
+          },
+          "required": ["from", "to", "max"],
+          "additionalProperties": false
+        },
+        "readingWidth": {
+          "type": "integer",
+          "description": "Maximum width of running text in ch.",
+          "minimum": 20,
+          "maximum": 100
+        },
+        "statementWidth": {
+          "type": "integer",
+          "description": "Maximum width of the text of a statement in ch. A ch is the width of a zero, wider than the average letter: 37 ch hold up to about 55 characters of running text in Jost, which keeps a line within 60 characters (R-21-21).",
+          "minimum": 20,
+          "maximum": 60
+        },
+        "sectionGap": {
+          "type": "integer",
+          "description": "Vertical padding of a statement and of the tile grid from the md breakpoint up as a multiple of space.unit; it must be a step of space.scale (tools/tokens/check.mjs). 20 x 4 px = 80 px.",
+          "minimum": 1
+        },
+        "sectionGapMobile": {
+          "type": "integer",
+          "description": "Vertical padding of a statement and of the tile grid below the md breakpoint as a multiple of space.unit; it must be a step of space.scale. 12 x 4 px = 48 px.",
+          "minimum": 1
+        },
+        "statementGap": {
+          "type": "integer",
+          "description": "Gap between the text and the illustration of a statement as a multiple of space.unit; it must be a step of space.scale. 8 x 4 px = 32 px.",
+          "minimum": 1
+        },
+        "footerGap": {
+          "type": "integer",
+          "description": "Vertical padding of the footer from the md breakpoint up as a multiple of space.unit; it must be a step of space.scale. 8 x 4 px = 32 px.",
+          "minimum": 1
+        },
+        "sectionGapMd": {
+          "type": "integer",
+          "description": "Optional: vertical padding of a statement and of the tile grid at the md breakpoint only (md up to lg) as a multiple of space.unit; a step of space.scale. Without it md uses sectionGap, as before; from the lg breakpoint sectionGap applies.",
+          "minimum": 1
+        },
+        "frame": {
+          "type": "object",
+          "description": "Optional page frame (default off): the public shell becomes a centred box of `width` px with the shadow of the `elevation` level around it; the content column inside keeps contentMaxWidth. Example: width 1600 (100 rem) around the 1280 px (80 rem) column.",
+          "properties": {
+            "width": { "type": "integer", "description": "Width of the frame in px.", "minimum": 320 },
+            "elevation": { "enum": ["low", "medium", "high"], "description": "Elevation level of the shadow around the frame." }
+          },
+          "required": ["width", "elevation"],
+          "additionalProperties": false
+        },
+        "footerGapMobile": {
+          "type": "integer",
+          "description": "Vertical padding of the footer below the md breakpoint as a multiple of space.unit; it must be a step of space.scale. 5 x 4 px = 20 px.",
+          "minimum": 1
+        }
+      },
+      "required": ["headerHeight", "logoHeight", "contentsBarHeight", "headerBlur", "contentMaxWidth", "contentMaxWidthLarge", "gutter", "readingMeasure", "readingWidth", "asideWidth", "pageColumnWidth", "pageWideWidth", "stickyGap", "scale", "statementWidth", "sectionGap", "sectionGapMobile", "statementGap", "footerGap", "footerGapMobile", "admin"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["color", "themes", "roles", "font", "type", "space", "radius", "elevation", "motion", "breakpoints", "z", "texture", "glass", "layout"],
+  "additionalProperties": false,
+  "$defs": {
+    "projectColor": {
+      "type": "object",
+      "properties": {
+        "light": { "$ref": "#/$defs/hex" },
+        "dark": { "$ref": "#/$defs/hex" },
+        "on": {
+          "description": "Text colour on this role: one hex or a value per scheme; requires 4.5:1.",
+          "oneOf": [
+            { "$ref": "#/$defs/hex" },
+            {
+              "type": "object",
+              "properties": {
+                "light": { "$ref": "#/$defs/hex" },
+                "dark": { "$ref": "#/$defs/hex" }
+              },
+              "required": ["light", "dark"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "use": { "enum": ["ground", "graphic"], "default": "ground" }
+      },
+      "required": ["light", "dark"],
+      "additionalProperties": false
+    },
+    "categoricalColors": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "maxLength": 48 },
+          "light": { "$ref": "#/$defs/hex" },
+          "dark": { "$ref": "#/$defs/hex" },
+          "use": { "enum": ["ground", "graphic"] }
+        },
+        "required": ["name", "light", "dark"],
+        "additionalProperties": false
+      }
+    },
+    "buttonSize": {
+      "type": "object",
+      "properties": {
+        "minHeight": { "type": "integer", "description": "Minimum height in px.", "minimum": 24 },
+        "paddingX": { "type": "integer", "description": "Horizontal padding in px.", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "hex": { "type": "string", "description": "Colour as #rrggbb.", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "font": {
+      "type": "object",
+      "properties": {
+        "family": { "type": "string", "minLength": 1 },
+        "fallbacks": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1
+        },
+        "source": {
+          "type": "string",
+          "description": "Package or origin of the font files, with licence.",
+          "minLength": 1
+        }
+      },
+      "required": ["family", "fallbacks", "source"],
+      "additionalProperties": false
+    },
+    "fontAlias": {
+      "type": "object",
+      "description": "Role that uses the font defined under another key (today always sans), so one definition serves several roles.",
+      "properties": { "use": { "enum": ["sans"] } },
+      "required": ["use"],
+      "additionalProperties": false
+    },
+    "displayStyle": {
+      "type": "object",
+      "properties": {
+        "step": {
+          "type": "number",
+          "description": "Exponent of the ratio relative to base; fractions allowed (1.5, 0.7).",
+          "minimum": -3,
+          "maximum": 8
+        },
+        "stepMobile": {
+          "type": "number",
+          "description": "Optional: the step below the md breakpoint (the -m utility). Without it the style drops steps by the mobile rule (two from step 4, one from step 1, none below).",
+          "minimum": -3,
+          "maximum": 8
+        },
+        "weight": { "type": "integer", "description": "Font weight.", "minimum": 100, "maximum": 900 },
+        "line": { "enum": ["heading", "body"], "description": "Which line height applies." },
+        "lineHeight": {
+          "type": "number",
+          "description": "Optional per-role unitless line height.",
+          "minimum": 0.8,
+          "maximum": 2.5
+        },
+        "letterSpacing": { "type": "number", "description": "Letter spacing in em.", "minimum": -0.2, "maximum": 0.5 }
+      },
+      "required": ["step", "weight", "line", "letterSpacing"],
+      "additionalProperties": false
+    },
+    "denseStyle": {
+      "type": "object",
+      "properties": {
+        "size": { "type": "integer", "description": "Size in px.", "minimum": 6, "maximum": 96 },
+        "sizeCompact": {
+          "type": "integer",
+          "description": "Size in px below the md breakpoint (optional); emitted as --bx-dense-<style>-size there and as text-dense-<style>-compact.",
+          "minimum": 6,
+          "maximum": 96
+        },
+        "weight": { "type": "integer", "description": "Font weight.", "minimum": 100, "maximum": 900 },
+        "lineHeight": { "type": "number", "description": "Line height (unitless).", "minimum": 0.8, "maximum": 2.5 },
+        "letterSpacing": { "type": "number", "description": "Letter spacing in em.", "minimum": -0.2, "maximum": 0.5 },
+        "tabular": { "type": "boolean", "description": "Tabular figures (tnum): digits of equal width, for counts and columns." }
+      },
+      "required": ["size", "weight", "lineHeight", "letterSpacing"],
+      "additionalProperties": false
+    },
+    "elevationLevel": {
+      "type": "object",
+      "properties": {
+        "y": { "type": "integer", "description": "Vertical offset in px.", "minimum": 0 },
+        "blur": { "type": "integer", "description": "Blur in px.", "minimum": 0 },
+        "spread": { "type": "integer", "description": "Spread in px." },
+        "opacity": { "type": "number", "description": "Opacity of the shadow role.", "minimum": 0, "maximum": 1 }
+      },
+      "required": ["y", "blur", "spread", "opacity"],
+      "additionalProperties": false
+    },
+    "curve": {
+      "type": "array",
+      "description": "Cubic Bezier control points x1, y1, x2, y2.",
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "seeds": {
+          "type": "object",
+          "properties": {
+            "primary": { "$ref": "#/$defs/hex" },
+            "secondary": { "$ref": "#/$defs/hex" },
+            "tertiary": { "$ref": "#/$defs/hex" },
+            "neutral": { "$ref": "#/$defs/hex" }
+          },
+          "required": ["primary", "secondary", "tertiary", "neutral"],
+          "additionalProperties": false
+        },
+        "surface": { "$ref": "#/$defs/schemeHex", "description": "Page background; the roles background and surface equal it exactly." },
+        "heading": { "$ref": "#/$defs/schemeHex" },
+        "link": { "$ref": "#/$defs/schemeHex" },
+        "text-variant": { "$ref": "#/$defs/schemeHex" },
+        "card": { "$ref": "#/$defs/schemeHex" },
+        "line": { "$ref": "#/$defs/schemeHex" },
+        "texture": {
+          "type": "object",
+          "properties": { "tint": { "$ref": "#/$defs/hex" } },
+          "required": ["tint"],
+          "additionalProperties": false
+        },
+        "shadow": {
+          "$ref": "#/$defs/schemeHex",
+          "description": "Optional tinted shadow colour (for example navy) that replaces the role shadow (black) in both schemes; without it the shadows stay black with their opacity."
+        }
+      },
+      "required": ["name", "seeds", "surface", "heading", "link", "texture"],
+      "additionalProperties": false
+    },
+    "schemeHex": {
+      "type": "object",
+      "properties": { "light": { "$ref": "#/$defs/hex" }, "dark": { "$ref": "#/$defs/hex" } },
+      "required": ["light", "dark"],
+      "additionalProperties": false
+    },
+    "roleDef": {
+      "description": "A role is a tone of a seed palette, a tone relative to the theme background (offset in tone steps, clamped to 0..100) or a fixed colour of the theme that the contrast correction never moves.",
+      "oneOf": [
+        { "$ref": "#/$defs/toneRole" },
+        { "$ref": "#/$defs/offsetRole" },
+        { "$ref": "#/$defs/fixedRole" },
+        { "$ref": "#/$defs/aliasRole" }
+      ]
+    },
+    "touchSize": {
+      "type": "object",
+      "properties": { "default": { "type": "integer", "minimum": 1 }, "touch": { "type": "integer", "minimum": 1 } },
+      "required": ["default", "touch"],
+      "additionalProperties": false
+    },
+    "aliasRole": {
+      "description": "The same colour as another role of the scheme: the admin surface roles name the surface roles they use.",
+      "type": "object",
+      "properties": { "alias": { "type": "string", "minLength": 1 } },
+      "required": ["alias"],
+      "additionalProperties": false
+    },
+    "toneRole": {
+      "type": "object",
+      "properties": {
+        "palette": {
+          "enum": ["primary", "secondary", "tertiary", "neutral", "neutral-variant", "error", "success", "warning", "info"],
+          "description": "Tonal palette of a seed; neutral-variant is derived from the neutral seed."
+        },
+        "tone": { "type": "integer", "description": "HCT tone, 0 black to 100 white.", "minimum": 0, "maximum": 100 }
+      },
+      "required": ["palette", "tone"],
+      "additionalProperties": false
+    },
+    "offsetRole": {
+      "type": "object",
+      "properties": {
+        "palette": { "const": "surface", "description": "Palette with the hue and (capped) chroma of the theme background." },
+        "offset": {
+          "type": "integer",
+          "description": "Signed tone steps from the tone of the theme background.",
+          "minimum": -100,
+          "maximum": 100
+        }
+      },
+      "required": ["palette", "offset"],
+      "additionalProperties": false
+    },
+    "fixedRole": {
+      "type": "object",
+      "properties": {
+        "fixed": {
+          "enum": [
+            "surface",
+            "heading",
+            "link",
+            "texture.tint",
+            "text-variant",
+            "card",
+            "line"
+          ],
+          "description": "Colour of the theme (scheme dependent for surface, heading and link)."
+        }
+      },
+      "required": ["fixed"],
+      "additionalProperties": false
+    },
+    "scheme": {
+      "type": "object",
+      "properties": {
+        "primary": { "$ref": "#/$defs/roleDef" },
+        "on-primary": { "$ref": "#/$defs/roleDef" },
+        "primary-container": { "$ref": "#/$defs/roleDef" },
+        "on-primary-container": { "$ref": "#/$defs/roleDef" },
+        "secondary": { "$ref": "#/$defs/roleDef" },
+        "on-secondary": { "$ref": "#/$defs/roleDef" },
+        "secondary-container": { "$ref": "#/$defs/roleDef" },
+        "on-secondary-container": { "$ref": "#/$defs/roleDef" },
+        "tertiary": { "$ref": "#/$defs/roleDef" },
+        "on-tertiary": { "$ref": "#/$defs/roleDef" },
+        "tertiary-container": { "$ref": "#/$defs/roleDef" },
+        "on-tertiary-container": { "$ref": "#/$defs/roleDef" },
+        "error": { "$ref": "#/$defs/roleDef" },
+        "on-error": { "$ref": "#/$defs/roleDef" },
+        "error-container": { "$ref": "#/$defs/roleDef" },
+        "on-error-container": { "$ref": "#/$defs/roleDef" },
+        "success": { "$ref": "#/$defs/roleDef" },
+        "on-success": { "$ref": "#/$defs/roleDef" },
+        "success-container": { "$ref": "#/$defs/roleDef" },
+        "on-success-container": { "$ref": "#/$defs/roleDef" },
+        "warning": { "$ref": "#/$defs/roleDef" },
+        "on-warning": { "$ref": "#/$defs/roleDef" },
+        "warning-container": { "$ref": "#/$defs/roleDef" },
+        "on-warning-container": { "$ref": "#/$defs/roleDef" },
+        "info": { "$ref": "#/$defs/roleDef" },
+        "on-info": { "$ref": "#/$defs/roleDef" },
+        "info-container": { "$ref": "#/$defs/roleDef" },
+        "on-info-container": { "$ref": "#/$defs/roleDef" },
+        "background": { "$ref": "#/$defs/roleDef" },
+        "on-background": { "$ref": "#/$defs/roleDef" },
+        "surface": { "$ref": "#/$defs/roleDef" },
+        "on-surface": { "$ref": "#/$defs/roleDef" },
+        "surface-variant": { "$ref": "#/$defs/roleDef" },
+        "on-surface-variant": { "$ref": "#/$defs/roleDef" },
+        "surface-dim": { "$ref": "#/$defs/roleDef" },
+        "surface-bright": { "$ref": "#/$defs/roleDef" },
+        "surface-container-lowest": { "$ref": "#/$defs/roleDef" },
+        "glass": { "$ref": "#/$defs/roleDef" },
+        "surface-container-low": { "$ref": "#/$defs/roleDef" },
+        "surface-container": { "$ref": "#/$defs/roleDef" },
+        "surface-container-high": { "$ref": "#/$defs/roleDef" },
+        "surface-container-highest": { "$ref": "#/$defs/roleDef" },
+        "outline": { "$ref": "#/$defs/roleDef" },
+        "outline-variant": { "$ref": "#/$defs/roleDef" },
+        "inverse-surface": { "$ref": "#/$defs/roleDef" },
+        "inverse-on-surface": { "$ref": "#/$defs/roleDef" },
+        "inverse-primary": { "$ref": "#/$defs/roleDef" },
+        "primary-fixed": { "$ref": "#/$defs/roleDef" },
+        "primary-fixed-dim": { "$ref": "#/$defs/roleDef" },
+        "on-primary-fixed": { "$ref": "#/$defs/roleDef" },
+        "on-primary-fixed-variant": { "$ref": "#/$defs/roleDef" },
+        "secondary-fixed": { "$ref": "#/$defs/roleDef" },
+        "secondary-fixed-dim": { "$ref": "#/$defs/roleDef" },
+        "on-secondary-fixed": { "$ref": "#/$defs/roleDef" },
+        "on-secondary-fixed-variant": { "$ref": "#/$defs/roleDef" },
+        "tertiary-fixed": { "$ref": "#/$defs/roleDef" },
+        "tertiary-fixed-dim": { "$ref": "#/$defs/roleDef" },
+        "on-tertiary-fixed": { "$ref": "#/$defs/roleDef" },
+        "on-tertiary-fixed-variant": { "$ref": "#/$defs/roleDef" },
+        "surface-tint": { "$ref": "#/$defs/roleDef" },
+        "focus-ring": { "$ref": "#/$defs/roleDef" },
+        "shadow": { "$ref": "#/$defs/roleDef" },
+        "scrim": { "$ref": "#/$defs/roleDef" },
+        "heading": { "$ref": "#/$defs/roleDef" },
+        "text-variant": { "$ref": "#/$defs/roleDef" },
+        "card": { "$ref": "#/$defs/roleDef" },
+        "line": { "$ref": "#/$defs/roleDef" },
+        "link": { "$ref": "#/$defs/roleDef" },
+        "texture-tint": { "$ref": "#/$defs/roleDef" },
+        "band-muted": { "$ref": "#/$defs/roleDef" },
+        "on-band-muted": { "$ref": "#/$defs/roleDef" },
+        "band-dark": { "$ref": "#/$defs/roleDef" },
+        "band-dark-end": { "$ref": "#/$defs/roleDef" },
+        "on-band-dark": { "$ref": "#/$defs/roleDef" },
+        "on-band-dark-variant": { "$ref": "#/$defs/roleDef" },
+        "on-band-dark-link": { "$ref": "#/$defs/roleDef" },
+        "on-band-dark-accent": { "$ref": "#/$defs/roleDef" },
+        "on-band-dark-line": { "$ref": "#/$defs/roleDef" },
+        "on-band-dark-fill": {
+          "type": "object",
+          "properties": {
+            "alpha": { "type": "number", "minimum": 0, "maximum": 0.5 }
+          },
+          "required": ["alpha"],
+          "additionalProperties": false
+        },
+        "band-deeper": { "$ref": "#/$defs/roleDef" },
+        "diagram-line": { "$ref": "#/$defs/roleDef" },
+        "diagram-accent": { "$ref": "#/$defs/roleDef" },
+        "diagram-step": { "$ref": "#/$defs/roleDef" },
+        "on-diagram-step": { "$ref": "#/$defs/roleDef" },
+        "admin-chrome": { "$ref": "#/$defs/roleDef" },
+        "admin-canvas": { "$ref": "#/$defs/roleDef" },
+        "admin-card": { "$ref": "#/$defs/roleDef" },
+        "admin-hover": { "$ref": "#/$defs/roleDef" },
+        "admin-selected": { "$ref": "#/$defs/roleDef" },
+        "admin-indicator": { "$ref": "#/$defs/roleDef" },
+        "admin-line": { "$ref": "#/$defs/roleDef" },
+        "chart-1": { "$ref": "#/$defs/roleDef" },
+        "chart-2": { "$ref": "#/$defs/roleDef" }
+      },
+      "required": [
+        "primary",
+        "on-primary",
+        "primary-container",
+        "on-primary-container",
+        "secondary",
+        "on-secondary",
+        "secondary-container",
+        "on-secondary-container",
+        "tertiary",
+        "on-tertiary",
+        "tertiary-container",
+        "on-tertiary-container",
+        "error",
+        "on-error",
+        "error-container",
+        "on-error-container",
+        "success",
+        "on-success",
+        "success-container",
+        "on-success-container",
+        "warning",
+        "on-warning",
+        "warning-container",
+        "on-warning-container",
+        "info",
+        "on-info",
+        "info-container",
+        "on-info-container",
+        "background",
+        "on-background",
+        "surface",
+        "on-surface",
+        "surface-variant",
+        "on-surface-variant",
+        "surface-dim",
+        "surface-bright",
+        "surface-container-lowest",
+        "glass",
+        "surface-container-low",
+        "surface-container",
+        "surface-container-high",
+        "surface-container-highest",
+        "outline",
+        "outline-variant",
+        "inverse-surface",
+        "inverse-on-surface",
+        "inverse-primary",
+        "primary-fixed",
+        "primary-fixed-dim",
+        "on-primary-fixed",
+        "on-primary-fixed-variant",
+        "secondary-fixed",
+        "secondary-fixed-dim",
+        "on-secondary-fixed",
+        "on-secondary-fixed-variant",
+        "tertiary-fixed",
+        "tertiary-fixed-dim",
+        "on-tertiary-fixed",
+        "on-tertiary-fixed-variant",
+        "surface-tint",
+        "focus-ring",
+        "shadow",
+        "scrim",
+        "heading",
+        "link",
+        "texture-tint"
+      ],
+      "additionalProperties": false,
+      "description": "Every role is defined for light and dark on its own tones (R-21-04)."
+    },
+    "contrastPairs": {
+      "type": "array",
+      "description": "Pairing matrix of design/contrast-pairs.json (R-93-02).",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "foreground": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "A role name, or brand-<key> for a colour of color.brand (the logo colours, R-21-54)."
+          },
+          "background": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "minRatio": { "type": "number", "minimum": 3, "maximum": 21 },
+          "kind": { "enum": ["text", "large-text", "non-text", "logo"] },
+          "exemptIn": {
+            "type": "array",
+            "description": "Schemes in which a miss is reported as \"exempt (brand)\" instead of failing the build; only for a brand colour (a logotype is exempt from WCAG 1.4.11, R-21-54).",
+            "items": { "enum": ["light", "dark"] },
+            "uniqueItems": true
+          },
+          "note": { "type": "string" }
+        },
+        "required": ["foreground", "background", "minRatio", "kind"],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "kind": { "const": "text" }
+          },
+          "required": ["kind"]
+        },
+        "then": {
+          "properties": {
+            "minRatio": { "type": "number", "minimum": 4.5 }
+          }
+        }
+      }
+    }
+  }
+}

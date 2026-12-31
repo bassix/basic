@@ -1,0 +1,8 @@
+<bx-admin-kpi-tile
+  icon="badge"
+  [heading]="'admin.dashboard.kpi.contact.title' | transloco"
+  [groups]="contactGroups()"
+  [loading]="contactLoading()"
+  [problem]="contactProblem()"
+  (retry)="reloadContact()"
+/>

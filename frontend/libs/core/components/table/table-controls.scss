@@ -1,0 +1,63 @@
+@reference "#basic.css";
+
+:host {
+  input[type='checkbox'] {
+    @apply size-5 shrink-0 cursor-pointer accent-primary;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    &:is(:disabled, [aria-disabled='true']) {
+      @apply cursor-not-allowed;
+    }
+  }
+
+  .sort {
+    @apply -mx-2 inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-sm px-2 hover:bg-surface-container-highest;
+
+    bx-icon {
+      @apply size-4;
+
+      &[data-direction='ascending'] {
+        @apply rotate-180;
+      }
+
+      &[data-direction='none'] {
+        @apply text-on-surface-variant;
+      }
+    }
+  }
+
+  [data-type='number'] .sort {
+    @apply flex-row-reverse;
+  }
+
+  .row-link {
+    @apply rounded-sm text-primary underline underline-offset-4;
+  }
+
+  .pagination {
+    @apply flex flex-wrap items-center justify-between gap-3;
+  }
+
+  .step {
+    @apply inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-md border border-outline px-4 text-primary hover:bg-surface-container-low aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent;
+
+    bx-icon {
+      @apply size-5;
+    }
+
+    .back {
+      @apply rotate-180;
+    }
+  }
+
+  .position {
+    @apply text-on-surface-variant;
+  }
+
+  :is(caption, .sr-only) {
+    @apply sr-only;
+  }
+}

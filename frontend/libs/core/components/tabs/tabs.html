@@ -1,0 +1,30 @@
+<div
+  #list
+  class="list bx-needs-js"
+  role="tablist"
+  [attr.aria-label]="label()"
+  [class.overflow-start]="overflowStart()"
+  [class.overflow-end]="overflowEnd()"
+  (scroll)="measureOverflow()"
+>
+  @for (tab of tabs(); track tab.id; let index = $index) {
+    <button
+      #tab
+      type="button"
+      role="tab"
+      [id]="tab.tabId"
+      [attr.aria-selected]="index === selected()"
+      [attr.aria-controls]="tab.id"
+      [attr.tabindex]="index === (selected() < 0 ? 0 : selected()) ? 0 : -1"
+      [attr.aria-label]="tab.badge() !== undefined ? tab.label() + ' ' + tab.badge() : null"
+      (click)="selected.set(index)"
+    >
+      @if (tab.badge() !== undefined) {
+        <span class="badge" aria-hidden="true">{{ tab.badge() }}</span>
+      }
+      <span>{{ tab.label() }}</span>
+    </button>
+  }
+</div>
+<ng-content select="[tab-tools]" />
+<ng-content />

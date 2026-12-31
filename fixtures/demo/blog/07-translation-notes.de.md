@@ -1,0 +1,4 @@
+---
+{"title":"Die Absicht mitübersetzen","slug":"die-absicht-mitubersetzen","excerpt":"Wenn Demo Studio eine weitere Sprache vorbereitet, fragen wir zuerst nach der Aufgabe des Textes."}
+---
+Wenn Demo Studio eine weitere Sprache vorbereitet, fragen wir zuerst nach der Aufgabe des Textes. Ein Button soll weiterhin eine Handlung benennen; ein Teaser soll den Nutzen des Artikels erklären. Eine Übersetzung Satz für Satz kann die Wörter bewahren und trotzdem diese Absicht verlieren. Namen, Datumsangaben und technische Kennungen halten wir konsistent. Danach lesen wir die ganze Seite ohne Vorlage. Klingt ein Satz übernommen, formulieren wir ihn natürlicher. Ein zweiter Durchgang prüft Links und Überschriften. Sieben verständliche Seiten helfen mehr als sieben Kopien derselben holprigen Formulierung.

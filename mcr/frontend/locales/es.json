@@ -1,0 +1,48 @@
+{
+  "title": "Sala de control",
+  "nav": { "start": "Inicio" },
+  "start": { "heading": "Sala de control" },
+  "dashboard": {
+    "tokens": {
+      "fresh": "nuevos",
+      "processed": "procesados (con caché)",
+      "explanation": "Nuevos: entrada sin caché + salida + escritura en caché. Procesados (con caché): nuevos + lectura de caché de entrada."
+    }
+  },
+  "services": {
+    "loading": "Comprobando los servicios…",
+    "error": "No se pudo cargar la lista de servicios. ¿Está ejecutándose el servidor de la sala de control?",
+    "open": "Abrir",
+    "groups": {
+      "stack": "Stack",
+      "repository": "Repositorio",
+      "models": "Modelos",
+      "controlRoom": "Sala de control",
+      "project": "Proyecto"
+    },
+    "health": { "up": "En línea", "down": "Fuera de línea", "unknown": "No comprobado" },
+    "labels": {
+      "website": "Sitio web",
+      "admin": "Admin",
+      "styleGuide": "Guía de estilo",
+      "mail": "Capturador de correo",
+      "adminer": "Adminer",
+      "phpmyadmin": "phpMyAdmin",
+      "dozzle": "Dozzle",
+      "giteaRepository": "Repositorio",
+      "giteaIssues": "Issues",
+      "giteaPulls": "Pull requests",
+      "giteaActions": "Acciones",
+      "giteaMilestones": "Hitos",
+      "releaseIssue": "Versión actual",
+      "openWebui": "Open WebUI",
+      "ollama": "Ollama",
+      "mcrApi": "API de la sala de control",
+      "mcrLegacy": "Sala de control (vistas clásicas)",
+      "plan": "Plan",
+      "docs": "Documentación",
+      "snapshot": "Instantánea",
+      "releaseLadder": "Escalera de versiones"
+    }
+  }
+}

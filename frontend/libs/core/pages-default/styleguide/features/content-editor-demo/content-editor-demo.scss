@@ -1,0 +1,25 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  .badges {
+    @apply mb-4 flex flex-wrap items-center gap-2;
+  }
+
+  bx-content-preview {
+    @apply mb-4;
+  }
+
+  .note {
+    @apply mt-3 text-body-2 text-on-surface-variant;
+  }
+
+  .part-label {
+    @apply mb-2 text-body-2 text-on-surface-variant;
+  }
+}
+
+:host .actions {
+  @apply flex flex-wrap gap-3;
+}

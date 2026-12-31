@@ -1,0 +1,79 @@
+@reference "#basic.css";
+
+:host {
+  @apply col-span-full grid min-w-0 grid-cols-1 3xl:col-span-4;
+
+  .usage {
+    @apply flex flex-col gap-3 transition-opacity duration-150 motion-reduce:transition-none;
+
+    &[data-stale] {
+      @apply opacity-50;
+    }
+  }
+
+  // figures beside the chart; with enlarged text the chart goes below them
+  .overview {
+    @apply flex flex-col gap-3 md:flex-row md:flex-wrap md:gap-6;
+  }
+
+  .numbers {
+    @apply max-w-full md:w-50 md:shrink-0;
+  }
+
+  .trend {
+    @apply min-w-0 md:flex-1 md:basis-80;
+  }
+
+  .details {
+    @apply mt-3 flex flex-col gap-3 md:flex-row md:items-center md:gap-6;
+  }
+
+  .facts {
+    @apply flex min-w-0 flex-1 flex-col gap-3 md:flex-row md:flex-wrap md:gap-x-6;
+  }
+
+  // the first fact stands below the figures, the others share the width of the chart
+  .fact {
+    @apply min-w-0 text-dense-table text-on-surface-variant wrap-anywhere md:flex-1 md:basis-30;
+
+    &:first-child {
+      @apply max-w-full md:w-50 md:flex-none;
+    }
+  }
+
+  dt {
+    @apply text-dense-label weight-regular;
+  }
+
+  dd {
+    @apply flex min-w-0 gap-2;
+  }
+
+  .name {
+    @apply min-w-0 truncate weight-medium text-on-surface;
+  }
+
+  .count {
+    @apply shrink-0;
+  }
+
+  .shape {
+    @apply w-3/5 rounded-sm bg-surface-container-highest;
+  }
+
+  .message {
+    @apply text-dense-section text-on-surface;
+  }
+
+  .ways {
+    @apply mt-3 flex flex-wrap gap-2;
+  }
+
+  .problem {
+    @apply mb-4;
+  }
+
+  .open {
+    @apply shrink-0 max-md:flex;
+  }
+}

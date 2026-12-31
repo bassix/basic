@@ -1,0 +1,144 @@
+<cdk-tree
+  cdkDropList
+  [cdkDropListSortingDisabled]="true"
+  [cdkDropListAutoScrollStep]="12"
+  [dataSource]="nodes()"
+  [childrenAccessor]="children"
+  [expansionKey]="key"
+  [trackBy]="track"
+  [attr.aria-label]="'media.folders' | transloco"
+>
+  <cdk-tree-node
+    *cdkTreeNodeDef="let node"
+    [cdkTreeNodePadding]="node.indent"
+    cdkDrag
+    [cdkDragData]="node"
+    [cdkDragDisabled]="!draggable() || busy() || !node.folder || node.kind !== 'folder'"
+    [cdkDragStartDelay]="{ touch: 250, mouse: 0 }"
+    (cdkDragMoved)="dragMoved($event)"
+    (cdkDragEnded)="dragEnded($event)"
+    [cdkTreeNodePaddingIndent]="16"
+    [cdkTreeNodeTypeaheadLabel]="node.name"
+    [isExpandable]="expandable(node)"
+    [isExpanded]="expanded().has(node.id)"
+    [attr.aria-selected]="
+      node.kind === 'folder' ? active() && node.id === (selectedId() ?? 'root') : null
+    "
+    [class.selected]="node.kind === 'folder' && active() && node.id === (selectedId() ?? 'root')"
+    [attr.data-row-state]="
+      dropTarget()?.id === node.id && dropTarget()?.position === 'inside'
+        ? 'drop-target'
+        : node.kind === 'folder' && active() && node.id === (selectedId() ?? 'root')
+          ? 'selected'
+          : null
+    "
+    [class.drop-before]="dropTarget()?.id === node.id && dropTarget()?.position === 'before'"
+    [class.drop-after]="dropTarget()?.id === node.id && dropTarget()?.position === 'after'"
+    [class.drop-inside]="dropTarget()?.id === node.id && dropTarget()?.position === 'inside'"
+    [attr.aria-label]="node.name"
+    [attr.data-folder-id]="node.kind === 'folder' ? node.id : null"
+    (expandedChange)="expansion(node, $event)"
+    (activation)="activate(node)"
+    (focusin)="rovingId.set(node.id)"
+  >
+    @if (node.kind === 'folder') {
+      @if (draggable()) {
+        @if (node.id === 'root') {
+          <span class="handle-spacer" aria-hidden="true"></span>
+        } @else {
+          <bx-drag-handle
+            cdkDragHandle
+            [disabled]="busy() || !node.folder"
+            [label]="'media.folderMove.drag' | transloco: { name: node.name }"
+          />
+        }
+      }
+      @if (expandable(node)) {
+        <button
+          type="button"
+          class="toggle"
+          tabindex="-1"
+          cdkTreeNodeToggle
+          [attr.aria-label]="
+            'media.tree.' + (expanded().has(node.id) ? 'collapse' : 'expand')
+              | transloco: { name: node.name }
+          "
+        >
+          <bx-icon [name]="expanded().has(node.id) ? 'keyboard_arrow_down' : 'chevron_right'" />
+        </button>
+      } @else {
+        <span class="toggle-spacer"></span>
+      }
+      <button
+        type="button"
+        class="folder-name"
+        tabindex="-1"
+        [attr.aria-label]="node.name"
+        (click)="activate(node)"
+      >
+        {{ node.name }}
+        @if (node.empty) {
+          <span class="empty">{{ 'media.tree.empty' | transloco }}</span>
+        }
+      </button>
+      @if (node.id !== 'root' && permissions().length > 0) {
+        <bx-menu-button
+          icon="more_vert"
+          align="end"
+          touch
+          placement="auto"
+          [triggerTabIndex]="rovingId() === node.id ? 0 : -1"
+          [label]="'media.folderActionsFor' | transloco: { name: node.name }"
+          (click)="$event.stopPropagation()"
+          (keydown)="$event.stopPropagation()"
+          (pointerdown)="$event.stopPropagation()"
+        >
+          @for (entry of folderActions; track entry.action) {
+            @if (permissions().includes(entry.permission)) {
+              <button
+                type="button"
+                role="menuitem"
+                tabindex="-1"
+                class="menu-action"
+                [class.delete-folder]="entry.action === 'delete'"
+                [disabled]="busy()"
+                (click)="actionRequested.emit({ id: node.id, action: entry.action })"
+              >
+                {{ entry.key | transloco }}
+              </button>
+            }
+          }
+        </bx-menu-button>
+      }
+    } @else if (node.kind === 'pages') {
+      @if (node.branch; as branch) {
+        <bx-pagination
+          class="branch-pages"
+          [attr.data-branch]="node.parent"
+          [label]="'media.pages' | transloco"
+          mode="local"
+          [layout]="paginationLayout()"
+          [page]="branch.page"
+          [pages]="branch.pages"
+          [size]="size()"
+          [sizeChoices]="profile.options"
+          [total]="branch.loading || branch.error ? null : branch.total"
+          [state]="branch.loading ? 'loading' : branch.error ? 'error' : 'success'"
+          (click)="$event.stopPropagation()"
+          (keydown)="$event.stopPropagation()"
+          (paginationChange)="paginate(node, $event)"
+        />
+      }
+    } @else {
+      <span [attr.role]="node.kind === 'loading' ? 'status' : null">{{ node.name }}</span>
+      @if (node.kind === 'error') {
+        <button type="button" (click)="activate(node)">{{ 'media.retry' | transloco }}</button>
+      }
+    }
+  </cdk-tree-node>
+</cdk-tree>
+@if (dropTarget(); as target) {
+  <p class="drop-feedback" role="status">
+    {{ 'media.folderMove.' + target.position | transloco }}: {{ target.name }}
+  </p>
+}

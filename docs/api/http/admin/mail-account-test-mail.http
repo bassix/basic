@@ -1,0 +1,21 @@
+# Invalid test-mail input cannot enqueue or send a message. Administrator session only.
+
+### [negative] malformed test mail is refused
+POST {{base}}/api/admin/mail-account/test-mail
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"version": 1, "id": "not-a-uuid"}
+
+> {%
+    client.test("[negative] malformed test mail is refused", () => {
+        try {
+            client.assert(response.status === 400 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] malformed test mail is refused");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] malformed test mail is refused");
+            throw error;
+        }
+    });
+%}

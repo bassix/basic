@@ -1,0 +1,12 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Nieuwe reactie – {{ branding.siteName }}{% endblock %}
+{% block content %}
+Een nieuwe reactie wacht op moderatie.
+
+Bericht: {{ fields.post }}
+Naam: {{ fields.name }}
+Reactie:
+{{ fields.message }}
+
+Reactie controleren: {{ publicOrigin }}{{ fields.path }}
+{% endblock %}

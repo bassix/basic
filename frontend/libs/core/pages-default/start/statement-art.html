@@ -1,0 +1,51 @@
+<svg class="art" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
+  @switch (variant()) {
+    @case ('code') {
+      <rect class="frame" x="40" y="40" width="400" height="280" rx="24" />
+      <rect class="bar-quiet" x="40" y="40" width="400" height="48" rx="24" />
+      <circle class="dot-a" cx="76" cy="64" r="8" />
+      <circle class="dot-b" cx="104" cy="64" r="8" />
+      <circle class="dot-c" cx="132" cy="64" r="8" />
+      <rect class="block-inner" x="72" y="112" width="336" height="176" rx="16" />
+      <rect class="block-deep" x="120" y="152" width="240" height="96" rx="12" />
+      <path
+        class="bracket"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M168 172 L132 200 L168 228"
+      />
+      <path
+        class="bracket"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M312 172 L348 200 L312 228"
+      />
+      <path class="slash" stroke-linecap="round" d="M262 168 L218 232" />
+      <rect class="line-a" x="96" y="264" width="120" height="8" rx="4" />
+      <rect class="line-b" x="228" y="264" width="64" height="8" rx="4" />
+    }
+    @case ('languages') {
+      <circle class="disc-a" cx="150" cy="130" r="82" />
+      <circle class="disc-b" cx="240" cy="130" r="82" />
+      <circle class="disc-c" cx="330" cy="130" r="82" />
+      <circle class="disc-d" cx="150" cy="230" r="82" />
+      <circle class="disc-e" cx="240" cy="230" r="82" />
+      <circle class="disc-f" cx="330" cy="230" r="82" />
+      <circle class="spot" cx="150" cy="130" r="14" />
+      <circle class="spot" cx="240" cy="130" r="14" />
+      <circle class="spot" cx="330" cy="130" r="14" />
+      <circle class="spot" cx="150" cy="230" r="14" />
+      <circle class="spot" cx="240" cy="230" r="14" />
+      <circle class="spot" cx="330" cy="230" r="14" />
+    }
+    @default {
+      <rect class="swatch-a" x="40" y="40" width="400" height="44" rx="12" />
+      <rect class="swatch-b" x="40" y="100" width="340" height="44" rx="12" />
+      <rect class="swatch-c" x="40" y="160" width="400" height="44" rx="12" />
+      <rect class="swatch-d" x="40" y="220" width="280" height="44" rx="12" />
+      <rect class="swatch-e" x="40" y="280" width="360" height="44" rx="12" />
+      <circle class="swatch-dot" cx="412" cy="122" r="28" />
+      <circle class="swatch-dot" cx="372" cy="242" r="28" />
+    }
+  }
+</svg>

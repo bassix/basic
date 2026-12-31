@@ -1,0 +1,67 @@
+<bx-dialog
+  [heading]="'admin.customers.invite.title' | transloco"
+  [open]="open()"
+  [closeGuard]="guardClose"
+  (openChange)="$event || close()"
+  [locked]="busy()"
+>
+  <form class="form" novalidate (submit)="save($event)">
+    <fieldset [bxBusyFields]="busy()">
+      <bx-form-field
+        [label]="'admin.users.field.email' | transloco"
+        [required]="true"
+        [error]="fieldError('email')"
+        ><bx-input type="email" autocomplete="email" [formField]="draft.email"
+      /></bx-form-field>
+      <bx-form-field
+        [label]="'account.register.name' | transloco"
+        [error]="fieldError('displayName')"
+        ><bx-input autocomplete="name" [formField]="draft.displayName"
+      /></bx-form-field>
+      <bx-form-field
+        [label]="'admin.users.field.locale' | transloco"
+        [hint]="'admin.customers.invite.localeHint' | transloco"
+        [error]="fieldError('locale')"
+        ><bx-select
+          [options]="language.options()"
+          [formField]="draft.locale"
+          [placeholder]="'admin.users.invite.siteDefault' | transloco"
+      /></bx-form-field>
+    </fieldset>
+    <p>{{ 'admin.customers.invite.note' | transloco }}</p>
+    <bx-admin-save-recovery [failure]="saveFailure" />
+    @if (taken()?.text ?? error(); as error) {
+      <bx-alert tone="error"
+        >{{ error | transloco }}
+        @if (taken()?.customer; as id) {
+          <a [routerLink]="['/customers', id]">{{ 'admin.customers.invite.open' | transloco }}</a>
+        }
+      </bx-alert>
+    }
+    <div class="buttons">
+      <bx-button variant="secondary" [disabled]="busy()" (click)="cancel()">{{
+        'admin.users.cancel' | transloco
+      }}</bx-button
+      ><bx-button type="submit" [loading]="busy()">{{
+        'admin.customers.invite.send' | transloco
+      }}</bx-button>
+    </div>
+  </form>
+</bx-dialog>
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="leaving()"
+  (openChange)="$event || answer(false)"
+>
+  <p>{{ 'admin.people.leave' | transloco }}</p>
+  <ng-container dialog-actions>
+    @if (leaving()) {
+      <bx-button variant="secondary" (click)="answer(false)">{{
+        'admin.settings.leave.stay' | transloco
+      }}</bx-button>
+      <bx-button variant="danger" (click)="answer(true)">{{
+        'admin.settings.leave.discard' | transloco
+      }}</bx-button>
+    }
+  </ng-container>
+</bx-dialog>

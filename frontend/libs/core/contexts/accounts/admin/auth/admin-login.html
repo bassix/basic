@@ -1,0 +1,67 @@
+<bx-admin-auth-page heading="auth.login.title">
+  @if (notice) {
+    <bx-alert tone="info" [heading]="'auth.login.notice.' + notice | transloco" />
+  }
+
+  <form
+    method="post"
+    action="#"
+    class="form"
+    novalidate
+    [attr.aria-busy]="busy() ? 'true' : null"
+    (submit)="onSubmit($event)"
+  >
+    <fieldset [bxBusyFields]="busy()">
+      <bx-form-field
+        [label]="'auth.login.email' | transloco"
+        [required]="true"
+        [error]="error('email')"
+      >
+        <bx-input
+          type="email"
+          name="email"
+          autocomplete="username"
+          [value]="form.email().value()"
+          (valueChange)="form.email().value.set($event)"
+          (touch)="form.email().markAsTouched()"
+        />
+      </bx-form-field>
+
+      <bx-form-field
+        [label]="'auth.login.password' | transloco"
+        [required]="true"
+        [error]="error('password')"
+      >
+        <bx-input
+          type="password"
+          name="password"
+          autocomplete="current-password"
+          [value]="form.password().value()"
+          (valueChange)="form.password().value.set($event)"
+          (touch)="form.password().markAsTouched()"
+        />
+      </bx-form-field>
+
+      <bx-form-field [hint]="'auth.devices.rememberHint' | transloco">
+        <bx-checkbox [(checked)]="remember">{{ 'auth.devices.remember' | transloco }}</bx-checkbox>
+      </bx-form-field>
+    </fieldset>
+    <bx-auth-form-trap [token]="token.current()" [(hp)]="hp" />
+
+    @let state = outcome();
+    @if (state.kind === 'rate-limited') {
+      <bx-rate-limit-notice [retryAfter]="state.retryAfter" />
+    } @else if (state.kind === 'refused') {
+      <bx-alert tone="error" [heading]="'auth.login.refused.title' | transloco">{{
+        'auth.login.refused.text' | transloco
+      }}</bx-alert>
+    } @else if (state.kind === 'unavailable') {
+      <bx-alert tone="error" [heading]="'auth.login.unavailable.title' | transloco">{{
+        'auth.login.unavailable.text' | transloco
+      }}</bx-alert>
+    }
+
+    <bx-button type="submit" [loading]="busy()">{{ 'auth.login.submit' | transloco }}</bx-button>
+  </form>
+  <a class="link" routerLink="/forgot-password">{{ 'auth.login.forgot' | transloco }}</a>
+</bx-admin-auth-page>

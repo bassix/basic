@@ -1,0 +1,74 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-4;
+
+  h3 {
+    @apply scroll-mt-20;
+  }
+
+  .form {
+    @apply flex flex-col gap-4;
+  }
+
+  .section {
+    @apply flex flex-col gap-4 rounded-md border border-outline-variant bg-surface p-4 md:p-6;
+  }
+
+  // One size for the group and its cards, as on the other settings pages; the group stands apart by its space.
+  h2 {
+    @apply mt-4 text-dense-section text-heading;
+  }
+
+  h3 {
+    @apply text-dense-section text-heading;
+  }
+
+  .credential {
+    @apply flex min-w-0 flex-col items-start gap-2 text-label;
+  }
+
+  .credential output {
+    @apply max-w-full select-all font-mono text-body-2 whitespace-pre-wrap break-all;
+  }
+
+  .fields {
+    @apply grid gap-4 md:grid-cols-2;
+  }
+
+  .link:focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
+
+  .choice {
+    @apply flex min-w-0 flex-col gap-1;
+  }
+
+  .choice legend {
+    @apply mb-1 text-label text-on-surface-variant;
+  }
+
+  .link {
+    @apply text-primary underline;
+  }
+
+  .test-form {
+    @apply flex flex-col items-start gap-4;
+  }
+
+  h3 + .note {
+    @apply -mt-2;
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .stages {
+    @apply flex flex-col gap-2 text-body-2;
+  }
+
+  .status {
+    @apply mr-auto text-body-2 text-on-surface-variant;
+  }
+}

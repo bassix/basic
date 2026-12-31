@@ -1,0 +1,40 @@
+@reference "#basic.css";
+
+// the overview of the legal documents: a card per kind, a line per language that opens its editor
+:host {
+  @apply flex flex-col gap-4;
+
+  h2 + .note,
+  h3 + .note,
+  .heading + .note {
+    @apply -mt-2;
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .kinds {
+    @apply grid gap-4 lg:grid-cols-3;
+  }
+
+  .documents {
+    @apply flex flex-col;
+  }
+
+  .document {
+    @apply flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 rounded-sm py-2 text-on-surface no-underline hover:underline;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .language {
+    @apply min-w-0 flex-1 text-body-1;
+  }
+
+  .changed {
+    @apply basis-full text-body-2 text-on-surface-variant;
+  }
+}

@@ -1,0 +1,44 @@
+# Persona mailboxes of the mail sink (#1668), added by bin/docker-list.sh only when the environment file sets MAIL_PERSONAS=1
+# (modes dev and staging; never prod). Admin, Editorial and Contact log in with the e-mail address of their role account and
+# a mailbox password of their own; values come only from .env interpolation and are never literals here (docs/docker.md).
+# SMTP and IMAP require authentication; mail to Editorial or Contact lands in their mailbox, every other recipient in the
+# Admin mailbox (the built-in Default, the catch-all). The web interface cannot change these settings (LockSettings).
+# The application sends with the Admin login: MAILER_DSN and MAIL_SINK_DSN name the same authenticated sink, and the
+# fixture bounds (MAIL_TEST_*) admit exactly this endpoint and these three identities before any credential is opened.
+x-persona-required: &persona-required
+  MAIL_TEST_SMTP_HOST: mailer
+  MAIL_TEST_SMTP_PORT: "1025"
+  MAIL_TEST_SMTP_ENCRYPTION: none
+  MAIL_TEST_SMTP_USERS: ${MAIL_PERSONA_ADMIN:?MAIL_PERSONAS=1 needs MAIL_PERSONA_ADMIN},${MAIL_PERSONA_EDITORIAL:?MAIL_PERSONAS=1 needs MAIL_PERSONA_EDITORIAL},${MAIL_PERSONA_CONTACT:?MAIL_PERSONAS=1 needs MAIL_PERSONA_CONTACT}
+  MAIL_TEST_IMAP_HOST: mailer
+  MAIL_TEST_IMAP_PORT: "1143"
+  MAIL_TEST_IMAP_ENCRYPTION: none
+  MAIL_TEST_IMAP_USER: ${MAIL_PERSONA_ADMIN}
+  MAIL_TEST_IMAP_USERS: ${MAIL_PERSONA_ADMIN},${MAIL_PERSONA_EDITORIAL},${MAIL_PERSONA_CONTACT}
+  # The host part stays the sink; only the login comes from .env. The address keeps its @, which PHP and Symfony read as user.
+  MAILER_DSN: smtp://${MAIL_PERSONA_ADMIN}:${MAIL_PERSONA_ADMIN_PASSWORD:?MAIL_PERSONAS=1 needs MAIL_PERSONA_ADMIN_PASSWORD}@mailer:1025
+  MAIL_SINK_DSN: smtp://${MAIL_PERSONA_ADMIN}:${MAIL_PERSONA_ADMIN_PASSWORD}@mailer:1025
+services:
+  mailer:
+    environment:
+      ServerOptions__AuthenticationRequired: "true"
+      ServerOptions__SmtpAllowAnyCredentials: "false"
+      ServerOptions__DeliverMessagesToUsersDefaultMailbox: "false"
+      ServerOptions__LockSettings: "true"
+      ServerOptions__Users__0__Username: ${MAIL_PERSONA_ADMIN:?MAIL_PERSONAS=1 needs MAIL_PERSONA_ADMIN}
+      ServerOptions__Users__0__Password: ${MAIL_PERSONA_ADMIN_PASSWORD:?MAIL_PERSONAS=1 needs MAIL_PERSONA_ADMIN_PASSWORD}
+      ServerOptions__Users__0__DefaultMailbox: ${MAILER_MAILBOX:-Default}
+      ServerOptions__Users__1__Username: ${MAIL_PERSONA_EDITORIAL:?MAIL_PERSONAS=1 needs MAIL_PERSONA_EDITORIAL}
+      ServerOptions__Users__1__Password: ${MAIL_PERSONA_EDITORIAL_PASSWORD:?MAIL_PERSONAS=1 needs MAIL_PERSONA_EDITORIAL_PASSWORD}
+      ServerOptions__Users__1__DefaultMailbox: Editorial
+      ServerOptions__Users__2__Username: ${MAIL_PERSONA_CONTACT:?MAIL_PERSONAS=1 needs MAIL_PERSONA_CONTACT}
+      ServerOptions__Users__2__Password: ${MAIL_PERSONA_CONTACT_PASSWORD:?MAIL_PERSONAS=1 needs MAIL_PERSONA_CONTACT_PASSWORD}
+      ServerOptions__Users__2__DefaultMailbox: Contact
+      ServerOptions__Mailboxes__0__Name: Editorial
+      ServerOptions__Mailboxes__0__Recipients: ${MAIL_PERSONA_EDITORIAL}
+      ServerOptions__Mailboxes__1__Name: Contact
+      ServerOptions__Mailboxes__1__Recipients: ${MAIL_PERSONA_CONTACT}
+  php:
+    environment: *persona-required
+  worker:
+    environment: *persona-required

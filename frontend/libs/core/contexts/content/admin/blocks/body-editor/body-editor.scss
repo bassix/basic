@@ -1,0 +1,46 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-4;
+
+  .tools {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  .options {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  // the bar stays at the top of the preview's own scroll area; the width buttons resize the frame below it
+  .preview-bar {
+    @apply sticky top-0 z-raised flex flex-wrap items-center justify-between gap-3 bg-surface pb-3;
+  }
+
+  .preview {
+    @apply mx-auto w-full min-w-0 rounded-md border border-outline-variant p-4;
+
+    &[data-width='390'] {
+      @apply max-w-97.5;
+    }
+
+    &[data-width='1024'] {
+      @apply max-w-256;
+    }
+
+    &[data-width='1440'] {
+      @apply max-w-360;
+    }
+  }
+}
+
+.gallery-item {
+  @apply flex min-w-0 flex-col gap-4;
+
+  legend {
+    @apply mb-4 text-title text-heading wrap-break-word;
+  }
+}

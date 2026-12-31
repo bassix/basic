@@ -1,0 +1,149 @@
+<bx-admin-layout
+  [accountId]="session.me()?.id ?? null"
+  [navigation]="navigation()"
+  [breadcrumbs]="breadcrumbs()"
+  [heading]="heading()"
+  [mode]="mode()"
+  [status]="pageLabel.status()"
+  [meta]="meta()"
+  [pageActions]="pageLabel.actions()"
+  [listPage]="listPage()"
+>
+  <a
+    brand
+    class="brand-link"
+    routerLink="/"
+    [attr.aria-label]="'admin.dashboardLink' | transloco: { site: site() }"
+  >
+    <bx-logo [label]="site()" />
+  </a>
+  <a
+    brandRail
+    class="brand-link"
+    routerLink="/"
+    [attr.aria-label]="'admin.dashboardLink' | transloco: { site: site() }"
+  >
+    <bx-logo variant="mark" [label]="site()" />
+  </a>
+  <bx-logo drawerBrand aria-hidden="true" [label]="site()" />
+  <ng-container pageHelp>
+    @if (!activePage()?.hideHelp) {
+      <a class="chapter-help" [routerLink]="helpLink()">{{ 'admin.help.title' | transloco }}</a>
+    }
+  </ng-container>
+  <ng-container actions>
+    @if (session.me(); as me) {
+      <bx-command-palette
+        [session]="session"
+        [navigation]="navigation()"
+        [descriptors]="descriptors"
+      />
+      <button
+        type="button"
+        class="help-button"
+        routerLink="/help"
+        [attr.aria-label]="'admin.help.title' | transloco"
+      >
+        ?
+      </button>
+      <a class="view-website" [href]="website()" target="_blank" rel="noopener">
+        {{ 'admin.user.website' | transloco }}
+        <span class="visually-hidden">{{ 'link.external' | transloco }}</span>
+      </a>
+      <bx-menu-button
+        class="user"
+        describedBy="admin-user-identity"
+        icon="account_circle"
+        align="end"
+        placement="auto"
+        square
+        touch
+        [label]="'admin.user.menu' | transloco"
+      >
+        <bx-avatar menu-trigger aria-hidden="true" size="sm" [name]="me.displayName || me.email" />
+        <span menu-label>{{ 'admin.user.menu' | transloco }} {{ me.displayName || me.email }}</span>
+        <div id="admin-user-identity" class="identity" aria-hidden="true">
+          <strong class="text">{{ me.displayName || me.email }}</strong>
+          @if (me.displayName) {
+            <span>{{ me.email }}</span>
+          }
+          @for (profile of me.profiles; track profile) {
+            <span>{{ 'admin.users.profile.' + profile | transloco }}</span>
+          }
+        </div>
+        <button
+          type="button"
+          role="menuitem"
+          tabindex="-1"
+          class="item profile"
+          (click)="openProfile()"
+        >
+          {{ 'admin.user.profile' | transloco }}
+        </button>
+        <bx-admin-language-menu
+          [disabledHint]="profileEditing.blocked() ? 'admin-language-hint' : undefined"
+          submenu
+          touch
+          (chosen)="saveLanguage($event)"
+        />
+        @if (profileEditing.blocked()) {
+          <p id="admin-language-hint">{{ 'account.area.clean' | transloco }}</p>
+        }
+        @if (!theme.pinned) {
+          <div role="group" class="schemes" [attr.aria-label]="'appearance.scheme' | transloco">
+            <span>{{ 'appearance.scheme' | transloco }}</span>
+            @for (scheme of schemes; track scheme) {
+              <button
+                type="button"
+                bxMenuRadio
+                [checked]="theme.choice() === scheme"
+                (click)="theme.chooseScheme(scheme)"
+              >
+                {{ 'appearance.' + scheme | transloco }}
+              </button>
+            }
+          </div>
+        }
+        <a role="menuitem" tabindex="-1" class="item help" routerLink="/help">
+          {{ 'admin.help.title' | transloco }}
+        </a>
+        <a
+          role="menuitem"
+          tabindex="-1"
+          class="item website"
+          [href]="website()"
+          target="_blank"
+          rel="noopener"
+          >{{ 'admin.user.website' | transloco }}
+          <span class="visually-hidden">{{ 'link.external' | transloco }}</span></a
+        >
+        @if (session.can('admin.access')) {
+          <a
+            role="menuitem"
+            tabindex="-1"
+            class="item styleguide"
+            [href]="website() + '/styleguide'"
+            target="_blank"
+            rel="noopener"
+            >{{ 'shell.account.styleGuide' | transloco }}
+            <span class="visually-hidden">{{ 'link.external' | transloco }}</span></a
+          >
+        }
+        <button
+          type="button"
+          role="menuitem"
+          tabindex="-1"
+          class="item sign-out"
+          (click)="signOut()"
+        >
+          {{ 'admin.user.signOut' | transloco }}
+        </button>
+      </bx-menu-button>
+    }
+  </ng-container>
+  <router-outlet />
+</bx-admin-layout>
+<bx-media-upload-dock />
+<bx-toast-region />
+
+<bx-password-confirmation-dialog />

@@ -1,0 +1,48 @@
+{
+  "title": "Centrum sterowania",
+  "nav": { "start": "Start" },
+  "start": { "heading": "Centrum sterowania" },
+  "dashboard": {
+    "tokens": {
+      "fresh": "świeże",
+      "processed": "przetworzone (z pamięcią podręczną)",
+      "explanation": "Świeże: wejście bez pamięci podręcznej + wyjście + zapis do pamięci podręcznej. Przetworzone (z pamięcią podręczną): świeże + odczyt z pamięci podręcznej wejścia."
+    }
+  },
+  "services": {
+    "loading": "Sprawdzanie usług …",
+    "error": "Nie można załadować listy usług. Czy serwer centrum sterowania działa?",
+    "open": "Otwórz",
+    "groups": {
+      "stack": "Stack",
+      "repository": "Repozytorium",
+      "models": "Modele",
+      "controlRoom": "Centrum sterowania",
+      "project": "Projekt"
+    },
+    "health": { "up": "Dostępne", "down": "Niedostępne", "unknown": "Nie sprawdzono" },
+    "labels": {
+      "website": "Strona internetowa",
+      "admin": "Admin",
+      "styleGuide": "Przewodnik stylów",
+      "mail": "Przechwytywacz poczty",
+      "adminer": "Adminer",
+      "phpmyadmin": "phpMyAdmin",
+      "dozzle": "Dozzle",
+      "giteaRepository": "Repozytorium",
+      "giteaIssues": "Zgłoszenia",
+      "giteaPulls": "Pull requesty",
+      "giteaActions": "Akcje",
+      "giteaMilestones": "Kamienie milowe",
+      "releaseIssue": "Bieżące wydanie",
+      "openWebui": "Open WebUI",
+      "ollama": "Ollama",
+      "mcrApi": "API centrum sterowania",
+      "mcrLegacy": "Centrum sterowania (klasyczne widoki)",
+      "plan": "Plan",
+      "docs": "Dokumentacja",
+      "snapshot": "Migawka",
+      "releaseLadder": "Drabina wydań"
+    }
+  }
+}

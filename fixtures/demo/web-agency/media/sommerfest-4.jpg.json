@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "sommerfest-4",
+  "prompt": "a table full of colourful summer salads, fruit and drinks on a rooftop terrace with potted plants and string lights, no people, golden hour, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 626865700,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Das Sommerbuffet",
+      "en": "The summer buffet",
+      "fr": "Le buffet d’été",
+      "es": "El bufé de verano",
+      "it": "Il buffet estivo",
+      "nl": "Het zomerbuffet",
+      "pl": "Letni bufet"
+    },
+    "alt": {
+      "de": "Salate, Obst und Getränke stehen auf einem Tisch zwischen Pflanzen und Lichterketten.",
+      "en": "Salads, fruit and drinks sit on a table among plants and string lights.",
+      "fr": "Des salades, des fruits et des boissons sont disposés sur une table entre des plantes et des guirlandes lumineuses.",
+      "es": "Ensaladas, fruta y bebidas están sobre una mesa entre plantas y guirnaldas de luces.",
+      "it": "Insalate, frutta e bevande sono su un tavolo tra piante e fili di luci.",
+      "nl": "Salades, fruit en drankjes staan op een tafel tussen planten en lichtslingers.",
+      "pl": "Sałatki, owoce i napoje stoją na stole wśród roślin i girland świetlnych."
+    },
+    "caption": {
+      "de": "Das Buffet beim Sommerfest der fiktiven Agentur.",
+      "en": "The buffet at the fictional agency's summer party.",
+      "fr": "Le buffet de la fête d’été de l’agence fictive.",
+      "es": "El bufé de la fiesta de verano de la agencia ficticia.",
+      "it": "Il buffet della festa estiva dell’agenzia immaginaria.",
+      "nl": "Het buffet op het zomerfeest van het fictieve bureau.",
+      "pl": "Bufet podczas letniej imprezy fikcyjnej agencji."
+    }
+  }
+}

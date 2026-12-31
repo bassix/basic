@@ -1,0 +1,19 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex shrink-0 flex-col justify-end print:hidden;
+
+  // Keep the footer reachable even when JavaScript never measures the fixed notice.
+  &.visible {
+    @apply h-(--bx-consent-height);
+  }
+
+  bx-page-frame {
+    @apply fixed inset-x-0 bottom-0 z-overlay;
+    @apply w-full max-h-(--bx-consent-max-height) overflow-y-auto max-lg:block;
+    @apply pb-(--bx-consent-safe-bottom) pl-(--bx-consent-safe-left) pr-(--bx-consent-safe-right);
+
+    // Focus scrolls only to the hidden checkbox of the switch: the padding brings the drawn switch into view as well.
+    @apply scroll-py-4;
+  }
+}

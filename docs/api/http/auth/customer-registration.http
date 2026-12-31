@@ -1,0 +1,65 @@
+# Registration in the customer area `/api/customer/**` (module `customer_account`). The module is not available in the stock
+# starter, so every path answers 404 before a form token or a window is looked at. Where a host makes it available and it is
+# on: `POST /api/customer/register` answers the same empty 202 for every address and registration mode, with the form token of
+# `GET /api/forms/token?form=register`; `POST /api/customer/confirm/check` reads the link of the mail and
+# `POST /api/customer/confirm` redeems it with a password, both with the form token of `GET /api/forms/token?form=confirm`.
+
+### [negative] POST customer registration stays hidden or absent
+POST {{base}}/api/customer/register
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"email":"nobody@example.invalid","firstName":"Example","lastName":null,"locale":"en","hp":"","ts0":1,"ts":1,"nonce":"n","sig":"s"}
+
+> {%
+    client.test("[negative] POST customer registration stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer registration stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer registration stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer registration link check stays hidden or absent
+POST {{base}}/api/customer/confirm/check
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"token":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","hp":"","ts0":1,"ts":1,"nonce":"n","sig":"s"}
+
+> {%
+    client.test("[negative] POST customer registration link check stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer registration link check stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer registration link check stays hidden or absent");
+            throw error;
+        }
+    });
+%}
+
+### [negative] POST customer registration redemption stays hidden or absent
+POST {{base}}/api/customer/confirm
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"token":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","password":"not-a-real-password","hp":"","ts0":1,"ts":1,"nonce":"n","sig":"s"}
+
+> {%
+    client.test("[negative] POST customer registration redemption stays hidden or absent", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank");
+            client.log("HTTP-CHECK PASS [negative] POST customer registration redemption stays hidden or absent");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] POST customer registration redemption stays hidden or absent");
+            throw error;
+        }
+    });
+%}

@@ -1,0 +1,180 @@
+@use '../../basics/crowded-row' as row;
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .items {
+    @apply relative flex flex-wrap items-start gap-1;
+  }
+
+  // a flex item, not a line box: a link inside an inline box would add the line's strut and sit lower than a parent
+  li {
+    @apply relative flex flex-col;
+  }
+
+  // one item style: links, toggles and a group without a link (no address) look the same
+  a,
+  .toggle,
+  .group {
+    @apply inline-flex min-h-10 items-center gap-1 rounded-md px-3 text-label whitespace-nowrap text-on-surface-variant;
+  }
+
+  a,
+  .toggle {
+    &:hover {
+      @apply bg-surface-variant;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    &[aria-current='page'] {
+      @apply bg-primary-container text-on-primary-container;
+    }
+  }
+
+  .toggle {
+    @apply cursor-pointer;
+
+    &[data-current] {
+      @apply text-primary;
+    }
+
+    &[aria-expanded='true'] bx-icon {
+      @apply rotate-180;
+    }
+  }
+
+  bx-icon {
+    @apply size-5 transition-transform duration-150 ease-standard motion-reduce:transition-none;
+  }
+
+  // top: the submenu floats below its button
+  .submenu {
+    @apply absolute left-0 top-full z-dropdown mt-1 flex min-w-48 flex-col gap-1 rounded-lg border border-outline bg-surface p-2 shadow-medium;
+
+    a {
+      @apply flex w-full;
+    }
+  }
+}
+
+// Let crowded rows shrink inside the header without stretching short rows across the centre column.
+:host([data-priority]) {
+  nav {
+    @apply min-w-0;
+  }
+
+  .items {
+    @apply flex-nowrap;
+
+    &:not([data-measured]) {
+      @apply overflow-x-auto overscroll-x-contain;
+
+      // Browsers do not scroll to a focused link that is cut off but partly visible. This padding makes them bring it
+      // whole to the middle of the row, beside its neighbours and not over them (issue 3036).
+      @include row.focus-to-the-middle;
+
+      // Afterwards the entry stays whole at the edge while the row scrolls freely: a snap point would hold the wheel on
+      // Linux (issue 3021). It may stick only once the browser has scrolled: an entry that sticks at once is in view
+      // already, so the row would stay where it is and the entry would cover its neighbours.
+      > li {
+        @apply sticky;
+        @include row.never-sticks;
+
+        &:has(:focus-visible) {
+          @apply inset-x-0 z-raised bg-surface;
+          @include row.sticks-after-scrolling;
+        }
+      }
+
+      // Keep the ring inside the scroll port without changing the widths used for measurement.
+      a:focus-visible,
+      .toggle:focus-visible {
+        @apply -outline-offset-2;
+      }
+
+      // Without scripting, long labels must fit even in the narrow centre column. An entry that is wider than the padding
+      // above can lie across the middle and be cut off at the same time; browsers do not scroll to it either.
+      @media (scripting: none) {
+        @apply p-1;
+
+        > li {
+          @apply min-w-0;
+          @include row.at-most-half;
+
+          a {
+            @apply whitespace-normal wrap-anywhere hyphens-auto;
+          }
+        }
+      }
+    }
+  }
+
+  li {
+    @apply shrink-0;
+  }
+
+  // a moved item (and the idle More button) keeps its box for measuring but is neither seen nor focusable; it ends at the
+  // end of the row, so a box wider than a short row never adds to the width of the row or of the page (issue 2683)
+  .overflowed {
+    @apply pointer-events-none invisible absolute top-0 right-0;
+  }
+
+  // the More menu opens at the right edge of the row, its entries are listed one below the other
+  .more > .submenu {
+    @apply right-0 left-auto;
+  }
+}
+
+// side: a vertical list, the submenu opens in the list
+:host([data-orientation='side']) {
+  @apply w-full;
+
+  .items {
+    @apply w-full flex-col;
+  }
+
+  li,
+  a,
+  .toggle,
+  .group {
+    @apply w-full min-w-0 max-w-full;
+  }
+
+  // Operator labels remain readable with enlarged text; the priority+ header row keeps its one-line measurement.
+  a,
+  .toggle,
+  .group {
+    @apply max-sm:whitespace-normal max-sm:wrap-anywhere;
+  }
+
+  .toggle {
+    @apply justify-between;
+  }
+
+  // full-width rows with a touch-sized chevron at the row end
+  a,
+  .toggle {
+    @apply min-h-11;
+  }
+
+  .linked > .toggle {
+    @apply min-w-11 pe-3;
+  }
+
+  .submenu {
+    @apply static mt-0 min-w-0 gap-0 rounded-none border-0 bg-transparent p-0 pl-4 shadow-none;
+  }
+}
+
+// states for the style guide, the same look as the real ones
+:host([data-state='hover']) a {
+  @apply bg-surface-variant;
+}
+
+:host([data-state='focus']) a {
+  @apply outline-2 outline-offset-2 outline-focus-ring;
+}

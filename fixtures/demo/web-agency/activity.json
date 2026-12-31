@@ -1,0 +1,336 @@
+{
+  "contacts": [
+    {
+      "id": "new",
+      "name": "Mara Feld",
+      "email": "mara@example.invalid",
+      "subject": "Website für unser Kulturhaus",
+      "message": "Guten Tag, wir planen einen barrierefreien Auftritt für unser fiktives Kulturhaus. Können wir nächste Woche darüber sprechen?",
+      "locale": "de",
+      "status": "new",
+      "confirmation": true
+    },
+    {
+      "id": "needs-reply",
+      "name": "Olin Fablebrook",
+      "email": "olin@example.org",
+      "subject": "Accessible booking page",
+      "message": "Hello, we would like to simplify the booking page for our fictional studio. Could you suggest a first workshop?",
+      "locale": "en",
+      "status": "read",
+      "assign": true
+    },
+    {
+      "id": "answered",
+      "name": "Zofia Nowak",
+      "email": "zofia@example.invalid",
+      "subject": "Nowa strona pracowni",
+      "message": "Dzień dobry, czy mogą Państwo przygotować stronę naszej fikcyjnej pracowni? Zależy nam na prostej nawigacji.",
+      "locale": "pl",
+      "status": "read",
+      "confirmation": true,
+      "reply": {
+        "message": "Dziękujemy za wiadomość. Proponujemy warsztat, podczas którego ustalimy strukturę strony.",
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "done",
+      "name": "Camille Rivière",
+      "email": "camille@example.org",
+      "subject": "Merci pour la présentation",
+      "message": "Bonjour, merci pour la présentation du projet fictif. Nous avons toutes les informations nécessaires.",
+      "locale": "fr",
+      "status": "done",
+      "confirmation": true
+    },
+    {
+      "id": "spam",
+      "name": "Oferta Demo",
+      "email": "oferta@example.invalid",
+      "subject": "Oferta comercial ficticia",
+      "message": "Este mensaje ficticio muestra la cuarentena de solicitudes no deseadas.",
+      "locale": "es",
+      "status": "spam"
+    },
+    {
+      "id": "reply-failed",
+      "name": "Noor van Dijk",
+      "email": "noor@example.invalid",
+      "subject": "Planning van de nieuwe website",
+      "message": "Goedemiddag, kunnen jullie een planning maken voor onze fictieve website? We willen in het voorjaar starten.",
+      "locale": "nl",
+      "status": "read",
+      "assign": true,
+      "reply": {
+        "message": "Bedankt voor uw aanvraag. We sturen graag een voorstel voor de planning.",
+        "status": "failed"
+      }
+    },
+    {
+      "id": "new-it",
+      "name": "Luca Esempiovalle",
+      "email": "luca@example.org",
+      "subject": "Sito per una biblioteca",
+      "message": "Buongiorno, vorremmo un sito accessibile per la nostra biblioteca immaginaria. Possiamo organizzare un incontro?",
+      "locale": "it",
+      "status": "new",
+      "confirmation": false
+    }
+  ],
+  "mails": [
+    {
+      "id": "reset",
+      "occasion": "password-reset",
+      "role": "staff",
+      "email": "editor@example.invalid",
+      "subject": "Reset your password",
+      "status": "accepted"
+    },
+    {
+      "id": "invite",
+      "occasion": "invitation",
+      "role": "staff",
+      "email": "new-colleague@example.invalid",
+      "subject": "Invitation to the studio",
+      "status": "failed"
+    },
+    {
+      "id": "reset-failed",
+      "occasion": "password-reset",
+      "role": "staff",
+      "email": "reset-unavailable@example.invalid",
+      "subject": "Password reset delivery failed",
+      "status": "failed"
+    },
+    {
+      "id": "invite-accepted",
+      "occasion": "invitation",
+      "role": "staff",
+      "email": "invited-colleague@example.invalid",
+      "subject": "Invitation to the studio",
+      "status": "accepted"
+    },
+    {
+      "id": "changed",
+      "occasion": "password-changed",
+      "role": "staff",
+      "email": "editor@example.invalid",
+      "subject": "Your password was changed",
+      "status": "accepted"
+    },
+    {
+      "id": "reset-notice",
+      "occasion": "password-reset-notice",
+      "role": "staff",
+      "email": "editor@example.invalid",
+      "subject": "Your password was reset",
+      "status": "accepted"
+    },
+    {
+      "id": "reset-alert",
+      "occasion": "password-reset-requests",
+      "role": "system",
+      "email": "operator@example.invalid",
+      "subject": "Repeated password reset requests",
+      "status": "accepted"
+    },
+    {
+      "id": "doi",
+      "occasion": "newsletter_confirm",
+      "role": "visitor",
+      "email": "reader@example.invalid",
+      "subject": "Confirm your newsletter subscription",
+      "status": "accepted"
+    },
+    {
+      "id": "doi-bounced",
+      "occasion": "newsletter_confirm",
+      "role": "visitor",
+      "email": "unreachable@example.invalid",
+      "subject": "Confirm your newsletter subscription",
+      "status": "bounced"
+    },
+    {
+      "id": "test-delayed",
+      "occasion": "newsletter",
+      "role": "admin-test",
+      "email": "reviewer@example.invalid",
+      "subject": "Studio newsletter preview",
+      "status": "delayed"
+    },
+    {
+      "id": "assignment-notice",
+      "occasion": "contact-assignment",
+      "role": "staff",
+      "email": "contact-team@example.invalid",
+      "subject": "An enquiry was assigned to you",
+      "status": "accepted"
+    },
+    {
+      "id": "comment-notification",
+      "occasion": "comment-notification",
+      "role": "operator",
+      "email": "comments-team@example.invalid",
+      "subject": "A comment is waiting for moderation",
+      "status": "accepted"
+    },
+    {
+      "id": "account-test",
+      "occasion": "mail-account-test",
+      "role": "admin-test",
+      "email": "mail-reviewer@example.invalid",
+      "subject": "Mail account connection test",
+      "status": "accepted"
+    },
+    {
+      "id": "account-confirm",
+      "occasion": "account-confirm",
+      "role": "customer",
+      "email": "account-confirm@example.invalid",
+      "subject": "Confirm your e-mail address",
+      "status": "accepted"
+    },
+    {
+      "id": "account-invitation",
+      "occasion": "account-invitation",
+      "role": "customer",
+      "email": "account-invitation@example.invalid",
+      "subject": "Your customer account invitation",
+      "status": "accepted"
+    },
+    {
+      "id": "account-reactivated",
+      "occasion": "account-reactivated",
+      "role": "customer",
+      "email": "account-reactivated@example.invalid",
+      "subject": "Your account is active again",
+      "status": "accepted"
+    },
+    {
+      "id": "staff-access-granted",
+      "occasion": "staff-access-granted",
+      "role": "staff",
+      "email": "staff-access-granted@example.invalid",
+      "subject": "Your staff access is ready",
+      "status": "accepted"
+    },
+    {
+      "id": "account-exists",
+      "occasion": "account-exists",
+      "role": "customer",
+      "email": "account-exists@example.invalid",
+      "subject": "Your account",
+      "status": "accepted"
+    },
+    {
+      "id": "account-exists-staff",
+      "occasion": "account-exists-staff",
+      "role": "staff",
+      "email": "account-exists-staff@example.invalid",
+      "subject": "Your account without customer access",
+      "status": "accepted"
+    },
+    {
+      "id": "account-email-change",
+      "occasion": "account-email-change",
+      "role": "customer",
+      "email": "account-email-change@example.invalid",
+      "subject": "Confirm your new e-mail address",
+      "status": "accepted"
+    },
+    {
+      "id": "account-email-changed",
+      "occasion": "account-email-changed",
+      "role": "customer",
+      "email": "account-email-changed@example.invalid",
+      "subject": "Your e-mail address was changed",
+      "status": "accepted"
+    },
+    {
+      "id": "account-closed",
+      "occasion": "account-closed",
+      "role": "customer",
+      "email": "account-closed@example.invalid",
+      "subject": "Your account was closed",
+      "status": "accepted"
+    }
+  ],
+  "lists": [
+    {
+      "id": "studio",
+      "names": {
+        "de": "Demo: Studio-Neuigkeiten",
+        "en": "Demo: Studio news",
+        "fr": "Démo : actualités du studio",
+        "es": "Demo: Novedades del estudio",
+        "it": "Demo: Novità dello studio",
+        "nl": "Demo: Studionieuws",
+        "pl": "Demo: Wiadomości z pracowni"
+      },
+      "public": true
+    },
+    {
+      "id": "workshops",
+      "names": {
+        "de": "Demo: Workshops",
+        "en": "Demo: Workshops",
+        "fr": "Démo : ateliers",
+        "es": "Demo: Talleres",
+        "it": "Demo: Laboratori",
+        "nl": "Demo: Werksessies",
+        "pl": "Demo: Warsztaty"
+      },
+      "public": false
+    }
+  ],
+  "subscribers": [
+    {
+      "id": "pending",
+      "email": "pending-reader@example.invalid",
+      "locale": "de",
+      "status": "pending",
+      "lists": ["studio"]
+    },
+    {
+      "id": "confirmed",
+      "email": "confirmed-reader@example.invalid",
+      "locale": "en",
+      "status": "confirmed",
+      "lists": ["studio", "workshops"]
+    },
+    {
+      "id": "unsubscribed",
+      "email": "former-reader@example.invalid",
+      "locale": "fr",
+      "status": "unsubscribed",
+      "lists": ["studio"]
+    },
+    {
+      "id": "bounced",
+      "email": "bounced-reader@example.invalid",
+      "locale": "pl",
+      "status": "bounced",
+      "lists": ["workshops"]
+    },
+    {
+      "id": "blocked",
+      "email": "blocked-reader@example.invalid",
+      "locale": "it",
+      "status": "blocked",
+      "lists": ["studio"]
+    }
+  ],
+  "segments": [
+    {
+      "id": "studio",
+      "name": "Demo: Studio readers",
+      "list": "studio"
+    },
+    {
+      "id": "workshops",
+      "name": "Demo: Workshop readers",
+      "list": "workshops"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<ng-template #row let-item>
+  <li>
+    <div class="row">
+      @if (item.icon) {
+        <bx-icon [name]="item.icon" />
+      }
+      <span class="main">
+        <span class="title">{{ item.title }}</span>
+        @if (item.text) {
+          <span class="text">{{ item.text }}</span>
+        }
+      </span>
+      @if (item.meta) {
+        <span class="meta">{{ item.meta }}</span>
+      }
+    </div>
+  </li>
+</ng-template>
+
+@if (ordered()) {
+  <ol class="rows" role="list" [attr.aria-label]="label() || null">
+    @for (item of items(); track $index) {
+      <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: item }" />
+    }
+  </ol>
+} @else {
+  <ul class="rows" role="list" [attr.aria-label]="label() || null">
+    @for (item of items(); track $index) {
+      <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: item }" />
+    }
+  </ul>
+}

@@ -1,0 +1,285 @@
+[
+  { "foreground": "on-primary", "background": "primary", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-primary-container", "background": "primary-container", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-secondary", "background": "secondary", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-secondary-container", "background": "secondary-container", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-tertiary", "background": "tertiary", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-tertiary-container", "background": "tertiary-container", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-error", "background": "error", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-error-container", "background": "error-container", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-success", "background": "success", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-success-container", "background": "success-container", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-warning", "background": "warning", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-warning-container", "background": "warning-container", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-info", "background": "info", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-info-container", "background": "info-container", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-primary-fixed", "background": "primary-fixed", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-primary-fixed-variant", "background": "primary-fixed", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-secondary-fixed", "background": "secondary-fixed", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-secondary-fixed-variant", "background": "secondary-fixed", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-tertiary-fixed", "background": "tertiary-fixed", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-tertiary-fixed-variant", "background": "tertiary-fixed", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-surface", "background": "surface", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-surface-variant", "background": "surface-variant", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-background", "background": "background", "minRatio": 4.5, "kind": "text" },
+  {
+    "foreground": "inverse-on-surface",
+    "background": "inverse-surface",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Text on the inverse surface (snackbar, tooltip)."
+  },
+  {
+    "foreground": "outline",
+    "background": "surface",
+    "minRatio": 3,
+    "kind": "non-text",
+    "note": "Borders of cards, tables and form fields."
+  },
+  {
+    "foreground": "focus-ring",
+    "background": "surface",
+    "minRatio": 3,
+    "kind": "non-text",
+    "note": "Visible keyboard focus."
+  },
+  {
+    "foreground": "outline",
+    "background": "surface-variant",
+    "minRatio": 3,
+    "kind": "non-text",
+    "note": "Borders of cards, tables and form fields."
+  },
+  {
+    "foreground": "focus-ring",
+    "background": "surface-variant",
+    "minRatio": 3,
+    "kind": "non-text",
+    "note": "Visible keyboard focus."
+  },
+  {
+    "foreground": "focus-ring",
+    "background": "secondary-container",
+    "minRatio": 3,
+    "kind": "non-text",
+    "note": "Visible keyboard focus on the bar of a selection (issue 2614)."
+  },
+  {
+    "foreground": "focus-ring",
+    "background": "warning-container",
+    "minRatio": 3,
+    "kind": "non-text",
+    "note": "Visible keyboard focus on the report of a bulk action (issue 2614)."
+  },
+  {
+    "foreground": "primary",
+    "background": "surface",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Links and text buttons in body size on the page surface."
+  },
+  {
+    "foreground": "secondary",
+    "background": "surface",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Visited links on the page surface."
+  },
+  {
+    "foreground": "error",
+    "background": "surface",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Error messages and the required marker on the page surface; also the border of an invalid field."
+  },
+  {
+    "foreground": "error",
+    "background": "admin-card",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Destructive actions on the bar of a selection (issue 2614)."
+  },
+  {
+    "foreground": "on-surface-variant",
+    "background": "surface",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Help text, placeholders and captions on the page surface."
+  },
+  {
+    "foreground": "heading",
+    "background": "background",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Headings on the page background."
+  },
+  {
+    "foreground": "heading",
+    "background": "surface-container-low",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Headings on cards and sections."
+  },
+  {
+    "foreground": "link",
+    "background": "background",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Links on the page background."
+  },
+  {
+    "foreground": "link",
+    "background": "surface-container-low",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Links on cards and sections."
+  },
+  {
+    "foreground": "on-surface",
+    "background": "glass",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Body text on glass cards and the header, evaluated on the solid fallback fill (R-21-71)."
+  },
+  {
+    "foreground": "on-surface-variant",
+    "background": "glass",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Secondary text on glass cards and tiles, evaluated on the solid fallback fill."
+  },
+  {
+    "foreground": "heading",
+    "background": "glass",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Headings on glass cards, evaluated on the solid fallback fill."
+  },
+  {
+    "foreground": "link",
+    "background": "glass",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Links on glass cards and in the header, evaluated on the solid fallback fill."
+  },
+  {
+    "foreground": "brand-orange",
+    "background": "background",
+    "minRatio": 3,
+    "kind": "logo",
+    "exemptIn": [
+      "light"
+    ],
+    "note": "Brand orange (logo mark and wordmark, never themed) on the page background; a graphical object, exempt on light as a logotype (WCAG 1.4.11 does not apply to logos, R-21-54)."
+  },
+  {
+    "foreground": "brand-blue",
+    "background": "background",
+    "minRatio": 3,
+    "kind": "logo",
+    "note": "Brand blue (second logo ring and outline, never themed) on the page background (graphical object, not text)."
+  },
+  {
+    "foreground": "on-band-muted",
+    "background": "band-muted",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Text on the muted band."
+  },
+  {
+    "foreground": "heading",
+    "background": "band-muted",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Headings on the muted band."
+  },
+  {
+    "foreground": "link",
+    "background": "band-muted",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Links on the muted band."
+  },
+  {
+    "foreground": "on-surface-variant",
+    "background": "band-muted",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Lead text on the muted band."
+  },
+  {
+    "foreground": "on-band-dark",
+    "background": "band-dark",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Text and the inverse H1 on the dark band."
+  },
+  {
+    "foreground": "on-band-dark-variant",
+    "background": "band-dark",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Lead text, dates, metadata and breadcrumbs on the dark band."
+  },
+  {
+    "foreground": "on-band-dark-link",
+    "background": "band-dark",
+    "minRatio": 4.5,
+    "kind": "text",
+    "note": "Eyebrow and links on the dark band."
+  },
+  { "foreground": "on-band-dark", "background": "band-dark-end", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-band-dark-variant", "background": "band-dark-end", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-band-dark-link", "background": "band-dark-end", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-surface", "background": "surface-container-high", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-surface-variant", "background": "surface-container-high", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-surface", "background": "surface-container-low", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-surface-variant", "background": "surface-container-low", "minRatio": 4.5, "kind": "text" },
+  {
+    "foreground": "primary",
+    "background": "background",
+    "minRatio": 3,
+    "kind": "non-text",
+    "note": "Editorial callout and quote bars on the page background; primary on surface is also checked above."
+  },
+  {"foreground":"on-surface","background":"admin-canvas","minRatio":4.5,"kind":"text","note":"Admin surface roles (issue 2070, spec 6.1)."},
+  {"foreground":"on-surface-variant","background":"admin-canvas","minRatio":4.5,"kind":"text","note":"Admin surface roles (issue 2070, spec 6.1)."},
+  {"foreground":"on-surface","background":"admin-card","minRatio":4.5,"kind":"text","note":"Admin surface roles (issue 2070, spec 6.1)."},
+  {"foreground":"on-surface-variant","background":"admin-card","minRatio":4.5,"kind":"text","note":"Admin surface roles (issue 2070, spec 6.1)."},
+  {"foreground":"on-surface","background":"admin-chrome","minRatio":4.5,"kind":"text","note":"Admin surface roles (issue 2070, spec 6.1)."},
+  {"foreground":"on-surface-variant","background":"admin-chrome","minRatio":4.5,"kind":"text","note":"Admin surface roles (issue 2070, spec 6.1)."},
+  {"foreground":"on-surface","background":"admin-selected","minRatio":4.5,"kind":"text","note":"Admin surface roles (issue 2070, spec 6.1)."},
+  {"foreground":"on-surface-variant","background":"admin-selected","minRatio":4.5,"kind":"text","note":"Admin surface roles (issue 2070, spec 6.1)."},
+  {"foreground":"outline","background":"admin-hover","minRatio":3,"kind":"non-text","note":"Line of the rail home whose flyout is open (issue 2070): on the hover fill."},
+  {"foreground":"outline","background":"admin-selected","minRatio":3,"kind":"non-text","note":"Line of the open rail home that is also the current page's home."},
+  {"foreground":"outline","background":"admin-chrome","minRatio":3,"kind":"non-text","note":"The open mark against the chrome around the rail home."},
+  {"foreground":"heading","background":"admin-canvas","minRatio":4.5,"kind":"text","note":"Admin surface roles (issue 2070, spec 6.1)."},
+  {"foreground":"link","background":"admin-card","minRatio":4.5,"kind":"text","note":"Admin surface roles (issue 2070, spec 6.1)."},
+  {
+    "foreground": "diagram-line",
+    "background": "surface",
+    "minRatio": 3,
+    "kind": "non-text",
+    "note": "Lines and outlines of a diagram on the page."
+  },
+  {
+    "foreground": "diagram-accent",
+    "background": "surface",
+    "minRatio": 3,
+    "kind": "non-text",
+    "note": "Decisions, ways back and your own part in a diagram."
+  },
+  { "foreground": "on-diagram-step", "background": "diagram-step", "minRatio": 4.5, "kind": "text" },
+  {"foreground":"chart-1","background":"admin-card","minRatio":3,"kind":"non-text","note":"Series of a chart on a card (issue 2615)."},
+  {"foreground":"chart-2","background":"admin-card","minRatio":3,"kind":"non-text","note":"Series of a chart on a card (issue 2615)."},
+  { "foreground": "primary", "background": "surface-container", "minRatio": 3, "kind": "non-text" },
+  { "foreground": "heading", "background": "surface", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "primary", "background": "surface-container-low", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "on-surface", "background": "surface-variant", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "error", "background": "surface-variant", "minRatio": 4.5, "kind": "text" },
+  { "foreground": "outline", "background": "surface-container-low", "minRatio": 3, "kind": "non-text" },
+  { "foreground": "focus-ring", "background": "surface-container-low", "minRatio": 3, "kind": "non-text" },
+  { "foreground": "primary", "background": "surface-container-high", "minRatio": 4.5, "kind": "text" },
+  {"foreground":"surface","background":"on-surface","minRatio":4.5,"kind":"text","note":"Ink-active separate view-switch button."},
+  {"foreground":"primary","background":"primary-container","minRatio":3,"kind":"non-text","note":"Hairline of the tinted current chip."}
+]

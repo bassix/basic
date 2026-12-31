@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/bassix/basic/security/advisories/new
+    about: Security problems are reported in private. Please do not open an issue for them.

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="4" name="IntelliJ IDEA HTTP Client">
+  <testsuite tests="4" name="health" failures="0" errors="0" skip="0">
+    <testcase classname="http._smoke__Health" name="Response" time="0.459" />
+    <testcase classname="http._smoke__Health" name="[smoke] the stack answers" time="0.005" />
+    <testcase classname="http._smoke__Health" name="[smoke] database and queue are named" time="0.001" />
+    <testcase classname="http._smoke__Health" name="Response Handler" time="1.221" />
+  </testsuite>
+</testsuites>

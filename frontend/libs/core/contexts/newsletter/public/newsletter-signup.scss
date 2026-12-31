@@ -1,0 +1,65 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .form {
+    @apply flex flex-col gap-6;
+  }
+
+  // the honeypot is not part of the page for anyone: no box, no tab stop (tabindex), no reader (aria-hidden)
+  .hp {
+    @apply hidden;
+  }
+
+  .lists {
+    @apply m-0 flex min-w-0 flex-col gap-2 border-0 p-0;
+
+    legend {
+      @apply mb-2 text-label text-on-surface-variant;
+    }
+  }
+
+  // The placeholder follows the real form: gaps, address and optional name, localized consent, topic picker, button.
+  .placeholder {
+    @apply flex flex-col gap-6;
+  }
+
+  .ph-field,
+  .ph-lists {
+    @apply flex flex-col gap-2;
+  }
+
+  .ph-consent,
+  .ph-name {
+    @apply relative overflow-clip;
+
+    .ph-consent-copy,
+    .ph-name-copy {
+      @apply invisible;
+    }
+
+    > bx-skeleton,
+    .ph-name-skeleton {
+      @apply absolute inset-0;
+    }
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .actions bx-button {
+    @apply flex w-full sm:inline-flex sm:w-auto;
+  }
+
+  .link {
+    @apply underline;
+  }
+}
+
+@media (scripting: none) {
+  :host .placeholder {
+    @apply hidden;
+  }
+}

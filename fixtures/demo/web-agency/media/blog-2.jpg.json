@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "blog-2",
+  "prompt": "a stopwatch on a desk next to a laptop and a notebook, shallow depth of field, cool morning light, speed and performance mood, no people, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 3565672180,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Ladezeiten im Blick",
+      "en": "Keeping track of load times",
+      "fr": "Suivre les temps de chargement",
+      "es": "Seguimiento de los tiempos de carga",
+      "it": "Tempi di caricamento sotto controllo",
+      "nl": "Laadtijden in beeld",
+      "pl": "Czas ładowania pod kontrolą"
+    },
+    "alt": {
+      "de": "Eine Stoppuhr liegt neben einem Laptop und einem Notizbuch.",
+      "en": "A stopwatch sits beside a laptop and a notebook.",
+      "fr": "Un chronomètre est posé à côté d’un ordinateur portable et d’un carnet.",
+      "es": "Un cronómetro está junto a un portátil y un cuaderno.",
+      "it": "Un cronometro è posato accanto a un portatile e a un taccuino.",
+      "nl": "Een stopwatch ligt naast een laptop en een notitieboek.",
+      "pl": "Stoper leży obok laptopa i notatnika."
+    },
+    "caption": {
+      "de": "Illustration zum Performance-Beitrag der fiktiven Agentur.",
+      "en": "Illustration for the fictional agency's performance article.",
+      "fr": "Illustration de l’article de l’agence fictive consacré aux performances.",
+      "es": "Ilustración del artículo sobre rendimiento de la agencia ficticia.",
+      "it": "Immagine per l’articolo sulle prestazioni dell’agenzia immaginaria.",
+      "nl": "Illustratie bij het artikel over prestaties van het fictieve bureau.",
+      "pl": "Ilustracja do artykułu fikcyjnej agencji o wydajności."
+    }
+  }
+}

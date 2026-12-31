@@ -1,0 +1,76 @@
+<bx-customer-auth-page heading="auth.login.title">
+  @if (notice) {
+    <bx-alert tone="info" [heading]="notice | transloco" />
+  }
+  <form
+    class="form"
+    method="post"
+    action="#"
+    novalidate
+    [attr.aria-busy]="busy()"
+    (submit)="onSubmit($event)"
+  >
+    <fieldset [bxBusyFields]="busy()">
+      <bx-form-field
+        [label]="'auth.login.email' | transloco"
+        [required]="true"
+        [error]="error('email')"
+      >
+        <bx-input
+          type="email"
+          name="email"
+          autocomplete="username"
+          [value]="form.email().value()"
+          (valueChange)="form.email().value.set($event)"
+          (touch)="form.email().markAsTouched()"
+        />
+      </bx-form-field>
+      <bx-form-field
+        [label]="'auth.login.password' | transloco"
+        [required]="true"
+        [error]="error('password')"
+      >
+        <bx-input
+          type="password"
+          name="password"
+          autocomplete="current-password"
+          [value]="form.password().value()"
+          (valueChange)="form.password().value.set($event)"
+          (touch)="form.password().markAsTouched()"
+        />
+      </bx-form-field>
+      <bx-form-field [hint]="'auth.devices.rememberHint' | transloco">
+        <bx-checkbox name="remember" [(checked)]="remember">{{
+          'auth.devices.remember' | transloco
+        }}</bx-checkbox>
+      </bx-form-field>
+    </fieldset>
+    <bx-auth-form-trap [token]="token.current()" [(hp)]="hp" />
+    @let state = outcome();
+    @if (state.kind === 'rate-limited') {
+      <div class="outcome" tabindex="-1">
+        <bx-rate-limit-notice [retryAfter]="state.retryAfter" />
+      </div>
+    } @else if (state.kind === 'refused' || state.kind === 'unavailable') {
+      <div class="outcome" tabindex="-1">
+        <bx-alert tone="error" [heading]="signInErrors[state.kind].title | transloco">{{
+          signInErrors[state.kind].text | transloco
+        }}</bx-alert>
+      </div>
+    }
+    <bx-button type="submit" [loading]="busy()">{{ 'auth.login.submit' | transloco }}</bx-button>
+  </form>
+  <a class="link" [routerLink]="policy.path('account/forgot')">{{
+    'auth.login.forgot' | transloco
+  }}</a>
+  <ng-container links>
+    @if (policy.open()) {
+      <a class="link" [routerLink]="policy.path('account/register')">{{
+        'account.signIn.register' | transloco
+      }}</a>
+    }
+    <a class="link" [href]="administrationSignInAddress(policy.locale())">{{
+      'account.signIn.administration' | transloco
+    }}</a>
+  </ng-container>
+</bx-customer-auth-page>

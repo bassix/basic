@@ -1,0 +1,89 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  .spacing {
+    @apply flex flex-col gap-2;
+
+    li {
+      @apply flex items-center gap-4;
+    }
+
+    code {
+      @apply w-12 shrink-0;
+    }
+
+    .size {
+      @apply w-20 shrink-0 text-on-surface-variant;
+    }
+
+    .bar {
+      @apply h-4 rounded-sm bg-primary;
+
+      &[data-step='0'] {
+        @apply w-0;
+      }
+
+      &[data-step='0.5'] {
+        @apply w-0.5;
+      }
+
+      &[data-step='1'] {
+        @apply w-1;
+      }
+
+      &[data-step='1.5'] {
+        @apply w-1.5;
+      }
+
+      &[data-step='2'] {
+        @apply w-2;
+      }
+
+      &[data-step='3'] {
+        @apply w-3;
+      }
+
+      &[data-step='4'] {
+        @apply w-4;
+      }
+
+      &[data-step='5'] {
+        @apply w-5;
+      }
+
+      &[data-step='6'] {
+        @apply w-6;
+      }
+
+      &[data-step='8'] {
+        @apply w-8;
+      }
+
+      &[data-step='10'] {
+        @apply w-10;
+      }
+
+      &[data-step='12'] {
+        @apply w-12;
+      }
+
+      &[data-step='16'] {
+        @apply w-16;
+      }
+
+      &[data-step='20'] {
+        @apply w-20;
+      }
+
+      &[data-step='24'] {
+        @apply w-24;
+      }
+
+      &[data-step='32'] {
+        @apply w-32;
+      }
+    }
+  }
+}

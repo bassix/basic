@@ -1,0 +1,31 @@
+@use 'contact-layout' as contacts;
+@reference "#basic.css";
+
+:host {
+  @apply contents;
+
+  &.value-only {
+    @apply inline-flex min-h-5 max-w-full flex-wrap items-center gap-x-2 align-baseline;
+  }
+
+  @include contacts.rows('.links');
+  @include contacts.chat;
+
+  &.value-only .chat {
+    // Legal tables use smaller body text; keep the hit area inside the cell padding.
+    @apply -my-2.5;
+  }
+
+  .links {
+    @apply text-body-1 wrap-anywhere;
+  }
+
+  .channel {
+    @apply min-w-0 text-label;
+  }
+
+  .link {
+    @apply min-w-0 max-w-full rounded-sm wrap-anywhere text-link underline decoration-1 underline-offset-4 hover:decoration-2;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+}

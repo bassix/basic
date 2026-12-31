@@ -1,0 +1,58 @@
+@use '../../../components/table/cards-switch' as switch;
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-4;
+
+  // the controls alone: a size container around the whole list would hold the bulk bar, which is fixed on a phone
+  // Four filters in a line, each as wide as a date field needs for its date in every language (issue 2651): the line
+  // wraps before one gets narrower, whatever the status line says.
+  .outbox-controls {
+    --bx-bar-filters: --spacing(173);
+
+    @apply @container;
+  }
+
+  .outbox-controls bx-form-field {
+    @apply min-w-0 flex-1 basis-41 self-start;
+  }
+
+  .outbox-controls [bar-actions] {
+    @apply hidden items-center gap-2;
+
+    &.filters-active {
+      @apply md:flex;
+    }
+  }
+
+  .desktop-refresh {
+    @apply hidden;
+  }
+
+  .outbox,
+  .rows,
+  .match-count {
+    @apply flex min-w-0 flex-col gap-3;
+  }
+
+  .address-text {
+    @apply block wrap-anywhere;
+  }
+
+  .count {
+    @apply text-body-2 text-on-surface-variant;
+  }
+}
+
+// The desktop controls follow the width of the list (_cards-switch.scss), as in the Contact inbox, not the viewport.
+@container (width >= #{switch.$controls}) {
+  :host {
+    .outbox-controls [bar-actions] {
+      @apply flex;
+    }
+
+    .desktop-refresh {
+      @apply block;
+    }
+  }
+}

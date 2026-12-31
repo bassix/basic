@@ -1,0 +1,30 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  figure {
+    @apply m-0 flex flex-col gap-2;
+  }
+
+  .frame {
+    @apply aspect-16/9 w-full overflow-hidden rounded-lg bg-surface-variant;
+  }
+
+  iframe,
+  video {
+    @apply block size-full border-0;
+  }
+
+  .fallback {
+    @apply text-body-2 text-primary underline;
+  }
+
+  figcaption {
+    @apply text-body-2 text-on-surface-variant;
+  }
+}
+
+:host([data-variant='standard']) .frame {
+  @apply aspect-4/3;
+}

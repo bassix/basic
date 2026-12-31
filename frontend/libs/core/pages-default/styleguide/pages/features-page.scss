@@ -1,0 +1,5 @@
+@reference "#basic.css";
+
+:host .contents-stage {
+  @apply flex min-w-0 flex-col gap-6 rounded-lg p-4;
+}

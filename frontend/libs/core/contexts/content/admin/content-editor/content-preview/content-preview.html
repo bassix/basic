@@ -1,0 +1,33 @@
+<bx-button
+  data-page-preview
+  variant="secondary"
+  [disabled]="disabled() || loading() || !permitted() || contents().length === 0"
+  (click)="preview()"
+  >{{ 'admin.page.editor.preview' | transloco }}</bx-button
+>
+<bx-dialog
+  [heading]="'admin.page.editor.preview' | transloco"
+  placement="fullscreen"
+  [(open)]="open"
+  (closed)="closed()"
+>
+  <div class="preview-actions">
+    @for (size of widths; track size) {
+      <bx-button variant="secondary" (click)="width.set(size)">{{ size }}</bx-button>
+    }
+  </div>
+  @if (open()) {
+    <bx-block-preview-frame
+      [width]="width()"
+      [bxBlockPreviewTexts]="locale()"
+      #texts="bxBlockPreviewTexts"
+    >
+      @if (texts.ready()) {
+        <bx-blocks [attr.lang]="locale()" [blocks]="blocks()" [framed]="wide()" />
+      }
+    </bx-block-preview-frame>
+    @if (texts.failed()) {
+      <bx-alert tone="error">{{ 'admin.blog.bodyEditor.previewError' | transloco }}</bx-alert>
+    }
+  }
+</bx-dialog>

@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Proszę potwierdzić zapis do newslettera – {{ branding.siteName }}{% endblock %}
+{% block content %}Ktoś, prawdopodobnie Państwo, poprosił o newsletter serwisu {{ branding.siteName }} na ten adres. Proszę potwierdzić przyciskiem poniżej w ciągu 7 dni; newsletter zacznie przychodzić dopiero po potwierdzeniu, a link działa tylko raz.
+
+Potwierdź zapis: {{ fields.link }}
+
+Jeśli nie zamawiali Państwo newslettera, proszę zignorować tę wiadomość: nic się nie stanie, a adres nie zostanie zapisany.
+
+Ta wiadomość została wysłana automatycznie.
+{% endblock %}

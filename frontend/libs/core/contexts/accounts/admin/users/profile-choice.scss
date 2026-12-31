@@ -1,0 +1,25 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .profiles {
+    @apply flex flex-col gap-3 rounded-lg border border-outline-variant p-4;
+  }
+
+  .legend {
+    @apply px-1 text-label text-on-surface;
+  }
+
+  .marker {
+    @apply text-error;
+  }
+
+  .error {
+    @apply flex items-start gap-1 text-body-2 text-error;
+
+    bx-icon {
+      @apply size-5;
+    }
+  }
+}

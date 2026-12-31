@@ -1,0 +1,37 @@
+@if (listTemplate(); as template) {
+  <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="{ $implicit: rows() }" />
+} @else if (valueOnly()) {
+  @if (whatsapp() && rows().length === 0) {
+    <span class="chat" aria-hidden="true"><bx-icon name="whatsapp" /></span>
+  }
+  @for (row of rows(); track row.kind) {
+    <ng-container [ngTemplateOutlet]="value" [ngTemplateOutletContext]="{ $implicit: row }" />
+  }
+} @else if (rows().length > 0) {
+  <dl class="links" [attr.aria-label]="'shell.operatorContacts' | transloco">
+    @for (row of rows(); track row.kind) {
+      <div class="detail">
+        <dt class="channel">{{ 'shell.contactFields.' + row.label | transloco }}</dt>
+        <dd>
+          <ng-container [ngTemplateOutlet]="value" [ngTemplateOutletContext]="{ $implicit: row }" />
+        </dd>
+      </div>
+    }
+  </dl>
+}
+<ng-template #value let-row>
+  <a
+    class="link value"
+    [href]="row.href"
+    [attr.aria-label]="
+      'contact.label.' + (row.kind === 'whatsapp' && row.whatsappHref ? 'phone' : row.kind)
+        | transloco: { value: row.value }
+    "
+    >{{ row.value }}</a
+  >
+  @if (row.whatsappHref) {
+    <a class="chat" [href]="row.whatsappHref" [attr.aria-label]="'shell.whatsappChat' | transloco">
+      <bx-icon name="whatsapp" />
+    </a>
+  }
+</ng-template>

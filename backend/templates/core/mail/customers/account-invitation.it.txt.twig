@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}È stato creato un account per Lei – {{ branding.siteName }}{% endblock %}
+{% block content %}{{ branding.siteName }} ha creato per Lei un account con questo indirizzo e-mail. Con l’account accede al nostro sito e lì può vedere e modificare i Suoi dati.
+
+Per usarlo, scelga una password tramite il link seguente. Il link funziona una sola volta ed è valido fino al {{ fields.expiresAt }}.
+
+Accettare l’invito: {{ fields.link }}
+
+Se non attendeva questo messaggio, non deve fare nulla. Finché non viene scelta una password tramite il link, nessuno può usare l’account.
+{% endblock %}

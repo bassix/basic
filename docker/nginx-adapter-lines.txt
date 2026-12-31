@@ -1,0 +1,24 @@
+# The lines of docker/nginx/default.conf and its .inc files that depend on our images: addresses, paths, log formats and files that
+# another step writes. An installation without our nginx image renders the template itself and looks for these lines.
+# bin/tests/nginx-adapter-lines.test.sh keeps the list equal to the template. Changing a line here needs an upgrade note
+# in upgrading.d/ that names the old and the new line. The upgrade note of issue 2063 explains every entry.
+access_log /dev/stdout safe;
+include /etc/nginx/conf.d/admin-mode.inc;
+include /etc/nginx/conf.d/mcr-mode.inc;
+include /etc/nginx/conf.d/public-mode.inc;
+include /tmp/admin-csp.inc;
+include /tmp/edge-trust.inc;
+include /tmp/http-listen.inc;
+include /tmp/http-redirect.inc;
+include fastcgi_params;
+listen 8080;
+listen 8081;
+listen 8082;
+listen 80;
+log_format redirect '- $request_method redirected $status $body_bytes_sent';
+log_format safe '- $request_method $log_path $status $body_bytes_sent upstream_status=$upstream_status upstream_addr=$upstream_addr request_time=$request_time';
+proxy_pass http://node:4000;
+resolver 127.0.0.11 valid=10s ipv6=off;
+root /var/www/html/backend/public;
+root /var/www/html/frontend/dist/public/browser;
+set $php_upstream php:9000;

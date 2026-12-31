@@ -1,0 +1,57 @@
+title: Moduli
+description: 'Quali funzioni sono attive su questo sito, che cosa offrono e come si attivano.'
+sections:
+  - heading: I moduli di questo sito
+    moduleList: true
+    paragraphs:
+      - 'L’elenco mostra che cosa è in funzione ora su questo sito. Se accanto al nome c’è «Attivo», la funzione è in uso. Se i visitatori la usano in una pagina, un collegamento porta lì. Se c’è «Disattivato», un amministratore può attivarla. «Non disponibile» significa che manca ancora un requisito. L’elenco dice quale.'
+      - 'Cinque voci sono sempre in funzione. Sito web, amministrazione, pagine, media ed e-mail reggono tutte le altre.'
+  - heading: Sei moduli a scelta
+    paragraphs:
+      - 'Nello starter blog, contatti, newsletter e statistiche sono attivi fin dall’inizio. L’elenco dei clienti si attiva quando serve. Gli account con cui i clienti accederanno sono ancora in fase di sviluppo. I commenti deve prima predisporli, una volta sola, il suo team di sviluppo.'
+    items:
+      - 'Blog per articoli con categorie, tag e immagini'
+      - 'Commenti sotto gli articoli, visibili dopo la sua approvazione'
+      - 'Contatti con modulo, richieste, risposte e note interne'
+      - 'Newsletter con iscrizione confermata, liste e campagne'
+      - 'Clienti in un unico elenco, privati e aziende'
+      - 'Statistiche delle visite, senza cookie e senza riconoscere le persone'
+  - heading: Che cosa offre un modulo
+    paragraphs:
+      - 'Un modulo contiene tutto ciò che serve alla sua funzione. La newsletter offre ai lettori un modulo di iscrizione e al team liste e campagne. Spedisce i messaggi in background e aggiunge una sezione all’informativa sulla privacy.'
+      - 'Ne fanno parte anche i permessi. La redazione scrive una campagna, guarda l’anteprima e si manda una prova. A tutti i lettori può inviarla solo un amministratore.'
+    picture:
+      alt: 'In alto c’è il modulo Newsletter con un solo interruttore. Sotto ci sono tre gruppi. I lettori hanno un modulo di iscrizione, una conferma e un modo per annullare l’iscrizione. Il team ha gestione, permessi e impostazioni. In background ci sono l’invio, la privacy, l’esportazione e la cancellazione dei dati. Con il modulo disattivato, iscrizione e invio si fermano. I dati restano e l’iscrizione si può ancora annullare.'
+      caption: 'La newsletter come esempio. Un amministratore la attiva o la disattiva per intero.'
+      labels:
+        newsletter: [Modulo Newsletter, un interruttore per tutto]
+        readers: Per i suoi lettori
+        form: [Iscrizione, pagina iniziale o contatti]
+        mails: [Conferma, conta solo il clic nell’e-mail]
+        leave: [Annullamento, con un link in ogni invio]
+        team: Per il suo team
+        manage: [Gestione, 'iscritti, liste, campagne']
+        rights: [Permessi, scrittura e invio separati]
+        settings: [Impostazioni, invio e modulo]
+        background: In background
+        sending: [Invio, all’ora prevista]
+        privacy: [Privacy, una sezione nell’informativa]
+        erase: [Esportare e cancellare, per ogni persona]
+        off:
+          [
+            Disattivato,
+            'Iscrizione e invio si fermano. I dati restano e l’iscrizione si può ancora annullare.',
+          ]
+  - heading: Attivare un modulo
+    paragraphs:
+      - 'Gli amministratori aprono la pagina Moduli nell’amministrazione. Ogni modulo incluso nell’installazione ha lì una scheda con il suo stato e i requisiti. Quelli facoltativi hanno anche un interruttore. Prima che cambi qualcosa, si legge che cosa si aggiunge al sito e all’amministrazione, e si conferma.'
+      - 'Alcuni moduli si appoggiano ad altri. I commenti hanno bisogno del blog. Contatti e newsletter hanno bisogno dell’e-mail per poter spedire i messaggi. Se manca un requisito, la scheda lo nomina.'
+  - heading: Che cosa succede quando lo disattiva
+    paragraphs:
+      - 'La funzione scompare dal sito e un collegamento salvato non la apre più. Se più tardi riattiva il modulo, ritrova le impostazioni e i contenuti. Nel frattempo la pulizia periodica continua, perciò le statistiche giornaliere più vecchie possono essere state cancellate.'
+      - 'Alcune cose restano possibili di proposito. I lettori possono annullare l’iscrizione anche a newsletter disattivata. Gli amministratori possono ancora vedere e cancellare i dati personali salvati.'
+      - 'Dopo, rilegga i suoi testi. Una pagina che invita a iscriversi confonde chi legge, se il modulo non c’è più. Questo vale per ogni lingua del sito.'
+  - heading: Creare un modulo proprio
+    paragraphs:
+      - 'Se manca una funzione, il suo team può scrivere un modulo proprio. Compare nella stessa pagina degli altri e ha lo stesso interruttore. Dichiara da sé il menu, i permessi e le impostazioni. La guida per sviluppatori costruisce passo dopo passo un modulo per i corsi.'
+      - 'Il suo modulo si trova nella parte del progetto che le appartiene. Una nuova versione dello starter non lo tocca.'

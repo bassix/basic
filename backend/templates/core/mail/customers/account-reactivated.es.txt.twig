@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Su cuenta vuelve a estar activa – {{ branding.siteName }}{% endblock %}
+{% block content %}Su cuenta en {{ branding.siteName }} vuelve a estar activa. Puede iniciar sesión como antes, con su dirección de correo y su contraseña.
+
+Iniciar sesión: {{ fields.link }}
+
+Si ya no recuerda su contraseña, solicite una nueva en la página de inicio de sesión. Si no quiere usar la cuenta, no tiene que hacer nada.
+{% endblock %}

@@ -1,0 +1,14 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-6;
+
+  .part {
+    @apply min-w-0;
+  }
+
+  .part-label,
+  .note {
+    @apply mb-2 text-body-2 text-on-surface-variant;
+  }
+}

@@ -1,0 +1,201 @@
+@switch (page.state()) {
+  @case ('loading') {
+    <div class="loading" [attr.aria-label]="'admin.settings.loading' | transloco" role="status">
+      <bx-skeleton />
+    </div>
+  }
+  @case ('failed') {
+    <bx-alert tone="error" [heading]="'admin.settings.loadFailed' | transloco">
+      <bx-button variant="secondary" icon="refresh" (click)="page.load()">{{
+        'admin.settings.retry' | transloco
+      }}</bx-button>
+    </bx-alert>
+  }
+  @default {
+    <div class="settings-body">
+      <bx-section-nav [sections]="sections()" [label]="'admin.nav.settings' | transloco" />
+      <div class="cards">
+        <form class="form" novalidate (submit)="page.submit(form, $event)">
+          @if (!page.canWrite) {
+            <bx-alert tone="info" [heading]="'admin.settings.readOnly' | transloco" />
+          }
+          @if (!protection) {
+            <section
+              class="section"
+              aria-labelledby="settings-devices"
+              data-section="settings-devices"
+            >
+              <h2 tabindex="-1" class="heading" id="settings-devices">
+                {{ 'auth.devices.remember' | transloco }}
+              </h2>
+              <bx-form-field
+                [label]="'admin.devices.days' | transloco"
+                [hint]="'admin.devices.daysHint' | transloco"
+                [error]="page.error(form.rememberDays())"
+              >
+                <bx-input type="number" [formField]="form.rememberDays" />
+              </bx-form-field>
+              @if (page.canWrite) {
+                <bx-section-footer
+                  [saving]="page.saving() && page.active() === 'settings-devices'"
+                  [error]="page.message('settings-devices')"
+                  [changes]="page.count('settings-devices')"
+                  [busy]="page.saving()"
+                  (discard)="page.discard('settings-devices')"
+                  (save)="page.submit(form, $event, 'settings-devices')"
+                />
+              }
+            </section>
+          }
+          @if (protection) {
+            <section
+              class="section"
+              aria-labelledby="settings-antispam"
+              data-section="settings-antispam"
+            >
+              <h2 tabindex="-1" class="heading" id="settings-antispam">
+                {{ 'admin.settings.security.antispam' | transloco }}
+              </h2>
+              <bx-form-field
+                [label]="'admin.settings.security.challengeLabel' | transloco"
+                [error]="page.error(form.antispam.challenge())"
+              >
+                <bx-radio-group [formField]="form.antispam.challenge" [options]="challenges()" />
+              </bx-form-field>
+              <fieldset class="group">
+                <legend class="legend">
+                  {{ 'admin.settings.security.spamWords' | transloco }}
+                </legend>
+                <p class="note">{{ 'admin.settings.security.spamWordsHint' | transloco }}</p>
+                <ul
+                  class="words"
+                  [attr.aria-label]="'admin.settings.security.spamWords' | transloco"
+                >
+                  @for (word of form.antispam.spamWords; track $index; let index = $index) {
+                    <li>
+                      <bx-chip
+                        [label]="word().value()"
+                        [removable]="page.canWrite"
+                        (removed)="removeWord(index)"
+                      />
+                      @if (page.error(word()); as message) {
+                        <p class="fail" role="alert">{{ message }}</p>
+                      }
+                    </li>
+                  } @empty {
+                    <li class="note">{{ 'admin.settings.security.noSpamWords' | transloco }}</li>
+                  }
+                </ul>
+                @if (page.error(form.antispam.spamWords()); as message) {
+                  <p class="fail" role="alert">{{ message }}</p>
+                }
+                @if (page.canWrite) {
+                  <div class="word">
+                    <bx-form-field
+                      [label]="'admin.settings.security.newWord' | transloco"
+                      [error]="wordError()"
+                    >
+                      <bx-input
+                        [(value)]="word"
+                        autocomplete="off"
+                        (keydown.enter)="$event.preventDefault(); addWord()"
+                      />
+                    </bx-form-field>
+                    <bx-button variant="secondary" icon="add" (click)="addWord()">{{
+                      'admin.settings.security.addWord' | transloco
+                    }}</bx-button>
+                  </div>
+                }
+              </fieldset>
+              @if (page.canWrite) {
+                <bx-section-footer
+                  [saving]="page.saving() && page.active() === 'settings-antispam'"
+                  [error]="page.message('settings-antispam')"
+                  [changes]="page.count('settings-antispam')"
+                  [busy]="page.saving()"
+                  (discard)="page.discard('settings-antispam')"
+                  (save)="page.submit(form, $event, 'settings-antispam')"
+                />
+              }
+            </section>
+          }
+
+          @if (protection) {
+            <section
+              class="section"
+              aria-labelledby="settings-budgets"
+              data-section="settings-budgets"
+            >
+              <h2 tabindex="-1" class="heading" id="settings-budgets">
+                {{ 'admin.settings.security.budgets' | transloco }}
+              </h2>
+              <bx-admin-hint
+                hintId="settings.budgets"
+                [label]="'admin.settings.security.budgets' | transloco"
+                >{{ 'admin.settings.security.budgetsHint' | transloco }}</bx-admin-hint
+              >
+              <div class="fields">
+                @for (budget of budgets; track budget) {
+                  @let field = form.antispam.budgets[budget];
+                  <bx-form-field
+                    [label]="'admin.settings.security.budget.' + budget | transloco"
+                    [required]="true"
+                    [error]="page.error(field())"
+                  >
+                    <bx-input [formField]="field" type="number" [step]="1" />
+                  </bx-form-field>
+                }
+              </div>
+              <p class="note">
+                {{ 'admin.settings.security.mailLimit' | transloco }}
+                <a class="link place" routerLink="/email/settings" fragment="mail-limit"
+                  >{{ 'admin.moduleNames.email' | transloco }} ›
+                  {{ 'admin.nav.settings' | transloco }}</a
+                >
+              </p>
+              @if (page.canWrite) {
+                <bx-section-footer
+                  [saving]="page.saving() && page.active() === 'settings-budgets'"
+                  [error]="page.message('settings-budgets')"
+                  [changes]="page.count('settings-budgets')"
+                  [busy]="page.saving()"
+                  (discard)="page.discard('settings-budgets')"
+                  (save)="page.submit(form, $event, 'settings-budgets')"
+                />
+              }
+            </section>
+          }
+
+          <bx-admin-save-recovery [failure]="page.saveFailure" />
+        </form>
+        @if (!protection) {
+          <bx-signed-in-devices
+            class="section"
+            id="settings-sessions"
+            tabindex="-1"
+            [confirmLocally]="false"
+            [generation]="deviceGeneration"
+            [beforeEndCurrent]="beforeEndDevice"
+            (currentEnded)="deviceEnded()"
+          />
+        }
+      </div>
+    </div>
+  }
+}
+
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="page.leaving()"
+  (openChange)="$event || page.answer(false)"
+>
+  <p>{{ 'admin.settings.leave.text' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="page.answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="page.answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>

@@ -1,0 +1,26 @@
+# GET /api/operator: the public operator data; contact values travel encoded (R-95-03).
+
+### [smoke] Operator
+GET {{base}}/api/operator
+Accept: application/json
+
+> {%
+    client.test("[smoke] the operator answers", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the operator answers");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the operator answers");
+            throw error;
+        }
+    });
+    client.test("[smoke] no plain e-mail address in the body", () => {
+        try {
+            client.assert(!JSON.stringify(response.body).includes("@"), String("contains @"));
+            client.log("HTTP-CHECK PASS [smoke] no plain e-mail address in the body");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] no plain e-mail address in the body");
+            throw error;
+        }
+    });
+%}

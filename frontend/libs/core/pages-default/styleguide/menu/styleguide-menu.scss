@@ -1,0 +1,54 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .part {
+    @apply flex flex-col gap-2;
+
+    h3 {
+      @apply text-title text-on-surface;
+    }
+  }
+
+  .row {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  .cells {
+    @apply grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-2 xl:grid-cols-4;
+  }
+
+  .cell {
+    @apply flex flex-col gap-1;
+
+    // room for the menu that opens below the button
+    &.open {
+      @apply min-h-56;
+    }
+  }
+
+  .state {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  output {
+    @apply text-body-1 text-on-surface;
+  }
+
+  .folder-rows {
+    @apply flex w-full max-w-aside flex-col gap-2;
+  }
+
+  .folder-row {
+    @apply flex min-w-0 items-center gap-1 text-on-surface;
+
+    span {
+      @apply min-w-0 flex-1 wrap-anywhere;
+    }
+  }
+
+  .folder-action {
+    @apply min-h-10 w-full cursor-pointer rounded-sm px-3 text-left wrap-anywhere text-on-surface hover:bg-surface-variant focus:bg-surface-variant;
+  }
+}

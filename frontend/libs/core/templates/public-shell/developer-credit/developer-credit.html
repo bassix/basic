@@ -1,0 +1,12 @@
+@let credit = developer();
+<p class="credit">
+  @if (credit.url) {
+    <a [href]="credit.url" rel="nofollow noopener"
+      ><span>{{ 'shell.developedBy' | transloco }}{{ ' ' }}</span
+      ><span class="name">{{ credit.company }}</span></a
+    >
+  } @else {
+    <span>{{ 'shell.developedBy' | transloco }}{{ ' ' }}</span
+    ><span>{{ credit.company }}</span>
+  }
+</p>

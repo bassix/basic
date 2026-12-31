@@ -1,0 +1,18 @@
+{
+  "empty": "no indicado",
+  "legalForm": {
+    "sole_proprietor": "Empresario individual",
+    "gbr": "Sociedad civil (GbR)",
+    "partg": "Sociedad profesional (PartG)",
+    "ohg": "Sociedad colectiva (OHG)",
+    "kg": "Sociedad comanditaria (KG)",
+    "gmbh": "GmbH",
+    "ug": "UG (responsabilidad limitada)",
+    "gmbh_co_kg": "GmbH & Co. KG",
+    "ag": "Sociedad anónima (AG)",
+    "se": "Sociedad europea (SE)",
+    "eg": "Cooperativa registrada (eG)",
+    "ev": "Asociación inscrita (e. V.)",
+    "other": "Otra"
+  }
+}

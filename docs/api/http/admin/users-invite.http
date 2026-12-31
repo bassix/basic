@@ -1,0 +1,40 @@
+# POST /api/admin/users/{id}/invite: a new link for a pending account; the old link dies. Run admin/users-invitations.http first.
+# Needs a signed-in session: run auth/login.http first, the HTTP client keeps the cookie.
+
+### [write] New link
+POST {{base}}/api/admin/users/{{invited_id}}/invite
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{}
+
+> {%
+    client.test("[write] a new invitation is open", () => {
+        try {
+            client.assert(response.status === 200 && response.body.invitation.state === "open", String(JSON.stringify(response.body)));
+            client.log("HTTP-CHECK PASS [write] a new invitation is open");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] a new invitation is open");
+            throw error;
+        }
+    });
+%}
+
+### [write] Read persisted account state
+GET {{base}}/api/admin/users
+Accept: application/json
+
+> {%
+    const member = response.body.items.find(item => item.id === client.global.get("invited_id"));
+    client.test("[write] GET proves the reissued invitation is open", () => {
+        try {
+            client.assert(response.status === 200 && member !== undefined && member.invitation.state === "open", String(response.status));
+            client.log("HTTP-CHECK PASS [write] GET proves the reissued invitation is open");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [write] GET proves the reissued invitation is open");
+            throw error;
+        }
+    });
+%}
+

@@ -1,0 +1,52 @@
+@use '../../../../features/admin-layout/facts';
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-6;
+
+  .back {
+    @apply text-primary underline;
+  }
+
+  h2 {
+    @apply break-all text-headline-5;
+  }
+
+  .identity {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  .facts {
+    @apply min-w-0;
+  }
+
+  dl {
+    @apply grid grid-cols-1 gap-x-6 gap-y-3 text-body-2 sm:grid-cols-2 xl:grid-cols-3;
+  }
+
+  .fact {
+    @include facts.fact($beside: false);
+  }
+
+  .actions {
+    @apply flex flex-wrap content-start items-start gap-3;
+  }
+
+  // in the columns of the facts above; the fieldset around the fields takes no place of its own
+  .form {
+    @apply grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2;
+  }
+
+  .form bx-button {
+    @apply justify-self-start;
+  }
+
+  .form bx-button,
+  .wide {
+    @apply sm:col-span-2;
+  }
+}
+
+.address-list {
+  @apply flex min-w-0 flex-col gap-4;
+}

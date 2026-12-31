@@ -1,0 +1,44 @@
+title: Ihr eigenes Projekt in Schritten
+description: 'Vom ersten Satz über Ihre Inhalte bis zur nächsten Version des Starters.'
+sections:
+  - heading: Mit einer Aufgabe beginnen
+    paragraphs:
+      - 'Schreiben Sie auf, was Besucher auf Ihrer Website erledigen sollen. Eine Töpferei möchte zum Beispiel, dass jemand einen Kurs findet und nach einem freien Platz fragt. Aus diesem Satz ergibt sich, welche Seiten und Module Sie brauchen.'
+      - 'Für die Töpferei reichen am Anfang eine Seite über die Kurse und das Kontaktformular. Ein Blog oder ein Newsletter kann später dazukommen.'
+  - heading: Das Projekt anlegen
+    paragraphs:
+      - 'Ihr Entwicklungsteam legt das Projekt mit einem Befehl an. Er nimmt eine veröffentlichte Version des Starters, setzt Ihren Namen ein und speichert alles in Ihrem eigenen Repository. Die Einführung, die Sie gerade lesen, gehört dann nicht mehr dazu.'
+      - 'Das Projekt merkt sich, mit welcher Version es begonnen hat. Auf dieser Angabe bauen alle späteren Aktualisierungen auf. Danach startet Ihr Team die Website auf dem eigenen Rechner. Ein zweiter Befehl legt dort den ersten Zugang zur Verwaltung an.'
+    picture:
+      alt: 'Zwei Wege liegen übereinander. Oben entstehen nacheinander Version 1, 2 und 3 des Starters. Unten läuft Ihr Projekt vom Anlegen über das Aufbauen bis zum Aktualisieren. Version 1 ist Ihr Ausgangspunkt. Version 2 können Sie auslassen, Version 3 prüfen und übernehmen Sie. Was Sie an Farben, Seiten und Texten geändert haben, überschreibt keine neue Version.'
+      caption: 'Sie beginnen mit einer Version und entscheiden später selbst, welche neuen Versionen Sie übernehmen.'
+      labels:
+        starter: Der Starter
+        first: [Version 1, Ihr Ausgangspunkt]
+        second: [Version 2, können Sie auslassen]
+        third: [Version 3, 'neue Funktionen, Korrekturen']
+        own: Ihr Projekt
+        create: [Anlegen, 'Name, Sprachen, Aussehen']
+        grow: [Aufbauen, 'Inhalte, Module, eigene Seiten']
+        update: [Aktualisieren, 'prüfen, dann übernehmen']
+        keep:
+          [
+            Das gehört weiter Ihnen,
+            'Was Sie an Farben, Seiten und Texten geändert haben, überschreibt keine neue Version.',
+          ]
+  - heading: Aussehen und Sprachen festlegen
+    paragraphs:
+      - 'Farben, Schrift und Abstände stehen in einer einzigen Datei. Ihr Team ändert dort die Werte, und Website, Verwaltung und E-Mails ziehen mit. Dabei wird gemessen, ob Text auf seinem Hintergrund gut lesbar bleibt. Der Styleguide zeigt jeden Baustein schon vorab in Ihren Farben.'
+      - 'Beginnen Sie mit den Sprachen, die Sie auch pflegen können. Weitere fügt Ihr Entwicklungsteam später hinzu.'
+  - heading: Inhalte einpflegen
+    paragraphs:
+      - 'Jetzt schreibt Ihr Team in der Verwaltung die ersten Seiten und lädt Bilder hoch. Zu jedem Bild gehört eine Beschreibung für Menschen, die es nicht sehen können. In der Vorschau lesen Sie eine Seite, bevor sie öffentlich ist.'
+      - 'Schalten Sie die Module ein, die Sie brauchen. Schicken Sie dann selbst eine Anfrage über das Kontaktformular und sehen Sie nach, ob sie bei der richtigen Person ankommt.'
+  - heading: Prüfen und veröffentlichen
+    paragraphs:
+      - 'Tragen Sie ein, wer die Website betreibt. Ihre Angaben fließen in die Vorlagen für Impressum und Datenschutz ein. Lassen Sie beide Texte prüfen, bevor die Website online geht.'
+      - 'Gehen Sie den Weg Ihrer Besucher einmal selbst, zuerst auf dem Telefon und dann nur mit der Tastatur. Bitten Sie auch jemanden darum, der die Website noch nicht kennt. Wo diese Person zögert, fehlt meist ein Satz.'
+  - heading: Neue Versionen übernehmen
+    paragraphs:
+      - 'Der Starter entwickelt sich weiter. Wann Sie eine neue Version übernehmen, bestimmen Sie, und eine Version dürfen Sie auch auslassen. Ein Befehl holt sie in Ihr Projekt. Haben Sie und der Starter dieselbe Stelle geändert, bricht er ab und nennt die Stelle.'
+      - 'Probieren Sie die neue Version zuerst getrennt von der laufenden Website aus. Öffnen Sie Ihre wichtigsten Seiten und schicken Sie noch einmal eine Anfrage. Kommt sie an, kann die neue Version online gehen.'

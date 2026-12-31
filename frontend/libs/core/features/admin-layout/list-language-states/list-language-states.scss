@@ -1,0 +1,21 @@
+@reference "#basic.css";
+
+bx-list-language-states {
+  @apply flex min-w-0 flex-col gap-2;
+
+  .group {
+    @apply flex min-w-0 flex-wrap items-center gap-1;
+  }
+
+  bx-badge {
+    @apply max-w-full;
+
+    .text {
+      @apply hyphens-none wrap-normal;
+    }
+  }
+
+  abbr {
+    @apply text-dense-small;
+  }
+}

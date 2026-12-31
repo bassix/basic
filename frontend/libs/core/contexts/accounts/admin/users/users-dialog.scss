@@ -1,0 +1,14 @@
+@reference "#basic.css";
+
+:host {
+  @apply contents;
+
+  .form,
+  .content {
+    @apply flex flex-col gap-4;
+  }
+
+  .buttons {
+    @apply flex flex-wrap justify-end gap-3;
+  }
+}

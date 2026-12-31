@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "blog-8",
+  "prompt": "a stylish German woman of Central European appearance in her thirties with dark hair in a loose bun and natural make-up, a fashion designer, laughing in her bright boutique studio between clothes rails and fabric colour swatches, simple tasteful outfit, warm daylight, relaxed creative mood, alone in the frame, hands resting at her sides, no paper, no tags, no other person, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 1201396516,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Ein Atelier im Web",
+      "en": "An atelier on the web",
+      "fr": "Un atelier sur le web",
+      "es": "Un taller de moda en la web",
+      "it": "Un atelier sul web",
+      "nl": "Een atelier op het web",
+      "pl": "Atelier w internecie"
+    },
+    "alt": {
+      "de": "Eine Modedesignerin steht zwischen Kleiderstangen und Stoffmustern.",
+      "en": "A fashion designer stands among clothing rails and fabric swatches.",
+      "fr": "Une styliste se tient entre des portants de vêtements et des échantillons de tissu.",
+      "es": "Una diseñadora de moda está de pie entre percheros de ropa y muestras de tejido.",
+      "it": "Una stilista è in piedi tra stand di abiti e campioni di tessuto.",
+      "nl": "Een modeontwerpster staat tussen kledingrekken en stofstalen.",
+      "pl": "Projektantka mody stoi wśród wieszaków z ubraniami i próbek tkanin."
+    },
+    "caption": {
+      "de": "Fiktives Atelierprojekt aus dem Agenturblog.",
+      "en": "A fictional atelier project from the agency blog.",
+      "fr": "Un projet fictif d’atelier présenté sur le blog de l’agence.",
+      "es": "Un proyecto ficticio para un taller de moda en el blog de la agencia.",
+      "it": "Un progetto immaginario per un atelier dal blog dell’agenzia.",
+      "nl": "Een fictief atelierproject op het blog van het bureau.",
+      "pl": "Fikcyjny projekt dla atelier z bloga agencji."
+    }
+  }
+}

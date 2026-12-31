@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "webdesign",
+  "prompt": "over the shoulder view of a German designer of Central European appearance, a woman in her late twenties with a neat blonde ponytail and a stylish blazer, at a wooden desk, large monitor showing abstract colorful interface layout blocks, a tablet with a stylus, color swatch cards and a coffee cup, shallow depth of field, soft flattering light, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 400854121,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Entwurf am Bildschirm",
+      "en": "Designing on screen",
+      "fr": "Conception à l’écran",
+      "es": "Diseño en pantalla",
+      "it": "Progettare sullo schermo",
+      "nl": "Ontwerpen op het scherm",
+      "pl": "Projektowanie na ekranie"
+    },
+    "alt": {
+      "de": "Eine Designerin sitzt vor einem Monitor mit farbigen Layoutflächen.",
+      "en": "A designer sits at a monitor displaying colourful layout blocks.",
+      "fr": "Une designer est assise devant un écran affichant des blocs de mise en page colorés.",
+      "es": "Una diseñadora está sentada ante un monitor que muestra bloques de diseño de colores.",
+      "it": "Una designer è seduta davanti a un monitor che mostra blocchi di impaginazione colorati.",
+      "nl": "Een ontwerpster zit voor een monitor met kleurrijke lay-outblokken.",
+      "pl": "Projektantka siedzi przed monitorem wyświetlającym kolorowe bloki układu strony."
+    },
+    "caption": {
+      "de": "Ein Layoutentwurf im fiktiven Webstudio.",
+      "en": "A layout draft at the fictional web studio.",
+      "fr": "Une maquette de mise en page dans le studio web fictif.",
+      "es": "Una propuesta de diseño en el estudio web ficticio.",
+      "it": "Una proposta di impaginazione nello studio web immaginario.",
+      "nl": "Een lay-outontwerp in de fictieve webstudio.",
+      "pl": "Projekt układu strony w fikcyjnym studiu internetowym."
+    }
+  }
+}

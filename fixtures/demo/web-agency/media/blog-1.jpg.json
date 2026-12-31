@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "blog-1",
+  "prompt": "a German woman of Central European appearance in her forties with a stylish shoulder-length brown bob and natural make-up, in a smart cardigan, using a laptop with a refreshable braille display next to it in a bright office, facing the camera with a friendly confident smile, flattering window light, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 254102574,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Digitale Barrierefreiheit",
+      "en": "Digital accessibility",
+      "fr": "Accessibilité numérique",
+      "es": "Accesibilidad digital",
+      "it": "Accessibilità digitale",
+      "nl": "Digitale toegankelijkheid",
+      "pl": "Dostępność cyfrowa"
+    },
+    "alt": {
+      "de": "Eine Frau nutzt einen Laptop mit einer danebenliegenden Braillezeile.",
+      "en": "A woman uses a laptop with a refreshable braille display beside it.",
+      "fr": "Une femme utilise un ordinateur portable avec une plage braille à côté.",
+      "es": "Una mujer utiliza un portátil con una línea braille a su lado.",
+      "it": "Una donna usa un portatile con un display braille accanto.",
+      "nl": "Een vrouw gebruikt een laptop met daarnaast een brailleleesregel.",
+      "pl": "Kobieta korzysta z laptopa, obok którego znajduje się monitor brajlowski."
+    },
+    "caption": {
+      "de": "Illustration zum Barrierefreiheitsbeitrag des fiktiven Studios.",
+      "en": "Illustration for the fictional studio's accessibility article.",
+      "fr": "Illustration de l’article du studio fictif consacré à l’accessibilité.",
+      "es": "Ilustración del artículo sobre accesibilidad del estudio ficticio.",
+      "it": "Immagine per l’articolo sull’accessibilità dello studio immaginario.",
+      "nl": "Illustratie bij het artikel over toegankelijkheid van de fictieve studio.",
+      "pl": "Ilustracja do artykułu fikcyjnego studia o dostępności."
+    }
+  }
+}

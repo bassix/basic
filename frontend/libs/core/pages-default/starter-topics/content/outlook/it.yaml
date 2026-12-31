@@ -1,0 +1,42 @@
+title: I prossimi passi
+description: 'Quali aree sono previste e che cosa può già usare oggi.'
+sections:
+  - heading: Che cosa c’è oggi
+    paragraphs:
+      - 'Il sito, l’amministrazione e i moduli si possono già usare oggi. Accesso, permessi, media, e-mail e design esistono una volta sola e servono a tutte le parti. Anche le prossime aree poggeranno su questa piattaforma. Un negozio, per esempio, vi troverebbe già buona parte di ciò che gli serve. Il sito invia già da sé le e-mail.'
+      - 'Sono previsti un negozio, un portale clienti e un software gestionale. Una data non c’è ancora. Ogni parte resta facoltativa. Chi vuole solo un sito avrà anche in futuro soltanto un sito.'
+      - 'Le nuove parti arriveranno come moduli. Staranno nello stesso elenco del blog, con un proprio interruttore. Sul suo sito non cambia nulla finché non lo usa.'
+    picture:
+      alt: 'A sinistra c’è ciò che esiste oggi, il sito, l’amministrazione e i moduli. A destra, con linee tratteggiate, ci sono un negozio, un portale clienti e un software gestionale. Sono previsti e facoltativi. I due lati poggiano su una piattaforma comune con accesso, permessi, media, e-mail e design.'
+      caption: 'Le linee continue mostrano ciò che esiste. Quelle tratteggiate mostrano ciò che è previsto.'
+      labels:
+        today: Oggi
+        site: [Sito web, 'pubblico, fino a sette lingue']
+        admin: [Amministrazione, 'pagine, media, account']
+        modules: [Moduli, 'per esempio blog, contatti, newsletter']
+        planned: 'Previsto, ogni parte a scelta'
+        shop: [Negozio, 'catalogo, carrello, ordine']
+        portal: [Portale clienti, 'ordini, documenti, messaggi']
+        business: [Software gestionale, il lavoro quotidiano del team]
+        platform: Una piattaforma comune
+        signin: Accesso
+        rights: Permessi
+        media: Media
+        mail: E-mail
+        design: Design
+  - heading: Negozio
+    planned: true
+    paragraphs:
+      - 'Nel negozio i clienti potranno trovare i prodotti in un catalogo e metterli nel carrello. Poi faranno l’ordine. È pensato per i progetti che vogliono vendere dal proprio sito. Le forme di pagamento non sono ancora decise.'
+      - 'Fino ad allora i prodotti si presentano su pagine normali, con testo e immagini. Chi vuole comprare scrive dal modulo di contatto. Per piccole quantità spesso basta. Intanto si vede quali domande nascono prima di un acquisto.'
+  - heading: Portale clienti
+    planned: true
+    paragraphs:
+      - 'Nel portale i clienti potranno trovare tutto ciò che li riguarda, cioè ordini, documenti e messaggi. Una domanda su una consegna si farà direttamente accanto all’ordine.'
+      - 'La prima parte è in fase di sviluppo. Con gli account clienti i visitatori potranno accedere e tenere aggiornati i propri dati. Deciderà lei se può registrarsi chiunque o solo chi è invitato. Un account cliente non apre mai l’amministrazione. Questa separazione varrà anche per il portale. Fino ad allora i clienti le scrivono dal modulo di contatto.'
+  - heading: Software gestionale
+    planned: true
+    paragraphs:
+      - 'Dietro ogni ordine c’è del lavoro. Qualcuno prepara il pacco e scrive la fattura, mentre una collega risponde alle domande. Attività come queste troveranno posto più avanti sulla stessa piattaforma, con gli stessi account e permessi.'
+      - 'Da dove si comincerà non è ancora deciso. Per le richieste di contatto esiste già un elenco comune. Il suo team vi assegna ogni richiesta a una persona, risponde per e-mail e la segna come evasa. Le note tra colleghi restano interne.'
+      - 'Se vuole prepararsi, segua una richiesta normale dall’arrivo alla conclusione. Annoti chi la prende in mano e dove resta ferma più a lungo. Con questo elenco potrà capire più avanti se una delle parti previste le fa risparmiare lavoro. Forse alla fine basta anche solo una frase più chiara sul sito.'

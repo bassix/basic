@@ -1,0 +1,108 @@
+@let state = outcome();
+@let closed = !policy.loading() && (!policy.open() || state.kind === 'closed');
+<bx-customer-auth-page
+  [heading]="
+    closed
+      ? 'account.register.closed.title'
+      : state.kind === 'sent'
+        ? 'account.register.sent.title'
+        : 'account.register.title'
+  "
+>
+  @if (policy.loading()) {
+    <div role="status" aria-busy="true"><bx-skeleton [lines]="3" /></div>
+  } @else if (closed) {
+    <p class="intro">
+      {{
+        (policy.mode() === 'invitation'
+          ? 'account.register.closed.invitation'
+          : 'account.register.closed.off'
+        ) | transloco
+      }}
+    </p>
+    <bx-button [routerLink]="policy.path('account/sign-in')">{{
+      'auth.login.submit' | transloco
+    }}</bx-button>
+  } @else if (state.kind === 'sent') {
+    <div class="done">
+      <p class="intro">{{ 'account.register.sent.text' | transloco: { address: address() } }}</p>
+      <p class="note">{{ 'account.register.sent.spam' | transloco }}</p>
+      <bx-button variant="secondary" [routerLink]="policy.path('account/sign-in')">{{
+        'auth.backToSignIn' | transloco
+      }}</bx-button>
+      @if (policy.open()) {
+        <bx-button variant="tertiary" (click)="again()">{{
+          'account.register.sent.again' | transloco
+        }}</bx-button>
+      }
+    </div>
+  } @else {
+    <form
+      class="form"
+      method="post"
+      action="#"
+      novalidate
+      [attr.aria-busy]="busy()"
+      (submit)="onSubmit($event)"
+    >
+      <p class="intro">{{ 'account.register.intro' | transloco }}</p>
+      <fieldset [bxBusyFields]="busy()">
+        <bx-form-field
+          [label]="'account.register.name' | transloco"
+          [hint]="'account.register.nameHint' | transloco"
+          [error]="error('name')"
+        >
+          <bx-input
+            name="name"
+            autocomplete="name"
+            [value]="form.name().value()"
+            (valueChange)="form.name().value.set($event)"
+            (touch)="form.name().markAsTouched()"
+          />
+        </bx-form-field>
+        <bx-form-field
+          [label]="'auth.login.email' | transloco"
+          [required]="true"
+          [error]="error('email')"
+        >
+          <bx-input
+            type="email"
+            name="email"
+            autocomplete="email"
+            [value]="form.email().value()"
+            (valueChange)="form.email().value.set($event)"
+            (touch)="form.email().markAsTouched()"
+          />
+        </bx-form-field>
+      </fieldset>
+      <p class="note">
+        {{ 'account.register.language' | transloco: { language: languageNames[policy.locale()] } }}
+      </p>
+      <p class="note">
+        <a class="link" [routerLink]="policy.path('privacy')">{{
+          'account.register.privacy' | transloco
+        }}</a>
+      </p>
+      <bx-auth-form-trap [token]="token.current()" [(hp)]="hp" />
+      @if (state.kind === 'rate-limited') {
+        <div class="outcome" tabindex="-1">
+          <bx-rate-limit-notice [retryAfter]="state.retryAfter" />
+        </div>
+      } @else if (state.kind === 'failed') {
+        <div class="outcome" tabindex="-1">
+          <bx-alert tone="error" [heading]="'auth.failed.title' | transloco">{{
+            'auth.failed.text' | transloco
+          }}</bx-alert>
+        </div>
+      }
+      <bx-button type="submit" [loading]="busy()">{{
+        'account.register.submit' | transloco
+      }}</bx-button>
+    </form>
+  }
+  @if (!closed) {
+    <a links class="link" [routerLink]="policy.path('account/sign-in')">{{
+      'account.register.signIn' | transloco
+    }}</a>
+  }
+</bx-customer-auth-page>

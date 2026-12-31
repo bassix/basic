@@ -1,0 +1,32 @@
+<nav #nav [attr.aria-label]="label()">
+  @for (group of groups(); track $index) {
+    <div
+      [attr.role]="group.title ? 'group' : null"
+      [attr.aria-labelledby]="group.title ? prefix + $index : null"
+    >
+      @if (group.title) {
+        <p [id]="prefix + $index">{{ group.title }}</p>
+      }
+      @for (section of group.sections; track section.id) {
+        <a
+          [routerLink]="[]"
+          queryParamsHandling="preserve"
+          [fragment]="section.id"
+          [attr.aria-current]="(current() || sections()[0]?.id) === section.id ? 'location' : null"
+          (click)="jump(section.id)"
+        >
+          {{ section.title }}
+          @if (section.changes > 0) {
+            <span
+              role="img"
+              [attr.aria-label]="
+                (section.changes === 1 ? 'sectionFooter.oneChange' : 'sectionFooter.changes')
+                  | transloco: { count: section.changes }
+              "
+            ></span>
+          }
+        </a>
+      }
+    </div>
+  }
+</nav>

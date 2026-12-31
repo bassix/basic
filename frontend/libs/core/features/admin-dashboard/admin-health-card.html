@@ -1,0 +1,148 @@
+<bx-card [heading]="'admin.dashboard.health.title' | transloco" [level]="2" icon="settings">
+  @if (stamp(); as at) {
+    <p meta class="stamp">
+      {{ 'admin.dashboard.asOf' | transloco }}
+      <time [attr.datetime]="at">{{ at | bxDate: 'time' }}</time>
+    </p>
+  }
+  <!-- alone in its block: beside a second element it would not reach the header, and the tile would be a line too high -->
+  @if (health.isLoading()) {
+    <p meta class="measure" inert aria-hidden="true">
+      {{ 'admin.dashboard.asOf' | transloco }} 00:00
+    </p>
+  }
+  @if (health.isLoading()) {
+    <div class="placeholder">
+      <div class="status measure" inert aria-hidden="true">
+        <bx-badge tone="success">{{ 'admin.dashboard.health.ok' | transloco }}</bx-badge>
+        <dl class="facts">
+          @for (fact of ['database', 'queue', 'schedule', 'version']; track fact) {
+            <div class="fact">
+              <dt>{{ 'admin.dashboard.health.' + fact | transloco }}</dt>
+              <dd>
+                @if (fact === 'version') {
+                  <code>0.0.0</code>
+                } @else {
+                  {{ 'admin.dashboard.health.ok' | transloco }}
+                }
+              </dd>
+              @if (fact === 'schedule') {
+                <dd>
+                  {{ 'admin.dashboard.health.lastRun' | transloco: { time: '00/00/0000, 00:00' } }}
+                </dd>
+              }
+            </div>
+          }
+        </dl>
+        <bx-button class="refresh" size="sm" variant="secondary" icon="refresh" [disabled]="true">
+          {{ 'admin.dashboard.refresh' | transloco }}
+        </bx-button>
+      </div>
+      <bx-accordion-item
+        class="measure"
+        inert
+        aria-hidden="true"
+        [heading]="'admin.dashboard.health.allJobs' | transloco"
+      />
+      <bx-skeleton [lines]="4" />
+    </div>
+  } @else if (health.error()) {
+    <bx-error-state [problem]="problem()">
+      <bx-button actions variant="secondary" size="sm" icon="refresh" (click)="health.reload()">
+        {{ 'admin.dashboard.retry' | transloco }}
+      </bx-button>
+    </bx-error-state>
+  } @else if (health.value(); as loaded) {
+    <div class="status">
+      <bx-badge [tone]="tone()">{{ 'admin.dashboard.health.' + level() | transloco }}</bx-badge>
+      <dl class="facts">
+        <div class="fact">
+          <dt>{{ 'admin.dashboard.health.database' | transloco }}</dt>
+          <dd>
+            {{
+              'admin.dashboard.health.' + (loaded.data.database === 'ok' ? 'ok' : 'failed')
+                | transloco
+            }}
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>{{ 'admin.dashboard.health.queue' | transloco }}</dt>
+          <dd>
+            {{
+              'admin.dashboard.health.' + (loaded.data.queue === 'ok' ? 'ok' : 'degraded')
+                | transloco
+            }}
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>{{ 'admin.dashboard.health.schedule' | transloco }}</dt>
+          <dd>{{ 'admin.dashboard.health.' + scheduleKey(loaded.data) | transloco }}</dd>
+          @if (loaded.data.schedule?.lastRun; as at) {
+            <dd>
+              <time [attr.datetime]="at">{{
+                'admin.dashboard.health.lastRun' | transloco: { time: at | bxDate }
+              }}</time>
+            </dd>
+          }
+        </div>
+        @if (loaded.data.configurationError === 'APP_PUBLIC_BASE_URL') {
+          <div class="fact">
+            <dt>{{ 'admin.dashboard.health.configurationError' | transloco }}</dt>
+            <dd>
+              <code>{{ loaded.data.configurationError }}</code>
+            </dd>
+          </div>
+        }
+        @if (loaded.data.version) {
+          <div class="fact">
+            <dt>{{ 'admin.dashboard.health.version' | transloco }}</dt>
+            <dd>
+              <code>{{ loaded.data.version }}</code>
+            </dd>
+          </div>
+        }
+      </dl>
+      <bx-button
+        class="refresh"
+        size="sm"
+        variant="secondary"
+        icon="refresh"
+        [loading]="health.isLoading()"
+        (click)="health.reload()"
+      >
+        {{ 'admin.dashboard.refresh' | transloco }}
+      </bx-button>
+    </div>
+    @if (jobs().length > 0) {
+      <bx-accordion-item
+        [heading]="'admin.dashboard.health.allJobs' | transloco"
+        [(open)]="jobsOpen"
+      >
+        <ul class="jobs">
+          @for (job of jobs(); track $index) {
+            <li>
+              <span class="name">{{ jobName(job.name) }}</span>
+              <bx-badge [tone]="jobTones[job.state]">{{
+                'admin.dashboard.health.job.' + job.state | transloco
+              }}</bx-badge>
+              <span class="when">
+                @if (rhythmKey(job.every); as rhythm) {
+                  <span>{{ 'admin.dashboard.health.' + rhythm | transloco }}</span>
+                }
+                @if (job.lastRun; as at) {
+                  <time [attr.datetime]="at">{{
+                    'admin.dashboard.health.lastRun' | transloco: { time: at | bxDate }
+                  }}</time>
+                }
+                @if (jobTones[job.state] === 'warning' || jobTones[job.state] === 'error') {
+                  <!-- for technical support: the name the log has for it -->
+                  <code>{{ job.name }}</code>
+                }
+              </span>
+            </li>
+          }
+        </ul>
+      </bx-accordion-item>
+    }
+  }
+</bx-card>

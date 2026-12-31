@@ -1,0 +1,27 @@
+@reference "#basic.css";
+
+/* The sticky element is the aside; display: contents makes it the grid item itself, so the host cannot break sticky. */
+:host {
+  @apply contents;
+
+  // From lg up the tree stays in view below the header and scrolls on its own.
+  .navigator {
+    @apply min-w-0 border-b border-outline pb-3 lg:side-panel lg:border-r lg:border-b-0 lg:pr-4 lg:pb-0;
+  }
+
+  .navigator-heading {
+    @apply mb-3 flex flex-wrap items-center gap-2 text-body-2;
+  }
+
+  .navigator-toggle {
+    @apply rounded-md border border-outline px-3 py-2 text-body-2 text-on-surface hover:bg-surface-variant focus-visible:outline-2 focus-visible:outline-focus-ring lg:hidden;
+  }
+
+  .navigator-content {
+    @apply hidden min-w-0 flex-col gap-3 lg:flex;
+  }
+
+  .navigator-content.expanded {
+    @apply flex;
+  }
+}

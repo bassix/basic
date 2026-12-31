@@ -1,0 +1,92 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .upload-box {
+    @apply block w-full;
+  }
+
+  bx-file-drop {
+    @apply w-full min-w-0;
+  }
+
+  // the button has room around its text, so it needs no gap to the state below it and the row keeps its height
+  .open-upload {
+    @apply -mb-1 cursor-pointer text-left text-body-2 text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring;
+  }
+
+  /* Nextcloud-style dock: out of the page flow, so a growing queue never moves the gallery. */
+  .dock {
+    @apply fixed right-4 bottom-4 left-4 z-dropdown flex max-h-96 flex-col sm:left-auto sm:w-96 overflow-hidden rounded-lg border border-outline bg-surface shadow-high;
+  }
+
+  /* In a picker dialog the bottom right belongs to its Confirm button: the dock stays in the flow there. */
+  .dock.inline {
+    @apply static mt-3 max-h-none w-full shadow-none;
+  }
+
+  .dock-head {
+    @apply flex flex-wrap items-center gap-2 border-b border-outline p-3;
+  }
+
+  .collapsed .dock-head {
+    @apply border-b-0;
+  }
+
+  .dock h2 {
+    @apply m-0 font-heading text-body-1;
+  }
+
+  .queue-summary {
+    @apply whitespace-nowrap;
+  }
+
+  /* On a phone the second button takes a row of its own instead of breaking inside its word (issue 2743). */
+  .dock-actions {
+    @apply ml-auto flex flex-wrap items-center justify-end gap-2;
+  }
+
+  .queue {
+    @apply m-0 flex list-none flex-col gap-2 overflow-y-auto p-3;
+  }
+
+  .queue[hidden] {
+    @apply hidden;
+  }
+
+  /* A row keeps its height from the first state to the last, so a finished file never moves the rows below it. It never
+     shrinks below its content either, or the next row covers its buttons (issue 2729): the list scrolls instead. */
+  li {
+    @apply flex min-h-28 shrink-0 flex-col gap-2 rounded-md border border-outline p-3;
+  }
+
+  .main {
+    @apply flex min-h-14 min-w-0 flex-col justify-center gap-1 wrap-anywhere;
+  }
+
+  .name {
+    @apply min-w-0 whitespace-normal wrap-anywhere;
+  }
+
+  .buttons {
+    @apply mt-auto flex min-h-8 flex-wrap gap-2;
+  }
+
+  p,
+  span {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .duplicate-copy {
+    @apply flex flex-col gap-4 wrap-anywhere;
+  }
+
+  .problem {
+    @apply text-error;
+  }
+
+  strong {
+    @apply wrap-break-word;
+  }
+}

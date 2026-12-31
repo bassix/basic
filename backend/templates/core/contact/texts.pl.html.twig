@@ -1,0 +1,38 @@
+{#
+  Polish texts of the no-JS contact pages (R-31-11): the same wording as frontend/libs/core/i18n/pl/core.json. A key that is
+  missing here fails the render in tests (strict variables), so every page is covered in every language.
+#}
+{% macro t(key, args = {}) %}
+{%-
+  set texts = {
+      'title': 'Kontakt',
+      'check': 'Proszę sprawdzić zaznaczone pola i wysłać wiadomość ponownie.',
+      'expired.title': 'Formularz wygasł.',
+      'expired.text': 'Państwa dane zostały zachowane; proszę wysłać wiadomość ponownie.',
+      'limited.title': 'Zbyt wiele zapytań',
+      'limited.text': 'Proszę poczekać około {{minutes}} minut, a następnie wysłać wiadomość ponownie.',
+      'forbidden.title': 'Nie można było przyjąć formularza',
+      'forbidden.text': 'Zapytanie nie pochodzi ze strony kontaktowej tej witryny. Proszę otworzyć formularz kontaktowy i wysłać wiadomość ponownie.',
+      'unsupported.title': 'Nie można było przetworzyć zapytania',
+      'unsupported.text': 'Proszę otworzyć formularz kontaktowy i wysłać wiadomość ponownie.',
+      'failed.title': 'Nie udało się wysłać wiadomości',
+      'failed.text': 'Nie udało się potwierdzić dostarczenia. Proszę spróbować ponownie za chwilę.',
+      'back': 'Wróć do formularza kontaktowego',
+      'form.name': 'Imię i nazwisko',
+      'form.email': 'Adres e-mail',
+      'form.subject': 'Temat (opcjonalnie)',
+      'form.message': 'Wiadomość',
+      'form.consent': 'Potwierdzam zapoznanie się z informacją o prywatności.',
+      'form.privacyNotice': 'Państwa dane są wykorzystywane do udzielenia odpowiedzi na zapytanie. Szczegóły:',
+      'form.privacy': 'Polityka prywatności',
+      'form.submit': 'Wyślij wiadomość',
+      'error.required': 'Proszę wypełnić to pole.',
+      'error.too_short': 'Proszę wpisać co najmniej {{min}} znaków.',
+      'error.too_long': 'Proszę użyć najwyżej {{max}} znaków.',
+      'error.invalid': 'Proszę sprawdzić to pole.',
+      'error.email': 'Proszę wpisać poprawny adres e-mail.',
+      'error.consent': 'Przed wysłaniem prosimy potwierdzić zapoznanie się z informacją o prywatności.',
+  }
+-%}
+{{- texts[key]|replace(args) -}}
+{% endmacro %}

@@ -1,0 +1,37 @@
+<section class="welcome">
+  <h1 class="heading" [attr.aria-label]="greeting.name() ? hello() + ' ' + greeting.name() : null">
+    <span class="bx-welcome-fit">
+      <span class="bx-welcome-row">
+        <!-- eslint-disable-next-line @angular-eslint/template/no-inline-styles -- custom property for the stylesheet -->
+        <span class="bx-welcome-line" [style.--w]="width()">
+          <span class="bx-welcome-hello">{{ hello() }}</span>
+          {{ ' ' }}
+          @if (greeting.name(); as name) {
+            <!-- eslint-disable-next-line @angular-eslint/template/no-inline-styles -- custom properties for the stylesheet -->
+            <span
+              class="bx-welcome-name"
+              role="img"
+              [attr.aria-label]="name"
+              [style.--n]="letters().length"
+            >
+              @for (letter of letters(); track letter.id) {
+                <!-- eslint-disable-next-line @angular-eslint/template/no-inline-styles -- custom property for the stylesheet -->
+                <span class="bx-welcome-letter" aria-hidden="true" [style.--i]="$index">{{
+                  letter.char
+                }}</span>
+              }
+            </span>
+          }
+        </span>
+        <bx-icon-button
+          icon="refresh"
+          [label]="'home.hero.another' | transloco"
+          [disabled]="greeting.loading()"
+          (click)="greeting.refresh()"
+        />
+      </span>
+    </span>
+  </h1>
+  <p class="subline">{{ 'home.hero.subline' | transloco }}</p>
+</section>
+<p class="live" aria-live="polite">{{ greeting.name() }}</p>

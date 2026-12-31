@@ -1,0 +1,244 @@
+@let customer = !page.isLoading() && !page.error() ? account() : null;
+<ng-template
+  bxAdminPageActions
+  [bxAdminPageStatus]="
+    customer
+      ? {
+          tone: tones[customer.status],
+          label:
+            ((customer.status === 'trash'
+              ? 'admin.trash.label'
+              : 'admin.users.state.' + customer.status
+            ) | transloco),
+        }
+      : null
+  "
+  [bxAdminPageMeta]="customer ? customer.email : null"
+>
+  <a class="back" routerLink="/customers" [queryParams]="back().params">{{
+    'admin.customers.back' | transloco
+  }}</a>
+  @if (customer) {
+    <div class="actions">
+      @for (action of actions(); track action) {
+        <bx-button
+          variant="secondary"
+          [disabled]="busy() || disabled(action)"
+          [describedBy]="disabled(action) ? 'customer-module-off' : undefined"
+          (click)="confirm(action)"
+          >{{ actionLabel(action) | transloco }}</bx-button
+        >
+      }
+      <bx-button variant="secondary" [disabled]="busy()" (click)="download(customer)">{{
+        'admin.customers.export' | transloco
+      }}</bx-button>
+    </div>
+  }
+</ng-template>
+<bx-customer-module-notice id="customer-module-off" />
+@if (page.isLoading()) {
+  <bx-skeleton [lines]="6" />
+} @else if (page.error()) {
+  <bx-alert tone="error">{{ 'admin.customers.missing' | transloco }}</bx-alert>
+  <bx-button variant="secondary" (click)="reload()">{{
+    'admin.users.retry' | transloco
+  }}</bx-button>
+} @else if (account(); as person) {
+  <bx-alert tone="info">{{
+    (accounts() ? 'admin.people.holderControls' : 'admin.people.customerControls') | transloco
+  }}</bx-alert>
+  <section class="identity">
+    @let label = accounts() ? 'addresses.linked' : 'admin.people.existingCustomer';
+    <h2>{{ label | transloco }} · {{ name(person) }}</h2>
+    @if (session.can('users.read')) {
+      <a bx-action-bar-link variant="secondary" [routerLink]="['/users', person.id]">{{
+        'addresses.view' | transloco
+      }}</a>
+    }
+    @if (staff(person)) {
+      <bx-chip [label]="'admin.customers.alsoStaff' | transloco" />
+    }
+    @if (person.customerNumber; as number) {
+      <p>{{ 'admin.people.number.label' | transloco }} · {{ number }}</p>
+    }
+    @if (
+      person.customerNumber &&
+      editable() &&
+      person.id !== session.me()?.id &&
+      (!staff(person) || session.can('users.profiles'))
+    ) {
+      <bx-customer-number
+        [customer]="person"
+        [legacy]="true"
+        [disabled]="dirty() || busy()"
+        [discard]="discardNumber"
+        (refresh)="reload()"
+      />
+    }
+  </section>
+  <div class="facts">
+    <dl>
+      <div class="fact">
+        <dt>{{ 'admin.users.field.email' | transloco }}</dt>
+        <dd>{{ person.email }}</dd>
+      </div>
+      <div class="fact">
+        <dt>{{ 'admin.users.field.locale' | transloco }}</dt>
+        <dd>{{ language.name(person.locale) }}</dd>
+      </div>
+      <div class="fact">
+        <dt>{{ 'admin.users.sort.state' | transloco }}</dt>
+        <dd>
+          {{
+            (person.status === 'trash' ? 'admin.trash.label' : 'admin.users.state.' + person.status)
+              | transloco
+          }}
+        </dd>
+      </div>
+      <div class="fact">
+        <dt>{{ 'admin.users.sort.created' | transloco }}</dt>
+        <dd>{{ person.createdAt | bxDate }}</dd>
+      </div>
+      @if (accounts()) {
+        <div class="fact">
+          <dt>{{ 'admin.customers.how' | transloco }}</dt>
+          <dd>
+            {{
+              (person.registered ? 'admin.customers.byRegistration' : 'admin.customers.invited')
+                | transloco
+            }}
+            @if (person.invitedAt; as date) {
+              {{ date | bxDate }}
+            }
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>{{ 'admin.customers.confirmed' | transloco }}</dt>
+          <dd>
+            @if (person.confirmedAt; as date) {
+              {{ date | bxDate }}
+            } @else {
+              {{ 'admin.customers.notConfirmed' | transloco }}
+            }
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>{{ 'admin.users.sort.lastLogin' | transloco }}</dt>
+          <dd>
+            @if (person.lastLoginAt; as date) {
+              {{ date | bxDate }}
+            } @else {
+              {{ 'admin.users.never' | transloco }}
+            }
+          </dd>
+        </div>
+        @if (person.invitation; as invitation) {
+          <div class="fact">
+            <dt>{{ 'admin.customers.invitationUntil' | transloco }}</dt>
+            <dd>{{ invitation.expiresAt | bxDate }}</dd>
+          </div>
+          <div class="fact">
+            <dt>{{ 'admin.customers.invitationMail' | transloco }}</dt>
+            <dd>{{ 'admin.users.delivery.' + (invitation.delivery ?? 'none') | transloco }}</dd>
+          </div>
+        }
+      }
+    </dl>
+  </div>
+  @if (accounts() && person.registrationExpired) {
+    <p>{{ 'admin.customers.registered' | transloco }}</p>
+  }
+  @if (modules.active('customers')) {
+    <section class="address-list" aria-labelledby="book-title">
+      <h2 id="book-title">
+        {{ 'account.area.nav.addresses' | transloco }}
+        <bx-badge tone="neutral">{{ 'addresses.readOnly' | transloco }}</bx-badge>
+      </h2>
+      @if (addresses.error()) {
+        <bx-error-state [problem]="{ title: 'addresses.loadFailed' | transloco }"
+          ><bx-button actions variant="secondary" (click)="addresses.reload()">{{
+            'account.area.retry' | transloco
+          }}</bx-button></bx-error-state
+        >
+      } @else if (addresses.hasValue()) {
+        @let list = addresses.value();
+        <p>{{ count(list.total) }}</p>
+        @for (a of list.items; track a.id) {
+          <bx-customer-address [address]="a" />
+        } @empty {
+          <bx-empty-state [heading]="'addresses.adminEmpty' | transloco" />
+        }
+        @if (list.pages > 1) {
+          <bx-pagination
+            mode="local"
+            [label]="'account.area.nav.addresses' | transloco"
+            [page]="list.page"
+            [pages]="list.pages"
+            (pageChange)="addressPage.set($event)"
+          />
+        }
+      } @else {
+        <div role="status" aria-busy="true" [attr.aria-label]="'addresses.loading' | transloco">
+          <bx-skeleton [lines]="4" />
+        </div>
+      }
+    </section>
+  }
+  @if (editable()) {
+    <form class="form" novalidate (submit)="save($event)">
+      <fieldset [bxBusyFields]="busy()">
+        <bx-form-field
+          [label]="'account.register.name' | transloco"
+          [error]="fieldError('displayName')"
+          ><bx-input autocomplete="name" [formField]="fields.displayName"
+        /></bx-form-field>
+        <bx-form-field
+          [label]="'admin.users.field.locale' | transloco"
+          [error]="fieldError('locale')"
+          ><bx-select [options]="language.options()" [formField]="fields.locale"
+        /></bx-form-field>
+      </fieldset>
+      <bx-button type="submit" [loading]="busy()">{{
+        'admin.customers.save' | transloco
+      }}</bx-button>
+      <bx-admin-save-recovery class="wide" [failure]="saveFailure" />
+    </form>
+  } @else {
+    <dl>
+      <div class="fact">
+        <dt>{{ 'admin.users.field.displayName' | transloco }}</dt>
+        <dd>{{ person.displayName || person.email }}</dd>
+      </div>
+    </dl>
+  }
+  @if (failure(); as error) {
+    <bx-alert tone="error">{{ error | transloco }}</bx-alert
+    ><bx-button variant="secondary" (click)="reload()">{{
+      'admin.users.retry' | transloco
+    }}</bx-button>
+  }
+  <bx-customer-operations
+    [(open)]="confirming"
+    [action]="action()"
+    [accounts]="[person]"
+    [showAccounts]="accounts()"
+    (changed)="changed($event)"
+    (reloaded)="reload()"
+  />
+}
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="leaving()"
+  (openChange)="$event || answer(false)"
+  (closed)="leaveClosed()"
+>
+  <p>{{ 'admin.settings.leave.text' | transloco }}</p>
+  <ng-container dialog-actions
+    ><bx-button variant="secondary" (click)="answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button
+    ><bx-button variant="danger" (click)="answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button></ng-container
+  >
+</bx-dialog>

@@ -1,0 +1,6 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Someone requested to use this address for an account at ' ~ branding.siteName ~ '. You already have an account.'} %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Sign in'} %}
+  {% include 'mail/_partials/paragraph.html.twig' with {text: 'Forgot your password? Request a new one on the sign-in page. If this was not you, you need not do anything.'} %}
+{% endblock %}

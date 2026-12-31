@@ -1,0 +1,36 @@
+{
+  "services": {
+    "name": "Usługi",
+    "title": "Usługi",
+    "purpose": "Usługi obsługiwane przez agencję, odczytane z pliku projektu.",
+    "facts": {
+      "website": "Bez zmian.",
+      "admin": "Strona Usługi, dla każdego konta z uprawnieniami do odczytu.",
+      "mail": "Bez e-maili i zaplanowanych zadań.",
+      "data": "Adresy e-mail do obsługi zgłoszeń."
+    },
+    "filter": { "area": "Obszar", "status": "Status", "all": "Wszystkie" },
+    "column": {
+      "name": "Usługa",
+      "area": "Obszar",
+      "purpose": "Cel",
+      "status": "Status",
+      "place": "Działa na",
+      "address": "Adres",
+      "documentation": "Dokumentacja",
+      "nextStep": "Następny krok"
+    },
+    "count": {
+      "one": "{{count}} usługa",
+      "few": "{{count}} usługi",
+      "many": "{{count}} usług",
+      "other": "{{count}} usługi"
+    },
+    "empty": "Żadna usługa nie pasuje do filtrów",
+    "retry": "Spróbuj ponownie",
+    "unavailable": {
+      "title": "Nie udało się wczytać usług",
+      "text": "Proszę spróbować ponownie za chwilę."
+    }
+  }
+}

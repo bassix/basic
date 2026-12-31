@@ -1,0 +1,41 @@
+<bx-styleguide-section
+  anchor="content-page"
+  titleKey="styleguide.contentPage.title"
+  whenKey="styleguide.contentPage.when"
+  [code]="code"
+>
+  <div class="page">
+    <bx-page-head
+      heading="Web design"
+      lead="Layouts that reach your goals, from the first sketch to the finished site."
+      breadcrumbLabel="Breadcrumb"
+      [level]="3"
+      [breadcrumbs]="crumbs"
+    />
+    <div class="column"><bx-rich-text [html]="sample" [responsiveMedia]="true" /></div>
+    <ul class="cards">
+      @for (card of cards; track card.title) {
+        <li>
+          <bx-page-card [heading]="card.title" href="/" [teaser]="card.teaser" [level]="4" />
+        </li>
+      }
+    </ul>
+    <bx-contact-cta class="column" />
+  </div>
+  <bx-styleguide-notes [keys]="notes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="content-page-cards-compact"
+  titleKey="styleguide.contentPage.compactCards.title"
+  whenKey="styleguide.contentPage.compactCards.when"
+  [code]="compactCode"
+>
+  <ul class="compact-cards">
+    @for (card of cards; track card.title) {
+      <li>
+        <bx-page-card compact [heading]="card.title" href="/" [teaser]="card.teaser" [level]="3" />
+      </li>
+    }
+  </ul>
+</bx-styleguide-section>

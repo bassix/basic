@@ -1,0 +1,21 @@
+name: Idea or question
+description: Something is missing, unclear or could be easier
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do?
+      description: Describe the need first, then your idea for the solution if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you solve it today?
+  - type: checkboxes
+    id: read
+    attributes:
+      label: Before you send it
+      options:
+        - label: I have read what basic leaves out on purpose (README, "What basic leaves out") and the extension points (docs/extension-points.md).
+          required: true

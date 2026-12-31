@@ -1,0 +1,18 @@
+<bx-account-confirm
+  [(open)]="open"
+  [scope]="!accounts() ? 'people.database' : legacy() ? 'customers' : 'people'"
+  [action]="action()"
+  [name]="firstName()"
+  [singleTitle]="accountTitle()"
+  [singleText]="companyText()"
+  [email]="first()?.mainPerson?.email ?? firstName()"
+  [count]="people().length"
+  [bulk]="bulk()"
+  [busy]="busy()"
+  [error]="error()"
+  [outdated]="outdated()"
+  [errorParams]="{ wait: wait(), time: time() }"
+  (confirmed)="run($event)"
+  (reloadRequested)="reload()"
+  (closed)="reset()"
+/>

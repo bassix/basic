@@ -1,0 +1,113 @@
+<ng-template #link let-item>
+  @if (item.group) {
+    <span class="group">{{ item.label }}</span>
+  } @else if (item.external || nativeLinks()) {
+    <a
+      [href]="item.href"
+      [attr.target]="item.newTab ? '_blank' : null"
+      [attr.rel]="item.newTab ? 'noopener noreferrer' : null"
+      >{{ item.label }}</a
+    >
+  } @else if (preserveQuery()) {
+    <a
+      [routerLink]="item.href"
+      [fragment]="item.fragment"
+      queryParamsHandling="preserve"
+      [attr.aria-current]="item.current ? 'page' : null"
+      >{{ item.label }}</a
+    >
+  } @else {
+    <a [routerLink]="address(item)" [attr.aria-current]="item.current ? 'page' : null">{{
+      item.label
+    }}</a>
+  }
+</ng-template>
+<ng-template #rows let-entries let-prefix="prefix">
+  @for (item of entries; track $index; let index = $index) {
+    @let key = prefix + index;
+    <li
+      [class.overflowed]="prefix === '' && index >= limit()"
+      (pointerenter)="prefix === '' && item.children?.length && hoverEnter(key, $event)"
+      (pointerleave)="prefix === '' && item.children?.length && hoverLeave(key, $event)"
+    >
+      @if (item.children?.length) {
+        <div class="parent" [class.linked]="item.linkParent">
+          @if (item.linkParent) {
+            <ng-container
+              [ngTemplateOutlet]="link"
+              [ngTemplateOutletContext]="{ $implicit: item }"
+            />
+          }
+          <button
+            #toggleButton
+            type="button"
+            class="toggle"
+            [id]="uid + '-toggle-' + key"
+            [attr.aria-label]="item.linkParent ? submenuLabel() : null"
+            [attr.aria-expanded]="opened().has(key)"
+            [attr.aria-controls]="uid + '-submenu-' + key"
+            [attr.data-current]="hasCurrent(item.children) ? '' : null"
+            (click)="press(key)"
+          >
+            @if (!item.linkParent) {
+              {{ item.label }}
+            }
+            <bx-icon name="keyboard_arrow_down" />
+          </button>
+        </div>
+        <ul
+          class="submenu"
+          [class.nested]="prefix !== ''"
+          [id]="uid + '-submenu-' + key"
+          [hidden]="!opened().has(key)"
+        >
+          <ng-container
+            [ngTemplateOutlet]="rows"
+            [ngTemplateOutletContext]="{ $implicit: item.children, prefix: key + '-' }"
+          />
+        </ul>
+      } @else {
+        <ng-container [ngTemplateOutlet]="link" [ngTemplateOutletContext]="{ $implicit: item }" />
+      }
+    </li>
+  }
+</ng-template>
+<nav [attr.aria-label]="label()">
+  <ul #list class="items" [attr.data-measured]="measured() ? '' : null">
+    <ng-container
+      [ngTemplateOutlet]="rows"
+      [ngTemplateOutletContext]="{ $implicit: items(), prefix: '' }"
+    />
+    @if (priority()) {
+      <li
+        #more
+        class="more"
+        [class.overflowed]="hidden().length === 0"
+        (pointerenter)="hoverEnter('more', $event)"
+        (pointerleave)="hoverLeave('more', $event)"
+      >
+        <div class="parent">
+          <button
+            #toggleButton
+            type="button"
+            class="toggle"
+            [id]="uid + '-toggle-more'"
+            [attr.aria-expanded]="opened().has('more')"
+            [attr.aria-controls]="uid + '-submenu-more'"
+            [attr.data-current]="hasCurrent(hidden()) ? '' : null"
+            (click)="press('more')"
+          >
+            {{ moreLabel() }}
+            <bx-icon name="keyboard_arrow_down" />
+          </button>
+        </div>
+        <ul class="submenu more-menu" [id]="uid + '-submenu-more'" [hidden]="!opened().has('more')">
+          <ng-container
+            [ngTemplateOutlet]="rows"
+            [ngTemplateOutletContext]="{ $implicit: hidden(), prefix: 'more-' }"
+          />
+        </ul>
+      </li>
+    }
+  </ul>
+</nav>

@@ -1,0 +1,17 @@
+{
+  "page": {
+    "title": "Contact",
+    "description": "Écrivez-nous : le formulaire envoie votre message par e-mail à l'exploitant, qui répond à l'adresse indiquée.",
+    "intro": "Vous avez une question ou une demande ? Écrivez-nous – nous vous répondrons par e-mail.",
+    "details": "Autres moyens de contact",
+    "write": "Écrivez-nous",
+    "mail": "Votre message est envoyé par e-mail à l'exploitant. L'adresse indiquée ne sert qu'à la réponse."
+  },
+  "summary": {
+    "title": "Votre demande",
+    "site": "Site web",
+    "sentAt": "Envoyée le",
+    "print": "Imprimer",
+    "subject": "Objet"
+  }
+}

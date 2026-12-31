@@ -1,0 +1,57 @@
+title: Module
+description: 'Welche Funktionen auf dieser Website laufen, was sie mitbringen und wie man sie einschaltet.'
+sections:
+  - heading: Module auf dieser Website
+    moduleList: true
+    paragraphs:
+      - 'Die Liste zeigt, was auf dieser Website gerade läuft. Steht „Ein“ neben einem Namen, läuft die Funktion. Nutzen Besucher sie auf einer Seite, führt Sie ein Link dorthin. Bei „Aus“ kann ein Administrator sie einschalten. „Nicht verfügbar“ bedeutet, dass noch eine Voraussetzung fehlt. Welche das ist, steht dabei.'
+      - 'Fünf Einträge laufen immer. Website, Verwaltung, Seiten, Medien und E-Mail tragen alle anderen.'
+  - heading: Sechs Module nach Wahl
+    paragraphs:
+      - 'Blog, Kontakt, Newsletter und Statistik sind im Starter von Anfang an eingeschaltet. Die Kundenliste schalten Sie dazu, wenn Sie sie brauchen. Konten, mit denen sich Kunden anmelden, sind noch im Aufbau. Kommentare muss Ihr Entwicklungsteam vorher einmal bereitstellen.'
+    items:
+      - 'Blog für Beiträge mit Kategorien, Schlagwörtern und Bildern'
+      - 'Kommentare unter den Beiträgen, sichtbar erst nach Ihrer Freigabe'
+      - 'Kontakt mit Formular, Anfragen, Antworten und internen Notizen'
+      - 'Newsletter mit bestätigter Anmeldung, Listen und Kampagnen'
+      - 'Kunden in einer Liste, Privatkunden und Firmen'
+      - 'Statistik über Besuche, ohne Cookies und ohne Personen zu erkennen'
+  - heading: Was ein Modul mitbringt
+    paragraphs:
+      - 'Ein Modul enthält alles, was seine Funktion braucht. Der Newsletter bringt ein Anmeldeformular für Ihre Leser mit, dazu Listen und Kampagnen für Ihr Team. Er verschickt im Hintergrund und ergänzt einen Abschnitt in der Datenschutzerklärung.'
+      - 'Auch die Rechte gehören dazu. Die Redaktion schreibt eine Kampagne, sieht sie in der Vorschau und schickt sich einen Test. An alle Leser verschicken darf sie nur ein Administrator.'
+    picture:
+      alt: 'Oben steht das Modul Newsletter mit einem Schalter. Darunter stehen drei Gruppen. Für Ihre Leser gibt es Anmeldeformular, Bestätigung und Abmelden. Für Ihr Team gibt es Verwaltung, Rechte und Einstellungen. Im Hintergrund laufen Versand, Datenschutz sowie Auskunft und Löschung. Ist das Modul ausgeschaltet, ruhen Formular und Versand. Die Daten bleiben, und abmelden kann man sich weiterhin.'
+      caption: 'Der Newsletter als Beispiel. Ein Administrator schaltet ihn als Ganzes ein oder aus.'
+      labels:
+        newsletter: [Modul Newsletter, 'ein Schalter für alles, was dazugehört']
+        readers: Für Ihre Leser
+        form: [Anmeldeformular, auf Start- oder Kontaktseite]
+        mails: [Bestätigung, erst der Klick in der E-Mail zählt]
+        leave: [Abmelden, mit einem Link in jeder Ausgabe]
+        team: Für Ihr Team
+        manage: [Verwaltung, 'Abonnenten, Listen, Kampagnen']
+        rights: [Rechte, Entwurf und Versand getrennt]
+        settings: [Einstellungen, Versand und Formular]
+        background: Im Hintergrund
+        sending: [Versand, zum geplanten Zeitpunkt]
+        privacy: [Datenschutz, Abschnitt in der Erklärung]
+        erase: [Auskunft und Löschung, für jede einzelne Person]
+        off:
+          [
+            Ausgeschaltet,
+            'Formular und Versand ruhen. Die Daten bleiben, und abmelden kann man sich weiterhin.',
+          ]
+  - heading: Ein Modul einschalten
+    paragraphs:
+      - 'Administratoren öffnen in der Verwaltung die Seite Module. Jedes Modul, das Ihre Installation enthält, hat dort eine Karte mit seinem Zustand und seinen Voraussetzungen. Die wählbaren haben auch einen Schalter. Bevor sich etwas ändert, lesen Sie, was auf der Website und in der Verwaltung dazukommt, und bestätigen es.'
+      - 'Manche Module bauen aufeinander auf. Kommentare brauchen den Blog. Kontakt und Newsletter brauchen E-Mail, damit Nachrichten verschickt werden können. Fehlt eine Voraussetzung, nennt die Karte sie beim Namen.'
+  - heading: Was beim Ausschalten passiert
+    paragraphs:
+      - 'Die Funktion verschwindet von der Website, und auch ein gespeicherter Link öffnet sie nicht mehr. Schalten Sie das Modul später wieder ein, sind Ihre Einstellungen und Inhalte noch da. Das regelmäßige Aufräumen läuft in der Zwischenzeit weiter, alte Tageswerte der Statistik können dann also gelöscht sein.'
+      - 'Einiges bleibt absichtlich möglich. Leser können sich vom Newsletter abmelden, auch wenn er aus ist. Administratoren können gespeicherte Personendaten weiter ansehen und löschen.'
+      - 'Schauen Sie danach Ihre eigenen Texte durch. Eine Seite, die zum Newsletter einlädt, verwirrt Leser, wenn das Formular fehlt. Das gilt für jede Sprache, in der Ihre Website erscheint.'
+  - heading: Ein eigenes Modul bauen
+    paragraphs:
+      - 'Fehlt eine Funktion, kann Ihr Team ein eigenes Modul schreiben. Es steht dann auf derselben Seite wie alle anderen und hat denselben Schalter. Menü, Rechte und Einstellungen meldet es selbst an. Die Anleitung für Entwickler baut als Beispiel ein Modul für Kurse, Schritt für Schritt.'
+      - 'Ihr Modul liegt in dem Teil des Projekts, der Ihnen gehört. Eine neue Version des Starters lässt es unberührt.'

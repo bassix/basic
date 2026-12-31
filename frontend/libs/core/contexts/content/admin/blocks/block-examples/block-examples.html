@@ -1,0 +1,31 @@
+<bx-admin-hint hintId="content.block-examples" [label]="'blockExamples.disclosure' | transloco">
+  @if (open()) {
+    <div class="examples">
+      <p class="note">{{ 'blockExamples.introduction' | transloco }}</p>
+      <bx-link [href]="formattingReference()" [external]="true">{{
+        'blockExamples.formattingReference' | transloco
+      }}</bx-link>
+      <bx-form-field class="selector" [label]="'blockExamples.select' | transloco">
+        <bx-select
+          [options]="options()"
+          [value]="selected()"
+          (valueChange)="selected.set($event)"
+          [disabled]="samples().length === 0"
+        />
+      </bx-form-field>
+      @if (language.isLoading()) {
+        <div aria-busy="true"><bx-skeleton [lines]="3" /></div>
+      } @else if (language.error()) {
+        <bx-alert tone="error">{{ 'blockExamples.failure' | transloco }}</bx-alert>
+        <bx-button variant="secondary" (click)="language.reload()">{{
+          'media.retry' | transloco
+        }}</bx-button>
+      } @else if (sample(); as current) {
+        <p class="note">{{ current.descriptionKey | transloco }}</p>
+        <bx-block-sample-preview [sample]="current" [locale]="locale()" />
+      } @else {
+        <p class="note">{{ 'blockExamples.empty' | transloco }}</p>
+      }
+    </div>
+  }
+</bx-admin-hint>

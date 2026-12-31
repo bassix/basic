@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Comment\Domain\Comment" table="post_comment">
+        <indexes>
+            <index name="idx_comment_public" columns="post_id,locale,status,created_at"/>
+            <index name="idx_comment_status" columns="status,created_at"/>
+            <index name="idx_comment_parent" columns="parent_id"/>
+            <index name="idx_comment_account" columns="account_id"/>
+            <index name="idx_comment_email" columns="author_email"/>
+            <index name="idx_comment_hash" columns="content_hash,created_at"/>
+            <index name="idx_comment_address" columns="author_email,status"/>
+        </indexes>
+        <id name="id" type="string" column="id" length="36"/>
+        <field name="postId" type="string" column="post_id" length="36"/>
+        <field name="postTitle" type="string" column="post_title" length="200"/>
+        <field name="locale" type="string" column="locale" length="5"/>
+        <field name="parentId" type="string" column="parent_id" length="36" nullable="true"/>
+        <field name="authorKind" type="string" column="author_kind" length="8" enum-type="App\Core\Comment\Domain\AuthorKind"/>
+        <field name="accountId" type="string" column="account_id" length="36" nullable="true"/>
+        <field name="authorName" type="string" column="author_name" length="100"/>
+        <field name="authorEmail" type="string" column="author_email" length="254" nullable="true"/>
+        <field name="message" type="text" column="message"/>
+        <field name="contentHash" type="string" column="content_hash" length="64"/>
+        <field name="status" type="string" column="status" length="8" enum-type="App\Core\Comment\Domain\CommentStatus"/>
+        <field name="priorStatus" type="string" column="prior_status" length="8" nullable="true" enum-type="App\Core\Comment\Domain\CommentStatus"/>
+        <field name="createdAt" type="datetime_immutable" column="created_at"/>
+        <field name="statusAt" type="datetime_immutable" column="status_at"/>
+        <field name="statusBy" type="string" column="status_by" length="36" nullable="true"/>
+        <field name="editedAt" type="datetime_immutable" column="edited_at" nullable="true"/>
+    </entity>
+</doctrine-mapping>

@@ -1,0 +1,53 @@
+@reference "#basic.css";
+
+// The rail of the navigation (icons only, count bubbles) and its pop-ups; own file for the stylesheet budget.
+:host([data-rail]) {
+  .work,
+  .foot {
+    @apply px-2;
+  }
+
+  .home-head {
+    @apply min-h-11 justify-center p-0;
+  }
+
+  .label {
+    @apply sr-only;
+  }
+
+  .chevron {
+    @apply hidden;
+  }
+
+  // the rolled-up count as a number on the icon, with a 2 px ring of the chrome so it reads on any surface
+  .count {
+    @apply absolute top-0.5 right-0.5 h-4.5 min-w-4.5 px-1 weight-bold ring-2 ring-admin-chrome;
+
+    &[data-tone='error'] {
+      @apply bg-error-container text-on-error-container;
+    }
+  }
+
+  // the home whose flyout is open keeps the hover state and a line around it, however it was opened and wherever the
+  // flyout sits; the current page is the filled background with the bar, so the two stay apart
+  .home-head[aria-expanded='true'] {
+    @apply bg-admin-hover text-on-surface ring-1 ring-outline ring-inset;
+  }
+
+  .home[data-active] > .home-head {
+    @apply bg-admin-selected before:absolute before:inset-y-3 before:left-0 before:w-0.75 before:rounded-full before:bg-admin-indicator;
+  }
+}
+
+// The pop-ups of the rail sit in a CDK overlay outside the scrolling list.
+.tip {
+  @apply max-w-60 rounded-sm bg-inverse-surface px-2.5 py-1 text-dense-label text-inverse-on-surface;
+}
+
+.flyout {
+  @apply max-h-full min-h-0 min-w-60 overflow-y-auto rounded-md border border-admin-line bg-admin-card p-2 shadow-medium;
+
+  .flyout-title {
+    @apply px-2 pt-1 pb-2 text-dense-meta weight-semibold text-on-surface-variant;
+  }
+}

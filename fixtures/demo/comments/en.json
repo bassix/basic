@@ -1,0 +1,212 @@
+{
+  "moderation": [
+    "Could you show how this approach works for a two-person team?",
+    "I would like to see a complete example before trying this on our own site.",
+    "Guaranteed top rankings overnight! Contact our promotion desk for today’s unbeatable offer."
+  ],
+  "references": [
+    "Could you show how two pages share the same section?",
+    "Yes. Open Home and References: editing the shared section updates the draft in both places. Each page still has its own publication step.",
+    "That distinction between sharing and publishing was the bit I was missing."
+  ],
+  "01-open-notebook": [
+    "Will the notebook include things that did not work?",
+    "Certainly. A discarded draft can explain a decision better than a polished screenshot. We will keep the reader’s question alongside each example.",
+    "Please keep the rough sketches too. They make the reasoning easier to follow."
+  ],
+  "02-first-pages": [
+    "We have three audiences. Do we need three starting pages?",
+    "Try writing down the next task for each audience first. If two groups need the same answer, one clear page may serve both.",
+    "We tried that exercise and merged two introductions. The menu is already shorter."
+  ],
+  "03-small-release": [
+    "Do old links still work after this release?",
+    "Yes, the public addresses stay in place. The changes here concern the reading layout and the way the pages connect.",
+    "The clearer path back to the list is a small detail I use a lot."
+  ],
+  "04-editorial-checklist": [
+    "Where would you start when a draft feels almost ready?",
+    "Read the heading and opening paragraph without the rest. Can a new visitor tell what question the article answers? Then check links and image descriptions.",
+    "We added a second reader to our final pass. They found an unexplained abbreviation immediately."
+  ],
+  "05-reading-hour": [
+    "Should we bring a finished article to the reading hour?",
+    "A rough opening is plenty. We want to hear where readers pause, so a page that still has questions is welcome.",
+    "Good to know. I have a paragraph that has survived three rewrites and still feels too long."
+  ],
+  "06-photo-choice": [
+    "Would a team portrait help on a technical article?",
+    "Only if the people are part of the story. For a practical guide, an image of the relevant step often gives the reader a better clue.",
+    "We replaced a decorative photo with a close view of the object. The caption now has something useful to say."
+  ],
+  "07-translation-notes": [
+    "Our English heading is much shorter than the German one. Must they match?",
+    "The promise should match; the sentence length need not. Check whether each version helps its own readers find the same answer.",
+    "Reading each version aloud helped us more than comparing word counts."
+  ],
+  "08-navigation-update": [
+    "Can I still reach the categories from an article?",
+    "Yes. The topic links remain with the article, and the breadcrumb takes you back to its collection.",
+    "I found the neighbouring guide without returning to the homepage. That is a welcome change."
+  ],
+  "09-workshop-notes": [
+    "How did you avoid explaining the draft during the workshop?",
+    "We asked readers to say what they expected next and waited before answering. Explaining too early would hide the unclear parts.",
+    "That silence is surprisingly hard. We now write questions down before discussing them."
+  ],
+  "10-accessible-links": [
+    "Is ‘Download the checklist’ enough for a document link?",
+    "It explains the action well. If it is a file, adding its format and size can help readers decide before opening it.",
+    "I changed three ‘Read more’ links to article titles. The page makes sense when I scan only the links now."
+  ],
+  "11-lighter-pages": [
+    "Did shortening the introduction remove useful context?",
+    "We moved the detail next to the relevant example. The opening now tells readers what they can do here, while the explanation remains available further down.",
+    "The first screen is calmer. I still found the background when I needed it."
+  ],
+  "12-content-table": [
+    "Would you use a table to compare just two options?",
+    "If both options answer the same questions, yes. Keep the row labels concrete and make sure the comparison still reads in a narrow view.",
+    "We removed a row that said ‘flexible’ for both choices. It did not help anyone choose."
+  ],
+  "13-editing-pairs": [
+    "Does the second editor change the text straight away?",
+    "We start with a conversation about the intended reader. Then the second editor points out where the draft stops serving that reader.",
+    "Having the writer explain the purpose first made our feedback much less personal."
+  ],
+  "14-calendar-review": [
+    "What happens to an article that misses its planned date?",
+    "We ask whether its subject is still useful before choosing another date. An empty slot is better than a rushed article with no clear purpose.",
+    "We left one slot open this month. It gave us room to answer a real customer question."
+  ],
+  "15-preview-release": [
+    "Does saving the draft change the live page?",
+    "No. Saving keeps your work for review. Publishing is the separate action that makes the checked version public.",
+    "I tested a new introduction in preview and could still compare it with the live one."
+  ],
+  "16-markdown-tip": [
+    "Should an example include all the optional fields?",
+    "Start with only the fields needed to show the idea. Add an optional field when the surrounding explanation actually uses it.",
+    "Our example is now half the length, and I can spot the changed value at a glance."
+  ],
+  "17-listening-round": [
+    "Which reader question led to the biggest change?",
+    "‘How do I get back?’ It sounded simple, but it revealed that the article had no obvious route to related notes.",
+    "A return link near the end is helpful after a long read. I do not have to scroll to the top."
+  ],
+  "18-quiet-layout": [
+    "Is the empty space beside the article intentional?",
+    "Yes. It keeps long lines from turning into a wall of text. On a phone the same space becomes the page gutter.",
+    "The wider margins make the examples easier to separate from the explanation."
+  ],
+  "19-phone-review": [
+    "Do you check only the first screen on a phone?",
+    "We follow the whole task: open the article, read its example, use a link and return. The awkward part is often below the opening screen.",
+    "Our longest heading wrapped badly next to a button. We would have missed it with a homepage-only check."
+  ],
+  "20-studio-tour": [
+    "Will the tour show the review stage as well as writing?",
+    "Yes, including the handover between the writer and the reader who checks the draft. That is where many useful questions surface.",
+    "I would like to see how a note becomes a published article. The intermediate steps are the interesting part."
+  ],
+  "21-category-cleanup": [
+    "Were any articles lost when the categories changed?",
+    "No. We reviewed the labels and placement; the articles kept their addresses. A clearer collection should make older material easier to find.",
+    "The difference between a guide and a release note is much clearer now."
+  ],
+  "22-fresh-start": [
+    "Where should a returning reader begin?",
+    "Start with the recent notes, then follow a topic that matches your current question. There is no need to read the entire archive in order.",
+    "I came back for the preview explanation and ended up finding the editing checklist too."
+  ],
+  "23-review-habit": [
+    "How do you make a review habit stick in a busy week?",
+    "Keep the first pass small: one reader, one question and one draft. A ten-minute conversation about purpose is easier to repeat than an elaborate meeting.",
+    "We put the reader’s question at the top of our draft. It keeps the review focused."
+  ],
+  "24-next-chapter": [
+    "Could the next story follow one article from idea to publication?",
+    "That would bring several threads together: choosing an audience, drafting, translating and checking the final page. We are collecting examples before choosing the story.",
+    "Please include a decision you changed after feedback. That would make the story especially useful."
+  ],
+  "web-agency/blog-1": [
+    "Can a keyboard check tell us where to begin with accessibility?",
+    "It is a useful first pass. Try the navigation and your main form without a mouse, record where you get stuck, then arrange a broader review of the site and its content.",
+    "Our contact form had no visible focus. Fixing that made the whole route easier to follow."
+  ],
+  "web-agency/blog-2": [
+    "Our largest photo appears below the opening text. Should it load immediately?",
+    "Prioritise the image readers see first. Images further down can load later; correct dimensions also keep the text from jumping as they arrive.",
+    "Resizing the homepage image made a noticeable difference on my old phone."
+  ],
+  "web-agency/blog-3": [
+    "We disagree about the main goal. Should we choose a design first?",
+    "Settle the visitor’s task first. A booking site and a project portfolio need different evidence and different next steps, even if they share a visual style.",
+    "We wrote ‘request a consultation’ on our brief. It helped us remove two unnecessary features."
+  ],
+  "web-agency/blog-4": [
+    "Do decorative images need a description too?",
+    "A purely decorative image should not interrupt the reading order. Describe an image when it carries information the reader would otherwise miss.",
+    "That helped us distinguish the background pattern from the photo explaining a service."
+  ],
+  "web-agency/blog-5": [
+    "Should we redirect every old page to the new homepage?",
+    "Map each old address to the closest useful replacement. Sending everything to the homepage leaves readers searching again and hides gaps in the migration plan.",
+    "We found two seasonal pages that still received visits. They now have proper replacements."
+  ],
+  "web-agency/blog-6": [
+    "Does an EU server location cover the hosting privacy questions?",
+    "Location is one part. Also check who processes the data, which support services are involved and how backups are handled. Keep those answers with the processing agreement.",
+    "We had forgotten to ask where the backup copies live. It is now on our supplier checklist."
+  ],
+  "web-agency/blog-7": [
+    "Is repeating a town name in every paragraph useful for local search?",
+    "Write the information a local customer needs: service area, practical details and clear contact options. Repetition that makes a page harder to read is no substitute for useful content.",
+    "We replaced a block of town names with delivery information. Customers ask fewer basic questions now."
+  ],
+  "web-agency/blog-8": [
+    "How many components should a small design system start with?",
+    "Begin with what repeats: type, spacing, buttons and fields. Document one working example of each before adding variants nobody uses.",
+    "We started with the enquiry form. Sharing those fields removed several slightly different versions."
+  ],
+  "web-agency/news-1": [
+    "Can the bakery’s pickup information be found without starting an order?",
+    "Yes. Opening hours and pickup details sit before the ordering step, so visitors can decide whether a collection fits their day.",
+    "I usually check on the train. Having those details near the top saves a lot of tapping."
+  ],
+  "web-agency/news-3": [
+    "Is the terrace also used for project discussions?",
+    "For informal conversations, yes. When we need screens or a quiet review we move indoors; the terrace is chiefly a place to take a break together.",
+    "A proper break outside sounds better than another coffee beside the monitor."
+  ],
+  "web-agency/news-5": [
+    "How did you keep the architecture photographs sharp without slowing the portfolio?",
+    "The page serves image sizes suited to the available space. We also chose fewer opening images and kept the full project sequence for the detail view.",
+    "The buildings still have room to breathe on a phone. That balance is hard to get right."
+  ],
+  "web-agency/news-6": [
+    "Does the hosting change require us to update our site?",
+    "The infrastructure move is handled on the hosting side. Clients receive the relevant details; any individual action is agreed before a change to their installation.",
+    "I appreciate seeing the energy information alongside the location and support details."
+  ],
+  "web-agency/news-7": [
+    "What was the smallest useful result from the workshop?",
+    "One team agreed on a shared button and field set, then used it on a real form. A modest, used pattern was more valuable than a large unfinished catalogue.",
+    "We tried the same exercise with our booking form. The missing error state became obvious."
+  ],
+  "web-agency/developer-1": [
+    "Can the frontend consume the public contract without knowing the database schema?",
+    "Yes. Work from the response fields and their meaning. Persistence details stay behind the API, which lets both sides evolve without sharing entity classes.",
+    "The typed example makes that boundary much easier to explain to a new colleague."
+  ],
+  "web-agency/developer-2": [
+    "How can a service write temporary files with a read-only root?",
+    "Give the exact temporary directory a writable mount. Keep that exception narrow so the application cannot quietly write into unrelated paths.",
+    "Naming the writable paths made our deployment review much more concrete."
+  ],
+  "web-agency/developer-3": [
+    "Should the client treat an empty items array as a request failure?",
+    "No. A successful response may describe an empty collection. Read the status and pagination fields before deciding whether to show an error or an empty state.",
+    "That cleared up our first-load screen. An empty blog now has a useful message."
+  ]
+}

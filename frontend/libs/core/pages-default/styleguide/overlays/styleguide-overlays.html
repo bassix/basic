@@ -1,0 +1,184 @@
+<bx-styleguide-section
+  anchor="overlays-cookie-notice"
+  titleKey="consent.title"
+  whenKey="consent.text"
+  code="<bx-cookie-notice privacy='/en/privacy' [interactive]='true' />"
+>
+  <div class="form">
+    <bx-cookie-notice privacy="/en/privacy" [interactive]="true" [example]="true" />
+    <bx-cookie-notice
+      privacy="/en/privacy"
+      [interactive]="true"
+      [choosing]="true"
+      [example]="true"
+    />
+    <bx-external-media provider="YouTube" [interactive]="true" />
+  </div>
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="overlays"
+  titleKey="styleguide.overlays.dialog.title"
+  whenKey="styleguide.overlays.dialog.when"
+  [code]="dialogCode"
+>
+  <div class="row">
+    <bx-button data-testid="open-dialog" variant="secondary" (click)="dialogOpen.set(true)">{{
+      'styleguide.overlays.dialog.open' | transloco
+    }}</bx-button>
+    <bx-button
+      data-testid="open-dialog-long"
+      variant="secondary"
+      (click)="longDialogOpen.set(true)"
+      >{{ 'styleguide.overlays.dialog.openLong' | transloco }}</bx-button
+    >
+  </div>
+  <bx-dialog
+    data-testid="standard-dialog"
+    [heading]="'styleguide.overlays.dialog.heading' | transloco"
+    [(open)]="dialogOpen"
+  >
+    <p class="text">{{ 'styleguide.overlays.dialog.text' | transloco }}</p>
+    <div dialog-actions>
+      <bx-button variant="tertiary" (click)="dialogOpen.set(false)">{{
+        'styleguide.overlays.dialog.cancel' | transloco
+      }}</bx-button>
+      <bx-button variant="danger" (click)="remove()">{{
+        'styleguide.overlays.dialog.confirm' | transloco
+      }}</bx-button>
+    </div>
+  </bx-dialog>
+  <bx-dialog
+    data-testid="long-dialog"
+    [heading]="'styleguide.overlays.dialog.longHeading' | transloco"
+    [(open)]="longDialogOpen"
+  >
+    <div class="form">
+      <p class="text">{{ 'styleguide.overlays.dialog.longText' | transloco }}</p>
+      <p class="text">{{ 'styleguide.overlays.dialog.longDetails' | transloco }}</p>
+      <p class="text">{{ 'styleguide.overlays.dialog.longAdvice' | transloco }}</p>
+    </div>
+    <div dialog-actions>
+      <bx-button variant="tertiary" (click)="longDialogOpen.set(false)">{{
+        'styleguide.overlays.dialog.cancel' | transloco
+      }}</bx-button>
+      <bx-button variant="danger" (click)="longDialogOpen.set(false)">{{
+        'styleguide.overlays.dialog.longConfirm' | transloco
+      }}</bx-button>
+    </div>
+  </bx-dialog>
+  <bx-styleguide-notes [keys]="dialogNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="overlays-dialog-form"
+  titleKey="styleguide.overlays.dialogForm.title"
+  whenKey="styleguide.overlays.dialogForm.when"
+  [code]="dialogFormCode"
+>
+  <div class="row">
+    <bx-button data-testid="open-dialog-form" variant="secondary" (click)="formOpen.set(true)">{{
+      'styleguide.overlays.dialogForm.open' | transloco
+    }}</bx-button>
+  </div>
+  <bx-dialog [heading]="'styleguide.overlays.dialogForm.heading' | transloco" [(open)]="formOpen">
+    <form class="form" method="post" action="#" novalidate (submit)="$event.preventDefault()">
+      <bx-form-field
+        [label]="'styleguide.overlays.dialogForm.emailLabel' | transloco"
+        [required]="true"
+        [error]="'styleguide.overlays.dialogForm.emailError' | transloco"
+      >
+        <bx-input type="email" value="anna.example.org" />
+      </bx-form-field>
+      <bx-form-field [label]="'styleguide.overlays.dialogForm.nameLabel' | transloco">
+        <bx-input />
+      </bx-form-field>
+    </form>
+    <div dialog-actions>
+      <bx-button variant="tertiary" (click)="formOpen.set(false)">{{
+        'styleguide.overlays.dialogForm.cancel' | transloco
+      }}</bx-button>
+      <bx-button variant="secondary" (click)="formOpen.set(false)">{{
+        'styleguide.overlays.dialogForm.draft' | transloco
+      }}</bx-button>
+      <bx-button icon="send" (click)="formOpen.set(false)">{{
+        'styleguide.overlays.dialogForm.send' | transloco
+      }}</bx-button>
+    </div>
+  </bx-dialog>
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="overlays-drawer"
+  titleKey="styleguide.overlays.drawer.title"
+  whenKey="styleguide.overlays.drawer.when"
+  [code]="drawerCode"
+>
+  <div class="row">
+    <bx-button data-testid="open-drawer" variant="secondary" (click)="drawerOpen.set(true)">{{
+      'styleguide.overlays.drawer.open' | transloco
+    }}</bx-button>
+  </div>
+  <bx-drawer [heading]="'styleguide.overlays.drawer.heading' | transloco" [(open)]="drawerOpen">
+    <p class="text">{{ 'styleguide.overlays.drawer.text' | transloco }}</p>
+    <div class="fields">
+      <bx-checkbox>{{ 'styleguide.overlays.drawer.inStock' | transloco }}</bx-checkbox>
+      <bx-checkbox>{{ 'styleguide.overlays.drawer.onSale' | transloco }}</bx-checkbox>
+    </div>
+    <div dialog-actions>
+      <bx-button (click)="drawerOpen.set(false)">{{
+        'styleguide.overlays.drawer.apply' | transloco
+      }}</bx-button>
+    </div>
+  </bx-drawer>
+  <bx-styleguide-notes [keys]="drawerNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="overlays-lightbox"
+  titleKey="styleguide.overlays.lightbox.title"
+  whenKey="styleguide.overlays.lightbox.when"
+  [code]="lightboxCode"
+>
+  <div class="row">
+    <bx-button data-testid="open-lightbox" variant="secondary" (click)="openLightbox()">{{
+      'styleguide.overlays.lightbox.open' | transloco
+    }}</bx-button>
+  </div>
+  <bx-lightbox [items]="lightboxItems()" [(index)]="lightboxIndex" [(open)]="lightboxOpen" />
+  <bx-styleguide-notes [keys]="lightboxNotes" />
+</bx-styleguide-section>
+
+<bx-styleguide-section
+  anchor="overlays-tooltip"
+  titleKey="styleguide.overlays.tooltip.title"
+  whenKey="styleguide.overlays.tooltip.when"
+  [code]="tooltipCode"
+>
+  <div class="cells" data-testid="states-tooltip">
+    <div class="cell">
+      <p class="state">{{ 'styleguide.overlays.tooltip.hidden' | transloco }}</p>
+      <div class="row room">
+        <bx-tooltip data-testid="tooltip" [text]="'styleguide.overlays.tooltip.price' | transloco">
+          <bx-icon-button
+            icon="info"
+            [label]="'styleguide.overlays.tooltip.priceLabel' | transloco"
+          />
+        </bx-tooltip>
+        <span class="text">{{ 'styleguide.overlays.tooltip.priceNote' | transloco }}</span>
+      </div>
+    </div>
+    <div class="cell">
+      <p class="state">{{ 'styleguide.overlays.tooltip.shown' | transloco }}</p>
+      <div class="row room">
+        <bx-tooltip data-state="shown" [text]="'styleguide.overlays.tooltip.price' | transloco">
+          <bx-icon-button
+            icon="info"
+            [label]="'styleguide.overlays.tooltip.priceLabel' | transloco"
+          />
+        </bx-tooltip>
+      </div>
+    </div>
+  </div>
+  <bx-styleguide-notes [keys]="tooltipNotes" />
+</bx-styleguide-section>

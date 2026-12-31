@@ -1,0 +1,41 @@
+<bx-brand-banner class="banner" [priority]="true" bleed />
+<bx-greeting-welcome />
+
+@for (statement of statements; track statement.key) {
+  <bx-content-section class="statement" [textSide]="statement.side">
+    <span heading class="statement-heading">{{
+      'home.statements.' + statement.key + '.title' | transloco
+    }}</span>
+    <div text class="statement-text">
+      <p>{{ 'home.statements.' + statement.key + '.text' | transloco }}</p>
+    </div>
+    <bx-statement-art media [variant]="statement.key" />
+  </bx-content-section>
+}
+
+<section [attr.aria-label]="'home.tiles.label' | transloco">
+  <bx-tile-grid>
+    @for (tile of tiles(); track tile.key) {
+      <bx-tile
+        [icon]="tile.icon"
+        [level]="2"
+        [heading]="'home.tiles.' + tile.key + '.title' | transloco"
+        [href]="tile.href"
+        [external]="tile.external"
+        [linkLabel]="'home.tiles.' + tile.key + '.link' | transloco"
+      >
+        {{ 'home.tiles.' + tile.key + '.text' | transloco }}
+      </bx-tile>
+    }
+  </bx-tile-grid>
+</section>
+
+@if (newsletter) {
+  @defer (on idle; hydrate on viewport) {
+    <bx-newsletter-section />
+  }
+}
+
+@if (closing) {
+  <bx-contact-cta class="closing-band" pageType="page" [fallback]="false" />
+}

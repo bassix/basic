@@ -1,0 +1,443 @@
+{
+  "en": {
+    "title": "Content formatting",
+    "slug": "content-formatting",
+    "demoTitle": "How to shape your content",
+    "intro": "Prepare clear, accessible agency content. Each example shows its result followed by its source.",
+    "sourceLabel": "Source",
+    "imageTitle": "Images",
+    "imageHint": "Use the media picker for managed images; the editor inserts a bx-image block.",
+    "imageAlt": "The agency brand banner",
+    "imageCaption": "Brand assets support a consistent editorial identity.",
+    "examples": [
+      {
+        "id": "structure",
+        "title": "Structure",
+        "source": "## Your project\n\n### Editorial plan\n\n#### Before publication\n\nUse **clear titles**, *short paragraphs* and ~~outdated claims~~ only to explain a correction. Name fields with `title`."
+      },
+      {
+        "id": "links",
+        "title": "Links",
+        "source": "Read the [project brief](https://example.org/brief). Reference: https://example.org/brief\n\n[Request advice](/en/contact \"button\")\n\n[Request advice](/en/contact \"button secondary\")"
+      },
+      {
+        "id": "lists",
+        "title": "Lists",
+        "source": "- Define the audience\n  - Review the draft\n  - Check links\n\n1. Review the draft\n2. Publish after approval"
+      },
+      {
+        "id": "tasks",
+        "title": "Checklist",
+        "source": "- [x] Brief approved\n- [ ] Translation pending"
+      },
+      {
+        "id": "table",
+        "title": "Table",
+        "source": "| Deliverable | Owner | Days |\n| :--- | :---: | ---: |\n| Concept | Editorial team | 2 |\n| Review | Agency | 1 |"
+      },
+      {
+        "id": "quote",
+        "title": "Quote",
+        "source": "> Write for your readers.\n>\n> > Keep one idea per paragraph."
+      },
+      {
+        "id": "code",
+        "title": "Code example",
+        "source": "This JSON example describes an editorial handover.\n\n```json\n{\"stage\": \"review\", \"approved\": false}\n```\n\n    status: draft\n    next: review"
+      },
+      {
+        "id": "breaks",
+        "title": "Line breaks and escaping",
+        "source": "Lichtfeld editorial team  \nProject desk\n\nWrite \\*literally\\* and escape \\[brackets\\].\n\n---"
+      },
+      {
+        "id": "contacts",
+        "title": "Contact",
+        "source": "For editorial support: editorial@example.org or +49 221 4710000."
+      },
+      {
+        "id": "html",
+        "title": "HTML examples",
+        "source": "<details>\n<summary>Additional editorial notes</summary>\n<p>Open this note before preparing your next publication.</p>\n</details>\n\n<figure>\n<img src=\"/assets/brand/banner/basic-banner-light-mode.webp\" alt=\"The agency brand banner\" width=\"2400\" height=\"800\">\n<figcaption>Brand assets support a consistent editorial identity.</figcaption>\n</figure>"
+      }
+    ]
+  },
+  "de": {
+    "title": "Textformatierungen",
+    "slug": "textformatierungen",
+    "demoTitle": "So gestalten Sie Ihre Inhalte",
+    "intro": "Bereiten Sie klare, zugängliche Agenturinhalte vor. Jedes Beispiel zeigt das Ergebnis und darunter den Quelltext.",
+    "sourceLabel": "Quelltext",
+    "imageTitle": "Bilder",
+    "imageHint": "Verwenden Sie für verwaltete Bilder die Medienauswahl; der Editor fügt einen bx-image-Block ein.",
+    "imageAlt": "Das Markenbanner der Agentur",
+    "imageCaption": "Markenelemente unterstützen einen einheitlichen redaktionellen Auftritt.",
+    "examples": [
+      {
+        "id": "structure",
+        "title": "Gliederung",
+        "source": "## Ihr Projekt\n\n### Redaktionsplan\n\n#### Vor der Veröffentlichung\n\nVerwenden Sie **klare Titel**, *kurze Absätze* und ~~veraltete Aussagen~~ nur zur Erläuterung einer Korrektur. Benennen Sie Felder mit `title`."
+      },
+      {
+        "id": "links",
+        "title": "Verweise",
+        "source": "Lesen Sie das [Projektbriefing](https://example.org/brief). Referenz: https://example.org/brief\n\n[Beratung anfragen](/de/contact \"button\")\n\n[Beratung anfragen](/de/contact \"button secondary\")"
+      },
+      {
+        "id": "lists",
+        "title": "Listen",
+        "source": "- Zielgruppe festlegen\n  - Entwurf prüfen\n  - Verweise prüfen\n\n1. Entwurf prüfen\n2. Nach Freigabe veröffentlichen"
+      },
+      {
+        "id": "tasks",
+        "title": "Prüfliste",
+        "source": "- [x] Briefing freigegeben\n- [ ] Übersetzung ausstehend"
+      },
+      {
+        "id": "table",
+        "title": "Tabelle",
+        "source": "| Ergebnis | Verantwortung | Tage |\n| :--- | :---: | ---: |\n| Konzept | Redaktion | 2 |\n| Prüfung | Agentur | 1 |"
+      },
+      {
+        "id": "quote",
+        "title": "Zitat",
+        "source": "> Schreiben Sie für Ihre Leserschaft.\n>\n> > Behandeln Sie einen Gedanken pro Absatz."
+      },
+      {
+        "id": "code",
+        "title": "Codebeispiel",
+        "source": "Dieses JSON-Beispiel beschreibt eine redaktionelle Übergabe.\n\n```json\n{\"stage\": \"review\", \"approved\": false}\n```\n\n    status: draft\n    next: review"
+      },
+      {
+        "id": "breaks",
+        "title": "Zeilenumbrüche und Maskierung",
+        "source": "Lichtfeld-Redaktion  \nProjektbüro\n\nSchreiben Sie \\*wörtlich\\* und maskieren Sie \\[Klammern\\].\n\n---"
+      },
+      {
+        "id": "contacts",
+        "title": "Kontakt",
+        "source": "Für redaktionelle Unterstützung: editorial@example.org oder +49 221 4710000."
+      },
+      {
+        "id": "html",
+        "title": "HTML-Beispiele",
+        "source": "<details>\n<summary>Zusätzliche Redaktionshinweise</summary>\n<p>Öffnen Sie diesen Hinweis vor Ihrer nächsten Veröffentlichung.</p>\n</details>\n\n<figure>\n<img src=\"/assets/brand/banner/basic-banner-light-mode.webp\" alt=\"Das Markenbanner der Agentur\" width=\"2400\" height=\"800\">\n<figcaption>Markenelemente unterstützen einen einheitlichen redaktionellen Auftritt.</figcaption>\n</figure>"
+      }
+    ]
+  },
+  "fr": {
+    "title": "Mise en forme du contenu",
+    "slug": "mise-en-forme",
+    "demoTitle": "Comment structurer vos contenus",
+    "intro": "Préparez des contenus clairs et accessibles pour votre agence. Chaque exemple montre le résultat suivi de son code source.",
+    "sourceLabel": "Code source",
+    "imageTitle": "Images gérées",
+    "imageHint": "Utilisez le sélecteur de médias pour les images gérées ; l’éditeur insère un bloc bx-image.",
+    "imageAlt": "La bannière de marque de l’agence",
+    "imageCaption": "Les éléments de marque assurent une identité éditoriale cohérente.",
+    "examples": [
+      {
+        "id": "structure",
+        "title": "Structure du texte",
+        "source": "## Votre projet\n\n### Plan éditorial\n\n#### Avant publication\n\nUtilisez des **titres clairs**, des *paragraphes courts* et des ~~affirmations obsolètes~~ uniquement pour expliquer une correction. Nommez les champs avec `title`."
+      },
+      {
+        "id": "links",
+        "title": "Liens",
+        "source": "Consultez le [brief du projet](https://example.org/brief). Référence : https://example.org/brief\n\n[Demander conseil](/fr/contact \"button\")\n\n[Demander conseil](/fr/contact \"button secondary\")"
+      },
+      {
+        "id": "lists",
+        "title": "Listes",
+        "source": "- Définir le public\n  - Relire le brouillon\n  - Vérifier les liens\n\n1. Relire le brouillon\n2. Publier après validation"
+      },
+      {
+        "id": "tasks",
+        "title": "Liste de contrôle",
+        "source": "- [x] Brief validé\n- [ ] Traduction en attente"
+      },
+      {
+        "id": "table",
+        "title": "Tableau",
+        "source": "| Livrable | Responsable | Jours |\n| :--- | :---: | ---: |\n| Concept initial | Équipe éditoriale | 2 |\n| Relecture | Agence | 1 |"
+      },
+      {
+        "id": "quote",
+        "title": "Citation",
+        "source": "> Écrivez pour votre lectorat.\n>\n> > Gardez une idée par paragraphe."
+      },
+      {
+        "id": "code",
+        "title": "Extrait de code",
+        "source": "Cet exemple JSON décrit une transmission éditoriale.\n\n```json\n{\"stage\": \"review\", \"approved\": false}\n```\n\n    status: draft\n    next: review"
+      },
+      {
+        "id": "breaks",
+        "title": "Sauts de ligne et échappement",
+        "source": "Équipe éditoriale Lichtfeld  \nBureau de projet\n\nÉcrivez \\*littéralement\\* et échappez les \\[crochets\\].\n\n---"
+      },
+      {
+        "id": "contacts",
+        "title": "Coordonnées",
+        "source": "Pour une assistance éditoriale : editorial@example.org ou +49 221 4710000."
+      },
+      {
+        "id": "html",
+        "title": "Balisage HTML",
+        "source": "<details>\n<summary>Notes éditoriales complémentaires</summary>\n<p>Ouvrez cette note avant de préparer votre prochaine publication.</p>\n</details>\n\n<figure>\n<img src=\"/assets/brand/banner/basic-banner-light-mode.webp\" alt=\"La bannière de marque de l’agence\" width=\"2400\" height=\"800\">\n<figcaption>Les éléments de marque assurent une identité éditoriale cohérente.</figcaption>\n</figure>"
+      }
+    ]
+  },
+  "es": {
+    "title": "Formato del contenido",
+    "slug": "formato-del-contenido",
+    "demoTitle": "Cómo dar forma a sus contenidos",
+    "intro": "Prepare contenidos claros y accesibles para la agencia. Cada ejemplo muestra el resultado seguido de su código fuente.",
+    "sourceLabel": "Código fuente",
+    "imageTitle": "Imágenes",
+    "imageHint": "Utilice el selector de medios para las imágenes gestionadas; el editor inserta un bloque bx-image.",
+    "imageAlt": "El banner de marca de la agencia",
+    "imageCaption": "Los recursos de marca respaldan una identidad editorial coherente.",
+    "examples": [
+      {
+        "id": "structure",
+        "title": "Estructura",
+        "source": "## Su proyecto\n\n### Plan editorial\n\n#### Antes de publicar\n\nUtilice **títulos claros**, *párrafos breves* y ~~afirmaciones obsoletas~~ solo para explicar una corrección. Nombre los campos con `title`."
+      },
+      {
+        "id": "links",
+        "title": "Enlaces",
+        "source": "Consulte el [resumen del proyecto](https://example.org/brief). Referencia: https://example.org/brief\n\n[Solicitar asesoramiento](/es/contact \"button\")\n\n[Solicitar asesoramiento](/es/contact \"button secondary\")"
+      },
+      {
+        "id": "lists",
+        "title": "Listas",
+        "source": "- Definir el público\n  - Revisar el borrador\n  - Comprobar los enlaces\n\n1. Revisar el borrador\n2. Publicar tras la aprobación"
+      },
+      {
+        "id": "tasks",
+        "title": "Lista de comprobación",
+        "source": "- [x] Resumen aprobado\n- [ ] Traducción pendiente"
+      },
+      {
+        "id": "table",
+        "title": "Tabla",
+        "source": "| Entrega | Responsable | Días |\n| :--- | :---: | ---: |\n| Concepto | Equipo editorial | 2 |\n| Revisión | Agencia | 1 |"
+      },
+      {
+        "id": "quote",
+        "title": "Cita",
+        "source": "> Escriba para sus lectores.\n>\n> > Mantenga una idea por párrafo."
+      },
+      {
+        "id": "code",
+        "title": "Ejemplo de código",
+        "source": "Este ejemplo JSON describe una entrega editorial.\n\n```json\n{\"stage\": \"review\", \"approved\": false}\n```\n\n    status: draft\n    next: review"
+      },
+      {
+        "id": "breaks",
+        "title": "Saltos de línea y escape",
+        "source": "Equipo editorial Lichtfeld  \nOficina del proyecto\n\nEscriba \\*literalmente\\* y escape los \\[corchetes\\].\n\n---"
+      },
+      {
+        "id": "contacts",
+        "title": "Contacto",
+        "source": "Para asistencia editorial: editorial@example.org o +49 221 4710000."
+      },
+      {
+        "id": "html",
+        "title": "Marcado HTML",
+        "source": "<details>\n<summary>Notas editoriales adicionales</summary>\n<p>Abra esta nota antes de preparar su próxima publicación.</p>\n</details>\n\n<figure>\n<img src=\"/assets/brand/banner/basic-banner-light-mode.webp\" alt=\"El banner de marca de la agencia\" width=\"2400\" height=\"800\">\n<figcaption>Los recursos de marca respaldan una identidad editorial coherente.</figcaption>\n</figure>"
+      }
+    ]
+  },
+  "it": {
+    "title": "Formattazione dei contenuti",
+    "slug": "formattazione-contenuti",
+    "demoTitle": "Come organizzare i Suoi contenuti",
+    "intro": "Prepari contenuti chiari e accessibili per l’agenzia. Ogni esempio mostra il risultato seguito dal relativo sorgente.",
+    "sourceLabel": "Sorgente",
+    "imageTitle": "Immagini",
+    "imageHint": "Utilizzi il selettore dei media per le immagini gestite; l’editor inserisce un blocco bx-image.",
+    "imageAlt": "Il banner del marchio dell’agenzia",
+    "imageCaption": "Le risorse del marchio sostengono un’identità editoriale coerente.",
+    "examples": [
+      {
+        "id": "structure",
+        "title": "Struttura",
+        "source": "## Il Suo progetto\n\n### Piano editoriale\n\n#### Prima della pubblicazione\n\nUtilizzi **titoli chiari**, *paragrafi brevi* e ~~affermazioni superate~~ solo per spiegare una correzione. Denomini i campi con `title`."
+      },
+      {
+        "id": "links",
+        "title": "Collegamenti",
+        "source": "Consulti il [brief del progetto](https://example.org/brief). Riferimento: https://example.org/brief\n\n[Richiedere una consulenza](/it/contact \"button\")\n\n[Richiedere una consulenza](/it/contact \"button secondary\")"
+      },
+      {
+        "id": "lists",
+        "title": "Elenchi",
+        "source": "- Definire il pubblico\n  - Rivedere la bozza\n  - Verificare i collegamenti\n\n1. Rivedere la bozza\n2. Pubblicare dopo l’approvazione"
+      },
+      {
+        "id": "tasks",
+        "title": "Lista di verifica",
+        "source": "- [x] Brief approvato\n- [ ] Traduzione in attesa"
+      },
+      {
+        "id": "table",
+        "title": "Tabella",
+        "source": "| Consegna | Responsabile | Giorni |\n| :--- | :---: | ---: |\n| Concetto | Redazione | 2 |\n| Revisione | Agenzia | 1 |"
+      },
+      {
+        "id": "quote",
+        "title": "Citazione",
+        "source": "> Scriva per i Suoi lettori.\n>\n> > Mantenga un’idea per paragrafo."
+      },
+      {
+        "id": "code",
+        "title": "Esempio di codice",
+        "source": "Questo esempio JSON descrive un passaggio editoriale.\n\n```json\n{\"stage\": \"review\", \"approved\": false}\n```\n\n    status: draft\n    next: review"
+      },
+      {
+        "id": "breaks",
+        "title": "Interruzioni di riga e caratteri di escape",
+        "source": "Redazione Lichtfeld  \nUfficio del progetto\n\nScriva \\*letteralmente\\* e protegga le \\[parentesi\\].\n\n---"
+      },
+      {
+        "id": "contacts",
+        "title": "Contatti",
+        "source": "Per assistenza editoriale: editorial@example.org oppure +49 221 4710000."
+      },
+      {
+        "id": "html",
+        "title": "Marcatura HTML",
+        "source": "<details>\n<summary>Note editoriali aggiuntive</summary>\n<p>Apra questa nota prima di preparare la prossima pubblicazione.</p>\n</details>\n\n<figure>\n<img src=\"/assets/brand/banner/basic-banner-light-mode.webp\" alt=\"Il banner del marchio dell’agenzia\" width=\"2400\" height=\"800\">\n<figcaption>Le risorse del marchio sostengono un’identità editoriale coerente.</figcaption>\n</figure>"
+      }
+    ]
+  },
+  "nl": {
+    "title": "Inhoud opmaken",
+    "slug": "inhoud-opmaken",
+    "demoTitle": "Zo geeft u uw inhoud vorm",
+    "intro": "Bereid heldere, toegankelijke bureau-inhoud voor. Elk voorbeeld toont het resultaat met daaronder de broncode.",
+    "sourceLabel": "Broncode",
+    "imageTitle": "Afbeeldingen",
+    "imageHint": "Gebruik de mediakiezer voor beheerde afbeeldingen; de editor voegt een bx-image-blok in.",
+    "imageAlt": "De merkbanner van het bureau",
+    "imageCaption": "Merkmiddelen ondersteunen een samenhangende redactionele identiteit.",
+    "examples": [
+      {
+        "id": "structure",
+        "title": "Structuur",
+        "source": "## Uw project\n\n### Redactieplan\n\n#### Voor publicatie\n\nGebruik **duidelijke titels**, *korte alinea’s* en ~~verouderde beweringen~~ alleen om een correctie uit te leggen. Benoem velden met `title`."
+      },
+      {
+        "id": "links",
+        "title": "Verwijzingen",
+        "source": "Lees de [projectopdracht](https://example.org/brief). Referentie: https://example.org/brief\n\n[Advies aanvragen](/nl/contact \"button\")\n\n[Advies aanvragen](/nl/contact \"button secondary\")"
+      },
+      {
+        "id": "lists",
+        "title": "Lijsten",
+        "source": "- Doelgroep bepalen\n  - Concept beoordelen\n  - Verwijzingen controleren\n\n1. Concept beoordelen\n2. Publiceren na goedkeuring"
+      },
+      {
+        "id": "tasks",
+        "title": "Controlelijst",
+        "source": "- [x] Opdracht goedgekeurd\n- [ ] Vertaling in afwachting"
+      },
+      {
+        "id": "table",
+        "title": "Tabel",
+        "source": "| Resultaat | Verantwoordelijke | Dagen |\n| :--- | :---: | ---: |\n| Concept | Redactieteam | 2 |\n| Beoordeling | Bureau | 1 |"
+      },
+      {
+        "id": "quote",
+        "title": "Citaat",
+        "source": "> Schrijf voor uw lezers.\n>\n> > Behandel één gedachte per alinea."
+      },
+      {
+        "id": "code",
+        "title": "Codevoorbeeld",
+        "source": "Dit JSON-voorbeeld beschrijft een redactionele overdracht.\n\n```json\n{\"stage\": \"review\", \"approved\": false}\n```\n\n    status: draft\n    next: review"
+      },
+      {
+        "id": "breaks",
+        "title": "Regeleinden en escapetekens",
+        "source": "Redactieteam Lichtfeld  \nProjectbureau\n\nSchrijf \\*letterlijk\\* en escape de \\[haken\\].\n\n---"
+      },
+      {
+        "id": "contacts",
+        "title": "Contactgegevens",
+        "source": "Voor redactionele ondersteuning: editorial@example.org of +49 221 4710000."
+      },
+      {
+        "id": "html",
+        "title": "HTML-opmaak",
+        "source": "<details>\n<summary>Aanvullende redactienotities</summary>\n<p>Open deze notitie voordat u uw volgende publicatie voorbereidt.</p>\n</details>\n\n<figure>\n<img src=\"/assets/brand/banner/basic-banner-light-mode.webp\" alt=\"De merkbanner van het bureau\" width=\"2400\" height=\"800\">\n<figcaption>Merkmiddelen ondersteunen een samenhangende redactionele identiteit.</figcaption>\n</figure>"
+      }
+    ]
+  },
+  "pl": {
+    "title": "Formatowanie treści",
+    "slug": "formatowanie-tresci",
+    "demoTitle": "Jak przygotować Państwa treści",
+    "intro": "Prosimy przygotować przejrzyste i dostępne treści agencji. Każdy przykład zawiera wynik i umieszczony pod nim kod źródłowy.",
+    "sourceLabel": "Kod źródłowy",
+    "imageTitle": "Obrazy",
+    "imageHint": "Do zarządzanych obrazów służy wybór mediów; edytor wstawia blok bx-image.",
+    "imageAlt": "Baner marki agencji",
+    "imageCaption": "Zasoby marki wspierają spójną tożsamość redakcyjną.",
+    "examples": [
+      {
+        "id": "structure",
+        "title": "Struktura",
+        "source": "## Państwa projekt\n\n### Plan redakcyjny\n\n#### Przed publikacją\n\nProsimy stosować **jasne tytuły**, *krótkie akapity* i ~~nieaktualne twierdzenia~~ wyłącznie do wyjaśnienia korekty. Pola można nazywać `title`."
+      },
+      {
+        "id": "links",
+        "title": "Odnośniki",
+        "source": "Prosimy przeczytać [założenia projektu](https://example.org/brief). Materiał odniesienia: https://example.org/brief\n\n[Zamówienie konsultacji](/pl/contact \"button\")\n\n[Zamówienie konsultacji](/pl/contact \"button secondary\")"
+      },
+      {
+        "id": "lists",
+        "title": "Listy",
+        "source": "- Określenie odbiorców\n  - Ocena wersji roboczej\n  - Sprawdzenie odnośników\n\n1. Ocena wersji roboczej\n2. Publikacja po zatwierdzeniu"
+      },
+      {
+        "id": "tasks",
+        "title": "Lista kontrolna",
+        "source": "- [x] Założenia zatwierdzone\n- [ ] Tłumaczenie oczekuje"
+      },
+      {
+        "id": "table",
+        "title": "Tabela",
+        "source": "| Rezultat | Odpowiedzialność | Dni |\n| :--- | :---: | ---: |\n| Koncepcja | Redakcja | 2 |\n| Ocena | Agencja | 1 |"
+      },
+      {
+        "id": "quote",
+        "title": "Cytat",
+        "source": "> Prosimy pisać z myślą o odbiorcach.\n>\n> > Jeden akapit powinien zawierać jedną myśl."
+      },
+      {
+        "id": "code",
+        "title": "Przykład kodu",
+        "source": "Ten przykład JSON opisuje przekazanie treści do redakcji.\n\n```json\n{\"stage\": \"review\", \"approved\": false}\n```\n\n    status: draft\n    next: review"
+      },
+      {
+        "id": "breaks",
+        "title": "Podziały wierszy i znaki ucieczki",
+        "source": "Redakcja Lichtfeld  \nBiuro projektu\n\nProsimy zapisać \\*dosłownie\\* i poprzedzić znakiem ucieczki \\[nawiasy\\].\n\n---"
+      },
+      {
+        "id": "contacts",
+        "title": "Dane kontaktowe",
+        "source": "Pomoc redakcyjna: editorial@example.org lub +49 221 4710000."
+      },
+      {
+        "id": "html",
+        "title": "Znaczniki HTML",
+        "source": "<details>\n<summary>Dodatkowe uwagi redakcyjne</summary>\n<p>Prosimy otworzyć tę uwagę przed przygotowaniem kolejnej publikacji.</p>\n</details>\n\n<figure>\n<img src=\"/assets/brand/banner/basic-banner-light-mode.webp\" alt=\"Baner marki agencji\" width=\"2400\" height=\"800\">\n<figcaption>Zasoby marki wspierają spójną tożsamość redakcyjną.</figcaption>\n</figure>"
+      }
+    ]
+  }
+}

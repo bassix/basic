@@ -1,0 +1,59 @@
+@reference "#basic.css";
+
+:host:has(.control[aria-label]) .row {
+  @apply min-h-11 flex-row-reverse gap-2 px-0 text-label;
+}
+
+:host {
+  @apply block;
+
+  .row {
+    @apply relative flex min-h-10 cursor-pointer items-center gap-3 rounded-sm px-2 text-body-1 text-on-surface;
+
+    &:hover:has(.control:not(:disabled)) {
+      @apply bg-surface-variant text-on-surface-variant;
+    }
+
+    &:has(.control:disabled) {
+      @apply cursor-not-allowed opacity-50;
+    }
+  }
+
+  // the real checkbox stays in the page for the keyboard and for screen readers, the track and thumb only draw it
+  .control {
+    @apply sr-only;
+  }
+
+  .track {
+    @apply flex h-6 w-11 shrink-0 items-center rounded-full border border-outline bg-surface-variant px-1 transition-colors duration-150 ease-standard motion-reduce:transition-none;
+  }
+
+  .thumb {
+    @apply size-4 rounded-full bg-outline transition-transform duration-150 ease-standard motion-reduce:transition-none;
+  }
+
+  .control:checked ~ .track {
+    @apply border-primary bg-primary;
+
+    .thumb {
+      @apply translate-x-5 bg-on-primary;
+    }
+  }
+
+  .control[aria-invalid='true'] ~ .track {
+    @apply border-error;
+  }
+
+  .control:focus-visible ~ .track {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
+}
+
+// states for the style guide, the same look as the real ones
+:host([data-state='hover']) .row {
+  @apply bg-surface-variant text-on-surface-variant;
+}
+
+:host([data-state='focus']) .track {
+  @apply outline-2 outline-offset-2 outline-focus-ring;
+}

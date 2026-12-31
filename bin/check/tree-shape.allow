@@ -1,0 +1,45 @@
+# Allow-list of the top level of the repository (#1895), read by bin/check/tree-shape.sh.
+# One entry per line: a file or directory name, or a shell pattern where the repository really has a family of files.
+# Blank lines and lines starting with # are ignored. A new top-level entry needs a deliberate line here, in the same
+# pull request that adds it (a build-out keeps its own entries in bin/check/tree-shape.project.allow, see docs/ci.md); temporary directories of tests and tools (brand-XXXXXX, tokens-XXXXXX, ...) never belong here.
+.accounts.dist.json
+.agents
+.dockerignore
+.editorconfig
+.env.dist
+.gitattributes
+.gitea
+.github
+.gitignore
+.gitleaks.toml
+.gitleaksignore
+.markdownlint-cli2.jsonc
+.prettierignore
+.starter.json
+.starter.lock
+.tool-versions
+AGENTS.md
+CHANGELOG.md
+CLAUDE.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+LICENSE
+NOTICE.md
+Makefile
+README.md
+SECURITY.md
+UPGRADING.md
+backend
+bin
+changelog.d
+content
+design
+docker
+docker-compose.*.yml
+docker-compose.yaml
+docs
+fixtures
+frontend
+mcr
+plan
+upgrading.d

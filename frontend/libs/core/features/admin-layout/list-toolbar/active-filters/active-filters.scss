@@ -1,0 +1,26 @@
+@reference "#basic.css";
+
+:host {
+  @apply hidden min-w-0;
+
+  ul {
+    @apply m-0 flex min-w-0 list-none flex-wrap items-center gap-2 p-0;
+  }
+
+  li {
+    @apply min-w-0;
+  }
+
+  // a chip that only the phone needs: from `md` up the field itself shows the choice
+  .narrow {
+    @apply md:hidden;
+  }
+}
+
+:host([data-shown='phone']) {
+  @apply block md:hidden;
+}
+
+:host([data-shown='all']) {
+  @apply block;
+}

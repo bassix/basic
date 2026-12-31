@@ -1,0 +1,2 @@
+# Confirmed false positives (fingerprint commit:file:rule:line). Empty after the history was reset on 2026-10-25;
+# permanent exceptions are path-based in .gitleaks.toml.

@@ -1,0 +1,10 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Please confirm your newsletter sign-up – {{ branding.siteName }}{% endblock %}
+{% block content %}Someone, probably you, asked to receive the newsletter of {{ branding.siteName }} at this address. Confirm with the button below within 7 days; the newsletter only starts after you did, and the link works once.
+
+Confirm sign-up: {{ fields.link }}
+
+If you did not sign up, ignore this message: nothing happens and this address is not subscribed.
+
+This message was sent automatically.
+{% endblock %}

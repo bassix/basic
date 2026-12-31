@@ -1,0 +1,70 @@
+{
+  "home": {
+    "title": "Witamy w basic",
+    "hero": {
+      "hello": "Dzień dobry,",
+      "subline": "Państwa start dla stron headless. Gotowy w kilka minut.",
+      "another": "Pokaż inne imię"
+    },
+    "statements": {
+      "code": {
+        "title": "Strony to kod",
+        "text": "Każda strona jest komponentem w Państwa repozytorium. Można ją zmieniać, sprawdzać i publikować jak każdy inny kod. Żaden kreator stron nie stoi pośrodku."
+      },
+      "languages": {
+        "title": "Siedem języków, jedno kliknięcie",
+        "text": "Starter zawiera angielski, niemiecki, polski, francuski, hiszpański, niderlandzki i włoski. Odwiedzający zmieniają język jednym kliknięciem, a ich wybór jest zapamiętywany."
+      },
+      "colors": {
+        "title": "Państwa kolory, wszędzie",
+        "text": "Wystarczy wybrać jeden kolor marki. Jasny i ciemny motyw, kontrast i każdy komponent wynikają z niego."
+      }
+    },
+    "tiles": {
+      "label": "Więcej na tej stronie",
+      "news": {
+        "title": "Blog",
+        "text": "Historie, aktualności i poradniki. Zapraszamy do lektury najnowszych wpisów lub wybranej kategorii.",
+        "link": "Czytaj blog"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "text": "Proszę do nas napisać. Formularz wysyła Państwa wiadomość e-mailem do operatora.",
+        "link": "Przejdź do formularza kontaktowego"
+      },
+      "admin": {
+        "title": "Administracja",
+        "text": "Prywatny panel do zarządzania stroną. Proszę się zalogować, aby go otworzyć.",
+        "link": "Przejdź do logowania"
+      }
+    }
+  },
+  "seo": {
+    "start": {
+      "description": "Strona headless uruchomiona w kilka minut: strony renderowane na serwerze w siedmiu językach, jasny i ciemny motyw oraz jeden plik tokenów dla całego projektu."
+    },
+    "styleguide": {
+      "title": "Przewodnik stylu",
+      "description": "Wszystkie podstawy projektu w trybie jasnym i ciemnym: kolory, typografia, odstępy i komponenty, z wartościami kontrastu dla poziomu AA.",
+      "pages": {
+        "principles": "Zasady · Przewodnik stylu",
+        "basics": "Podstawy · Przewodnik stylu",
+        "components": "Komponenty · Przewodnik stylu",
+        "actions": "Akcje · Przewodnik stylu",
+        "forms": "Formularze · Przewodnik stylu",
+        "navigation": "Nawigacja · Przewodnik stylu",
+        "feedback": "Informacja zwrotna · Przewodnik stylu",
+        "overlays": "Nakładki · Przewodnik stylu",
+        "data": "Dane · Przewodnik stylu",
+        "templates": "Szablony · Przewodnik stylu",
+        "features": "Funkcje · Przewodnik stylu",
+        "applications": "Aplikacje · Przewodnik stylu",
+        "email": "E-mail",
+        "cms": "Komponenty CMS",
+        "formatting": "Formatowanie treści (Markdown)",
+        "media": "Media",
+        "buildOuts": "Build-outs"
+      }
+    }
+  }
+}

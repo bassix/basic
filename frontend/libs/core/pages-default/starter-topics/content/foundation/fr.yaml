@@ -1,0 +1,46 @@
+title: Les fondations du site
+description: 'Ce que voient les visiteurs, ce que gère votre équipe et ce qui travaille en coulisses.'
+sections:
+  - heading: Ce que voient les visiteurs
+    paragraphs:
+      - 'Les visiteurs trouvent un site avec une page d’accueil, un menu, un formulaire de contact et des pages juridiques. Le serveur envoie le texte complet dès sa première réponse. On peut donc lire pendant que le reste se charge, et les moteurs de recherche reçoivent le même texte. Sur un téléphone, le menu occupe toute la page. Le clavier suffit pour tout utiliser.'
+      - 'Chaque langue a sa propre adresse. Changez de langue en haut de cette page et vous arrivez sur la traduction du même sujet. À côté, les visiteurs choisissent un thème de couleurs et la version claire ou sombre. Le site retient leur choix.'
+  - heading: Ce que gère votre équipe
+    paragraphs:
+      - 'Dans l’administration, votre équipe rédige des pages, ajoute des images et répond aux demandes. Un aperçu montre le texte sur un téléphone, une tablette et un ordinateur. Un nouveau texte reste un brouillon tant que personne ne le publie.'
+      - 'Chaque personne a son propre compte. La rédaction écrit et s’occupe des images, le service contact traite les demandes de contact. Les comptes, les modules et les paramètres restent entre les mains des administrateurs.'
+      - 'Toutes les images sont réunies dans une médiathèque. Une image devient publique quand quelqu’un l’autorise. Un manuel accompagne le travail quotidien. Il s’ouvre dans l’administration avec « Aide » et ne demande aucune connaissance technique.'
+  - heading: Ce que vous pouvez activer
+    paragraphs:
+      - 'Le blog, les commentaires, le contact, la newsletter, les clients et les statistiques sont des modules. Un administrateur les active et les désactive sur une même page. Il y voit aussi quel module en demande un autre. Sans besoin de newsletter, par exemple, laissez-la désactivée.'
+      - 'Les statistiques comptent les visites sans cookies et sans reconnaître personne. La newsletter n’écrit qu’aux personnes qui ont donné leur accord. Un commentaire s’affiche après l’accord de votre équipe. Les comptes pour vos clients sont encore en cours de développement.'
+  - heading: Comment tout fonctionne ensemble
+    paragraphs:
+      - 'Ni le site ni l’administration n’ouvrent eux-mêmes la base de données. Une interface, l’API, se trouve entre les deux. À chaque demande, elle vérifie qui la pose et ce que cette personne peut voir. Un brouillon ne quitte donc jamais le serveur en direction d’un visiteur.'
+      - 'Le site et l’administration partagent le même système de design. Modifiez-y une couleur ou la police, et tout suit, même les e-mails.'
+    picture:
+      alt: 'En haut se trouvent vos visiteurs et votre équipe. Les visiteurs utilisent le site public, votre équipe l’administration. Les deux partagent un système de design et interrogent la même API, qui vérifie ce qu’une personne peut voir. Les modules se trouvent en dessous. Pages, médias et e-mail sont toujours là. Blog, commentaires, contact, newsletter, clients et statistiques sont au choix. La base de données se trouve tout en bas.'
+      caption: 'Vos visiteurs et votre équipe utilisent les mêmes fondations. Chaque demande passe par l’API.'
+      labels:
+        visitors: Visiteurs
+        team: Votre équipe
+        system: Un seul système de design
+        site: [Site public, 'lire, demander, s’abonner']
+        admin: [Administration, rédiger et publier]
+        api: [API, ne transmet que ce que la personne peut voir]
+        always: Toujours là
+        pages: Pages
+        media: Médias
+        mail: E-mail
+        chosen: Au choix
+        blog: Blog
+        comments: Commentaires
+        contact: Contact
+        newsletter: Newsletter
+        accounts: Clients
+        statistics: Statistiques
+        data: [Base de données, 'MariaDB, PostgreSQL ou SQLite']
+  - heading: Où votre site fonctionne
+    paragraphs:
+      - 'basic fonctionne sur votre propre serveur et n’a besoin d’aucun service dans le cloud. Les textes, les images et les demandes restent chez vous. Pour la base de données, votre équipe choisit MariaDB, PostgreSQL ou SQLite. Quelques commandes suffisent pour tout démarrer, et une autre fait la sauvegarde.'
+      - 'Le formulaire de contact écarte les envois automatiques. Des modèles sont prêts pour les mentions légales et la politique de confidentialité, et vos coordonnées s’y ajoutent. Faites vérifier les deux textes avant de publier le site.'

@@ -1,0 +1,20 @@
+<section class="section" aria-labelledby="settings-customers">
+  <h2 tabindex="-1" id="settings-customers">
+    {{
+      (this.modules.active('customer_account')
+        ? 'admin.settings.identity.customers.title'
+        : 'admin.moduleNames.customers'
+      ) | transloco
+    }}
+  </h2>
+  @if (modules.active('customers')) {
+    <ng-content />
+  } @else {
+    <p>{{ 'admin.settings.off' | transloco }}</p>
+  }
+</section>
+@if (session.can('modules.read')) {
+  <p>
+    <a routerLink="/modules">{{ 'admin.modules.activationInModules' | transloco }}</a>
+  </p>
+}

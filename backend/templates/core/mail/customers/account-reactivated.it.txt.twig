@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Il Suo account è di nuovo attivo – {{ branding.siteName }}{% endblock %}
+{% block content %}Il Suo account su {{ branding.siteName }} è di nuovo attivo. Può accedere come prima, con il Suo indirizzo e-mail e la Sua password.
+
+Accedere: {{ fields.link }}
+
+Se non ricorda più la password, ne richieda una nuova nella pagina di accesso. Se non desidera usare l’account, non deve fare nulla.
+{% endblock %}

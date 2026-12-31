@@ -1,0 +1,7 @@
+{% extends 'mail/base.html.twig' %}
+{% block preheader -%}
+  {%- include 'mail/_partials/preheader.html.twig' with {text: 'Via het contactformulier is een nieuwe aanvraag binnengekomen.'} -%}
+{%- endblock %}
+{% block content -%}
+  {%- include 'mail/_partials/contact-operator.html.twig' with {labels: {intro: 'Via het contactformulier is een nieuwe aanvraag binnengekomen.', name: 'Naam', email: 'E-mail', subject: 'Onderwerp', message: 'Bericht', noSubject: '(geen onderwerp)', attachments: 'Bijlagen', reply: 'Beantwoord deze e-mail om de afzender rechtstreeks te schrijven.'}} -%}
+{%- endblock %}

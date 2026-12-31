@@ -1,0 +1,36 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  section {
+    @apply flex min-w-0 flex-col gap-8;
+  }
+
+  h2 {
+    @apply text-headline-2 text-heading;
+  }
+
+  .threads,
+  .thread,
+  .reply-form {
+    @apply flex min-w-0 flex-col gap-6;
+  }
+
+  .reply,
+  .reply-form {
+    @apply ms-4 border-s border-outline ps-4 sm:ms-8;
+  }
+
+  .reply-action {
+    @apply self-start;
+  }
+
+  bx-button {
+    @apply max-sm:grid;
+  }
+
+  a {
+    @apply underline underline-offset-2;
+  }
+}

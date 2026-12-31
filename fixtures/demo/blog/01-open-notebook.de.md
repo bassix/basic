@@ -1,0 +1,4 @@
+---
+{"title":"Unser Werkstattbuch beginnt","slug":"unser-werkstattbuch-beginnt","excerpt":"Demo Studio eröffnet ein öffentliches Werkstattbuch über den Aufbau einer nützlichen Website."}
+---
+Demo Studio eröffnet ein öffentliches Werkstattbuch über den Aufbau einer nützlichen Website. Wir sind ein erfundenes Redaktionsteam; alle Geschichten dienen der Demonstration. Am Anfang steht eine kleine Auswahl verständlicher Seiten: eine klare Vorstellung, ein zugängliches Kontaktformular und ein gut lesbarer Blog. Eine schöne Startseite hilft wenig, wenn der nächste Schritt unklar bleibt. Hier erklären wir Entscheidungen, veröffentlichen Versionshinweise und berichten von Versuchen mit alltäglichen Geräten. Manche Beiträge sind kurze Meldungen, andere führen durch eine konkrete Aufgabe. Die Kategorien helfen beim Finden. Wer den Starter verwendet, kann diese Beispiele durch eigene Geschichten ersetzen oder vollständig löschen.

@@ -1,0 +1,33 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  .part {
+    @apply flex min-w-0 flex-col gap-2;
+
+    h3 {
+      @apply text-title text-on-surface;
+    }
+  }
+
+  .tiles {
+    @apply grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3;
+  }
+
+  .row {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  .input,
+  .live {
+    @apply text-body-1 text-on-surface;
+  }
+
+  table {
+    td,
+    th {
+      @apply whitespace-nowrap px-2;
+    }
+  }
+}

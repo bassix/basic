@@ -1,0 +1,70 @@
+@use '../../../../components/table/cards-switch' as switch;
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-4;
+
+  // the controls alone: a size container around the whole list would hold the bulk bar, which is fixed on a phone
+  // Four filters in a line, each as wide as a date field needs for its date in every language (issue 2651): the line
+  // wraps before one gets narrower, whatever the status line says.
+  .inbox-controls {
+    --bx-bar-filters: --spacing(173);
+
+    @apply @container;
+  }
+
+  .inbox-controls bx-form-field {
+    @apply min-w-0 flex-1 basis-41;
+  }
+
+  .inbox-controls [bar-actions] {
+    @apply hidden items-center gap-2;
+
+    &.filters-active {
+      @apply md:flex;
+    }
+  }
+
+  .inbox-controls [bar-status] {
+    @apply text-dense-small text-on-surface-variant wrap-anywhere;
+
+    a {
+      @apply text-primary underline underline-offset-4;
+    }
+  }
+
+  .inbox-controls .card-sort {
+    @apply basis-32;
+  }
+
+  .desktop-refresh {
+    @apply hidden;
+  }
+
+  .inbox,
+  .rows {
+    @apply flex min-w-0 flex-col gap-3;
+  }
+
+  .count-row {
+    @apply flex min-h-10 flex-wrap items-center gap-3 text-body-2;
+  }
+
+  .chips {
+    @apply flex min-w-0;
+  }
+}
+
+// Desktop controls: from the width of the inbox (_cards-switch.scss, the container, so enlarged text counts) the table with
+// its sortable headers is shown, below it the cards, whose sort and filters fold under one button (bx-list-filters).
+@container (width >= #{switch.$controls}) {
+  :host {
+    .inbox-controls [bar-actions] {
+      @apply flex;
+    }
+
+    .desktop-refresh {
+      @apply block;
+    }
+  }
+}

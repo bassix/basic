@@ -1,0 +1,9 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Core\Media\Application;
+
+final class DocumentTooLarge extends DocumentRejected
+{
+}

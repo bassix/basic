@@ -1,0 +1,247 @@
+/* patterns/log-reader.css: paged log list and the message dialog with Markdown as text-only DOM (issue #46). */
+
+.log-list li {
+  list-style: none;
+}
+
+.log-list ol {
+  margin: 0;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 1px solid var(--color-border);
+}
+
+.log-list ol ol ol ol {
+  padding-inline-start: 0;
+}
+
+.log-list .log-entry {
+  width: 100%;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.log-list button.log-entry:hover,
+.log-list button.log-entry:focus-visible {
+  background: var(--color-surface-raised);
+}
+
+.log-list .log-entry.metadata-only {
+  cursor: default;
+}
+
+.log-route {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.log-pagination {
+  padding: 0 var(--space-inset) var(--space-3);
+}
+
+/* Log message dialog: wider, Markdown rendered as text-only DOM. */
+dialog.wide {
+  width: min(960px, calc(100% - 32px));
+}
+
+.message-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 var(--space-4);
+  padding: 0;
+  margin-bottom: var(--space-4);
+}
+
+.message-meta div {
+  display: grid;
+  gap: 2px;
+  padding: 8px 0;
+  font-size: 11px;
+}
+
+.message-meta dd {
+  text-align: left;
+}
+
+.markdown {
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.markdown p {
+  color: var(--color-text);
+  font-size: 13px;
+  margin: 0 0 var(--space-3);
+}
+
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: 15px;
+}
+
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  font-size: 13px;
+}
+
+.markdown code {
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.markdown pre {
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--color-text);
+}
+
+.markdown pre code {
+  padding: 0;
+  background: none;
+}
+
+.markdown blockquote {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+.markdown ul,
+.markdown ol {
+  margin: 0 0 var(--space-3);
+  line-height: 1.65;
+}
+
+.markdown li.task {
+  list-style: none;
+}
+
+.markdown .task-box {
+  margin-right: 6px;
+  color: var(--color-text-muted);
+}
+
+.markdown .task-box.done {
+  color: var(--color-accent);
+}
+
+.markdown hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: var(--space-4) 0;
+}
+
+.markdown a {
+  color: var(--color-accent);
+}
+
+.md-table {
+  overflow-x: auto;
+  margin: 0 0 var(--space-3);
+}
+
+.md-table table {
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.md-table th,
+.md-table td {
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.md-table .align-right {
+  text-align: right;
+}
+
+.md-table .align-center {
+  text-align: center;
+}
+
+.log-branch > summary {
+  cursor: pointer;
+  padding-block: var(--space-2);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.log-branch > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.log-tree-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.log-tree-row > .log-entry {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  border: 0;
+  overflow-wrap: anywhere;
+  padding: var(--space-2);
+  text-align: start;
+}
+.log-tree-row .log-route { grid-column: 1; grid-row: 1; }
+.log-tree-row .log-time { grid-column: 2; grid-row: 1; }
+.log-tree-row .log-event,
+.log-tree-row .log-meta { grid-column: 1 / -1; }
+.log-tree-row .log-meta { color: var(--color-text-muted); }
+.log-tree-row:focus-within { background: var(--color-surface-raised); }
+.log-list > li > .log-tree-row { border-top-width: 2px; }
+.log-tree-row .log-time {
+  color: var(--color-text-muted);
+}
+
+.log-toggle {
+  grid-column: 1;
+  grid-row: 1;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 640px) {
+  .log-tree-row {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  .log-tree-row > .log-entry { grid-template-columns: minmax(0, 1fr); }
+  .log-tree-row .log-time { grid-column: 1; grid-row: 2; }
+  .log-tree-row > a,
+  .log-tree-row > span {
+    grid-column: 2;
+    margin-block-end: var(--space-2);
+  }
+}

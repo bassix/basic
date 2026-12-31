@@ -1,0 +1,76 @@
+<bx-page-head
+  leadRole="status"
+  [heading]="'newsletter.preferences.title' | transloco"
+  [lead]="
+    outcome() === 'invalid'
+      ? ('newsletter.preferences.invalid' | transloco)
+      : outcome() === 'expired'
+        ? ('newsletter.preferences.expired' | transloco)
+        : outcome() === 'saved'
+          ? ('newsletter.preferences.saved' | transloco)
+          : ('newsletter.preferences.text' | transloco)
+  "
+/>
+@if (view(); as data) {
+  @if (data.status === 'confirmed' || data.status === 'pending') {
+    <form class="form" method="post" action="#" (submit)="save($event)">
+      <p class="address">
+        {{ 'newsletter.preferences.address' | transloco: { address: data.address } }}
+      </p>
+      <bx-form-field
+        data-density="comfortable"
+        [label]="'newsletter.preferences.name' | transloco"
+        [error]="nameInvalid() ? ('newsletter.preferences.nameInvalid' | transloco) : ''"
+      >
+        <bx-input
+          data-density="comfortable"
+          name="name"
+          autocomplete="name"
+          [value]="name()"
+          (valueChange)="editName($event)"
+        />
+      </bx-form-field>
+      <label class="field"
+        ><span>{{ 'newsletter.preferences.language' | transloco }}</span>
+        <select name="language" [value]="language()" (change)="pick($event)">
+          @for (option of languages(); track option.code) {
+            <option [value]="option.code">{{ option.name }}</option>
+          }
+        </select>
+      </label>
+      @if (data.lists.length > 0) {
+        <fieldset class="lists">
+          <legend>{{ 'newsletter.preferences.lists' | transloco }}</legend>
+          @for (list of data.lists; track list.id) {
+            <bx-checkbox
+              [name]="'list-' + list.key"
+              [checked]="chosen().includes(list.id)"
+              (checkedChange)="toggle(list.id, $event)"
+              >{{ nameOf(list) }}</bx-checkbox
+            >
+          }
+        </fieldset>
+      }
+      <div class="actions">
+        <bx-button type="submit" [loading]="outcome() === 'saving'">{{
+          'newsletter.preferences.save' | transloco
+        }}</bx-button>
+        <a
+          class="link"
+          [routerLink]="['/', locale(), 'newsletter', 'unsubscribe', data.unsubscribeToken]"
+          >{{ 'newsletter.preferences.unsubscribe' | transloco }}</a
+        >
+      </div>
+    </form>
+  } @else {
+    <p class="note">{{ 'newsletter.preferences.left' | transloco }}</p>
+  }
+}
+@if (outcome() === 'failed') {
+  <bx-alert tone="error" [heading]="'newsletter.signup.error.failed.title' | transloco">{{
+    'newsletter.error.failed' | transloco
+  }}</bx-alert>
+}
+<div class="actions">
+  <a class="link" [routerLink]="['/', locale()]">{{ 'newsletter.home' | transloco }}</a>
+</div>

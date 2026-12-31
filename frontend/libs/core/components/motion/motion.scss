@@ -1,0 +1,32 @@
+@reference "#basic.css";
+
+:host {
+  --bx-motion-clear: var(--bx-page-clear, theme(--spacing-header-offset));
+
+  @apply relative block min-w-0;
+
+  &.control-strip {
+    @apply pb-12;
+
+    @media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+      @apply pb-0;
+    }
+  }
+
+  &.control-overlay {
+    @apply min-h-12;
+  }
+
+  .ticker-viewport {
+    @apply min-w-0 overflow-clip;
+  }
+
+  .controls {
+    @apply pointer-events-auto absolute end-0 bottom-0 z-raised flex print:hidden;
+  }
+
+  // The place of the sign, also while another scene carries it. The scroll margin says what covers the top of the page.
+  .corner {
+    @apply pointer-events-none invisible absolute end-0 bottom-0 size-11 scroll-mt-(--bx-motion-clear);
+  }
+}

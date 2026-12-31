@@ -1,0 +1,87 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  // the example at the width of the real form: a bounded form column
+  .frame {
+    @apply mt-4 max-w-(--bx-layout-reading-width) min-w-0 rounded-lg border border-outline-variant p-4 md:p-6;
+
+    // the operator form at the width of the admin mode "form": two columns from md
+    &.wide {
+      @apply max-w-240;
+    }
+  }
+
+  // a section and a fieldset of a long form, as the operator page draws them
+  .section {
+    @apply flex flex-col gap-4 rounded-md bg-surface-container-low p-4 md:p-6;
+  }
+
+  .heading {
+    @apply text-title text-heading;
+  }
+
+  h2 + .note,
+  h3 + .note,
+  .heading + .note {
+    @apply -mt-2;
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .privacy-notice {
+    @apply text-body-1 text-on-surface;
+  }
+
+  .group {
+    @apply flex min-w-0 flex-col gap-4 rounded-lg border border-outline-variant p-4;
+  }
+
+  .legend {
+    @apply px-1 text-label text-on-surface;
+  }
+
+  // a recipient list: rows at full width, without the frame of a fieldset
+  .group.list {
+    @apply gap-3 rounded-none border-0 p-0;
+
+    .legend {
+      @apply mb-2 px-0;
+    }
+
+    .columns {
+      @apply md:grid-cols-1;
+    }
+  }
+
+  .columns {
+    @apply grid gap-4 md:grid-cols-2;
+  }
+
+  .span {
+    @apply md:col-span-2;
+  }
+
+  .form {
+    @apply flex flex-col gap-6;
+  }
+
+  .link {
+    @apply text-primary underline underline-offset-4;
+
+    &:focus-visible {
+      @apply rounded-sm outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .after {
+    @apply mt-6 inline-block;
+  }
+
+  .submit {
+    @apply self-start;
+  }
+}

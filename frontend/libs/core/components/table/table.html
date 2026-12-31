@@ -1,0 +1,314 @@
+<ng-template #cell let-column let-row="row" let-detail="detail" let-card="card">
+  @if (cellTemplates()[column.key]; as custom) {
+    <ng-container
+      [ngTemplateOutlet]="custom"
+      [ngTemplateOutletContext]="{ $implicit: row, card }"
+    />
+  } @else if (column.type === 'badge') {
+    @if (text(column, row)) {
+      <bx-badge [wrap]="card === true" [tone]="tone(column, row)">{{ text(column, row) }}</bx-badge>
+    }
+  } @else if (column.type === 'date') {
+    <time [attr.datetime]="row[column.key]">{{ text(column, row) }}</time>
+  } @else if (column.type === 'address') {
+    <span class="address-text" [title]="text(column, row)">
+      @if (card) {
+        @for (part of addressParts(text(column, row)); track $index) {
+          <ng-container>{{ part }}</ng-container
+          ><wbr />
+        }
+      } @else {
+        {{ text(column, row) }}
+      }
+    </span>
+  } @else {
+    <span class="cell-text" [class.muted]="column.mutedKey && row[column.mutedKey]">{{
+      text(column, row)
+    }}</span>
+  }
+  @if (detail && column.detailKey && row[column.detailKey]) {
+    <span class="cell-detail">
+      @if (spoken(column, row); as said) {
+        <span aria-hidden="true">{{ row[column.detailKey] }}</span
+        ><span class="sr-only">{{ said }}</span>
+      } @else {
+        {{ row[column.detailKey] }}
+      }
+    </span>
+  }
+</ng-template>
+<div
+  class="table"
+  [attr.data-card-breakpoint]="cardBreakpoint() === 'lg' ? 'lg' : null"
+  [class.compact]="compact()"
+  [attr.data-measured]="measured() && minRem() !== null ? '' : null"
+  [attr.data-stacked]="stacked() ? '' : null"
+>
+  @if (filterable()) {
+    <bx-search-field
+      class="filter"
+      [label]="'table.filter' | transloco: { caption: caption() }"
+      [placeholder]="'table.placeholder' | transloco"
+      [value]="query()"
+      (valueChange)="filter($event)"
+    />
+  }
+  <div
+    class="scroll"
+    [attr.data-cards]="cards() ? '' : null"
+    [attr.data-sizing]="columnSizing()"
+    [attr.role]="scrollRegion() ? 'region' : null"
+    [attr.tabindex]="scrollRegion() ? 0 : null"
+    [attr.aria-label]="scrollRegion() ? caption() : null"
+  >
+    <table [attr.data-wrap]="wrap() ? '' : null" [attr.data-striped]="striped() ? '' : null">
+      <caption>
+        {{
+          caption()
+        }}
+      </caption>
+      <thead>
+        <tr>
+          @if (selectable()) {
+            <th scope="col" class="selection-column">
+              <label>
+                <input
+                  #selectVisible
+                  data-select-all
+                  type="checkbox"
+                  [attr.aria-disabled]="selectionDisabled() ? 'true' : null"
+                  [attr.aria-label]="selectAllLabel() ?? ('table.selectAll' | transloco)"
+                  [checked]="allVisibleSelected()"
+                  [indeterminate]="someVisibleSelected()"
+                  (click)="holdSelection($event)"
+                  (change)="toggleVisible(selectVisible.checked)"
+                />
+              </label>
+            </th>
+          }
+          @for (column of columns(); track column.key; let first = $first) {
+            <th
+              [attr.data-header]="first ? '' : null"
+              scope="col"
+              [attr.data-type]="column.type ?? 'text'"
+              [attr.data-width]="column.width"
+              [attr.data-wide]="column.wide ? '' : null"
+              [attr.aria-sort]="headerSort(column)"
+            >
+              @if (column.sortable) {
+                <button class="sort" type="button" (click)="sortBy(column)">
+                  {{ column.label }}
+                  <bx-icon [attr.data-direction]="ariaSort(column)" [name]="sortIcon(column)" />
+                </button>
+              } @else {
+                {{ column.label }}
+              }
+              @if (column.secondarySort; as secondary) {
+                <div>
+                  <button class="sort" type="button" (click)="sortBy(secondary)">
+                    {{ secondary.label }}
+                    <bx-icon
+                      [attr.data-direction]="ariaSort(secondary)"
+                      [name]="sortIcon(secondary)"
+                    />
+                  </button>
+                </div>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of visible(); track key(row, $index)) {
+          <tr>
+            @if (selectable()) {
+              <td>
+                <label>
+                  <input
+                    #rowSelection
+                    data-select-row
+                    type="checkbox"
+                    [disabled]="selectionDisabled()"
+                    [checked]="selected(row)"
+                    [attr.aria-label]="row['name'] ?? row['selectionId']"
+                    (change)="toggleRow(row, rowSelection.checked)"
+                  />
+                </label>
+              </td>
+            }
+            @for (column of columns(); track column.key; let first = $first) {
+              @if (first) {
+                <!-- prettier-ignore -->
+                <th scope="row" [class.emphasized]="emphasized(row)">@if (href(row); as target) {<a class="row-link" [routerLink]="target" [queryParams]="linkQueryParams()" [preserveFragment]="linkQueryParams() !== undefined"><ng-container [ngTemplateOutlet]="cell" [ngTemplateOutletContext]="{ $implicit: column, row, detail: false }" /></a> @if (column.detailKey && row[column.detailKey]) {<span class="cell-detail">@if (spoken(column, row); as said) {<span aria-hidden="true">{{ row[column.detailKey] }}</span><span class="sr-only">{{ said }}</span>} @else {{{ row[column.detailKey] }}}</span>}} @else {<ng-container [ngTemplateOutlet]="cell" [ngTemplateOutletContext]="{ $implicit: column, row, detail: true }" />}</th>
+              } @else {
+                <td
+                  [attr.data-type]="column.type ?? 'text'"
+                  [attr.data-wide]="column.wide ? '' : null"
+                >
+                  <div class="cell-content">
+                    <ng-container
+                      [ngTemplateOutlet]="cell"
+                      [ngTemplateOutletContext]="{ $implicit: column, row, detail: true }"
+                    />
+                  </div>
+                </td>
+              }
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <!-- prettier-ignore -->
+            <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)">{{ 'table.noMatch' | transloco }}</td>
+          </tr>
+        }
+      </tbody>
+      @if (footer(); as total) {
+        <tfoot>
+          <tr>
+            @if (selectable()) {
+              <td></td>
+            }
+            @for (column of columns(); track column.key; let first = $first) {
+              @if (first) {
+                <th scope="row">{{ text(column, total) }}</th>
+              } @else {
+                <td
+                  [attr.data-type]="column.type ?? 'text'"
+                  [attr.data-wide]="column.wide ? '' : null"
+                >
+                  {{ text(column, total) }}
+                </td>
+              }
+            }
+          </tr>
+        </tfoot>
+      }
+    </table>
+  </div>
+  @if (hasCardSort() || (cards() && selectable())) {
+    <div class="card-head">
+      @if (selectable()) {
+        <label class="card-select-all">
+          <span class="card-select">
+            <input
+              #selectCards
+              data-select-all
+              type="checkbox"
+              [attr.aria-disabled]="selectionDisabled() ? 'true' : null"
+              [checked]="allVisibleSelected()"
+              [indeterminate]="someVisibleSelected()"
+              (click)="holdSelection($event)"
+              (change)="toggleVisible(selectCards.checked)"
+            />
+          </span>
+          {{ selectAllLabel() ?? ('table.selectAll' | transloco) }}
+        </label>
+      }
+      @if (hasCardSort()) {
+        <bx-form-field class="card-sort" [label]="'table.sortBy' | transloco">
+          <bx-select
+            [options]="sortOptions()"
+            [value]="sortValue()"
+            (valueChange)="chooseSort($event)"
+          />
+        </bx-form-field>
+      }
+    </div>
+  }
+  @if (cards()) {
+    <ul class="cards" [attr.data-striped]="striped() ? '' : null" [attr.aria-label]="caption()">
+      @for (row of visible(); track key(row, $index)) {
+        <li>
+          <div class="card-heading">
+            @if (selectable()) {
+              <label class="card-select">
+                <input
+                  #cardSelection
+                  data-select-row
+                  type="checkbox"
+                  [disabled]="selectionDisabled()"
+                  [checked]="selected(row)"
+                  [attr.aria-label]="row['name'] ?? row['selectionId']"
+                  (change)="toggleRow(row, cardSelection.checked)"
+                />
+              </label>
+            }
+            @if (columns()[0]; as head) {
+              <!-- prettier-ignore -->
+              <p class="card-title" [class.emphasized]="emphasized(row)">@if (href(row); as target) {<a class="row-link" [routerLink]="target" [queryParams]="linkQueryParams()" [preserveFragment]="linkQueryParams() !== undefined"><ng-container [ngTemplateOutlet]="cell" [ngTemplateOutletContext]="{ $implicit: head, row, detail: false, card: true }" /></a>} @else {<ng-container [ngTemplateOutlet]="cell" [ngTemplateOutletContext]="{ $implicit: head, row, detail: false, card: true }" />}</p>
+            }
+            @for (column of columns().slice(1); track column.key) {
+              @if (column.cardHeading) {
+                <div class="card-actions">
+                  <ng-container
+                    [ngTemplateOutlet]="cell"
+                    [ngTemplateOutletContext]="{ $implicit: column, row, card: true }"
+                  />
+                </div>
+              }
+            }
+          </div>
+          @if (columns()[0]?.detailKey; as key) {
+            @if (row[key]) {
+              <p class="cell-detail">{{ row[key] }}</p>
+            }
+          }
+          <dl class="facts">
+            @for (column of columns().slice(1); track column.key) {
+              @if (
+                !column.cardHeading &&
+                (!column.hideEmptyOnCard || row[column.key] === 0 || row[column.key])
+              ) {
+                <div class="fact" [attr.data-type]="column.type">
+                  @if (column.cardLabel?.(row) ?? column.label; as label) {
+                    <dt>{{ label }}</dt>
+                  }
+                  <dd>
+                    <ng-container
+                      [ngTemplateOutlet]="cell"
+                      [ngTemplateOutletContext]="{
+                        $implicit: column,
+                        row,
+                        detail: compact(),
+                        card: true,
+                      }"
+                    />
+                  </dd>
+                </div>
+              }
+            }
+          </dl>
+        </li>
+      } @empty {
+        <li>{{ 'table.noMatch' | transloco }}</li>
+      }
+    </ul>
+  }
+  @if (pageCount() > 1) {
+    <nav
+      class="pagination"
+      [attr.aria-label]="'table.pagination' | transloco: { caption: caption() }"
+    >
+      <button
+        class="step"
+        type="button"
+        [attr.aria-disabled]="page() === 1 ? 'true' : null"
+        (click)="go(-1)"
+      >
+        <bx-icon class="back" name="arrow_forward" />{{ 'table.previous' | transloco }}
+      </button>
+      <span class="position">{{
+        'table.position' | transloco: { page: page(), pages: pageCount() }
+      }}</span>
+      <button
+        class="step"
+        type="button"
+        [attr.aria-disabled]="page() === pageCount() ? 'true' : null"
+        (click)="go(1)"
+      >
+        {{ 'table.next' | transloco }}<bx-icon name="arrow_forward" />
+      </button>
+    </nav>
+  }
+  <p class="sr-only" role="status">{{ announcement() }}</p>
+</div>

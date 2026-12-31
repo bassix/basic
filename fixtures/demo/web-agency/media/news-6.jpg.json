@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "news-6",
+  "prompt": "aerial view of a modern data centre building with a plain unmarked grey facade and no windows, solar panels covering the flat roof, wind turbines in a green landscape at sunrise, no signs, no writing on the building, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 4174357898,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Rechenzentrum mit Solardach",
+      "en": "Data centre with solar panels",
+      "fr": "Un centre de données équipé de panneaux solaires",
+      "es": "Un centro de datos con paneles solares",
+      "it": "Un centro dati con pannelli solari",
+      "nl": "Een datacentrum met zonnepanelen",
+      "pl": "Centrum danych z panelami słonecznymi"
+    },
+    "alt": {
+      "de": "Ein Rechenzentrum mit Solardach liegt neben Windrädern in einer grünen Landschaft.",
+      "en": "A data centre with rooftop solar panels sits beside wind turbines in a green landscape.",
+      "fr": "Un centre de données doté de panneaux solaires sur le toit se trouve près d’éoliennes dans un paysage verdoyant.",
+      "es": "Un centro de datos con paneles solares en el tejado se encuentra junto a aerogeneradores en un paisaje verde.",
+      "it": "Un centro dati con pannelli solari sul tetto si trova accanto a turbine eoliche in un paesaggio verde.",
+      "nl": "Een datacentrum met zonnepanelen op het dak staat naast windturbines in een groen landschap.",
+      "pl": "Centrum danych z panelami słonecznymi na dachu znajduje się obok turbin wiatrowych w zielonym krajobrazie."
+    },
+    "caption": {
+      "de": "Illustration einer Hosting-Nachricht des fiktiven Studios.",
+      "en": "Illustration for a hosting update from the fictional studio.",
+      "fr": "Illustration d’une actualité du studio fictif sur l’hébergement.",
+      "es": "Ilustración de una noticia sobre alojamiento del estudio ficticio.",
+      "it": "Immagine per una notizia sull’hosting dello studio immaginario.",
+      "nl": "Illustratie bij een hostingbericht van de fictieve studio.",
+      "pl": "Ilustracja do aktualności o hostingu fikcyjnego studia."
+    }
+  }
+}

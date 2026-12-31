@@ -1,0 +1,6 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Ihr Konto – {{ branding.siteName }}{% endblock %}
+{% block content %}Jemand hat versucht, mit dieser Adresse ein Konto bei {{ branding.siteName }} zu erstellen. Ihr Konto hat keinen Zugang zu „Mein Konto“.
+
+Eine Administratorin oder ein Administrator von {{ branding.siteName }} kann ihn hinzufügen. Wenn Sie dies nicht selbst waren, müssen Sie nichts tun.
+{% endblock %}

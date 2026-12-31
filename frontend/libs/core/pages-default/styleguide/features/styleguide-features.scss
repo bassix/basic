@@ -1,0 +1,53 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .publish-demo {
+    @apply flex flex-wrap gap-4 rounded-lg p-6;
+  }
+
+  code {
+    @apply font-mono;
+  }
+
+  .content-examples {
+    @apply grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2;
+  }
+
+  .content-stage {
+    @apply flex min-w-0 flex-col gap-6 rounded-lg p-4;
+  }
+
+  .narrow {
+    @apply max-w-96;
+  }
+
+  .staff-card {
+    @apply rounded-md border border-outline-variant bg-admin-card md:p-6;
+  }
+
+  bx-profile-save-bar.specimen {
+    @apply static bg-admin-card;
+  }
+
+  .content-example {
+    @apply min-w-0;
+  }
+
+  .content-state {
+    @apply mb-2 text-body-2 text-on-surface-variant;
+  }
+
+  .recipient-pair {
+    @apply grid min-w-0 grid-cols-1 gap-4;
+  }
+
+  .recipient-demo {
+    @apply min-w-0 rounded-lg p-4;
+  }
+}
+
+:host .upload-demo {
+  @apply w-full max-w-96;
+}

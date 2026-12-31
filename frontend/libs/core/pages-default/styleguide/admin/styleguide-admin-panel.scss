@@ -1,0 +1,88 @@
+@reference "#basic.css";
+
+:host {
+  .side-panel-reference {
+    @apply min-w-0;
+
+    .stages {
+      @apply md:grid-cols-1;
+    }
+
+    h4 {
+      @apply text-dense-h2 text-on-surface;
+    }
+  }
+
+  .panel-frame {
+    @apply min-w-0 rounded-md border border-outline-variant bg-surface;
+
+    &.dialog-frame {
+      @apply rounded-lg;
+    }
+  }
+
+  .narrow-frame {
+    @apply w-full max-w-96;
+  }
+
+  .panel-workspace {
+    @apply grid min-w-0 grid-cols-2 items-start gap-4 p-2;
+
+    &.narrow-workspace {
+      @apply grid-cols-1;
+    }
+  }
+
+  .panel-rows {
+    @apply m-0 flex min-w-0 list-none flex-col gap-2 p-0;
+  }
+
+  .panel-row {
+    @apply flex min-w-0 flex-wrap items-center gap-2 rounded-md p-3;
+
+    &[aria-current='true'] {
+      @apply bg-primary-container text-on-primary-container;
+    }
+  }
+
+  .page-title {
+    @apply min-w-0 flex-1 break-words text-title;
+  }
+
+  .panel-inspector {
+    @apply min-w-0 break-words side-panel;
+    @apply max-h-none overflow-visible;
+  }
+
+  .narrow-workspace .panel-inspector {
+    @apply static;
+  }
+
+  .page-details {
+    @apply m-0 flex min-w-0 flex-col gap-3;
+
+    dt {
+      @apply text-on-surface-variant;
+    }
+
+    dd {
+      @apply m-0 text-on-surface;
+    }
+  }
+
+  .panel-dialog {
+    @apply static m-0 flex w-full min-w-0 max-h-none max-w-none flex-col gap-4 overflow-visible rounded-lg border-0 bg-surface p-4 text-on-surface shadow-high;
+
+    h5 {
+      @apply text-headline-5;
+    }
+
+    .dialog-body {
+      @apply min-w-0;
+    }
+
+    footer {
+      @apply flex flex-wrap justify-end gap-3;
+    }
+  }
+}

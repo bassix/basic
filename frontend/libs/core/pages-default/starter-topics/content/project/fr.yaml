@@ -1,0 +1,44 @@
+title: Votre projet étape par étape
+description: 'De la première phrase à la prochaine version du starter, en passant par vos contenus.'
+sections:
+  - heading: Partir d’une tâche
+    paragraphs:
+      - 'Notez ce que les visiteurs doivent pouvoir faire sur votre site. Un atelier de poterie, par exemple, souhaite que l’on trouve un cours et que l’on demande s’il reste une place. Cette phrase vous indique les pages et les modules nécessaires.'
+      - 'Pour commencer, l’atelier n’a besoin que d’une page sur les cours et du formulaire de contact. Un blog ou une newsletter pourra venir plus tard.'
+  - heading: Créer le projet
+    paragraphs:
+      - 'Votre équipe de développement crée le projet avec une commande. Celle-ci prend une version publiée du starter, y inscrit votre nom et enregistre le tout dans votre propre dépôt. La présentation que vous lisez n’en fait alors plus partie.'
+      - 'Le projet garde en mémoire sa version de départ. Toutes les mises à jour suivantes s’appuient sur cette indication. Votre équipe démarre ensuite le site sur son ordinateur. Une deuxième commande y crée le premier compte pour l’administration.'
+    picture:
+      alt: 'Deux chemins sont placés l’un au-dessus de l’autre. En haut se suivent les versions 1, 2 et 3 du starter. En bas, votre projet va de la création à la construction, puis à la mise à jour. La version 1 est votre point de départ. Vous pouvez sauter la version 2, puis vérifier et adopter la version 3. Aucune nouvelle version ne remplace vos changements de couleurs, de pages et de textes.'
+      caption: 'Vous partez d’une version et décidez plus tard quelles nouvelles versions vous adoptez.'
+      labels:
+        starter: Le starter
+        first: [Version 1, votre point de départ]
+        second: [Version 2, vous pouvez la sauter]
+        third: [Version 3, 'nouveautés, corrections']
+        own: Votre projet
+        create: [Créer, 'nom, langues, apparence']
+        grow: [Construire, 'contenus, modules, pages']
+        update: [Mettre à jour, 'vérifier, puis adopter']
+        keep:
+          [
+            Ce qui reste à vous,
+            'Aucune nouvelle version ne remplace vos changements de couleurs, de pages et de textes.',
+          ]
+  - heading: Choisir l’apparence et les langues
+    paragraphs:
+      - 'Les couleurs, la police et les espacements se trouvent dans un seul fichier. Votre équipe y change les valeurs, et le site, l’administration et les e-mails suivent. Le contraste est mesuré au passage pour que le texte reste lisible. Le guide de style montre déjà chaque élément dans vos couleurs.'
+      - 'Commencez par les langues que vous pouvez tenir à jour. Votre équipe de développement pourra en ajouter d’autres.'
+  - heading: Ajouter vos contenus
+    paragraphs:
+      - 'Votre équipe rédige maintenant les premières pages dans l’administration et ajoute des images. Chaque image reçoit une description pour les personnes qui ne la voient pas. L’aperçu vous permet de lire une page avant qu’elle soit publique.'
+      - 'Activez les modules dont vous avez besoin. Envoyez ensuite vous-même une demande par le formulaire de contact. Regardez si elle arrive chez la bonne personne.'
+  - heading: Vérifier et publier
+    paragraphs:
+      - 'Indiquez qui est responsable du site. Ces données complètent les modèles des mentions légales et de la politique de confidentialité. Faites vérifier les deux textes avant la mise en ligne.'
+      - 'Suivez une fois le parcours de vos visiteurs, d’abord sur un téléphone, puis avec le clavier seul. Demandez la même chose à quelqu’un qui ne connaît pas encore le site. Là où cette personne hésite, il manque souvent une phrase.'
+  - heading: Adopter les nouvelles versions
+    paragraphs:
+      - 'Le starter continue d’évoluer. Vous décidez quand adopter une nouvelle version, et vous pouvez en sauter une. Une commande l’apporte dans votre projet. Si vous et le starter avez modifié le même endroit, elle s’arrête et vous l’indique.'
+      - 'Essayez d’abord la nouvelle version à l’écart du site en service. Ouvrez vos pages les plus importantes et envoyez encore une demande. Si elle arrive, la nouvelle version peut être mise en ligne.'

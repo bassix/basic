@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Contact\Domain\ContactRequest" table="contact_request">
+        <indexes>
+            <index name="idx_contact_request_status" columns="status,created_at"/>
+            <index name="idx_contact_request_duplicate" columns="ip_hash,content_hash,created_at"/>
+            <index name="idx_contact_assignee" columns="assignee_id"/>
+            <index name="idx_contact_request_address" columns="email,status"/>
+        </indexes>
+        <id name="id" type="string" column="id" length="36"/>
+        <field name="name" type="string" column="name" length="100"/>
+        <field name="email" type="string" column="email" length="254"/>
+        <field name="subject" type="string" column="subject" length="150" nullable="true"/>
+        <field name="message" type="text" column="message"/>
+        <field name="locale" type="string" column="locale" length="5"/>
+        <field name="status" type="string" column="status" length="8" enum-type="App\Core\Contact\Domain\ContactRequestStatus"/>
+        <field name="priorStatus" type="string" column="prior_status" length="8" nullable="true" enum-type="App\Core\Contact\Domain\ContactRequestStatus"/>
+        <field name="ipHash" type="string" column="ip_hash" length="64"/>
+        <field name="contentHash" type="string" column="content_hash" length="64"/>
+        <field name="extra" type="json" column="extra"/>
+        <field name="threadOrder" column="thread_order" type="integer"><options><option name="default">0</option></options></field>
+        <field name="createdAt" type="datetime_immutable" column="created_at"/>
+        <field name="restoredAt" type="datetime_immutable" column="restored_at" nullable="true"/>
+        <field name="assigneeId" type="string" column="assignee_id" length="36" nullable="true"/>
+        <field name="unreadReply" column="unread_reply" type="boolean"><options><option name="default">0</option></options></field>
+        <field name="replyWarning" column="reply_warning" type="boolean"><options><option name="default">0</option></options></field>
+        <field name="replyUpdatedAt" column="reply_updated_at" type="string" length="27" nullable="true"/>
+    </entity>
+</doctrine-mapping>

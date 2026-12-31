@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "news-1",
+  "prompt": "a bright artisan bakery counter with fresh bread loaves and pastries in baskets, a German baker of Central European appearance in his thirties with short brown hair and a tidy apron smiling toward the camera, warm morning light, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 2387493060,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Neuer Auftritt für eine Bäckerei",
+      "en": "A new website for a bakery",
+      "fr": "Un nouveau site web pour une boulangerie",
+      "es": "Un nuevo sitio web para una panadería",
+      "it": "Un nuovo sito web per un panificio",
+      "nl": "Een nieuwe website voor een bakkerij",
+      "pl": "Nowa strona internetowa dla piekarni"
+    },
+    "alt": {
+      "de": "Ein Bäcker steht hinter einer Auslage mit Broten und Gebäck.",
+      "en": "A baker stands behind a counter filled with bread and pastries.",
+      "fr": "Un boulanger se tient derrière un comptoir garni de pains et de viennoiseries.",
+      "es": "Un panadero está detrás de un mostrador lleno de panes y bollería.",
+      "it": "Un fornaio è dietro un bancone pieno di pane e prodotti da forno dolci.",
+      "nl": "Een bakker staat achter een toonbank vol brood en gebak.",
+      "pl": "Piekarz stoi za ladą pełną chleba i słodkich wypieków."
+    },
+    "caption": {
+      "de": "Fiktive Projektnachricht der Webagentur.",
+      "en": "A fictional project update from the web agency.",
+      "fr": "Une actualité fictive de l’agence web sur l’un de ses projets.",
+      "es": "Una noticia ficticia sobre un proyecto de la agencia web.",
+      "it": "Una notizia immaginaria su un progetto dell’agenzia web.",
+      "nl": "Een fictief projectbericht van het webbureau.",
+      "pl": "Fikcyjna aktualność o projekcie agencji internetowej."
+    }
+  }
+}

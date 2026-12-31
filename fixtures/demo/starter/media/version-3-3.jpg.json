@@ -1,0 +1,45 @@
+{
+ "backend": "mflux",
+ "format": "jpeg",
+ "height": 896,
+ "max_bytes": 2000000,
+ "model": "Tongyi-MAI/Z-Image-Turbo",
+ "name": "version-3-3",
+ "prompt": "an open light grey steel filing cabinet drawer full of tidy hanging folders in white and grey, exactly one orange folder is pulled up halfway out of the row, view slightly from above, bright clean office, no people, photorealistic industrial still life photograph, crisp focus, clean uncluttered composition, soft daylight from the side, neutral light grey tones with a small orange accent, shot on a full-frame camera, 50mm lens, high detail. Avoid: people, hands, faces, logos, brand names, watermarks, readable text, letters, numbers, signage, clocks, cartoon, illustration, 3d render, oversaturated, clutter",
+ "quality": 88,
+ "quantize": 8,
+ "seed": 2947920628,
+ "steps": 9,
+ "tool": "mflux",
+ "tool_version": "unknown",
+ "width": 1600,
+ "metadata": {
+  "title": {
+   "de": "Offene Schublade",
+   "en": "Open file drawer",
+   "pl": "Otwarta szuflada",
+   "fr": "Tiroir ouvert",
+   "es": "Cajón abierto",
+   "nl": "Open archieflade",
+   "it": "Cassetto aperto"
+  },
+  "alt": {
+   "de": "Offene Schublade mit Mappen in Weiß und Grau, eine Mappe ist orange.",
+   "en": "An open drawer holds white and grey folders and a single orange one.",
+   "pl": "W otwartej szufladzie widać białe i szare teczki oraz jedną pomarańczową.",
+   "fr": "Un tiroir ouvert contient des dossiers blancs et gris et un seul dossier orange.",
+   "es": "Un cajón abierto con carpetas blancas y grises y una carpeta naranja.",
+   "nl": "Een open lade met witte en grijze mappen en één oranje map.",
+   "it": "Un cassetto aperto contiene cartelle bianche e grigie e una sola cartella arancione."
+  },
+  "caption": {
+   "de": "Eine orangefarbene Mappe fällt zwischen den hellen Mappen auf.",
+   "en": "One orange folder stands out.",
+   "pl": "Wśród jasnych teczek wyróżnia się pomarańczowa.",
+   "fr": "Un dossier orange ressort parmi les autres.",
+   "es": "Una carpeta naranja destaca entre las demás.",
+   "nl": "De oranje map valt op tussen de lichte mappen.",
+   "it": "Tra le cartelle chiare spicca quella arancione."
+  }
+ }
+}

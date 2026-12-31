@@ -1,0 +1,11 @@
+twig:
+    file_name_pattern: '*.twig'
+    # The first matching path wins: a project template with the same name overrides the starter template (R-11-07),
+    # also a single mail partial (R-95-52). Tests mount tests/Fixtures/templates/project as the project folder (services.yaml).
+    paths:
+        '%app.templates_project_dir%': ~
+        '%kernel.project_dir%/templates/core': ~
+
+when@test:
+    twig:
+        strict_variables: true

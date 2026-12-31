@@ -1,0 +1,28 @@
+@reference "#basic.css";
+
+:host {
+  .usages {
+    @apply m-0 list-none p-0 text-body-2;
+  }
+
+  .usages a {
+    @apply flex min-h-11 items-center gap-3 rounded-sm no-underline hover:bg-surface-container-high;
+  }
+
+  .usages span {
+    @apply min-w-0 flex-1 text-body-2 text-link underline underline-offset-4 wrap-break-word;
+  }
+
+  .usages bx-icon {
+    @apply size-5 shrink-0 text-on-surface-variant;
+  }
+
+  .usages .plain {
+    @apply flex min-h-11 items-center gap-3;
+  }
+
+  .usages .plain,
+  .usages .plain span {
+    @apply text-on-surface no-underline;
+  }
+}

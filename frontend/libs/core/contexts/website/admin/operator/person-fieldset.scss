@@ -1,0 +1,17 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .person {
+    @apply flex flex-col gap-4 rounded-lg border border-outline-variant p-4;
+  }
+
+  .legend {
+    @apply px-1 text-label text-on-surface;
+  }
+
+  .fields {
+    @apply grid gap-4 md:grid-cols-2;
+  }
+}

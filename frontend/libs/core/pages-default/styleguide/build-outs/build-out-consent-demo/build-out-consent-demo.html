@@ -1,0 +1,26 @@
+<bx-cookie-notice
+  privacy="/en/privacy"
+  [example]="true"
+  [interactive]="interactive()"
+  [(choosing)]="choosing"
+  [(external)]="external"
+  (choice)="choose($event)"
+/>
+<h3>{{ 'styleguide.buildOuts.consent.video' | transloco }}</h3>
+<p>{{ 'styleguide.buildOuts.consent.local' | transloco }}</p>
+@if (permitted()) {
+  <div class="preview" role="status">
+    {{ 'styleguide.buildOuts.consent.permitted' | transloco }}
+  </div>
+} @else {
+  <bx-external-media
+    [provider]="'styleguide.buildOuts.consent.video' | transloco"
+    [interactive]="interactive()"
+    (loadVideo)="permitted.set(true)"
+    (always)="choose(true)"
+  />
+}
+<a href="/en/styleguide/build-outs">{{ 'styleguide.buildOuts.consent.video' | transloco }}</a>
+<bx-button variant="secondary" (click)="reset()">{{
+  'styleguide.buildOuts.reset' | transloco
+}}</bx-button>

@@ -1,0 +1,103 @@
+# POST /api/login: sign in with e-mail and password. {{email}} and {{password}} come from http-client.private.env.json.
+# The token purpose selects the entry: login requires admin.access; account-login requires account.access.
+# Request form=account-login for the website entry, then submit the same body below. While customers is off it
+# answers 404 without spending a budget. Website remember is ignored; its account_login budgets are independent.
+# Wrong-password budget probes run separately, after replay and writes.
+
+### [smoke] Fresh form token for the form "login"
+GET {{base}}/api/forms/token?form=login
+Accept: application/json
+
+> {%
+    client.test("[smoke] a form token is issued", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] a form token is issued");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] a form token is issued");
+            throw error;
+        }
+    });
+    for (const key of ["ts0", "ts", "nonce", "sig"]) client.global.set(key, String(response.body[key]));
+%}
+
+### [negative] Wrong password
+POST {{base}}/api/login
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "email": "{{email}}",
+  "password": "not-the-password",
+  "hp": "",
+  "ts0": {{ts0}},
+  "ts": {{ts}},
+  "nonce": "{{nonce}}",
+  "sig": "{{sig}}"
+}
+
+> {%
+    client.test("[negative] a wrong password is exactly 401 without an account hint", () => {
+        try {
+            client.assert(response.status === 401 && response.body.type === "about:blank" && response.body.code === "invalid_credentials", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] a wrong password is exactly 401 without an account hint");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] a wrong password is exactly 401 without an account hint");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] Sign in
+POST {{base}}/api/login
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}",
+  "hp": "",
+  "ts0": {{ts0}},
+  "ts": {{ts}},
+  "nonce": "{{nonce}}",
+  "sig": "{{sig}}"
+}
+
+> {%
+    client.test("[smoke] signed in", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] signed in");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] signed in");
+            throw error;
+        }
+    });
+    client.test("[smoke] the account lists its permissions", () => {
+        try {
+            client.assert(Array.isArray(response.body.permissions), String(JSON.stringify(response.body)));
+            client.log("HTTP-CHECK PASS [smoke] the account lists its permissions");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the account lists its permissions");
+            throw error;
+        }
+    });
+%}
+
+### [smoke] The session is known now
+GET {{base}}/api/session
+Accept: application/json
+
+> {%
+    client.test("[smoke] the session reports the account", () => {
+        try {
+            client.assert(response.status === 200 && response.body.authenticated === true, String(JSON.stringify(response.body)));
+            client.log("HTTP-CHECK PASS [smoke] the session reports the account");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the session reports the account");
+            throw error;
+        }
+    });
+%}

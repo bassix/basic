@@ -1,0 +1,64 @@
+@reference "#basic.css";
+
+// Uncapped pictures fill the slot, so its frame follows the picture.
+:host([data-media-frame='rounded']) .wide {
+  @apply overflow-hidden rounded-lg shadow-medium;
+}
+
+// A capped contain picture can be narrower than the slot. In that state (the same conditions as the cap below) the frame
+// moves from the slot to the visible picture: the head publishes the frame properties, the slot releases its clipping and
+// shadow, and basics/_page-head.scss shrinks the projected image to its content and frames it (a component stylesheet
+// cannot reach projected content).
+@mixin compact-rounded-frame {
+  --bx-head-media-frame-width: auto;
+  --bx-head-media-frame-radius: var(--bx-radius-lg);
+  --bx-head-media-frame-shadow: var(--bx-shadow-medium);
+
+  .wide {
+    @apply overflow-visible rounded-none shadow-none;
+  }
+}
+
+// The cap of a stacked picture (input mediaStackedHeight): the head decides when the picture is stacked and publishes
+// the cap as inherited custom properties. bx-blog-teaser reads them, and basics/_page-head.scss applies them to the
+// projected picture. Below the text the picture is stacked at every width; beside it only below the breakpoint, which is
+// the project's own (theme(--breakpoint-md|lg) from the generated tokens, like the max-lg of the layout in page-head.scss).
+:host([data-media-stacked='compact']:not([data-media='beside'])) {
+  --bx-head-media-fit: contain;
+  --bx-head-media-max-height: var(--spacing-page-head-stacked);
+  --bx-head-media-ratio: auto;
+}
+
+:host([data-media-stacked='compact'][data-media-frame='rounded']:not([data-media='beside'])) {
+  @include compact-rounded-frame;
+}
+
+:host([data-media-stacked='compact'][data-media='beside']) {
+  @media (width < theme(--breakpoint-md)) {
+    --bx-head-media-fit: contain;
+    --bx-head-media-max-height: var(--spacing-page-head-stacked);
+    --bx-head-media-ratio: auto;
+  }
+}
+
+:host([data-media-stacked='compact'][data-media-frame='rounded'][data-media='beside']) {
+  @media (width < theme(--breakpoint-md)) {
+    @include compact-rounded-frame;
+  }
+}
+
+:host([data-media-stacked='compact'][data-media='beside'][data-media-breakpoint='lg']) {
+  @media (width < theme(--breakpoint-lg)) {
+    --bx-head-media-fit: contain;
+    --bx-head-media-max-height: var(--spacing-page-head-stacked);
+    --bx-head-media-ratio: auto;
+  }
+}
+
+:host(
+  [data-media-stacked='compact'][data-media-frame='rounded'][data-media='beside'][data-media-breakpoint='lg']
+) {
+  @media (width < theme(--breakpoint-lg)) {
+    @include compact-rounded-frame;
+  }
+}

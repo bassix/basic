@@ -1,0 +1,26 @@
+# POST /api/contact/attachments: the upload step of a contact request with attachments. A build-out without attachments answers 404 (the starter default); one with attachments refuses this body (no file, no token) with 422. Nothing is stored either way.
+
+### [smoke] Upload without a file
+POST {{base}}/api/contact/attachments
+Content-Type: multipart/form-data; boundary=bxattachment
+Accept: application/json
+Origin: {{base}}
+X-Requested-With: XMLHttpRequest
+
+--bxattachment
+Content-Disposition: form-data; name="hp"
+
+
+--bxattachment--
+
+> {%
+    client.test("[smoke] the upload step refuses a body without a file", () => {
+        try {
+            client.assert(response.status === 404 || response.status === 422, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the upload step refuses a body without a file");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the upload step refuses a body without a file");
+            throw error;
+        }
+    });
+%}

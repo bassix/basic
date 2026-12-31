@@ -1,0 +1,15 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text %}A contact request from {{ fields.name }} was assigned to you.{% endblock -%}
+  {%- endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Subject: {{ fields.subject is not empty ? fields.subject : '(no subject)' -}}
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Open the request'} %}
+  {% embed 'mail/_partials/note.html.twig' -%}
+  {%- block text %}This message was sent automatically.{% endblock -%}
+  {%- endembed %}
+{% endblock %}

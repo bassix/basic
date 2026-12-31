@@ -1,0 +1,37 @@
+@reference "#basic.css";
+
+:host {
+  @apply inline-flex;
+
+  .link {
+    @apply inline-flex items-center gap-2 rounded-sm text-link;
+
+    .text {
+      @apply underline decoration-1 underline-offset-4;
+    }
+
+    &:visited {
+      @apply text-secondary;
+    }
+
+    &:hover .text {
+      @apply decoration-2;
+    }
+
+    &:active {
+      @apply bg-primary-container text-on-primary-container;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  bx-icon {
+    @apply size-5 shrink-0;
+  }
+
+  .meta {
+    @apply text-body-2 text-on-surface-variant;
+  }
+}

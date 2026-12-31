@@ -1,0 +1,731 @@
+<ng-template #returnLink
+  ><a
+    class="link"
+    routerLink="/newsletter/campaigns"
+    [queryParams]="backQuery()"
+    [preserveFragment]="true"
+    >{{ 'admin.campaign.back' | transloco }}</a
+  >
+</ng-template>
+@if (detail.isLoading() || detail.error()) {
+  <ng-template bxAdminPageActions><ng-container [ngTemplateOutlet]="returnLink" /></ng-template>
+}
+@if (detail.isLoading()) {
+  <bx-skeleton [lines]="10" />
+} @else if (detail.error()) {
+  <bx-error-state [problem]="{ title: 'admin.campaign.loadFailed' | transloco }"
+    ><bx-button actions variant="secondary" (click)="reload()">{{
+      'admin.campaign.retry' | transloco
+    }}</bx-button></bx-error-state
+  >
+} @else {
+  <form class="form" novalidate (submit)="$event.preventDefault(); requestSave()">
+    <div class="editor-toolbar">
+      <p class="note" role="status">
+        {{
+          (dirty()
+            ? saved()
+              ? 'admin.campaign.unsavedHint'
+              : 'admin.settings.unsaved'
+            : 'admin.settings.upToDate'
+          ) | transloco
+        }}
+      </p>
+      <div class="actions">
+        @if (session.can('newsletter.campaigns.write')) {
+          @if (editable()) {
+            <bx-button
+              [loading]="busy() === 'save'"
+              [disabled]="!!busy() || !dirty() || !name().trim()"
+              type="submit"
+              >{{ 'admin.campaign.save' | transloco }}</bx-button
+            >
+          }
+        }
+        <ng-template bxAdminPageActions>
+          <ng-container [ngTemplateOutlet]="returnLink" />
+          @if (session.can('newsletter.campaigns.write')) {
+            @if (editable() && saved()) {
+              <bx-button
+                variant="secondary"
+                [disabled]="dirty() || !!busy()"
+                (click)="openTest()"
+                >{{ 'admin.campaign.test.open' | transloco }}</bx-button
+              >
+            }
+            @if (saved()) {
+              <bx-button
+                variant="secondary"
+                [disabled]="dirty() || !!busy()"
+                (click)="duplicate()"
+                >{{ 'admin.campaign.duplicate' | transloco }}</bx-button
+              >
+            }
+          }
+          @if (saved() && session.can('newsletter.campaigns.send')) {
+            @if (status() === 'draft') {
+              <bx-button
+                variant="secondary"
+                [disabled]="!canSchedule() || !!busy()"
+                (click)="openSchedule()"
+                >{{ 'admin.campaign.schedule' | transloco }}</bx-button
+              >
+            }
+            @if (status() === 'sending') {
+              <bx-button variant="secondary" [disabled]="!!busy()" (click)="control('pause')">{{
+                'admin.campaign.pause' | transloco
+              }}</bx-button>
+            }
+            @if (status() === 'paused') {
+              <bx-button [disabled]="!!busy()" (click)="problem.set(null); resuming.set(true)">{{
+                'admin.campaign.resume' | transloco
+              }}</bx-button>
+            }
+            @if (['scheduled', 'sending', 'paused'].includes(status())) {
+              <bx-button
+                variant="danger"
+                [disabled]="!!busy()"
+                (click)="problem.set(null); cancelling.set(true)"
+                >{{ 'admin.campaign.cancel' | transloco }}</bx-button
+              >
+            }
+          }
+        </ng-template>
+      </div>
+    </div>
+    <section class="section" aria-labelledby="campaign-status">
+      <h2 class="heading" id="campaign-status">{{ 'admin.campaign.statusTitle' | transloco }}</h2>
+      <bx-badge [tone]="partial() ? 'warning' : tone(status())">{{
+        (partial() ? 'mail.state.partial' : 'admin.campaign.statusLabel.' + status()) | transloco
+      }}</bx-badge>
+      @if (testOutcome(); as outcome) {
+        @if (outcome.failed) {
+          <bx-alert tone="error" [heading]="outcome.text | transloco">
+            @if (outcome.reason; as reason) {
+              <p>{{ reason.sentence | transloco: reason.params }}</p>
+              @if (reason.nextStep; as next) {
+                <p>{{ next | transloco }}</p>
+              }
+            }
+          </bx-alert>
+        } @else {
+          <p class="note" role="status">{{ outcome.text | transloco }}</p>
+        }
+      } @else {
+        <p class="note">
+          {{ 'admin.campaign.stateText.' + statusCopy() | transloco: statusFacts() }}
+        </p>
+      }
+      @if (status() === 'scheduled') {
+        @if (session.can('newsletter.campaigns.send')) {
+          <p class="note">
+            {{
+              'admin.campaign.send.recipients'
+                | transloco: { count: saved()?.expectedRecipients ?? 0 }
+            }}
+          </p>
+        }
+        <p class="note">{{ 'admin.campaign.editUnschedules' | transloco }}</p>
+      }
+      @if (status() === 'paused' && saved()?.pausedReason; as reason) {
+        @if (reason === 'operator') {
+          <p class="note">{{ 'admin.campaign.pausedReason.operator' | transloco }}</p>
+        } @else {
+          <bx-alert tone="warning">
+            <p>{{ 'admin.campaign.pausedReason.' + reason | transloco }}</p>
+            @if (session.can('mail.accounts.read')) {
+              <bx-button variant="secondary" (click)="openRemedy(reason)">{{
+                'admin.campaign.' + (reason === 'newsletter_held' ? 'openDelivery' : 'openAccount')
+                  | transloco
+              }}</bx-button>
+            }
+          </bx-alert>
+        }
+      }
+      @if (['sending', 'paused'].includes(status())) {
+        @if (session.can('newsletter.campaigns.send')) {
+          @if (counters(); as c) {
+            <bx-progress
+              [value]="c.accepted"
+              [max]="c.selected || 1"
+              [label]="'admin.campaign.progress' | transloco: c"
+            />
+          }
+        }
+        <bx-button variant="secondary" icon="refresh" [disabled]="!!busy()" (click)="reload()">{{
+          'admin.campaign.refresh' | transloco
+        }}</bx-button>
+      }
+      @if (session.can('newsletter.campaigns.send')) {
+        @if (counters(); as c) {
+          @if (c.selected > 0) {
+            <dl class="counters">
+              @for (key of counterKeys; track key) {
+                <div>
+                  <dt>{{ 'admin.campaign.counters.' + key | transloco }}</dt>
+                  <dd>{{ c[key] }}</dd>
+                </div>
+              }
+            </dl>
+            @if (canInspect()) {
+              <bx-button variant="secondary" (click)="inspect('', $event)">{{
+                'mail.campaignRecipients.open' | transloco
+              }}</bx-button>
+            }
+            @if (['sent', 'cancelled'].includes(status())) {
+              <p class="note">{{ 'admin.campaign.progress' | transloco: c }}</p>
+            }
+            <p class="note">{{ 'admin.campaign.acceptedNote' | transloco }}</p>
+            @if (c.failed > 0 && canInspect()) {
+              <bx-alert tone="warning"
+                ><p>{{ 'admin.campaign.failures.count' | transloco: { count: c.failed } }}</p>
+                <bx-button variant="secondary" (click)="inspect('failed', $event)">{{
+                  'admin.campaign.failures.show' | transloco
+                }}</bx-button></bx-alert
+              >
+            }
+          }
+          @if (c.erased > 0) {
+            <p class="note">{{ 'admin.campaign.erasedNote' | transloco: { count: c.erased } }}</p>
+          }
+        }
+      }
+    </section>
+    <div class="workspace">
+      <div class="editor-column">
+        <section class="section content-panel" aria-labelledby="campaign-content">
+          <h2 class="heading" id="campaign-content">
+            {{ 'admin.campaign.contentTitle' | transloco }}
+          </h2>
+          <bx-form-field
+            [label]="'admin.campaign.name' | transloco"
+            [hint]="'admin.campaign.nameHint' | transloco"
+            [error]="fieldError('name')"
+            ><bx-input
+              name="name"
+              [value]="name()"
+              (valueChange)="setName($event)"
+              [readonly]="locked()"
+              [disabled]="busy() === 'save'"
+          /></bx-form-field>
+          <bx-tabs
+            [label]="'admin.campaign.language' | transloco"
+            [selected]="locales.indexOf(active())"
+            (selectedChange)="active.set(locales[$event] ?? defaultLocale())"
+          >
+            @for (locale of locales; track locale) {
+              <bx-tab [label]="names[locale]">
+                @if (active() === locale) {
+                  <div class="translation" [attr.lang]="locale" (focusout)="rememberCaret($event)">
+                    <bx-form-field
+                      [label]="'admin.campaign.subject' | transloco"
+                      [hint]="'admin.campaign.subjectHint' | transloco"
+                      [error]="fieldError('content.' + locale + '.subject')"
+                      ><bx-input
+                        name="subject"
+                        [value]="version().subject"
+                        (valueChange)="setField('subject', $event)"
+                        [readonly]="locked()"
+                        [disabled]="busy() === 'save'"
+                    /></bx-form-field>
+                    <bx-form-field
+                      [label]="'admin.campaign.preheader' | transloco"
+                      [hint]="'admin.campaign.preheaderHint' | transloco"
+                      [error]="fieldError('content.' + locale + '.preheader')"
+                      ><bx-input
+                        name="preheader"
+                        [value]="version().preheader"
+                        (valueChange)="setField('preheader', $event)"
+                        [readonly]="locked()"
+                        [disabled]="busy() === 'save'"
+                    /></bx-form-field>
+                    <bx-form-field
+                      [label]="'admin.campaign.body' | transloco"
+                      [error]="fieldError('content.' + locale + '.body')"
+                    >
+                      <div class="body-editor">
+                        <div class="actions">
+                          @if (session.can('media.read')) {
+                            <bx-button
+                              variant="secondary"
+                              [disabled]="locked() || busy() === 'save'"
+                              (click)="choosingImage.set(true)"
+                              >{{ 'admin.campaign.live.insertImage' | transloco }}</bx-button
+                            >
+                            <bx-button
+                              variant="secondary"
+                              [disabled]="locked() || busy() === 'save'"
+                              (click)="choosingDocument.set(true)"
+                              >{{ 'admin.campaign.live.linkDocument' | transloco }}</bx-button
+                            >
+                          }
+                          <bx-button
+                            class="phone-preview"
+                            variant="secondary"
+                            (click)="showPreview()"
+                            >{{ 'admin.campaign.preview' | transloco }}</bx-button
+                          >
+                        </div>
+                        <bx-markdown-editor
+                          [value]="version().body"
+                          (valueChange)="setField('body', $event)"
+                          [readonly]="locked()"
+                          [disabled]="busy() === 'save'"
+                          [hint]="campaignText('admin.campaign.bodyHelp')"
+                        /></div
+                    ></bx-form-field>
+                  </div>
+                }
+              </bx-tab>
+            }
+          </bx-tabs>
+        </section>
+        <section class="section" aria-labelledby="campaign-languages">
+          <h2 class="heading" id="campaign-languages">
+            {{ 'admin.campaign.language' | transloco }}
+          </h2>
+          <p class="note">
+            {{ 'admin.campaign.fallbackNote' | transloco: { default: names[defaultLocale()] } }}
+          </p>
+          <div class="language-rows">
+            @for (locale of locales; track locale) {
+              @let state = languageState(locale);
+              <div class="language-row">
+                <div class="actions">
+                  <span>{{ names[locale] }}</span
+                  ><bx-badge
+                    [tone]="
+                      state === 'written'
+                        ? 'success'
+                        : state === 'incomplete'
+                          ? 'warning'
+                          : state === 'missing'
+                            ? 'error'
+                            : 'neutral'
+                    "
+                    >{{
+                      'admin.campaign.languageState.' + state
+                        | transloco: { default: names[defaultLocale()] }
+                    }}</bx-badge
+                  >
+                </div>
+                @if (state === 'incomplete' || state === 'missing') {
+                  <p class="note">
+                    {{
+                      'admin.campaign.languageState.' +
+                        (state === 'missing' ? 'required' : languageDetail(locale))
+                        | transloco: { default: names[defaultLocale()] }
+                    }}
+                  </p>
+                }
+              </div>
+            }
+          </div>
+        </section>
+        @if (
+          session.can('newsletter.subscribers.read') && session.can('newsletter.campaigns.send')
+        ) {
+          <section class="section target" aria-labelledby="campaign-target">
+            <h2 class="heading" id="campaign-target">
+              {{ 'admin.campaign.target.title' | transloco }}
+            </h2>
+            <p class="note">{{ 'admin.campaign.target.help' | transloco }}</p>
+            @if (audiences.isLoading()) {
+              <bx-skeleton [lines]="3" />
+            } @else if (audiences.error()) {
+              <bx-error-state [problem]="{ title: 'admin.campaign.loadFailed' | transloco }"
+                ><bx-button actions variant="secondary" (click)="audiences.reload()">{{
+                  'admin.campaign.retry' | transloco
+                }}</bx-button></bx-error-state
+              >
+            } @else {
+              <div class="target-options">
+                @for (list of audienceData()?.lists ?? []; track list.id) {
+                  <bx-checkbox
+                    [checked]="targetLists().includes(list.id)"
+                    (checkedChange)="toggleList(list.id, $event)"
+                    [disabled]="locked() || busy() === 'save'"
+                    >{{ listName(list.names, list.key) }} ({{
+                      'admin.campaign.target.reachable' | transloco: { count: list.confirmed }
+                    }})</bx-checkbox
+                  >
+                } @empty {
+                  <p class="note">{{ 'admin.campaign.target.none' | transloco }}</p>
+                  <bx-button variant="tertiary" (click)="manageLists()">{{
+                    'admin.campaign.target.manage' | transloco
+                  }}</bx-button>
+                }
+              </div>
+              @if ((audienceData()?.segments ?? []).length > 0) {
+                <bx-form-field [label]="'admin.campaign.target.segment' | transloco"
+                  ><bx-select
+                    [options]="segmentOptions()"
+                    [value]="segmentId()"
+                    (valueChange)="setSegment($event)"
+                    [disabled]="locked() || busy() === 'save'"
+                /></bx-form-field>
+              }
+            }
+          </section>
+        }
+      </div>
+      <section
+        class="section inline-preview"
+        aria-labelledby="campaign-preview"
+        [attr.aria-busy]="updating()"
+      >
+        <h2 class="heading" id="campaign-preview">{{ 'admin.campaign.preview' | transloco }}</h2>
+        <ng-container [ngTemplateOutlet]="previewState" />
+        <ng-container [ngTemplateOutlet]="previewSalutation" />
+        <ng-container [ngTemplateOutlet]="colours" />
+        @if (preview(); as shown) {
+          <bx-mail-preview
+            [html]="shown.html"
+            [text]="shown.text"
+            htmlHeading=""
+            textHeading=""
+            [scheme]="scheme()"
+            [inbox]="{ subject: shown.subject, previewText: shown.preheader }"
+            [frameTitle]="'admin.campaign.previewTitle' | transloco: { language: names[active()] }"
+          />
+        }
+        <bx-button variant="secondary" (click)="showPreview()">{{
+          'admin.campaign.live.openFull' | transloco
+        }}</bx-button>
+      </section>
+    </div>
+    @if (problem(); as key) {
+      @if (key === 'conflict') {
+        <bx-error-state [problem]="{ title: 'admin.campaign.problem.conflict' | transloco }"
+          ><bx-button actions variant="secondary" (click)="reload()">{{
+            'admin.campaign.retry' | transloco
+          }}</bx-button></bx-error-state
+        >
+      } @else {
+        <bx-alert tone="error">{{ campaignText('admin.campaign.problem.' + key) }}</bx-alert>
+      }
+    }
+    @if (!savingScheduled()) {
+      <bx-admin-save-recovery [failure]="saveFailure" />
+    }
+  </form>
+}
+<bx-dialog
+  [heading]="'admin.campaign.previewTitle' | transloco: { language: names[active()] }"
+  placement="fullscreen"
+  [(open)]="previewing"
+>
+  @if (previewing()) {
+    <div class="preview-bar">
+      <bx-button (click)="previewing.set(false)">{{
+        'admin.campaign.live.back' | transloco
+      }}</bx-button>
+      <bx-button-group class="preview-size" [label]="'admin.campaign.live.size' | transloco">
+        @for (width of widths; track width) {
+          <bx-button
+            variant="secondary"
+            [pressed]="previewWidth() === width"
+            (click)="previewWidth.set(width)"
+            >{{ 'admin.campaign.live.' + width | transloco }}</bx-button
+          >
+        }
+      </bx-button-group>
+      <ng-container [ngTemplateOutlet]="previewSalutation" />
+      <ng-container [ngTemplateOutlet]="colours" />
+    </div>
+    <div class="full-preview" [attr.aria-busy]="updating()">
+      <ng-container [ngTemplateOutlet]="previewState" />
+      @if (preview(); as shown) {
+        <bx-mail-preview
+          size="page"
+          [width]="previewWidth()"
+          [scheme]="scheme()"
+          [inbox]="{ subject: shown.subject, previewText: shown.preheader }"
+          [html]="shown.html"
+          [text]="shown.text"
+          [htmlHeading]="'admin.campaign.previewHtml' | transloco"
+          [textHeading]="'admin.campaign.previewText' | transloco"
+          [frameTitle]="'admin.campaign.previewTitle' | transloco: { language: names[active()] }"
+        />
+      }
+    </div>
+  }
+</bx-dialog>
+<ng-template #previewSalutation>
+  <bx-button-group [label]="'admin.campaign.salutation.label' | transloco">
+    @for (variant of nameVariants; track variant) {
+      <bx-button
+        variant="secondary"
+        [pressed]="previewNameVariant() === variant"
+        (click)="previewNameVariant.set(variant)"
+        >{{ 'admin.campaign.salutation.' + variant | transloco }}</bx-button
+      >
+    }
+  </bx-button-group>
+</ng-template>
+<ng-template #colours>
+  <bx-button-group [label]="'admin.campaign.live.colours' | transloco">
+    @for (colour of schemes; track colour) {
+      <bx-button variant="secondary" [pressed]="scheme() === colour" (click)="scheme.set(colour)">{{
+        'admin.campaign.live.' + colour | transloco
+      }}</bx-button>
+    }
+  </bx-button-group>
+</ng-template>
+<ng-template #previewState>
+  <p class="note">
+    {{ 'admin.campaign.live.' + previewNote() | transloco: { language: names[active()] } }}
+  </p>
+  @if (previewProblem(); as key) {
+    <bx-alert tone="error">
+      {{
+        key === 'failed'
+          ? ('admin.campaign.live.failed' | transloco)
+          : campaignText('admin.campaign.problem.' + key)
+      }}
+      @if (key !== 'failed') {
+        {{ 'admin.campaign.live.lastValid' | transloco }}
+      }
+      <div class="preview-retry">
+        <bx-button variant="secondary" (click)="previewRetry.set(previewRetry() + 1)">{{
+          'admin.campaign.retry' | transloco
+        }}</bx-button>
+      </div>
+    </bx-alert>
+  } @else if (!preview() && !updating()) {
+    <bx-empty-state [heading]="'admin.campaign.live.empty' | transloco">
+      <p>{{ 'admin.campaign.live.emptyHelp' | transloco: { language: names[active()] } }}</p>
+      @if (active() !== defaultLocale()) {
+        <p>
+          {{ 'admin.campaign.live.emptyFallback' | transloco: { default: names[defaultLocale()] } }}
+        </p>
+      }
+    </bx-empty-state>
+  }
+</ng-template>
+@if (session.can('media.read')) {
+  <bx-media-picker
+    [(open)]="choosingImage"
+    [permissions]="session.me()?.permissions ?? []"
+    [userId]="session.me()?.id ?? ''"
+    (selected)="insertImage($event)"
+  />
+  <bx-media-picker
+    kind="document"
+    [(open)]="choosingDocument"
+    [permissions]="session.me()?.permissions ?? []"
+    [userId]="session.me()?.id ?? ''"
+    (selected)="insertDocument($event)"
+  />
+}
+<bx-dialog [heading]="'admin.campaign.test.title' | transloco" [(open)]="testing">
+  <p class="note">{{ 'admin.campaign.test.help' | transloco: { language: names[active()] } }}</p>
+  <bx-button-group [label]="'admin.campaign.salutation.label' | transloco">
+    @for (variant of nameVariants; track variant) {
+      <bx-button
+        variant="secondary"
+        [pressed]="testNameVariant() === variant"
+        [disabled]="!!busy()"
+        (click)="testNameVariant.set(variant)"
+        >{{ 'admin.campaign.salutation.' + variant | transloco }}</bx-button
+      >
+    }
+  </bx-button-group>
+  @for (address of recipients(); track address) {
+    <bx-checkbox
+      [checked]="chosen().includes(address)"
+      (checkedChange)="choose(address, $event)"
+      [disabled]="!!busy()"
+      >{{ address }}</bx-checkbox
+    >
+  } @empty {
+    <p class="note">{{ 'admin.campaign.test.none' | transloco }}</p>
+    @if (session.can('operator.read')) {
+      <bx-button variant="secondary" (click)="operatorSettings()">{{
+        'admin.campaign.test.settings' | transloco
+      }}</bx-button>
+    }
+  }
+  @if (retryAfter(); as seconds) {
+    <bx-rate-limit-notice [retryAfter]="seconds" />
+  } @else if (problem(); as key) {
+    <bx-alert tone="error">{{ campaignText('admin.campaign.problem.' + key) }}</bx-alert>
+  }
+  <bx-button
+    dialog-actions
+    variant="secondary"
+    [disabled]="!!busy()"
+    (click)="testing.set(false)"
+    >{{ 'admin.campaign.send.back' | transloco }}</bx-button
+  >
+  <bx-button
+    dialog-actions
+    [loading]="busy() === 'test'"
+    [disabled]="chosen().length === 0"
+    (click)="sendTest()"
+    >{{ 'admin.campaign.test.send' | transloco }}</bx-button
+  >
+</bx-dialog>
+
+<bx-dialog [heading]="'admin.campaign.saveScheduled.title' | transloco" [(open)]="savingScheduled">
+  <p>
+    {{
+      (saved()?.testRequired
+        ? 'admin.campaign.saveScheduled.text'
+        : 'admin.campaign.saveScheduled.optional'
+      ) | transloco: { when: dateText(saved()?.scheduledAt ?? null) }
+    }}
+  </p>
+  @if (savingScheduled()) {
+    <bx-admin-save-recovery [failure]="saveFailure" />
+  }
+  @if (problem(); as key) {
+    <bx-alert tone="error">{{ campaignText('admin.campaign.problem.' + key) }}</bx-alert>
+  }
+  <bx-button
+    dialog-actions
+    variant="secondary"
+    [disabled]="!!busy()"
+    (click)="savingScheduled.set(false)"
+    >{{ 'admin.campaign.saveScheduled.back' | transloco }}</bx-button
+  >
+  <bx-button dialog-actions [loading]="busy() === 'save'" (click)="save()">{{
+    'admin.campaign.saveScheduled.confirm' | transloco
+  }}</bx-button>
+</bx-dialog>
+@if (session.can('newsletter.campaigns.send')) {
+  <bx-dialog
+    [heading]="'admin.campaign.send.title' | transloco"
+    [open]="scheduling()"
+    (openChange)="$event || closeSchedule()"
+  >
+    <div class="dialog-stack">
+      <bx-form-field
+        [label]="'admin.campaign.send.when' | transloco"
+        [hint]="sendWhen() === 'now' ? ('admin.campaign.send.nowHint' | transloco) : ''"
+        ><bx-radio-group [options]="whenOptions()" [(value)]="sendWhen" [disabled]="!!busy()"
+      /></bx-form-field>
+      @if (sendWhen() === 'later') {
+        <bx-form-field
+          [label]="'admin.campaign.send.on' | transloco"
+          [hint]="'admin.campaign.send.zone' | transloco: { zone: zone() }"
+          [error]="
+            problem() === 'past' || problem() === 'invalidTime'
+              ? ('admin.campaign.problem.past' | transloco)
+              : ''
+          "
+          ><bx-input type="datetime-local" name="when" [(value)]="when" [disabled]="!!busy()"
+        /></bx-form-field>
+      }
+      @if (busy() === 'audience') {
+        <bx-skeleton [lines]="3" />
+      } @else if (audience(); as who) {
+        <dl class="facts">
+          <div>
+            <dt>{{ 'admin.campaign.target.title' | transloco }}</dt>
+            <dd>{{ 'admin.campaign.send.recipients' | transloco: { count: who.recipients } }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'admin.campaign.send.lists' | transloco }}</dt>
+            <dd>{{ targetText() || ('admin.campaign.send.everyone' | transloco) }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'admin.campaign.send.duration' | transloco }}</dt>
+            <dd>
+              {{
+                'admin.campaign.send.estimate'
+                  | transloco: { minutes: who.estimatedMinutes, rate: who.perHour }
+              }}
+            </dd>
+          </div>
+        </dl>
+        @if (who.fallback > 0) {
+          <p class="note">
+            {{
+              'admin.campaign.confirm.fallback'
+                | transloco: { count: who.fallback, default: names[defaultLocale()] }
+            }}
+          </p>
+        }
+        @if (who.recipients === 0) {
+          <bx-alert tone="warning">{{ 'admin.campaign.send.nobody' | transloco }}</bx-alert>
+        }
+      }
+      <p class="note">{{ 'admin.campaign.send.frozen' | transloco }}</p>
+      @if (sendProblem(); as key) {
+        <bx-alert [tone]="key === 'countChanged' ? 'warning' : 'error'">{{
+          campaignText('admin.campaign.problem.' + key)
+        }}</bx-alert>
+      }
+    </div>
+    <bx-button dialog-actions variant="secondary" [disabled]="!!busy()" (click)="closeSchedule()">{{
+      'admin.campaign.send.back' | transloco
+    }}</bx-button>
+    <bx-button
+      dialog-actions
+      [loading]="busy() === 'schedule'"
+      [disabled]="!audience()?.recipients || !!busy() || (sendWhen() === 'later' && !when())"
+      (click)="confirmSchedule()"
+      >{{
+        'admin.campaign.confirm.send' | transloco: { count: audience()?.recipients ?? 0 }
+      }}</bx-button
+    >
+  </bx-dialog>
+  <bx-dialog
+    [heading]="'admin.campaign.resumeDialog.title' | transloco: { name: name() }"
+    [(open)]="resuming"
+  >
+    <p>{{ 'admin.campaign.resumeDialog.text' | transloco }}</p>
+    @if (problem(); as key) {
+      <bx-alert tone="error">{{ campaignText('admin.campaign.problem.' + key) }}</bx-alert>
+    }
+    <bx-button dialog-actions variant="secondary" (click)="resuming.set(false)">{{
+      'admin.campaign.resumeDialog.back' | transloco
+    }}</bx-button>
+    <bx-button dialog-actions [loading]="busy() === 'control'" (click)="control('resume')">{{
+      'admin.campaign.resumeDialog.confirm' | transloco
+    }}</bx-button>
+  </bx-dialog>
+  <bx-dialog
+    [heading]="'admin.campaign.cancelTitle' | transloco: { name: name() }"
+    [(open)]="cancelling"
+  >
+    <p>{{ 'admin.campaign.cancelText' | transloco }}</p>
+    @if (problem(); as key) {
+      <bx-alert tone="error">{{ campaignText('admin.campaign.problem.' + key) }}</bx-alert>
+    }
+    <bx-button dialog-actions variant="secondary" (click)="cancelling.set(false)">{{
+      'admin.campaign.keep' | transloco
+    }}</bx-button>
+    <bx-button
+      dialog-actions
+      variant="danger"
+      [loading]="busy() === 'control'"
+      (click)="control('cancel')"
+      >{{ 'admin.campaign.cancelConfirm' | transloco }}</bx-button
+    >
+  </bx-dialog>
+}
+<bx-campaign-recipients
+  entry="campaign"
+  [campaignId]="id()"
+  [campaignName]="saved()?.name ?? ''"
+  [aggregate]="inspectionAggregate()"
+  [sending]="inspectionSending()"
+  [(open)]="inspectionOpen"
+  (closed)="inspectionClosed()"
+  (changed)="inspectionChanged()"
+/>
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="leaving()"
+  (openChange)="$event || answer(false)"
+>
+  <p>{{ 'admin.campaign.leaveText' | transloco }}</p>
+  <bx-button dialog-actions variant="secondary" (click)="answer(false)">{{
+    'admin.settings.leave.stay' | transloco
+  }}</bx-button>
+  <bx-button dialog-actions variant="danger" (click)="answer(true)">{{
+    'admin.settings.leave.discard' | transloco
+  }}</bx-button>
+</bx-dialog>

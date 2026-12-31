@@ -1,0 +1,70 @@
+{
+  "home": {
+    "title": "Welkom bij basic",
+    "hero": {
+      "hello": "Hallo,",
+      "subline": "Uw start voor headless websites. In minuten klaar.",
+      "another": "Toon een andere naam"
+    },
+    "statements": {
+      "code": {
+        "title": "Pagina's zijn code",
+        "text": "Elke pagina is een component in uw repository. U wijzigt, controleert en publiceert haar zoals elke andere code. Geen paginabouwer staat ertussen."
+      },
+      "languages": {
+        "title": "Zeven talen, één klik",
+        "text": "Engels, Duits, Pools, Frans, Spaans, Nederlands en Italiaans zijn inbegrepen. Bezoekers wisselen met één klik van taal en hun keuze wordt onthouden."
+      },
+      "colors": {
+        "title": "Uw kleuren, overal",
+        "text": "Kies één merkkleur. Licht en donker thema, contrast en elk onderdeel volgen daaruit."
+      }
+    },
+    "tiles": {
+      "label": "Meer op deze website",
+      "news": {
+        "title": "Blog",
+        "text": "Verhalen, nieuws en handleidingen. Bekijk de nieuwste berichten of ontdek een categorie.",
+        "link": "Lees de blog"
+      },
+      "contact": {
+        "title": "Contact",
+        "text": "Schrijf ons. Het formulier stuurt uw bericht per e-mail naar de beheerder.",
+        "link": "Naar het contactformulier"
+      },
+      "admin": {
+        "title": "Beheer",
+        "text": "Een privégedeelte om uw website te beheren. Log in om het te openen.",
+        "link": "Naar inloggen"
+      }
+    }
+  },
+  "seo": {
+    "start": {
+      "description": "Start uw headless website in minuten: op de server gerenderde pagina's in zeven talen, licht en donker thema en één tokenbestand voor het hele ontwerp."
+    },
+    "styleguide": {
+      "title": "Stijlgids",
+      "description": "Alle grondslagen van het ontwerp in licht en donker: kleuren, lettertype, afstanden en componenten, met de contrastwaarden die AA aantonen.",
+      "pages": {
+        "principles": "Principes · Stijlgids",
+        "basics": "Basis · Stijlgids",
+        "components": "Onderdelen · Stijlgids",
+        "actions": "Acties · Stijlgids",
+        "forms": "Formulieren · Stijlgids",
+        "navigation": "Navigatie · Stijlgids",
+        "feedback": "Terugkoppeling · Stijlgids",
+        "overlays": "Overlays · Stijlgids",
+        "data": "Gegevens · Stijlgids",
+        "templates": "Sjablonen · Stijlgids",
+        "features": "Functies · Stijlgids",
+        "applications": "Toepassingen · Stijlgids",
+        "email": "E-mail",
+        "cms": "CMS-componenten",
+        "formatting": "Inhoud opmaken (Markdown)",
+        "media": "Media",
+        "buildOuts": "Build-outs"
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+<div class="frame">
+  <header class="outer">
+    <div class="column">
+      @if (breadcrumbs().length > 1) {
+        <bx-breadcrumbs
+          [label]="breadcrumbLabel()"
+          [density]="breadcrumbDensity()"
+          [linkTone]="breadcrumbTone()"
+          [items]="breadcrumbs()"
+          [tone]="tone() === 'default' ? 'default' : 'dark'"
+        />
+      }
+      <ng-content select="[mark]" />
+      <div class="eyebrow"><ng-content select="[eyebrow]" /></div>
+      @if (level() === 1) {
+        <h1 #title class="title" [attr.tabindex]="focusable() ? -1 : null">{{ heading() }}</h1>
+      } @else {
+        <div class="title" role="heading" [attr.aria-level]="level()">{{ heading() }}</div>
+      }
+      <ng-content select="time, [meta]" />
+      @if (lead()) {
+        <p class="lead" [attr.role]="leadRole()">{{ lead() }}</p>
+      }
+      @if (actions()) {
+        <div class="actions"><ng-content select="[actions]" /></div>
+      }
+    </div>
+  </header>
+  <div class="outer hero">
+    <div class="wide"><ng-content select="[hero]" /></div>
+  </div>
+</div>

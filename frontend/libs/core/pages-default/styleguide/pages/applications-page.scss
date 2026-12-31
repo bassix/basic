@@ -1,0 +1,41 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .apps {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3;
+  }
+
+  .app {
+    @apply flex flex-col items-start gap-3 rounded-lg glass p-6;
+
+    &.planned {
+      @apply border-dashed;
+    }
+
+    h2 {
+      @apply text-headline-5 text-heading;
+    }
+
+    p {
+      @apply text-body-1 text-on-surface-variant;
+    }
+
+    code {
+      @apply font-mono text-body-2 text-on-surface;
+    }
+
+    .scope {
+      @apply flex list-disc flex-col gap-1 pl-6 text-body-2 text-on-surface;
+    }
+
+    .limit {
+      @apply text-body-2;
+    }
+
+    a {
+      @apply mt-auto rounded-sm text-label text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+    }
+  }
+}

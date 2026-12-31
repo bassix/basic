@@ -1,0 +1,10 @@
+# Prettier formats HTML templates, SCSS, JSON and Markdown; TypeScript is formatted by Biome
+**/*.ts
+**/*.mjs
+dist/
+.angular/
+node_modules/
+coverage/
+libs/project/basics-generated/
+yarn.lock
+tmp/e2e/

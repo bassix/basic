@@ -1,0 +1,57 @@
+title: Modules
+description: 'Welke functies op deze website draaien, wat ze meebrengen en hoe u ze inschakelt.'
+sections:
+  - heading: Modules op deze website
+    moduleList: true
+    paragraphs:
+      - 'De lijst laat zien wat er nu op deze website draait. Staat er ‘Aan’ naast een naam, dan werkt de functie. Gebruiken bezoekers die op een pagina, dan brengt een link u daarheen. Bij ‘Uit’ kan een beheerder de functie inschakelen. ‘Niet beschikbaar’ betekent dat er nog iets ontbreekt. Wat dat is, staat erbij.'
+      - 'Vijf onderdelen draaien altijd. Website, beheeromgeving, pagina’s, media en e-mail dragen alle andere.'
+  - heading: Zes modules naar keuze
+    paragraphs:
+      - 'Blog, contact, nieuwsbrief en statistieken staan in de starter vanaf het begin aan. De klantenlijst schakelt u in als u die nodig hebt. Aan accounts waarmee klanten inloggen, wordt nog gebouwd. Reacties moet uw ontwikkelteam eerst één keer beschikbaar maken.'
+    items:
+      - 'Blog voor artikelen met categorieën, tags en afbeeldingen'
+      - 'Reacties onder de artikelen, zichtbaar na uw goedkeuring'
+      - 'Contact met formulier, aanvragen, antwoorden en interne notities'
+      - 'Nieuwsbrief met bevestigde aanmelding, lijsten en campagnes'
+      - 'Klanten in één lijst, particulieren en bedrijven'
+      - 'Statistieken over bezoeken, zonder cookies en zonder mensen te herkennen'
+  - heading: Wat een module meebrengt
+    paragraphs:
+      - 'Een module bevat alles wat de functie nodig heeft. De nieuwsbrief brengt een aanmeldformulier voor uw lezers mee, en lijsten en campagnes voor uw team. Hij verzendt de berichten op de achtergrond en voegt een onderdeel toe aan de privacyverklaring.'
+      - 'Ook de rechten horen erbij. De redactie schrijft een campagne, bekijkt het voorbeeld en stuurt zichzelf een test. Naar alle lezers verzenden mag alleen een beheerder.'
+    picture:
+      alt: 'Bovenaan staat de module Nieuwsbrief met één schakelaar. Daaronder staan drie groepen. Uw lezers krijgen een aanmeldformulier, een bevestiging en een manier om zich af te melden. Uw team krijgt beheer, rechten en instellingen. Op de achtergrond staan verzending, privacy en het exporteren en wissen van gegevens. Staat de module uit, dan rusten formulier en verzending. De gegevens blijven en afmelden kan nog steeds.'
+      caption: 'De nieuwsbrief als voorbeeld. Een beheerder zet hem in zijn geheel aan of uit.'
+      labels:
+        newsletter: [Module Nieuwsbrief, één schakelaar voor alles erin]
+        readers: Voor uw lezers
+        form: [Aanmeldformulier, op start- of contactpagina]
+        mails: [Bevestiging, alleen de klik in de e-mail telt]
+        leave: [Afmelden, met een link in elke uitgave]
+        team: Voor uw team
+        manage: [Beheer, 'abonnees, lijsten, campagnes']
+        rights: [Rechten, schrijven en verzenden apart]
+        settings: [Instellingen, verzending en formulier]
+        background: Op de achtergrond
+        sending: [Verzending, op het geplande tijdstip]
+        privacy: [Privacy, een deel van de verklaring]
+        erase: [Exporteren en wissen, voor elke persoon apart]
+        off:
+          [
+            Uitgeschakeld,
+            'Formulier en verzending rusten. De gegevens blijven en afmelden kan nog steeds.',
+          ]
+  - heading: Een module inschakelen
+    paragraphs:
+      - 'Beheerders openen in de beheeromgeving de pagina Modules. Elke module in uw installatie heeft daar een kaart met de status en de voorwaarden. De optionele modules hebben ook een schakelaar. Voordat er iets verandert, leest u wat er op de website en in de beheeromgeving bij komt. Pas na uw bevestiging gaat de module aan.'
+      - 'Sommige modules bouwen op elkaar voort. Reacties hebben het blog nodig. Contact en nieuwsbrief hebben e-mail nodig om berichten te kunnen verzenden. Ontbreekt er iets, dan noemt de kaart het.'
+  - heading: Wat er gebeurt als u een module uitzet
+    paragraphs:
+      - 'De functie verdwijnt van de website, en ook een bewaarde link opent die niet meer. Zet u de module later weer aan, dan zijn uw instellingen en inhoud er nog. Het opruimen gaat ondertussen gewoon door, dus oude dagcijfers van de statistieken kunnen dan verwijderd zijn.'
+      - 'Sommige dingen blijven met opzet mogelijk. Lezers kunnen zich afmelden, ook als de nieuwsbrief uitstaat. Beheerders kunnen opgeslagen persoonsgegevens blijven bekijken en wissen.'
+      - 'Loop daarna uw eigen teksten na. Een pagina die uitnodigt voor de nieuwsbrief, verwart lezers als het formulier weg is. Dat geldt voor elke taal van uw website.'
+  - heading: Een eigen module bouwen
+    paragraphs:
+      - 'Mist u een functie, dan kan uw team een eigen module schrijven. Die staat dan op dezelfde pagina als de andere en heeft dezelfde schakelaar. Menu, rechten en instellingen meldt de module zelf aan. De handleiding voor ontwikkelaars bouwt stap voor stap een module voor cursussen.'
+      - 'Uw module staat in het deel van het project dat van u is. Een nieuwe versie van de starter blijft eraf.'

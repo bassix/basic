@@ -1,0 +1,115 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-4;
+
+  // its box stands in one line with the boxes below it
+  bx-list-select-all {
+    @apply px-1;
+  }
+
+  .actions,
+  .views {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  .tools {
+    @apply items-center;
+  }
+
+  .explorer {
+    @apply grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-navigator;
+  }
+
+  .explorer.trash .explorer-content {
+    @apply lg:col-span-full;
+  }
+
+  .upload-context {
+    @apply flex flex-wrap items-center justify-between gap-2 text-body-2 text-on-surface-variant;
+  }
+
+  .explorer-content {
+    @apply flex min-w-0 flex-col gap-4;
+  }
+
+  // on a phone the files come before the area to drop new ones on; "Upload files" stays at the top (issue 2640)
+  .library bx-media-upload {
+    @apply max-md:order-last;
+  }
+
+  .context-row {
+    @apply flex min-w-0 items-center gap-2;
+  }
+
+  .context-row bx-menu-button {
+    @apply ml-auto;
+  }
+
+  .menu-action {
+    @apply block w-full px-4 py-2 text-left text-body-2 hover:bg-surface-container-high;
+  }
+
+  .delete-folder {
+    @apply text-error;
+  }
+
+  .context-heading h2 {
+    @apply m-0 font-heading text-headline-6;
+  }
+
+  .search {
+    @apply w-full min-w-0 sm:w-80;
+  }
+
+  .hint {
+    @apply text-body-2 text-on-surface-variant wrap-break-word;
+  }
+
+  .context-heading,
+  .workspace,
+  .collection {
+    @apply min-w-0;
+  }
+
+  // the list scrolls, so it takes the keyboard focus: every name can be read before the action
+  .names {
+    @apply m-0 max-h-48 list-disc overflow-y-auto py-2 pl-6 text-body-2 focus-visible:outline-2 focus-visible:outline-focus-ring;
+  }
+
+  // a name without a hyphen must not widen the tile
+  .tile-release-name {
+    @apply m-0 wrap-anywhere;
+  }
+
+  // a name has no word boundaries: it may break anywhere instead of widening the dialog at 390 px
+  .release-names code {
+    @apply text-dense-mono text-on-surface block break-all;
+  }
+
+  // what stands in the place of a name takes the line of a name
+  .release-names .hint {
+    @apply block;
+  }
+
+  .failures {
+    @apply m-0 flex list-none flex-col gap-2 p-0;
+  }
+
+  .failures li {
+    @apply flex flex-col gap-1 rounded-md border border-outline p-2;
+  }
+
+  h2,
+  h3 {
+    @apply wrap-break-word font-heading text-headline-6;
+  }
+
+  label {
+    @apply flex items-center gap-2 text-body-2;
+  }
+
+  input {
+    @apply accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+}

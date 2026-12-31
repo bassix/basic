@@ -1,0 +1,15 @@
+---
+{"title":"Le référencement pour votre visibilité locale","slug":"referencement-local","excerpt":"Pour que les gens du coin vous trouvent quand ils cherchent ce que vous faites.","imageAlt":"Une femme se tient près d’un bureau avec des écrans, un carnet et une plante dans des locaux lumineux."}
+---
+Votre site peut proposer d’excellents contenus : si les moteurs de recherche ne parviennent pas à l’explorer efficacement, votre public ne les verra pas. Nous commençons par examiner ses bases techniques pour vérifier que tout fonctionne correctement. Nous optimisons notamment les temps de chargement et l’affichage sur mobile, et corrigeons les liens cassés qui gênent les utilisateurs. Nous étudions la gestion des redirections, la structure des métadonnées et la rapidité de chargement des images. Une navigation fluide profite à vos visiteurs et indique aux moteurs de recherche que votre site est une source fiable. Nous veillons à ce que sa structure soit logique, facile à parcourir et correctement indexée, pour que vos contenus puissent donner toute leur mesure.
+
+## Stratégie de contenu
+Le positionnement dans les résultats repose avant tout sur la pertinence. Nous vous aidons à définir une stratégie de contenu qui répond aux questions précises de vos clients. Au-delà des mots-clés très recherchés, nous privilégions les sujets qui montrent votre expertise et apportent une réelle valeur aux lecteurs. Ensemble, nous identifions les informations dont votre public a besoin avant de choisir vos services. Nous examinons l’intention derrière chaque recherche. Une cartographie des contenus permet de couvrir toutes les étapes du parcours client, de la découverte à la prise de contact ou à l’achat.
+
+## Référencement local
+Pour beaucoup d’entreprises, l’objectif principal est d’être trouvées par les clients à proximité. Notre expertise en référencement local vous aide à apparaître lorsque les habitants de votre quartier recherchent vos services. Nous travaillons votre présence dans les résultats cartographiques et les annuaires locaux. Nous optimisons votre fiche Google Business Profile, gérons les mentions locales de votre entreprise et veillons à la clarté et à la cohérence de vos coordonnées. Vos voisins peuvent ainsi vous trouver plus facilement.
+
+## Une approche réaliste du référencement
+Nous préférons être clairs sur ce que le référencement peut apporter. Aucun bouton « secret » ne permet d’arriver instantanément en tête de Google. Les résultats exigent de la patience, une qualité régulière et des bases techniques solides. Nous ne pouvons pas garantir la position #1 pour chaque mot-clé, mais nous pouvons veiller à ce que votre site soit techniquement soigné, riche en contenus et visible auprès des personnes qui ont réellement besoin de vous. Nous misons sur une progression durable plutôt que sur des astuces passagères, pour préserver votre visibilité dans un environnement numérique qui évolue.
+
+Écrivez-nous via notre [formulaire de contact](/fr/contact) pour commencer.

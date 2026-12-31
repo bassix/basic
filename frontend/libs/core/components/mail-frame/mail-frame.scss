@@ -1,0 +1,9 @@
+@reference "#basic.css";
+
+:host {
+  @apply block w-full;
+
+  iframe {
+    @apply block min-h-80 w-full rounded-md border border-outline-variant bg-surface;
+  }
+}

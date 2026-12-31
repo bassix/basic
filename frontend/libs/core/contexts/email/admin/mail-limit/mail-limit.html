@@ -1,0 +1,64 @@
+<h2>{{ 'admin.communication.limit' | transloco }}</h2>
+<section class="section" aria-labelledby="mail-limit" data-section="mail-limit">
+  <h3 tabindex="-1" class="heading" id="mail-limit">
+    {{ 'admin.communication.limitTitle' | transloco }}
+  </h3>
+  <p class="note">{{ 'admin.communication.limitHint' | transloco }}</p>
+  @switch (page.state()) {
+    @case ('loading') {
+      <div [attr.aria-label]="'admin.settings.loading' | transloco" role="status">
+        <bx-skeleton />
+      </div>
+    }
+    @case ('failed') {
+      <bx-alert tone="error" [heading]="'admin.settings.loadFailed' | transloco">
+        <bx-button variant="secondary" icon="refresh" (click)="page.load()">{{
+          'admin.settings.retry' | transloco
+        }}</bx-button>
+      </bx-alert>
+    }
+    @default {
+      <form class="form" novalidate (submit)="page.submit(form, $event)">
+        @if (!page.canWrite) {
+          <bx-alert tone="info" [heading]="'admin.settings.readOnly' | transloco" />
+        }
+        <div class="fields">
+          <bx-form-field
+            [label]="'admin.settings.security.budget.mailsPerHour' | transloco"
+            [required]="true"
+            [error]="page.error(limit())"
+          >
+            <bx-input [formField]="limit" type="number" [step]="1" />
+          </bx-form-field>
+        </div>
+        @if (page.canWrite) {
+          <bx-section-footer
+            [saving]="page.saving()"
+            [error]="page.message('mail-limit')"
+            [changes]="page.count('mail-limit')"
+            [busy]="page.saving()"
+            (discard)="page.discard('mail-limit')"
+            (save)="page.submit(form, $event, 'mail-limit')"
+          />
+        }
+        <bx-admin-save-recovery [failure]="page.saveFailure" />
+      </form>
+    }
+  }
+</section>
+
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="page.leaving()"
+  (openChange)="$event || page.answer(false)"
+>
+  <p>{{ 'admin.settings.leave.text' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="page.answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="page.answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>

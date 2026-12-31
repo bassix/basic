@@ -1,0 +1,6 @@
+# Rendered into /tmp/edge-trust.inc at container start (envsubst, only EDGE_* variables). Only this peer may set the
+# visitor's address through X-Forwarded-For on the listener 8080; every other peer keeps its connection address.
+geo $trusted_edge {
+    default 0;
+    ${EDGE_CADDY_ADDR} 1;
+}

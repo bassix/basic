@@ -1,0 +1,65 @@
+<bx-styleguide-section
+  anchor="content-page-compact"
+  titleKey="styleguide.contentPage.compactHead.title"
+  whenKey="styleguide.contentPage.compactHead.when"
+  code="pageFrame: { head: { breadcrumbDensity: 'compact', mediaStackedHeight: 'compact', media: 'beside', mediaBreakpoint: 'md' } }"
+>
+  @for (variant of variants; track variant.id) {
+    <div class="example">
+      <p class="example-caption">{{ variant.caption }}</p>
+      <bx-page-head
+        [attr.data-testid]="'compact-head-' + variant.id"
+        heading="Web design"
+        breadcrumbLabel="Breadcrumb"
+        [level]="3"
+        [breadcrumbs]="crumbs"
+        [breadcrumbDensity]="variant.density"
+        [mediaStackedHeight]="variant.density"
+        dateStyle="mono-accent"
+        eyebrowTone="primary"
+        mediaFrame="rounded"
+        [media]="variant.media"
+        [mediaBreakpoint]="variant.breakpoint"
+      >
+        <span eyebrow>{{ 'styleguide.navigation.demo.services' | transloco }}</span>
+        <time datetime="2026-12-02">{{ '2026-12-02' | bxDate: 'date' }}</time>
+        <bx-blog-teaser hero [media]="picture" />
+      </bx-page-head>
+    </div>
+  }
+  <div class="example" data-testid="legal-frame-options">
+    <p class="example-caption">{{ legalCaption }}</p>
+    <bx-styleguide-legal-options />
+  </div>
+  <div class="example">
+    <p class="example-caption">
+      tone: 'dark', data-surface: 'band-dark', projected time and img[hero]
+    </p>
+    <bx-page-head
+      data-testid="compact-head-img"
+      tone="dark"
+      heading="Web design"
+      breadcrumbLabel="Breadcrumb"
+      [level]="3"
+      [breadcrumbs]="crumbs"
+      mediaStackedHeight="compact"
+      mediaFrame="rounded"
+    >
+      <time class="head-date" datetime="2026-12-02">{{ '2026-12-02' | bxDate: 'date' }}</time>
+      <img hero class="plain-picture" [src]="pictureUrl" width="1200" height="800" alt="" />
+    </bx-page-head>
+  </div>
+  <bx-styleguide-closing-band />
+  <div class="example" data-testid="closing-gradient-example">
+    <p class="example-caption">closing: {{ '{' }} tone: 'dark-gradient' {{ '}' }}</p>
+    <bx-styleguide-closing-gradient />
+  </div>
+  <div class="example" data-testid="closing-claim-example">
+    <p class="example-caption">{{ claimCaption }}</p>
+    <bx-styleguide-closing-band-claim />
+  </div>
+  <div class="example" data-testid="closing-component-example">
+    <p class="example-caption">{{ componentCaption }}</p>
+    <bx-styleguide-closing-component />
+  </div>
+</bx-styleguide-section>

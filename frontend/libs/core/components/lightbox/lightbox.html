@@ -1,0 +1,38 @@
+<bx-dialog
+  [heading]="'lightbox.position' | transloco: position()"
+  [label]="heading()"
+  placement="fullscreen"
+  [(open)]="open"
+  (keydown)="onKey($event)"
+>
+  @if (open()) {
+    @if (current(); as item) {
+      <div class="stage" role="group" (click)="onStage($event)" (keydown.escape)="open.set(false)">
+        @if (items().length > 1) {
+          <bx-icon-button
+            class="arrow previous"
+            icon="chevron_left"
+            [label]="'lightbox.previous' | transloco"
+            (click)="step(-1)"
+          />
+        }
+        <figure>
+          <img [src]="item.src" alt="" />
+          @if (item.alt !== '') {
+            <figcaption>{{ item.alt }}</figcaption>
+          }
+          <a class="original" [href]="item.src">{{ 'lightbox.original' | transloco }}</a>
+        </figure>
+        @if (items().length > 1) {
+          <bx-icon-button
+            class="arrow next"
+            icon="chevron_right"
+            [label]="'lightbox.next' | transloco"
+            (click)="step(1)"
+          />
+        }
+      </div>
+    }
+  }
+  <p class="live" aria-live="polite" aria-atomic="true">{{ announcement() }}</p>
+</bx-dialog>

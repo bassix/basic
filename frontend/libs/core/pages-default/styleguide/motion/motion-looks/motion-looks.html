@@ -1,0 +1,45 @@
+<h3>{{ 'styleguide.motionScenes.looks.title' | transloco }}</h3>
+<p>{{ 'styleguide.motionScenes.looks.when' | transloco }}</p>
+@for (look of looks; track look) {
+  <h4>{{ 'styleguide.motionScenes.looks.' + look | transloco }}</h4>
+  @for (scheme of schemes; track scheme) {
+    <div
+      class="stage"
+      bxThemeStage="basic"
+      [bxThemeScheme]="scheme"
+      [attr.data-motion-looks]="look + '-' + scheme"
+    >
+      @for (ground of grounds; track ground) {
+        <figure>
+          <div class="ground" [class]="ground">
+            @if (ground === 'picture') {
+              <svg
+                viewBox="0 0 240 120"
+                preserveAspectRatio="xMidYMid slice"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path class="sky" d="M0 0h240v120H0z" />
+                <circle class="sun" cx="184" cy="66" r="40" />
+                <path class="hill" d="M0 120 90 40l60 50 40-34 50 64z" />
+                <path class="snow" d="m66 61 24-21 24 20-24 8z" />
+              </svg>
+            }
+            <span class="sign" [class]="look" aria-hidden="true">
+              <svg viewBox="0 -960 960 960" focusable="false">
+                @if (look === 'quiet') {
+                  <path class="halo" stroke-linejoin="round" [attr.d]="pause" />
+                }
+                <path class="glyph" [attr.d]="pause" />
+              </svg>
+            </span>
+          </div>
+          <figcaption>
+            {{ 'styleguide.motionScenes.looks.' + ground | transloco }} ·
+            {{ 'styleguide.themes.' + scheme | transloco }}
+          </figcaption>
+        </figure>
+      }
+    </div>
+  }
+}

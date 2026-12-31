@@ -1,0 +1,45 @@
+{
+ "backend": "mflux",
+ "format": "jpeg",
+ "height": 896,
+ "max_bytes": 2000000,
+ "model": "Tongyi-MAI/Z-Image-Turbo",
+ "name": "version-3-9",
+ "prompt": "a long tidy row of light grey server racks in a bright white modern data centre, in the foreground one rack seen slightly from the side with a plain network switch and neatly combed bundles of light grey network cables, exactly one bright orange network cable just plugged into a port being the only coloured cable, clean white floor, simple geometry, no labels, no people, photorealistic industrial still life photograph, crisp focus, clean uncluttered composition, soft daylight from the side, neutral light grey tones with a small orange accent, shot on a full-frame camera, 50mm lens, high detail. Avoid: people, hands, faces, logos, brand names, watermarks, readable text, letters, numbers, signage, clocks, cartoon, illustration, 3d render, oversaturated, clutter",
+ "quality": 88,
+ "quantize": 8,
+ "seed": 3983683347,
+ "steps": 9,
+ "tool": "mflux",
+ "tool_version": "0.24.0",
+ "width": 1600,
+ "metadata": {
+  "title": {
+   "de": "Orangefarbenes Netzwerkkabel im Serverschrank",
+   "en": "Orange network cable in a server rack",
+   "pl": "Pomarańczowy kabel sieciowy w szafie serwerowej",
+   "fr": "Câble réseau orange dans une baie de serveurs",
+   "es": "Cable de red naranja en un armario de servidores",
+   "nl": "Oranje netwerkkabel in een serverkast",
+   "it": "Cavo di rete arancione in un armadio per server"
+  },
+  "alt": {
+   "de": "Reihe hellgrauer Serverschränke in einem hellen Raum. Im vorderen Schrank steckt zwischen vielen grauen Kabeln ein einziges orangefarbenes.",
+   "en": "A row of light grey server racks in a bright room. In the nearest one, a single orange cable is plugged in among many grey ones.",
+   "pl": "Rząd jasnoszarych szaf serwerowych w jasnym pomieszczeniu. W najbliższej, wśród wielu szarych kabli, wpięty jest jeden pomarańczowy.",
+   "fr": "Une rangée de baies de serveurs gris clair dans une salle lumineuse. Dans la plus proche, un seul câble orange est branché parmi de nombreux câbles gris.",
+   "es": "Una fila de armarios de servidores de color gris claro en una sala luminosa. En el más cercano hay un único cable naranja conectado entre muchos grises.",
+   "nl": "Een rij lichtgrijze serverkasten in een lichte ruimte. In de voorste kast zit tussen veel grijze kabels één oranje kabel.",
+   "it": "Una fila di armadi per server grigio chiaro in una sala luminosa. In quello più vicino un solo cavo arancione è collegato tra tanti cavi grigi."
+  },
+  "caption": {
+   "de": "Auf Wunsch geht ein neuer Stand Ihrer Website erst online, wenn ihn jemand freigibt.",
+   "en": "If you like, a new release of your website only goes live once someone has approved it.",
+   "pl": "Na życzenie nowa wersja witryny trafia do sieci dopiero wtedy, gdy ktoś ją zatwierdzi.",
+   "fr": "Si vous le souhaitez, une nouvelle version de votre site n’est mise en ligne qu’une fois validée.",
+   "es": "Si lo desea, una versión nueva de su sitio solo se publica cuando alguien la aprueba.",
+   "nl": "Als u dat wilt, gaat een nieuwe versie van uw website pas live na goedkeuring.",
+   "it": "Se lo desidera, una nuova versione del suo sito va online solo quando qualcuno la approva."
+  }
+ }
+}

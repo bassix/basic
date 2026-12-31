@@ -1,0 +1,54 @@
+<bx-dialog
+  [open]="open()"
+  [locked]="busy() && !dismissable()"
+  (openChange)="open.set($event)"
+  (closed)="reset()"
+  [heading]="
+    (bulk() ? heading() : (singleTitle() ?? heading()))
+      | transloco
+        : {
+            name: name(),
+            title: name(),
+            count: count(),
+            action: (actionLabel(action()) | transloco),
+          }
+  "
+  initialFocus="[data-safe] button"
+>
+  <p>
+    {{
+      (bulk() ? text() : (singleText() ?? text()))
+        | transloco: { name: name(), email: email(), count: count() }
+    }}
+  </p>
+  @if (action() === 'reactivate') {
+    <bx-checkbox [disabled]="busy()" [checked]="notify()" (checkedChange)="notify.set($event)">{{
+      (bulk() ? 'admin.customers.reactivate.notifyBulk' : 'admin.customers.reactivate.notify')
+        | transloco: { name: name() }
+    }}</bx-checkbox>
+  }
+  @if (error(); as error) {
+    <bx-alert tone="error">{{ error | transloco: errorParams() }}</bx-alert>
+  }
+  <ng-container dialog-actions>
+    <bx-button data-safe variant="secondary" [disabled]="busy()" (click)="open.set(false)">{{
+      'admin.users.cancel' | transloco
+    }}</bx-button>
+    @if (stale()) {
+      <bx-button #reload [disabled]="busy()" (click)="reloadRequested.emit()">{{
+        'account.area.details.reload' | transloco
+      }}</bx-button>
+    } @else {
+      <bx-button
+        [variant]="
+          action() === 'delete' || action() === 'trash' || action() === 'deactivate'
+            ? 'danger'
+            : 'primary'
+        "
+        [loading]="busy()"
+        (click)="confirmed.emit(notify())"
+        >{{ actionLabel(action()) | transloco }}</bx-button
+      >
+    }
+  </ng-container>
+</bx-dialog>

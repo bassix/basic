@@ -1,0 +1,27 @@
+@reference "#basic.css";
+
+:host {
+  // not on paper (R-23-37)
+  @apply contents print:hidden;
+
+  // above the page and out of sight until the keyboard focus arrives; horizontally centred, so that the focused link
+  // never covers the sidebar, the rail or the drawer button at the left edge (A1: it intercepted the pointer on the first
+  // entry of the 64 px rail); also transparent, so that a full-page capture of a
+  // scrolled page, which paints fixed elements at the scroll position, does not show it over the content
+  .skip-link {
+    @apply fixed -top-20 left-1/2 z-skip -translate-x-1/2 rounded-md bg-primary px-4 py-2 text-label text-on-primary opacity-0;
+
+    &:focus {
+      @apply top-4 opacity-100;
+    }
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+}
+
+// state for the style guide: the link shown in the flow of the page, the same look as when it has focus
+:host([data-state='shown']) .skip-link {
+  @apply static inline-block translate-x-0 opacity-100;
+}

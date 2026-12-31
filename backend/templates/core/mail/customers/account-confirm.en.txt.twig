@@ -1,0 +1,8 @@
+{% extends 'mail/base.txt.twig' %}
+{% block subject %}Confirm your e-mail address – {{ branding.siteName }}{% endblock %}
+{% block content %}You asked to create an account at {{ branding.siteName }}. Confirm your address and choose your password with the link below; it works once and expires on {{ fields.expiresAt }}.
+
+Confirm and choose password: {{ fields.link }}
+
+If you did not ask for this, ignore this message; no account becomes usable without the link.
+{% endblock %}

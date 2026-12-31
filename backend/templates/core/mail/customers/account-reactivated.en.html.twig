@@ -1,0 +1,16 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Your account at {{ branding.siteName }} is active again. You can sign in as before with your
+    e-mail address and your password.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Sign in'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    If you no longer know your password, ask for a new one on the sign-in page. If you do not want
+    to use the account, you do not need to do anything.
+  {%- endblock -%}
+  {%- endembed %}
+{% endblock %}

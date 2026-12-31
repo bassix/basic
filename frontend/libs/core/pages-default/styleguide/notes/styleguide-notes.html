@@ -1,0 +1,6 @@
+<h3>{{ 'styleguide.notes.title' | transloco }}</h3>
+<ul>
+  @for (key of keys(); track key) {
+    <li>{{ key | transloco }}</li>
+  }
+</ul>

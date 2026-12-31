@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "einblicke-1",
+  "prompt": "a Central European cabinetmaker, a man in his forties with a short beard and a linen apron, smiling while sanding a oak table top in his bright woodworking workshop, wood shavings, hand tools on the wall, warm sunlight through a window, relaxed casual mood, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 4131330627,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Zu Besuch in der Tischlerei",
+      "en": "Visiting the joiner",
+      "fr": "Visite chez le menuisier",
+      "es": "Visita a la carpintería",
+      "it": "Visita in falegnameria",
+      "nl": "Op bezoek bij de meubelmaker",
+      "pl": "Wizyta u stolarza"
+    },
+    "alt": {
+      "de": "Ein Tischler mit Schürze schleift eine Tischplatte in seiner hellen Werkstatt.",
+      "en": "A joiner in an apron sands a tabletop in his bright workshop.",
+      "fr": "Un menuisier en tablier ponce un plateau de table dans son atelier lumineux.",
+      "es": "Un carpintero con delantal lija un tablero de mesa en su luminoso taller.",
+      "it": "Un falegname con un grembiule leviga il piano di un tavolo nel suo luminoso laboratorio.",
+      "nl": "Een meubelmaker met een schort schuurt een tafelblad in zijn lichte werkplaats.",
+      "pl": "Stolarz w fartuchu szlifuje blat stołu w swoim jasnym warsztacie."
+    },
+    "caption": {
+      "de": "Fiktiver Kundenbesuch der Webagentur in einer Tischlerei.",
+      "en": "A fictional agency client visit to a woodworking shop.",
+      "fr": "Une visite fictive de l’agence chez un client dans un atelier de menuiserie.",
+      "es": "Una visita ficticia de la agencia a un cliente en un taller de carpintería.",
+      "it": "Una visita immaginaria dell’agenzia a un cliente in una falegnameria.",
+      "nl": "Een fictief klantbezoek van het bureau aan een houtwerkplaats.",
+      "pl": "Fikcyjna wizyta agencji u klienta w warsztacie stolarskim."
+    }
+  }
+}

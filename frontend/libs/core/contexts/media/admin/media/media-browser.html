@@ -1,0 +1,777 @@
+@if (forbidden()) {
+  <bx-alert tone="warning">{{ 'media.error.forbidden' | transloco }}</bx-alert>
+} @else {
+  <div class="explorer" [class.trash]="trashView()">
+    @if (!trashView()) {
+      <bx-media-navigator
+        [permissions]="permissions()"
+        [userId]="userId()"
+        [choosing]="choosing()"
+        [folderId]="folderId()"
+        [allActive]="criteria().scope === 'all'"
+        [allLabel]="allLabel()"
+        (allRequested)="scope('all')"
+        (navigate)="navigate($event)"
+        (changed)="foldersChanged()"
+      />
+    }
+    <div class="explorer-content" [class.library]="!choosing()">
+      <div class="context-row">
+        <bx-icon
+          [name]="
+            criteria().scope !== 'all'
+              ? 'folder'
+              : listKind() === 'document'
+                ? 'article'
+                : 'photo_library'
+          "
+        />
+        <div class="context-heading">
+          <h2>{{ trashView() ? ('media.trash.label' | transloco) : contextName() }}</h2>
+        </div>
+        @if (
+          folderId() && !choosing() && !trashView() && (can('media.update') || can('media.delete'))
+        ) {
+          <bx-menu-button
+            icon="more_vert"
+            align="end"
+            compact
+            touch
+            [label]="'media.folderActionsFor' | transloco: { name: contextName() }"
+            [text]="'media.folderActions' | transloco"
+          >
+            @for (entry of folderActions; track entry.action) {
+              @if (can(entry.permission)) {
+                <button
+                  type="button"
+                  role="menuitem"
+                  tabindex="-1"
+                  class="menu-action"
+                  [class.delete-folder]="entry.action === 'delete'"
+                  (click)="navigator()?.folderAction(entry.action)"
+                >
+                  {{ entry.key | transloco }}
+                </button>
+              }
+            }
+          </bx-menu-button>
+        }
+      </div>
+      @if (!choosing()) {
+        <ng-container [ngTemplateOutlet]="upload" />
+      }
+      <bx-list-toolbar
+        [selected]="selectionCount()"
+        [actions]="bulkActions()"
+        [busy]="busy() || actionsBlocked()"
+        [status]="selectionStatus()"
+        (acted)="actOnSelection($event)"
+        (cleared)="clearSelection()"
+      >
+        <bx-action-bar class="tools">
+          <bx-list-filters #listFilters [count]="activeFilters().length" (cleared)="clearFilters()">
+            <!-- beside the filter button of a phone the choice leaves the search a line of its own -->
+            @if (listFilters.phone()) {
+              <ng-container filter-tools [ngTemplateOutlet]="views" />
+            }
+            <bx-form-field
+              class="search"
+              filter-search
+              [label]="kindText('media.search') | transloco"
+            >
+              <bx-search-field
+                [label]="kindText('media.search') | transloco"
+                [value]="criteria().q ?? ''"
+                (valueChange)="search($event)"
+              />
+            </bx-form-field>
+            @if (!choosing()) {
+              <bx-form-field [label]="'media.trash.view' | transloco">
+                <bx-select
+                  [options]="lifecycleOptions()"
+                  [value]="trashView() ? 'trash' : 'normal'"
+                  (valueChange)="lifecycleView($event)"
+                />
+              </bx-form-field>
+            }
+            @if (!trashView()) {
+              <bx-form-field [label]="'media.releaseFilter' | transloco"
+                ><bx-select
+                  [options]="releaseOptions()"
+                  [value]="releaseValue()"
+                  (valueChange)="releasedFilter($event)"
+              /></bx-form-field>
+              <bx-form-field [label]="'media.searchScope' | transloco"
+                ><bx-select
+                  [options]="scopes()"
+                  [value]="criteria().scope ?? 'folder'"
+                  (valueChange)="scope($event)"
+              /></bx-form-field>
+            }
+            <bx-form-field [label]="'media.sortBy' | transloco"
+              ><bx-select
+                [options]="sorts()"
+                [value]="criteria().sort ?? 'date'"
+                (valueChange)="sort($event)"
+            /></bx-form-field>
+            <bx-form-field [label]="'media.direction' | transloco"
+              ><bx-select
+                [options]="orders()"
+                [value]="criteria().order ?? 'desc'"
+                (valueChange)="order($event)"
+            /></bx-form-field>
+          </bx-list-filters>
+          @if (!listFilters.phone()) {
+            <ng-container bar-actions [ngTemplateOutlet]="views" />
+          }
+        </bx-action-bar>
+      </bx-list-toolbar>
+      <bx-active-filters
+        [filters]="activeFilters()"
+        (removed)="clearFilter($event)"
+        (cleared)="clearFilters()"
+      />
+      <!-- The picker keeps its filters first; in the library the row stands directly above the files it acts on. -->
+      @if (choosing()) {
+        <ng-container [ngTemplateOutlet]="upload" />
+      }
+      <div class="workspace">
+        <div class="collection">
+          <bx-list-rows [of]="collection" [whole]="false">
+            @if (assets.error()) {
+              <bx-error-state [problem]="problem()" [level]="choosing() ? 3 : 2"
+                ><bx-button actions (click)="refresh()">{{
+                  'media.retry' | transloco
+                }}</bx-button></bx-error-state
+              >
+            } @else if (shown()) {
+              @if (current() && rows().length === 0) {
+                <bx-empty-state
+                  icon="palette"
+                  [level]="choosing() ? 3 : 2"
+                  [heading]="
+                    (criteria().q || (!trashView() && releaseValue() !== 'all')
+                      ? kindText('media.noResults')
+                      : trashView()
+                        ? 'media.trash.empty'
+                        : kindText('media.empty')
+                    ) | transloco
+                  "
+                >
+                  <p>
+                    {{
+                      (trashView()
+                        ? 'media.trash.emptyHelp'
+                        : folderId()
+                          ? kindText('media.emptyFolderHelp')
+                          : kindText('media.emptyHelp')
+                      ) | transloco
+                    }}
+                  </p>
+                  @if (criteria().q) {
+                    <bx-button variant="secondary" (click)="search('')">{{
+                      'media.clearSearch' | transloco
+                    }}</bx-button>
+                    <bx-button
+                      variant="secondary"
+                      [disabled]="trashView()"
+                      (click)="scope('all')"
+                      >{{ 'media.scope.all' | transloco }}</bx-button
+                    >
+                  }
+                </bx-empty-state>
+              } @else {
+                @if (choosing() && !can('media.publish')) {
+                  <p class="hint">{{ kindText('media.pick.unreleasedHint') | transloco }}</p>
+                }
+                @if (!choosing() && bulkActions().length > 0) {
+                  <bx-list-select-all
+                    [selected]="selectedHere()"
+                    [total]="selectable().length"
+                    [disabled]="actionsBlocked()"
+                    (toggled)="selectAll()"
+                  />
+                }
+                <ul
+                  class="gallery"
+                  [attr.inert]="actionsBlocked() ? '' : null"
+                  tabindex="0"
+                  [class.list]="view() === 'list'"
+                  [attr.aria-label]="'media.title' | transloco"
+                  (keydown)="navigateItems($event)"
+                >
+                  @for (row of rows(); track row.key) {
+                    @let item = row.tile;
+                    <li
+                      class="asset"
+                      [class.placeholder]="row.item === null"
+                      [attr.data-media-id]="row.item?.id"
+                      [attr.aria-label]="
+                        row.item === null ? ('media.dock.placeholder' | transloco) : null
+                      "
+                    >
+                      <div class="preview">
+                        @if (row.item === null) {
+                          <bx-skeleton />
+                        } @else {
+                          @if (!choosing()) {
+                            <button
+                              type="button"
+                              class="view-image"
+                              [attr.aria-label]="
+                                'media.viewer.open' | transloco: { name: label(item) }
+                              "
+                              (click)="openViewer(item, $event)"
+                            ></button>
+                          }
+                          @if (thumbnail(item); as src) {
+                            <img
+                              [attr.width]="item.width"
+                              [attr.height]="item.height"
+                              sizes="1px"
+                              [attr.srcset]="sourceSet(item)"
+                              [src]="src"
+                              [alt]="item.alt[locale()] ?? ''"
+                              loading="lazy"
+                            />
+                          } @else if (item.kind === 'document' && item.status === 'ready') {
+                            <bx-media-document-tile [type]="typeLabel(item)" />
+                          } @else {
+                            <bx-badge
+                              wrap
+                              [tone]="stateTones[item.status]"
+                              [icon]="view() === 'list' ? null : undefined"
+                              >{{
+                                kindText('media.status.' + item.status, item.kind) | transloco
+                              }}</bx-badge
+                            >
+                          }
+                        }
+                      </div>
+                      <div class="details">
+                        @if (choosing()) {
+                          <h3>{{ label(item) }}</h3>
+                        } @else {
+                          <h2>
+                            <button
+                              type="button"
+                              class="image-title"
+                              (click)="openViewer(item, $event)"
+                            >
+                              {{ label(item) }}
+                            </button>
+                          </h2>
+                        }
+                        <p class="hint filename">{{ item.filename }}</p>
+                        <ul class="facts">
+                          @if (trashView() && !item.folderId && item.formerFolderName) {
+                            <li>
+                              {{
+                                'media.folderRemoval.wasIn'
+                                  | transloco: { folder: item.formerFolderName }
+                              }}
+                            </li>
+                          } @else {
+                            <li class="folder-path">
+                              <bx-badge icon="folder"
+                                ><span class="sr-only">{{ 'media.folder' | transloco }}: </span
+                                >{{ folderName(item) }}</bx-badge
+                              >
+                            </li>
+                          }
+                          <li>
+                            <bx-badge
+                              [tone]="item.releaseState === 'public' ? 'success' : 'neutral'"
+                              [icon]="item.releaseState === 'public' ? undefined : 'lock'"
+                              >{{
+                                kindText(
+                                  item.releaseState === 'public'
+                                    ? 'media.publicPreview'
+                                    : 'media.protectedPreview',
+                                  item.kind
+                                ) | transloco
+                              }}</bx-badge
+                            >
+                          </li>
+                          @if (item.key) {
+                            <li>
+                              <code class="asset-key">{{ item.key }}</code>
+                            </li>
+                          }
+                        </ul>
+                        <div class="actions">
+                          @if (choosing() && multiple()) {
+                            <label>
+                              <input
+                                type="checkbox"
+                                [checked]="pickOrder(item) > 0"
+                                [disabled]="
+                                  actionsBlocked() ||
+                                  item.kind !== 'image' ||
+                                  item.status !== 'ready'
+                                "
+                                [attr.aria-label]="label(item)"
+                                [attr.aria-describedby]="
+                                  item.status !== 'ready' ? choiceId + '-' + item.id : null
+                                "
+                                (click)="toggle(item, $event)"
+                              />
+                              {{ 'media.selectItem' | transloco }}
+                              @if (pickOrder(item); as order) {
+                                <span
+                                  class="selection-order"
+                                  role="img"
+                                  [attr.aria-label]="'media.selectionOrder' | transloco: { order }"
+                                  >{{ order }}</span
+                                >
+                              }
+                            </label>
+                            @if (item.status !== 'ready') {
+                              <p class="hint" [id]="choiceId + '-' + item.id">
+                                {{ 'media.readyOnly' | transloco }}
+                              </p>
+                            }
+                          } @else if (choosing()) {
+                            <bx-button
+                              class="use-image"
+                              size="sm"
+                              [disabled]="
+                                actionsBlocked() ||
+                                item.kind !== choosingKind() ||
+                                item.status !== 'ready'
+                              "
+                              (click)="choose(item)"
+                              >{{
+                                (choosingKind() === 'document'
+                                  ? 'media.selectDocument'
+                                  : 'media.select'
+                                ) | transloco
+                              }}</bx-button
+                            >
+                          } @else {
+                            @if (bulkActions().length > 0) {
+                              <label
+                                ><input
+                                  type="checkbox"
+                                  [checked]="selected().has(item.id)"
+                                  [disabled]="actionsBlocked()"
+                                  [attr.aria-label]="
+                                    ('media.selectItem' | transloco) + ': ' + label(item)
+                                  "
+                                  (click)="select(row.index, $event)"
+                                />{{ 'media.selectItem' | transloco }}</label
+                              >
+                            }
+                            <bx-button
+                              variant="secondary"
+                              size="sm"
+                              class="detail-entry"
+                              [label]="('media.viewer.details' | transloco) + ': ' + label(item)"
+                              (click)="openViewer(item, $event, true)"
+                            >
+                              {{ 'media.viewer.details' | transloco }}
+                            </bx-button>
+                            @if (can('media.delete')) {
+                              @if (trashView()) {
+                                <bx-button
+                                  variant="secondary"
+                                  size="sm"
+                                  [disabled]="busy() || actionsBlocked()"
+                                  (click)="askRestore([item], true)"
+                                  >{{ 'media.trash.restore' | transloco }}</bx-button
+                                >
+                              }
+                              <bx-button
+                                variant="danger"
+                                size="sm"
+                                [disabled]="busy() || actionsBlocked()"
+                                (click)="askDelete([item], true)"
+                                >{{
+                                  (trashView() ? 'media.trash.purge' : 'media.trash.move')
+                                    | transloco
+                                }}</bx-button
+                              >
+                            }
+                          }
+                          @if (choosing()) {
+                            @if (
+                              item.status === 'ready' &&
+                              item.releaseState !== 'public' &&
+                              can('media.publish')
+                            ) {
+                              <bx-button
+                                variant="secondary"
+                                size="sm"
+                                [loading]="tileBusy() === item.id"
+                                [disabled]="tileBusy() !== null && tileBusy() !== item.id"
+                                [label]="
+                                  'media.pick.releaseLabel' | transloco: { name: label(item) }
+                                "
+                                (click)="releaseTile(item)"
+                                >{{ 'media.bulk.release' | transloco }}</bx-button
+                              >
+                            }
+                            <bx-button
+                              variant="tertiary"
+                              size="sm"
+                              [label]="('media.viewer.details' | transloco) + ': ' + label(item)"
+                              (click)="showDetails(item)"
+                              >{{ 'media.viewer.details' | transloco }}</bx-button
+                            >
+                          }
+                        </div>
+                        @if (
+                          choosing() &&
+                            item.status === 'ready' &&
+                            item.releaseState !== 'public' &&
+                            can('media.publish') &&
+                            !lacksAlt(item) &&
+                            releaseName(item);
+                          as name
+                        ) {
+                          <!-- the button above releases with one click: the name it makes public stands beside it -->
+                          <p class="hint tile-release-name">
+                            {{ 'media.publicName.atRelease' | transloco: { name } }}
+                          </p>
+                        }
+                        @if (
+                          choosing() &&
+                            item.status === 'ready' &&
+                            can('media.publish') &&
+                            publicTitle(item);
+                          as title
+                        ) {
+                          <p class="hint tile-release-name">
+                            {{ 'media.publicTitleAtRelease' | transloco: { title } }}
+                          </p>
+                        }
+                        @if (tileErrors()[item.id]; as key) {
+                          <p class="hint" role="alert">
+                            {{ kindText(key, item.kind) | transloco }}
+                          </p>
+                        }
+                      </div>
+                    </li>
+                  }
+                </ul>
+              }
+            }
+          </bx-list-rows>
+          <bx-pagination
+            [label]="'media.pages' | transloco"
+            [page]="criteria().page ?? 1"
+            [pages]="current()?.pages ?? 0"
+            [size]="pageSize()"
+            [sizeChoices]="pageSizes"
+            sizeParam="limit"
+            [total]="current()?.total ?? null"
+            [state]="listState()"
+            [mode]="local() ? 'local' : 'routed'"
+            (paginationChange)="paginate($event)"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+}
+@if (!forbidden()) {
+  <bx-dialog
+    [heading]="'media.explorer.uploadTo' | transloco"
+    [open]="choosingDestination()"
+    (openChange)="choosingDestination.set($event)"
+  >
+    @if (choosingDestination()) {
+      <bx-media-folders [userId]="userId()" [(folderId)]="pendingUploadTarget" [manage]="false" />
+    }
+    <p>
+      {{ 'media.explorer.uploadTo' | transloco }}: <strong>{{ pendingUploadName() }}</strong>
+    </p>
+    <bx-button
+      [disabled]="pendingUploadTarget() !== null && !pendingUploadFolder.hasValue()"
+      (click)="useUploadDestination()"
+      >{{ 'media.explorer.useDestination' | transloco }}</bx-button
+    >
+  </bx-dialog>
+  <bx-dialog
+    [heading]="itemsText('media.move', moving()) | transloco"
+    [open]="moving().length > 0"
+    (openChange)="$event || moving.set([])"
+  >
+    @if (moving().length) {
+      <bx-media-folders [userId]="userId()" [(folderId)]="destination" [manage]="false" />
+    }
+    @if (error()) {
+      <bx-alert tone="error">{{ error() | transloco }}</bx-alert>
+    }
+    <div dialog-actions>
+      <bx-button variant="secondary" (click)="moving.set([])">{{
+        'media.cancel' | transloco
+      }}</bx-button>
+      <bx-button [loading]="busy()" [disabled]="actionsBlocked()" (click)="move()">{{
+        'media.moveHere' | transloco
+      }}</bx-button>
+    </div>
+  </bx-dialog>
+  <bx-dialog
+    [heading]="
+      releaseConfirmationKey()
+        | transloco: { action: ('media.bulk.release' | transloco), count: releasing().length }
+    "
+    [open]="releasing().length > 0"
+    (openChange)="$event || releasing.set([])"
+  >
+    <p>{{ 'media.bulk.releaseHelp' | transloco: { count: releasing().length } }}</p>
+    <p>{{ 'media.bulk.releaseNames' | transloco }}</p>
+    <ul
+      class="names release-names"
+      tabindex="0"
+      [attr.aria-label]="'media.bulk.namesList' | transloco"
+    >
+      @for (item of releasing(); track item.id) {
+        <li>
+          {{ label(item) }}
+          @if (staysPlain(item)) {
+            <span class="hint">{{ 'media.bulk.releasePlain' | transloco }}</span>
+          } @else if (!lacksAlt(item) && releaseName(item); as name) {
+            <code>{{ name }}</code>
+          }
+          @if (publicTitle(item); as title) {
+            <span class="hint">{{ 'media.publicTitleAtRelease' | transloco: { title } }}</span>
+          }
+        </li>
+      }
+    </ul>
+    @if (releasingPlain()) {
+      <p>{{ 'media.bulk.releaseUnnamed' | transloco }}</p>
+    }
+    @if (error()) {
+      <bx-alert tone="error">{{ error() | transloco }}</bx-alert>
+    }
+    <div dialog-actions>
+      <bx-button variant="secondary" (click)="releasing.set([])">{{
+        'media.cancel' | transloco
+      }}</bx-button>
+      <bx-button [loading]="busy()" [disabled]="actionsBlocked()" (click)="release()">{{
+        'media.bulk.release' | transloco
+      }}</bx-button>
+    </div>
+  </bx-dialog>
+  <bx-dialog
+    [heading]="
+      namingConfirmationKey()
+        | transloco: { action: ('media.bulk.assignNames' | transloco), count: naming().length }
+    "
+    [open]="naming().length > 0"
+    (openChange)="$event || naming.set([])"
+  >
+    @if (nameable().length > 0) {
+      <p>{{ 'media.bulk.assignNamesHelp' | transloco }}</p>
+      <ul
+        class="names release-names"
+        tabindex="0"
+        [attr.aria-label]="'media.bulk.namesList' | transloco"
+      >
+        @for (item of nameable(); track item.id) {
+          <li>
+            {{ label(item) }}
+            <code>{{ releaseName(item) }}</code>
+          </li>
+        }
+      </ul>
+    }
+    @if (naming().length > nameable().length) {
+      <p>
+        {{ 'media.bulk.alreadyNamed' | transloco: { count: naming().length - nameable().length } }}
+      </p>
+    }
+    @if (error()) {
+      <bx-alert tone="error">{{ error() | transloco }}</bx-alert>
+    }
+    <div dialog-actions>
+      <bx-button variant="secondary" (click)="naming.set([])">{{
+        'media.cancel' | transloco
+      }}</bx-button>
+      @if (nameable().length > 0) {
+        <bx-button [loading]="busy()" [disabled]="actionsBlocked()" (click)="assignNames()">{{
+          'media.bulk.assignNames' | transloco
+        }}</bx-button>
+      }
+    </div>
+  </bx-dialog>
+  <bx-dialog
+    [heading]="
+      lifecycleTitle()
+        | transloco: { title: lifecycleName(), folder: deleting()[0]?.formerFolderName }
+    "
+    [open]="deleting().length > 0"
+    (openChange)="$event || deleting.set([])"
+  >
+    <p>
+      {{
+        lifecycleHelp()
+          | transloco
+            : {
+                count: deleting().length,
+                title: lifecycleName(),
+                folder: deleting()[0]?.formerFolderName,
+              }
+      }}
+    </p>
+    @if (lifecycleUsages(); as usages) {
+      @if (usages.items.length) {
+        <p>{{ itemsText('media.usedIn', deleting()) | transloco }}</p>
+      }
+      <ul class="usages">
+        @for (usage of usages.items; track usage.id) {
+          <li>
+            @if (usage.href) {
+              <a [href]="usage.href"
+                ><bx-icon name="article" /><span>{{ usage.label }}</span
+                ><bx-icon name="chevron_right"
+              /></a>
+            } @else {
+              <span class="plain"
+                ><bx-icon name="article" /><span>{{ usage.label }}</span></span
+              >
+            }
+          </li>
+        }
+      </ul>
+    }
+    <ul class="names">
+      @for (item of deleting(); track item.id) {
+        <li>{{ label(item) }}</li>
+      }
+    </ul>
+    @if (error()) {
+      <bx-alert tone="error">{{ error() | transloco }}</bx-alert>
+    }
+    <div dialog-actions>
+      <bx-button variant="secondary" (click)="deleting.set([])">{{
+        'media.cancel' | transloco
+      }}</bx-button>
+      <bx-button
+        [variant]="lifecycleAction() === 'restore' ? 'primary' : 'danger'"
+        [loading]="busy()"
+        [disabled]="actionsBlocked()"
+        (click)="remove()"
+        >{{ 'media.confirm' | transloco }}</bx-button
+      >
+    </div>
+  </bx-dialog>
+  <bx-dialog
+    [heading]="'media.bulk.resultTitle' | transloco"
+    [open]="outcome() !== null"
+    (openChange)="$event || closeOutcome()"
+    (closed)="toolbar()?.focusSelection()"
+  >
+    @if (outcome(); as result) {
+      <p role="status">{{ result.summary | adminListResult: 'done' }}</p>
+      <p>{{ 'media.bulk.failures' | transloco }}</p>
+      <ul class="failures">
+        @for (failure of result.failures; track failure.item.id) {
+          <li>
+            <strong>{{ label(failure.item) }}</strong>
+            <span>{{ failureLabel(failure.code) | transloco }}</span>
+          </li>
+        }
+      </ul>
+    }
+  </bx-dialog>
+
+  @if (viewerContext(); as context) {
+    @if (can('media.read')) {
+      <bx-media-viewer
+        [context]="context"
+        [permissions]="permissions()"
+        [locale]="locale()"
+        [defaultLocale]="defaultLocale()"
+        (closed)="closeViewer()"
+        (changed)="viewerChanged()"
+        (move)="moveFromViewer($event)"
+      />
+    }
+  }
+
+  <bx-drawer
+    [heading]="'media.viewer.details' | transloco"
+    [open]="detailOpen()"
+    [closeGuard]="mayCloseDetails"
+    (openChange)="$event || dismissDetails()"
+  >
+    @if (pickerDetail(); as item) {
+      <bx-media-detail
+        [asset]="item"
+        [embedded]="true"
+        [lifecycle]="!choosing()"
+        [locale]="locale()"
+        [defaultLocale]="defaultLocale()"
+        [permissions]="permissions()"
+        (updated)="updateTile($event)"
+        (closed)="dismissDetails()"
+        (changed)="reload()"
+      />
+    }
+  </bx-drawer>
+}
+
+<ng-template #views>
+  <div class="views" role="group" [attr.aria-label]="'media.view' | transloco">
+    <bx-button
+      variant="secondary"
+      size="sm"
+      [pressed]="view() === 'grid'"
+      (click)="changeView('grid')"
+      >{{ 'media.grid' | transloco }}</bx-button
+    >
+    <bx-button
+      variant="secondary"
+      size="sm"
+      [pressed]="view() === 'list'"
+      (click)="changeView('list')"
+      >{{ 'media.list' | transloco }}</bx-button
+    >
+  </div>
+</ng-template>
+<ng-template #upload>
+  @if (undoMove() && !trashView()) {
+    <bx-button variant="secondary" [disabled]="busy() || !can('media.update')" (click)="undo()">{{
+      'media.undo' | transloco
+    }}</bx-button>
+  }
+  @if (error()) {
+    <bx-alert tone="error">{{ kindText(error()) | transloco }}</bx-alert>
+  }
+  @if (can('media.upload') && !trashView()) {
+    <div class="upload-context">
+      <p>
+        {{ 'media.explorer.uploadTo' | transloco }}: <strong>{{ uploadName() }}</strong>
+      </p>
+      @if (criteria().scope === 'all') {
+        <bx-button size="sm" variant="secondary" (click)="chooseUploadDestination()">{{
+          'media.explorer.changeDestination' | transloco
+        }}</bx-button>
+      }
+    </div>
+    @if (destinationFolder.error()) {
+      <bx-alert tone="error"
+        >{{ 'media.tree.error' | transloco
+        }}<bx-button (click)="destinationFolder.reload()">{{
+          'media.retry' | transloco
+        }}</bx-button></bx-alert
+      >
+    } @else {
+      <bx-media-upload
+        [folderId]="uploadDestination()"
+        (accepted)="reload()"
+        [dock]="choosing() ? 'inline' : 'fixed'"
+        [mode]="choosing() ? (multiple() ? 'pickMany' : 'pick') : 'library'"
+        [kind]="listKind()"
+        [picked]="picked()"
+        (completed)="uploaded()"
+        (opened)="openViewer($event, undefined, true)"
+        (selected)="multiple() ? toggle($event) : choose($event)"
+      />
+    }
+  }
+</ng-template>

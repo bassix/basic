@@ -1,0 +1,29 @@
+@reference "#basic.css";
+
+:host {
+  @apply inline-flex size-10 shrink-0;
+
+  .picture {
+    @apply size-full rounded-full object-cover;
+  }
+
+  .initials {
+    @apply inline-flex size-full items-center justify-center rounded-full bg-primary-container text-label text-on-primary-container;
+  }
+}
+
+:host([menu-trigger]) .initials {
+  @apply bg-primary text-on-primary;
+}
+
+:host([data-size='sm']) {
+  @apply size-8;
+}
+
+:host([data-size='lg']) {
+  @apply size-14;
+
+  .initials {
+    @apply text-title;
+  }
+}

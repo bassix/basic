@@ -1,0 +1,141 @@
+@if (sized()) {
+  <div class="footer" [class.compact]="compact()" [class.stacked]="stacked()">
+    @if (showSizeControl()) {
+      <!-- bx-select contains the native select; the wrapping label's association is covered by the component spec. -->
+      <!-- eslint-disable-next-line @angular-eslint/template/label-has-associated-control -->
+      <label class="page-size">
+        <span>{{ 'pagination.pageSize' | transloco }}</span>
+        <bx-select
+          [value]="'' + size()"
+          [options]="options()"
+          [disabled]="!available()"
+          (valueChange)="resize($event)"
+        />
+      </label>
+    }
+    @if (range(); as values) {
+      <span class="range" role="status" aria-live="polite" aria-atomic="true">
+        {{ 'pagination.range' | transloco: values }}
+      </span>
+    }
+    <ng-container [ngTemplateOutlet]="navigation" />
+  </div>
+} @else {
+  <ng-container [ngTemplateOutlet]="navigation" />
+}
+
+<ng-template #navigation>
+  @if (movement()) {
+    <nav [attr.aria-label]="label()">
+      <ul>
+        <li>
+          <ng-container
+            [ngTemplateOutlet]="control"
+            [ngTemplateOutletContext]="{
+              $implicit: page() - 1,
+              step: 'previous',
+              disabled: !available() || page() <= 1,
+            }"
+          />
+        </li>
+        @for (item of items(); track $index) {
+          <li class="numbered">
+            @if (item === null) {
+              <span class="gap" aria-hidden="true">…</span>
+            } @else {
+              <ng-container
+                [ngTemplateOutlet]="control"
+                [ngTemplateOutletContext]="{ $implicit: item, step: null, disabled: !available() }"
+              />
+            }
+          </li>
+        }
+        @if (sized()) {
+          <li class="compact-status">
+            <span
+              class="page-status"
+              tabindex="-1"
+              [attr.aria-current]="compact() ? 'page' : null"
+              >{{ 'pagination.pageStatus' | transloco: pageStatus() }}</span
+            >
+          </li>
+        }
+        <li>
+          <ng-container
+            [ngTemplateOutlet]="control"
+            [ngTemplateOutletContext]="{
+              $implicit: page() + 1,
+              step: 'next',
+              disabled: !available() || page() >= pages(),
+            }"
+          />
+        </li>
+      </ul>
+    </nav>
+  } @else if (sized() && available()) {
+    <span class="fallback" tabindex="-1" aria-current="page">{{
+      'pagination.pageStatus' | transloco: pageStatus()
+    }}</span>
+  }
+</ng-template>
+
+<ng-template #control let-target let-step="step" let-disabled="disabled">
+  @if (mode() === 'local') {
+    <button
+      type="button"
+      [class.step]="step"
+      [class.number]="!step"
+      [disabled]="disabled && (step || target !== page())"
+      [attr.aria-disabled]="disabled ? true : null"
+      [attr.aria-current]="!step && target === page() ? 'page' : null"
+      [attr.aria-label]="!step ? ('pagination.page' | transloco: { number: number(target) }) : null"
+      [attr.tabindex]="!step && target === page() ? -1 : null"
+      (click)="go($event, target)"
+    >
+      <ng-container
+        [ngTemplateOutlet]="content"
+        [ngTemplateOutletContext]="{ $implicit: target, step: step }"
+      />
+    </button>
+  } @else {
+    <a
+      [class.step]="step"
+      [class.number]="!step"
+      [routerLink]="disabled ? null : []"
+      [attr.role]="disabled ? 'link' : null"
+      [attr.aria-disabled]="disabled ? true : null"
+      [queryParams]="query(target)"
+      queryParamsHandling="merge"
+      [preserveFragment]="true"
+      [attr.aria-current]="!step && target === page() ? 'page' : null"
+      [attr.tabindex]="disabled && !step && target === page() ? -1 : null"
+      [attr.aria-label]="
+        !step
+          ? ('pagination.page' | transloco: { number: sized() ? number(target) : target })
+          : null
+      "
+      (click)="go($event, target)"
+    >
+      <ng-container
+        [ngTemplateOutlet]="content"
+        [ngTemplateOutletContext]="{ $implicit: target, step: step }"
+      />
+    </a>
+  }
+</ng-template>
+<ng-template #content let-target let-step="step">
+  @if (step === 'previous') {
+    <bx-icon name="chevron_left" />
+  }
+  @if (step) {
+    <span>{{
+      (variant() === 'pill' && step === 'previous' ? 'pagination.back' : 'pagination.' + step)
+        | transloco
+    }}</span>
+  } @else {
+    {{ sized() ? number(target) : target }}
+  }
+  @if (step === 'next') {
+    <bx-icon name="chevron_right" />
+  }
+</ng-template>

@@ -1,0 +1,64 @@
+# Local TLS entry; the internal CA persists independently of container recreation.
+services:
+  caddy:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    container_name: ${APP_NAME:?required}_caddy
+    restart: unless-stopped
+    # The image binary has a file capability; copy without xattrs to run with cap_drop ALL.
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - cp /usr/bin/caddy /tmp/caddy && exec /tmp/caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    environment:
+      CADDY_PORT: ${CADDY_PORT:-10210}
+      CADDY_SITE_ADDRESS: ${CADDY_SITE_ADDRESS:-localhost:8443, 127.0.0.1:8443}
+      CADDY_DEFAULT_SNI: ${CADDY_DEFAULT_SNI:-127.0.0.1}
+      # Outer proxies whose X-Forwarded-For counts (space-separated CIDRs); empty trusts none (docs/operations.md)
+      CADDY_TRUSTED_PROXIES: ${CADDY_TRUSTED_PROXIES:-}
+      # X-Robots-Tag noindex on every response; bin/_docker.sh derives 1 for dev and staging, 0 for production
+      ROBOTS_NOINDEX: ${ROBOTS_NOINDEX:-0}
+      # Strict-Transport-Security: off, host or subdomains; bin/_docker.sh and the deploy derive subdomains for production, off elsewhere
+      HSTS_POLICY: ${HSTS_POLICY:-off}
+    depends_on:
+      nginx:
+        condition: service_healthy
+    ports:
+      - ${CADDY_BIND:-127.0.0.1}:${CADDY_PORT:-10210}:8443
+    volumes:
+      - caddy_data:/data
+      - type: bind
+        # A deployment names a copy whose path depends on its content alone, so Compose replaces Caddy only when the content has changed (#2095)
+        source: ${CADDY_CONFIG_FILE:-./docker/caddy/Caddyfile}
+        target: /etc/caddy/Caddyfile
+        read_only: true
+        bind:
+          create_host_path: false
+    # PID 1 is a reaper: the BusyBox wget of the health check hands its TLS helper (ssl_client) to PID 1 and exits without
+    # waiting for it, and Caddy does not reap orphans; without init every check left a zombie until the 128 MiB limit hit (#1904).
+    init: true
+    read_only: true
+    tmpfs:
+      - /config:size=16m,mode=1777
+      - /tmp:exec,size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Only the edge network: Caddy resolves nginx to its edge address and nginx sees Caddy as EDGE_CADDY_ADDR.
+    networks:
+      edge:
+        ipv4_address: ${EDGE_CADDY_ADDR:-172.30.250.2}
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-check-certificate -q -O /dev/null https://127.0.0.1:8443/nginx-health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

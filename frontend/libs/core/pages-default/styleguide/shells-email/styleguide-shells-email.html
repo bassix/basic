@@ -1,0 +1,129 @@
+<bx-styleguide-section
+  anchor="shells-email"
+  titleKey="styleguide.shellsEmail.title"
+  whenKey="styleguide.shellsEmail.when"
+  [code]="code"
+>
+  <div class="part">
+    <h3>{{ 'styleguide.shellsEmail.example.title' | transloco }}</h3>
+    @if (selection(); as selected) {
+      <div class="pickers">
+        <bx-form-field [label]="'styleguide.shellsEmail.preview.template' | transloco">
+          <bx-select
+            data-testid="mail-template"
+            [options]="templateOptions()"
+            [value]="selected.template"
+            (valueChange)="select('template', $event)"
+          />
+        </bx-form-field>
+        <bx-form-field [label]="'styleguide.shellsEmail.preview.language' | transloco">
+          <bx-select
+            data-testid="mail-locale"
+            [options]="localeOptions()"
+            [value]="selected.locale"
+            (valueChange)="select('locale', $event)"
+          />
+        </bx-form-field>
+      </div>
+    }
+    @if (catalogue.error() || preview.error() || (!catalogue.isLoading() && !selection())) {
+      <p role="alert">{{ 'styleguide.shellsEmail.preview.error' | transloco }}</p>
+      <bx-button variant="secondary" (click)="retry()">{{ 'legal.retry' | transloco }}</bx-button>
+    } @else if (catalogue.isLoading() || preview.isLoading()) {
+      <p role="status">{{ 'styleguide.shellsEmail.preview.loading' | transloco }}</p>
+    } @else if (preview.hasValue()) {
+      <p class="subject">
+        <span>{{ 'styleguide.mails.subject' | transloco }}</span>
+        <strong data-testid="mail-subject">{{ preview.value().subject }}</strong>
+      </p>
+      <bx-mail-preview
+        [html]="preview.value().html"
+        [text]="preview.value().text"
+        [htmlHeading]="'styleguide.shellsEmail.preview.html' | transloco"
+        [textHeading]="'styleguide.mails.text' | transloco"
+        [frameTitle]="'styleguide.shellsEmail.frame' | transloco"
+      />
+      <p class="text">{{ 'styleguide.mails.notes.madeUp' | transloco }}</p>
+    }
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.shellsEmail.tokens.title' | transloco }}</h3>
+    <p class="text">{{ 'styleguide.shellsEmail.tokens.text' | transloco }}</p>
+    <div
+      class="scroll"
+      role="region"
+      tabindex="0"
+      [attr.aria-label]="'styleguide.shellsEmail.tokens.caption' | transloco"
+    >
+      <table data-testid="email-palette">
+        <caption>
+          {{
+            'styleguide.shellsEmail.tokens.caption' | transloco
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'styleguide.shellsEmail.tokens.role' | transloco }}</th>
+            <th scope="col">{{ 'styleguide.shellsEmail.tokens.value' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (color of colors; track color[0]) {
+            <tr>
+              <th scope="row">
+                <code>{{ color[0] }}</code>
+              </th>
+              <td>
+                <span class="swatch" aria-hidden="true" [bxSwatch]="color[1]"></span>
+                <code>{{ color[1] }}</code>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="text">
+      {{ 'styleguide.shellsEmail.tokens.font' | transloco }} <code>{{ fontFamily }}</code>
+    </p>
+  </div>
+
+  <div class="part">
+    <h3>{{ 'styleguide.shellsEmail.limits.title' | transloco }}</h3>
+    <ul>
+      @for (limit of limits; track limit) {
+        <li>{{ 'styleguide.shellsEmail.limits.' + limit | transloco }}</li>
+      }
+    </ul>
+  </div>
+  <div class="part">
+    <h3>{{ 'mailPreview.title' | transloco }}</h3>
+    <p class="text">{{ 'mailPreview.when' | transloco }}</p>
+    @if (preview.hasValue()) {
+      @for (scheme of schemes; track scheme) {
+        @for (width of widths; track width) {
+          <div class="part" bxThemeStage="basic" [bxThemeScheme]="scheme">
+            <h3>
+              {{ 'appearance.' + scheme | transloco }} ·
+              <code>width="{{ width }}" layout="{{ width === 'narrow' ? 'stack' : 'pair' }}"</code>
+            </h3>
+            <bx-mail-preview
+              [html]="preview.value().html"
+              [text]="preview.value().text"
+              [scheme]="scheme"
+              [width]="width"
+              [layout]="width === 'narrow' ? 'stack' : 'pair'"
+              [inbox]="{
+                subject: preview.value().subject,
+                previewText: 'mailPreview.previewText' | transloco,
+              }"
+              [htmlHeading]="'styleguide.shellsEmail.preview.html' | transloco"
+              [textHeading]="'styleguide.mails.text' | transloco"
+              [frameTitle]="'styleguide.shellsEmail.frame' | transloco"
+            />
+          </div>
+        }
+      }
+    }
+  </div>
+</bx-styleguide-section>

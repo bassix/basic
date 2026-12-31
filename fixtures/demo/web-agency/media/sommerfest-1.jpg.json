@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 2000000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "sommerfest-1",
+  "prompt": "colleagues of Central European appearance at a web agency in a Rhineland town, laughing together around a long wooden table on a rooftop terrace at golden hour, the table is covered with plates of food, bowls of salad and wine glasses, the people hold glasses and gesture while talking, string lights, wide shot, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 3981623339,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Gemeinsames Abendessen",
+      "en": "Dinner together",
+      "fr": "Un dîner ensemble",
+      "es": "Una cena en compañía",
+      "it": "Una cena insieme",
+      "nl": "Samen eten",
+      "pl": "Wspólna kolacja"
+    },
+    "alt": {
+      "de": "Kollegen sitzen mit Speisen und Gläsern an einer langen Tafel auf einer Dachterrasse.",
+      "en": "Colleagues sit with food and glasses at a long table on a rooftop terrace.",
+      "fr": "Des collègues sont assis à une longue table avec des plats et des verres sur un toit-terrasse.",
+      "es": "Varios compañeros están sentados a una mesa larga con comida y vasos en una azotea.",
+      "it": "Alcuni colleghi sono seduti a una lunga tavolata con cibo e bicchieri su una terrazza sul tetto.",
+      "nl": "Collega’s zitten met eten en glazen aan een lange tafel op een dakterras.",
+      "pl": "Osoby z zespołu siedzą przy długim stole z jedzeniem i szklankami na tarasie na dachu."
+    },
+    "caption": {
+      "de": "Abendessen beim Sommerfest der fiktiven Agentur.",
+      "en": "Dinner at the fictional agency's summer party.",
+      "fr": "Le dîner de la fête d’été de l’agence fictive.",
+      "es": "La cena de la fiesta de verano de la agencia ficticia.",
+      "it": "La cena alla festa estiva dell’agenzia immaginaria.",
+      "nl": "Het diner op het zomerfeest van het fictieve bureau.",
+      "pl": "Kolacja podczas letniej imprezy fikcyjnej agencji."
+    }
+  }
+}

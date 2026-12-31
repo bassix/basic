@@ -1,0 +1,4 @@
+# Modules controls counting. These defaults apply until Statistics preferences are saved.
+parameters:
+    app.insights.retention_days: 400
+    app.insights.respect_gpc: true

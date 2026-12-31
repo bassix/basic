@@ -1,0 +1,276 @@
+@switch (state()) {
+  @case ('loading') {
+    <div class="loading" [attr.aria-label]="'admin.settings.loading' | transloco" role="status">
+      <bx-skeleton />
+    </div>
+  }
+  @case ('failed') {
+    <bx-alert tone="error" [heading]="'admin.settings.loadFailed' | transloco">
+      <bx-button variant="secondary" icon="refresh" (click)="load()">{{
+        'admin.settings.retry' | transloco
+      }}</bx-button>
+    </bx-alert>
+  }
+  @default {
+    <div class="settings-body">
+      <bx-section-nav [sections]="sections()" [label]="'admin.nav.settings' | transloco" />
+      <div class="cards">
+        @if (identity) {
+          <form class="form" novalidate (submit)="page.submit(form, $event)">
+            @if (!page.canWrite) {
+              <bx-alert tone="info" [heading]="'admin.settings.readOnly' | transloco" />
+            }
+            @if (!design) {
+              <section class="section" aria-labelledby="settings-site" data-section="settings-site">
+                <h2 tabindex="-1" class="heading" id="settings-site">
+                  {{ 'admin.settings.identity.site' | transloco }}
+                </h2>
+                <div class="fields">
+                  <bx-form-field
+                    [label]="'admin.settings.identity.siteName' | transloco"
+                    [required]="true"
+                    [error]="page.error(form.siteName())"
+                  >
+                    <bx-input [formField]="form.siteName" autocomplete="off" />
+                  </bx-form-field>
+                  <bx-form-field
+                    [label]="'admin.settings.identity.defaultLocale' | transloco"
+                    [error]="page.error(form.defaultLocale())"
+                  >
+                    <bx-select [formField]="form.defaultLocale" [options]="defaults()" />
+                  </bx-form-field>
+                </div>
+                <fieldset class="group">
+                  <legend class="legend">
+                    {{ 'admin.settings.identity.locales' | transloco }}
+                  </legend>
+                  <p class="note">{{ 'admin.settings.identity.localesHint' | transloco }}</p>
+                  <div class="options">
+                    @for (locale of locales; track locale) {
+                      <bx-checkbox
+                        [checked]="page.model().locales.includes(locale)"
+                        [disabled]="!page.canWrite || locale === page.model().defaultLocale"
+                        (checkedChange)="toggle(locale, $event)"
+                        ><span [lang]="locale">{{ names[locale] }}</span></bx-checkbox
+                      >
+                    }
+                  </div>
+                  @if (page.error(form.locales()); as message) {
+                    <p class="fail" role="alert">{{ message }}</p>
+                  }
+                </fieldset>
+                <div class="logo">
+                  <bx-logo [label]="site()" />
+                  <p class="note">{{ 'admin.settings.identity.logo' | transloco }}</p>
+                </div>
+                <bx-form-field
+                  [label]="'admin.settings.identity.shareImage.label' | transloco"
+                  [error]="
+                    invalidShareImage() || page.error(form.defaultShareImage())
+                      ? ('admin.settings.identity.shareImage.invalid' | transloco)
+                      : undefined
+                  "
+                >
+                  <bx-admin-hint
+                    compact
+                    hintId="settings.image"
+                    [label]="'admin.settings.identity.shareImage.label' | transloco"
+                    >{{ 'admin.settings.identity.shareImage.hint' | transloco }}</bx-admin-hint
+                  >
+                  <p class="share-key">
+                    {{
+                      page.model().defaultShareImage ??
+                        ('admin.settings.identity.shareImage.empty' | transloco)
+                    }}
+                  </p>
+                  @if (page.canWrite) {
+                    <div class="options">
+                      @if (session.can('media.read')) {
+                        <bx-button variant="secondary" (click)="sharePicker.set(true)">{{
+                          'admin.settings.identity.shareImage.choose' | transloco
+                        }}</bx-button>
+                      }
+                      @if (page.model().defaultShareImage) {
+                        <bx-button variant="tertiary" (click)="removeShareImage()">{{
+                          'admin.settings.identity.shareImage.remove' | transloco
+                        }}</bx-button>
+                      }
+                    </div>
+                  }
+                </bx-form-field>
+
+                @if (page.canWrite) {
+                  <bx-section-footer
+                    [saving]="page.saving() && page.active() === 'settings-site'"
+                    [error]="page.message('settings-site')"
+                    [changes]="page.count('settings-site')"
+                    [busy]="page.saving()"
+                    (discard)="page.discard('settings-site', !!owner()?.changes())"
+                    (save)="page.submit(form, $event, 'settings-site')"
+                  />
+                }
+              </section>
+            } @else {
+              <section
+                class="section"
+                aria-labelledby="settings-design"
+                data-section="settings-design"
+              >
+                <h2 tabindex="-1" class="heading" id="settings-design">
+                  {{ 'admin.settings.identity.design' | transloco }}
+                </h2>
+                <div class="fields">
+                  @for (seed of seeds; track seed) {
+                    @let field = form.theme.seeds[seed];
+                    <div class="seed">
+                      <bx-form-field
+                        [label]="'admin.settings.identity.seed.' + seed | transloco"
+                        [hint]="
+                          'admin.settings.identity.seedHint' | transloco: { hex: hexOf(seed) }
+                        "
+                        [error]="page.error(field())"
+                      >
+                        <bx-input [formField]="field" autocomplete="off" placeholder="#rrggbb" />
+                      </bx-form-field>
+                      <input
+                        class="picker"
+                        type="color"
+                        [value]="hexOf(seed)"
+                        [disabled]="!page.canWrite"
+                        [attr.aria-label]="
+                          'admin.settings.identity.pick'
+                            | transloco
+                              : { seed: ('admin.settings.identity.seed.' + seed | transloco) }
+                        "
+                        (input)="pick(seed, $event)"
+                      />
+                    </div>
+                  }
+                  <bx-form-field
+                    [label]="'admin.settings.identity.font' | transloco"
+                    [error]="page.error(form.theme.fontPreset())"
+                  >
+                    <bx-select
+                      [formField]="form.theme.fontPreset"
+                      [options]="fonts()"
+                      [placeholder]="'admin.settings.font.project' | transloco"
+                    />
+                  </bx-form-field>
+                </div>
+
+                @if (preview(); as result) {
+                  <div class="previews">
+                    @for (scheme of schemes; track scheme) {
+                      <figure class="preview" [attr.data-settings-preview]="scheme">
+                        <figcaption class="caption">
+                          {{ 'admin.settings.preview.' + scheme | transloco }}
+                        </figcaption>
+                        <p class="sample-heading">{{ form.siteName().value() }}</p>
+                        <p class="sample-text">{{ 'admin.settings.preview.text' | transloco }}</p>
+                        <div class="swatches">
+                          @for (seed of seeds; track seed) {
+                            <span [class]="'swatch swatch-' + seed">{{
+                              'admin.settings.identity.seed.' + seed | transloco
+                            }}</span>
+                          }
+                        </div>
+                        <ul class="contrasts">
+                          @for (item of result.seeds; track item.scheme + item.seed) {
+                            @if (item.scheme === scheme) {
+                              <li [class]="item.pass ? 'pass' : 'fail'">
+                                {{
+                                  'admin.settings.contrast.' + (item.pass ? 'pass' : 'fail')
+                                    | transloco
+                                      : {
+                                          role:
+                                            ('admin.settings.identity.seed.' + item.seed
+                                            | transloco),
+                                          ratio: item.ratio.toFixed(2),
+                                        }
+                                }}
+                              </li>
+                            }
+                          }
+                        </ul>
+                      </figure>
+                    }
+                  </div>
+                  @if (result.corrections.length > 0) {
+                    <bx-alert tone="info" [heading]="'admin.settings.correction.title' | transloco">
+                      <ul class="corrections">
+                        @for (item of result.corrections; track item.scheme + item.role) {
+                          <li>
+                            {{
+                              'admin.settings.correction.item'
+                                | transloco
+                                  : {
+                                      role: item.role,
+                                      scheme: ('admin.settings.preview.' + item.scheme | transloco),
+                                      pair: item.pair,
+                                      before: item.before.toFixed(2),
+                                      after: item.after.toFixed(2),
+                                    }
+                            }}
+                          </li>
+                        }
+                      </ul>
+                    </bx-alert>
+                  } @else {
+                    <p class="note">{{ 'admin.settings.correction.none' | transloco }}</p>
+                  }
+                } @else {
+                  <bx-alert
+                    tone="error"
+                    [heading]="'admin.settings.correction.impossible' | transloco"
+                  />
+                }
+                @if (page.canWrite) {
+                  <bx-section-footer
+                    [saving]="page.saving() && page.active() === 'settings-design'"
+                    [error]="page.message('settings-design')"
+                    [changes]="page.count('settings-design')"
+                    [busy]="page.saving()"
+                    (discard)="page.discard('settings-design')"
+                    (save)="page.submit(form, $event, 'settings-design')"
+                  />
+                }
+              </section>
+            }
+            <bx-admin-save-recovery [failure]="page.saveFailure" />
+          </form>
+        }
+        @if (!design && session.can('operator.read')) {
+          <section id="settings-operator" tabindex="-1" class="section">
+            <h2 tabindex="-1" class="heading">{{ 'admin.nav.operator' | transloco }}</h2>
+            <bx-admin-operator [otherDirty]="page.dirty()" />
+          </section>
+        }
+      </div>
+    </div>
+  }
+}
+
+<bx-dialog
+  [heading]="'admin.settings.leave.title' | transloco"
+  [open]="page.leaving()"
+  (openChange)="$event || page.answer(false)"
+>
+  <p>{{ 'admin.settings.leave.text' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="page.answer(false)">{{
+      'admin.settings.leave.stay' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="page.answer(true)">{{
+      'admin.settings.leave.discard' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>
+
+@if (!design && page.canWrite && session.can('media.read')) {
+  <bx-media-picker
+    [(open)]="sharePicker"
+    [userId]="session.me()?.id ?? ''"
+    [permissions]="session.me()?.permissions ?? []"
+    (selected)="chooseShareImage($event)"
+  />
+}

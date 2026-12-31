@@ -1,0 +1,78 @@
+@reference "#basic.css";
+
+// The two layouts of a listing. The root attribute `data-listing` (the visitor's remembered choice, set before the first
+// paint) wins over the class that the server rendered from the site default, so hydration does not move the layout.
+@mixin grid-layout {
+  @apply grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3;
+}
+
+@mixin list-layout {
+  @apply flex min-w-0 flex-col gap-6;
+}
+
+:host {
+  h2 {
+    @apply text-headline-5 font-heading;
+  }
+
+  .post-grid {
+    @include grid-layout;
+  }
+
+  time {
+    @apply type-mark-body text-on-surface-variant;
+  }
+
+  a {
+    @apply rounded-sm text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+
+  .post-list {
+    @include list-layout;
+  }
+
+  .topic-chips {
+    @apply flex min-w-0 flex-wrap gap-2 p-0 list-none;
+
+    li {
+      @apply min-w-0 max-w-full;
+    }
+
+    .desktop-topic {
+      @apply hidden md:block;
+    }
+  }
+
+  .topics {
+    @apply mt-8 md:mt-12 print:hidden;
+
+    h2 {
+      @apply mb-2 text-label text-on-surface-variant;
+    }
+  }
+
+  .listing-controls {
+    @apply grid min-w-0 grid-cols-1 gap-2 lg:flex lg:flex-row lg:items-start lg:justify-between;
+
+    nav {
+      @apply min-w-0 max-w-full lg:flex-1;
+    }
+
+    bx-view-switch {
+      @apply min-w-0 max-w-full justify-self-end lg:ml-auto lg:shrink-0 lg:self-start;
+    }
+  }
+}
+
+:host-context(:root[data-listing='list']) .post-grid {
+  @include list-layout;
+}
+
+:host-context(:root[data-listing='grid']) .post-list {
+  @include grid-layout;
+}
+
+// the closing band of the project option spans the page: no column, no space below it
+:host .cta:not(.column) {
+  @apply pb-0;
+}

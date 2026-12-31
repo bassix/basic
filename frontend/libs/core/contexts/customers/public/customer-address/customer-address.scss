@@ -1,0 +1,13 @@
+@reference "#basic.css";
+
+.postal {
+  @apply text-left text-body-1 whitespace-pre-wrap text-on-surface wrap-anywhere;
+}
+
+.phone {
+  @apply mt-2 text-body-2;
+}
+
+:host {
+  @apply block min-w-0;
+}

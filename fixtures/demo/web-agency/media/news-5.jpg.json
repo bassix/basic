@@ -1,0 +1,45 @@
+{
+  "backend": "mflux",
+  "format": "jpeg",
+  "height": 1088,
+  "max_bytes": 1950000,
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "name": "news-5",
+  "prompt": "an architecture studio with large printed photographs of buildings pinned on a wall, a white scale model of a house on a desk, a German architect of Central European appearance in his fifties with well-groomed grey hair and a stylish shirt facing the camera, large window, photorealistic editorial photograph, natural light, authentic candid look, shot on a full-frame camera, 35mm lens, shallow depth of field, soft natural color grading, high detail. Avoid: logos, brand names, watermarks, readable text, large letters, signage, deformed hands, extra fingers, distorted faces, cartoon, illustration, 3d render, oversaturated",
+  "quality": 95,
+  "quantize": 8,
+  "seed": 4104887974,
+  "steps": 9,
+  "tool": "mflux",
+  "tool_version": "0.24.0",
+  "width": 1920,
+  "metadata": {
+    "title": {
+      "de": "Architektur im Web",
+      "en": "Architecture on the web",
+      "fr": "L’architecture sur le web",
+      "es": "La arquitectura en la web",
+      "it": "L’architettura sul web",
+      "nl": "Architectuur op het web",
+      "pl": "Architektura w internecie"
+    },
+    "alt": {
+      "de": "Ein Architekt steht im Studio neben einem Hausmodell und Gebäudefotos.",
+      "en": "An architect stands in a studio beside a house model and building photographs.",
+      "fr": "Un architecte se tient dans un studio à côté d’une maquette de maison et de photos de bâtiments.",
+      "es": "Un arquitecto está de pie en un estudio junto a una maqueta de una casa y fotografías de edificios.",
+      "it": "Un architetto è in piedi in uno studio accanto a un modellino di casa e a fotografie di edifici.",
+      "nl": "Een architect staat in een studio naast een maquette van een huis en foto’s van gebouwen.",
+      "pl": "Architekt stoi w studiu obok makiety domu i zdjęć budynków."
+    },
+    "caption": {
+      "de": "Fiktive Projektnachricht über ein Architekturbüro.",
+      "en": "A fictional project update about an architecture studio.",
+      "fr": "Une actualité fictive sur un projet pour un cabinet d’architecture.",
+      "es": "Una noticia ficticia sobre un proyecto para un estudio de arquitectura.",
+      "it": "Una notizia immaginaria su un progetto per uno studio di architettura.",
+      "nl": "Een fictief projectbericht over een architectenbureau.",
+      "pl": "Fikcyjna aktualność o projekcie dla pracowni architektonicznej."
+    }
+  }
+}

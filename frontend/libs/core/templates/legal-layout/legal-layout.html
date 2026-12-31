@@ -1,0 +1,69 @@
+<bx-page-head
+  [breadcrumbDensity]="head.breadcrumbDensity ?? 'default'"
+  [breadcrumbTone]="head.breadcrumbTone ?? 'default'"
+  [heading]="title()"
+  [level]="level()"
+  [breadcrumbLabel]="'shell.breadcrumb' | transloco"
+  [tone]="head.tone ?? 'default'"
+  [align]="head.align ?? 'column'"
+  [dateStyle]="head.dateStyle ?? 'default'"
+  [eyebrowTone]="head.eyebrowTone ?? 'default'"
+  [breadcrumbs]="[{ label: 'shell.home' | transloco, href: '/' + locale() }, { label: title() }]"
+>
+  @if (eyebrowKey) {
+    <span eyebrow>{{ eyebrowKey | transloco }}</span>
+  }
+  <p meta class="updated" [class.on-band]="head.tone === 'dark' || head.tone === 'dark-gradient'">
+    {{ 'legal.updated' | transloco }}
+    <time [attr.datetime]="updatedAt()">{{ updatedAt() | bxDate: 'date' }}</time>
+  </p>
+</bx-page-head>
+<article
+  class="legal"
+  [class.with-index]="sections().length > 0"
+  [class.content-edge]="frame.bodyAlign === 'content'"
+  [class.small-body]="frame.bodySize === 'small'"
+>
+  @if (sections().length > 0) {
+    <nav class="aside" [attr.aria-label]="'legal.index' | transloco">
+      <p class="aside-title">{{ 'legal.index' | transloco }}</p>
+      <ng-container [ngTemplateOutlet]="entries" />
+    </nav>
+  }
+  <div class="main">
+    <p class="address">{{ address() }}</p>
+    @if (sections().length > 0) {
+      <nav class="disclosure" [attr.aria-label]="'legal.index' | transloco">
+        <bx-accordion-item [heading]="'legal.index' | transloco">
+          <ng-container [ngTemplateOutlet]="entries" />
+        </bx-accordion-item>
+      </nav>
+    }
+    <div #text class="text"><ng-content /></div>
+    @if (templateNotice()) {
+      <bx-alert tone="info"
+        ><p class="notice-text">{{ 'legal.templateNotice' | transloco }}</p></bx-alert
+      >
+    }
+  </div>
+</article>
+@if (frame.closing) {
+  <bx-contact-cta pageType="legal" [fallback]="false" />
+}
+
+<!-- one list for both places: the left margin of the column from xl and the disclosure below it -->
+<ng-template #entries>
+  <ul class="entries">
+    @for (section of sections(); track section.id) {
+      <li>
+        <a
+          [routerLink]="[]"
+          [fragment]="section.id"
+          [attr.aria-current]="current() === section.id ? 'location' : null"
+          (click)="choose(section.id)"
+          >{{ section.title }}</a
+        >
+      </li>
+    }
+  </ul>
+</ng-template>

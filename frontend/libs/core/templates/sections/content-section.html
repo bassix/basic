@@ -1,0 +1,9 @@
+<section class="content">
+  <div class="copy">
+    <div class="heading" role="heading" [attr.aria-level]="level()">
+      <ng-content select="[heading]" />
+    </div>
+    <div class="text"><ng-content select="[text]" /></div>
+  </div>
+  <div class="media"><ng-content select="[media]" /></div>
+</section>

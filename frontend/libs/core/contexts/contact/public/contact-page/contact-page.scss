@@ -1,0 +1,52 @@
+@reference "#basic.css";
+
+// a full-width host: the glow of the head reaches both edges, the form and the details sit in the reading column
+:host {
+  @apply block min-w-0 frame-full;
+
+  .contact {
+    @apply mt-8 frame-page-column pb-16 md:mt-12 md:pb-24;
+  }
+
+  .columns {
+    @apply flex flex-col gap-12;
+  }
+
+  // a build-out's sidebar: beside the form from lg, below it before; the details stay below both
+  .with-sidebar {
+    @apply lg:grid lg:grid-cols-3 lg:items-start;
+
+    .write {
+      @apply lg:col-span-2;
+    }
+
+    .details,
+    .newsletter {
+      @apply lg:col-span-3;
+    }
+  }
+
+  .newsletter {
+    @apply max-w-page-column min-w-0;
+  }
+
+  .sidebar {
+    @apply flex max-w-page-column min-w-0 flex-col gap-4 rounded-lg bg-surface-container-low p-6 md:p-8 lg:max-w-none;
+  }
+
+  .write {
+    @apply flex max-w-page-column min-w-0 flex-col gap-4;
+  }
+
+  .details {
+    @apply flex max-w-page-column min-w-0 flex-col gap-4 rounded-lg bg-surface-container-low p-6 md:p-8;
+  }
+
+  h2 {
+    @apply min-w-0 text-headline-4 font-heading wrap-anywhere text-heading;
+  }
+
+  .note {
+    @apply text-body-2 text-on-surface-variant;
+  }
+}

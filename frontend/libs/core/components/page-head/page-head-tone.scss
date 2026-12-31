@@ -1,0 +1,25 @@
+@reference "#basic.css";
+
+// The shared data-surface contract supplies on-band roles, including to projected content.
+:host([data-tone='dark']),
+:host([data-tone='dark-gradient']) {
+  @apply bg-band-dark pb-8 before:hidden md:pb-12;
+
+  .eyebrow {
+    @apply text-label text-link uppercase;
+  }
+}
+
+:host([data-tone='dark'][data-eyebrow-tone='primary']) .eyebrow,
+:host([data-tone='dark-gradient'][data-eyebrow-tone='primary']) .eyebrow {
+  @apply text-on-band-dark-link;
+}
+
+:host([data-tone='dark'][data-eyebrow-tone='secondary']) .eyebrow,
+:host([data-tone='dark-gradient'][data-eyebrow-tone='secondary']) .eyebrow {
+  @apply text-on-band-dark-variant;
+}
+
+:host([data-tone='dark-gradient']) {
+  @apply bg-linear-120 from-band-dark to-band-dark-end;
+}

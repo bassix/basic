@@ -1,0 +1,22 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    {{- branding.siteName }} heeft voor u een account aangemaakt met dit e-mailadres. Met het
+    account logt u in op onze website en kunt u daar uw eigen gegevens bekijken en wijzigen.
+  {%- endblock -%}
+  {%- endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Kies daarvoor een wachtwoord via de onderstaande link. De link werkt één keer en is geldig tot
+    {{ fields.expiresAt }}.
+  {%- endblock -%}
+  {%- endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Uitnodiging accepteren'} %}
+  {% embed 'mail/_partials/paragraph.html.twig' -%}
+  {%- block text -%}
+    Verwachtte u dit bericht niet, dan hoeft u niets te doen. Zolang er via de link geen wachtwoord
+    is gekozen, kan niemand het account gebruiken.
+  {%- endblock -%}
+  {%- endembed %}
+{% endblock %}

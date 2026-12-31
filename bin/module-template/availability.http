@@ -1,0 +1,17 @@
+# Generated module only. Activate it under Modules and use a fresh admin session for the write.
+
+### Current settings
+GET {{base}}/api/admin/project/openinghours/settings
+Accept: application/json
+
+### Mark as open
+PUT {{base}}/api/admin/project/openinghours/settings
+Accept: application/json
+Content-Type: application/json
+Origin: {{base}}
+
+{"open":true}
+
+### Anonymous availability
+GET {{base}}/api/project/openinghours
+Accept: application/json

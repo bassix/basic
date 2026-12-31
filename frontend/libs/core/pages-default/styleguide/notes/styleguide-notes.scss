@@ -1,0 +1,13 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  h3 {
+    @apply mb-2 text-title text-on-surface;
+  }
+
+  ul {
+    @apply flex list-disc flex-col gap-1 pl-6 text-body-2 text-on-surface-variant;
+  }
+}

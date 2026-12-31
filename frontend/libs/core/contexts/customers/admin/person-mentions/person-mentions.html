@@ -1,0 +1,59 @@
+@if (loading()) {
+  <bx-skeleton [lines]="2" />
+} @else if (failed()) {
+  <bx-alert tone="error"
+    >{{ 'admin.customers.loadTitle' | transloco }}
+    <bx-button variant="secondary" (click)="reload()">{{
+      'admin.users.retry' | transloco
+    }}</bx-button>
+  </bx-alert>
+} @else if (turned()) {
+  <bx-alert tone="error">{{ 'admin.people.conflict' | transloco }}</bx-alert>
+} @else {
+  @if (changed()) {
+    <bx-alert tone="warning">{{ 'admin.people.changedMeanwhile' | transloco }}</bx-alert>
+  }
+  @if (shown()?.mainPerson?.email; as email) {
+    <p>{{ 'admin.users.field.email' | transloco }}: {{ email }}</p>
+  }
+  @if (unknown()) {
+    <bx-alert tone="warning"
+      >{{ 'admin.people.mention.unknown' | transloco }}
+      @if (listable()) {
+        <bx-button variant="secondary" (click)="reload()">{{
+          'admin.users.retry' | transloco
+        }}</bx-button>
+      }
+    </bx-alert>
+  } @else {
+    @if (purpose() === 'remove' && cleared()) {
+      <p>{{ 'admin.people.mention.cleared' | transloco }}</p>
+    }
+    @if (listed().length) {
+      <p>
+        {{
+          (purpose() === 'export' ? 'admin.people.mention.missing' : 'admin.people.mention.stays')
+            | transloco
+        }}
+      </p>
+      <ul>
+        @for (item of listed(); track $index) {
+          <li>
+            {{ label(item) | transloco }}: <span>{{ item.value }}</span>
+            @if (shared(item)) {
+              ({{ 'admin.people.mention.shared' | transloco }})
+            }
+          </li>
+        }
+      </ul>
+    } @else if (purpose() === 'remove' && !cleared()) {
+      <p>{{ 'admin.people.mention.none' | transloco }}</p>
+    }
+    @if (older(); as older) {
+      <bx-alert tone="warning">{{
+        'admin.people.mention.older'
+          | transloco: { count: older.records, date: (older.before | bxDate) }
+      }}</bx-alert>
+    }
+  }
+}

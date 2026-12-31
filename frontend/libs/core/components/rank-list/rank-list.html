@@ -1,0 +1,53 @@
+<div class="heads" aria-hidden="true">
+  @for (head of heads(); track head) {
+    <p class="line head">
+      <span>{{ nameLabel() }}</span>
+      <span class="numbers">
+        <span>{{ countLabel() }}</span>
+        @if (shares()) {
+          <span class="share">{{ shareLabel() }}</span>
+        }
+      </span>
+    </p>
+  }
+</div>
+<ol #list role="list" [attr.aria-label]="label()">
+  @for (line of lines(); track line.name) {
+    <li>
+      <span class="line">
+        <span class="name" [attr.title]="wrap() ? null : line.name">
+          {{ line.name }}
+          @if (line.note) {
+            <span class="note">{{ line.note }}</span>
+          }
+        </span>
+        <span class="numbers">
+          <span class="count">
+            &ngsp;<span class="sr-only">{{ countLabel() }}</span>
+            {{ line.count | bxNumber }}
+          </span>
+          @if (shares()) {
+            <span class="share">
+              <span class="sr-only">{{ shareLabel() }}</span>
+              {{ line.share | bxNumber: percent }}
+            </span>
+          }
+        </span>
+      </span>
+      <svg class="bar" aria-hidden="true">
+        <rect class="track" width="100%" height="100%" rx="2" />
+        <rect class="fill" height="100%" rx="2" [attr.width]="line.bar + '%'" />
+      </svg>
+    </li>
+  } @empty {
+    @if (!loading()) {
+      <li class="none" [class.over]="room() > 0">{{ empty() }}</li>
+    }
+  }
+  @for (line of spare(); track line) {
+    <li aria-hidden="true">
+      <span class="line" [class]="loading() ? 'shape bx-pulse' : ''">&nbsp;</span>
+      <span class="bar"></span>
+    </li>
+  }
+</ol>

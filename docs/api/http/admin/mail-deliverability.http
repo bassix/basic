@@ -1,0 +1,115 @@
+# GET /api/admin/mail/diagnostics, GET /api/admin/mail/suppressions, DELETE /api/admin/mail/suppressions/{id}, DELETE /api/admin/mail/newsletter-hold.
+# Administrator session only (the editorial and contact 403 cases live in MailDeliverabilityApiTest: this collection signs in once, as the administrator); auth/login.http signs in. DNS answers depend on the environment, so the smoke only checks the shape.
+
+### [smoke] Diagnostics of the sending domain
+GET {{base}}/api/admin/mail/diagnostics
+Accept: application/json
+
+> {%
+    client.test("[smoke] diagnostics shape", () => {
+        try {
+            client.assert(response.status === 200, String(response.status));
+            client.assert(response.body.checks.every(check => ["present", "missing", "syntax_error", "unavailable"].includes(check.state)), "Unknown state");
+            client.assert(response.body.warnings.includes("dkim_list_unsubscribe"), "The List-Unsubscribe warning is missing");
+            client.log("HTTP-CHECK PASS [smoke] diagnostics shape");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] diagnostics shape");
+            throw error;
+        }
+    });
+%}
+
+# Paging: page 1..100000 (default 1), size 20, 25 (default), 50 or 100.
+# Empty and out-of-range pages return 200, empty items, complete authorized total, requested page and pages = ceil(total / size), zero when empty.
+# newsletterHeld is independent of the selected page; erased addresses remain null.
+### [smoke] Active suppressions with complete totals
+GET {{base}}/api/admin/mail/suppressions?page=1&size=20
+Accept: application/json
+
+> {%
+    client.test("[smoke] suppression list", () => {
+        try {
+            client.assert(response.status === 200 && Array.isArray(response.body.items) && typeof response.body.newsletterHeld === "boolean", String(response.status));
+            client.assert(response.body.page === 1 && response.body.size === 20 && response.body.items.length <= 20, "Invalid page or size");
+            client.assert(Number.isInteger(response.body.total) && response.body.total >= 0 && response.body.pages === Math.ceil(response.body.total / 20), "Invalid totals");
+            client.log("HTTP-CHECK PASS [smoke] suppression list");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] suppression list");
+            throw error;
+        }
+    });
+%}
+
+# Omitted paging uses the same bounded envelope with page 1 and size 25.
+### [smoke] Default suppression page
+GET {{base}}/api/admin/mail/suppressions
+Accept: application/json
+
+> {%
+    client.test("[smoke] default suppression list", () => {
+        try {
+            client.assert(response.status === 200 && response.body.items.length <= 25, String(response.status));
+            client.assert(response.body.page === 1 && response.body.size === 25 && response.body.pages === Math.ceil(response.body.total / 25), "Invalid default paging");
+            client.log("HTTP-CHECK PASS [smoke] default suppression list");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] default suppression list");
+            throw error;
+        }
+    });
+%}
+
+# Invalid integers, arrays, unsupported sizes and values above the bounds return 422 before queries.
+### [negative] Suppression page above the bound
+GET {{base}}/api/admin/mail/suppressions?page=100001&size=20
+Accept: application/json
+
+> {%
+    client.test("[negative] invalid suppression page", () => {
+        try {
+            client.assert(response.status === 422 && response.body.type === "about:blank" && response.body.code === "validation", String(response.status));
+            client.assert(response.body.violations.some(item => item.field === "page" && item.code === "invalid"), "Missing page violation");
+            client.log("HTTP-CHECK PASS [negative] invalid suppression page");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] invalid suppression page");
+            throw error;
+        }
+    });
+%}
+
+### [negative] Lifting an unknown block
+DELETE {{base}}/api/admin/mail/suppressions/00000000-0000-4000-8000-000000000000
+Origin: {{base}}
+Content-Type: application/json
+
+> {%
+    client.test("[negative] unknown block", () => {
+        try {
+            client.assert(response.status === 404 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] unknown block");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] unknown block");
+            throw error;
+        }
+    });
+%}
+
+# An authenticated resume DELETE is deliberately absent: it can lift a real safety stop.
+# MailDeliverabilityApiTest::testOnlyTheAdministratorSeesAndLiftsSuppressions covers absent-hold 404;
+# testResumingAHeldNewsletterAuditsTheActorOnce covers successful resume and a second absent-hold 404.
+# The Origin-negative request below is safe and continues to represent the operation in this collection.
+
+### [negative] A mutation without the site Origin is refused
+DELETE {{base}}/api/admin/mail/newsletter-hold
+Content-Type: application/json
+
+> {%
+    client.test("[negative] missing origin", () => {
+        try {
+            client.assert(response.status === 403 && response.body.type === "about:blank", String(response.status));
+            client.log("HTTP-CHECK PASS [negative] missing origin");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [negative] missing origin");
+            throw error;
+        }
+    });
+%}

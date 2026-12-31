@@ -1,0 +1,8 @@
+<bx-admin-kpi-tile
+  icon="mail"
+  [heading]="'admin.dashboard.kpi.mail.title' | transloco"
+  [groups]="mailGroups()"
+  [loading]="account.isLoading()"
+  [problem]="accountProblem()"
+  (retry)="account.reload()"
+/>

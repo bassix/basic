@@ -1,0 +1,37 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex min-w-0 flex-col gap-10;
+
+  .part {
+    @apply flex min-w-0 flex-col gap-4;
+
+    h3 {
+      @apply text-title text-on-surface;
+    }
+
+    ul {
+      @apply flex list-disc flex-col gap-1 pl-5 text-body-1 text-on-surface;
+    }
+  }
+
+  .pickers {
+    @apply grid min-w-0 gap-4 md:grid-cols-2;
+  }
+
+  .subject {
+    @apply flex flex-wrap gap-x-2 gap-y-1 text-body-2 text-on-surface-variant;
+  }
+
+  .subject strong {
+    @apply text-on-surface;
+  }
+
+  .text {
+    @apply whitespace-pre-wrap break-words text-body-2 text-on-surface-variant;
+  }
+
+  .swatch {
+    @apply mr-2 inline-block size-4 rounded-sm border border-outline-variant bg-current align-middle;
+  }
+}

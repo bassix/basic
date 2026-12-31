@@ -1,0 +1,2419 @@
+{
+  "motionScenes": {
+    "title": "Continuous motion",
+    "when": "Illustrate one idea in a public section. Keep navigation, forms and the admin area still.",
+    "limits": "Cycles: {{minPeriod}}–{{maxPeriod}} s. Per scene: {{parts}} parts, {{nodes}} nodes. In view: {{visibleParts}} moving parts. Lazy runtime: {{runtimeBytes}} bytes maximum.",
+    "running": "Running",
+    "still": "Authored still frame",
+    "stress": "64-part scene",
+    "lineOne": "Draw the complete idea first.",
+    "lineTwo": "Then let motion explain it.",
+    "lineThree": "Every scene can stand still.",
+    "kinds": {
+      "rotate": "Rotation",
+      "pulse": "Pulse",
+      "ticker": "Ticker",
+      "sequence": "Sequence",
+      "hop": "Hopping dot",
+      "travel": "Path travel"
+    },
+    "options": {
+      "title": "Control options",
+      "page": {
+        "title": "One sign per page",
+        "when": "The default: the scenes share one sign. It stands at a scene whose lower corner is in sight."
+      },
+      "placed": {
+        "title": "Placed by the page",
+        "when": "Place bx-motion-pause where the page wants its sign; the scenes then show none."
+      },
+      "overlay": {
+        "title": "Overlay control",
+        "when": "Use an overlay when one scene needs a control of its own and leaves a clear corner for it."
+      },
+      "backdrop": {
+        "title": "Decorative backdrop",
+        "when": "Use a backdrop without pointer events; its overlay control remains clickable."
+      },
+      "stagger": {
+        "title": "Staggered series",
+        "when": "Use four parts with one score entry to start them in document order, one second apart."
+      }
+    },
+    "looks": {
+      "title": "Looks of the pause sign",
+      "when": "The quiet sign is the default: small, without a box, and visible on any ground because it brings its own outline. Choose look=\"boxed\" where the control should catch the eye.",
+      "quiet": "Quiet (default)",
+      "boxed": "Framed",
+      "surface": "On the page",
+      "colour": "On a colour",
+      "picture": "On a picture"
+    }
+  },
+  "toc": {
+    "button": "Contents",
+    "label": "Style guide contents"
+  },
+  "presets": {
+    "basic": "Basic",
+    "indigo": "Indigo",
+    "terracotta": "Terracotta",
+    "sunset": "Sunset"
+  },
+  "themes": {
+    "use": "Use this theme",
+    "light": "Light",
+    "dark": "Dark",
+    "stage": "{{theme}}, {{scheme}} scheme",
+    "panels": {
+      "basic": {
+        "heading": "Simple, fast and made to last.",
+        "text": "The starting point: clear orange and blue on a calm, warm page."
+      },
+      "indigo": {
+        "heading": "Calm focus for deep work.",
+        "text": "Cool indigo and violet keep long sessions easy on the eyes."
+      },
+      "terracotta": {
+        "heading": "Warm, grounded and handmade.",
+        "text": "Earthy red and clay brown give pages a crafted feel."
+      },
+      "sunset": {
+        "heading": "Bold energy from first light.",
+        "text": "Orange and amber turn every call to action into a glow."
+      }
+    },
+    "sample": {
+      "primary": "Get started",
+      "secondary": "Learn more",
+      "tertiary": "Skip",
+      "cardTitle": "Release notes",
+      "cardText": "Fresh colors, same components.",
+      "chip": "New"
+    }
+  },
+  "frame": {
+    "when": "When to use:",
+    "code": "Code"
+  },
+  "sections": {
+    "colorRoles": {
+      "title": "Color roles",
+      "when": "Pick a role by its job, never a color, and pair only roles whose contrast is listed here."
+    },
+    "colorPalettes": {
+      "title": "Tonal palettes",
+      "when": "Read a palette to see where a role comes from; components use roles, never single tones."
+    },
+    "themes": {
+      "title": "Themes",
+      "when": "Pick the look of the whole site: each theme is a complete design in light and dark, shown here as it appears on a page."
+    },
+    "spacing": {
+      "title": "Spacing",
+      "when": "Use these steps for every gap, padding and margin, and no value in between."
+    },
+    "typeScale": {
+      "title": "Type scale",
+      "when": "Use one of these styles for every text size, and its mobile variant on narrow screens."
+    },
+    "radius": {
+      "title": "Radii",
+      "when": "Round every corner with one of these radii so that shapes stay consistent."
+    },
+    "elevation": {
+      "title": "Elevation",
+      "when": "Lift an element with one of these shadows only when it floats above the page."
+    },
+    "textureGlass": {
+      "title": "Texture and glass",
+      "when": "Use the glass utility for a card or a bar that floats over the textured page, and the solid fallback where nothing may show through."
+    },
+    "focusRing": {
+      "title": "Focus ring",
+      "when": "Show the focus ring on every element that can be reached with the keyboard."
+    },
+    "motion": {
+      "title": "Motion",
+      "when": "Take the duration from this list and switch the motion off for visitors who prefer reduced motion."
+    },
+    "typography": {
+      "title": "Typography elements",
+      "when": "Write content with these elements so that headings, quotes and inline text look the same everywhere."
+    },
+    "lists": {
+      "title": "Lists",
+      "when": "Use a list when several items belong together: bullets for any order, numbers for steps, terms for definitions."
+    },
+    "layers": {
+      "title": "Layer order and the @apply rule",
+      "when": "Read this before you write a stylesheet, because it decides which rule wins."
+    },
+    "ownComponent": {
+      "title": "Add your own component",
+      "when": "Follow these steps whenever the starter lacks a component that your site needs."
+    },
+    "breakpoints": {
+      "title": "Breakpoints and frame tokens",
+      "when": "Use a breakpoint where the layout changes, and take every page width and gutter from the frame tokens, never from a number of your own."
+    },
+    "quotes": {
+      "title": "Quotes",
+      "when": "Use a semantic blockquote for text quoted from another source. Keep the sender’s own reply in paragraphs around it."
+    }
+  },
+  "colors": {
+    "tableLabel": "Color roles table",
+    "caption": "Color roles with variable, value and contrast in light and dark",
+    "role": "Role and variable",
+    "variable": "Variable",
+    "light": "Light",
+    "dark": "Dark",
+    "contrast": "Contrast",
+    "with": "with",
+    "pass": "pass, needs {{min}}:1",
+    "none": "no required pairing",
+    "seed": "Seed"
+  },
+  "type": {
+    "sample": "Clear and short",
+    "dense": "Dense scale of the admin area",
+    "size": "size",
+    "lineHeight": "line height",
+    "weight": "weight",
+    "mobile": "Mobile"
+  },
+  "focus": {
+    "live": "Press Tab to focus me",
+    "shown": "Ring shown",
+    "text": "The ring is 2 px wide, sits 2 px away from the element and uses the role focus-ring."
+  },
+  "motion": {
+    "caption": "Motion durations",
+    "name": "Name",
+    "duration": "Duration",
+    "use": "Use",
+    "uses": {
+      "fast": "Hover, focus and other quick state changes",
+      "base": "Opening and closing of menus and dialogs",
+      "reveal": "Letter reveal of the hero name"
+    },
+    "reduced": "With prefers-reduced-motion all motion is off and the end state shows at once."
+  },
+  "textureGlass": {
+    "caption": "Texture opacities and the limits of the design system",
+    "variable": "Variable",
+    "value": "Value",
+    "limit": "Limit",
+    "glass": "Glass",
+    "glassText": "Translucent fill, blurred backdrop, hairline and soft shadow (utility glass).",
+    "solid": "Solid fallback",
+    "solidText": "The same card without transparency (utility glass-solid).",
+    "reduced": "Where backdrop-filter is unsupported, and with prefers-reduced-transparency, every glass surface shows the solid fill; the contrast pairs are checked on that fill."
+  },
+  "typography": {
+    "smoothing": "Document-wide rendering for website and admin; auto keeps the browser default.",
+    "heading": "Heading level {{level}}",
+    "lead": "A lead paragraph introduces the page and is set larger than the body text.",
+    "paragraph": "Body text fills its container. A reading measure applies only to blog and news article bodies.",
+    "small": "Small print for notes and captions.",
+    "quote": "Less, but better.",
+    "cite": "Dieter Rams",
+    "linkDefault": "Default link",
+    "linkHover": "Hover",
+    "linkFocus": "Focus",
+    "linkActive": "Active",
+    "linkVisited": "Visited",
+    "strong": "Strong importance",
+    "em": "Emphasis",
+    "code": "inline code",
+    "mark": "Highlighted text",
+    "abbrTitle": "HyperText Markup Language",
+    "del": "Removed text",
+    "ins": "Added text"
+  },
+  "lists": {
+    "item": "Item {{n}}",
+    "nested": "Nested item {{n}}",
+    "step": "Step {{n}}",
+    "term": "Term {{n}}",
+    "description": "Description of term {{n}}"
+  },
+  "layers": {
+    "order": "Each app sets the order theme, base, components, utilities once, before all imports. Later layers win over earlier ones.",
+    "apply": "@apply puts its declarations right into your rule and stays outside every layer, so a component rule always wins over the layered base styles. This is intended.",
+    "rule": "A component stylesheet starts with @reference and then holds selectors with @apply lines only. Colors, lengths and arbitrary values in square brackets are not allowed; yarn lint:styles rejects them."
+  },
+  "ownComponent": {
+    "steps": {
+      "folder": "Create one folder per component with four files: name.ts, name.html, name.scss and name.spec.ts.",
+      "selector": "Give the component the selector prefix bx-, standalone, OnPush change detection and signals.",
+      "stylesheet": "Start the stylesheet with @reference \"#basic.css\"; and style with @apply only, using roles and tokens.",
+      "texts": "Put every visible text and every aria-label into the translation files of all seven languages.",
+      "spec": "Write a spec that covers each state and the accessible name.",
+      "entry": "Add the style guide entry in the same pull request, with heading, a line on when to use it, example and code."
+    }
+  },
+  "notes": {
+    "title": "Keyboard and screen reader"
+  },
+  "actions": {
+    "buttons": {
+      "title": "Buttons",
+      "when": "Use a button for an action on this page, and the primary style only for the main action."
+    },
+    "links": {
+      "title": "Links",
+      "when": "Use a link to go to another page or place, and a button when something happens on this page.",
+      "current": "Current page",
+      "external": "External link"
+    },
+    "icons": {
+      "title": "Icons",
+      "when": "Use an icon to support a label and never to replace it; an icon without text needs an accessible name.",
+      "list": "Available icons",
+      "labelled": "An icon that stands alone gets a name for screen readers.",
+      "labelName": "Error"
+    },
+    "states": {
+      "caption": "Buttons by variant and state",
+      "variant": "Variant",
+      "normal": "Normal",
+      "hover": "Hover",
+      "focus": "Focus",
+      "active": "Pressed",
+      "disabled": "Disabled",
+      "loading": "Loading",
+      "visited": "Visited"
+    },
+    "variants": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "tertiary": "Tertiary",
+      "danger": "Danger"
+    },
+    "labels": {
+      "send": "Send",
+      "save": "Save",
+      "skip": "Skip",
+      "delete": "Delete"
+    },
+    "sizes": {
+      "title": "Sizes",
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "withIcon": {
+      "title": "With icon",
+      "send": "Send message",
+      "download": "Download",
+      "next": "Next"
+    },
+    "iconOnly": {
+      "title": "Icon buttons",
+      "add": "Add item",
+      "search": "Search",
+      "close": "Close",
+      "delete": "Delete item"
+    },
+    "group": {
+      "title": "Button group",
+      "name": "Message actions"
+    },
+    "try": {
+      "title": "Try it",
+      "button": "Press me",
+      "count": "Pressed: {{count}}",
+      "busy": "Show the loading state"
+    },
+    "notes": {
+      "button": {
+        "tab": "Tab moves focus to a button, and Enter or Space presses it.",
+        "disabled": "A disabled button is skipped by Tab and announced as unavailable.",
+        "loading": "A loading button stays focusable, is announced as busy and ignores presses until it is done.",
+        "pressed": "A toggle button sets pressed: the native button then carries aria-pressed true or false; without it no state is announced.",
+        "iconOnly": "An icon button is read by its name, such as \"Delete item\"; the icon itself is hidden from screen readers.",
+        "group": "A button group is announced with its name before the first button, and each button keeps its own Tab stop."
+      },
+      "link": {
+        "tab": "Tab moves focus to a link, and Enter follows it.",
+        "external": "A link that opens a new tab says so to screen readers and shows an icon.",
+        "current": "The link to the current page carries aria-current and is highlighted with a background, not only with another text color.",
+        "underline": "The underline marks a link without relying on color."
+      },
+      "icon": {
+        "decorative": "An icon is decorative by default and hidden from screen readers; the text next to it names the action.",
+        "labelled": "An icon that stands alone gets a label and is read as an image with that name.",
+        "source": "The icons are Material Symbols Rounded, weight 300, stored as inline SVG in the code; there is no font file and no request to another server. WhatsApp is a brand glyph and may remain filled."
+      }
+    },
+    "bar": {
+      "title": "Action bar",
+      "when": "Use it above a list: search, filters, a status line and the primary actions share one bottom edge and wrap on small screens.",
+      "search": "Search",
+      "status": "Status",
+      "language": "Language",
+      "all": "All",
+      "matches": "12 entries",
+      "create": "New entry",
+      "navigationTitle": "Navigation controls",
+      "navigationHint": "Use a native link with button geometry beside search and creation controls.",
+      "selectionTitle": "Selection actions",
+      "selectionHint": "Search, filters and bulk actions share one row. While entries are selected, the bar stands in the same place and the list does not move. What does not fit is under “More”. On a phone the filters stay and the bar stands at the lower edge.",
+      "summaryTitle": "Count and explanation",
+      "summaryHint": "Open optional context below the count across the full content pane."
+    },
+    "handles": {
+      "title": "Drag handles",
+      "when": "Use the shared pointer handle beside a wrapping name and a row menu. The menu provides the keyboard alternative.",
+      "dragging": "Dragging",
+      "rows": "Row with handle and actions",
+      "drag": "Drag {{name}}",
+      "actionsFor": "Actions for {{name}}",
+      "selected": "Selected folder",
+      "drop-target": "Drop target",
+      "spacer": "Reserved handle column",
+      "long": "A folder with a long name that wraps across several lines",
+      "deep": "Deeply nested folder"
+    }
+  },
+  "forms": {
+    "radioLayout": {
+      "title": "Radio layout",
+      "when": "Keep choices in a column or let them wrap across a row."
+    },
+    "fields": {
+      "title": "Form fields",
+      "when": "Wrap every field in a form field so that its label, help text and error message belong to it."
+    },
+    "choices": {
+      "title": "Checkbox, radio and switch",
+      "when": "Use a checkbox for yes-or-no options, radio buttons to pick one of a few, and a switch for a setting that applies at once.",
+      "checkbox": "Checkbox",
+      "radio": "Radio buttons",
+      "switch": "Switch",
+      "newsletter": "Subscribe to the newsletter",
+      "unchecked": "Send me a copy",
+      "disabled": "Not available",
+      "terms": "I accept the terms",
+      "termsError": "Accept the terms to send the form.",
+      "reply": "Reply by",
+      "replyHint": "Use the arrow keys to change the choice.",
+      "replies": {
+        "email": "E-mail",
+        "phone": "Phone",
+        "post": "Post"
+      },
+      "selected": "Selected: {{value}}",
+      "notifications": "E-mail notifications",
+      "off": "Weekly summary",
+      "switchNote": "A switch takes effect at once, so it has no required or error state."
+    },
+    "search": {
+      "title": "Search field",
+      "when": "Use a search field when visitors should find content by typing words.",
+      "label": "Search the site",
+      "placeholder": "Search",
+      "result": "You searched for: {{query}}",
+      "sample": "opening hours"
+    },
+    "states": {
+      "title": "States",
+      "normal": "Normal",
+      "hover": "Hover",
+      "focus": "Focus",
+      "disabled": "Disabled",
+      "readonly": "Read-only",
+      "required": "Required",
+      "hint": "Help text",
+      "error": "Error with message",
+      "checked": "Checked"
+    },
+    "labels": {
+      "name": "Name",
+      "email": "E-mail address",
+      "message": "Message",
+      "topic": "Topic"
+    },
+    "hintText": "We use it to greet you on the start page.",
+    "errorText": "The e-mail address needs an @.",
+    "sample": {
+      "name": "Ada Lovelace",
+      "message": "Hello, I have a question about your offer."
+    },
+    "types": {
+      "title": "Input types",
+      "text": "Text",
+      "email": "E-mail",
+      "password": "Password",
+      "tel": "Phone",
+      "url": "Web address",
+      "number": "Number",
+      "date": "Date",
+      "time": "Time"
+    },
+    "more": {
+      "messageHint": "Tell us in a few sentences what you need.",
+      "choose": "Choose a topic"
+    },
+    "topics": {
+      "general": "General question",
+      "support": "Support",
+      "press": "Press"
+    },
+    "notes": {
+      "field": {
+        "label": "The label is tied to the field: a click on it focuses the field, and a screen reader reads it with the field.",
+        "description": "The help text and the error message are read after the label, and an invalid field is announced as invalid.",
+        "live": "A new error message is announced politely without moving focus.",
+        "required": "A required field carries the required attribute; the asterisk is only a visual hint.",
+        "placeholder": "A placeholder never replaces the label."
+      },
+      "choice": {
+        "toggle": "Tab moves to a checkbox or switch, and Space toggles it.",
+        "radio": "Tab enters a radio group at the selected button, the arrow keys move and select, and Tab leaves the group.",
+        "state": "A checkbox is announced as checked or not checked, and a switch as on or off.",
+        "error": "An error message belongs to the field and is read with it."
+      },
+      "search": {
+        "enter": "Enter submits the search; the clear button appears once there is text and is the next Tab stop.",
+        "clear": "The clear button returns focus to the field.",
+        "region": "The field is announced as a search region with its name."
+      }
+    },
+    "material": {
+      "title": "Material outline field",
+      "text": "The Material form field in its outline variant uses the same color roles as our field. Material keeps its own height and floating label."
+    },
+    "controls": {
+      "input": "Input",
+      "textarea": "Textarea",
+      "select": "Select",
+      "search": "Search field"
+    },
+    "errors": {
+      "textarea": "Write at least one sentence.",
+      "select": "Choose a topic so that we can answer.",
+      "radio": "Pick a way to reply.",
+      "search": "Enter a word to search for."
+    },
+    "hints": {
+      "select": "We send your message to the right team.",
+      "checkbox": "You can unsubscribe at any time.",
+      "switch": "We send at most one e-mail a week.",
+      "search": "The search looks at titles and texts."
+    },
+    "examples": {
+      "state": "State of the example",
+      "states": {
+        "empty": "Empty",
+        "filled": "Filled",
+        "invalid": "Field errors",
+        "submitting": "Sending",
+        "error": "Error message"
+      },
+      "contact": {
+        "title": "Contact form",
+        "when": "Use it as the model of a public form that a visitor sends: few fields, a privacy notice and one clear button."
+      },
+      "signIn": {
+        "title": "Sign-in form",
+        "when": "Use it as the model of a form that signs a person in: two fields that password managers fill and one message for every refusal.",
+        "email": "E-mail address",
+        "password": "Password",
+        "submit": "Sign in",
+        "error": {
+          "email": "Enter a valid e-mail address.",
+          "password": "Enter your password."
+        },
+        "refused": {
+          "title": "Sign-in failed",
+          "text": "The e-mail address or the password is not correct, or this account cannot sign in. Please check your entries and try again."
+        },
+        "forgot": "Forgot your password?"
+      },
+      "operator": {
+        "title": "Operator form",
+        "when": "Use it as the model of a long admin form: sections with a heading, fieldsets with a legend, selects with translated options and two columns from medium width.",
+        "note": "The made-up record is a GmbH with a company website: so the register details are required, the person responsible for content is hidden, and the contact person is the owner.",
+        "section": {
+          "company": "Company",
+          "people": "People and roles",
+          "address": "Address",
+          "publicContacts": "Public contacts",
+          "internal": "Internal recipients",
+          "transport": "Mail transport",
+          "legal": "Legal details",
+          "developer": "Website development and agency"
+        },
+        "field": {
+          "legalName": "Legal name",
+          "tradeName": "Trade name",
+          "legalForm": "Legal form",
+          "offering": "Offering",
+          "street": "Street",
+          "houseNumber": "House number",
+          "addressSuffix": "Address suffix",
+          "postalCode": "Postal code",
+          "city": "City",
+          "region": "Region",
+          "countryCode": "Country code (ISO, e.g. DE)",
+          "publicEmail": "Public e-mail address",
+          "publicPhone": "Public phone",
+          "mobile": "Mobile",
+          "whatsapp": "WhatsApp",
+          "fax": "Fax",
+          "website": "Website (https)",
+          "contactRecipients": "Recipients of contact requests",
+          "systemRecipients": "Recipients of system notices",
+          "moderationRecipients": "Recipients of moderation notices",
+          "fromAddress": "Sender address",
+          "bounceAddress": "Bounce address",
+          "publicReplyAddress": "Reply address",
+          "registerCourt": "Register court",
+          "registerNumber": "Register number",
+          "vatId": "VAT ID",
+          "economicId": "Business ID",
+          "supervisoryAuthority": "Supervisory authority",
+          "professionalInfo": "Professional information",
+          "dpoName": "Data protection officer",
+          "dpoEmail": "E-mail of the data protection officer (internal)",
+          "responsibleAddress": "Address of the person responsible for content",
+          "hostingProvider": "Hosting provider",
+          "hostingCountry": "Hosting country",
+          "developerCompany": "Company",
+          "developerStreet": "Street and house number",
+          "developerPostalCode": "Postal code",
+          "developerCity": "City",
+          "developerCountryCode": "Country code (ISO, e.g. DE)",
+          "developerPhone": "Phone",
+          "developerEmail": "E-mail address",
+          "developerUrl": "Website (https)"
+        },
+        "legalForm": {
+          "sole_proprietor": "Sole proprietor",
+          "gbr": "Civil-law partnership (GbR)",
+          "partg": "Professional partnership (PartG)",
+          "ohg": "General partnership (OHG)",
+          "kg": "Limited partnership (KG)",
+          "gmbh": "Limited liability company (GmbH)",
+          "ug": "Entrepreneurial company (UG)",
+          "gmbh_co_kg": "GmbH & Co. KG",
+          "ag": "Stock corporation (AG)",
+          "se": "European company (SE)",
+          "eg": "Registered cooperative (eG)",
+          "ev": "Registered association (e. V.)",
+          "other": "Other"
+        },
+        "offering": {
+          "company": "Company website",
+          "freelance": "Freelance services",
+          "editorial": "Editorial content"
+        },
+        "person": {
+          "name": "Name",
+          "address": "Address",
+          "email": "E-mail address (internal)",
+          "phone": "Phone (internal)"
+        },
+        "role": {
+          "owner": "Owner",
+          "representative": "Representative {{number}}",
+          "contactPerson": "Contact person",
+          "responsiblePerson": "Person responsible for content"
+        },
+        "choose": "Choose",
+        "error": {
+          "required": "This field is required.",
+          "email": "Enter a valid e-mail address.",
+          "pattern": "This value does not have the expected format.",
+          "too_short": "This value is too short.",
+          "too_long": "This value is too long.",
+          "invalid": "This value is not valid."
+        },
+        "internalNote": "Internal: never shown on the website.",
+        "recipient": "Address {{number}}",
+        "sameAsOwner": "Same as owner",
+        "invalid": "Please check the marked fields.",
+        "saveFailed": "The details could not be saved. Please try again in a moment.",
+        "save": "Save",
+        "values": {
+          "legalName": "Example Studio GmbH",
+          "tradeName": "Example Studio",
+          "owner": {
+            "name": "Alex Example",
+            "address": "Meßweg 7, 41542 Dormagen",
+            "email": "alex@example.com",
+            "phone": "+49 221 4710100"
+          },
+          "street": "Meßweg",
+          "houseNumber": "7",
+          "postalCode": "41542",
+          "city": "Dormagen",
+          "countryCode": "DE",
+          "publicEmail": "hello@example.com",
+          "publicEmailWrong": "hello@example",
+          "publicPhone": "+49 221 4710142",
+          "website": "https://example.com",
+          "websiteWrong": "example.com",
+          "contactRecipients": "office@example.com",
+          "systemRecipients": "it@example.com",
+          "fromAddress": "noreply@example.com",
+          "bounceAddress": "bounce@example.com",
+          "publicReplyAddress": "hello@example.com",
+          "registerCourt": "Amtsgericht Neuss",
+          "registerNumber": "HRB 000000",
+          "vatId": "DE000000000",
+          "hostingProvider": "Example Hosting",
+          "hostingCountry": "DE"
+        },
+        "noteMore": "Left out: the live preview, the buttons that add or remove a representative or a recipient, and the save status.",
+        "developerNote": "Optional. Name the agency that developed this website. Once a company is entered, the details appear as a separate section at the end of the legal notice and as the line “Developed by …” in the footer. Without a company nothing is shown.",
+        "hint": {
+          "developerPhone": "With the country code, for example +49 for Germany.",
+          "developerUrl": "Complete address starting with https://. The line in the footer links to it."
+        }
+      },
+      "notes": {
+        "inert": "The examples send nothing: they have no action; the button submits nothing, and every value is made up.",
+        "real": "Names, autocomplete values, labels and messages are those of the real form; the real form lives in its feature and is placed as the code shows.",
+        "states": "The state switch shows the form empty, filled, with field errors, while it sends and with the message of a refusal."
+      },
+      "values": {
+        "name": "Alex Example",
+        "email": "alex@example.com",
+        "emailWrong": "alex@example",
+        "subject": "Opening hours",
+        "message": "Hello, are you also open on Saturdays? Kind regards, Alex",
+        "password": "example-password-1"
+      }
+    },
+    "upload": {
+      "title": "File upload",
+      "when": "Use this box to choose or drop files. The parent checks the allowed types, sizes and count."
+    }
+  },
+  "navigation": {
+    "site": {
+      "title": "Navigation",
+      "when": "Use navigation for the main routes of the site, on top for a few sections or at the side for a long list.",
+      "top": "Top navigation",
+      "side": "Side navigation"
+    },
+    "menu": {
+      "title": "Menu button",
+      "when": "Use a menu button for a short list of actions on one object; use navigation for links to pages.",
+      "reason": "The home page cannot be deleted."
+    },
+    "breadcrumbs": {
+      "title": "Breadcrumbs",
+      "when": "Use breadcrumbs on pages that are two or more levels below the start page, to show where the visitor is."
+    },
+    "breadcrumbsMuted": {
+      "title": "Breadcrumbs, muted",
+      "when": "Use the muted trail where the ancestor links should recede, such as in a compact page head, also on a dark band."
+    },
+    "pagination": {
+      "columnWidth": "Column width",
+      "title": "Pagination",
+      "when": "Use pagination to split a long list into pages that can be reached directly.",
+      "first": "First page",
+      "middle": "Middle page",
+      "last": "Last page"
+    },
+    "tabs": {
+      "title": "Tabs",
+      "when": "Use tabs to switch between a few views of the same content on one page."
+    },
+    "accordion": {
+      "title": "Accordion",
+      "when": "Use an accordion for answers and details that most visitors do not need to read in full.",
+      "group": "Exclusive group: one item open at a time"
+    },
+    "language": {
+      "title": "Language switcher",
+      "when": "Use the full-size language switcher where there is room for it, such as the footer, so a visitor can read the same page in another language.",
+      "live": "The full-size language switcher sits in the footer of this page. Switch the language there: the address keeps /styleguide and the anchor.",
+      "tableLabel": "Language links of this page",
+      "caption": "Where each language link of the switcher goes from this page",
+      "language": "Language",
+      "target": "Link target"
+    },
+    "headerMenus": {
+      "title": "Header menus",
+      "when": "Use the compact language and appearance menus in the header bar, where the full-size switchers would take too much width; the full-size switchers stay in the footer and in the menu overlay of small screens.",
+      "live": "These are the real menus of the header. Choose a language to open this page in it, or an appearance to change the scheme and the theme."
+    },
+    "skip": {
+      "title": "Skip link",
+      "when": "Use a skip link as the first element of every page, so keyboard users can jump past the header.",
+      "try": "The real skip link is invisible until it has focus. Reload this page and press Tab once to see it at the top left. Here it is shown in the flow of the page."
+    },
+    "states": {
+      "title": "States",
+      "normal": "Normal",
+      "hover": "Hover",
+      "focus": "Focus",
+      "open": "Open"
+    },
+    "demo": {
+      "main": "Example site",
+      "handbook": "Handbook",
+      "breadcrumb": "Breadcrumb",
+      "pagination": "Pagination",
+      "home": "Home",
+      "services": "Services",
+      "consulting": "Consulting",
+      "training": "Training",
+      "support": "Support",
+      "projects": "Projects",
+      "contact": "Contact",
+      "overview": "Overview",
+      "guides": "Guides",
+      "start": "Getting started",
+      "reference": "Reference",
+      "actions": {
+        "label": "Actions",
+        "rename": "Rename",
+        "duplicate": "Duplicate",
+        "archive": "Archive",
+        "delete": "Delete",
+        "none": "No action chosen yet.",
+        "last": "Last action: {{action}}"
+      },
+      "tabs": {
+        "label": "Delivery",
+        "overview": "Overview",
+        "details": "Details",
+        "reviews": "Reviews",
+        "overviewText": "We deliver within two to three working days.",
+        "detailsText": "Parcels up to 30 kg are delivered to your door.",
+        "reviewsText": "Customers rate the delivery 4.8 out of 5."
+      },
+      "faq": {
+        "included": {
+          "question": "What is included?",
+          "answer": "The price covers the product, the delivery and a first set-up call."
+        },
+        "duration": {
+          "question": "How long does it take?",
+          "answer": "Most orders arrive within three working days."
+        },
+        "cancel": {
+          "question": "Can I cancel?",
+          "answer": "Yes. You can cancel free of charge until the order is shipped."
+        }
+      }
+    },
+    "notes": {
+      "site": {
+        "landmark": "The navigation is a landmark with a name, so a screen reader user can jump to it from the list of landmarks.",
+        "disclosure": "A submenu button announces whether it is expanded; Enter or Space opens and closes it, and Tab moves on through the links.",
+        "escape": "Escape closes the open submenu and puts focus back on its button.",
+        "current": "The link to the current page carries aria-current and a background, not only another text color."
+      },
+      "menu": {
+        "open": "Enter, Space or the Down arrow opens the menu and moves focus to the first item; the Up arrow opens it at the last item.",
+        "arrows": "The Up and Down arrows move between the items and wrap around; Home and End jump to the first and the last item.",
+        "escape": "Escape closes the menu and returns focus to the button; Tab closes it and moves on.",
+        "role": "Only this action menu uses the menu role; a list of links stays a navigation.",
+        "disabled": "A disabled entry looks like a disabled button and the arrow keys skip it; name the reason with aria-describedby."
+      },
+      "breadcrumbs": {
+        "landmark": "The breadcrumbs are a landmark with a name.",
+        "list": "The steps are an ordered list, so a screen reader announces the number of steps.",
+        "current": "The last step is the current page: it is text, not a link, and carries aria-current=\"page\"."
+      },
+      "pagination": {
+        "landmark": "The pagination is a landmark with a name; each page link is named \"Page 3\", not only \"3\".",
+        "current": "The current page carries aria-current=\"page\" and a background, not only another text color.",
+        "disabled": "On the first and last page, Previous and Next stay in place as unavailable links that Tab skips."
+      },
+      "tabs": {
+        "tab": "Tab moves into the tab list on the selected tab only; the next Tab goes to the content of the panel.",
+        "arrows": "The Left and Right arrows move to the previous and next tab and wrap around; Home and End jump to the first and the last tab.",
+        "panel": "Each tab controls a panel, and the panel is named by its tab.",
+        "activation": "A tab is selected as soon as it has focus, so the panel always matches the focused tab."
+      },
+      "accordion": {
+        "native": "An item is a native details element: Enter or Space on the summary opens and closes it, and a screen reader announces it as expanded or collapsed.",
+        "group": "Items with the same name belong to a group: opening one closes the others.",
+        "motion": "The chevron turns with a short transition that stops when the visitor prefers reduced motion."
+      },
+      "language": {
+        "path": "Each link goes to the same page in the other language, with the same query string and anchor.",
+        "cookie": "A click remembers the choice in the language cookie, so the next visit to the root address opens that language.",
+        "fallback": "On a page that does not exist, the links go to the start page of each language."
+      },
+      "headerMenus": {
+        "pattern": "Each menu button announces a menu (aria-haspopup and aria-expanded); its items are menu item radios, and aria-checked marks the current choice.",
+        "keys": "Enter, Space or the Down arrow opens the menu at the chosen item; the arrow keys, Home and End move, Escape closes it and returns focus to the button, and a click outside closes it.",
+        "language": "The language items are links with hreflang and lang; a choice keeps the page, the query string and the anchor.",
+        "appearance": "System follows the setting of the device; a scheme or theme applies at once and is remembered in a cookie."
+      },
+      "skip": {
+        "first": "The skip link is the first element that Tab reaches on every page.",
+        "visible": "It is visible only while it has focus, with the focus ring and a color pair that passes the contrast check.",
+        "target": "Enter moves focus to the main area, so the next Tab starts at the content."
+      }
+    }
+  },
+  "overlays": {
+    "dialog": {
+      "title": "Dialog",
+      "when": "Use a dialog for a decision or a short task that must be finished before the visitor continues.",
+      "open": "Open dialog",
+      "heading": "Delete message?",
+      "text": "The message is removed from your inbox and cannot be restored.",
+      "cancel": "Cancel",
+      "confirm": "Delete message",
+      "removed": "The message was deleted.",
+      "openLong": "Open long dialog",
+      "longHeading": "Delete the folder ProjectDocumentationForInternationalEditorialTeamsArchive2026 and all its contents?",
+      "longText": "All files in this folder and its subfolders will be moved to the trash. The folder structure will be removed from the media library.",
+      "longDetails": "Files that are used on published pages remain in the trash until they can be safely removed. Review the files and their uses before continuing.",
+      "longAdvice": "You can cancel this operation and return to the library. Confirm only when you have checked the selected folder and its contents.",
+      "longConfirm": "Delete folder"
+    },
+    "drawer": {
+      "title": "Drawer",
+      "when": "Use a drawer for secondary content next to the page, such as filters, that the visitor can set and close.",
+      "open": "Open filters",
+      "heading": "Filters",
+      "text": "Narrow down the list of results.",
+      "inStock": "In stock",
+      "onSale": "On sale",
+      "apply": "Show results"
+    },
+    "lightbox": {
+      "title": "Lightbox",
+      "when": "Use the lightbox to view the pictures of a gallery in the full window, one at a time.",
+      "open": "Open the viewer",
+      "first": "Portrait picture",
+      "second": "Second picture"
+    },
+    "tooltip": {
+      "title": "Tooltip",
+      "when": "Use a tooltip for a short hint on an icon or a short label, never for information that is needed to continue.",
+      "hidden": "Hidden until hover or focus",
+      "shown": "Shown",
+      "price": "The price includes 19 % VAT.",
+      "priceLabel": "About the price",
+      "priceNote": "49.90 EUR"
+    },
+    "toast": {
+      "title": "Toast",
+      "when": "Use a toast to confirm an action that has finished, when the visitor needs no answer.",
+      "try": "Try it",
+      "kinds": "Kinds",
+      "show": {
+        "info": "Show information",
+        "success": "Show success",
+        "warning": "Show warning",
+        "error": "Show error"
+      },
+      "messages": {
+        "info": "Your draft is ready for review.",
+        "success": "Your message was sent.",
+        "warning": "The connection is slow.",
+        "error": "The message could not be sent. Try again."
+      },
+      "undo": "Undo",
+      "withAction": "Show toast with action"
+    },
+    "notes": {
+      "dialog": {
+        "trap": "Tab and Shift+Tab cycle inside the dialog; the page behind it cannot be reached.",
+        "escape": "Escape closes the dialog; so does the close button.",
+        "focus": "Focus moves into the dialog when it opens and returns to the button that opened it.",
+        "name": "A screen reader announces the dialog with its heading as the name.",
+        "scroll": "An outline above the actions marks content hidden below. It disappears when you reach the end."
+      },
+      "drawer": {
+        "same": "The drawer is the dialog placed at the right edge, so it is operated and announced the same way.",
+        "trap": "Tab and Shift+Tab cycle inside the drawer; the page behind it cannot be reached.",
+        "escape": "Escape closes the drawer and returns focus to the button that opened it."
+      },
+      "tooltip": {
+        "trigger": "The tooltip shows when the pointer is on the control and when it has keyboard focus, and it never takes focus.",
+        "describedby": "It is linked to the control with aria-describedby, so a screen reader reads it after the name.",
+        "escape": "Escape hides it without moving the pointer or the focus; the pointer can move onto the bubble.",
+        "only": "A tooltip never carries information alone: touch screens show no hover, so the same fact must be in the page."
+      },
+      "toast": {
+        "live": "The toast area is a polite live region that is in the page from the start, so a screen reader announces each new message.",
+        "focus": "A toast never moves focus; the dismiss button is reached with Tab like any other control.",
+        "time": "A success closes after five seconds; an info or warning stays five seconds plus 0.4 seconds per word; an error stays until it is dismissed.",
+        "pause": "A toast takes no clicks outside its button, so it never blocks the control below it. The timer stops while the pointer is on the button or focus is inside the toast.",
+        "place": "Toasts appear at the bottom right, on small screens across the width; in a form they stay above its sticky action bar (bxToastClearance on the bar), so they never cover Save."
+      },
+      "lightbox": {
+        "keys": "The arrow keys, Escape and Tab work as in a dialog; the arrow buttons have names, and stepping past either end wraps around.",
+        "phone": "Below 768 px the picture uses the full width and the arrows sit on its edges on a translucent surface, each at least 44 px; from 768 px they stand beside the picture.",
+        "original": "On a phone, View original opens the largest picture in the same tab; it is a plain link and works without script."
+      }
+    },
+    "dialogForm": {
+      "title": "Dialog with form",
+      "when": "Use it for a short task with a few fields. The fields fill the panel, the actions sit in one row with an equal gap and wrap on a phone.",
+      "open": "Open the form dialog",
+      "heading": "Invite a colleague",
+      "emailLabel": "E-mail address of the colleague who should receive the invitation to the editorial team",
+      "emailError": "Enter an address like name@example.org.",
+      "nameLabel": "Display name (optional)",
+      "cancel": "Cancel",
+      "draft": "Save draft",
+      "send": "Send invitation"
+    },
+    "snackbar": {
+      "title": "Feedback snackbar",
+      "when": "Use it to confirm that a save has finished. It appears centred at the bottom at every width and stays above a sticky form footer.",
+      "show": "Show save confirmation",
+      "message": "Your profile has been saved."
+    }
+  },
+  "display": {
+    "postCards": {
+      "title": "Public post cards",
+      "when": "Use a public post card to link to an article with a date, an image or a placeholder, and a short preview.",
+      "outlined": "Outlined post card",
+      "filled": "Filled post card",
+      "excerpt": "A short preview helps visitors choose which article to read next."
+    },
+    "cards": {
+      "title": "Card and list",
+      "when": "Use a card to group one subject with its actions, and a list for rows of the same kind.",
+      "variants": "Cards",
+      "outlined": "Outlined card",
+      "filled": "Filled card",
+      "plain": "Card without actions",
+      "text": "A card holds one subject: a heading, a short text and the actions that belong to it.",
+      "action": "Read more"
+    },
+    "lists": {
+      "title": "Lists",
+      "rows": "Latest messages",
+      "steps": "Steps to publish",
+      "first": "Welcome",
+      "firstText": "First steps with the starter",
+      "second": "Backup finished",
+      "secondText": "All files are saved",
+      "step1": "Write the text",
+      "step2": "Check the preview",
+      "step3": "Publish the page",
+      "emptyTitle": "No messages yet",
+      "emptyText": "A list without rows shows an empty state instead."
+    },
+    "table": {
+      "title": "Table",
+      "when": "Use a table to compare rows and columns; add sorting, filtering and paging for many rows.",
+      "simple": "Simple table",
+      "zebra": "Zebra stripes with footer row",
+      "interactive": "Sorting, filter and pages",
+      "empty": "Empty table",
+      "total": "Total",
+      "captionSimple": "Large cities (simple)",
+      "captionZebra": "Large cities (zebra stripes and totals)",
+      "captionInteractive": "Large cities (sortable, filterable, paged)",
+      "captionEmpty": "Large cities (no rows)",
+      "columns": {
+        "city": "City",
+        "population": "Inhabitants",
+        "area": "Area (km²)",
+        "updated": "Updated",
+        "nearby": "Nearby cities"
+      }
+    },
+    "status": {
+      "title": "Badge, chip and avatar",
+      "when": "Use a badge for a status, a chip for a short removable value, and an avatar for a person.",
+      "badges": "Badges",
+      "chips": "Chips",
+      "chipList": "Selected colors",
+      "fixed": "Fixed value",
+      "reset": "Restore chips",
+      "avatars": "Avatars",
+      "tones": {
+        "neutral": "Draft",
+        "success": "Active",
+        "warning": "Pending",
+        "error": "Failed",
+        "info": "New"
+      },
+      "chip": {
+        "red": "Red",
+        "green": "Green",
+        "blue": "Blue"
+      }
+    },
+    "format": {
+      "title": "Dates, times and numbers",
+      "when": "Use these for every date, time and number a visitor reads, so all seven languages follow the European rule.",
+      "input": "Timestamp from the API, in UTC:",
+      "caption": "The same values in the seven languages",
+      "language": "Language",
+      "date": "Date",
+      "time": "Time (Berlin)",
+      "number": "Number",
+      "percent": "Percent",
+      "wait": "Wait",
+      "live": "In the language of the page:"
+    },
+    "trend": {
+      "title": "Trend chart",
+      "when": "Use a trend chart for one or two values per day over a week to a quarter; show a single figure as a number and a comparison of names as a list.",
+      "month": "30 days with a comparison",
+      "view": "View",
+      "chart": "Chart",
+      "table": "Table",
+      "views": "Page views",
+      "visitors": "Visitors",
+      "before": "Page views before, 84 a day on average",
+      "first": "The first counted days"
+    },
+    "rank": {
+      "title": "Ranking",
+      "when": "Use a ranking for the largest few of many names with one number each; for rows with several values use the table.",
+      "top": "The first five",
+      "complete": "All ten with their share",
+      "name": "Page",
+      "count": "Views",
+      "share": "Share",
+      "home": "Home page"
+    },
+    "notes": {
+      "card": {
+        "heading": "A card is an article named by its heading; the heading level is set by the page, so the outline stays right.",
+        "actions": "The buttons of a card come after its text, in reading order and Tab order.",
+        "order": "A card is not a link as a whole; each link or button in it keeps its own Tab stop.",
+        "listSemantics": "A list is announced with its number of items, for example \"list, 2 items\".",
+        "listEmpty": "A list with no rows shows an empty state, which is read as a heading with a short explanation."
+      },
+      "table": {
+        "caption": "A table is announced with its name and size; the first column is read as the row header before each cell.",
+        "sort": "A sortable column header is a button: Tab reaches it, Enter or Space sorts, and the column is announced as sorted ascending or descending.",
+        "filter": "Typing in the filter field changes the rows; the number of rows left is announced politely.",
+        "paging": "Previous and Next are real buttons in Tab order; at the end of the range they stay focusable and are announced as unavailable.",
+        "scroll": "On a narrow screen the table keeps its columns and scrolls sideways in a region that can be focused, so the arrow keys scroll it; the page itself does not scroll sideways."
+      },
+      "status": {
+        "text": "A badge always says its status in words; the icon shape and the color only support the text.",
+        "chip": "A chip with a remove button is read as \"Remove Red, button\"; after removing a chip, focus moves to the next control.",
+        "avatar": "An avatar is read as an image with the name of the person, whether it shows a picture or the initials."
+      },
+      "format": {
+        "zone": "Times are stored in UTC and shown in the time zone of the settings, Europe/Berlin by default.",
+        "clock": "The clock has 24 hours in every language; English uses the British order of day and month.",
+        "live": "The line under the table uses the language of the page and changes with the language switch."
+      },
+      "trend": {
+        "slider": "The chart is one tab stop and is read as a slider named “Day in the chart”; the arrow keys move by a day, Page Up and Page Down by a week, Home and End go to the first and the last day, and Escape closes the values.",
+        "pointer": "A mouse shows the nearest day without aiming; after a tap the values stay until the next tap elsewhere, and the page still scrolls.",
+        "table": "The table holds every value of the chart in the same height, the newest day first; switching moves nothing on the page.",
+        "colour": "The second series is dashed and has rings instead of filled points, so the two differ even when the colours of a brand look alike; the legend shows the same marks."
+      },
+      "rank": {
+        "text": "A name is always shown as text and never as a link, because anybody can make up a requested address.",
+        "bar": "The bar compares each line with the first one and only helps the eye: screen readers read the name and the number.",
+        "long": "A long name stays on one line and ends with an ellipsis; in a dialog it may wrap and is shown completely.",
+        "room": "Reserve the height of all lines, so that a shorter list moves nothing on the page."
+      }
+    }
+  },
+  "feedback": {
+    "alerts": {
+      "title": "Alert and banner",
+      "when": "Use an alert to tell the visitor the result of an action; put it at the top for a banner.",
+      "tones": "Tones",
+      "withHeading": "With a heading, and a polite warning",
+      "messages": {
+        "info": "Opening hours change over the holidays.",
+        "success": "Your changes are saved.",
+        "warning": "Your session ends in five minutes.",
+        "error": "The message could not be sent."
+      },
+      "tone": {
+        "info": "Information",
+        "success": "Success",
+        "warning": "Warning",
+        "error": "Error"
+      },
+      "savedTitle": "Profile saved",
+      "savedText": "The new address is used from now on.",
+      "failedTitle": "Payment failed",
+      "failedText": "Check the card number and try again.",
+      "politeTitle": "Maintenance tonight",
+      "politeText": "The site is not available from 02:00 to 03:00.",
+      "roles": {
+        "title": "Role and live region",
+        "caption": "Role and live region of each tone",
+        "tone": "Tone",
+        "role": "Role",
+        "live": "Live region"
+      },
+      "try": {
+        "title": "Try it",
+        "success": "Add a success message",
+        "error": "Add an error message",
+        "clear": "Remove messages",
+        "added": {
+          "success": "The message was added.",
+          "error": "Something went wrong."
+        }
+      }
+    },
+    "loading": {
+      "title": "Skeleton, spinner and progress",
+      "when": "Use a skeleton for content of known shape, a spinner for a short unknown wait, progress for a known one.",
+      "skeletons": "Skeletons",
+      "spinners": "Spinners",
+      "progress": "Progress",
+      "messages": "Loading messages",
+      "upload": "Upload",
+      "unknown": "Preparing the file",
+      "live": "Upload in progress",
+      "advance": "Advance by 20 %",
+      "restart": "Start again"
+    },
+    "states": {
+      "title": "Empty state, error state and rate limit",
+      "when": "Use an empty state for missing content, an error state for failed loading, a rate-limit notice for a wait.",
+      "empty": {
+        "title": "Empty states",
+        "heading": "No messages yet",
+        "text": "Messages that you receive appear here.",
+        "action": "Write a message",
+        "searchHeading": "Nothing found",
+        "searchText": "Try another word or remove the filter."
+      },
+      "error": {
+        "title": "Error states",
+        "retry": "Try again",
+        "json": "The problem JSON of the first example (RFC 9457)"
+      },
+      "origin": {
+        "title": "Wrong address for forms"
+      },
+      "rate": {
+        "title": "Too many requests (429)",
+        "try": "Send too many requests",
+        "hide": "Hide the notice"
+      },
+      "problem": {
+        "title": "The service is not available",
+        "detail": "The order service does not answer. Your data is safe; try again in a few minutes."
+      }
+    },
+    "notes": {
+      "alerts": {
+        "roles": "Information and success are polite (role status) and read when the screen reader is idle; warning and error are assertive (role alert) and read at once.",
+        "tone": "An alert says its tone in words, such as \"Warning\", and shows an icon; the color is never the only sign.",
+        "dynamic": "A message is read when it appears or changes after the page has loaded; one that is already on the page is read as part of the page. A polite alert that is added later first shows an empty status region and gets its text one frame later, so screen readers announce it.",
+        "banner": "A banner is an alert at the top of the page; it keeps its role and has no close button unless the visitor can act on it."
+      },
+      "loading": {
+        "busy": "A skeleton and a spinner are marked as busy and say \"Loading\" once; the grey shapes are hidden from screen readers.",
+        "motion": "With reduced motion the skeleton and the spinner stand still, and the text still tells that something is loading.",
+        "progress": "Progress is read with its name and value, for example \"Upload, 65 %\"; a progress without a value is read as \"In progress\"."
+      },
+      "states": {
+        "empty": "An empty state is a heading with a short explanation and, if there is one, a button for the next step.",
+        "error": "An error state is an alert and is read at once; it names what failed and offers a way to try again.",
+        "problem": "The status, type and instance of the problem are listed as terms and values; the title and the detail are the message.",
+        "rate": "The notice for too many requests is polite, because the limit is expected; it states the wait once in words and does not count down."
+      }
+    }
+  },
+  "templates": {
+    "hero": {
+      "title": "Hero section",
+      "when": "Use the hero section at the top of a page for its one main statement; the page fills the slots, the template adds no content.",
+      "short": "Short name",
+      "long": "Name with 12 characters",
+      "text": "A short line below the heading.",
+      "action": "Primary action"
+    },
+    "content": {
+      "title": "Content section",
+      "when": "Use a content section for one statement with a heading, a text and a medium; alternate the text side from section to section.",
+      "left": "Text on the left",
+      "right": "Text on the right",
+      "heading": "Pages are code",
+      "text": "Every page is a component, so a change is a change of code that can be reviewed and tested.",
+      "media": "Media slot"
+    },
+    "starterPictures": {
+      "title": "Diagram and illustration",
+      "when": "Use a diagram to show how parts belong together or follow each other. It is drawn from its labels, so it speaks every language and follows the theme. Use an illustration once per topic, to say in one picture what the topic is about."
+    },
+    "tiles": {
+      "title": "Tile grid",
+      "when": "Use the tile grid for a few equal topics, each with an icon, a heading, a short text and, once the page exists, a link.",
+      "news": "News",
+      "newsText": "The latest posts of the site.",
+      "contact": "Contact",
+      "contactText": "Ways to get in touch.",
+      "admin": "Admin",
+      "adminText": "Manage the content and the settings.",
+      "link": "Read more"
+    },
+    "notes": {
+      "hero": {
+        "slots": "The slots are heading, text, actions and media; whatever the page puts there is read in that order.",
+        "heading": "The heading slot is a heading of the level set by the page; only one h1 exists per page.",
+        "empty": "A slot without content is hidden, so it leaves no gap."
+      },
+      "content": {
+        "order": "The heading comes first, then the text, then the medium, on every screen size; the side only changes the picture.",
+        "heading": "The heading is a heading of the level set by the page, one below the heading of the page.",
+        "media": "The medium is decorative or carries its own alternative text."
+      },
+      "tiles": {
+        "list": "The tiles are a list; a screen reader announces the number of items.",
+        "link": "A tile with a link has one link with a visible text; the tile as a whole is not a link.",
+        "hover": "The border turns to the primary color on hover; focus is shown on the link itself."
+      }
+    }
+  },
+  "shells": {
+    "example": "Example",
+    "themes": "Both themes are designed: the theme switch of this page shows the example in light or dark.",
+    "slots": {
+      "title": "Slots",
+      "auth": "Slots of the auth shell",
+      "slot": "Slot",
+      "selector": "Marked with",
+      "content": "What goes in",
+      "default": "nothing (the default slot)"
+    },
+    "auth": {
+      "title": "Auth shell",
+      "when": "Use it for sign-in, invitation and setup pages: a centered card with brand, heading, body and links. The app adds the form logic and the routes.",
+      "brand": "basic",
+      "heading": "Sign in",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Sign in",
+      "help": "Help",
+      "privacy": "Privacy",
+      "slots": {
+        "brand": {
+          "name": "Brand",
+          "text": "The name or logo above the card."
+        },
+        "heading": {
+          "name": "Heading",
+          "text": "The first thing in the card. The app uses an h1 here."
+        },
+        "body": {
+          "name": "Body",
+          "text": "The form, the text of an invitation or a step of the setup."
+        },
+        "links": {
+          "name": "Links",
+          "text": "Help, privacy or a language switch below the card."
+        }
+      }
+    },
+    "notes": {
+      "auth": {
+        "landmarks": "The shell has no landmarks of its own. The app puts its main element around it and uses an h1 for the heading; here the heading is a lower level because this page has its own h1.",
+        "labels": "Every field has a visible label. An error appears below its field and is announced, as described for the form field.",
+        "order": "The tab order is brand, the fields, the button and the links below the card."
+      }
+    }
+  },
+  "shellsEmail": {
+    "title": "E-mail layout",
+    "when": "The preview uses the production Twig layout and public operator data.",
+    "frame": "Server e-mail preview",
+    "example": {
+      "title": "Example",
+      "show": "Show preview"
+    },
+    "tokens": {
+      "title": "Token set",
+      "text": "The values come from design/tokens.email.json, which yarn tokens:build generates from the token source: fixed colors of the light scheme and sizes in pixels, no CSS variables.",
+      "caption": "Colors of the e-mail token set",
+      "role": "Role",
+      "value": "Color",
+      "font": "Font stack, system fonts only because mail clients do not load the web font:"
+    },
+    "limits": {
+      "title": "Limits",
+      "light": "Light scheme only: a dark variant is not offered.",
+      "dark": "The dark mode of a mail client is not controlled; some clients invert colors on their own.",
+      "tables": "The layout is a table, 680 pixels wide and fluid below that, because older clients do not support modern layout.",
+      "resources": "The public brand image is the only external resource; no web fonts or tracking.",
+      "escape": "Twig escapes plaintext fields. Only the selected template and language are rendered."
+    },
+    "preview": {
+      "template": "Template",
+      "language": "Language",
+      "loading": "Loading preview…",
+      "error": "The preview could not be loaded.",
+      "html": "HTML preview"
+    }
+  },
+  "site": {
+    "header": {
+      "title": "Page header",
+      "when": "Use it as the header of every public page. The website sets its options once (navigation beside the logo or in the middle, or none; account entry; logo); the examples below switch them live. Below 1024 px the bar keeps the logo, the account entry and a menu button.",
+      "choose": "Options of the examples",
+      "desktop": "Desktop bar (from 1024 px)",
+      "scroll": "On a narrow screen the examples keep their real width: scroll them sideways to see all of them.",
+      "phone": "Phone bar and open menu (below 1024 px)",
+      "options": {
+        "align": "Navigation",
+        "navigation": "Main navigation",
+        "account": "Account entry",
+        "logo": "Logo",
+        "phoneHeight": "Phone height"
+      },
+      "values": {
+        "start": "Beside the logo",
+        "center": "In the middle",
+        "true": "Shown",
+        "false": "Hidden",
+        "full": "Brand logo",
+        "wordmark": "Wordmark",
+        "mark": "Mark",
+        "default": "Default",
+        "compact": "Compact"
+      },
+      "table": {
+        "title": "Options",
+        "caption": "Options of the page header",
+        "name": "Option",
+        "values": "Values",
+        "default": "Default",
+        "effect": "Effect"
+      },
+      "effects": {
+        "align": "Where the main navigation sits in the desktop bar: beside the logo or in the middle of the bar. No effect without navigation.",
+        "navigation": "false gives the focused header for sign-in and similar pages: logo, language, appearance, no main navigation and no menu button.",
+        "account": "Shows the account entry (Sign in, or the menu of a signed-in person) at the right end of the bar, also on phones; hidden, it leaves no gap.",
+        "logo": "The logo of the brand set: the full logo, the wordmark or the mark; its height is the token layout.logoHeight.",
+        "phoneHeight": "Compact uses layout.headerHeightPhoneCompact below sm; the regular height resumes from sm. Previews keep their own offsets."
+      },
+      "taskPages": "Focused (task pages)",
+      "signedInAccount": "Signed-in account entry"
+    },
+    "footer": {
+      "title": "Page footer",
+      "when": "Use it as the footer of every public page: the contact card and the legal links in columns, and one compact row with the copyright, the languages and the appearance menu. The columns stack on small screens."
+    },
+    "footerOptions": {
+      "title": "Footer options",
+      "when": "Choose the surface, columns, contact labels and language position.",
+      "claim": "Quiet websites, built to last.",
+      "nav": {
+        "services": "Services",
+        "about": "About us",
+        "journal": "Journal"
+      }
+    },
+    "contactCard": {
+      "title": "Contact card",
+      "when": "Use it for the public contact data of the operator: name, person, address, website and the contact values, which the browser decodes after hydration. The example shows an invented operator."
+    },
+    "notes": {
+      "header": {
+        "landmark": "The header is a banner landmark; the logo link is named with the site name. In these examples the logo and the navigation are inert, because they would leave the page.",
+        "menu": "The menu button opens a full-screen dialog with the navigation, the language links and the appearance; focus stays inside and Escape closes it.",
+        "focused": "The focused header keeps the language and appearance menus in the bar at every width and has no menu button.",
+        "sizes": "The logo is layout.logoHeight high and keeps the header at its height; the menu button is a 48 x 48 px touch target with a focus ring."
+      },
+      "footer": {
+        "landmark": "The footer is a contentinfo landmark; each column has a heading.",
+        "language": "The language links are plain text links; the current language is underlined and marked with aria-current."
+      },
+      "card": {
+        "links": "E-mail, phone and WhatsApp are links with a complete label; the browser fills them in without a click.",
+        "noscript": "Without JavaScript a note explains why the contact values are missing."
+      }
+    },
+    "phoneHeader": {
+      "title": "Phone header",
+      "when": "Use a shorter header on narrow screens.",
+      "room": "The content decides when the wide bar changes: as soon as the button and the other tools leave less room than the shortest form of the navigation needs, the navigation moves behind the menu button and the tools stay."
+    },
+    "developer": {
+      "when": "Use the agency credit in the footer and as the final imprint section. A company enables both; contacts appear after hydration."
+    }
+  },
+  "contact": {
+    "title": "Contact link",
+    "when": "Use a contact link for an e-mail address or a phone, mobile or WhatsApp number of the operator: the value arrives encoded and the browser shows it as a link after the page has loaded, without a click.",
+    "decoded": {
+      "title": "Decoded in the browser",
+      "hint": "The style guide decodes made-up values and sends no request."
+    },
+    "plain": {
+      "title": "Plain links in a band",
+      "hint": "Use plain links only for standalone contact ways in a band or footer, each with an icon on its own line. They are underlined on hover and focus and retain a visible focus ring. Keep the default underline for links in running text."
+    },
+    "noscript": {
+      "title": "Without JavaScript"
+    },
+    "notes": {
+      "server": "The server HTML holds only the empty element with its kind: no value, no link and no plain address, so a pattern scraper finds nothing.",
+      "decoded": "After hydration the browser decodes the value and shows a mailto:, tel: or wa.me link with the value as its text; a WhatsApp link carries the WhatsApp icon.",
+      "name": "The link has a complete name, such as \"Call +00 000 000 0000\"; the number in the link target holds digits only."
+    }
+  },
+  "richText": {
+    "title": "Rich text",
+    "when": "Use rich text for the body that the API delivers as HTML, such as a legal page: it sets headings, tables and code in the typography of the site and turns contact placeholders into contact links.",
+    "notes": {
+      "contact": "A contact placeholder becomes a contact link in the line of text, decoded after the page has loaded, as in the contact link section.",
+      "links": "Links are underlined and show a focus ring; a table keeps its native structure, so a screen reader announces the header cells.",
+      "structure": "The page title is the only first-level heading; the headings of the text start one level below it and keep their order."
+    }
+  },
+  "contentPage": {
+    "compactCards": {
+      "title": "Compact page cards",
+      "when": "Navigate to related sections with a title, a short description and an arrow, without an image."
+    },
+    "compactHead": {
+      "title": "Compact page head",
+      "when": "Reduce breadcrumb spacing and limit the stacked picture height."
+    },
+    "closingTitle": "A balanced closing title that fills its container across both narrow and wide screens",
+    "title": "Content page",
+    "when": "Use the content page template for every managed Page, Group overview and post: one head with breadcrumb, title and lead, a centred reading column, subpage cards and a contact band at the end.",
+    "notes": {
+      "column": "The text sits in a reading column of about 46 rem; the hero image and the card grid break out to about 68 rem.",
+      "cards": "Subpages appear as cards with image, title and teaser: the same card for a Group overview and for the children of a Page.",
+      "cta": "The contact band at the end takes its text from the translations (page.cta) and links to the contact form."
+    }
+  },
+  "brand": {
+    "title": "Brand",
+    "when": "Use the brand assets for everything that shows who the site belongs to: the logo in the header, the two brand colours, the icons in the browser tab and on the home screen, and the banner above a page.",
+    "logo": {
+      "title": "Logo",
+      "light": "On a light surface",
+      "dark": "On a dark surface"
+    },
+    "themes": {
+      "title": "Logo in every theme",
+      "caption": "{{theme}}, {{scheme}}"
+    },
+    "colors": {
+      "title": "Brand colours",
+      "orange": "Brand orange",
+      "blue": "Brand blue"
+    },
+    "favicons": {
+      "title": "Favicon set",
+      "size": "{{size}} x {{size}} px"
+    },
+    "banner": {
+      "title": "Banner",
+      "alt": "The basic logo as lit lettering on a textured wall"
+    }
+  },
+  "admin": {
+    "example": "Example",
+    "layout": {
+      "title": "Admin layout",
+      "when": "For every page of the admin app: sidebar with the areas, header with breadcrumb and actions, and the page below its heading.",
+      "brand": "basic",
+      "signOut": "Sign out",
+      "text": "The content of the page sits here, below its heading; its width follows the layout mode of the page.",
+      "themes": "The example follows the theme and the scheme of this page; the variants below show light and dark side by side.",
+      "nav": {
+        "styleguide": "Style guide",
+        "start": "Start page",
+        "contact": "Contact"
+      },
+      "notes": {
+        "landmarks": "In the admin app the layout has a skip link, a navigation landmark, a header and one main region with the h1 of the page. Embedded here it leaves out the skip link and the main region and uses an h4, because this page has its own.",
+        "collapse": "From 1024 px the sidebar button collapses the sidebar to icons; the labels stay the accessible names. Hovering or focusing an icon shows its name and count, and activating it opens a flyout with the entries of the home. The app remembers the state, this example does not.",
+        "drawer": "Below 1024 px a menu button opens the same navigation as a modal drawer: focus stays inside, Escape closes it and focus returns to the button."
+      },
+      "modes": {
+        "choose": "Layout mode of the example",
+        "title": "Layout modes",
+        "caption": "Layout modes of the admin frame",
+        "mode": "Mode",
+        "width": "Width",
+        "pages": "Pages",
+        "ruler": "The content area of the page: as wide as the layout mode allows.",
+        "names": {
+          "reading": "Reading",
+          "form": "Form",
+          "workspace": "Workspace"
+        },
+        "widths": {
+          "reading": "The full width of the admin column.",
+          "form": "At most two columns and 960 px.",
+          "workspace": "The whole column: the room up to 2048 px, centred, never set in further than 256 px from the navigation."
+        },
+        "uses": {
+          "reading": "The detail of a contact request; the notice in place of a page the account may not see.",
+          "form": "Settings, operator and profile.",
+          "workspace": "Dashboard, contact requests and users."
+        }
+      }
+    },
+    "tableHeader": {
+      "title": "Table header",
+      "when": "For lists of records such as contact requests: sortable columns, and the first column links to the record.",
+      "caption": "Contact requests",
+      "name": "Name",
+      "subject": "Subject",
+      "received": "Received",
+      "subjectA": "Question about the offer",
+      "subjectB": "Request for a quote",
+      "note": "The header cells are th with scope=\"col\"; a sortable column has a button in its cell and aria-sort on the cell. The name in the first column is the link, so every row is reached with Tab.",
+      "cue": "On a narrow screen the table scrolls sideways."
+    },
+    "formRow": {
+      "title": "Form row",
+      "when": "For every field of the admin forms: label above the field, hint and error below it.",
+      "name": "Site name",
+      "hint": "Shown in the header and in the title of every page.",
+      "days": "Retention in days",
+      "error": "Enter a whole number of at least 1.",
+      "note": "Label, hint and error are tied to the field with for and aria-describedby; an error sets aria-invalid and is shown as text with an icon, not only as a red border."
+    },
+    "palette": {
+      "title": "Command palette",
+      "when": "Search admin screens, settings and records from the app bar.",
+      "note": "Keep focus in the search field while moving through results."
+    },
+    "sidebarEntry": {
+      "moduleOn": "Module on",
+      "manageModule": "Manage module",
+      "requiresMail": "requires E-mail",
+      "title": "Sidebar entry",
+      "when": "For the areas of the admin in the sidebar of the admin layout.",
+      "label": "Sidebar entries",
+      "current": "Dashboard",
+      "other": "Contact requests",
+      "compact": "Comments",
+      "contact": "Contact",
+      "content": "Content",
+      "pages": "Pages",
+      "posts": "Posts",
+      "countNew": "{{count}} new",
+      "settings": "Settings",
+      "legal": "Legal and privacy",
+      "security": "Security",
+      "regionFull": "Full sidebar specimen",
+      "regionRail": "Rail specimen",
+      "note": "The specimen is the navigation component itself, as the full sidebar and as the rail. A home is a button that opens its entries, or a link. The current page carries aria-current=\"page\", a filled background and a bar. A count is a number pill with its word in the description (a bubble on the rail).",
+      "all": "All settings",
+      "website": "Website",
+      "design": "Design",
+      "protection": "Form protection"
+    },
+    "states": {
+      "title": "Invitation states",
+      "when": "For the state of a staff account and its newest invitation in the user list.",
+      "pending": "Pending",
+      "expired": "Invitation expired",
+      "revoked": "Invitation revoked",
+      "invalidated": "Invitation invalidated",
+      "deliveryFailed": "Delivery failed",
+      "active": "Active",
+      "deactivated": "Deactivated",
+      "note": "Every state is a word in a badge; the tone and its icon only repeat it, so the state never depends on colour."
+    },
+    "profiles": {
+      "title": "Profile choice",
+      "when": "In the invite dialog and the profile dialog: one or more profiles for a staff account.",
+      "legend": "Profiles",
+      "admin": "Administration",
+      "editorial": "Editorial",
+      "contact": "Contact service",
+      "warning": "Warning: administrators manage all accounts, settings and data. Choose this profile only on purpose.",
+      "note": "One checkbox per profile in a fieldset with a legend; the app preselects nothing, the example shows one choice. The administration profile carries its warning as the hint."
+    },
+    "blocked": {
+      "title": "Blocked action with justification",
+      "when": "When an action is not possible right now, for example deactivating the last administrator.",
+      "action": "Deactivate",
+      "reason": "At least one active administrator must remain, so this account cannot be deactivated.",
+      "note": "The action stays visible but disabled; the reason is plain text next to it, not a tooltip, so it is read without hovering and without focusing a disabled button."
+    },
+    "forbidden": {
+      "title": "403 notice page",
+      "when": "In place of a page or a record that the account may not see.",
+      "heading": "No access",
+      "text": "Your account may not open this area or this content. If you think it should, ask an administrator.",
+      "back": "Back to the dashboard",
+      "note": "The notice shows only the explanation and a link back: no data and no placeholder of the refused page, whose request is never sent."
+    },
+    "hint": {
+      "title": "One-time hint",
+      "when": "Use for optional context that starts folded behind an info button.",
+      "note": "Click the info button to open the hint. Click again or choose Hide hint to close it. Its state is restored per account; current states and errors stay visible.",
+      "text": "An optional hint starts folded. Open it when you need the explanation."
+    },
+    "media-detail": {
+      "title": "Media detail",
+      "when": "Use a compact preview status and optional explanations below the usage list.",
+      "note": "Static example using the media detail styles, badge and hints; no API request.",
+      "demo": {
+        "details": "Image details",
+        "protectedPreview": "Not released",
+        "usedIn": "Used in",
+        "unused": "This image is not in use",
+        "previewAccess": "Preview access",
+        "previewAccessHelp": "The original stays private. Only an explicitly released preview is publicly available.",
+        "about": "About {{topic}}",
+        "regeneration": {
+          "heading": "Regenerate previews",
+          "help": "Use the retained original. Existing previews stay available; public approval is unchanged."
+        }
+      }
+    },
+    "visibility-period": {
+      "title": "Visibility period",
+      "when": "Set an optional visibility period for content or a block. Folded, set and invalid examples.",
+      "note": "Set period focuses the first field. Remove period clears both fields and returns focus to Set period. Errors are tied to their field."
+    },
+    "sidePanel": {
+      "title": "Side panel",
+      "when": "Keep navigation, a preview or details beside a long workspace. While the list scrolls, the panel stays in view using the sticky offset below the page header or the dialog’s own scroll area. The Structure screen shows the bounded variants.",
+      "page": "Page workspace",
+      "dialog": "Inside a dialog",
+      "narrow": "Narrow layout",
+      "structure": "Structure",
+      "details": "Page details: Services",
+      "start": "Start page",
+      "services": "Services",
+      "contact": "Contact",
+      "narrowCaption": "The panel follows the list in normal flow; nothing is pinned.",
+      "published": "Published",
+      "draft": "Draft",
+      "name": "Title",
+      "address": "Address",
+      "status": "Status",
+      "servicesPath": "/services",
+      "open": "Open",
+      "edit": "Edit",
+      "close": "Close"
+    }
+  },
+  "pages": {
+    "overview": {
+      "title": "Style guide",
+      "lead": "The design system of the starter in six layers, from the principles to the applications. Every layer has its page; the theme switch in the header changes the theme of all of them."
+    },
+    "principles": {
+      "title": "Principles",
+      "lead": "The attitude behind every decision: the seven rules of design/principles.md and the checklist that every change of the interface passes."
+    },
+    "basics": {
+      "title": "Basics",
+      "lead": "The foundations from design/tokens.json: colour and themes, brand, type, space, shape, motion, breakpoints and icons. A project changes the values in that one file."
+    },
+    "components": {
+      "title": "Components",
+      "lead": "Building blocks without domain logic, in five groups; the form controls have a page of their own. Each one shows its states in light and dark, with notes on keyboard and screen reader."
+    },
+    "actions": {
+      "title": "Actions",
+      "lead": "Buttons, the icon button, the button group and links: everything a person presses or follows."
+    },
+    "forms": {
+      "radioLayout": {
+        "title": "Radio layout",
+        "when": "Keep choices in a column or let them wrap across a row."
+      },
+      "title": "Forms",
+      "lead": "The form controls on a page of their own: fields, choices and the search field, each with its label, hint, error and states."
+    },
+    "navigation": {
+      "title": "Navigation",
+      "lead": "Ways through the site: navigation, breadcrumbs, pagination, tabs, accordion, the language and appearance menus and the skip link."
+    },
+    "feedback": {
+      "title": "Feedback",
+      "lead": "What the site says back: alerts, loading, empty and error states, the rate-limit notice and the toast."
+    },
+    "overlays": {
+      "title": "Overlays",
+      "lead": "Layers above the page: dialog, drawer, tooltip and the menu of a menu button."
+    },
+    "data": {
+      "title": "Data",
+      "lead": "Content and values: cards, lists, the table, badges and chips, formats, rich text and the masked contact link."
+    },
+    "templates": {
+      "title": "Templates",
+      "lead": "Page scaffolds without domain logic: the page frame, the public shell, the hero and the sections, the admin frame with its modes, the auth shell and the e-mail layout."
+    },
+    "features": {
+      "title": "Features",
+      "lead": "Domain units with state and API access, each in its folder under libs/core: what they do, where they run, which e-mails they send."
+    },
+    "applications": {
+      "title": "Applications",
+      "lead": "What the starter composes from the layers: the website, the admin and the e-mail channel, and the customer area that comes next."
+    },
+    "email": {
+      "title": "Email",
+      "lead": "Preview the real server templates in any supported language, with the HTML and the plain-text version of each mail. The two versions sit beside each other on wide screens and below each other on narrow ones."
+    },
+    "cms": {
+      "title": "CMS components",
+      "lead": "Choose a block type to see an example of its website appearance."
+    },
+    "formatting": {
+      "title": "Markdown",
+      "lead": "Each example shows the rendered Markdown and its source."
+    },
+    "media": {
+      "title": "Media",
+      "lead": "Images and their viewer."
+    },
+    "buildOuts": {
+      "title": "Build-outs",
+      "lead": "A build-out is your project based on this starter. Try its extension points and see where your changes belong. This style guide is for signed-in staff. A build-out may make its own style guide public through routes in libs/project/pages/routes.ts."
+    }
+  },
+  "overview": {
+    "layers": "The layers and their pages",
+    "direction": {
+      "title": "Direction of dependencies",
+      "text": "A layer imports only from the layers after it, and the principles guide them all. ESLint enforces two of the boundaries: core libraries never import project libraries, and the two apps never import each other."
+    }
+  },
+  "components": {
+    "groups": "Component groups"
+  },
+  "principles": {
+    "rules": {
+      "title": "The seven principles",
+      "when": "Read these before you design a page or a component; every other rule of the style guide follows from them.",
+      "items": {
+        "scale": {
+          "title": "Hierarchy through scale",
+          "text": "Size shows importance. Every text size comes from the type scale; weight and colour support the size, they never replace it."
+        },
+        "space": {
+          "title": "Space before lines",
+          "text": "Sections are separated by space, not by lines. A 1 px outline is allowed only around a header, a card, a table or a form field."
+        },
+        "statement": {
+          "title": "One statement per section",
+          "text": "A section makes one point; its headline has at most 12 words. Only blog and news article bodies use layout.readingWidth (72 characters). In the admin area and style guide, text fills its block before wrapping."
+        },
+        "color": {
+          "title": "Colour is a role, not decoration",
+          "text": "Primary marks the action, tertiary the emphasis, the status colours a state; everything else is neutral. A state is always written as text or an icon too."
+        },
+        "motion": {
+          "title": "Motion with a purpose",
+          "text": "The greeting appears once with a letter reveal of 500 ms; state changes take at most 200 ms. Continuous motion illustrates one idea in a public bx-motion scene, with a pause button and an off-screen stop. Admin pages and e-mails stay still. Reduced motion shows the complete still frame."
+        },
+        "access": {
+          "title": "Accessibility is part of the definition",
+          "text": "A component is finished when it meets WCAG AA: contrast in light and dark, a visible focus ring, full keyboard use, landmarks and aria-current."
+        },
+        "schemes": {
+          "title": "Light and dark are both designed",
+          "text": "Each scheme has its own tones; dark is not light inverted. Both pass the same contrast pairs and appear in every example."
+        }
+      }
+    },
+    "checklist": {
+      "title": "UI checklist",
+      "when": "Check every change of the interface against this list at 390, 1024 and 1440 px, light and dark, before it is merged.",
+      "items": {
+        "edge": "Header, content and footer share one edge (the page frame); no component sets its own page width or page gutter.",
+        "sticky": "Sticky elements keep a visible gap below the sticky header and never touch or cover it.",
+        "documentNav": "Document navigation (legal pages, help) sits on the left, right beside the text.",
+        "close": "Related elements stay close together; columns are never pushed apart to the edges of a wide screen.",
+        "urls": "Addresses are in the language of the page (/de/impressum, not /de/legal-notice).",
+        "phone": "At 390 px: no horizontal scrolling, menus and indexes collapsed, the main text starts on the first screen.",
+        "labels": "Every navigation entry shows its label where a person needs it (drawer labels, tooltip on an icon-only rail).",
+        "values": "Values shown to people are localized labels, never enum values or ISO codes.",
+        "notes": "Notes describe the actual state (no “needs JavaScript” while JavaScript runs).",
+        "passwords": "Sign-in and password forms work with password managers (real field names, autocomplete, honeypot after the credentials).",
+        "wide": "Wide screens keep the content width; 4K scales proportionally instead of leaving an empty band.",
+        "examples": "Examples in the style guide render at the width they demonstrate; nothing overlaps.",
+        "hints": "Text in the admin area and style guide fills its block before wrapping; page and form width caps stay. A one-time hint starts folded behind its info button and opens on click; its state is restored per account.",
+        "motion": "Continuous motion exists only in public bx-motion scenes: complete still content, one pause sign for the page, keyboard pause for the page. Reduced motion, forced colours and print show the still frame; off-screen scenes and hidden tabs pause. Check expectMotionContract(page)."
+      }
+    }
+  },
+  "breakpoints": {
+    "caption": "Breakpoints",
+    "name": "Name",
+    "from": "From",
+    "changes": "What changes",
+    "uses": {
+      "sm": "Large phones: lists of small items, such as the icons, get a second column.",
+      "md": "Tablets upright: tiles and cards stand side by side.",
+      "lg": "Tablets across: the navigation of the style guide and the admin rail appear.",
+      "xl": "Desktop: the full admin sidebar and the section index of the legal pages.",
+      "2xl": "The content column steps up to its large width.",
+      "3xl": "The base font starts to grow, so a 4K screen at 100 % looks proportional, not empty."
+    },
+    "frameCaption": "Frame tokens",
+    "token": "Token",
+    "value": "Value",
+    "meaning": "Meaning",
+    "measures": {
+      "headerHeight": "Height of the sticky header; a jump to an anchor keeps this distance.",
+      "logoHeight": "Height of the logo in the header; the width follows the artwork, the header keeps its height.",
+      "gutter": "Space left and right of the content; it grows with the window from the minimum to the maximum.",
+      "contentMaxWidth": "Width of the content column of header, page and footer.",
+      "contentMaxWidthLarge": "Width of the content column from the breakpoint 2xl on.",
+      "readingMeasure": "Longest line of running text, in characters, from the content edge.",
+      "scale": "Window widths over which the base font grows, and its largest size."
+    }
+  },
+  "pageFrame": {
+    "title": "Page frame",
+    "when": "Every page of the website sits in this frame: choose a column for your content, never set a page width or gutter of your own.",
+    "columns": {
+      "full": "Edge to edge: banners and bands.",
+      "content": "Header, page and footer: the same edges on every page.",
+      "reading": "Running text from the content edge, at most the reading measure."
+    },
+    "example": "The example is the frame itself at the width of this column: the space left and right of the bands is its real gutter.",
+    "notes": {
+      "edges": "The frame adds no landmark and nothing that a screen reader announces: header, main and footer stay the landmarks of the page.",
+      "columns": "A column changes only the width, never the order: the content is read in the order of the page.",
+      "wide": "Zoomed to 400 %, the page is one column with the smallest gutter and does not scroll sideways."
+    }
+  },
+  "features": {
+    "list": {
+      "title": "Features of the starter",
+      "when": "Look here before you build a feature: what exists, which application uses it and which e-mails it sends.",
+      "caption": "Features with application and e-mails",
+      "feature": "Feature",
+      "purpose": "What it does",
+      "app": "Application",
+      "mails": "E-mails",
+      "folder": "Folder under libs/core/features"
+    },
+    "apps": {
+      "website": "Website",
+      "admin": "Admin"
+    },
+    "items": {
+      "contact": {
+        "name": "Contact",
+        "purpose": "The contact form with spam protection; the message goes to the operator by e-mail.",
+        "mails": "Notification to the operator, confirmation to the sender"
+      },
+      "greeting": {
+        "name": "Greeting",
+        "purpose": "The welcome on the start page with a name the visitor chooses.",
+        "mails": "None"
+      },
+      "signIn": {
+        "name": "Sign-in",
+        "purpose": "Sign-in, forgotten and new password, invitation and change of password for staff accounts.",
+        "mails": "Invitation, password reset"
+      },
+      "profile": {
+        "name": "Profile",
+        "purpose": "Name, e-mail address and password of the own staff account.",
+        "mails": "None"
+      },
+      "dashboard": {
+        "name": "Dashboard",
+        "purpose": "The start page of the admin: health of the site, new contact requests and shortcuts.",
+        "mails": "None"
+      },
+      "contactRequests": {
+        "name": "Contact requests",
+        "purpose": "Contact requests from the website form and the details of each request.",
+        "mails": "None"
+      },
+      "operator": {
+        "name": "Operator",
+        "purpose": "The operator data of the legal notice and the contact details of the site.",
+        "mails": "None"
+      },
+      "settings": {
+        "name": "Settings",
+        "purpose": "Identity, security and content of the site, such as its name and theme.",
+        "mails": "None"
+      },
+      "users": {
+        "name": "Users",
+        "purpose": "Staff accounts: invitations, profiles and deactivation.",
+        "mails": "None; the invitation belongs to sign-in"
+      },
+      "media": {
+        "name": "Media library",
+        "purpose": "Use this dialog in forms to search for an image, upload one and select a ready image.",
+        "mails": "None"
+      },
+      "customers": {
+        "name": "Customers",
+        "purpose": "Customer lists, details, invitations and trash; the module switch is in Identity settings.",
+        "mails": "Invitations and optional reactivation notices."
+      },
+      "comments": {
+        "name": "Comments",
+        "purpose": "Approved post discussions and guest replies held for moderation.",
+        "mails": "New comment"
+      },
+      "commentModeration": {
+        "purpose": "Moderate and reply with shared list controls; use Content settings and the post editor to control commenting.",
+        "mails": "New comment",
+        "name": "Comment moderation"
+      }
+    },
+    "newsletter": {
+      "title": "Newsletter sign-up",
+      "when": "On home and contact pages while sending is available. Light and dark examples show both box widths."
+    },
+    "publishDialog": {
+      "title": "Publish with images",
+      "when": "Use the shared confirmation for publishing or scheduling content with images that are not released yet.",
+      "ready": "Ready",
+      "needsFix": "Needs a fix",
+      "forbidden": "No permission"
+    },
+    "mediaUploads": {
+      "title": "Uploads",
+      "when": "Uploads continue while navigating. Review duplicates before choosing Skip or Keep both."
+    },
+    "campaignRecipients": {
+      "title": "Campaign recipient preview",
+      "when": "Inspect permission-projected recipients and independent sending and delivery evidence. Every example uses local synthetic data; retry sends nothing.",
+      "name": "Community news — November",
+      "longName": "Community news for volunteers and neighbourhood associations — November updates 2026",
+      "outbox": "Outbox · full names and addresses",
+      "anonymous": "Campaign · anonymous, no search",
+      "loading": "Loading",
+      "empty": "Empty campaign",
+      "error": "Load error · try again",
+      "long": "Long names, addresses and reasons",
+      "erased": "Erased and internal recipients",
+      "confirmation": "Confirmation · whole campaign"
+    },
+    "contentSection": {
+      "title": "Content section",
+      "when": "Compose a page from named contents. The block editor appears only while a section is open; changes to shared contents keep their warning visible.",
+      "states": {
+        "closed": "Closed",
+        "open": "Open",
+        "shared": "Shared",
+        "changed": "Changed"
+      },
+      "name": "Service introduction",
+      "body": "Describe the services available to your visitors.",
+      "thisPage": "Home",
+      "otherPage": "Services",
+      "reset": "Reset example"
+    },
+    "contentPicker": {
+      "title": "Content picker",
+      "when": "Choose an existing content or an independent copy. This example uses a controlled read-only catalogue with two pages of results."
+    },
+    "pageList": {
+      "parts": {
+        "languages": "Status per language",
+        "create": "New page",
+        "selection": "Selection and bulk action",
+        "result": "Bulk action result"
+      },
+      "title": "Editorial list parts",
+      "when": "Reuse the selection bar and its result for paged editorial lists. Pages and Structure share the creation dialog; page lifecycle actions use the same confirmations.",
+      "states": "Group language codes by state; use warning for drafts. Each code names its language."
+    },
+    "contentsWorkspace": {
+      "title": "Contents workspace",
+      "when": "The shared list lifecycle, language states, selection and results; the extracted content body and the closed trash section."
+    },
+    "comment": {
+      "title": "Comment",
+      "when": "Use for one approved comment, with a Team badge only for staff."
+    },
+    "comments": {
+      "title": "Comments",
+      "when": "Use below a post for approved threads, guest replies and the open, empty, closed, sign-in and error states."
+    },
+    "saveRecovery": {
+      "title": "Save outcome unknown",
+      "when": "Use in every admin editor when a save response does not arrive in time. Keep the draft and its leave guard, release busy controls, and offer an explicit retry or reload. Reload replaces the draft; never retry automatically."
+    }
+  },
+  "applications": {
+    "label": "Applications of the starter",
+    "website": {
+      "title": "Website",
+      "text": "The public site: server-rendered pages in seven languages, light and dark, the contact form and this style guide.",
+      "link": "Open the start page"
+    },
+    "admin": {
+      "title": "Admin",
+      "text": "The area for staff, with sign-in and account: dashboard, contact requests, operator, settings and users. Nothing of it shows before sign-in.",
+      "link": "Open the sign-in"
+    },
+    "email": {
+      "title": "E-mail channel",
+      "text": "The mails of the features, rendered with Twig in the backend from the e-mail tokens and sent with the sender roles of the operator.",
+      "link": "See the e-mail layout"
+    },
+    "customer": {
+      "title": "Customer area",
+      "badge": "Planned",
+      "text": "Next: a minimal account for the visitors of the website, in the frame of the website. No code exists yet.",
+      "scope": {
+        "register": "Register with e-mail confirmation (double opt-in), sign in and sign out.",
+        "password": "Forgotten password and change of password.",
+        "profile": "The own profile: name and e-mail address.",
+        "privacy": "Delete the account and export one's data (GDPR)."
+      },
+      "limit": "The starter stays a website without a shop: no catalogue, no orders, no payments. Everything beyond this account is out of scope for v1.0.0."
+    }
+  },
+  "library": {
+    "title": "Component library",
+    "when": "To find a component, the page that shows it and whether the website or the admin already uses it.",
+    "note": "Generated from the imports by yarn tokens:build (frontend/tools/component-library.mjs), so the table cannot go stale: a component is used when the entry of an application reaches it; the style guide itself does not count.",
+    "caption": "Every component of libs/core/components with its group and where it is used",
+    "component": "Component",
+    "group": "Group",
+    "usedIn": "Used in",
+    "noGroup": "Not shown on a page",
+    "apps": {
+      "both": "Website and Admin",
+      "website": "Website",
+      "admin": "Admin",
+      "none": "Style guide only"
+    },
+    "noteMore": "The group is the page that shows the component; one that no page shows of its own takes the group of a component built on it."
+  },
+  "mails": {
+    "contact": {
+      "title": "Contact: its e-mails",
+      "when": "Use them as the model of the mails a public form triggers: a complete notification for the operator and a short, neutral confirmation for the visitor."
+    },
+    "signIn": {
+      "title": "Sign-in: its e-mails",
+      "when": "Use them as the model of a mail with a one-time link: one button, the link as text below it and what to do when the mail was not expected."
+    },
+    "to": "To",
+    "subject": "Subject",
+    "show": "Show the e-mail",
+    "frame": "Preview of the HTML part of the e-mail",
+    "text": "Plain text part",
+    "items": {
+      "contact-operator": {
+        "name": "Notification of a contact request",
+        "to": "The recipients of contact requests in the operator details; Reply-To is the visitor"
+      },
+      "contact-confirmation": {
+        "name": "Confirmation for the visitor",
+        "to": "The visitor, only while confirmations are switched on"
+      },
+      "invitation": {
+        "name": "Invitation",
+        "to": "The invited staff member"
+      },
+      "password-reset": {
+        "name": "Password reset",
+        "to": "The account holder"
+      },
+      "password-reset-notice": {
+        "name": "Password reset notice",
+        "to": "The account holder"
+      },
+      "password-changed": {
+        "name": "Password changed",
+        "to": "The person who changed their password"
+      },
+      "contact-reply": {
+        "name": "Reply to contact request (with quote)",
+        "to": "The visitor who sent the contact request"
+      },
+      "newsletter_confirm": {
+        "name": "Newsletter confirmation",
+        "to": "The visitor who signed up for the newsletter"
+      },
+      "contact-assignment": {
+        "name": "Contact request assigned"
+      },
+      "password-reset-requests": {
+        "name": "Repeated password reset requests"
+      },
+      "password-reset-requests-customer": {
+        "name": "Repeated password reset requests (customer)"
+      },
+      "mail-account-test": {
+        "name": "Mail account test"
+      },
+      "newsletter": {
+        "name": "Newsletter campaign"
+      },
+      "comment-notification": {
+        "name": "New comment",
+        "description": "A new comment is waiting for moderation."
+      }
+    },
+    "notes": {
+      "rendered": "The preview uses the production Twig layout and public operator data.",
+      "isolated": "The HTML part shows in a frame with an empty sandbox: no script runs and no link opens.",
+      "madeUp": "Visitor data and action links on example.invalid are synthetic."
+    }
+  },
+  "quotes": {
+    "emailLink": "See a full quoted contact reply in the real HTML and plain-text mail preview.",
+    "exampleHtml": "<p>Thank you for your message. I will follow up tomorrow.</p><blockquote><p>Could you send the revised proposal by Friday?</p></blockquote><p>Best,<br />Alex</p>"
+  },
+  "blocks": {
+    "title": "Page blocks",
+    "when": "Use blocks to build a managed Page: editors choose the type and fill the content, never the layout. Each type is one design-system component of the same name.",
+    "previewWidth": "Preview width in pixels",
+    "notes": {
+      "catalog": "Seven types: text, image, gallery, text with image, quote, call to action and video. A project adds its own types with the prefix x-.",
+      "language": "Order and structure are the same in every language; texts are per language, and a block can be hidden in single languages.",
+      "embed": "A video is accepted only from YouTube (nocookie) or Vimeo as the player address; the frame is sandboxed and its origin must be listed in CSP_FRAME_SRC.",
+      "preview": "The preview frame of the block editor lays the blocks out for its own width, 390, 1024 or 1440 px, whatever the window, and scrolls sideways when the window is narrower.",
+      "project": "The last block, x-demo, is the example of a project type: backend/src/Project/Content/DemoBlock.php and frontend/libs/project/blocks/demo-block.ts. Copy it for the first type of a project and delete it when the project has its own."
+    },
+    "sample": {
+      "heading": "A short heading",
+      "text": "Blocks keep a page consistent: the text, the image and the actions all come from the same design system.",
+      "caption": "A caption for the picture",
+      "quote": "Good design is as little design as possible.",
+      "author": "Dieter Rams",
+      "label": "Get in touch"
+    },
+    "width": {
+      "title": "Width of a block",
+      "when": "Let pictures and cards use the wide column of the page. A text with their heading takes the same width; everything else stays in the reading column."
+    }
+  },
+  "blockExamples": {
+    "title": "Block examples",
+    "when": "Choose a block type to see an example of its website appearance."
+  },
+  "formatting": {
+    "title": "Markdown",
+    "when": "Each example shows the rendered Markdown and its source.",
+    "exampleWhen": "Copy the source into the Markdown editor.",
+    "examples": {
+      "headings": "Headings",
+      "paragraphs": "Paragraph and line break",
+      "emphasis": "Text emphasis",
+      "links": "Links",
+      "image": "Image",
+      "unordered": "Unordered list",
+      "ordered": "Ordered list",
+      "tasks": "Task list",
+      "quote": "Blockquote",
+      "code": "Code",
+      "table": "Table",
+      "rule": "Thematic break",
+      "escaping": "Escaping"
+    },
+    "samples": {
+      "headings": {
+        "source": "# Heading 1\n\n## Heading 2\n\n### Heading 3\n\n#### Heading 4\n\n##### Heading 5\n\n###### Heading 6",
+        "html": "<h1>Heading 1</h1>\n<h2>Heading 2</h2>\n<h3>Heading 3</h3>\n<h4>Heading 4</h4>\n<h5>Heading 5</h5>\n<h6>Heading 6</h6>\n"
+      },
+      "paragraphs": {
+        "source": "A paragraph is ordinary body text. A blank line starts a new paragraph.\n\nThis line ends with a backslash\\\nand creates a hard line break within the same paragraph.",
+        "html": "<p>A paragraph is ordinary body text. A blank line starts a new paragraph.</p>\n<p>This line ends with a backslash<br />\nand creates a hard line break within the same paragraph.</p>\n"
+      },
+      "emphasis": {
+        "source": "Text can be **bold**, *italic*, ***bold and italic*** or ~~struck through~~.",
+        "html": "<p>Text can be <strong>bold</strong>, <em>italic</em>, <em><strong>bold and italic</strong></em> or <del>struck through</del>.</p>\n"
+      },
+      "links": {
+        "source": "A [link with text](https://example.com), a [link with a title](https://example.com \"Link title\") and an automatic link: <https://example.com>",
+        "html": "<p>A <a href=\"https://example.com\" rel=\"noopener noreferrer\">link with text</a>, a <a href=\"https://example.com\" title=\"Link title\" rel=\"noopener noreferrer\">link with a title</a> and an automatic link: <a href=\"https://example.com\" rel=\"noopener noreferrer\">https://example.com</a></p>\n"
+      },
+      "image": {
+        "source": "![Alternative text for the image](/assets/block-samples/entrance.svg \"Optional image title\")",
+        "html": "<p><img src=\"/assets/block-samples/entrance.svg\" alt=\"Alternative text for the image\" title=\"Optional image title\" /></p>\n"
+      },
+      "unordered": {
+        "source": "- First item\n- Second item\n  - Nested item\n  - Another nested item\n- Third item",
+        "html": "<ul>\n<li>First item</li>\n<li>Second item\n<ul>\n<li>Nested item</li>\n<li>Another nested item</li>\n</ul>\n</li>\n<li>Third item</li>\n</ul>\n"
+      },
+      "ordered": {
+        "source": "1. First step\n2. Second step\n   1. Substep\n   2. Substep\n3. Third step",
+        "html": "<ol>\n<li>First step</li>\n<li>Second step\n<ol>\n<li>Substep</li>\n<li>Substep</li>\n</ol>\n</li>\n<li>Third step</li>\n</ol>\n"
+      },
+      "tasks": {
+        "source": "- [x] Completed task\n- [ ] Open task",
+        "html": "<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input checked=\"\" disabled=\"\" type=\"checkbox\"> Completed task</li>\n<li class=\"task-list-item\"><input disabled=\"\" type=\"checkbox\"> Open task</li>\n</ul>\n"
+      },
+      "quote": {
+        "source": "> A quotation spanning one or more lines.\n>\n> > A nested quotation.",
+        "html": "<blockquote>\n<p>A quotation spanning one or more lines.</p>\n<blockquote>\n<p>A nested quotation.</p>\n</blockquote>\n</blockquote>\n"
+      },
+      "code": {
+        "source": "Inline code appears in body text: `const antwort = 42;`\n\n```js\n// Codeblock mit Sprachangabe\nfunction hallo(name) {\n  return `Hallo ${name}!`;\n}\n```",
+        "html": "<p>Inline code appears in body text: <code>const antwort &#61; 42;</code></p>\n<pre><code class>// Codeblock mit Sprachangabe\nfunction hallo(name) {\n  return &#96;Hallo ${name}!&#96;;\n}\n</code></pre>\n"
+      },
+      "table": {
+        "source": "| Left-aligned | Centered | Right-aligned |\n| :---------- | :-------: | -----------: |\n| Apple | Fruit | 1,20 € |\n| Carrot | Vegetable | 0,80 € |",
+        "html": "<table>\n<thead>\n<tr>\n<th align=\"left\">Left-aligned</th>\n<th align=\"center\">Centered</th>\n<th align=\"right\">Right-aligned</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"left\">Apple</td>\n<td align=\"center\">Fruit</td>\n<td align=\"right\">1,20 €</td>\n</tr>\n<tr>\n<td align=\"left\">Carrot</td>\n<td align=\"center\">Vegetable</td>\n<td align=\"right\">0,80 €</td>\n</tr>\n</tbody>\n</table>\n"
+      },
+      "rule": {
+        "source": "Text before the thematic break.\n\n---\n\nText after the thematic break.",
+        "html": "<p>Text before the thematic break.</p>\n<hr />\n<p>Text after the thematic break.</p>\n"
+      },
+      "escaping": {
+        "source": "Special characters are escaped with a backslash: \\*not italic\\*, \\# not a heading.",
+        "html": "<p>Special characters are escaped with a backslash: *not italic*, # not a heading.</p>\n"
+      }
+    }
+  },
+  "imageCarousel": {
+    "title": "Image carousel",
+    "when": "Browse images in a square stage with a horizontal thumbnail strip.",
+    "one": "One image",
+    "five": "Five images with mixed ratios",
+    "forty": "Forty images",
+    "failed": "An image that fails to load",
+    "alt": "Example image {{position}}"
+  },
+  "buildOuts": {
+    "guide": "Read the build-out guide",
+    "fixture": "Example only. Changes stay in this preview.",
+    "reset": "Reset example",
+    "noScript": "Enable JavaScript to try the controls. The examples and code remain readable.",
+    "motion": {
+      "title": "Motion",
+      "when": "Use motion to explain one idea in public content. Keep navigation, forms and admin pages still.",
+      "doc": "Read the motion contract"
+    },
+    "palette": {
+      "title": "Categorical palette",
+      "when": "Use named colours to distinguish categories. Pair each background with its generated text colour.",
+      "doc": "Read about categorical colours",
+      "names": {
+        "blue": "Blue",
+        "violet": "Violet",
+        "pink": "Pink",
+        "orange": "Orange",
+        "yellow": "Yellow",
+        "mint": "Mint"
+      },
+      "background": "Background",
+      "text": "Text colour",
+      "contrast": "Contrast",
+      "note": "Example palette only. The starter defines no categorical colours."
+    },
+    "module": {
+      "title": "A project module",
+      "when": "Add project-specific admin features that follow the starter’s permissions, module switches and update boundaries.",
+      "doc": "Read about project modules",
+      "settings": "Modules",
+      "name": "Services",
+      "adminPage": "Admin page",
+      "purpose": "The services the agency runs, read from one file of the project.",
+      "facts": {
+        "website": "Nothing.",
+        "websiteOn": "The Services page and its navigation entry.",
+        "admin": "The page Services, for every account that may read it.",
+        "mail": "No e-mails and no scheduled work.",
+        "data": "None: the list is a file of the project."
+      }
+    },
+    "consent": {
+      "title": "Cookie notice and video consent",
+      "when": "Ask before loading external videos. Keep a useful placeholder and a link available before consent.",
+      "doc": "Read about consent and external media",
+      "video": "Video preview",
+      "local": "This preview loads no external media.",
+      "permitted": "Video permitted in this example."
+    },
+    "deferred": {
+      "title": "Early interaction with deferred content",
+      "when": "Use interaction hydration when server-rendered controls must respond to the first click or key activation.",
+      "doc": "Read the deferred-block rule",
+      "overview": "Overview",
+      "details": "Details",
+      "before": "The controls are present before hydration.",
+      "after": "Your first action opened this tab.",
+      "rule": "Server-rendered controls use interaction hydration. Client-only and self-starting blocks follow different rules."
+    },
+    "language": {
+      "title": "One public language",
+      "when": "Offer one public language with your own legal texts. Keep language alternates and the admin’s seven languages.",
+      "doc": "Read about site languages",
+      "public": "Public language: English",
+      "legal": "Project legal notice",
+      "body": "This example uses project-owned legal text.",
+      "switcher": "No language switcher",
+      "alternates": "English and default-language alternate links remain",
+      "admin": "Admin available in seven languages",
+      "note": "This preview does not change the style guide’s languages.",
+      "legalDoc": "Read about project legal texts"
+    },
+    "services": {
+      "filter": {
+        "area": "Area",
+        "status": "Status",
+        "all": "All"
+      },
+      "column": {
+        "name": "Service",
+        "area": "Area",
+        "purpose": "Purpose",
+        "status": "Status",
+        "place": "Runs on",
+        "address": "Address",
+        "documentation": "Documentation",
+        "nextStep": "Next step"
+      },
+      "count": {
+        "one": "{{count}} service",
+        "few": "{{count}} services",
+        "many": "{{count}} services",
+        "other": "{{count}} services"
+      },
+      "empty": "No service matches the filters",
+      "retry": "Try again",
+      "unavailable": {
+        "title": "The services could not be loaded",
+        "text": "Please try again in a moment."
+      },
+      "rows": {
+        "website": {
+          "name": "Website",
+          "area": "Web",
+          "purpose": "The public website with its admin area.",
+          "status": "Live",
+          "place": "Example workspace",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "Adopt the next starter release."
+        },
+        "newsletter": {
+          "name": "Newsletter",
+          "area": "Web",
+          "purpose": "The monthly newsletter of the agency.",
+          "status": "Planned",
+          "place": "Example workspace",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "Write the first issue."
+        },
+        "backups": {
+          "name": "Backups",
+          "area": "Operations",
+          "purpose": "Nightly backups of database and media.",
+          "status": "Live",
+          "place": "Example archive",
+          "address": "/en/styleguide/build-outs",
+          "documentation": "/en/styleguide/build-outs",
+          "nextStep": "Test a restore."
+        }
+      }
+    }
+  }
+}

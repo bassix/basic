@@ -1,0 +1,172 @@
+{
+ "de": {
+  "projectContact": {
+   "company": "Unternehmen",
+   "location": "Standort",
+   "phone": "Telefon",
+   "inquiryType": {
+    "label": "Art der Anfrage",
+    "quote": "Angebot",
+    "info": "Information"
+   },
+   "projectType": {
+    "label": "Projektart",
+    "newBuild": "Neubau",
+    "renovation": "Sanierung",
+    "extension": "Anbau",
+    "interior": "Innenausbau",
+    "other": "Sonstiges"
+   },
+   "budget": {
+    "label": "Budget",
+    "b1": "< 10.000 €",
+    "b2": "10.000 – 25.000 €",
+    "b3": "25.000 – 50.000 €",
+    "b4": "50.000 – 100.000 €",
+    "b5": "100.000 – 250.000 €",
+    "b6": "> 250.000 €"
+   }
+  },
+  "projectReveal": {
+   "heading": "Direkter Kontakt",
+   "button": "E-Mail-Adresse anzeigen",
+   "hint": "Die Adresse wird erst nach einem Klick sichtbar."
+  }
+ },
+ "en": {
+  "projectContact": {
+   "company": "Company",
+   "location": "Location",
+   "phone": "Phone",
+   "inquiryType": {
+    "label": "Request type",
+    "quote": "Quote",
+    "info": "Information"
+   },
+   "projectType": {
+    "label": "Project type",
+    "newBuild": "New build",
+    "renovation": "Renovation",
+    "extension": "Extension",
+    "interior": "Interior",
+    "other": "Other"
+   },
+   "budget": {
+    "label": "Budget",
+    "b1": "< 10.000 €",
+    "b2": "10.000 – 25.000 €",
+    "b3": "25.000 – 50.000 €",
+    "b4": "50.000 – 100.000 €",
+    "b5": "100.000 – 250.000 €",
+    "b6": "> 250.000 €"
+   }
+  },
+  "projectReveal": {
+   "heading": "Direct contact",
+   "button": "Show e-mail address",
+   "hint": "The address appears only after a click."
+  }
+ },
+ "fr": {
+  "projectContact": {
+   "company": "Entreprise",
+   "location": "Lieu",
+   "phone": "Téléphone",
+   "inquiryType": {
+    "label": "Type de demande",
+    "quote": "Devis",
+    "info": "Information"
+   },
+   "projectType": {
+    "label": "Type de projet",
+    "newBuild": "Construction neuve",
+    "renovation": "Rénovation",
+    "extension": "Extension",
+    "interior": "Aménagement intérieur",
+    "other": "Autre"
+   },
+   "budget": {
+    "label": "Budget",
+    "b1": "< 10.000 €",
+    "b2": "10.000 – 25.000 €",
+    "b3": "25.000 – 50.000 €",
+    "b4": "50.000 – 100.000 €",
+    "b5": "100.000 – 250.000 €",
+    "b6": "> 250.000 €"
+   }
+  },
+  "projectReveal": {
+   "heading": "Contact direct",
+   "button": "Afficher l'adresse e-mail",
+   "hint": "L'adresse n'apparaît qu'après un clic."
+  }
+ },
+ "it": {
+  "projectContact": {
+   "company": "Azienda",
+   "location": "Sede",
+   "phone": "Telefono",
+   "inquiryType": {
+    "label": "Tipo di richiesta",
+    "quote": "Preventivo",
+    "info": "Informazioni"
+   },
+   "projectType": {
+    "label": "Tipo di progetto",
+    "newBuild": "Nuova costruzione",
+    "renovation": "Ristrutturazione",
+    "extension": "Ampliamento",
+    "interior": "Interni",
+    "other": "Altro"
+   },
+   "budget": {
+    "label": "Budget",
+    "b1": "< 10.000 €",
+    "b2": "10.000 – 25.000 €",
+    "b3": "25.000 – 50.000 €",
+    "b4": "50.000 – 100.000 €",
+    "b5": "100.000 – 250.000 €",
+    "b6": "> 250.000 €"
+   }
+  },
+  "projectReveal": {
+   "heading": "Contatto diretto",
+   "button": "Mostra l'indirizzo e-mail",
+   "hint": "L'indirizzo compare solo dopo un clic."
+  }
+ },
+ "nl": {
+  "projectContact": {
+   "company": "Bedrijf",
+   "location": "Locatie",
+   "phone": "Telefoon",
+   "inquiryType": {
+    "label": "Soort aanvraag",
+    "quote": "Offerte",
+    "info": "Informatie"
+   },
+   "projectType": {
+    "label": "Soort project",
+    "newBuild": "Nieuwbouw",
+    "renovation": "Renovatie",
+    "extension": "Uitbreiding",
+    "interior": "Interieur",
+    "other": "Overig"
+   },
+   "budget": {
+    "label": "Budget",
+    "b1": "< 10.000 €",
+    "b2": "10.000 – 25.000 €",
+    "b3": "25.000 – 50.000 €",
+    "b4": "50.000 – 100.000 €",
+    "b5": "100.000 – 250.000 €",
+    "b6": "> 250.000 €"
+   }
+  },
+  "projectReveal": {
+   "heading": "Direct contact",
+   "button": "E-mailadres tonen",
+   "hint": "Het adres verschijnt pas na een klik."
+  }
+ }
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "type": "text",
+    "visibleFromDays": -120,
+    "visibleUntilDays": 3650,
+    "translations": {
+      "de": {
+        "body": "## Der Anfang im Hinterhof\n\nAlles begann im Jahr 2014. Damals teilten wir uns ein kleines Büro in einem Hinterhof in Dormagen mit zwei Schreibtischen, viel Motivation und der Vision, digitale Präsenzen für kleine Unternehmen greifbar zu machen. Die Ausstattung war zwar schlicht und der Raum oft etwas zu eng, aber die Energie und der Fokus auf Qualität waren von Anfang an deutlich spürbar. Wir wollten Webseiten bauen, die nicht nur auf den ersten Blick ansprechend wirken, sondern vor allem auch technisch einwandfrei funktionieren und die Nutzer wirklich verstehen. Es ging uns darum, echte Lösungen zu schaffen statt nur schöne Oberflächen zu gestalten."
+      },
+      "en": {
+        "body": "## The Humble Beginning\n\nLichtfeld started in a small backyard office in Dormagen. Founded by a small team of enthusiasts, the space was cramped but filled with creative energy and a shared passion for clean design. In those early days, we focused on making simple, effective websites for local small businesses who needed a digital presence without the complexity of large agency structures. We wanted to provide a reliable partner for people who were just starting to explore the digital space. Our approach was always hands-on, ensuring that every pixel served a purpose and every button led to a meaningful action for the user."
+      },
+      "pl": {
+        "body": "## Początki na podwórzu\n\nLichtfeld zaczynało w małym biurze na podwórzu w Dormagen. Niewielki zespół chciał tworzyć przejrzyste, niezawodne strony dla lokalnych firm. Od początku liczyły się użyteczność i solidna technologia."
+      },
+      "fr": {
+        "body": "## Les débuts dans une cour\n\nLichtfeld a commencé dans un petit bureau au fond d’une cour à Dormagen. Une petite équipe voulait créer des sites clairs et fiables pour les entreprises du quartier. L’utilité et la qualité technique ont guidé nos débuts."
+      },
+      "es": {
+        "body": "## Los comienzos en un patio\n\nLichtfeld nació en una pequeña oficina situada en un patio de Dormagen. Un equipo reducido quería crear sitios claros y fiables para los negocios del barrio. Desde el principio priorizamos la utilidad y una base técnica sólida."
+      },
+      "nl": {
+        "body": "## Het begin op een binnenplaats\n\nLichtfeld begon in een klein kantoor op een binnenplaats in Dormagen. Een klein team wilde heldere, betrouwbare websites voor lokale bedrijven maken. Bruikbaarheid en een degelijke technische basis stonden voorop."
+      },
+      "it": {
+        "body": "## Gli inizi in un cortile\n\nLichtfeld è nata in un piccolo ufficio in un cortile di Dormagen. Un gruppo ristretto voleva creare siti chiari e affidabili per le attività locali. Utilità e qualità tecnica hanno guidato i primi passi."
+      }
+    }
+  },
+  {
+    "type": "image",
+    "shared": {
+      "media": "{{media:team}}",
+      "variant": "full"
+    },
+    "translations": {
+      "de": {
+        "alt": "Fünf Kolleginnen und Kollegen stehen lächelnd in einem hellen Loftbüro.",
+        "caption": "Das Team heute."
+      },
+      "en": {
+        "alt": "Five colleagues smile in a bright loft office.",
+        "caption": "The team today."
+      },
+      "pl": {
+        "alt": "Pięć osób z zespołu uśmiecha się w jasnym biurze w stylu loftowym.",
+        "caption": "Zespół dzisiaj."
+      },
+      "fr": {
+        "alt": "Cinq collègues sourient dans un bureau lumineux aménagé dans un loft.",
+        "caption": "L’équipe aujourd’hui."
+      },
+      "es": {
+        "alt": "Cinco compañeros sonríen en una oficina luminosa de estilo loft.",
+        "caption": "El equipo de hoy."
+      },
+      "nl": {
+        "alt": "Vijf collega’s glimlachen in een licht loftkantoor.",
+        "caption": "Het team van nu."
+      },
+      "it": {
+        "alt": "Cinque colleghi sorridono in un luminoso ufficio in stile loft.",
+        "caption": "Il team di oggi."
+      }
+    }
+  },
+  {
+    "type": "text",
+    "translations": {
+      "de": {
+        "body": "## Meilensteine auf dem Weg\n\nMit der Zeit wuchs unser Team stetig an und unsere Projekte wurden komplexer. Wir haben die ersten großen Aufträge für lokale Geschäfte und kleine Handwerksbetriebe erfolgreich umgesetzt und dabei gelernt, dass klare Kommunikation und ein echtes Verständnis für die individuellen Bedürfnisse unserer Kunden der entscheidende Schlüssel zum Erfolg sind. Diese wertvollen Erfahrungen haben uns geholfen, unsere internen Prozesse zu optimieren und eine hohe Qualität in jedem einzelnen Projekt zu garantieren. Wir haben uns darauf spezialisiert, technische Barrieren abzubauen und die Webseite als echtes Werkzeug für den täglichen Erfolg unserer Kunden zu positionieren, damit diese sich voll und ganz auf ihr Kerngeschäft konzentrieren können.\n\n## Wo wir heute stehen\n\nHeute unterstützen wir Kunden mit fundiertem Fachwissen, viel Erfahrung und einer Prise rheinischer Leidenschaft. Wir haben unser Team vergrößert und unsere Dienstleistungen über die Jahre hinweg spezialisiert, aber unser Kern ist geblieben: Wir arbeiten direkt mit unseren Kunden zusammen, um klare Ziele zu erreichen und eine robuste technische Basis zu schaffen, auf der sie langfristig wachsen können. Wir verstehen uns als Partner, die mitdenken und nicht nur Aufgaben abarbeiten. Wenn Sie Fragen zu Ihren digitalen Möglichkeiten haben, einen ersten Eindruck gewinnen möchten oder ein konkretes Projekt planen möchten, schreiben Sie uns gerne über unser [Kontaktformular](/de/kontakt). Wir freuen uns darauf, Sie kennenzulernen, Ihre Herausforderungen zu verstehen und gemeinsam etwas Einzigartiges zu schaffen."
+      },
+      "en": {
+        "body": "## Growth and Evolution\n\nAs our client list grew, so did our capabilities and our reach within the local market. We eventually moved into a dedicated studio space to accommodate a larger, more diverse team of designers and developers. This transition allowed us to offer more specialized services, including complex custom web development, tailored branding, and strategic design thinking. Our focus remained steadfast on providing practical solutions that actually work for our clients' unique needs. We moved away from generic templates to create bespoke digital experiences that help businesses stand out in a crowded marketplace. We believe that every project deserves a unique touch that reflects the personality of the brand we are building.\n\n## Our Current Status\n\nNow, we operate as a modern, full-service agency in Dormagen. While we have grown significantly in terms of our portfolio and team size, we still maintain that small-team feel that defines our culture. We prioritize clear communication, transparent pricing, and measurable results over flashy trends or confusing buzzwords. We believe that a good website should be a tool for growth, not just a digital brochure. We work closely with our partners to ensure their online presence is both beautiful and functional. If you have questions about our process or want to see how we can help your business grow, feel free to reach out to us through our [contact form](/en/contact)."
+      },
+      "pl": {
+        "body": "## Rozwój agencji\n\nZ czasem dołączyli kolejni specjaliści, a projekty stały się bardziej złożone. Przenieśliśmy się do większego studia i rozwinęliśmy usługi projektowania oraz programowania. Otwarta rozmowa i zrozumienie potrzeb klienta pozostały podstawą współpracy.\n\n## Lichtfeld dzisiaj\n\nDziś łączymy doświadczenie z bezpośrednią współpracą. Ustalamy jasne cele i budujemy strony wspierające rozwój firm. Porozmawiajmy o Państwa projekcie przez nasz [formularz kontaktowy](/pl/kontakt)."
+      },
+      "fr": {
+        "body": "## Une agence qui grandit\n\nDe nouveaux spécialistes nous ont rejoints et les projets sont devenus plus complexes. Nous avons emménagé dans un studio plus grand et développé nos services de design et de programmation. Écouter chaque client et communiquer clairement sont restés essentiels.\n\n## Lichtfeld aujourd’hui\n\nNous associons expérience et collaboration directe. Nous fixons des objectifs concrets et construisons des sites qui accompagnent les entreprises. Pour parler de votre projet, utilisez notre [formulaire de contact](/fr/contact)."
+      },
+      "es": {
+        "body": "## El crecimiento de la agencia\n\nLlegaron nuevos especialistas y proyectos más complejos. Nos trasladamos a un estudio más amplio y ampliamos nuestros servicios de diseño y desarrollo. Escuchar a cada cliente y comunicarnos con claridad siguió siendo esencial.\n\n## Lichtfeld hoy\n\nHoy combinamos experiencia y colaboración directa. Acordamos objetivos concretos y construimos sitios que apoyan el crecimiento de las empresas. Hablemos de su proyecto a través de nuestro [formulario de contacto](/es/contacto)."
+      },
+      "nl": {
+        "body": "## De groei van het bureau\n\nNieuwe specialisten sloten zich aan en de projecten werden complexer. We verhuisden naar een grotere studio en breidden onze diensten voor ontwerp en ontwikkeling uit. Duidelijke communicatie en begrip voor iedere klant bleven essentieel.\n\n## Lichtfeld vandaag\n\nVandaag combineren we ervaring met directe samenwerking. We spreken heldere doelen af en bouwen websites die bedrijven helpen groeien. Wilt u over uw project praten? Schrijf ons via ons [contactformulier](/nl/contact)."
+      },
+      "it": {
+        "body": "## La crescita dell’agenzia\n\nSono arrivati nuovi specialisti e progetti più complessi. Ci siamo trasferiti in uno studio più grande e abbiamo ampliato i servizi di design e sviluppo. Comunicazione chiara e ascolto di ogni cliente sono rimasti essenziali.\n\n## Lichtfeld oggi\n\nOggi uniamo esperienza e collaborazione diretta. Definiamo obiettivi concreti e costruiamo siti che sostengono la crescita delle imprese. Parliamo del Suo progetto tramite il nostro [modulo di contatto](/it/contatti)."
+      }
+    }
+  }
+]

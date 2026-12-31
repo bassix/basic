@@ -1,0 +1,195 @@
+@switch (state()) {
+  @case ('loading') {
+    <div class="loading" [attr.aria-label]="'admin.operator.loading' | transloco" role="status">
+      <bx-skeleton />
+    </div>
+  }
+  @case ('failed') {
+    <bx-alert tone="error" [heading]="'admin.operator.loadFailed.title' | transloco">
+      {{ 'admin.operator.loadFailed.text' | transloco }}
+      <bx-button variant="secondary" icon="refresh" (click)="load()">{{
+        'admin.operator.retry' | transloco
+      }}</bx-button>
+    </bx-alert>
+  }
+  @default {
+    <div class="layout">
+      <nav class="sections" [attr.aria-label]="'admin.operator.sectionNav' | transloco">
+        <ul>
+          @for (section of sections; track section) {
+            <li>
+              <a
+                [href]="anchor.href('operator-' + section)"
+                (click)="jump($event, 'operator-' + section)"
+                >{{ 'admin.operator.section.' + section | transloco }}</a
+              >
+            </li>
+          }
+        </ul>
+      </nav>
+      <form class="form" novalidate (submit)="onSubmit($event)">
+        @if (!canWrite) {
+          <bx-alert tone="info" [heading]="'admin.operator.readOnly' | transloco" />
+        }
+        @if (problems().length > 0) {
+          <div #summary class="summary" tabindex="-1">
+            <bx-alert tone="error" [heading]="'admin.operator.invalid' | transloco">
+              <ul class="problems">
+                @for (problem of problems(); track problem.field) {
+                  <li>
+                    <a [href]="href(problem)" (click)="show($event, problem)">{{
+                      label(problem)
+                    }}</a
+                    >: {{ problem.message }}
+                  </li>
+                }
+              </ul>
+            </bx-alert>
+          </div>
+        }
+        @for (section of sections; track section) {
+          <section class="section" [attr.aria-labelledby]="'operator-' + section">
+            <h2 class="heading" [id]="'operator-' + section">
+              {{ 'admin.operator.section.' + section | transloco }}
+            </h2>
+            @if (section === 'internal' || section === 'transport') {
+              <p class="note">{{ 'admin.operator.internalNote' | transloco }}</p>
+            }
+            @if (section === 'developer') {
+              <p class="note">{{ 'admin.operator.developerNote' | transloco }}</p>
+            }
+            @switch (section) {
+              @case ('people') {
+                <bx-person-fieldset
+                  [person]="form.owner"
+                  [legend]="'admin.operator.role.owner' | transloco"
+                />
+                @for (person of form.representatives; track $index; let index = $index) {
+                  <bx-person-fieldset
+                    [person]="person"
+                    [owner]="form.owner"
+                    [legend]="
+                      'admin.operator.role.representative' | transloco: { number: index + 1 }
+                    "
+                  >
+                    @if (canWrite) {
+                      <bx-button
+                        class="remove"
+                        variant="tertiary"
+                        icon="delete"
+                        (click)="removeRepresentative(index)"
+                        >{{
+                          'admin.operator.removeRepresentative' | transloco: { number: index + 1 }
+                        }}</bx-button
+                      >
+                    }
+                  </bx-person-fieldset>
+                }
+                @if (error(form.representatives()); as message) {
+                  <p class="list-error" role="alert">{{ message }}</p>
+                }
+                @if (canWrite) {
+                  <bx-button
+                    class="add"
+                    variant="secondary"
+                    icon="add"
+                    (click)="addRepresentative()"
+                    >{{ 'admin.operator.addRepresentative' | transloco }}</bx-button
+                  >
+                }
+                <bx-person-fieldset
+                  [person]="form.contactPerson"
+                  [owner]="form.owner"
+                  [legend]="'admin.operator.role.contactPerson' | transloco"
+                />
+                @if (!form.responsiblePerson().hidden()) {
+                  <bx-person-fieldset
+                    [person]="form.responsiblePerson"
+                    [owner]="form.owner"
+                    [legend]="'admin.operator.role.responsiblePerson' | transloco"
+                  />
+                }
+              }
+              @case ('internal') {
+                @for (list of lists; track list) {
+                  <bx-recipient-list
+                    [list]="form[list]"
+                    [label]="'admin.operator.field.' + list | transloco"
+                  />
+                }
+              }
+              @default {
+                <div class="fields">
+                  @for (spec of textSections[section] ?? []; track spec.key) {
+                    @let field = text(spec.key);
+                    @if (!field().hidden()) {
+                      <bx-form-field
+                        [class.wide]="spec.type === 'textarea'"
+                        [label]="'admin.operator.field.' + spec.key | transloco"
+                        [required]="field().required()"
+                        [error]="error(field())"
+                        [hint]="spec.hint ? (spec.hint | transloco) : undefined"
+                      >
+                        @switch (spec.type) {
+                          @case ('select') {
+                            <bx-select
+                              [formField]="field"
+                              [options]="spec.key === 'legalForm' ? legalForms() : offerings()"
+                              [placeholder]="'admin.operator.choose' | transloco"
+                            />
+                          }
+                          @case ('textarea') {
+                            <bx-textarea [formField]="field" [rows]="3" />
+                          }
+                          @default {
+                            <bx-input
+                              [formField]="field"
+                              [type]="spec.type ?? 'text'"
+                              [autocomplete]="spec.autocomplete ?? 'off'"
+                            />
+                          }
+                        }
+                      </bx-form-field>
+                    }
+                  }
+                </div>
+              }
+            }
+          </section>
+        }
+        <bx-operator-preview [record]="record()" />
+        @if (canWrite) {
+          <bx-admin-save-recovery [failure]="saveFailure" />
+          <div class="actions" bxToastClearance>
+            @if (outcome() === 'failed') {
+              <bx-alert tone="error" [heading]="'admin.operator.saveFailed' | transloco" />
+            }
+            <bx-section-footer
+              [changes]="changes()"
+              [busy]="saving()"
+              [saving]="saving()"
+              (discard)="discard()"
+              (save)="onSubmit($event)"
+            />
+          </div>
+        }
+      </form>
+    </div>
+  }
+}
+
+<bx-dialog
+  [heading]="'admin.operator.leave.title' | transloco"
+  [open]="leaving()"
+  (openChange)="$event || answer(false)"
+>
+  <p>{{ 'admin.operator.leave.text' | transloco }}</p>
+  <ng-container dialog-actions>
+    <bx-button variant="secondary" (click)="answer(false)">{{
+      'admin.operator.leave.stay' | transloco
+    }}</bx-button>
+    <bx-button variant="danger" (click)="answer(true)">{{
+      'admin.operator.leave.discard' | transloco
+    }}</bx-button>
+  </ng-container>
+</bx-dialog>

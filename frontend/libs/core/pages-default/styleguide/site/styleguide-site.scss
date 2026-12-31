@@ -1,0 +1,77 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  .part {
+    @apply flex min-w-0 flex-col gap-3 not-first:mt-6;
+
+    h3 {
+      @apply text-title text-on-surface;
+    }
+  }
+
+  .choices {
+    @apply flex flex-wrap gap-x-8 gap-y-4;
+  }
+
+  // the examples at their real size: the desktop bar as wide as the content column, the phone bar 390 px wide
+  .frame {
+    @apply min-w-0 overflow-hidden rounded-lg border border-outline-variant;
+  }
+
+  // a whole number of pixels, so the sections below keep their sub-pixel position and their references; the dark bar
+  // of the example continues into the spare pixels
+  .whole {
+    @apply min-h-228 bg-band-dark;
+  }
+
+  // in a narrow column the examples keep their width and scroll sideways in their own box, with a visible cue
+  .desktop {
+    @apply overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+  }
+
+  // The forced desktop specimen needs 640 px for the logo, navigation and tools; narrower columns scroll.
+  .bar-width {
+    @apply min-w-160;
+  }
+
+  .hint {
+    @apply text-body-2 text-on-surface-variant sm:hidden;
+  }
+
+  .rule {
+    @apply text-body-2 text-on-surface-variant not-last:mb-3;
+  }
+
+  // the options: a table from 640 px, a list below, where four columns do not fit
+  .wide-table {
+    @apply hidden sm:block;
+
+    table {
+      @apply min-w-0;
+    }
+
+    // the name and the default stay on one line; the values and the effect wrap
+    th code,
+    td:nth-of-type(2) code {
+      @apply whitespace-nowrap;
+    }
+  }
+
+  .option-list {
+    @apply flex list-disc flex-col gap-2 pl-5 text-body-2 text-on-surface sm:hidden;
+  }
+
+  .phones {
+    @apply flex flex-wrap items-start gap-4 overflow-x-auto;
+  }
+
+  .phone {
+    @apply w-97.5 shrink-0;
+  }
+
+  .card {
+    @apply p-6;
+  }
+}

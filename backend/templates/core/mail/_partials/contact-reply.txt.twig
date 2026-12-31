@@ -1,0 +1,1 @@
+{{ fields.message }}{% if fields.quote|default('') is not empty %}{{ "\n\n" ~ fields.quote }}{% endif %}

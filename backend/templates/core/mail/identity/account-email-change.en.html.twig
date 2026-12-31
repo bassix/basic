@@ -1,0 +1,22 @@
+{% extends 'mail/base.html.twig' %}
+{% block content %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    Somebody who has an account at {{ branding.siteName }} wants to use this e-mail address for that
+    account from now on. This message does not confirm a registration.
+  {%- endblock %}
+  {% endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    If you did not ask for this change, ignore this message: nothing changes, and the account keeps
+    its present address.
+  {%- endblock %}
+  {% endembed %}
+  {% embed 'mail/_partials/paragraph.html.twig' %}
+  {% block text -%}
+    If you asked for it, confirm the change with the link below; it works once and expires on
+    {{ fields.expiresAt }}.
+  {%- endblock %}
+  {% endembed %}
+  {% include 'mail/_partials/button.html.twig' with {url: fields.link, label: 'Confirm e-mail change'} %}
+{% endblock %}

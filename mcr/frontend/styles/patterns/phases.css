@@ -1,0 +1,188 @@
+/* patterns/phases.css */
+.phase-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 13px var(--space-inset);
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  background: none;
+  width: 100%;
+  text-align: left;
+  min-height: 61px;
+}
+
+.phase-row.current {
+  background: color-mix(in srgb, var(--color-accent) 5%, transparent);
+  box-shadow: inset 2px 0 var(--color-accent);
+}
+
+.phase-no {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  width: 21px;
+}
+
+.phase-icon {
+  width: 23px;
+  height: 23px;
+  border: 1px solid var(--color-border);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.phase-icon.done {
+  color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.phase-icon.active {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.phase-name {
+  min-width: 0;
+}
+
+.phase-name strong {
+  font-size: 11px;
+  font-weight: 500;
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.phase-name small {
+  display: block;
+  font-size: 9px;
+  color: var(--color-text-muted);
+  margin-top: 3px;
+}
+
+.phase-row > .badge {
+  margin-left: auto;
+  font-size: 9px;
+}
+
+.phase-chevron {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.journey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 var(--space-inset) 20px;
+  padding: 15px;
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-control);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.journey span {
+  padding: 7px 12px;
+}
+
+.journey .done-step {
+  color: var(--color-accent);
+}
+
+.journey .current-step {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+}
+
+@media (min-width: 1600px) {
+  .phase-row {
+    min-height: 68px;
+  }
+}
+
+@media (max-width: 1150px) {
+  .phase-row {
+    gap: var(--space-2);
+  }
+  .phase-row > .badge {
+    padding: 3px 5px;
+  }
+}
+
+@media (max-width: 900px) {
+  .phase-name strong {
+    font-size: 12px;
+  }
+  .phase-name small {
+    font-size: 10px;
+  }
+  .phase-row {
+    padding: 15px var(--space-inset);
+  }
+}
+
+@media (max-width: 650px) {
+  .phase-row {
+    padding-block: 13px;
+  }
+  .phase-row .phase-name strong {
+    font-size: 11px;
+  }
+  .phase-row .phase-name small {
+    font-size: 9px;
+  }
+  .phase-no {
+    width: 15px;
+    font-size: 10px;
+  }
+  .phase-icon {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+  }
+  .phase-chevron {
+    display: none;
+  }
+  .phase-row > .badge {
+    font-size: 8px;
+    white-space: normal;
+  }
+  .phase-row {
+    gap: var(--space-2);
+  }
+  .journey {
+    font-size: 10px;
+    margin-bottom: 15px;
+    gap: 0;
+    padding: 5px;
+  }
+}
+
+.release-periods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.release-period {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-inset);
+}
+
+.release-period :is(h2, p, .data-list) {
+  margin: 0;
+  padding: 0;
+}
+
+.release-period summary {
+  cursor: pointer;
+  padding-block: var(--space-2);
+}

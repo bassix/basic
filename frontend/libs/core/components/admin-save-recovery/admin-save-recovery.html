@@ -1,0 +1,19 @@
+@if (failure().explanation(); as cause) {
+  <bx-alert tone="error">{{ cause | transloco }}</bx-alert>
+}
+@if (failure().wait(); as seconds) {
+  <bx-rate-limit-notice [retryAfter]="seconds" />
+}
+@if (failure().unknown()) {
+  <bx-alert tone="error" [heading]="'saveRecovery.unknown' | transloco">
+    {{ 'saveRecovery.unknownDetail' | transloco }}
+  </bx-alert>
+  <div class="actions">
+    <bx-button variant="secondary" (click)="failure().retry()">{{
+      'saveRecovery.retry' | transloco
+    }}</bx-button>
+    <bx-button variant="secondary" (click)="failure().reload()">{{
+      'saveRecovery.reload' | transloco
+    }}</bx-button>
+  </div>
+}

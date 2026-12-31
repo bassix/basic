@@ -1,0 +1,13 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .tables {
+    @apply flex flex-col gap-6;
+  }
+
+  code {
+    @apply whitespace-nowrap font-mono;
+  }
+}

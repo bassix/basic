@@ -1,0 +1,24 @@
+@if (multilingual) {
+  <bx-menu-button
+    [disabled]="!!disabledHint()"
+    [describedBy]="disabledHint()"
+    icon="language"
+    [align]="align()"
+    [label]="'language.label' | transloco"
+    [text]="active().toUpperCase()"
+  >
+    @for (locale of locales(); track locale) {
+      <a
+        bxMenuRadio
+        [checked]="locale === active()"
+        [routerLink]="links.targets()[locale]"
+        [attr.lang]="locale"
+        [attr.hreflang]="locale"
+        [attr.aria-current]="locale === active() ? 'true' : null"
+        (click)="remember(locale)"
+      >
+        {{ names[locale] }}
+      </a>
+    }
+  </bx-menu-button>
+}

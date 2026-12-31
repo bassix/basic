@@ -1,0 +1,88 @@
+<bx-card [heading]="'admin.dashboard.kpi.recent.title' | transloco" [level]="2">
+  @if (loading()) {
+    <bx-skeleton [lines]="4" />
+  } @else if (problem(); as failed) {
+    <bx-error-state [problem]="failed">
+      <bx-button actions variant="secondary" size="sm" icon="refresh" (click)="retry.emit()">
+        {{ 'admin.dashboard.retry' | transloco }}
+      </bx-button>
+    </bx-error-state>
+  } @else {
+    <div class="lists">
+      @if (content(); as items) {
+        <section class="list">
+          <h3 class="list-label">{{ 'admin.dashboard.kpi.recent.content' | transloco }}</h3>
+          @if (items.length === 0) {
+            <p class="empty">{{ 'admin.dashboard.kpi.recent.empty' | transloco }}</p>
+          } @else {
+            <ul class="entries">
+              @for (item of items.slice(0, 5); track item.id) {
+                <li>
+                  <a class="entry" [routerLink]="item.commands">
+                    <span class="name">{{
+                      item.title || ('admin.dashboard.kpi.recent.untitled' | transloco)
+                    }}</span>
+                    @if (item.changedAt) {
+                      <time class="meta" [attr.datetime]="item.changedAt">{{
+                        item.changedAt | bxDate
+                      }}</time>
+                    }
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      }
+      @if (media(); as items) {
+        <section class="list">
+          <h3 class="list-label">{{ 'admin.dashboard.kpi.recent.media' | transloco }}</h3>
+          @if (items.length === 0) {
+            <p class="empty">{{ 'admin.dashboard.kpi.recent.empty' | transloco }}</p>
+          } @else {
+            <ul class="entries">
+              @for (item of items.slice(0, 5); track item.id) {
+                <li>
+                  <a class="entry" [routerLink]="kpi.media.route">
+                    <span class="name">{{
+                      item.filename || ('admin.dashboard.kpi.recent.file' | transloco)
+                    }}</span>
+                    @if (item.uploadedAt) {
+                      <time class="meta" [attr.datetime]="item.uploadedAt">{{
+                        item.uploadedAt | bxDate
+                      }}</time>
+                    }
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      }
+      @if (activity(); as list) {
+        @let items = list.entries();
+        <section class="list">
+          <h3 class="list-label">{{ list.heading | transloco }}</h3>
+          @if (items.length === 0) {
+            <p class="empty">{{ list.empty | transloco }}</p>
+          } @else {
+            <ul class="entries">
+              @for (entry of items.slice(0, 5); track entry.id) {
+                <li>
+                  <a class="entry" [routerLink]="entry.commands">
+                    <span class="name">{{ entry.title }}</span>
+                    <span class="meta"
+                      ><span class="topic">{{ entry.subtitle }}</span> ·
+                      <time [attr.datetime]="entry.at">{{ entry.at | bxDate }}</time></span
+                    >
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+          <a class="foot" [routerLink]="list.route">{{ list.open | transloco }}</a>
+        </section>
+      }
+    </div>
+  }
+</bx-card>

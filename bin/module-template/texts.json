@@ -1,0 +1,128 @@
+{
+  "en": {
+    "name": "Opening hours",
+    "settings": "Opening hours settings",
+    "purpose": "Show whether we are open.",
+    "facts": {
+      "website": "Only the current availability.",
+      "admin": "Status and settings.",
+      "mail": "No mail.",
+      "data": "One availability flag."
+    },
+    "closed": "Closed",
+    "open": "Open",
+    "openNow": "Mark as open",
+    "closeNow": "Mark as closed",
+    "error": "Could not update the status.",
+    "retry": "Try again",
+    "attention": "Closed at present"
+  },
+  "de": {
+    "name": "Öffnungszeiten",
+    "settings": "Einstellungen für Öffnungszeiten",
+    "purpose": "Zeigen Sie an, ob geöffnet ist.",
+    "facts": {
+      "website": "Nur die aktuelle Verfügbarkeit.",
+      "admin": "Status und Einstellungen.",
+      "mail": "Keine E-Mails.",
+      "data": "Ein Verfügbarkeitswert."
+    },
+    "closed": "Geschlossen",
+    "open": "Geöffnet",
+    "openNow": "Als geöffnet markieren",
+    "closeNow": "Als geschlossen markieren",
+    "error": "Der Status konnte nicht aktualisiert werden.",
+    "retry": "Erneut versuchen",
+    "attention": "Derzeit geschlossen"
+  },
+  "es": {
+    "name": "Horario de apertura",
+    "settings": "Ajustes del horario",
+    "purpose": "Indique si está abierto.",
+    "facts": {
+      "website": "Solo la disponibilidad actual.",
+      "admin": "Estado y ajustes.",
+      "mail": "Sin correo.",
+      "data": "Un indicador de disponibilidad."
+    },
+    "closed": "Cerrado",
+    "open": "Abierto",
+    "openNow": "Marcar como abierto",
+    "closeNow": "Marcar como cerrado",
+    "error": "No se pudo actualizar el estado.",
+    "retry": "Reintentar",
+    "attention": "Actualmente cerrado"
+  },
+  "fr": {
+    "name": "Horaires d’ouverture",
+    "settings": "Réglages des horaires",
+    "purpose": "Indiquez si le lieu est ouvert.",
+    "facts": {
+      "website": "Disponibilité actuelle uniquement.",
+      "admin": "État et réglages.",
+      "mail": "Aucun courriel.",
+      "data": "Un indicateur de disponibilité."
+    },
+    "closed": "Fermé",
+    "open": "Ouvert",
+    "openNow": "Marquer comme ouvert",
+    "closeNow": "Marquer comme fermé",
+    "error": "Impossible de mettre à jour l’état.",
+    "retry": "Réessayer",
+    "attention": "Actuellement fermé"
+  },
+  "pl": {
+    "name": "Godziny otwarcia",
+    "settings": "Ustawienia godzin otwarcia",
+    "purpose": "Pokazuje, czy lokal jest otwarty.",
+    "facts": {
+      "website": "Tylko bieżąca dostępność.",
+      "admin": "Stan i ustawienia.",
+      "mail": "Brak wiadomości.",
+      "data": "Jeden wskaźnik dostępności."
+    },
+    "closed": "Zamknięte",
+    "open": "Otwarte",
+    "openNow": "Oznacz jako otwarte",
+    "closeNow": "Oznacz jako zamknięte",
+    "error": "Nie udało się zaktualizować stanu.",
+    "retry": "Spróbuj ponownie",
+    "attention": "Obecnie zamknięte"
+  },
+  "nl": {
+    "name": "Openingstijden",
+    "settings": "Instellingen voor openingstijden",
+    "purpose": "Geef aan of de zaak open is.",
+    "facts": {
+      "website": "Alleen de huidige beschikbaarheid.",
+      "admin": "Status en instellingen.",
+      "mail": "Geen e-mail.",
+      "data": "Eén beschikbaarheidswaarde."
+    },
+    "closed": "Gesloten",
+    "open": "Open",
+    "openNow": "Als open markeren",
+    "closeNow": "Als gesloten markeren",
+    "error": "De status kon niet worden bijgewerkt.",
+    "retry": "Opnieuw proberen",
+    "attention": "Momenteel gesloten"
+  },
+  "it": {
+    "name": "Orari di apertura",
+    "settings": "Impostazioni degli orari",
+    "purpose": "Indichi se il locale è aperto.",
+    "facts": {
+      "website": "Solo la disponibilità attuale.",
+      "admin": "Stato e impostazioni.",
+      "mail": "Nessun messaggio.",
+      "data": "Un indicatore di disponibilità."
+    },
+    "closed": "Chiuso",
+    "open": "Aperto",
+    "openNow": "Segna come aperto",
+    "closeNow": "Segna come chiuso",
+    "error": "Impossibile aggiornare lo stato.",
+    "retry": "Riprovare",
+    "attention": "Attualmente chiuso"
+  }
+}

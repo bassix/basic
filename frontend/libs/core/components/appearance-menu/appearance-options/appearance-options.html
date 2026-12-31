@@ -1,0 +1,32 @@
+<div role="group" class="group" [attr.aria-labelledby]="uid + '-scheme'">
+  <span class="heading" [id]="uid + '-scheme'">{{ 'appearance.scheme' | transloco }}</span>
+  @for (choice of choices; track choice) {
+    <button
+      type="button"
+      bxMenuRadio
+      [checked]="theme.choice() === choice"
+      (click)="theme.chooseScheme(choice)"
+    >
+      {{ 'appearance.' + choice | transloco }}
+    </button>
+  }
+</div>
+@if (options.length > 1) {
+  <div role="group" class="group" [attr.aria-labelledby]="uid + '-theme'">
+    <span class="heading" [id]="uid + '-theme'">{{ 'theme.switcher.label' | transloco }}</span>
+    @for (option of options; track option.id) {
+      <button
+        type="button"
+        bxMenuRadio
+        [checked]="theme.theme() === option.id"
+        (click)="theme.chooseTheme(option.id)"
+      >
+        <span class="swatches" aria-hidden="true">
+          <span class="swatch" [bxThemeSwatch]="option.primary"></span>
+          <span class="swatch" [bxThemeSwatch]="option.secondary"></span>
+        </span>
+        {{ 'theme.switcher.' + option.id | transloco }}
+      </button>
+    }
+  </div>
+}

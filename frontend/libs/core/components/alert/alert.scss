@@ -1,0 +1,58 @@
+@reference "#basic.css";
+
+:host {
+  @apply block;
+
+  .alert {
+    @apply flex items-start gap-3 rounded-md p-4;
+  }
+
+  bx-icon {
+    @apply mt-0.5 size-5;
+  }
+
+  .content {
+    @apply flex min-w-0 flex-col gap-1;
+  }
+
+  .title {
+    @apply text-title hyphens-auto wrap-anywhere;
+  }
+
+  .text {
+    @apply text-body-2 hyphens-auto wrap-anywhere;
+
+    &:empty {
+      @apply hidden;
+    }
+  }
+
+  // below the text, at every width, and never in its line
+  .alert-buttons {
+    @apply mt-2 flex flex-wrap gap-2;
+
+    &:empty {
+      @apply hidden;
+    }
+  }
+
+  .visually-hidden {
+    @apply sr-only;
+  }
+}
+
+:host([data-tone='info']) .alert {
+  @apply bg-info-container text-on-info-container;
+}
+
+:host([data-tone='success']) .alert {
+  @apply bg-success-container text-on-success-container;
+}
+
+:host([data-tone='warning']) .alert {
+  @apply bg-warning-container text-on-warning-container;
+}
+
+:host([data-tone='error']) .alert {
+  @apply bg-error-container text-on-error-container;
+}

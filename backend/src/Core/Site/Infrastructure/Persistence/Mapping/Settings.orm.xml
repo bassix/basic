@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Core\Site\Domain\Settings" table="settings">
+        <id name="id" type="smallint" column="id"/>
+        <field name="siteName" type="string" column="site_name" length="100"/>
+        <field name="defaultLocale" type="string" column="default_locale" length="5"/>
+        <field name="locales" type="json" column="locales"/>
+        <field name="timezone" type="string" column="timezone" length="64"/>
+        <field name="themePrimary" type="string" column="theme_primary" length="7" nullable="true"/>
+        <field name="themeSecondary" type="string" column="theme_secondary" length="7" nullable="true"/>
+        <field name="themeTertiary" type="string" column="theme_tertiary" length="7" nullable="true"/>
+        <field name="fontPreset" type="string" column="font_preset" length="32" nullable="true"/>
+        <field name="legalTerms" type="boolean" column="legal_terms"/>
+        <field name="legalShowTemplateNotice" type="boolean" column="legal_show_template_notice"/>
+        <field name="legalRetentionDays" type="integer" column="legal_retention_days"/>
+        <field name="legacyContactConfirmation" type="boolean" column="contact_confirmation"/>
+        <field name="legacyContactNotifyOperator" type="boolean" column="contact_notify_operator"/>
+        <field name="legacyContactRetentionDays" type="integer" column="contact_retention_days"/>
+        <field name="antispamChallenge" type="string" column="antispam_challenge" length="16"/>
+        <field name="antispamSpamWords" type="json" column="antispam_spam_words"/>
+        <field name="budgetIntakePerHour" type="integer" column="budget_intake_per_hour"/>
+        <field name="budgetQueueMax" type="integer" column="budget_queue_max"/>
+        <field name="budgetMailsPerHour" type="integer" column="budget_mails_per_hour"/>
+        <field name="legacyAccountHeaderLink" type="boolean" column="account_header_link"/>
+        <field name="homePageId" type="string" column="home_page_id" length="36" nullable="true"/>
+        <field name="legacyCommentsDefaultOpen" type="boolean" column="comments_default_open">
+            <options><option name="default">1</option></options>
+        </field>
+        <field name="legacyCommentsCustomersOnly" type="boolean" column="comments_customers_only">
+            <options><option name="default">0</option></options>
+        </field>
+        <field name="legacyCommentsNotifyOperator" type="boolean" column="comments_notify_operator">
+            <options><option name="default">1</option></options>
+        </field>
+        <field name="legacyBlogView" type="string" column="blog_view" length="8">
+            <options><option name="default">grid</option></options>
+        </field>
+        <field name="cookieNoticeEnabled" type="boolean" column="cookie_notice_enabled">
+            <options><option name="default">0</option></options>
+        </field>
+        <field name="cookieNoticeTexts" type="json" column="cookie_notice_texts">
+            <options><option name="default">{}</option></options>
+        </field>
+        <field name="cookieNoticeVersion" type="integer" column="cookie_notice_version">
+            <options><option name="default">1</option></options>
+        </field>
+    <field name="legacyRegistration" type="string" column="registration" length="10"><options><option name="default">invitation</option></options></field>
+    <field name="rememberDays" column="remember_days" type="integer"><options><option name="default">14</option></options></field>
+        <field name="usageEnabled" column="usage_enabled" type="boolean" nullable="true"/>
+        <field name="legacyUsageRetentionDays" column="usage_retention_days" type="integer" nullable="true"/>
+        <field name="legacyUsageRespectPrivacySignals" column="usage_respect_signals" type="boolean" nullable="true"/>
+        <field name="defaultShareImage" column="default_share_image" type="string" length="100" nullable="true"/>
+    </entity>
+</doctrine-mapping>

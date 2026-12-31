@@ -1,0 +1,603 @@
+<div *bxAdminPageActions class="actions">
+  @if (can('write')) {
+    <bx-button icon="add" (click)="create()">{{ newLabel | transloco }}</bx-button>
+  }
+  @if (!isContent && session.can(posts.entry.permission) && modules.active(posts.id)) {
+    <bx-menu-button
+      placement="auto"
+      align="end"
+      touch
+      icon="menu"
+      [label]="'admin.pages.area.manage' | transloco"
+      [text]="'admin.pages.area.manage' | transloco"
+    >
+      @for (link of posts.taxonomy; track link.route) {
+        <a class="menu-action" role="menuitem" tabindex="-1" [routerLink]="link.route">{{
+          link.title | transloco
+        }}</a>
+      }
+    </bx-menu-button>
+  }
+</div>
+<bx-tabs
+  [label]="'admin.list.views' | transloco"
+  [selected]="trash() ? 1 : 0"
+  (selectedChange)="change({ status: $event === 1 ? 'trash' : '' })"
+>
+  <bx-tab
+    [label]="
+      (fixedPost ? 'admin.page.list.posts' : listKey + 'viewAll')
+        | transloco: { count: data()?.activeTotal ?? 0 }
+    "
+  >
+    @if (!trash()) {
+      <ng-container [ngTemplateOutlet]="listContent" />
+    }
+  </bx-tab>
+  @if (can('delete')) {
+    <bx-tab
+      [label]="'admin.blog.trash.count' | transloco: { count: data()?.trashTotal ?? 0, more: '' }"
+    >
+      @if (trash()) {
+        <ng-container [ngTemplateOutlet]="listContent" />
+      }
+    </bx-tab>
+  }
+</bx-tabs>
+<ng-template #listContent
+  ><div class="view">
+    @if (trash()) {
+      <p class="hint">{{ 'admin.list.trashHint' | transloco }}</p>
+    }
+    <bx-list-toolbar
+      [selected]="selection.selectedIds().length"
+      [actions]="bulkActions()"
+      [busy]="busy() || lifecycle().busy()"
+      [result]="result()"
+      [changedLabel]="changedLabel()"
+      (acted)="prepare($event)"
+      (cleared)="selection.clear()"
+    >
+      <form role="search" (submit)="search($event)">
+        <bx-action-bar>
+          <bx-list-filters [count]="filters().length" hinted (cleared)="reset()">
+            <div class="grow" filter-search>
+              <bx-search-field
+                [embedded]="true"
+                [maxlength]="120"
+                [label]="searchLabel | transloco"
+                [value]="searchDraft()"
+                (valueChange)="searchDraft.set($event)"
+              />
+
+              <p class="hint">
+                {{
+                  (isContent ? 'admin.content.searchHint' : 'admin.page.list.searchHint')
+                    | transloco
+                }}
+              </p>
+            </div>
+            @if (isContent) {
+              @if (!trash()) {
+                <bx-form-field [label]="'admin.content.usage.label' | transloco"
+                  ><bx-select
+                    [value]="view().usage"
+                    [options]="usageOptions()"
+                    (valueChange)="change({ usage: $any($event) })"
+                /></bx-form-field>
+              }
+            } @else if (!fixedPost) {
+              <bx-form-field [label]="'admin.pages.area.type' | transloco"
+                ><bx-select
+                  [value]="view().type"
+                  [options]="types()"
+                  (valueChange)="change({ type: $any($event) })"
+              /></bx-form-field>
+            }
+            @if (!trash()) {
+              <bx-form-field [label]="'admin.blog.status' | transloco"
+                ><bx-select
+                  [value]="view().state"
+                  [options]="states()"
+                  (valueChange)="change({ state: $any($event) })"
+              /></bx-form-field>
+              <bx-form-field [label]="'admin.list.language' | transloco"
+                ><bx-select
+                  [value]="view().language"
+                  [options]="languages()"
+                  (valueChange)="change({ language: $any($event) })"
+              /></bx-form-field>
+            }
+            @if (showTerms()) {
+              @for (field of termFields(); track field.key) {
+                <bx-form-field [label]="field.label">
+                  <bx-select
+                    [value]="view()[field.key] ?? ''"
+                    [options]="field.options"
+                    (valueChange)="
+                      change(field.key === 'tag' ? { tag: $event } : { category: $event })
+                    "
+                  />
+                </bx-form-field>
+              }
+            }
+          </bx-list-filters>
+        </bx-action-bar>
+      </form>
+    </bx-list-toolbar>
+    @if (showTerms() && (terms.error() || trashedTag.error())) {
+      <bx-alert tone="error"
+        >{{ 'admin.pages.area.failed' | transloco }}
+        <bx-button
+          variant="secondary"
+          (click)="terms.error() ? terms.reload() : trashedTag.reload()"
+          >{{ 'admin.legal.retry' | transloco }}</bx-button
+        >
+      </bx-alert>
+    }
+    <bx-active-filters
+      wide
+      [filters]="filters()"
+      (removed)="clear($any($event))"
+      (cleared)="reset()"
+    />
+    <div class="count-line">
+      <p class="count" role="status" tabindex="-1">
+        @if (data(); as known) {
+          {{
+            (fixedPost
+              ? 'admin.pages.area.count.'
+              : isContent
+                ? 'admin.content.count.'
+                : 'admin.page.list.count.') + (known.total === 1 ? 'one' : 'other')
+              | transloco: { count: known.total }
+          }}
+        }
+      </p>
+      @if (isContent) {
+        <bx-icon-button
+          icon="info"
+          touch
+          [label]="'admin.list.hint.show' | transloco"
+          [expanded]="hints.opened('contents.reuse')"
+          (click)="
+            hints.opened('contents.reuse')
+              ? hints.close('contents.reuse')
+              : hints.open('contents.reuse')
+          "
+        />
+      }
+    </div>
+    @if (isContent && hints.opened('contents.reuse')) {
+      <div class="hint">
+        <p>{{ 'admin.content.list.unusedHint' | transloco }}</p>
+        <bx-button variant="secondary" (click)="hints.close('contents.reuse')">{{
+          'admin.list.hint.hide' | transloco
+        }}</bx-button>
+      </div>
+    }
+    @if (error()) {
+      <bx-alert tone="error"
+        >{{ error() }}
+        <bx-button variant="secondary" (click)="retry()" [disabled]="busy()">{{
+          'admin.legal.retry' | transloco
+        }}</bx-button></bx-alert
+      >
+    }
+    @if (retryAfter(); as seconds) {
+      <bx-rate-limit-notice [retryAfter]="seconds" />
+    }
+    <bx-list-rows class="rows" [of]="list">
+      @if (list.error()) {
+        @if (loadRetryAfter(); as seconds) {
+          <bx-rate-limit-notice [retryAfter]="seconds" />
+        }
+        <bx-error-state [problem]="problem()"
+          ><bx-button actions (click)="lifecycle().person.start(); reload()">{{
+            'admin.legal.retry' | transloco
+          }}</bx-button></bx-error-state
+        >
+      } @else if (list.hasValue()) {
+        @if (items().length === 0) {
+          <bx-empty-state
+            [heading]="
+              (filters().length
+                ? fixedPost
+                  ? 'admin.blog.empty'
+                  : listKey + 'noMatches'
+                : trash()
+                  ? 'admin.blog.trash.empty'
+                  : fixedPost
+                    ? 'admin.page.list.emptyPosts'
+                    : listKey + 'empty'
+              ) | transloco
+            "
+          >
+            @if (filters().length) {
+              <bx-button actions variant="secondary" (click)="reset()">{{
+                'admin.pages.area.reset' | transloco
+              }}</bx-button>
+            } @else if (!trash() && can('write')) {
+              <bx-button actions (click)="create()">{{ newLabel | transloco }}</bx-button>
+            }
+          </bx-empty-state>
+        } @else {
+          <div class="table-wrap">
+            <ng-template #titleCell let-record>
+              @if (row(record); as item) {
+                <a class="title" [routerLink]="[base, item.id]" [queryParams]="editParams()">{{
+                  item.title || ('admin.pages.area.untitled' | transloco)
+                }}</a>
+                @if (isContent) {
+                  <span class="address">{{ summary(item) }}</span>
+                } @else {
+                  @if (fallback(item); as fallback) {
+                    <span class="hint">{{ fallback }}</span>
+                  }
+                  <span class="address"
+                    >{{ item.home ? '/' : item.path }}
+                    @if (item.home) {
+                      · {{ 'admin.page.list.home' | transloco }}
+                    }
+                  </span>
+                }
+              }
+            </ng-template>
+            <ng-template #typeCell let-record>
+              @if (row(record); as item) {
+                {{ typeName(item) }}
+              }
+            </ng-template>
+            <ng-template #usageCell let-record>
+              @if (row(record)?.content; as content) {
+                <bx-chip
+                  wrap
+                  size="sm"
+                  [label]="
+                    'admin.content.usedOnPages.' + (content.usedOnCount === 1 ? 'one' : 'other')
+                      | transloco: { count: content.usedOnCount }
+                  "
+                />
+                @if (session.can('page.read')) {
+                  @for (page of content.usedOn; track page.pageId) {
+                    <span class="address">{{ page.title }}</span>
+                  }
+                  @if (content.usedOnMore > 0) {
+                    <a
+                      class="address link"
+                      [routerLink]="[base, content.id]"
+                      [queryParams]="editParams()"
+                      >{{
+                        'admin.content.list.more.' + (content.usedOnMore === 1 ? 'one' : 'other')
+                          | transloco: { count: content.usedOnMore }
+                      }}</a
+                    >
+                  }
+                }
+              }
+            </ng-template>
+            <ng-template #stateCell let-record>
+              @if (row(record); as item) {
+                <bx-list-language-states [languages]="item.languages" />
+              }
+            </ng-template>
+            <ng-template #publicationCell let-record>
+              @if (row(record)?.publishedAt; as at) {
+                <time [attr.datetime]="at" [title]="timestamp(at)">{{ date(at) }}</time>
+              }
+            </ng-template>
+            <ng-template #changedCell let-record>
+              @if (row(record)?.updatedAt; as at) {
+                <time [attr.datetime]="at" [title]="timestamp(at)">{{ date(at) }}</time>
+              }
+            </ng-template>
+            <ng-template #actionsCell let-record>
+              @if (row(record); as item) {
+                <div class="row-actions">
+                  @if (trash() && can('delete')) {
+                    <bx-button
+                      variant="secondary"
+                      [disabled]="busy() || lifecycle().busy()"
+                      (click)="lifecycle().prepare(item, 'restore')"
+                      >{{ 'admin.blog.trash.restore' | transloco }}</bx-button
+                    >
+                  }
+                  <bx-menu-button
+                    icon="more_vert"
+                    touch
+                    [label]="'admin.list.rowActions' | transloco: { name: item.title }"
+                  >
+                    @if (!trash()) {
+                      <a
+                        class="menu-action"
+                        role="menuitem"
+                        tabindex="-1"
+                        [routerLink]="[base, item.id]"
+                        [queryParams]="editParams()"
+                        >{{ 'admin.pages.area.edit' | transloco }}</a
+                      >
+                      @if (
+                        !isContent &&
+                        !fixedPost &&
+                        item.type === 'page' &&
+                        !item.trashed &&
+                        can('write') &&
+                        can('read') &&
+                        session.can('content.read')
+                      ) {
+                        <button
+                          type="button"
+                          class="menu-action"
+                          role="menuitem"
+                          tabindex="-1"
+                          [disabled]="busy()"
+                          (click)="creation().show(item.root, '', item.id, item.entryId)"
+                        >
+                          {{ 'admin.page.list.create.duplicate' | transloco }}
+                        </button>
+                      }
+                      @if (!isContent && item.publicUrl) {
+                        <a
+                          class="menu-action"
+                          role="menuitem"
+                          tabindex="-1"
+                          [href]="item.publicUrl"
+                          target="_blank"
+                          rel="noopener"
+                          >{{ 'admin.page.list.view' | transloco }}</a
+                        >
+                      }
+                      @if (!isContent && session.can('structure.read')) {
+                        <a
+                          class="menu-action"
+                          role="menuitem"
+                          tabindex="-1"
+                          routerLink="/content/structure"
+                          [queryParams]="{ root: item.root, select: item.entryId }"
+                          >{{ 'admin.pages.area.showInStructure' | transloco }}</a
+                        >
+                      }
+                    }
+                    @if (isContent && !trash() && can('write')) {
+                      <button
+                        type="button"
+                        class="menu-action"
+                        role="menuitem"
+                        tabindex="-1"
+                        [disabled]="busy()"
+                        (click)="copy(item)"
+                      >
+                        {{ 'admin.content.list.copy' | transloco }}
+                      </button>
+                    }
+                    @if (can('delete')) {
+                      <button
+                        type="button"
+                        class="menu-action danger"
+                        role="menuitem"
+                        tabindex="-1"
+                        [disabled]="busy() || lifecycle().busy()"
+                        (click)="lifecycle().prepare(item, trash() ? 'delete' : 'trash')"
+                      >
+                        {{ key(trash() ? 'delete' : 'trash') | transloco }}
+                      </button>
+                    }
+                  </bx-menu-button>
+                </div>
+              }
+            </ng-template>
+            <bx-table
+              cardBreakpoint="lg"
+              [cards]="true"
+              [wrap]="true"
+              [columns]="columns()"
+              [additionalSorts]="publicationSort()"
+              [rows]="rows()"
+              [caption]="(fixedPost ? 'admin.nav.posts' : listKey + 'caption') | transloco"
+              [serverSort]="sorting()"
+              (sortChange)="sort($event)"
+              [selectable]="actions().length > 0"
+              [selectionDisabled]="busy() || lifecycle().busy()"
+              [selectedIds]="selection.selectedIds()"
+              (selectedIdsChange)="selection.select($event)"
+              [cellTemplates]="{
+                title: titleCell,
+                name: titleCell,
+                usage: usageCell,
+                type: typeCell,
+                publication: publicationCell,
+                state: stateCell,
+                changed: changedCell,
+                actions: actionsCell,
+              }"
+            />
+          </div>
+        }
+        <bx-pagination
+          [label]="(fixedPost ? 'admin.nav.posts' : listKey + 'caption') | transloco"
+          [page]="data()?.page ?? 1"
+          [pages]="data()?.pages ?? 1"
+          [size]="view().pageSize"
+          [sizeChoices]="profile.options"
+          [total]="data()?.total ?? 0"
+          [state]="list.state()"
+          (paginationChange)="
+            $event.size === view().pageSize ? change({ page: $event.page }) : pageSize($event.size)
+          "
+        />
+      }
+    </bx-list-rows></div
+></ng-template>
+<bx-dialog
+  [open]="selection.pending() !== null"
+  [heading]="bulkHeading()"
+  [closeGuard]="closeGuard"
+  (openChange)="$event || selection.cancel()"
+>
+  @if (action() === 'publish') {
+    <div class="view">
+      <bx-form-field [label]="'admin.list.language' | transloco">
+        <bx-select
+          [options]="languages().slice(1)"
+          [value]="publishLocale() ?? ''"
+          [disabled]="busy()"
+          (valueChange)="changePublishLocale($event)"
+        />
+      </bx-form-field>
+      <p>{{ 'admin.publishDialog.text.language' | transloco }}</p>
+      @if (site.error() || publication.error()) {
+        <bx-alert tone="error" [heading]="'admin.selection.reason.checkFailed' | transloco">
+          <bx-button
+            variant="secondary"
+            (click)="site.error() ? site.reload() : publication.reload()"
+            >{{ 'admin.legal.retry' | transloco }}</bx-button
+          >
+        </bx-alert>
+      } @else {
+        <p role="status" aria-atomic="true">
+          @if (plan(); as checked) {
+            {{
+              'admin.publishDialog.readySelection'
+                | transloco
+                  : { ready: checked.drafts.length, total: selection.pending()?.rows?.length ?? 0 }
+            }}
+          } @else {
+            {{ 'admin.publishDialog.checkSelection' | transloco }}
+          }
+        </p>
+        @if (!plan()) {
+          <bx-skeleton [lines]="1" />
+        }
+      }
+      @if (skipped().length) {
+        <ul>
+          @for (entry of skipped(); track entry.id) {
+            <li class="address">
+              {{ entry.title }}: {{ 'admin.selection.reason.' + entry.reason | transloco }}
+            </li>
+          }
+        </ul>
+      }
+      @if (sharedWarnings().length) {
+        <bx-alert
+          tone="warning"
+          [heading]="
+            'admin.publishDialog.shared.heading.' + sharedPlural()
+              | transloco: { count: sharedWarnings().length }
+          "
+        >
+          <ul>
+            @for (page of sharedWarnings(); track page.id) {
+              <li class="shared-page">
+                {{
+                  'admin.publishDialog.shared.row'
+                    | transloco
+                      : { content: page.content, page: page.title, languages: page.languages }
+                }}
+              </li>
+            }
+          </ul>
+          <p>
+            {{
+              (fixedPost
+                ? 'admin.publishDialog.shared.postSelectionHint'
+                : 'admin.publishDialog.shared.selectionHint'
+              ) | transloco
+            }}
+          </p>
+        </bx-alert>
+      }
+      @for (entry of futureDates(); track entry.id) {
+        <p class="shared-page">
+          {{ 'admin.publishDialog.future' | transloco: { title: entry.title, date: entry.date } }}
+        </p>
+      }
+      @if (images().length) {
+        <h3>{{ 'admin.publishDialog.images.heading' | transloco }}</h3>
+        <p>
+          {{
+            'admin.publishDialog.images.summary.' + imagePlural()
+              | transloco: { count: images().length }
+          }}
+        </p>
+        <ul>
+          @for (image of images(); track image.id) {
+            <li class="image-row">
+              @if (image.thumbnail; as src) {
+                <img
+                  class="thumbnail"
+                  [src]="src"
+                  [attr.srcset]="image.sourceSet || null"
+                  sizes="64px"
+                  width="64"
+                  height="64"
+                  alt=""
+                />
+              } @else {
+                <div class="thumbnail"><bx-icon name="photo_library" /></div>
+              }
+              <div class="details">
+                <p class="name">{{ image.name }}</p>
+                <p class="address">{{ image.uses }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  } @else {
+    <p>
+      {{
+        (fixedPost
+          ? 'admin.page.list.postActions.' +
+            action() +
+            '.' +
+            (selection.pending()?.rows?.length === 1 ? 'one' : 'other')
+          : listKey +
+            (action() === 'trash'
+              ? isContent && usedSelection() === 0
+                ? 'confirmBulkTrashUnused'
+                : isContent
+                  ? 'confirmBulkTrash.' + (usedSelection() === 1 ? 'one' : 'other')
+                  : 'confirmBulkTrash'
+              : action() === 'withdraw'
+                ? 'confirmBulkWithdraw'
+                : action() === 'delete'
+                  ? 'confirmBulkPurge'
+                  : 'confirmBulkRestore')
+        ) | transloco: { count: selection.pending()?.rows?.length ?? 0, used: usedSelection() }
+      }}
+    </p>
+  }
+  @if (trashHome()) {
+    <p>{{ 'admin.page.list.trashHome' | transloco }}</p>
+  }
+  @if (trashDescendants()) {
+    <p>{{ 'admin.page.list.trashDescendants' | transloco }}</p>
+  }
+  <bx-button dialog-actions variant="secondary" [disabled]="busy()" (click)="selection.cancel()">{{
+    'admin.legal.confirm.cancel' | transloco
+  }}</bx-button>
+  <bx-button
+    dialog-actions
+    [variant]="action() === 'delete' ? 'danger' : 'primary'"
+    [loading]="busy()"
+    [disabled]="action() === 'publish' && (!plan()?.drafts.length || !!site.error())"
+    (click)="runBulk()"
+    >{{
+      (action() === 'publish' && images().length
+        ? 'admin.publishDialog.submit.publish.' + imagePlural()
+        : key(action())
+      ) | transloco: { count: images().length }
+    }}</bx-button
+  >
+</bx-dialog>
+<bx-page-lifecycle
+  [kind]="kind"
+  [posts]="fixedPost"
+  [view]="context()"
+  (changed)="reload()"
+  (refreshRequested)="reload()"
+/>
+<bx-page-create-dialog [fixedPost]="fixedPost" [returnQuery]="editParams()" />
+<bx-page-path-confirmation />

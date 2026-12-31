@@ -1,0 +1,15 @@
+# Explicit demo import
+
+1. Choose the target checkout/stack and review its database and media configuration.
+2. Run `make fixtures ARGS="demo"` (Docker), `make fixtures ARGS="--native demo"` (native), `make fixtures ARGS="--mode staging demo"` (stage), or `php bin/console app:fixtures demo` directly in the runtime. Deployment never imports automatically.
+3. Check the printed environment, database and content counts. Type the environment name. Production warns but permits an informed confirmation. For an intentional unattended run, append `--force`.
+4. When content exists, the command automatically creates and verifies a database-and-media backup in the private persistent data directory. Retain the printed archive path. A backup failure stops before import; fix that error and rerun. `--force` still creates the backup.
+5. A successful first call reports `Blog demo imported`; later calls report `Blog demo already imported`. The receipt preserves later operator edits and deletions. No real messages, uploads or people are created.
+
+Under v3 the import has two transactions. Content/categories and the Blog receipt commit before Page placements begin. If a fixture Page would collide with an existing managed route, the command fails: its placements, selection changes and Page receipt roll back. Existing routes and selections remain usable, but the newly imported content/categories and Blog receipt remain. A later call reports the existing Blog receipt and does not retry the placement phase. No automatic restore or deletion occurs.
+
+For this partial result, retain the failure output and the original backup path. The imported posts remain editable in the Blog editor. An authorized operator can create placements through the existing Pages API using `page.contentMode: "existing"` and `page.contentId`, choosing unused localized slugs; this is manual placement, not an import retry. Alternatively, deliberately [restore the pre-import archive into an empty isolated stack](../operations.md#restore-into-an-empty-isolated-stack-p40-e9), or use a fresh disposable database for a new demo. Do not remove receipts to force a repeat import into the same populated database.
+
+Under v4 the shared reader writes categories in their term-tree transaction, then the v4 writer creates the Post Pages, sections, Blog membership, snapshots and final blog receipt in one main-Structure transaction. A failure in that second transaction rolls back its model rows and receipt; previously committed categories and base seed may remain. Retain the backup and error, fix the cause, and rerun `app:fixtures demo`: the missing final receipt permits retry and the shared category IDs are reused. A completed receipt still means no retry or overwrite. Do not apply the v3 manual-placement instructions to the v4 model.
+
+See [operations](../operations.md#import-the-fictional-blog-demo) for the exact content rule, backup location, permissions and retention. PHP images need the pinned backup clients recorded in [versions](../versions.md#php-runtime-backup-tools-739); the runtime needs neither Docker access nor a host wrapper to create a backup.

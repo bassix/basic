@@ -1,0 +1,24 @@
+# POST /api/telemetry: counts one page view, cookieless (docs/insights.md). The statistics are off by default: then the
+# endpoint answers 404 and stores nothing; switched on, it answers 202 without a body. The request is a probe path, not a visit
+# of a real page; the script of the website sends the same message.
+
+### [smoke] Count a page view
+POST {{base}}/api/telemetry
+Content-Type: application/json
+Accept: application/json
+Origin: {{base}}
+
+{"event": "pageview", "path": "/en"}
+
+> {%
+    client.test("[smoke] the message is taken, or the statistics are switched off", () => {
+        try {
+            client.assert((response.status === 202) || response.status === 404, String(response.status));
+            client.log("HTTP-CHECK PASS [smoke] the message is taken, or the statistics are switched off");
+        } catch (error) {
+            client.log("HTTP-CHECK FAIL [smoke] the message is taken, or the statistics are switched off");
+            throw error;
+        }
+    });
+%}
+

@@ -1,0 +1,39 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  .drop-zone {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-dashed border-outline bg-surface-container-low p-4 transition-colors duration-150 motion-reduce:transition-none;
+  }
+
+  .disabled bx-button {
+    @apply opacity-50;
+  }
+
+  .drop-zone.large {
+    @apply md:min-h-44 md:flex-col md:items-center md:justify-center md:gap-2 md:p-8 md:text-center;
+  }
+
+  .drop-line {
+    @apply hidden pointer-fine:block;
+  }
+
+  .hint {
+    @apply w-full;
+  }
+
+  .drop-line,
+  .hint {
+    @apply text-body-2 text-on-surface-variant;
+  }
+
+  .active {
+    @apply border-primary bg-primary-container;
+
+    .drop-line,
+    .hint {
+      @apply text-on-primary-container;
+    }
+  }
+}

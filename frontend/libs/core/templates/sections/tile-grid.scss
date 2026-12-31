@@ -1,0 +1,13 @@
+@reference "#basic.css";
+
+:host {
+  @apply block py-section-mobile md:py-section-md lg:py-section;
+
+  .tiles {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-3;
+  }
+
+  .pair {
+    @apply md:grid-cols-2;
+  }
+}

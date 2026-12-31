@@ -1,0 +1,245 @@
+# see https://symfony.com/doc/current/reference/configuration/framework.html
+parameters:
+    env(APP_COOKIE_SUFFIX): ''
+    app.cookie_suffix: '%env(APP_COOKIE_SUFFIX)%'
+    # The session cookie of the customer area; `__Host-` requires Secure, path / and no domain, so only `dev` drops it.
+    app.customer_session.cookie: '__Host-bx_customer%app.cookie_suffix%'
+
+framework:
+    secret: '%env(APP_SECRET)%'
+    # The rate limit keys on the client address. Without TRUSTED_PROXIES the forwarding headers are ignored and the
+    # address is the connection's REMOTE_ADDR (cannot be spoofed); with it, only that proxy may set X-Forwarded-For.
+    trusted_proxies: '%env(default::TRUSTED_PROXIES)%'
+    # Stateless CSRF for the only HTML form path, POST /contact (R-95-38): the token id `contact` needs no session, the
+    # SameOriginCsrfTokenManager accepts the literal cookie name as the field value and decides by Sec-Fetch-Site,
+    # Origin or Referer against the request's own origin. Every other id would need a session, and none exists.
+    csrf_protection:
+        stateless_token_ids: [contact]
+    # Staff sessions (R-95-30): rows in the application database (app_session, PdoSessionHandler), so every PHP instance
+    # sees the same sessions; 12 h after the last request, extended on activity; the cookie lives until the browser
+    # closes. `__Host-` requires Secure, path / and no domain; only `dev` (plain http in dev-native) drops prefix and Secure.
+    # The customer area has a cookie and a table of its own (plan 31, section 5.2): the storage factory chooses by the
+    # path alone, `__Host-bx_customer` with customer_session for `/api/customer/**`, the settings below for the rest.
+    session:
+        storage_factory_id: App\Core\Shared\Infrastructure\Session\AreaSessionStorageFactory
+        handler_id: App\Core\Identity\Infrastructure\Session\StaffSessionHandler
+        name: '__Host-bx_session%app.cookie_suffix%'
+        cookie_secure: true
+        cookie_httponly: true
+        cookie_samesite: strict
+        cookie_path: /
+        cookie_lifetime: 0
+        gc_maxlifetime: 43200
+        gc_probability: 1
+        gc_divisor: 100
+    # The leaked-password check (R-95-31, NotCompromisedPasswordCheck): k-anonymity range requests, 3 s per attempt.
+    http_client:
+        scoped_clients:
+            leaked_passwords.client:
+                base_uri: 'https://api.pwnedpasswords.com/'
+                timeout: 3
+                max_duration: 3
+    html_sanitizer:
+        sanitizers:
+            # Mail keeps its original narrow profile; editorial HTML must not widen outgoing mail.
+            mail:
+                allow_safe_elements: false
+                allow_static_elements: false
+                allow_elements:
+                    h1: []
+                    h2: []
+                    h3: []
+                    h4: []
+                    h5: []
+                    h6: []
+                    p: []
+                    ul: []
+                    ol: []
+                    li: []
+                    strong: []
+                    em: []
+                    a: ['href', 'class']
+                    blockquote: []
+                    code: []
+                    pre: []
+                    br: []
+                    hr: []
+                    table: []
+                    thead: []
+                    tbody: []
+                    tr: []
+                    th: []
+                    td: []
+                allowed_link_schemes: ['https']
+                # Relative links are on only because LinkAttributeSanitizer narrows every href to `/path` or `https://`
+                # (no `//host`, no backslash); it also limits `class` on a link to the two button styles (R-95-70).
+                allow_relative_links: true
+                with_attribute_sanitizers: ['App\Core\Shared\Infrastructure\Markdown\LinkAttributeSanitizer']
+                force_attributes:
+                    a: {rel: 'noopener noreferrer'}
+                max_input_length: 500000
+            # Raw editorial HTML is allowed only through this final gate (R-95-71).
+            # Contact spans/data attributes are trusted output inserted after sanitizing.
+            content: &editorial_policy
+                allow_safe_elements: false
+                allow_static_elements: false
+                allow_elements: &editorial_elements
+                    a: ['href', 'hreflang', 'class']
+                    abbr: []
+                    address: []
+                    article: []
+                    aside: []
+                    b: []
+                    blockquote: ['cite']
+                    br: []
+                    caption: []
+                    cite: []
+                    code: []
+                    col: ['span']
+                    colgroup: ['span']
+                    dd: []
+                    del: []
+                    details: ['open']
+                    dfn: []
+                    div: []
+                    dl: []
+                    dt: []
+                    em: []
+                    figcaption: []
+                    figure: []
+                    footer: []
+                    h1: []
+                    h2: []
+                    h3: []
+                    h4: []
+                    h5: []
+                    h6: []
+                    header: []
+                    hr: []
+                    i: []
+                    img: ['src', 'srcset', 'alt', 'width', 'height']
+                    ins: []
+                    input: ['type', 'disabled', 'checked']
+                    kbd: []
+                    li: []
+                    mark: []
+                    nav: []
+                    ol: ['start', 'reversed']
+                    p: []
+                    pre: []
+                    q: ['cite']
+                    s: []
+                    samp: []
+                    section: []
+                    small: []
+                    span: []
+                    strong: []
+                    sub: []
+                    summary: []
+                    sup: []
+                    table: []
+                    tbody: []
+                    td: ['colspan', 'rowspan', 'headers', 'align']
+                    tfoot: []
+                    th: ['colspan', 'rowspan', 'headers', 'scope', 'align']
+                    thead: []
+                    time: ['datetime']
+                    tr: []
+                    u: []
+                    ul: []
+                    var: []
+                allow_attributes:
+                    class: '*'
+                    id: '*'
+                    title: '*'
+                    lang: '*'
+                    dir: '*'
+                    aria-atomic: '*'
+                    aria-braillelabel: '*'
+                    aria-brailleroledescription: '*'
+                    aria-busy: '*'
+                    aria-checked: '*'
+                    aria-colcount: '*'
+                    aria-colindex: '*'
+                    aria-colindextext: '*'
+                    aria-colspan: '*'
+                    aria-controls: '*'
+                    aria-current: '*'
+                    aria-describedby: '*'
+                    aria-description: '*'
+                    aria-details: '*'
+                    aria-disabled: '*'
+                    aria-dropeffect: '*'
+                    aria-errormessage: '*'
+                    aria-expanded: '*'
+                    aria-flowto: '*'
+                    aria-grabbed: '*'
+                    aria-haspopup: '*'
+                    aria-hidden: '*'
+                    aria-invalid: '*'
+                    aria-keyshortcuts: '*'
+                    aria-label: '*'
+                    aria-labelledby: '*'
+                    aria-level: '*'
+                    aria-live: '*'
+                    aria-modal: '*'
+                    aria-multiline: '*'
+                    aria-multiselectable: '*'
+                    aria-orientation: '*'
+                    aria-owns: '*'
+                    aria-placeholder: '*'
+                    aria-posinset: '*'
+                    aria-pressed: '*'
+                    aria-readonly: '*'
+                    aria-relevant: '*'
+                    aria-required: '*'
+                    aria-roledescription: '*'
+                    aria-rowcount: '*'
+                    aria-rowindex: '*'
+                    aria-rowindextext: '*'
+                    aria-rowspan: '*'
+                    aria-selected: '*'
+                    aria-setsize: '*'
+                    aria-sort: '*'
+                    aria-valuemax: '*'
+                    aria-valuemin: '*'
+                    aria-valuenow: '*'
+                    aria-valuetext: '*'
+                allowed_link_schemes: ['https']
+                allow_relative_links: true
+                allowed_media_schemes: ['https']
+                allow_relative_medias: true
+                # URL values remain https or a single-leading-slash site path; IDs require bx-content-.
+                with_attribute_sanitizers:
+                    - 'App\Core\Shared\Infrastructure\Markdown\LinkAttributeSanitizer'
+                    - 'App\Core\Shared\Infrastructure\Markdown\EditorialAttributeSanitizer'
+                force_attributes:
+                    a: {rel: 'noopener noreferrer'}
+                    input: {disabled: ''}
+                max_input_length: 500000
+            blog:
+                <<: *editorial_policy
+                allow_elements:
+                    <<: *editorial_elements
+                    picture: []
+                    source: ['type', 'srcset', 'sizes', 'media']
+                    img: ['src', 'srcset', 'sizes', 'alt', 'width', 'height', 'loading', 'decoding']
+
+when@dev:
+    parameters:
+        # Off, because this dump takes a container build to the 128 MiB that PHP allows on many hosts (#3066,
+        # docs/quality-tooling.md). `debug:container`, `debug:autowiring` and `lint:container` build the container
+        # themselves without it. `test` keeps the dump: PHPStan reads it (phpstan.dist.neon).
+        debug.container.dump: false
+        app.customer_session.cookie: 'bx_customer%app.cookie_suffix%'
+    framework:
+        session:
+            name: 'bx_session%app.cookie_suffix%'
+            cookie_secure: auto
+
+when@test:
+    framework:
+        test: true
+        # No request leaves a test run; tests script the leaked-password answers through this factory.
+        http_client:
+            mock_response_factory: App\Tests\Support\LeakedPasswordStub

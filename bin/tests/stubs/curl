@@ -1,0 +1,70 @@
+#!/bin/bash
+# curl stub for shell tests: answers requests from $STUB_API_DIR/routes (see bin/tests/lib.sh, stub_api_init).
+# Logs "<METHOD> <path?query>" to requests.log, request bodies to bodies/<n>.json and all arguments
+# to argv.log (tests use it to check that no token appears in the process list).
+set -u
+[ -n "${STUB_API_DIR:-}" ] || {
+	echo "curl stub: STUB_API_DIR missing" >&2
+	exit 2
+}
+method=GET url='' data='' fail_body=0 out='' wout=''
+printf '%s\n' "$*" >>"$STUB_API_DIR/argv.log"
+while [ $# -gt 0 ]; do
+	case "$1" in
+	-X | --request)
+		method=$2
+		shift
+		;;
+	--data-binary | --data | -d | --data-raw)
+		data=$2
+		[ "$method" = GET ] && method=POST
+		shift
+		;;
+	-w | --write-out)
+		wout=$2
+		shift
+		;;
+	-H | --header | --max-time | -m | --connect-timeout | -u | --user | --config | -K)
+		shift
+		;;
+	-o | --output)
+		out=$2
+		shift
+		;;
+	--fail-with-body | -f | --fail) fail_body=1 ;;
+	-*) ;;
+	*) url=$1 ;;
+	esac
+	shift
+done
+path=$(printf '%s' "$url" | sed -E 's#^[a-z]+://[^/]+##')
+request="$method $path"
+printf '%s\n' "$request" >>"$STUB_API_DIR/requests.log"
+n=$(wc -l <"$STUB_API_DIR/requests.log" | tr -d ' ')
+case "$data" in
+@*) cp "${data#@}" "$STUB_API_DIR/bodies/$n.json" 2>/dev/null || true ;;
+'') ;;
+*) printf '%s' "$data" >"$STUB_API_DIR/bodies/$n.json" ;;
+esac
+line_no=0
+while read -r r_method r_regex r_status r_files; do
+	line_no=$((line_no + 1))
+	[ "$r_method" = "$method" ] || continue
+	printf '%s' "$path" | grep -qE -- "$r_regex" || continue
+	counter="$STUB_API_DIR/.count-$line_no"
+	k=0
+	[ -f "$counter" ] && k=$(cat "$counter")
+	k=$((k + 1))
+	printf '%s\n' "$k" >"$counter"
+	file=$(printf '%s' "$r_files" | tr ',' '\n' | sed -n "${k}p")
+	[ -n "$file" ] || file=$(printf '%s' "$r_files" | tr ',' '\n' | tail -n 1)
+	if [ -n "$out" ]; then cat "$file" >"$out"; else cat "$file"; fi
+	# A test that sets STUB_API_STATUS=1 gets the HTTP status on stdout for -w, like curl.
+	[ -z "$wout" ] || [ "${STUB_API_STATUS:-}" != 1 ] || printf '%s' "$r_status"
+	if [ "$r_status" -ge 400 ] && [ "$fail_body" = 1 ]; then
+		exit 22
+	fi
+	exit 0
+done <"$STUB_API_DIR/routes"
+echo "curl stub: no route for '$request'" >&2
+exit 7

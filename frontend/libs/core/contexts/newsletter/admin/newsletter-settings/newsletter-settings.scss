@@ -1,0 +1,5 @@
+@use '../../../../features/admin-settings/settings-form';
+
+:host .recovery-decision {
+  @apply wrap-anywhere;
+}

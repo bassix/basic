@@ -1,0 +1,95 @@
+@reference "#basic.css";
+
+:host {
+  @apply block min-w-0;
+
+  .panel,
+  .form {
+    @apply flex min-w-0 flex-col gap-3;
+  }
+
+  .panel {
+    @apply rounded-md border border-outline-variant bg-surface-container-low p-4;
+  }
+
+  .heading {
+    @apply text-title text-heading;
+  }
+
+  .chips {
+    @apply m-0 flex min-w-0 list-none flex-col gap-2 p-0;
+  }
+
+  .chip {
+    @apply flex min-w-0 items-start justify-between gap-2 rounded-md border border-outline-variant bg-surface p-2;
+  }
+
+  .chip-text {
+    @apply flex min-w-0 flex-col gap-1 rounded-sm;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+
+  .path {
+    @apply break-words text-body-2;
+  }
+
+  // the resulting address shows on hover and focus; touch screens have no hover, so it stays visible there
+  .url {
+    @apply hidden break-all text-body-2 text-on-surface-variant;
+  }
+
+  .chip:hover .url,
+  .chip:focus-within .url {
+    @apply block;
+  }
+
+  @media (hover: none) {
+    .url {
+      @apply block;
+    }
+  }
+
+  .remove {
+    @apply inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-title text-on-surface hover:bg-surface-container-high;
+
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-focus-ring;
+    }
+
+    &:disabled {
+      @apply cursor-not-allowed opacity-50;
+    }
+  }
+
+  .note,
+  .hint {
+    @apply m-0 break-words text-body-2 text-on-surface-variant;
+  }
+
+  .hint {
+    @apply rounded-md bg-surface-container p-2;
+  }
+
+  .address {
+    @apply flex min-w-0 flex-col gap-1 rounded-md bg-surface-container p-3;
+
+    code {
+      @apply break-all;
+    }
+  }
+
+  .error {
+    @apply m-0 text-error;
+  }
+
+  .link {
+    @apply break-words text-primary underline underline-offset-4;
+
+    &:focus-visible {
+      @apply rounded-sm outline-2 outline-offset-2 outline-focus-ring;
+    }
+  }
+}

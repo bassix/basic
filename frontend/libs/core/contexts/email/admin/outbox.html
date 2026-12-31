@@ -1,0 +1,212 @@
+<bx-list-toolbar
+  [selected]="selection.selectedIds().length"
+  [actions]="bulkActions()"
+  [busy]="selection.busy()"
+  [result]="bulkResult()"
+  changedLabel="queued"
+  (acted)="prepareBulk()"
+  (cleared)="selection.clear()"
+>
+  <form (submit)="searchControl.submit($event)">
+    <bx-action-bar class="outbox-controls">
+      <bx-list-filters folds [count]="activeFilters().length" (cleared)="reset()">
+        <bx-form-field filter-search [label]="searchLabel()">
+          <bx-search-field
+            #searchControl
+            [embedded]="true"
+            [label]="searchLabel()"
+            [value]="query().q ?? ''"
+            [maxlength]="120"
+            (submitted)="search($event)"
+          />
+        </bx-form-field>
+        <bx-icon-button
+          filter-tools
+          size="lg"
+          icon="refresh"
+          [label]="'mail.refresh' | transloco"
+          (click)="page.reload()"
+        />
+        <bx-form-field [label]="'mail.kind' | transloco">
+          <bx-select
+            [value]="query().kind ?? ''"
+            [options]="kinds()"
+            (valueChange)="change('kind', $event)"
+          />
+        </bx-form-field>
+        <bx-form-field [label]="'mail.from' | transloco">
+          <bx-date-field
+            #fromDate
+            [max]="query().to ?? ''"
+            [value]="query().from ?? ''"
+            (valueChange)="change('from', $event)"
+          />
+        </bx-form-field>
+        <bx-form-field [label]="'mail.to' | transloco">
+          <bx-date-field
+            #toDate
+            [min]="query().from ?? ''"
+            [value]="query().to ?? ''"
+            (valueChange)="change('to', $event)"
+          />
+        </bx-form-field>
+      </bx-list-filters>
+      <div bar-actions [class.filters-active]="hasFilters()">
+        @if (hasFilters()) {
+          <bx-button variant="tertiary" icon="close" (click)="reset()">{{
+            'mail.reset' | transloco
+          }}</bx-button>
+        }
+        <bx-icon-button
+          class="desktop-refresh"
+          icon="refresh"
+          [label]="'mail.refresh' | transloco"
+          (click)="page.reload()"
+        />
+      </div>
+    </bx-action-bar>
+  </form>
+</bx-list-toolbar>
+<bx-active-filters
+  [filters]="activeFilters()"
+  (removed)="clearFilter($event)"
+  (cleared)="reset()"
+/>
+<bx-tabs
+  [label]="'mail.outboxCaption' | transloco"
+  [selected]="selected()"
+  (selectedChange)="choose($event)"
+>
+  @for (tab of tabs(); track tab.view; let index = $index) {
+    <bx-tab [label]="tab.label">
+      @if (index === selected()) {
+        <section class="outbox">
+          <bx-list-rows class="rows" [of]="page">
+            @if (page.error()) {
+              <bx-error-state [problem]="{ title: ('mail.loadFailed' | transloco) }" [level]="2"
+                ><bx-button actions variant="secondary" (click)="page.reload()">{{
+                  'mail.retry' | transloco
+                }}</bx-button></bx-error-state
+              >
+            } @else if (page.hasValue()) {
+              @let result = page.value();
+              @if (!counts()) {
+                <bx-alert tone="warning"
+                  >{{ 'mail.countsFailed' | transloco }}
+                  <bx-button variant="secondary" (click)="page.reload()">{{
+                    'mail.retry' | transloco
+                  }}</bx-button></bx-alert
+                >
+              }
+              <div class="match-count">
+                <p class="count" aria-live="polite">
+                  {{ matchingKey() | transloco: { count: result.total } }}
+                </p>
+                <bx-admin-hint hintId="mail.accepted" [label]="'mail.acceptedTitle' | transloco">{{
+                  'mail.acceptedNote' | transloco
+                }}</bx-admin-hint>
+              </div>
+              @if (result.items.length === 0) {
+                <bx-empty-state icon="send" [heading]="emptyKey() | transloco" [level]="2">
+                  @if (hasFilters()) {
+                    <bx-button actions variant="secondary" (click)="reset()">{{
+                      'mail.reset' | transloco
+                    }}</bx-button>
+                  } @else if (tab.view === 'all' || tab.view === 'problems') {
+                    <p>
+                      {{
+                        (tab.view === 'problems' ? 'mail.emptyProblemsText' : 'mail.emptyText')
+                          | transloco
+                      }}
+                    </p>
+                  }
+                </bx-empty-state>
+              } @else {
+                <ng-template #recipientCell let-row let-card="card">
+                  @if (row['recipientDisclosure']) {
+                    <span>{{ row['recipient'] }}</span>
+                    @if (inspector && session.can('mail.outbox.manage')) {
+                      <bx-button variant="tertiary" (click)="inspect(row['id'], '', $event)">{{
+                        'mail.campaignRecipients.open' | transloco
+                      }}</bx-button>
+                    }
+                  } @else {
+                    <span class="address-text" [title]="row['recipient']">
+                      @if (card) {
+                        @for (part of addressParts(row['recipient']); track $index) {
+                          <ng-container>{{ part }}</ng-container
+                          ><wbr />
+                        }
+                      } @else {
+                        {{ row['recipient'] }}
+                      }
+                    </span>
+                  }
+                </ng-template>
+                <ng-template #stateCell let-row>
+                  <bx-badge [tone]="row['tone']">{{ row['state'] }}</bx-badge>
+                  @if (inspector && row['campaignProblem'] && session.can('mail.outbox.manage')) {
+                    <bx-button variant="tertiary" (click)="inspect(row['id'], 'failed', $event)">{{
+                      'admin.campaign.failures.show' | transloco
+                    }}</bx-button>
+                  }
+                </ng-template>
+                <bx-table
+                  [selectable]="session.can('mail.outbox.manage')"
+                  [selectionDisabled]="selection.busy()"
+                  [selectedIds]="selection.selectedIds()"
+                  (selectedIdsChange)="selection.select($event)"
+                  link="href"
+                  [linkQueryParams]="context()"
+                  [cards]="true"
+                  [compact]="true"
+                  [wrap]="true"
+                  [striped]="true"
+                  [cellTemplates]="{ state: stateCell, recipient: recipientCell }"
+                  [caption]="'mail.outboxCaption' | transloco"
+                  [columns]="columns()"
+                  [rows]="rows()"
+                />
+              }
+            }
+          </bx-list-rows>
+          <bx-pagination
+            [label]="'mail.outboxCaption' | transloco"
+            [page]="query().page ?? 1"
+            [pages]="result()?.pages ?? 0"
+            [size]="query().limit ?? 25"
+            [sizeChoices]="sizes"
+            [total]="result()?.total ?? null"
+            [state]="page.state()"
+            (paginationChange)="resize($event)"
+          />
+        </section>
+      }
+    </bx-tab>
+  }
+</bx-tabs>
+
+<ng-container #inspectionHost />
+
+@if (session.can('mail.outbox.manage')) {
+  <bx-dialog
+    [open]="selection.pending() !== null"
+    [heading]="
+      countKey((selection.pending()?.rows.length ?? 0) + (selection.pending()?.skipped ?? 0))
+        | transloco
+          : {
+              count: (selection.pending()?.rows.length ?? 0) + (selection.pending()?.skipped ?? 0),
+              action: ('mail.detail.archiveRetry' | transloco),
+            }
+    "
+    (openChange)="$event || selection.cancel()"
+    (closed)="selection.selectedIds().length === 0 && focusSelection()"
+  >
+    <bx-button dialog-actions variant="secondary" (click)="selection.cancel()">{{
+      'admin.newsletter.cancel' | transloco
+    }}</bx-button>
+    <bx-button dialog-actions [disabled]="selection.busy()" (click)="retrySelected()">{{
+      'mail.detail.archiveRetry' | transloco
+    }}</bx-button>
+  </bx-dialog>
+}

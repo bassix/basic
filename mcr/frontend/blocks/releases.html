@@ -1,0 +1,26 @@
+<section class="view" hidden id="view-releases" aria-label="releases">
+  <p class="muted" id="releases-summary" role="status"></p>
+  <div class="release-periods">
+    <article class="panel release-period">
+      <h2>Sprint velocity</h2>
+      <p>Points delivered by assigned sprint, most recent delivery first.</p>
+      <dl id="release-sprint-points" class="data-list"></dl>
+      <details hidden id="release-sprint-history"><summary>Earlier sprints</summary><dl class="data-list"></dl></details>
+      <details><summary id="release-point-summary">Estimate coverage</summary><p id="release-point-coverage" class="muted" role="status"></p></details>
+    </article>
+    <article class="panel release-period">
+      <h2>Weekly throughput</h2>
+      <p>Closed issue points by Berlin calendar week, including unassigned work.</p>
+      <dl id="release-week-points" class="data-list"></dl>
+      <details hidden id="release-week-history"><summary>Earlier weeks</summary><dl class="data-list"></dl></details>
+    </article>
+  </div>
+  <article class="panel">
+    <div class="section-top"><div><h2>Release milestones</h2><p>Progress per Gitea milestone with the plan goal. Conflicts stay visible; open Details for source evidence.</p></div></div>
+    <div class="planning-list" id="releases-sprints"></div>
+  </article>
+  <article class="panel">
+    <div class="section-top"><div><h2>Releases</h2><p>Publication, tags, milestones and changelog entries are independent evidence.</p></div></div>
+    <div class="planning-list" id="releases-releases"></div>
+  </article>
+</section>

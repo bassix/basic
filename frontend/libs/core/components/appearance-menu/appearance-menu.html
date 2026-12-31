@@ -1,0 +1,32 @@
+@if (!theme.pinned) {
+  <bx-menu-button
+    #menu
+    [busy]="!entry()"
+    [icon]="icon()"
+    [text]="text()"
+    [align]="align()"
+    [placement]="placement()"
+    [label]="label() ?? ('appearance.label' | transloco)"
+  >
+    <ng-container menu-trigger>
+      <ng-content select="[appearance-icon]"><bx-icon [name]="icon()" /></ng-content>
+    </ng-container>
+    <ng-container menu-label>
+      <ng-content select="[appearance-label]">{{
+        label() ?? ('appearance.label' | transloco)
+      }}</ng-content>
+    </ng-container>
+    @defer (when menu.open()) {
+      <bx-appearance-options #entry />
+    } @loading (after 300ms) {
+      <span #loading role="presentation" aria-hidden="true">{{
+        'spinner.loading' | transloco
+      }}</span>
+    } @error {
+      <button #entry type="button" role="menuitem" tabindex="-1" (click)="reload()">
+        {{ 'loadFailure.message' | transloco }} {{ 'loadFailure.reload' | transloco }}
+      </button>
+    }
+  </bx-menu-button>
+  <span role="status">{{ menu.open() && loading() ? ('spinner.loading' | transloco) : '' }}</span>
+}

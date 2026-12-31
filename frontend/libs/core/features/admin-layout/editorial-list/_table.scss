@@ -1,0 +1,42 @@
+// Loaded by the admin's global stylesheet to reach bx-table's header cells; the editorial lists and the registrations
+// share these widths, as does the customer list.
+:is(bx-admin-page-list, bx-registration-list, bx-person-list, bx-person-contacts, bx-company-people)
+  bx-table
+  .scroll[data-cards] {
+  th[data-width='name'] {
+    @apply min-w-50;
+  }
+
+  th[data-width='type'] {
+    @apply w-26 xl:w-32;
+  }
+
+  th[data-width='usage'] {
+    @apply w-48 xl:w-72;
+  }
+
+  th[data-width='states'] {
+    @apply w-56 xl:w-64;
+  }
+
+  th[data-width='publication'] {
+    @apply w-44;
+  }
+
+  th[data-width='changed'] {
+    @apply w-28;
+  }
+
+  th[data-width='menu'] {
+    @apply w-22;
+  }
+
+  th[data-width='restore'] {
+    @apply w-54;
+  }
+}
+
+// The search hint belongs to the search alone; align the controls at their labels when they share one row.
+bx-admin-page-list .view form[role='search'] bx-action-bar .filters {
+  @apply xl:items-start;
+}

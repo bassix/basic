@@ -1,0 +1,36 @@
+<bx-dialog
+  [open]="open()"
+  [locked]="busy()"
+  (openChange)="open.set($event)"
+  (closed)="reset()"
+  [heading]="'admin.people.contactPerson.exportTitle' | transloco: { name: name(shown()) }"
+  initialFocus="[data-safe] button"
+>
+  @if (missing(); as older) {
+    <bx-alert tone="warning">{{
+      'admin.people.leftOut' | transloco: { count: older.records, date: (older.before | bxDate) }
+    }}</bx-alert>
+  } @else {
+    <p>{{ 'admin.people.contactPerson.exportText' | transloco: { name: name(shown()) } }}</p>
+    @if (open() && person().mainPerson) {
+      <bx-person-mentions [customer]="person()" purpose="export" />
+    }
+  }
+  @if (refused(); as reason) {
+    @if (reason === 'failed') {
+      <bx-alert tone="error">{{ 'admin.customers.exportFailed' | transloco }}</bx-alert>
+    } @else {
+      <bx-rate-limit-notice [retryAfter]="reason" />
+    }
+  }
+  <ng-container dialog-actions>
+    <bx-button data-safe variant="secondary" [disabled]="busy()" (click)="open.set(false)">{{
+      (missing() ? 'admin.users.close' : 'admin.users.cancel') | transloco
+    }}</bx-button>
+    @if (!missing()) {
+      <bx-button [loading]="busy()" [disabled]="!ready()" (click)="run()">{{
+        'admin.customers.export' | transloco
+      }}</bx-button>
+    }
+  </ng-container>
+</bx-dialog>

@@ -1,0 +1,21 @@
+@reference "#basic.css";
+
+:host {
+  @apply flex flex-col gap-10;
+
+  .part {
+    @apply flex min-w-0 flex-col gap-2;
+
+    h3 {
+      @apply text-title text-on-surface;
+    }
+  }
+
+  .text {
+    @apply mt-2 mb-4 text-dense text-on-surface-variant;
+  }
+
+  .theme {
+    @apply text-body-2 text-on-surface-variant;
+  }
+}

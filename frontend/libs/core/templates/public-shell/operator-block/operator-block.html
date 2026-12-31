@@ -1,0 +1,199 @@
+@if (columns()) {
+  @for (column of ordered(); track column) {
+    <ng-container
+      [ngTemplateOutlet]="
+        column === 'operator'
+          ? operatorColumn
+          : column === 'contact'
+            ? contactColumn
+            : column === 'quick'
+              ? quick()
+              : legal()
+      "
+    />
+  }
+  <ng-content />
+} @else {
+  <ng-container [ngTemplateOutlet]="cardContent" />
+}
+<ng-template #operatorColumn>
+  <div class="operator-column" [attr.data-pos]="positions()?.operator ?? null">
+    <h2>{{ 'shell.operatorTitle' | transloco }}</h2>
+    @if (card(); as card) {
+      <address class="card">
+        @if (card.name) {
+          <p class="name">{{ card.name }}</p>
+        }
+        @if (card.person) {
+          <p class="person">{{ 'shell.operatorPerson' | transloco: { name: card.person } }}</p>
+        }
+        @if (card.street) {
+          <p>{{ card.street }}</p>
+        }
+        @if (card.suffix) {
+          <p>{{ card.suffix }}</p>
+        }
+        @if (card.city) {
+          <p>{{ card.city }}</p>
+        }
+        @if (card.region) {
+          <p>{{ card.region }}</p>
+        }
+        @if (country()) {
+          <p>{{ country() }}</p>
+        }
+      </address>
+    }
+    @if (kinds().length > 0) {
+      <bx-contact-noscript />
+    }
+  </div> </ng-template
+><ng-template #contactColumn>
+  <section
+    class="contact-column"
+    [attr.data-pos]="positions()?.contact ?? null"
+    [attr.aria-label]="'shell.contactTitle' | transloco"
+  >
+    <h2>{{ 'shell.contactTitle' | transloco }}</h2>
+    <bx-public-contacts [kinds]="contactKinds" [listTemplate]="contactList" />
+    <ng-template #contactList let-rows>
+      @if (rows.length > 0 || card()?.website) {
+        <ng-template #sizes>
+          @if (card()?.website) {
+            <div>
+              <span>{{ 'shell.contactFields.website' | transloco }}</span>
+              <span>{{ card()?.websiteText }}</span>
+            </div>
+          }
+          @for (row of rows; track row.kind) {
+            <div>
+              <span>{{ 'shell.contactFields.' + row.label | transloco }}</span>
+              <span class="measured-value">
+                <span>{{ row.value }}</span>
+                @if (row.whatsappHref) {
+                  <span class="chat-space"></span>
+                }
+              </span>
+            </div>
+          }
+        </ng-template>
+        <div class="contact-fit">
+          @if (contactLabels() === 'text') {
+            <div class="measure" aria-hidden="true" inert>
+              <ng-container [ngTemplateOutlet]="sizes" />
+            </div>
+          }
+          <div class="remaining">
+            <dl class="details">
+              @if (card()?.website; as website) {
+                <div class="detail">
+                  <dt>
+                    @if (contactLabels() === 'icons') {
+                      <bx-icon name="language" />
+                    }
+                    <span class="contact-label">{{
+                      'shell.contactFields.website' | transloco
+                    }}</span>
+                  </dt>
+                  <dd>
+                    <a class="link" [href]="website">{{ card()?.websiteText }}</a>
+                  </dd>
+                </div>
+              }
+              @for (row of rows; track row.kind) {
+                <div class="detail">
+                  <dt>
+                    @if (contactLabels() === 'icons') {
+                      <bx-icon [name]="iconFor(row)" />
+                    }
+                    <span class="contact-label">{{
+                      'shell.contactFields.' + row.label | transloco
+                    }}</span>
+                  </dt>
+                  <dd>
+                    <a
+                      class="link value"
+                      [class.number]="row.kind !== 'email'"
+                      [href]="row.href"
+                      [attr.aria-label]="
+                        row.kind === 'mobile'
+                          ? ('contact.label.mobile' | transloco: { value: row.value })
+                          : null
+                      "
+                      >{{ row.value }}</a
+                    >
+                    @if (row.whatsappHref) {
+                      <a
+                        class="chat"
+                        [href]="row.whatsappHref"
+                        [attr.aria-label]="'shell.whatsappChat' | transloco"
+                      >
+                        <bx-icon name="whatsapp" />
+                      </a>
+                    }
+                  </dd>
+                </div>
+              }
+            </dl>
+          </div>
+        </div>
+      }
+    </ng-template>
+    @if (contactActive()) {
+      <a class="link form-link" [href]="contact()"> {{ 'shell.contactForm' | transloco }} </a>
+    }
+  </section> </ng-template
+><ng-template #cardContent>
+  @if (card(); as card) {
+    <address class="card">
+      <p class="name">{{ card.name }}</p>
+      @if (card.person) {
+        <p class="person">{{ 'shell.operatorPerson' | transloco: { name: card.person } }}</p>
+      }
+      @if (card.street) {
+        <p class="street">{{ card.street }}</p>
+      }
+      @if (card.city) {
+        <p class="city">{{ card.city }}</p>
+      }
+      @if (card.website) {
+        <p class="website">
+          <a class="link" [href]="card.website">{{ card.websiteText }}</a>
+        </p>
+      }
+      @if (kinds().length > 0) {
+        <bx-public-contacts [kinds]="contactKinds" [listTemplate]="cardList" />
+        <ng-template #cardList let-rows>
+          <ul class="contacts" role="list" [attr.aria-label]="'shell.operatorContacts' | transloco">
+            @for (row of rows; track row.kind) {
+              <li>
+                <a
+                  class="link"
+                  [href]="row.href"
+                  [attr.aria-label]="
+                    'contact.label.' +
+                      (row.kind === 'whatsapp' && row.whatsappHref ? 'phone' : row.kind)
+                      | transloco: { value: row.value }
+                  "
+                  >{{ row.value }}</a
+                >
+                @if (row.whatsappHref) {
+                  <a
+                    class="chat"
+                    [href]="row.whatsappHref"
+                    [attr.aria-label]="'shell.whatsappChat' | transloco"
+                  >
+                    <bx-icon name="whatsapp" />
+                  </a>
+                }
+              </li>
+            }
+          </ul>
+        </ng-template>
+        <bx-contact-noscript />
+      }
+    </address>
+  } @else {
+    <p>{{ 'shell.operatorPlaceholder' | transloco }}</p>
+  }
+</ng-template>
